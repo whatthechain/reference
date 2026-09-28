@@ -25,6 +25,37 @@
       "type": "string",
       "minLength": 1
     },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "rounding": {
+          "type": "string",
+          "const": "half_even"
+        },
+        "tie_break": {
+          "type": "string",
+          "const": "product_id_ascii"
+        },
+        "null_policy": {
+          "type": "string",
+          "enum": [
+            "ranked_with_gap",
+            "not_fully_rated"
+          ]
+        },
+        "overall_confidence": {
+          "type": "string",
+          "const": "lowest_weighted"
+        }
+      },
+      "required": [
+        "rounding",
+        "tie_break",
+        "null_policy",
+        "overall_confidence"
+      ],
+      "additionalProperties": false
+    },
     "categories": {
       "type": "object",
       "propertyNames": {
@@ -221,6 +252,15 @@
               "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
             },
             "uniqueItems": true
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "scheduled_review",
+              "event_driven",
+              "dispute_decision",
+              "method_change"
+            ]
           }
         },
         "required": [

@@ -88,6 +88,8 @@ export const sourceSchema = z
     owner: textSchema,
     /** Ingestion adapter name, when the platform retrieves the source automatically. */
     adapter: kebabIdSchema.optional(),
+    /** Editorial note: open licence questions, series scope, retrieval caveats. */
+    note: textSchema.optional(),
   })
   .meta({ title: 'Source', description: 'A source register entry.' });
 

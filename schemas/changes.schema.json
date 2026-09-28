@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Changes",
+  "description": "Changelog entries (changes/<date>-<slug>.yaml).",
+  "type": "object",
+  "properties": {
+    "changes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
+          },
+          "criterion": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "Criterion id, kebab-case."
+          },
+          "old": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "new": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+            },
+            "uniqueItems": true
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "scheduled_review",
+              "event_driven",
+              "dispute_decision",
+              "method_change"
+            ]
+          }
+        },
+        "required": [
+          "product",
+          "criterion",
+          "old",
+          "new",
+          "reason",
+          "sources",
+          "event_type"
+        ],
+        "additionalProperties": false,
+        "title": "Change entry",
+        "description": "One changed criterion score with its reason."
+      }
+    }
+  },
+  "required": [
+    "changes"
+  ],
+  "additionalProperties": false
+}

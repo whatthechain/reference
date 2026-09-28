@@ -1,0 +1,213 @@
+# Governance of the reference repository
+
+How a change to a published rating, the method or the committee record gets into `main`, and who
+may approve it. Sources: architecture §6.2 (pipeline and four-eyes rule) and §13, concept paper
+§16–17.
+
+> Status: written before the GitHub organisation exists. The settings below are applied with the
+> `gh` recipe at the end once it does. TODO(to be provided by the client): the organisation name
+> (assumed `whatthechain`), the members of each team, and who chairs the rating committee.
+
+## Principles
+
+- **Merging does not publish.** A rating reaches readers only through a signed release tag
+  (`ratings-YYYY-MM-DD`, `method-v<semver>`) created by a committee member (docs/releasing.md).
+- **Four eyes on every number.** Changes to `products/**` and `method/**` need two approvals from
+  the rating committee. Nobody approves their own change: GitHub does not count an author's review.
+- **The chair signs the record.** Changes to `committee/**` (minutes, dispute decisions) need the
+  chair's approval.
+- **Commerce has no vote.** Partnerships staff are not members of any team with write access
+  (below).
+- **Every changed score is explained.** CI fails a pull request whose changed criterion scores lack
+  a changelog entry (`changes/<YYYY-MM-DD>-<slug>.yaml`) with the same old and new score.
+
+## Teams
+
+| Team                             | Repository role | Members                        | Owns (`.github/CODEOWNERS`)                                                       |
+| -------------------------------- | --------------- | ------------------------------ | --------------------------------------------------------------------------------- |
+| `@whatthechain/rating-committee` | Write           | Rating committee members       | `method/`, `products/`, `categories/`, `changes/`, `registers/`                   |
+| `@whatthechain/committee-chair`  | Write           | The chair and the deputy chair | `committee/`, `.github/`, `docs/governance.md`                                    |
+| `@whatthechain/editors`          | Write           | Editorial staff                | `glossary/`, `sources/`, `incidents/`, `matrix/`, `wording/` (with the committee) |
+| `@whatthechain/maintainers`      | Maintain        | Engineers                      | everything else: `packages/`, `tools/`, `schemas/`, CI                            |
+
+- The chair team has two members so that the deputy can approve the chair's own minutes.
+- Nobody has the Admin role on the repository day to day. Organisation owners change settings only
+  through a pull request to this document followed by the recipe below.
+
+## Branch protection on `main`
+
+Applied as a repository ruleset (recipe below):
+
+| Setting                                                              | Value                                              |
+| -------------------------------------------------------------------- | -------------------------------------------------- |
+| Changes only through pull requests                                   | yes, no direct pushes                              |
+| Required approvals                                                   | 2                                                  |
+| Review from code owners                                              | required                                           |
+| Two approvals from `rating-committee` for `products/**`, `method/**` | required (required-reviewers rule, see below)      |
+| Approval from `committee-chair` for `committee/**`                   | required (code owner, and required-reviewers rule) |
+| Dismiss stale approvals when new commits are pushed                  | yes                                                |
+| Approval of the most recent push by someone other than its author    | yes                                                |
+| Conversations resolved before merging                                | yes                                                |
+| Required status checks, up to date with `main`                       | `check`, `review` (`.github/workflows/ci.yml`)     |
+| Force pushes and deletion of `main`                                  | blocked                                            |
+| Bypass                                                               | nobody, including administrators                   |
+
+**Two approvals from the committee team.** Classic branch protection counts approvals from anyone
+with write access and needs only one of them to be a code owner. The ruleset's required-reviewers
+rule (a team, a minimum number of approvals and file patterns) closes that gap: two approvals from
+`rating-committee` on `products/**` and `method/**`, one from `committee-chair` on `committee/**`.
+Until that rule is available to the organisation, the committee applies it by hand: editors and
+maintainers do not approve pull requests that touch `products/**` or `method/**`, and the chair
+does not merge such a pull request without two committee approvals.
+
+## Checks on every pull request
+
+`.github/workflows/ci.yml`, job `check` (also on `main`) and job `review` (pull requests only):
+
+| Check                     | Command                                                               | Fails when                                                                                                                           |
+| ------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Tests and generated files | `pnpm typecheck`, `test`, `schemas:check`, `golden:check`, `py-check` | anything is red or stale                                                                                                             |
+| Validation                | `pnpm validate`                                                       | a file breaks its schema or a reference does not resolve                                                                             |
+| Wording                   | `pnpm wording`                                                        | a human-readable field holds a prohibited term (file, line, rule and permitted alternatives)                                         |
+| Rating diff               | `pnpm diff --base origin/main`                                        | never; posts or updates one PR comment with changed scores, overall scores, frontiers and ranking                                    |
+| Changelog                 | `pnpm changelog --base origin/main`                                   | a changed criterion score has no entry with the same old and new score, or an entry has no change                                    |
+| Method change             | `pnpm method-check --base origin/main --labels …`                     | `method/` changes without the label or a new, higher `method/versions/<semver>.yaml`; an existing version file is changed or deleted |
+
+All checks measure from the merge base with `main`. They run locally the same way.
+
+## Labels
+
+| Label           | Meaning                                                                                                                                                                                                                                                                                                                                                                                              |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `method-change` | The pull request changes the method. Required whenever anything under `method/` changes; set by a committee member. The pull request must add a new `method/versions/<semver>.yaml` above every existing version (published versions are immutable) and explain it in `method/CHANGELOG.md`. Scores it changes are entered with `event_type: method_change`. Released with a `method-v<semver>` tag. |
+
+A label never replaces an approval, and no label switches a check off.
+
+## Changelog entries
+
+`changes/<YYYY-MM-DD>-<slug>.yaml` (schema `schemas/changes.schema.json`):
+
+```yaml
+changes:
+  - product: hardware-wallets/example-a
+    criterion: privacy
+    old: 74 # null when the criterion was not rated (or the product is new)
+    new: 78 # null when it is no longer rated (or the product is removed)
+    reason: Telemetry opt-out added in firmware 2.3.
+    sources: [src-vendor-release-notes-2-3] # at least one, except for a method change
+    event_type: event_driven # scheduled_review | event_driven | dispute_decision | method_change
+```
+
+One entry per changed (product, criterion). A release's changes are the entries added since the
+previous release tag. Correcting the reason of an earlier entry is allowed and does not count as a
+new change.
+
+## What partnerships staff cannot do
+
+People who work on partnerships, affiliate relationships or sponsorship (concept §17–18):
+
+- are not members of `rating-committee`, `committee-chair`, `editors` or `maintainers`, and have no
+  write access to this repository;
+- cannot approve (their reviews do not count), merge, push, label, or create release tags;
+- have no access to the release environment and its signing key;
+- may, like any reader, open issues and pull requests from a fork and file disputes. A pull request
+  from them follows the same checks and approvals, and the conflict register records the
+  relationship.
+
+A committee member with a conflict of interest on a product does not approve pull requests for that
+product (committee rules of procedure, `committee/`).
+
+## Release tags
+
+Only `rating-committee` may create, move or delete tags matching `ratings-*` and `method-v*` (tag
+ruleset below). The release workflow signs with a key held in the `release` environment; see
+docs/releasing.md.
+
+## Applying the settings with `gh`
+
+Run as an organisation owner once the organisation and repository exist. Replace `ORG` and `REPO`.
+
+```sh
+ORG=whatthechain REPO=reference
+
+# Teams and their repository roles.
+for team in rating-committee committee-chair editors maintainers; do
+  gh api --method POST "orgs/$ORG/teams" -f name="$team" -f privacy=closed
+done
+for team in rating-committee committee-chair editors; do
+  gh api --method PUT "orgs/$ORG/teams/$team/repos/$ORG/$REPO" -f permission=push
+done
+gh api --method PUT "orgs/$ORG/teams/maintainers/repos/$ORG/$REPO" -f permission=maintain
+# Members: gh api --method PUT "orgs/$ORG/teams/<team>/memberships/<login>" -f role=member
+
+# Labels.
+gh label create method-change --repo "$ORG/$REPO" --color B60205 \
+  --description "Changes the method: needs a new method/versions/<semver>.yaml"
+
+# Team ids for the rulesets.
+COMMITTEE=$(gh api "orgs/$ORG/teams/rating-committee" --jq .id)
+CHAIR=$(gh api "orgs/$ORG/teams/committee-chair" --jq .id)
+
+# Ruleset for main. The required_reviewers parameter is GitHub's required-reviewers rule; check the
+# current REST documentation for its availability and shape when applying, and fall back to the
+# manual rule above if the organisation's plan lacks it.
+gh api --method POST "repos/$ORG/$REPO/rulesets" --input - <<JSON
+{
+  "name": "main",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+  "bypass_actors": [],
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 2,
+        "require_code_owner_review": true,
+        "dismiss_stale_reviews_on_push": true,
+        "require_last_push_approval": true,
+        "required_review_thread_resolution": true,
+        "required_reviewers": [
+          {
+            "reviewer": { "id": $COMMITTEE, "type": "Team" },
+            "file_patterns": ["products/**", "method/**"],
+            "minimum_approvals": 2
+          },
+          {
+            "reviewer": { "id": $CHAIR, "type": "Team" },
+            "file_patterns": ["committee/**"],
+            "minimum_approvals": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "required_status_checks": [{ "context": "check" }, { "context": "review" }]
+      }
+    }
+  ]
+}
+JSON
+
+# Ruleset for release tags: only the rating committee creates, moves or deletes them.
+gh api --method POST "repos/$ORG/$REPO/rulesets" --input - <<JSON
+{
+  "name": "release tags",
+  "target": "tag",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": { "include": ["refs/tags/ratings-*", "refs/tags/method-v*"], "exclude": [] }
+  },
+  "bypass_actors": [{ "actor_id": $COMMITTEE, "actor_type": "Team", "bypass_mode": "always" }],
+  "rules": [{ "type": "creation" }, { "type": "update" }, { "type": "deletion" }]
+}
+JSON
+
+# Check the result.
+gh api "repos/$ORG/$REPO/rulesets" --jq '.[] | [.id, .name, .enforcement] | @tsv'
+```

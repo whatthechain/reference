@@ -79,6 +79,10 @@ describe('source', () => {
   it('parses a source register entry', () => {
     expect(parseSource(source)).toEqual(source);
     expect(parseSource({ ...source, attribution: null }).attribution).toBeNull();
+    expect(parseSource({ ...source, note: 'Licence to be confirmed.' }).note).toBe(
+      'Licence to be confirmed.',
+    );
+    expect(validate(sourceSchema, { ...source, note: ' ' })[0]?.path).toBe('note');
   });
 
   it('requires redistributable as a boolean and a known cadence', () => {

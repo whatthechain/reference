@@ -7,6 +7,7 @@
  * offending path, prefixed with `source` (for example the file name).
  */
 import { bundleSchema } from './bundle.ts';
+import { changesFileSchema } from './changes.ts';
 import { parseWith } from './errors.ts';
 import {
   glossaryTermSchema,
@@ -26,12 +27,14 @@ import { wordingListSchema } from './wording.ts';
 
 export * from './adapters.ts';
 export * from './bundle.ts';
+export * from './changes.ts';
 export * from './errors.ts';
 export * from './ids.ts';
 export * from './json-schema.ts';
 export * from './library.ts';
 export * from './method.ts';
 export * from './product.ts';
+export * from './semver.ts';
 export * from './wording.ts';
 
 export const parseMethodVersion = (input: unknown, source?: string) =>
@@ -64,3 +67,5 @@ export const parseWordingList = (input: unknown, source?: string) =>
   parseWith(wordingListSchema, input, source);
 export const parseBundle = (input: unknown, source?: string) =>
   parseWith(bundleSchema, input, source);
+export const parseChanges = (input: unknown, source?: string) =>
+  parseWith(changesFileSchema, input, source);

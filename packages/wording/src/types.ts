@@ -1,0 +1,46 @@
+/**
+ * Locales that can have a wording list: the same set as the `locale` of the reference wording
+ * list schema. ES joins in Phase 3 through the readiness gate; until then `wording/es.yaml` is
+ * absent and Spanish text normalises like English.
+ */
+export const WORDING_LOCALES = ['en', 'de', 'es'] as const;
+export type WordingLocale = (typeof WORDING_LOCALES)[number];
+
+export function isWordingLocale(value: unknown): value is WordingLocale {
+  return (WORDING_LOCALES as readonly unknown[]).includes(value);
+}
+
+/**
+ * One rule of a wording list (`wording/<locale>.yaml`; term syntax in wording/README.md). This is
+ * the shape `parseWordingList` of `@whatthechain/scoring/schemas` returns per rule, so parsed lists
+ * are passed in as they are; the package itself neither reads files nor depends on a validator.
+ */
+export interface WordingRule {
+  readonly id: string;
+  /** Prohibited terms and phrases. */
+  readonly terms: readonly string[];
+  /** Phrases that contain a term but are allowed as a whole (a hit fully inside one is dropped). */
+  readonly except?: readonly string[] | undefined;
+  /** Suggested alternatives, shown to editors and in lint messages. */
+  readonly permitted: readonly string[];
+  readonly note?: string | undefined;
+  /** Optional. When present it must equal the matcher's locale. */
+  readonly locale?: WordingLocale | undefined;
+}
+
+/** A whole wording list, as parsed from `wording/<locale>.yaml`. */
+export interface WordingList {
+  readonly locale: WordingLocale;
+  readonly rules: readonly WordingRule[];
+}
+
+/** A prohibited term found in a text. Offsets are UTF-16 indices into the original text. */
+export interface WordingHit {
+  ruleId: string;
+  locale: WordingLocale;
+  start: number;
+  end: number;
+  /** `text.slice(start, end)` */
+  match: string;
+  permitted: readonly string[];
+}

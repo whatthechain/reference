@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    # labeled/unlabeled: adding the `method-change` label re-runs the method check.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -33,3 +35,65 @@ jobs:
       - run: pnpm schemas:check
       - run: pnpm golden:check
       - run: pnpm py-check
+      # Architecture §6.2, CI steps 1 and 2: schema validation with referential integrity, and the
+      # wording lint on every human-readable field (EN list).
+      - run: pnpm validate
+      - run: pnpm wording
+
+  # Pull request review (architecture §6.2, CI steps 3 to 6). Every check measures from the merge
+  # base with the base branch, so it needs the full history.
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      BASE: origin/${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Rating diff
+        id: diff
+        run: |
+          pnpm --silent diff --base "$BASE" --out "$RUNNER_TEMP/rating-diff.md"
+          cat "$RUNNER_TEMP/rating-diff.md" >> "$GITHUB_STEP_SUMMARY"
+
+      # One comment per pull request, found by the marker on its first line and updated in place.
+      # Pull requests from forks get a read-only token: the report stays in the job summary.
+      - name: Post or update the rating diff comment
+        if: steps.diff.outcome == 'success' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- wtc-rating-diff -->"))) | .id' \
+            | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$id" -F "body=@$RUNNER_TEMP/rating-diff.md" > /dev/null
+          else
+            gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/rating-diff.md"
+          fi
+
+      # Step 5: every changed score needs a matching entry in a changes/*.yaml of this pull request.
+      - name: Changelog entries
+        if: ${{ !cancelled() }}
+        run: pnpm --silent changelog --base "$BASE"
+
+      # Step 6: method/ changes need the `method-change` label and a new, higher version file.
+      - name: Method change label and version
+        if: ${{ !cancelled() }}
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: pnpm --silent method-check --base "$BASE" --labels "$LABELS"

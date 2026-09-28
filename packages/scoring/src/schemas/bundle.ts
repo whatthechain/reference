@@ -14,7 +14,8 @@ import {
   timestampSchema,
   uniqueList,
 } from './ids.ts';
-import { weightsSchema } from './method.ts';
+import { CHANGE_EVENT_TYPES } from './changes.ts';
+import { methodRulesSchema, weightsSchema } from './method.ts';
 
 const bundleProductSchema = z.strictObject({
   scores: z.record(criterionIdSchema, scoreSchema),
@@ -40,6 +41,8 @@ const bundleChangeSchema = z.strictObject({
   new: scoreSchema,
   reason: textSchema,
   sources: uniqueList(sourceIdSchema),
+  /** Why the score changed, from the changes/*.yaml entry. */
+  event_type: z.enum(CHANGE_EVENT_TYPES).optional(),
 });
 
 /** Relative, forward-slash path inside the repository (no `..`, no leading slash). */
@@ -57,6 +60,8 @@ export const bundleSchema = z
     generated_at: timestampSchema,
     /** Data licence of the release. TODO(to be provided by the client): the open-data licence. */
     licence: textSchema,
+    /** The method version's scoring rules, so a verifier can recompute without the method file. */
+    rules: methodRulesSchema.optional(),
     categories: z.record(categoryIdSchema, bundleCategorySchema),
     changes: z.array(bundleChangeSchema).default([]),
     checksums: z.record(repoPathSchema, checksumSchema),

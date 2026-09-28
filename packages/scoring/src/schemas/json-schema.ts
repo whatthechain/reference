@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { bundleSchema } from './bundle.ts';
+import { changesFileSchema } from './changes.ts';
 import {
   glossaryTermSchema,
   incidentSchema,
@@ -21,6 +22,7 @@ export const FILE_SCHEMAS = {
   assessment: assessmentSchema,
   bundle: bundleSchema,
   category: categorySchema,
+  changes: changesFileSchema,
   criterion: criterionSchema,
   evidence: evidenceFileSchema,
   'evidence-item': evidenceItemSchema,
