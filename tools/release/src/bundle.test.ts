@@ -1,0 +1,301 @@
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { parseBundle } from '@whatthechain/scoring/schemas';
+import { BundleError, buildBundle, renderBundle, writeBundle } from './bundle.ts';
+import { REPO_ROOT } from './cli.ts';
+import { inputFiles, loadValidTree } from './content.ts';
+import { scoreContent, scoringVersion } from './score.ts';
+import { CHANGE, cleanTemps, FIXTURE, fixtureTree, put, tempDir } from './test-support.ts';
+
+afterAll(cleanTemps);
+
+const AT = '2026-10-15T09:00:00Z';
+const fixtureBundle = () =>
+  buildBundle({ root: FIXTURE, tag: 'ratings-2026-10-15', generatedAt: AT });
+
+function git(root: string, ...args: string[]): string {
+  const result = spawnSync('git', ['-C', root, ...args], {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      GIT_AUTHOR_NAME: 'Test',
+      GIT_AUTHOR_EMAIL: 'test@example.com',
+      GIT_COMMITTER_NAME: 'Test',
+      GIT_COMMITTER_EMAIL: 'test@example.com',
+      GIT_AUTHOR_DATE: '2026-10-01T12:00:00Z',
+      GIT_COMMITTER_DATE: '2026-10-01T12:00:00Z',
+    },
+  });
+  if (result.status !== 0) throw new Error(`git ${args.join(' ')}: ${result.stderr}`);
+  return result.stdout.trim();
+}
+
+/** A git repository holding a copy of the fixture tree, with one commit. */
+function repository(): string {
+  const root = fixtureTree();
+  git(root, 'init', '--quiet', '--initial-branch=main');
+  git(root, 'config', 'commit.gpgsign', 'false');
+  git(root, 'config', 'tag.gpgsign', 'false');
+  git(root, 'add', '.');
+  git(root, 'commit', '--quiet', '-m', 'initial');
+  return root;
+}
+
+describe('score', () => {
+  it('recomputes Appendix A under the default weights, with frontier and ranking', () => {
+    const report = scoreContent(loadValidTree(FIXTURE));
+    const category = report.categories['hardware-wallets'];
+    const overall = (name: string) =>
+      category?.products[`hardware-wallets/${name}`]?.overall_default;
+    expect(['hardware-a', 'hardware-b', 'mobile-c', 'mobile-d'].map(overall)).toEqual([
+      82, 85, 79, 64,
+    ]);
+    expect(category?.frontier['cost']).toBe(88);
+    expect(category?.ranking.slice(0, 3)).toEqual([
+      { id: 'hardware-wallets/hardware-b', overall: 85, gaps: [] },
+      { id: 'hardware-wallets/hardware-a', overall: 82, gaps: [] },
+      { id: 'hardware-wallets/hardware-e', overall: 82, gaps: ['recovery'] },
+    ]);
+    expect(category?.products['hardware-wallets/hardware-f']?.retired).toBe(true);
+    expect(report.scoring_version).toBe(scoringVersion());
+    expect(report.rules.null_policy).toBe('ranked_with_gap');
+  });
+});
+
+describe('bundle', () => {
+  it('has the Appendix A shape and passes the bundle schema', () => {
+    const bundle = fixtureBundle();
+    expect(Object.keys(bundle)).toEqual([
+      'tag',
+      'method_version',
+      'scoring_version',
+      'generated_at',
+      'licence',
+      'rules',
+      'categories',
+      'changes',
+      'checksums',
+    ]);
+    expect(bundle).toMatchObject({
+      tag: 'ratings-2026-10-15',
+      method_version: '0.0.0-fixture',
+      generated_at: AT,
+      licence: 'TODO',
+      changes: [],
+    });
+    expect(parseBundle(JSON.parse(renderBundle(bundle).bundle))).toEqual(bundle);
+    expect(
+      bundle.categories['hardware-wallets']?.products['hardware-wallets/hardware-e'],
+    ).toMatchObject({
+      overall_default: 82,
+      overall_confidence: 'estimate',
+      retired: false,
+    });
+  });
+
+  it('is byte-identical across runs, and SHA256SUMS names its hash', () => {
+    const outA = tempDir();
+    const outB = tempDir();
+    const options = { root: FIXTURE, tag: 'ratings-2026-10-15', generatedAt: AT };
+    writeBundle({ ...options, outDir: outA });
+    writeBundle({ ...options, outDir: outB });
+    const text = readFileSync(join(outA, 'bundle.json'));
+    expect(text.equals(readFileSync(join(outB, 'bundle.json')))).toBe(true);
+    expect(readFileSync(join(outA, 'SHA256SUMS'), 'utf8')).toBe(
+      `${createHash('sha256').update(text).digest('hex')}  bundle.json\n`,
+    );
+    expect(readFileSync(join(outB, 'SHA256SUMS'), 'utf8')).toBe(
+      readFileSync(join(outA, 'SHA256SUMS'), 'utf8'),
+    );
+  });
+
+  it('lists the sha256 of every input file, and only those', () => {
+    const bundle = fixtureBundle();
+    expect(Object.keys(bundle.checksums)).toEqual(inputFiles(FIXTURE));
+    for (const [file, checksum] of Object.entries(bundle.checksums)) {
+      const digest = createHash('sha256')
+        .update(readFileSync(join(FIXTURE, file)))
+        .digest('hex');
+      expect(checksum).toBe(`sha256:${digest}`);
+    }
+  });
+
+  it('never reads fixtures when bundling the repository', () => {
+    expect(inputFiles(REPO_ROOT).filter((file) => file.startsWith('fixtures/'))).toEqual([]);
+  });
+
+  it('dates the bundle from SOURCE_DATE_EPOCH, then the commit time', () => {
+    const root = repository();
+    const byEpoch = buildBundle({
+      root,
+      tag: 'ratings-2026-10-15',
+      env: { SOURCE_DATE_EPOCH: '1792054800' },
+    });
+    expect(byEpoch.generated_at).toBe('2026-10-15T09:00:00Z');
+    expect(buildBundle({ root, tag: 'ratings-2026-10-15', env: {} }).generated_at).toBe(
+      '2026-10-01T12:00:00Z',
+    );
+    expect(
+      buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: '2026-10-15T09:00:00.000Z' })
+        .generated_at,
+    ).toBe(AT);
+    expect(() =>
+      buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: '2026-10-15' }),
+    ).toThrow(BundleError);
+    expect(() =>
+      buildBundle({ root, tag: 'ratings-2026-10-15', env: { SOURCE_DATE_EPOCH: 'x' } }),
+    ).toThrow('integer');
+    expect(() => buildBundle({ root: fixtureTree(), tag: 'ratings-2026-10-15', env: {} })).toThrow(
+      '--generated-at',
+    );
+  });
+
+  it('takes the tag from --tag, a GitHub tag build or the release tag at HEAD', () => {
+    const root = repository();
+    const env = { SOURCE_DATE_EPOCH: '0' };
+    expect(() => buildBundle({ root, env })).toThrow('no release tag at HEAD');
+    expect(
+      buildBundle({
+        root,
+        env: { ...env, GITHUB_REF_TYPE: 'tag', GITHUB_REF_NAME: 'ratings-2026-11-01' },
+      }).tag,
+    ).toBe('ratings-2026-11-01');
+    git(root, 'tag', 'not-a-release');
+    git(root, 'tag', 'ratings-2026-10-15');
+    expect(buildBundle({ root, env }).tag).toBe('ratings-2026-10-15');
+    git(root, 'tag', 'ratings-2026-10-16');
+    expect(() => buildBundle({ root, env })).toThrow('several release tags');
+    expect(() => buildBundle({ root, env, tag: 'v1.0' })).toThrow('is not a release tag');
+  });
+
+  it('refuses a tag that points elsewhere, and a method tag for another version', () => {
+    const root = repository();
+    git(root, 'tag', 'ratings-2026-10-15');
+    put(root, 'changes/2026-10-02-telemetry.yaml', CHANGE);
+    git(root, 'add', '.');
+    git(root, 'commit', '--quiet', '-m', 'change');
+    const env = { SOURCE_DATE_EPOCH: '0' };
+    expect(() => buildBundle({ root, env, tag: 'ratings-2026-10-15' })).toThrow(
+      'does not point at HEAD',
+    );
+    expect(() => buildBundle({ root, env, tag: 'method-v1.0.0' })).toThrow(
+      'does not match the active method version',
+    );
+    expect(buildBundle({ root, env, tag: 'method-v0.0.0-fixture' }).method_version).toBe(
+      '0.0.0-fixture',
+    );
+  });
+
+  it('includes the change entries added since the previous release tag', () => {
+    const root = repository();
+    const env = { SOURCE_DATE_EPOCH: '0' };
+    put(root, 'changes/2026-10-01-first.yaml', CHANGE);
+    git(root, 'add', '.');
+    git(root, 'commit', '--quiet', '-m', 'first change');
+    git(root, 'tag', 'ratings-2026-10-01');
+    expect(buildBundle({ root, env }).changes.map((c) => c.new)).toEqual([78]);
+
+    put(
+      root,
+      'changes/2026-10-10-second.yaml',
+      CHANGE.replace('old: 74\n    new: 78', 'old: 78\n    new: 80'),
+    );
+    git(root, 'add', '.');
+    git(root, 'commit', '--quiet', '-m', 'second change');
+    git(root, 'tag', 'ratings-2026-10-15');
+    const bundle = buildBundle({ root, env });
+    expect(bundle.changes).toEqual([
+      {
+        product: 'hardware-wallets/hardware-a',
+        criterion: 'privacy',
+        old: 78,
+        new: 80,
+        reason: 'Telemetry opt-out added.',
+        sources: ['src-example-vendor'],
+        event_type: 'event_driven',
+      },
+    ]);
+    expect(buildBundle({ root, env, since: 'HEAD~2' }).changes).toHaveLength(2);
+    expect(() => buildBundle({ root, env, since: 'no-such-ref' })).toThrow('unknown ref');
+    expect(() =>
+      buildBundle({ root: FIXTURE, tag: 'ratings-2026-10-15', generatedAt: AT, since: 'HEAD' }),
+    ).toThrow('--since needs the root of a git work tree');
+  });
+
+  it('takes every change file when there is no git history', () => {
+    const root = fixtureTree();
+    put(root, 'changes/2026-10-01-first.yaml', CHANGE);
+    expect(buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: AT }).changes).toHaveLength(
+      1,
+    );
+  });
+
+  it('refuses an invalid tree', () => {
+    const root = fixtureTree();
+    put(root, 'categories/broken.yaml', 'id: broken\n');
+    expect(() => buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: AT })).toThrow(
+      'validation issue',
+    );
+  });
+});
+
+describe('py-check on a bundle', () => {
+  const python = spawnSync('python3', ['--version']).status === 0;
+  const script = join(REPO_ROOT, 'tools/py-check/check.py');
+  const run = (root: string, bundle: string) =>
+    spawnSync('python3', [script, '--root', root, bundle], { encoding: 'utf8' });
+
+  it.runIf(python)('agrees with a bundle built from the fixtures', () => {
+    const out = tempDir();
+    writeBundle({ root: FIXTURE, outDir: out, tag: 'ratings-2026-10-15', generatedAt: AT });
+    const result = run(FIXTURE, join(out, 'bundle.json'));
+    expect(result.stderr).toBe('');
+    expect(result.stdout).toMatch(/^ok {3}/);
+    expect(result.status).toBe(0);
+  });
+
+  it.runIf(python)('fails on a tampered score, frontier, checksum or file list', () => {
+    const out = tempDir();
+    writeBundle({ root: FIXTURE, outDir: out, tag: 'ratings-2026-10-15', generatedAt: AT });
+    const original = readFileSync(join(out, 'bundle.json'), 'utf8');
+    const tamper = (edit: (bundle: ReturnType<typeof fixtureBundle>) => void) => {
+      const bundle = JSON.parse(original) as ReturnType<typeof fixtureBundle>;
+      edit(bundle);
+      const path = join(out, 'tampered.json');
+      writeFileSync(path, JSON.stringify(bundle));
+      return run(FIXTURE, path);
+    };
+    const category = (bundle: ReturnType<typeof fixtureBundle>) => {
+      const found = bundle.categories['hardware-wallets'];
+      if (found === undefined) throw new Error('no category');
+      return found;
+    };
+    const cases = [
+      tamper((b) => {
+        const product = category(b).products['hardware-wallets/hardware-a'];
+        if (product) product.overall_default = 83;
+      }),
+      tamper((b) => {
+        category(b).frontier['cost'] = 61;
+      }),
+      tamper((b) => {
+        const product = category(b).products['hardware-wallets/hardware-a'];
+        if (product) product.scores['security'] = 93;
+      }),
+      tamper((b) => {
+        b.checksums['categories/hardware-wallets.yaml'] = `sha256:${'0'.repeat(64)}`;
+      }),
+      tamper((b) => {
+        delete b.checksums['categories/hardware-wallets.yaml'];
+      }),
+    ];
+    for (const result of cases) {
+      expect(result.status).toBe(1);
+      expect(result.stdout).toContain('FAIL');
+      expect(result.stderr).toContain('MISMATCH');
+    }
+  });
+});

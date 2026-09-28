@@ -1,0 +1,102 @@
+name: release
+
+# A release is a tag created by a committee member (architecture §6.2): ratings-<YYYY-MM-DD> or
+# method-v<semver>. Merging to main never publishes. See docs/releasing.md.
+on:
+  push:
+    tags:
+      - 'ratings-*'
+      - 'method-v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # minisign 0.12, pinned by digest; used to prove every release verifies with the real binary.
+  MINISIGN_IMAGE: jedisct1/minisign@sha256:ee60186c5d05e342e66cbc81133aa744d026752d909d8ea021a15c4d16b1193b
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Holds MINISIGN_SECRET_KEY, MINISIGN_PASSWORD and WTC_WEBHOOK_SECRET; protect it with
+    # required reviewers and a tag rule (docs/releasing.md).
+    environment: release
+    permissions:
+      contents: write # create the GitHub release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history and tags: the release's changes are those added since the previous tag.
+          fetch-depth: 0
+          persist-credentials: false
+      # pnpm 11.5.2 comes from `packageManager` in package.json.
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+      - run: pnpm install --frozen-lockfile
+
+      - name: Check
+        run: pnpm check
+        env:
+          MINISIGN_INTEROP: required
+
+      - name: Validate
+        run: pnpm validate
+
+      - name: Score
+        run: |
+          mkdir -p dist
+          pnpm score --out dist/scores.json
+
+      - name: Bundle
+        run: pnpm bundle --out dist --tag "$GITHUB_REF_NAME"
+
+      - name: Recompute the bundle in Python
+        run: python3 tools/py-check/check.py --root . dist/bundle.json
+
+      - name: Sign
+        run: pnpm sign --tag "$GITHUB_REF_NAME" dist/bundle.json dist/SHA256SUMS
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+          MINISIGN_PASSWORD: ${{ secrets.MINISIGN_PASSWORD }}
+
+      - name: Verify with our verifier and with the real minisign
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS)
+          pnpm verify --public-key keys/minisign.pub dist/bundle.json dist/SHA256SUMS
+          for file in dist/bundle.json dist/SHA256SUMS; do
+            docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/data" -w /data "$MINISIGN_IMAGE" \
+              -V -p keys/minisign.pub -m "$file"
+          done
+
+      - name: Create the GitHub release
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes "Signed reference release. Verify: minisign -V -p minisign.pub -m bundle.json (public key: keys/minisign.pub and /transparency)." \
+            dist/bundle.json dist/bundle.json.minisig dist/SHA256SUMS dist/SHA256SUMS.minisig dist/scores.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+      - name: Notify the platform
+        run: |
+          if [ -z "$WTC_WEBHOOK_URL" ]; then
+            echo "::notice::WTC_WEBHOOK_URL is not set: no webhook sent"
+            exit 0
+          fi
+          node tools/release/src/cli.ts webhook --url "$WTC_WEBHOOK_URL" --tag "$GITHUB_REF_NAME" \
+            --bundle-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/bundle.json" \
+            --bundle dist/bundle.json
+        env:
+          WTC_WEBHOOK_URL: ${{ vars.WTC_WEBHOOK_URL }}
+          WTC_WEBHOOK_SECRET: ${{ secrets.WTC_WEBHOOK_SECRET }}

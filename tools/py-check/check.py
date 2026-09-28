@@ -2,10 +2,12 @@
 """Independent re-implementation of @whatthechain/scoring (standard library only).
 
 Reads golden JSON files, recomputes normalised weights, overall, overall confidence, frontier and
-ranking from their inputs with integer math only, and fails loudly on any mismatch.
-Usage: check.py <golden file or directory>...
+ranking from their inputs with integer math only, and fails loudly on any mismatch. Given a release
+bundle.json, it recomputes each category's frontier, overall and overall confidence under the
+default weights, and the sha256 of every input file below --root (default: the current directory).
+Usage: check.py [--root DIR] <golden file or directory | bundle.json>...
 """
-import json, pathlib, sys
+import hashlib, json, pathlib, sys
 
 LEVELS = ["high", "medium", "low", "estimate"]  # strongest first
 
@@ -32,7 +34,7 @@ def overall(p, w, rules):  # round half even of sum(w*s)/sum(w); a null is skipp
 
 
 def check(path):
-    g = json.loads(path.read_text(encoding="utf-8"))
+    g = json.loads(path.read_text(encoding="utf-8"))  # a golden file
     live = [p for p in g["products"] if not p.get("retired")]
     front = {c: max((p["scores"][c] for p in live if p["scores"].get(c) is not None), default=None)
              for c in g["rules"]["criteria"]}
@@ -57,11 +59,39 @@ def check(path):
     return errors
 
 
-files = [f for a in sys.argv[1:] for f in (sorted(pathlib.Path(a).rglob("*.json")) if pathlib.Path(a).is_dir() else [pathlib.Path(a)])]
+CONTENT = ["categories", "changes", "glossary", "incidents", "matrix", "method", "products", "sources", "wording"]
+
+
+def check_bundle(b, root):
+    errors = []
+    for cid, cat in b["categories"].items():
+        w = cat["default_weights"]
+        rules = {**b["rules"], "criteria": list(w)}
+        live = [p for p in cat["products"].values() if not p.get("retired")]
+        front = {c: max((p["scores"][c] for p in live if p["scores"].get(c) is not None), default=None) for c in w}
+        errors += [] if front == cat["frontier"] else [f"{cid}.frontier: {front} != {cat['frontier']}"]
+        for pid, p in cat["products"].items():
+            o, _, conf, _ = overall(p, w, rules)
+            if (o, conf) != (p["overall_default"], p.get("overall_confidence")):
+                errors.append(f"{pid}: overall {o} ({conf}) != {p['overall_default']} ({p.get('overall_confidence')})")
+    files = sorted(f.relative_to(root).as_posix() for d in CONTENT for f in (root / d).rglob("*")
+                   if f.is_file() and f.name != "README.md" and not any(x.startswith(".") for x in f.relative_to(root).parts))
+    errors += [] if files == sorted(b["checksums"]) else [f"checksums list {sorted(b['checksums'])}, inputs are {files}"]
+    for f, digest in b["checksums"].items():
+        actual = "sha256:" + hashlib.sha256((root / f).read_bytes()).hexdigest() if (root / f).is_file() else "missing"
+        errors += [] if actual == digest else [f"{f}: {actual} != {digest}"]
+    return errors
+
+
+args = sys.argv[1:]
+root = pathlib.Path(args.pop(args.index("--root") + 1) if "--root" in args else ".")
+args = [a for a in args if a != "--root"]
+files = [f for a in args for f in (sorted(pathlib.Path(a).rglob("*.json")) if pathlib.Path(a).is_dir() else [pathlib.Path(a)])]
 failed = False
 for f in files:
-    errs = check(f)
+    doc = json.loads(f.read_text(encoding="utf-8"))
+    errs = check_bundle(doc, root) if "checksums" in doc else check(f)
     failed |= bool(errs)
     print(("FAIL " if errs else "ok   ") + str(f), *("  " + e for e in errs), sep="\n" if errs else "")
 if not files or failed:
-    sys.exit("py-check: " + ("no golden files found" if not files else "MISMATCH against the golden files"))
+    sys.exit("py-check: " + ("no files to check" if not files else "MISMATCH against the golden files or bundle"))

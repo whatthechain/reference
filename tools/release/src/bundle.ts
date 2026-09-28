@@ -1,0 +1,194 @@
+// Builds the release bundle (architecture Appendix A): dist/bundle.json and dist/SHA256SUMS.
+//
+// Reproducible: generated_at is the commit time of the tagged commit (or SOURCE_DATE_EPOCH /
+// --generated-at), keys are in a fixed order and nothing depends on the clock, the locale or the
+// file system order. Two runs on the same commit write byte-identical files.
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseBundle, RELEASE_TAG, type Bundle } from '@whatthechain/scoring/schemas';
+import { compareText, loadValidTree, type Content } from './content.ts';
+import { commitOf, git, isRepositoryRoot } from './git.ts';
+import { scoreContent, serialise } from './score.ts';
+
+/** The data licence of a release until the open-data licence is decided (concept Q5). */
+export const LICENCE_TODO = 'TODO';
+
+const RELEASE_TAG_PATTERNS = ['ratings-*', 'method-v*'];
+
+export const sha256Hex = (data: Uint8Array | string) =>
+  createHash('sha256').update(data).digest('hex');
+
+export interface BundleOptions {
+  readonly root: string;
+  /** The release tag; defaults to $GITHUB_REF_NAME on a tag build, then a release tag at HEAD. */
+  readonly tag?: string;
+  /** UTC timestamp; defaults to $SOURCE_DATE_EPOCH, then the commit time of HEAD. */
+  readonly generatedAt?: string;
+  /** The previous release; defaults to the nearest earlier ratings-* or method-v* tag. */
+  readonly since?: string;
+  readonly env?: NodeJS.ProcessEnv;
+}
+
+export class BundleError extends Error {
+  override readonly name = 'BundleError';
+}
+
+function resolveTag(options: BundleOptions): string {
+  const env = options.env ?? process.env;
+  let tag = options.tag;
+  if (tag === undefined && env['GITHUB_REF_TYPE'] === 'tag') tag = env['GITHUB_REF_NAME'];
+  if (tag === undefined) {
+    const atHead = (git(options.root, 'tag', '--points-at', 'HEAD') ?? '')
+      .split('\n')
+      .filter((name) => RELEASE_TAG.test(name));
+    if (atHead.length === 1) tag = atHead[0];
+    else if (atHead.length > 1) {
+      throw new BundleError(`several release tags at HEAD (${atHead.join(', ')}): pass --tag`);
+    }
+  }
+  if (tag === undefined) throw new BundleError('no release tag at HEAD: pass --tag <tag>');
+  if (!RELEASE_TAG.test(tag)) {
+    throw new BundleError(
+      `${JSON.stringify(tag)} is not a release tag (<kind>-<YYYY-MM-DD> or method-v<semver>)`,
+    );
+  }
+  const tagged = commitOf(options.root, `refs/tags/${tag}`);
+  if (tagged !== null && tagged !== commitOf(options.root, 'HEAD')) {
+    throw new BundleError(`tag ${tag} does not point at HEAD: check out the tagged commit`);
+  }
+  return tag;
+}
+
+const toTimestamp = (seconds: number) =>
+  new Date(seconds * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+
+function resolveGeneratedAt(options: BundleOptions): string {
+  const env = options.env ?? process.env;
+  if (options.generatedAt !== undefined) {
+    const seconds = Date.parse(options.generatedAt);
+    if (!/Z$/.test(options.generatedAt) || Number.isNaN(seconds)) {
+      throw new BundleError(
+        `--generated-at must be a UTC timestamp (…T…Z), not ${options.generatedAt}`,
+      );
+    }
+    return toTimestamp(Math.floor(seconds / 1000));
+  }
+  const epoch = env['SOURCE_DATE_EPOCH'];
+  if (epoch !== undefined && epoch !== '') {
+    if (!/^\d+$/.test(epoch)) throw new BundleError('SOURCE_DATE_EPOCH must be an integer');
+    return toTimestamp(Number(epoch));
+  }
+  const committed = git(options.root, 'log', '-1', '--format=%ct', 'HEAD');
+  if (committed === null || !/^\d+$/.test(committed)) {
+    throw new BundleError(
+      'no git commit to date the bundle: pass --generated-at or SOURCE_DATE_EPOCH',
+    );
+  }
+  return toTimestamp(Number(committed));
+}
+
+/**
+ * The change files of this release: those added since the previous release tag. Without git
+ * history (a fixture tree or an export) or without an earlier tag, every change file counts.
+ */
+function releaseChangeFiles(content: Content, tag: string, since: string | undefined): Set<string> {
+  const all = new Set(content.changes.map((entry) => entry.file));
+  if (!isRepositoryRoot(content.root)) {
+    if (since !== undefined) throw new BundleError('--since needs the root of a git work tree');
+    return all;
+  }
+  const match = RELEASE_TAG_PATTERNS.flatMap((pattern) => ['--match', pattern]);
+  const previous =
+    since ??
+    git(content.root, 'describe', '--tags', '--abbrev=0', ...match, '--exclude', tag, 'HEAD');
+  if (previous === null) return all;
+  if (commitOf(content.root, previous) === null) throw new BundleError(`unknown ref ${previous}`);
+  const added = git(
+    content.root,
+    'diff',
+    '--name-only',
+    '--diff-filter=A',
+    previous,
+    'HEAD',
+    '--',
+    'changes',
+  );
+  if (added === null) throw new BundleError(`git diff against ${previous} failed`);
+  const files = new Set(added.split('\n').filter((line) => line !== ''));
+  return new Set([...all].filter((file) => files.has(file)));
+}
+
+/** The bundle object for a valid tree. */
+export function buildBundle(options: BundleOptions): Bundle {
+  const content = loadValidTree(options.root);
+  const tag = resolveTag(options);
+  const scores = scoreContent(content);
+  if (tag.startsWith('method-v') && tag !== `method-v${scores.method_version}`) {
+    throw new BundleError(
+      `tag ${tag} does not match the active method version ${scores.method_version}`,
+    );
+  }
+  const changeFiles = releaseChangeFiles(content, tag, options.since);
+  const changes = content.changes
+    .filter((entry) => changeFiles.has(entry.file))
+    .sort((a, b) => compareText(a.file, b.file))
+    .flatMap((entry) => entry.data.map((change) => ({ ...change, sources: [...change.sources] })));
+
+  const categories: Bundle['categories'] = {};
+  for (const [id, category] of Object.entries(scores.categories)) {
+    const products: Bundle['categories'][string]['products'] = {};
+    for (const [productId, product] of Object.entries(category.products)) {
+      products[productId] = {
+        scores: product.scores,
+        overall_default: product.overall_default,
+        confidence: product.confidence,
+        overall_confidence: product.overall_confidence,
+        retired: product.retired,
+      };
+    }
+    categories[id] = {
+      default_weights: category.default_weights,
+      frontier: category.frontier,
+      products,
+    };
+  }
+
+  const checksums: Record<string, string> = {};
+  for (const file of content.files) {
+    checksums[file] = `sha256:${sha256Hex(readFileSync(join(content.root, file)))}`;
+  }
+
+  const bundle = {
+    tag,
+    method_version: scores.method_version,
+    scoring_version: scores.scoring_version,
+    generated_at: resolveGeneratedAt(options),
+    licence: LICENCE_TODO,
+    rules: scores.rules,
+    categories,
+    changes,
+    checksums,
+  };
+  parseBundle(bundle, 'bundle.json');
+  return bundle;
+}
+
+export interface BundleFiles {
+  readonly bundle: string;
+  readonly sums: string;
+}
+
+/** bundle.json and SHA256SUMS (`sha256sum -c` format) as text. */
+export function renderBundle(bundle: Bundle): BundleFiles {
+  const text = serialise(bundle);
+  return { bundle: text, sums: `${sha256Hex(text)}  bundle.json\n` };
+}
+
+export function writeBundle(options: BundleOptions & { readonly outDir: string }): BundleFiles {
+  const files = renderBundle(buildBundle(options));
+  mkdirSync(options.outDir, { recursive: true });
+  writeFileSync(join(options.outDir, 'bundle.json'), files.bundle);
+  writeFileSync(join(options.outDir, 'SHA256SUMS'), files.sums);
+  return files;
+}
