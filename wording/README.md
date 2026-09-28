@@ -17,16 +17,16 @@ per jurisdiction before launch and after each change.
 ## Format
 
 ```yaml
-locale: en                # must match the file name
+locale: en # must match the file name
 rules:
-  - id: recommend         # kebab-case; the same concept keeps the same id in every language
-    terms:                # prohibited terms and phrases (at least one)
+  - id: recommend # kebab-case; the same concept keeps the same id in every language
+    terms: # prohibited terms and phrases (at least one)
       - recommend*
-    except:               # optional: phrases that contain a term but are allowed as a whole
+    except: # optional: phrases that contain a term but are allowed as a whole
       - FATF recommendation*
-    permitted:            # suggested alternatives, shown to editors and in lint messages
+    permitted: # suggested alternatives, shown to editors and in lint messages
       - ranks under this weighting
-    note: >-              # optional: why, and what is deliberately not flagged
+    note: >- # optional: why, and what is deliberately not flagged
       ...
 ```
 
@@ -34,15 +34,15 @@ rules:
 
 Matching runs on normalised text, so a term is written once and covers the variants:
 
-| Written in the term | Matches in the text |
-| --- | --- |
-| any letter case | any letter case |
-| accents and umlauts | with or without them; German `ä ö ü ß` also as `ae oe ue ss` |
-| an apostrophe (`don't`, `editor's`) | with, without, or with a typographic apostrophe |
-| a space or hyphen between words | a space, any hyphen or dash, a line break, or nothing (`Kauf-Signal` covers "Kaufsignal") |
-| `word*` | the word with any ending (`recommend*` covers "recommended", "recommendations") |
-| `*word` | the word at the end of a compound (`*empfehl*` covers "Kaufempfehlung") |
-| no `*` | whole words only (`riskless` does not match inside a longer word) |
+| Written in the term                 | Matches in the text                                                                       |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| any letter case                     | any letter case                                                                           |
+| accents and umlauts                 | with or without them; German `ä ö ü ß` also as `ae oe ue ss`                              |
+| an apostrophe (`don't`, `editor's`) | with, without, or with a typographic apostrophe                                           |
+| a space or hyphen between words     | a space, any hyphen or dash, a line break, or nothing (`Kauf-Signal` covers "Kaufsignal") |
+| `word*`                             | the word with any ending (`recommend*` covers "recommended", "recommendations")           |
+| `*word`                             | the word at the end of a compound (`*empfehl*` covers "Kaufempfehlung")                   |
+| no `*`                              | whole words only (`riskless` does not match inside a longer word)                         |
 
 Words are sequences of letters and digits. A hit is reported with its rule id, its position in the
 original text and the permitted alternatives.

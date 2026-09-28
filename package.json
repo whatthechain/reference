@@ -1,0 +1,24 @@
+{
+  "name": "whatthechain-reference",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "pnpm -r test",
+    "schemas": "pnpm --filter @whatthechain/scoring schemas",
+    "schemas:check": "pnpm --filter @whatthechain/scoring schemas:check",
+    "golden": "pnpm --filter @whatthechain/golden golden",
+    "golden:check": "pnpm --filter @whatthechain/golden golden:check",
+    "py-check": "python3 tools/py-check/check.py golden",
+    "check": "pnpm format:check && pnpm typecheck && pnpm test && pnpm schemas:check && pnpm golden:check && pnpm py-check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.9.9"
+  }
+}
