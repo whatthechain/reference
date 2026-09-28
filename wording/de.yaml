@@ -1,0 +1,181 @@
+# WhatTheChain Wording-Liste: Deutsch.
+#
+# LEGAL_REVIEW(wording-de): counsel reviews every rule, term and exception before launch and after
+# each change (BaFin practice on Anlageberatung, § 1 Abs. 1a Nr. 1a KWG, § 64 WpHG). Until then
+# this list is a defensible engineering draft, not legal advice.
+#
+# Sources (binding): concept paper §15, architecture Appendix C and the homepage design prompt's
+# "Wording guide" table (see en.yaml). This list carries the same rule ids as en.yaml, written as a
+# careful German editor would, with the inflections and compounds German needs.
+#
+# Format: see README.md. Case, umlauts (ä = ae = a, ö = oe = o, ü = ue = u, ß = ss), apostrophes
+# and hyphens do not matter; a space or hyphen inside a term matches a space, a hyphen or nothing
+# (so "Kauf-Signal" covers Kaufsignal, Kauf-Signal and Kauf Signal); `*` at the end of a word
+# allows any ending, `*` at the start allows any compound head ("*empfehl*" covers
+# Kaufempfehlung, Anlageempfehlungen, Weiterempfehlung).
+# The platform generates packages/wording/src/lists/de.ts from this file (`pnpm wording:sync`).
+
+locale: de
+rules:
+  - id: recommend
+    terms:
+      - "*empfehl*"
+      - "*empfiehl*"
+      - "*empfohl*"
+      - "*empfahl*"
+      - unser Tipp
+      - Top-Tipp*
+      - unser Favorit*
+      - wir raten Ihnen
+      - wir raten dir
+      - raten wir Ihnen
+    except:
+      # Eigennamen von Rechtsakten und Standards, als Tatsache in Regulierungsinhalten berichtet.
+      - Empfehlung* der Kommission
+      - Empfehlung* des Rates
+      - FATF-Empfehlung*
+      - Empfehlung* der FATF
+    permitted:
+      - rangiert unter dieser Gewichtung
+      - bewertet nach
+      - gemäß der veröffentlichten Methodik
+    note: >-
+      Jede Form von „empfehlen“ ist ausgeschlossen, auch in Komposita (Kaufempfehlung,
+      Anlageempfehlung) und verneint („wir empfehlen nicht“). Beschreiben, was die Methodik misst.
+
+  - id: best-choice
+    terms:
+      - beste Wahl
+      - besten Wahl
+      - bessere Wahl
+      - besseren Wahl
+      - das Beste für Sie
+      - das Beste für dich
+      - am besten für Sie
+      - am besten für dich
+      - Testsieger*
+      - beste Wallet*
+      - besten Wallet*
+      - Top-Wallet*
+    permitted:
+      - Ranking nach Ihrer Gewichtung
+      - am höchsten bewertet unter der Standardgewichtung
+    note: >-
+      „beste“ allein ist nicht markiert („bestenfalls“, „nach bestem Wissen“); nur die
+      Auswahlbehauptung ist es. Eine Rangfolge gilt immer „unter dieser Gewichtung“.
+
+  - id: suitable-for-you
+    terms:
+      - für Sie geeignet*
+      - für dich geeignet*
+      - geeignet für Sie
+      - geeignet für dich
+      - das Richtige für Sie
+      - das Richtige für dich
+      - für Sie das Richtige
+      - für dich das Richtige
+      - passt zu Ihnen
+      - passt zu dir
+      - ideal für Sie
+      - ideal für dich
+      - perfekt für Sie
+      - perfekt für dich
+      - optimal für Sie
+      - optimal für dich
+    permitted:
+      - misst
+      - zeigt
+      - Eigenschaft
+    note: >-
+      Geeignetheit für eine Person ist der Kern der Anlageberatung. Weil Groß- und Kleinschreibung
+      nicht zählt, trifft „für sie geeignet“ auch die dritte Person Plural; das ist gewollt.
+
+  - id: you-should
+    terms:
+      - Sie sollten
+      - du solltest
+      - ihr solltet
+    permitted:
+      - gemäß der veröffentlichten Methodik
+      - die Methodik zeigt
+    note: >-
+      Die Umstellung „Sollten Sie Fragen haben“ ist ein Konditionalsatz und bleibt erlaubt, ebenso
+      „sollten“ allein. Markiert ist nur die Handlungsanweisung an den Leser.
+
+  - id: buy-now
+    terms:
+      - jetzt kaufen
+      - jetzt verkaufen
+      - jetzt investieren
+      - jetzt einsteigen
+      - jetzt zuschlagen
+      - kaufen Sie jetzt
+      - investieren Sie jetzt
+      - kauf jetzt
+      - verpassen Sie nicht
+      - Chance nicht verpassen
+      - bevor es zu spät ist
+    permitted:
+      - gemäß der veröffentlichten Methodik
+    note: >-
+      Aufforderungen zur Transaktion. „nicht verpassen“ allein ist nicht markiert, damit ein
+      Steuerleitfaden „die Abgabefrist nicht verpassen“ sagen kann.
+
+  - id: price-target
+    terms:
+      - Kurs-Ziel*
+      - Preis-Ziel*
+      - Kurs-Prognose*
+      - Preis-Prognose*
+      - Kauf-Signal*
+      - Verkaufs-Signal*
+      - Handels-Signal*
+      - to the moon
+    permitted:
+      - Daten
+      - Quelle
+      - These und Gegenthese
+    note: >-
+      „Prognose“ und „Signal“ allein sind nicht markiert (Konjunkturprognose der Bundesbank,
+      „keine Kurssignale“). Die Terme stehen ohne führendes `*`, damit „Diskursziel“ nicht trifft.
+
+  - id: independent-advice
+    terms:
+      - unabhängig* *beratung*
+      - unabhängig* *berater*
+      - neutral* *beratung*
+      - objektiv* *beratung*
+    permitted:
+      - unabhängige Bewertung
+      - unabhängiges Rating
+    note: >-
+      Die Plattform bewertet, sie berät nicht. „Anlageberatung“ allein ist nicht markiert: der
+      Pflichthinweis „keine Anlage-, Rechts- oder Steuerberatung“ und Regulierungsinhalte über
+      Anlageberatung brauchen das Wort. Markiert ist der Anspruch, (unabhängig) zu beraten.
+
+  - id: guaranteed-returns
+    terms:
+      - garantiert* Rendite*
+      - garantiert* Gewinn*
+      - garantiert* Ertr*
+      - garantiert steigen*
+      - sichere Rendite*
+      - sicherer Gewinn*
+      - sichere Gewinne
+      - risikolos*
+      - risikofrei*
+      - todsicher*
+      - kann nichts schiefgehen
+      - kann nicht schiefgehen
+      - Verlust ausgeschlossen
+    except:
+      # Der risikolose Zins ist ein volkswirtschaftlicher Fachbegriff.
+      - risikolos* Zins*
+      - risikofrei* Zins*
+    permitted:
+      - zeigt
+      - gemäß der veröffentlichten Methodik
+      - Daten
+    note: >-
+      Ertragsversprechen. „garantiert“ allein ist nicht markiert („Einlagen sind bis 100.000 Euro
+      gesetzlich garantiert“).

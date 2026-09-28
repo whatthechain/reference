@@ -1,0 +1,184 @@
+# WhatTheChain wording list: English.
+#
+# LEGAL_REVIEW(wording-en): counsel reviews every rule, term and exception before launch and after
+# each change. Until then this list is a defensible engineering draft, not legal advice.
+#
+# Sources (binding):
+#   - Concept paper §15 "Guidance Without Advice" (the wording guide: prohibited "recommend",
+#     "best choice", "suitable for you", "you should", "buy now", "price target",
+#     "independent advice"; permitted "ranks under this weighting", "measures", "shows",
+#     "property", "according to the published methodology", "independent rating").
+#   - Architecture, Appendix C "The Wording Guide at Five Gates".
+#   - Homepage design prompt, "Wording guide" table (adds "our pick", "best for you",
+#     "top wallets", "right for you", "don't miss", "forecast", "signal", "ranking by your
+#     weighting", "highest rated under the default weighting").
+# Further entries are natural equivalents of those terms. Each one is scoped to the advice or
+# promise reading, so that factual copy ("the risk-free rate", "deposits are guaranteed up to
+# EUR 100,000", "an inflation forecast", "no price signals") stays clean.
+#
+# Format: see README.md. Term syntax in short: case, accents, apostrophes and hyphens do not matter;
+# a space or hyphen inside a term matches a space, a hyphen or nothing; `*` at the end of a word
+# allows any ending (inflections), `*` at the start allows any beginning (compounds).
+# The platform generates packages/wording/src/lists/en.ts from this file (`pnpm wording:sync`).
+
+locale: en
+rules:
+  - id: recommend
+    terms:
+      - recommend*
+      # Whole words: "our pickaxe" (mining) must stay clean.
+      - our pick
+      - our picks
+      - top pick
+      - top picks
+      - editor's pick
+      - editor's picks
+      - editor's choice
+      - we advise
+      - our advice
+    except:
+      # Proper names of regulatory instruments, reported as facts in regulation content.
+      - FATF recommendation*
+      - Commission recommendation*
+      - Council recommendation*
+    permitted:
+      - ranks under this weighting
+      - rated by
+      - according to the published methodology
+    note: >-
+      Any form of "recommend" is out, including "we do not recommend" and "recommendation
+      engine": a negated recommendation still steers the reader, and product copy never needs
+      the word. Rephrase with what the methodology measures.
+
+  - id: best-choice
+    terms:
+      - best choice*
+      - better choice*
+      - best pick
+      - best picks
+      - best for you
+      - best option for you
+      - best investment*
+      - best wallet*
+      - best coins
+      - best crypto
+      - best cryptos
+      - best cryptocurrenc*
+      - top wallet*
+    permitted:
+      - ranking by your weighting
+      - highest rated under the default weighting
+    note: >-
+      "best" alone is not flagged ("best practice", "at best"); only the selection claims are.
+      A ranking is always "under this weighting".
+
+  - id: suitable-for-you
+    terms:
+      - suitable for you
+      - suitable for your
+      - suits you
+      - right for you
+      - right choice for you
+      - ideal for you
+      - perfect for you
+      - best suited to you
+    permitted:
+      - measures
+      - shows
+      - property
+    note: >-
+      Suitability for a person is the core of investment advice (ESMA four-criteria test). Describe
+      properties of the product instead.
+
+  - id: you-should
+    terms:
+      - you should*
+      - you ought to
+      - you had better
+      - you'd better
+    permitted:
+      - according to the published methodology
+      - the methodology shows
+    note: >-
+      "should" alone is not flagged ("staff should sign in with a passkey", "the reader should be
+      able to check"). Only the second-person instruction is.
+
+  - id: buy-now
+    terms:
+      - buy now
+      - sell now
+      - invest now
+      - buy today
+      - buy the dip
+      - don't miss out
+      - do not miss out
+      - don't miss this
+      - before it's too late
+    permitted:
+      - according to the published methodology
+    note: >-
+      Calls to transact. "don't miss" alone is not flagged, so a tax guide can still say "don't miss
+      the filing deadline".
+
+  - id: price-target
+    terms:
+      - price target*
+      - price prediction*
+      - price forecast*
+      - buy signal*
+      - sell signal*
+      - trading signal*
+      - to the moon
+    permitted:
+      - data
+      - source
+      - thesis and counter-thesis
+    note: >-
+      "forecast" and "signal" alone are not flagged: macro content reports central-bank forecasts,
+      and the site says "no price signals".
+
+  - id: independent-advice
+    terms:
+      - independent advice
+      - independent financial advice
+      - independent investment advice
+      - unbiased advice
+      - impartial advice
+      - objective advice
+    permitted:
+      - independent rating
+    note: >-
+      The platform rates, it does not advise. The disclaimer "does not give investment, legal or tax
+      advice" and regulation content about "investment advice" stay clean; only the claim to give
+      advice is flagged.
+
+  - id: guaranteed-returns
+    terms:
+      - guaranteed return*
+      - guaranteed profit*
+      - guaranteed gain*
+      - guaranteed yield*
+      - guaranteed income
+      - guaranteed to rise
+      - guaranteed to go up
+      - risk-free
+      - riskless
+      - can't go wrong
+      - cannot go wrong
+      - can not go wrong
+      - can't lose money
+      - cannot lose money
+      - sure thing
+      - safe bet
+    except:
+      # The macro lens explains the risk-free rate as an economic term.
+      - risk-free rate*
+      - risk-free interest rate*
+      - riskless rate*
+    permitted:
+      - shows
+      - according to the published methodology
+      - data
+    note: >-
+      Promises about outcomes. "guaranteed" alone is not flagged ("deposits are guaranteed up to
+      EUR 100,000").
