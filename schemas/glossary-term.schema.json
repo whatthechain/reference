@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Glossary term",
+  "description": "One glossary registry entry (EN canonical).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "description": "Glossary term id, kebab-case English, never renamed."
+    },
+    "term": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "relations": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "related",
+              "broader",
+              "narrower",
+              "contrast"
+            ]
+          },
+          "term": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "Glossary term id, kebab-case English, never renamed."
+          }
+        },
+        "required": [
+          "type",
+          "term"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "confusions": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "Glossary term id, kebab-case English, never renamed."
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "term",
+          "explanation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "explainer": {
+      "type": "string",
+      "pattern": "^[a-z]+(?:_[a-z]+)*\\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    }
+  },
+  "required": [
+    "id",
+    "term",
+    "definition",
+    "category"
+  ],
+  "additionalProperties": false
+}

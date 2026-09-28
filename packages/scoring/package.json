@@ -1,0 +1,34 @@
+{
+  "name": "@whatthechain/scoring",
+  "version": "0.1.0",
+  "description": "Deterministic, integer-only scoring for WhatTheChain Ratings. Zero runtime dependencies.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schemas": "./src/schemas/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run --coverage",
+    "schemas": "node scripts/generate-json-schema.ts",
+    "schemas:check": "node scripts/generate-json-schema.ts --check"
+  },
+  "peerDependencies": {
+    "zod": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "fast-check": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "yaml": "2.9.1",
+    "zod": "catalog:"
+  }
+}

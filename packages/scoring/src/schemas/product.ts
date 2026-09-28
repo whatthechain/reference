@@ -1,0 +1,122 @@
+import { z } from 'zod';
+import {
+  categoryIdSchema,
+  checkUniqueIds,
+  confidenceSchema,
+  criterionIdSchema,
+  dateSchema,
+  evidenceIdSchema,
+  httpUrlSchema,
+  jurisdictionSchema,
+  kebabIdSchema,
+  PRODUCT_ID,
+  productIdSchema,
+  semverSchema,
+  sourceIdSchema,
+  textSchema,
+  uniqueList,
+} from './ids.ts';
+
+/** products/<category>/<name>/product.yaml */
+export const productSchema = z
+  .strictObject({
+    id: productIdSchema,
+    category: categoryIdSchema,
+    name: textSchema,
+    /** Retired products keep their history but leave frontiers and rankings. */
+    retired: z.boolean().default(false),
+    /** Jurisdictions (ISO 3166-1 alpha-2) where the product is available. */
+    availability: uniqueList(jurisdictionSchema).default([]),
+  })
+  .superRefine((product, ctx) => {
+    const category = PRODUCT_ID.exec(product.id)?.[1];
+    if (category !== undefined && category !== product.category) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `product id must start with its category "${product.category}/"`,
+        path: ['id'],
+      });
+    }
+  })
+  .meta({ title: 'Product', description: 'A rated product (products/<category>/<name>/).' });
+
+/** One sourced fact about a product. */
+export const evidenceItemSchema = z
+  .strictObject({
+    id: evidenceIdSchema,
+    statement: textSchema,
+    sources: uniqueList(sourceIdSchema).min(1, { error: 'must cite at least one source' }),
+    /** The day the sources were read. */
+    retrieved_on: dateSchema,
+    /** Optional deep link into the source (page, section, release note). */
+    url: httpUrlSchema.optional(),
+  })
+  .meta({ title: 'Evidence item', description: 'A sourced fact with its retrieval date.' });
+
+/** products/<category>/<name>/evidence.yaml */
+export const evidenceFileSchema = z
+  .strictObject({
+    product_id: productIdSchema,
+    items: z.array(evidenceItemSchema),
+  })
+  .superRefine((file, ctx) => checkUniqueIds(file.items, ctx, ['items']))
+  .meta({ title: 'Evidence', description: 'The evidence items of one product.' });
+
+const subScoresSchema = z.record(kebabIdSchema, z.int().min(0).nullable());
+const evidenceRefsSchema = uniqueList(evidenceIdSchema);
+
+/** A scored criterion: an integer score, a confidence label and the rationale behind it. */
+const ratedCriterionSchema = z.strictObject({
+  confidence: confidenceSchema,
+  score: z
+    .int({
+      error: (issue) =>
+        issue.input === null
+          ? 'must be set when confidence is set (both are null when not assessed)'
+          : 'must be an integer',
+    })
+    .min(0, { error: 'must be at least 0' })
+    .max(100, { error: 'must be at most 100' }),
+  rationale: textSchema,
+  evidence: evidenceRefsSchema.optional(),
+  sub_scores: subScoresSchema.optional(),
+});
+
+/** Not assessed: score and confidence are both `null` (shown as "not tested", never as 0). */
+const unratedCriterionSchema = z.strictObject({
+  confidence: z.null(),
+  score: z.null({ error: 'must be null when confidence is null' }),
+  rationale: textSchema.optional(),
+  evidence: evidenceRefsSchema.optional(),
+  sub_scores: subScoresSchema.optional(),
+});
+
+/** score null ⇔ confidence null, expressed as a union on `confidence` so JSON Schema carries it. */
+export const assessmentCriterionSchema = z.discriminatedUnion(
+  'confidence',
+  [ratedCriterionSchema, unratedCriterionSchema],
+  { error: 'confidence must be high, medium, low, estimate, or null when not assessed' },
+);
+
+/** products/<category>/<name>/assessment.yaml (architecture, Appendix A). */
+export const assessmentSchema = z
+  .strictObject({
+    product_id: productIdSchema,
+    method_version: semverSchema,
+    criteria: z
+      .record(criterionIdSchema, assessmentCriterionSchema)
+      .refine((criteria) => Object.keys(criteria).length > 0, {
+        error: 'must assess at least one criterion',
+      }),
+  })
+  .meta({
+    title: 'Assessment',
+    description:
+      'Criterion scores (integers 0..100 or null) with confidence, rationale and evidence ids.',
+  });
+
+export type Product = z.infer<typeof productSchema>;
+export type EvidenceItem = z.infer<typeof evidenceItemSchema>;
+export type EvidenceFile = z.infer<typeof evidenceFileSchema>;
+export type AssessmentCriterion = z.infer<typeof assessmentCriterionSchema>;
+export type Assessment = z.infer<typeof assessmentSchema>;

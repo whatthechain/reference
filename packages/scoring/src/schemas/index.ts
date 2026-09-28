@@ -1,0 +1,66 @@
+/**
+ * @whatthechain/scoring/schemas: Zod schemas for every reference file format, parsers with
+ * readable error paths, and adapters from parsed files to the scoring core's inputs.
+ *
+ * Inputs are plain data already decoded from YAML (YAML 1.2 core schema, so dates stay strings)
+ * or JSON. Every `parseX(input, source?)` applies defaults and throws a SchemaError listing each
+ * offending path, prefixed with `source` (for example the file name).
+ */
+import { bundleSchema } from './bundle.ts';
+import { parseWith } from './errors.ts';
+import {
+  glossaryTermSchema,
+  incidentSchema,
+  matrixCellSchema,
+  matrixSchema,
+  sourceSchema,
+} from './library.ts';
+import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
+import {
+  assessmentSchema,
+  evidenceFileSchema,
+  evidenceItemSchema,
+  productSchema,
+} from './product.ts';
+import { wordingListSchema } from './wording.ts';
+
+export * from './adapters.ts';
+export * from './bundle.ts';
+export * from './errors.ts';
+export * from './ids.ts';
+export * from './json-schema.ts';
+export * from './library.ts';
+export * from './method.ts';
+export * from './product.ts';
+export * from './wording.ts';
+
+export const parseMethodVersion = (input: unknown, source?: string) =>
+  parseWith(methodVersionSchema, input, source);
+export const parseCategory = (input: unknown, source?: string) =>
+  parseWith(categorySchema, input, source);
+export const parseCriterion = (input: unknown, source?: string) =>
+  parseWith(criterionSchema, input, source);
+export const parseWeights = (input: unknown, source?: string) =>
+  parseWith(weightsSchema, input, source);
+export const parseProduct = (input: unknown, source?: string) =>
+  parseWith(productSchema, input, source);
+export const parseEvidence = (input: unknown, source?: string) =>
+  parseWith(evidenceFileSchema, input, source);
+export const parseEvidenceItem = (input: unknown, source?: string) =>
+  parseWith(evidenceItemSchema, input, source);
+export const parseAssessment = (input: unknown, source?: string) =>
+  parseWith(assessmentSchema, input, source);
+export const parseGlossaryTerm = (input: unknown, source?: string) =>
+  parseWith(glossaryTermSchema, input, source);
+export const parseSource = (input: unknown, source?: string) =>
+  parseWith(sourceSchema, input, source);
+export const parseIncident = (input: unknown, source?: string) =>
+  parseWith(incidentSchema, input, source);
+export const parseMatrix = (input: unknown, source?: string) =>
+  parseWith(matrixSchema, input, source);
+export const parseMatrixCell = (input: unknown, source?: string) =>
+  parseWith(matrixCellSchema, input, source);
+export const parseWordingList = (input: unknown, source?: string) =>
+  parseWith(wordingListSchema, input, source);
+export const parseBundle = (input: unknown, source?: string) =>
+  parseWith(bundleSchema, input, source);

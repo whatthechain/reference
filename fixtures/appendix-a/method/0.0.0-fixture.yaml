@@ -1,0 +1,46 @@
+# Fixture method version for the fictional scorecard in concept paper Appendix A.
+# Test data only: never part of a release. The real method v1.0.0 draft arrives in P1-M2.
+version: 0.0.0-fixture
+rules:
+  rounding: half_even
+  tie_break: product_id_ascii
+  null_policy: ranked_with_gap
+  overall_confidence: lowest_weighted
+catalogues:
+  hardware-wallets:
+    criteria:
+      - id: security
+        name: Security
+        description: Secure element, open source, audits, track record, multisig support.
+      - id: control
+        name: Control and sovereignty
+        description: Key control, exportability, provider dependence.
+      - id: cost
+        name: Cost
+        description: Device or subscription price, in-app swap fees.
+      - id: regulatory
+        name: Regulatory status
+        description: Manufacturer jurisdiction, compliance of built-in services.
+      - id: privacy
+        name: Privacy and data
+        description: Telemetry, address handling, network connections.
+      - id: usability
+        name: Usability and support
+        description: Setup, error tolerance, recovery flow, documentation.
+      - id: recovery
+        name: Recovery options
+        description: Ways to restore access after loss of the device or the phone.
+      - id: compatibility
+        name: Compatibility
+        description: Supported assets and networks.
+    # Reproduces concept Appendix A exactly (82/85/79/64). The architecture's example weights
+    # (25/20/10/10/15/10/5/5) give 84/85/81/64 and are a recorded deviation (docs/spec/scoring.md §5).
+    default_weights:
+      security: 20
+      control: 15
+      cost: 10
+      regulatory: 10
+      privacy: 15
+      usability: 10
+      recovery: 5
+      compatibility: 15

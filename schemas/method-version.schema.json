@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Method version",
+  "description": "Scoring rules and the criteria catalogue per category of one method version.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "rounding": {
+          "type": "string",
+          "const": "half_even"
+        },
+        "tie_break": {
+          "type": "string",
+          "const": "product_id_ascii"
+        },
+        "null_policy": {
+          "type": "string",
+          "enum": [
+            "ranked_with_gap",
+            "not_fully_rated"
+          ]
+        },
+        "overall_confidence": {
+          "type": "string",
+          "const": "lowest_weighted"
+        }
+      },
+      "required": [
+        "rounding",
+        "tie_break",
+        "null_policy",
+        "overall_confidence"
+      ],
+      "additionalProperties": false
+    },
+    "catalogues": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+        "description": "Category id, kebab-case and plural."
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "criteria": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                  "description": "Criterion id, kebab-case."
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sub_criteria": {
+                  "type": "object",
+                  "properties": {
+                    "scale": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000000
+                    },
+                    "items": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "description": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "description"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "scale",
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "description"
+              ],
+              "additionalProperties": false,
+              "title": "Criterion",
+              "description": "One criterion of a category catalogue."
+            }
+          },
+          "default_weights": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+              "description": "Criterion id, kebab-case."
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "title": "Weights",
+            "description": "Criterion id to non-negative integer weight."
+          }
+        },
+        "required": [
+          "criteria",
+          "default_weights"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "rules",
+    "catalogues"
+  ],
+  "additionalProperties": false
+}

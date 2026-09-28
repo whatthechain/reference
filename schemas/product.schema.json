@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product",
+  "description": "A rated product (products/<category>/<name>/).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "description": "Category id, kebab-case and plural."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retired": {
+      "default": false,
+      "type": "boolean"
+    },
+    "availability": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "id",
+    "category",
+    "name"
+  ],
+  "additionalProperties": false
+}
