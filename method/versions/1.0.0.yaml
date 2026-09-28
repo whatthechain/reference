@@ -1,0 +1,340 @@
+# WhatTheChain Rating method, version 1.0.0.
+#
+# Status: draft, pending committee approval. Not published until the rating committee approves it
+# and a `method-v1.0.0` tag is signed.
+# LEGAL_REVIEW(method-v1): counsel reviews the criteria, their descriptions and the default weights
+# before the first release (advice boundary, concept §15; regulated territory in `regulatory`).
+#
+# Criteria: concept paper §8.1, Wallets column. Hardware and mobile wallets share one set of
+# criterion ids, so a reader learns one logic and reuses it; the descriptions name what differs.
+# Sub-criteria document how an assessor arrives at the criterion score (architecture §8.1). They are
+# never read by the scoring core; the published value is the integer criterion score 0..100.
+#
+# Default weights: 25/20/10/10/15/10/5/5, the architecture's example (Appendix A). The committee must
+# confirm them. The Appendix A fixtures use ADR-038's weights (20/15/10/10/15/10/5/15) instead,
+# because those reproduce the concept paper's illustrative overalls exactly; fixtures never enter a
+# release.
+version: 1.0.0
+rules:
+  rounding: half_even
+  tie_break: product_id_ascii
+  null_policy: ranked_with_gap
+  overall_confidence: lowest_weighted
+catalogues:
+  hardware-wallets:
+    criteria:
+      - id: security
+        name: Security
+        description: >-
+          How well the device protects private keys against extraction, tampering and faulty
+          firmware. Evidence: the key storage hardware (secure element or general-purpose chip),
+          whether firmware and companion software are open source and reproducibly built,
+          published independent audits, the documented incident and vulnerability history with the
+          maker's response, and multisig support.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: secure-element
+              name: Secure element
+              description: >-
+                Key storage in dedicated tamper-resistant hardware, and the published resistance
+                to physical and side-channel attacks.
+            - id: open-source
+              name: Open source
+              description: >-
+                Firmware and companion software whose source code is public and whose builds can be
+                reproduced from it.
+            - id: audits
+              name: Audits
+              description: Independent security audits, their scope, date and published findings.
+            - id: track-record
+              name: Track record
+              description: >-
+                Known incidents and vulnerabilities, their severity, and how quickly and openly the
+                maker fixed and disclosed them.
+            - id: multisig-support
+              name: Multisig support
+              description: Whether the device can take part in multisig setups with other devices.
+      - id: control
+        name: Control and sovereignty
+        description: >-
+          The degree to which the user, rather than the maker or a service, holds ultimate power over
+          the assets. Evidence: whether the user alone generates and holds the keys, whether keys
+          and backups can be exported in open standards to other wallets, and which functions depend
+          on the maker's servers, accounts or continued existence.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: key-control
+              name: Key control
+              description: Keys generated on and held by the device under the user's sole control.
+            - id: exportability
+              name: Exportability
+              description: >-
+                Backups in open standards (for example BIP-39 or SLIP-39) that restore in wallets
+                from other makers.
+            - id: provider-dependence
+              name: Provider dependence
+              description: >-
+                Functions that stop working without the maker's servers, account or company, and
+                whether the device can be used with independent software.
+      - id: cost
+        name: Cost
+        description: >-
+          What the device and its use cost the user. Evidence: the device price from the maker's
+          official shop at the time of assessment, any subscription for features, and fees or
+          spreads on swaps and purchases offered inside the companion app, as published by the maker
+          or measured by WhatTheChain.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: device-price
+              name: Device or subscription price
+              description: The device price and any recurring subscription needed for its features.
+            - id: in-app-fees
+              name: In-app swap fees
+              description: Fees and spreads on swaps and purchases inside the companion app.
+      - id: regulatory
+        name: Regulatory status
+        description: >-
+          The legal setting of the maker and of the services built into the product. Evidence: the
+          maker's jurisdiction and legal entity, and for built-in services (swaps, purchases,
+          staking) whether the provider holds the licence or registration it needs, for example an
+          entry in the ESMA MiCA register for the EU.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: manufacturer-jurisdiction
+              name: Manufacturer jurisdiction
+              description: Where the maker is established and which law governs its products.
+            - id: built-in-services-compliance
+              name: Compliance of built-in services
+              description: >-
+                Licence or registration of the providers behind built-in swaps, purchases and
+                staking, from official registers.
+      - id: privacy
+        name: Privacy and data
+        description: >-
+          How much the device and its companion software reveal about the user. Evidence: telemetry
+          and whether it is off by default or can be disabled, how addresses are handled (reuse,
+          which servers learn them), whether the user can connect to their own node, and which
+          network connections the software makes, from documentation, privacy policies and
+          WhatTheChain's own traffic tests.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: telemetry
+              name: Telemetry
+              description: Data sent to the maker or third parties, its default, and opt-out.
+            - id: address-handling
+              name: Address handling
+              description: >-
+                Fresh addresses per receipt, and which servers learn the user's addresses and
+                balances.
+            - id: network-connections
+              name: Network connections
+              description: >-
+                Connections the software makes, and support for the user's own node or Tor.
+      - id: usability
+        name: Usability and support
+        description: >-
+          How reliably a newcomer can set up and use the device without costly mistakes. Evidence:
+          WhatTheChain's own setup test, how the device prevents and explains errors (address
+          verification on the device screen, clear signing), how the recovery flow is guided, and
+          the quality and language coverage of documentation and support.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: setup
+              name: Setup
+              description: Steps and time to a verified backup and a first receipt.
+            - id: error-tolerance
+              name: Error tolerance
+              description: >-
+                How the device and app prevent and explain mistakes, including verification of
+                addresses and amounts on the device screen.
+            - id: recovery-flow
+              name: Recovery flow
+              description: How clearly the product guides the user through writing and checking a backup.
+            - id: documentation
+              name: Documentation and support
+              description: Quality, currency and language coverage of manuals and support channels.
+      - id: recovery
+        name: Recovery options
+        description: >-
+          The ways to restore access after the loss, theft or failure of the device. Evidence: the
+          supported backup schemes (seed phrase, passphrase, Shamir or multi-share backups, social
+          recovery), whether recovery works without the maker, and whether it was tested by
+          WhatTheChain.
+      - id: compatibility
+        name: Compatibility
+        description: >-
+          The assets, networks and software the device works with. Evidence: the supported
+          blockchains, networks and token standards, and the independent wallet software and
+          operating systems the device works with, from the maker's documentation and
+          WhatTheChain's tests.
+    default_weights:
+      security: 25
+      control: 20
+      cost: 10
+      regulatory: 10
+      privacy: 15
+      usability: 10
+      recovery: 5
+      compatibility: 5
+  mobile-wallets:
+    criteria:
+      - id: security
+        name: Security
+        description: >-
+          How well the app protects keys and funds on a general-purpose phone. Evidence: use of the
+          phone's hardware-backed key storage, whether the app is open source and reproducibly built,
+          published independent audits, the documented incident and vulnerability history with the
+          provider's response, and multisig support.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: secure-element
+              name: Secure element
+              description: >-
+                Use of the phone's secure enclave or hardware-backed keystore, and app-level
+                protection (PIN, biometrics, encryption at rest).
+            - id: open-source
+              name: Open source
+              description: App source code that is public and whose builds can be reproduced from it.
+            - id: audits
+              name: Audits
+              description: Independent security audits, their scope, date and published findings.
+            - id: track-record
+              name: Track record
+              description: >-
+                Known incidents and vulnerabilities, their severity, and how quickly and openly the
+                provider fixed and disclosed them.
+            - id: multisig-support
+              name: Multisig support
+              description: Whether the app can create or take part in multisig setups.
+      - id: control
+        name: Control and sovereignty
+        description: >-
+          The degree to which the user, rather than the provider or an authority, holds ultimate
+          power over the assets. Evidence: whether the app is non-custodial (the user holds the keys)
+          or custodial (the provider holds them and the user holds a claim), whether keys can be
+          exported in open standards, and whether the provider can freeze, block or delay
+          withdrawals.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: key-control
+              name: Key control
+              description: >-
+                Who holds the keys: the user alone, the user and the provider, or the provider.
+            - id: exportability
+              name: Exportability
+              description: >-
+                Backups and keys in open standards that restore in wallets from other providers.
+            - id: provider-dependence
+              name: Provider dependence
+              description: >-
+                Functions that stop working without the provider's servers or account, and the
+                provider's documented ability to freeze or block funds.
+      - id: cost
+        name: Cost
+        description: >-
+          What using the app costs the user. Evidence: subscription or premium prices, fees and
+          spreads on swaps and purchases inside the app, and network fee handling (whether the user
+          can set the fee), as published by the provider or measured by WhatTheChain.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: subscription-price
+              name: Subscription price
+              description: Recurring or one-off prices for the app and its features.
+            - id: in-app-fees
+              name: In-app swap fees
+              description: Fees and spreads on swaps and purchases inside the app.
+      - id: regulatory
+        name: Regulatory status
+        description: >-
+          The legal setting of the provider and of the services built into the app. Evidence: the
+          provider's jurisdiction and legal entity, whether a custodial provider holds the licence or
+          registration it needs (for the EU, an entry in the ESMA MiCA register), and the licence
+          status of the providers behind built-in swaps, purchases and staking.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: provider-jurisdiction
+              name: Provider jurisdiction
+              description: Where the provider is established and which law governs the app.
+            - id: built-in-services-compliance
+              name: Compliance of built-in services
+              description: >-
+                Licence or registration of the provider and of the providers behind built-in
+                services, from official registers.
+      - id: privacy
+        name: Privacy and data
+        description: >-
+          How much the app reveals about the user. Evidence: identity checks required to use the
+          app, telemetry and analytics and whether they can be disabled, how addresses are handled
+          (reuse, which servers learn them), whether the user can connect to their own node, and
+          which network connections the app makes, from documentation, privacy policies and
+          WhatTheChain's own traffic tests.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: telemetry
+              name: Telemetry
+              description: Data sent to the provider or third parties, its default, and opt-out.
+            - id: address-handling
+              name: Address handling
+              description: >-
+                Fresh addresses per receipt, and which servers learn the user's addresses and
+                balances.
+            - id: network-connections
+              name: Network connections
+              description: >-
+                Connections the app makes, and support for the user's own node or Tor.
+      - id: usability
+        name: Usability and support
+        description: >-
+          How reliably a newcomer can set up and use the app without costly mistakes. Evidence:
+          WhatTheChain's own setup test, how the app prevents and explains errors (address checks,
+          fee warnings), how the backup and recovery flow is guided, and the quality and language
+          coverage of documentation and support.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: setup
+              name: Setup
+              description: Steps and time to a verified backup and a first receipt.
+            - id: error-tolerance
+              name: Error tolerance
+              description: How the app prevents and explains mistakes before funds move.
+            - id: recovery-flow
+              name: Recovery flow
+              description: How clearly the app guides the user through creating and checking a backup.
+            - id: documentation
+              name: Documentation and support
+              description: Quality, currency and language coverage of help pages and support channels.
+      - id: recovery
+        name: Recovery options
+        description: >-
+          The ways to restore access after the loss, theft or failure of the phone, or the loss of
+          an account. Evidence: the supported backup schemes (seed phrase, passphrase, encrypted
+          cloud backup, social recovery, provider-assisted account recovery), whether recovery works
+          without the provider, and whether it was tested by WhatTheChain.
+      - id: compatibility
+        name: Compatibility
+        description: >-
+          The assets, networks and devices the app works with. Evidence: the supported blockchains,
+          networks and token standards, the supported phone operating systems and versions, and
+          whether the app works with hardware wallets, from the provider's documentation and
+          WhatTheChain's tests.
+    default_weights:
+      security: 25
+      control: 20
+      cost: 10
+      regulatory: 10
+      privacy: 15
+      usability: 10
+      recovery: 5
+      compatibility: 5
