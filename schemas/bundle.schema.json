@@ -274,6 +274,864 @@
         "additionalProperties": false
       }
     },
+    "library": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+            },
+            "rules": {
+              "type": "object",
+              "properties": {
+                "rounding": {
+                  "type": "string",
+                  "const": "half_even"
+                },
+                "tie_break": {
+                  "type": "string",
+                  "const": "product_id_ascii"
+                },
+                "null_policy": {
+                  "type": "string",
+                  "enum": [
+                    "ranked_with_gap",
+                    "not_fully_rated"
+                  ]
+                },
+                "overall_confidence": {
+                  "type": "string",
+                  "const": "lowest_weighted"
+                }
+              },
+              "required": [
+                "rounding",
+                "tie_break",
+                "null_policy",
+                "overall_confidence"
+              ],
+              "additionalProperties": false
+            },
+            "catalogues": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "description": "Category id, kebab-case and plural."
+              },
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "criteria": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                          "description": "Criterion id, kebab-case."
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "description": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sub_criteria": {
+                          "type": "object",
+                          "properties": {
+                            "scale": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 1000000
+                            },
+                            "items": {
+                              "minItems": 1,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "description"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "scale",
+                            "items"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "description"
+                      ],
+                      "additionalProperties": false,
+                      "title": "Criterion",
+                      "description": "One criterion of a category catalogue."
+                    }
+                  },
+                  "default_weights": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                      "description": "Criterion id, kebab-case."
+                    },
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "title": "Weights",
+                    "description": "Criterion id to non-negative integer weight."
+                  }
+                },
+                "required": [
+                  "criteria",
+                  "default_weights"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "version",
+            "rules",
+            "catalogues"
+          ],
+          "additionalProperties": false,
+          "title": "Method version",
+          "description": "Scoring rules and the criteria catalogue per category of one method version."
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "description": "Category id, kebab-case and plural."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "description"
+            ],
+            "additionalProperties": false,
+            "title": "Category",
+            "description": "A product category (categories/<id>.yaml)."
+          }
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
+              },
+              "category": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "description": "Category id, kebab-case and plural."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "retired": {
+                "default": false,
+                "type": "boolean"
+              },
+              "availability": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "category",
+              "name"
+            ],
+            "additionalProperties": false,
+            "title": "Product",
+            "description": "A rated product (products/<category>/<name>/)."
+          }
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
+              },
+              "method_version": {
+                "type": "string",
+                "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+              },
+              "criteria": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                  "description": "Criterion id, kebab-case."
+                },
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "confidence": {
+                          "type": "string",
+                          "enum": [
+                            "high",
+                            "medium",
+                            "low",
+                            "estimate"
+                          ]
+                        },
+                        "score": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "rationale": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "uniqueItems": true
+                        },
+                        "sub_scores": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "confidence",
+                        "score",
+                        "rationale"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "confidence": {
+                          "type": "null"
+                        },
+                        "score": {
+                          "type": "null"
+                        },
+                        "rationale": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          },
+                          "uniqueItems": true
+                        },
+                        "sub_scores": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "confidence",
+                        "score"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "product_id",
+              "method_version",
+              "criteria"
+            ],
+            "additionalProperties": false,
+            "title": "Assessment",
+            "description": "Criterion scores (integers 0..100 or null) with confidence, rationale and evidence ids."
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "statement": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sources": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                      },
+                      "uniqueItems": true
+                    },
+                    "retrieved_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "statement",
+                    "sources",
+                    "retrieved_on"
+                  ],
+                  "additionalProperties": false,
+                  "title": "Evidence item",
+                  "description": "A sourced fact with its retrieval date."
+                }
+              }
+            },
+            "required": [
+              "product_id",
+              "items"
+            ],
+            "additionalProperties": false,
+            "title": "Evidence",
+            "description": "The evidence items of one product."
+          }
+        },
+        "glossary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "description": "Glossary term id, kebab-case English, never renamed."
+              },
+              "term": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "category": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "relations": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "related",
+                        "broader",
+                        "narrower",
+                        "contrast"
+                      ]
+                    },
+                    "term": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                      "description": "Glossary term id, kebab-case English, never renamed."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "term"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "confusions": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "term": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                      "description": "Glossary term id, kebab-case English, never renamed."
+                    },
+                    "explanation": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "term",
+                    "explanation"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "explainer": {
+                "type": "string",
+                "pattern": "^[a-z]+(?:_[a-z]+)*\\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              }
+            },
+            "required": [
+              "id",
+              "term",
+              "definition",
+              "category"
+            ],
+            "additionalProperties": false,
+            "title": "Glossary term",
+            "description": "One glossary registry entry (EN canonical)."
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "dataset_code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "series": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+-[a-z0-9]+-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "uniqueItems": true
+              },
+              "licence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "redistributable": {
+                "type": "boolean"
+              },
+              "attribution": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cadence": {
+                "type": "string",
+                "enum": [
+                  "daily",
+                  "weekly",
+                  "monthly",
+                  "quarterly",
+                  "annually",
+                  "on_publication",
+                  "on_change",
+                  "one_off"
+                ]
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1
+              },
+              "adapter": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "publisher",
+              "title",
+              "url",
+              "licence",
+              "redistributable",
+              "attribution",
+              "cadence",
+              "owner"
+            ],
+            "additionalProperties": false,
+            "title": "Source",
+            "description": "A source register entry."
+          }
+        },
+        "matrices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "forms": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "properties": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "property": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sources": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                      },
+                      "uniqueItems": true
+                    },
+                    "as_of": {
+                      "default": null,
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "form",
+                    "property",
+                    "value"
+                  ],
+                  "additionalProperties": false,
+                  "title": "Matrix cell",
+                  "description": "A value with its sources and date, or null."
+                }
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "forms",
+              "properties",
+              "cells"
+            ],
+            "additionalProperties": false,
+            "title": "Matrix",
+            "description": "The \"Money in everyday life\" matrix."
+          }
+        },
+        "incidents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^inc-(\\d{4})-([a-z]{2})-[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "end_date": {
+                "default": null,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "jurisdictions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "uniqueItems": true
+              },
+              "kinds": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "freeze",
+                    "devaluation",
+                    "restriction",
+                    "abolition",
+                    "loss"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "affected": {
+                "type": "string",
+                "minLength": 1
+              },
+              "money_affected": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                },
+                "uniqueItems": true
+              },
+              "money_not_affected": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                },
+                "uniqueItems": true
+              },
+              "sources": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "date",
+              "jurisdictions",
+              "kinds",
+              "summary",
+              "affected",
+              "money_affected",
+              "sources"
+            ],
+            "additionalProperties": false,
+            "title": "Incident",
+            "description": "A sovereignty incidents database entry."
+          }
+        }
+      },
+      "required": [
+        "method",
+        "categories",
+        "products",
+        "assessments",
+        "evidence",
+        "glossary",
+        "sources",
+        "matrices",
+        "incidents"
+      ],
+      "additionalProperties": false,
+      "description": "The parsed reference files of the release, each list sorted by id."
+    },
     "checksums": {
       "type": "object",
       "propertyNames": {
@@ -293,6 +1151,7 @@
     "generated_at",
     "licence",
     "categories",
+    "library",
     "checksums"
   ],
   "additionalProperties": false

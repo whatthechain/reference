@@ -6,8 +6,13 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseBundle, RELEASE_TAG, type Bundle } from '@whatthechain/scoring/schemas';
-import { compareText, loadValidTree, type Content } from './content.ts';
+import {
+  parseBundle,
+  RELEASE_TAG,
+  type Bundle,
+  type BundleLibrary,
+} from '@whatthechain/scoring/schemas';
+import { compareText, loadValidTree, type Content, type Loaded } from './content.ts';
 import { commitOf, git, isRepositoryRoot } from './git.ts';
 import { scoreContent, serialise } from './score.ts';
 
@@ -119,6 +124,32 @@ function releaseChangeFiles(content: Content, tag: string, since: string | undef
   return new Set([...all].filter((file) => files.has(file)));
 }
 
+const sortedById = <T extends { id: string }>(map: ReadonlyMap<string, Loaded<T>>): T[] =>
+  [...map.values()].map((entry) => entry.data).sort((a, b) => compareText(a.id, b.id));
+
+/**
+ * The parsed files behind the numbers (contract: docs/spec/reference-import.md §2 of the platform):
+ * the active method version and the categories, scored products with their assessments and
+ * evidence, glossary, sources, matrices and incidents. Every list is sorted by id.
+ */
+function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibrary {
+  if (content.active === null) throw new BundleError('no method version to bundle');
+  const products = [...content.products.values()]
+    .filter((entry) => scored.has(entry.id))
+    .sort((a, b) => compareText(a.id, b.id));
+  return {
+    method: content.active.data,
+    categories: sortedById(content.categories),
+    products: products.map((entry) => entry.product.data),
+    assessments: products.flatMap((entry) => (entry.assessment ? [entry.assessment.data] : [])),
+    evidence: products.flatMap((entry) => (entry.evidence ? [entry.evidence.data] : [])),
+    glossary: sortedById(content.terms),
+    sources: sortedById(content.sources),
+    matrices: sortedById(content.matrices),
+    incidents: sortedById(content.incidents),
+  };
+}
+
 /** The bundle object for a valid tree. */
 export function buildBundle(options: BundleOptions): Bundle {
   const content = loadValidTree(options.root);
@@ -154,6 +185,9 @@ export function buildBundle(options: BundleOptions): Bundle {
     };
   }
 
+  const scored = new Set(Object.values(categories).flatMap((entry) => Object.keys(entry.products)));
+  const library = buildLibrary(content, scored);
+
   const checksums: Record<string, string> = {};
   for (const file of content.files) {
     checksums[file] = `sha256:${sha256Hex(readFileSync(join(content.root, file)))}`;
@@ -168,6 +202,7 @@ export function buildBundle(options: BundleOptions): Bundle {
     rules: scores.rules,
     categories,
     changes,
+    library,
     checksums,
   };
   parseBundle(bundle, 'bundle.json');

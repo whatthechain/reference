@@ -8,7 +8,16 @@ import { BundleError, buildBundle, renderBundle, writeBundle } from './bundle.ts
 import { REPO_ROOT } from './cli.ts';
 import { inputFiles, loadValidTree } from './content.ts';
 import { scoreContent, scoringVersion } from './score.ts';
-import { CHANGE, cleanTemps, FIXTURE, fixtureTree, put, tempDir } from './test-support.ts';
+import {
+  CHANGE,
+  cleanTemps,
+  EVIDENCE,
+  FIXTURE,
+  fixtureTree,
+  put,
+  TERM,
+  tempDir,
+} from './test-support.ts';
 
 afterAll(cleanTemps);
 
@@ -77,6 +86,7 @@ describe('bundle', () => {
       'rules',
       'categories',
       'changes',
+      'library',
       'checksums',
     ]);
     expect(bundle).toMatchObject({
@@ -94,6 +104,57 @@ describe('bundle', () => {
       overall_confidence: 'estimate',
       retired: false,
     });
+  });
+
+  it('carries the library: the parsed files behind the numbers, sorted by id', () => {
+    const { library, categories } = fixtureBundle();
+    expect(library.method.version).toBe('0.0.0-fixture');
+    expect(library.categories.map((category) => category.id)).toEqual(['hardware-wallets']);
+    const ids = Object.keys(categories['hardware-wallets']?.products ?? {});
+    expect(library.products.map((product) => product.id)).toEqual(ids);
+    expect(library.assessments.map((assessment) => assessment.product_id)).toEqual(ids);
+    expect(library.assessments[0]?.criteria['security']).toEqual({
+      score: 94,
+      confidence: 'high',
+      rationale: 'Fictional placeholder value from concept Appendix A.',
+      evidence: [],
+    });
+    expect(library.products.find((product) => product.id.endsWith('hardware-f'))?.retired).toBe(
+      true,
+    );
+    expect([library.evidence, library.glossary, library.sources]).toEqual([[], [], []]);
+    expect([library.matrices, library.incidents]).toEqual([[], []]);
+  });
+
+  it('leaves unassessed products out of the library, and keeps evidence and registers', () => {
+    const root = fixtureTree();
+    put(root, 'products/hardware-wallets/hardware-a/evidence.yaml', EVIDENCE);
+    put(
+      root,
+      'products/hardware-wallets/hardware-z/product.yaml',
+      'id: hardware-wallets/hardware-z\ncategory: hardware-wallets\nname: Hardware Z\n',
+    );
+    put(root, 'glossary/terms/wallet.yaml', TERM('wallet'));
+    put(root, 'glossary/terms/seed-phrase.yaml', TERM('seed-phrase'));
+    const { library } = buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: AT });
+    expect(library.products.map((product) => product.id)).not.toContain(
+      'hardware-wallets/hardware-z',
+    );
+    expect(library.evidence).toEqual([
+      {
+        product_id: 'hardware-wallets/hardware-a',
+        items: [
+          {
+            id: 'ev-001',
+            statement: 'The firmware is open source.',
+            sources: ['src-example-vendor'],
+            retrieved_on: '2026-09-01',
+          },
+        ],
+      },
+    ]);
+    expect(library.glossary.map((term) => term.id)).toEqual(['seed-phrase', 'wallet']);
+    expect(library.sources.map((source) => source.id)).toEqual(['src-example-vendor']);
   });
 
   it('is byte-identical across runs, and SHA256SUMS names its hash', () => {
@@ -290,6 +351,10 @@ describe('py-check on a bundle', () => {
       }),
       tamper((b) => {
         delete b.checksums['categories/hardware-wallets.yaml'];
+      }),
+      tamper((b) => {
+        const criterion = b.library.assessments[0]?.criteria['security'];
+        if (criterion) criterion.score = 93;
       }),
     ];
     for (const result of cases) {

@@ -54,6 +54,10 @@ describe('release bundle (architecture, Appendix A)', () => {
         path: 'categories.hardware-wallets.products["mobile-wallets/example-c"]',
         message: 'product "mobile-wallets/example-c" is not in category "hardware-wallets"',
       },
+      {
+        path: 'categories.hardware-wallets.products["mobile-wallets/example-c"]',
+        message: 'product "mobile-wallets/example-c" needs its product and assessment in library',
+      },
     ]);
   });
 
@@ -68,6 +72,128 @@ describe('release bundle (architecture, Appendix A)', () => {
       'scoring_version',
       'generated_at',
       'licence',
+    ]);
+  });
+});
+
+describe('bundle library', () => {
+  type Mutable = Record<string, any>;
+  const sample = () => JSON.parse(APPENDIX_A_BUNDLE) as Mutable;
+  const paths = (input: unknown) => validate(bundleSchema, input).map((issue) => issue.path);
+  const messages = (input: unknown) =>
+    validate(bundleSchema, input).map((issue) => `${issue.path}: ${issue.message}`);
+
+  it('is required', () => {
+    const input = sample();
+    delete input['library'];
+    expect(paths(input)).toEqual(['library']);
+  });
+
+  it('requires every list sorted by id, without duplicates', () => {
+    const input = sample();
+    const library = input['library'] as Mutable;
+    const term = library['glossary'][0];
+    library['glossary'] = [{ ...term, id: 'wallet' }, term, term];
+    expect(messages(input)).toEqual([
+      'library.glossary[1].id: must be sorted by id ("seed-phrase" after "wallet")',
+      'library.glossary[2].id: duplicate id "seed-phrase"',
+    ]);
+    const other = sample();
+    const evidence = other['library']['evidence'][0];
+    other['library']['evidence'] = [evidence, evidence];
+    expect(paths(other)).toEqual(['library.evidence[1].product_id']);
+  });
+
+  it('checks that evidence and assessments belong to library products and cite known evidence', () => {
+    const input = sample();
+    const library = input['library'] as Mutable;
+    library['evidence'][0]['product_id'] = 'hardware-wallets/example-z';
+    expect(messages(input)).toEqual([
+      'library.evidence[0].product_id: evidence for unknown product "hardware-wallets/example-z"',
+      'library.assessments[0].criteria.security.evidence[0]: unknown evidence id "ev-001"',
+      'library.assessments[0].criteria.security.evidence[1]: unknown evidence id "ev-002"',
+      'library.assessments[0].criteria.security.evidence[2]: unknown evidence id "ev-007"',
+      'library.assessments[0].criteria.privacy.evidence[0]: unknown evidence id "ev-011"',
+    ]);
+    const other = sample();
+    const assessment = other['library']['assessments'][0];
+    assessment['product_id'] = 'hardware-wallets/example-b';
+    assessment['method_version'] = '2.0.0';
+    delete assessment['criteria']['security']['evidence'];
+    expect(paths(other)).toEqual([
+      'library.assessments[0].product_id',
+      'library.assessments[0].method_version',
+      'library.assessments[0].criteria.privacy.evidence[0]',
+      'categories.hardware-wallets.products["hardware-wallets/example-a"]',
+    ]);
+  });
+
+  it('agrees with the method version, its rules and default weights', () => {
+    const input = sample();
+    const method = input['library']['method'] as Mutable;
+    input['rules'] = { ...method['rules'], null_policy: 'not_fully_rated' };
+    method['version'] = '1.0.1';
+    input['library']['assessments'][0]['method_version'] = '1.0.1';
+    input['categories']['hardware-wallets']['default_weights']['compatibility'] = 6;
+    input['categories']['hardware-wallets']['default_weights']['cost'] = 9;
+    expect(paths(input)).toEqual([
+      'library.method.version',
+      'rules',
+      'categories.hardware-wallets.default_weights',
+    ]);
+    const other = sample();
+    other['rules'] = other['library']['method']['rules'];
+    expect(paths(other)).toEqual([]);
+  });
+
+  it('knows every bundled category', () => {
+    const input = sample();
+    input['categories']['mobile-wallets'] = {
+      default_weights: {},
+      frontier: {},
+      products: {},
+    };
+    expect(messages(input)).toEqual([
+      'categories.mobile-wallets: category "mobile-wallets" is not in library.categories',
+      'categories.mobile-wallets: category "mobile-wallets" has no catalogue in library.method',
+    ]);
+  });
+
+  it('has the same products, scores, confidences and retirement as the categories', () => {
+    const input = sample();
+    const product = input['categories']['hardware-wallets']['products'][
+      'hardware-wallets/example-a'
+    ] as Mutable;
+    product['scores']['privacy'] = 79;
+    delete product['scores']['recovery'];
+    product['retired'] = true;
+    product['confidence'] = { security: 'high', privacy: 'low' };
+    expect(messages(input)).toEqual([
+      'categories.hardware-wallets.products["hardware-wallets/example-a"].retired: must match library product retired (false)',
+      'categories.hardware-wallets.products["hardware-wallets/example-a"].scores.privacy: score 79 differs from the assessment (78)',
+      'categories.hardware-wallets.products["hardware-wallets/example-a"].confidence.privacy: confidence low differs from the assessment (medium)',
+    ]);
+    product['scores']['recovery'] = 50;
+    product['scores']['privacy'] = 78;
+    product['retired'] = false;
+    product['confidence'] = { security: 'high', privacy: 'medium', recovery: 'low' };
+    expect(messages(input)).toEqual([
+      'categories.hardware-wallets.products["hardware-wallets/example-a"].scores.recovery: score 50 differs from the assessment (null)',
+      'categories.hardware-wallets.products["hardware-wallets/example-a"].confidence.recovery: confidence low differs from the assessment (null)',
+    ]);
+    product['scores']['recovery'] = null;
+    delete product['confidence']['recovery'];
+    product['scores']['usability'] = 12;
+    expect(messages(input)).toEqual([
+      'categories.hardware-wallets.products["hardware-wallets/example-a"].scores.usability: score 12 differs from the assessment (null)',
+    ]);
+  });
+
+  it('has no library product without scores', () => {
+    const input = sample();
+    input['categories']['hardware-wallets']['products'] = {};
+    expect(messages(input)).toEqual([
+      'library.products[0].id: product "hardware-wallets/example-a" has no scores in categories',
     ]);
   });
 });

@@ -4,7 +4,8 @@
 Reads golden JSON files, recomputes normalised weights, overall, overall confidence, frontier and
 ranking from their inputs with integer math only, and fails loudly on any mismatch. Given a release
 bundle.json, it recomputes each category's frontier, overall and overall confidence under the
-default weights, and the sha256 of every input file below --root (default: the current directory).
+default weights, checks that the scores are those of the bundled assessments (library), and the
+sha256 of every input file below --root (default: the current directory).
 Usage: check.py [--root DIR] <golden file or directory | bundle.json>...
 """
 import hashlib, json, pathlib, sys
@@ -74,6 +75,12 @@ def check_bundle(b, root):
             o, _, conf, _ = overall(p, w, rules)
             if (o, conf) != (p["overall_default"], p.get("overall_confidence")):
                 errors.append(f"{pid}: overall {o} ({conf}) != {p['overall_default']} ({p.get('overall_confidence')})")
+    assessed = {a["product_id"]: a["criteria"] for a in b["library"]["assessments"]}
+    for cat in b["categories"].values():
+        for pid, p in cat["products"].items():
+            crit = assessed.get(pid, {})
+            lib = {c: crit.get(c, {}).get("score") for c in sorted(set(p["scores"]) | set(crit))}
+            errors += [] if lib == {c: p["scores"].get(c) for c in lib} else [f"{pid}: scores {p['scores']} != library {lib}"]
     files = sorted(f.relative_to(root).as_posix() for d in CONTENT for f in (root / d).rglob("*")
                    if f.is_file() and f.name != "README.md" and not any(x.startswith(".") for x in f.relative_to(root).parts))
     errors += [] if files == sorted(b["checksums"]) else [f"checksums list {sorted(b['checksums'])}, inputs are {files}"]
