@@ -1,12 +1,14 @@
 <!--
 LEGAL_REVIEW(method-v1): draft, pending committee approval and counsel review (advice boundary,
 concept paper §15). Items marked "to be set by the committee" are open.
+LEGAL_REVIEW(method-v1.1): the exchange and on-ramp criteria, their default weights and the use of
+the MiCA register as evidence, pending committee approval and counsel review.
 -->
 
 # WhatTheChain Rating methodology
 
-Method version: **1.0.0 (draft, pending committee approval)**. The machine-readable catalogue is
-[`versions/1.0.0.yaml`](versions/1.0.0.yaml); changes and their reasoning are in
+Method version: **1.1.0 (draft, pending committee approval)**. The machine-readable catalogue is
+[`versions/1.1.0.yaml`](versions/1.1.0.yaml); changes and their reasoning are in
 [`CHANGELOG.md`](CHANGELOG.md).
 
 WhatTheChain rates products, not people. A rating describes measurable, documented properties of a
@@ -15,9 +17,14 @@ choose: the reader sets the weighting, and the list shows how products rank unde
 
 ## What is rated
 
-Products are grouped into categories (in version 1.0.0: hardware wallets and mobile wallets). Each
-category has a criteria catalogue. All wallet catalogues share eight criteria, so the same logic
-applies across categories:
+Products are grouped into categories (in version 1.1.0: hardware wallets, mobile wallets, exchanges
+and brokers, and on-ramps). Each category has a criteria catalogue. Every catalogue shares six
+common criteria, so the same logic applies across categories, and adds two criteria specific to
+its kind of product.
+
+### Wallets
+
+Hardware and mobile wallets share eight criteria:
 
 | Criterion               | What it measures                                                       |
 | ----------------------- | ---------------------------------------------------------------------- |
@@ -29,6 +36,28 @@ applies across categories:
 | Usability and support   | Setup, error tolerance, recovery flow and documentation                |
 | Recovery options        | Ways to restore access after loss or failure                           |
 | Compatibility           | Supported assets, networks and software                                |
+
+### Exchanges, brokers and on-ramps
+
+Exchanges and brokers (platforms with an account where customers buy, sell and hold assets) and
+on-ramps (services that convert a national currency into crypto assets, or back) share eight
+criteria:
+
+| Criterion               | What it measures                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------- |
+| Security                | Custody model, proof of reserves, incidents and protection mechanisms              |
+| Control and sovereignty | On-chain withdrawal or delivery, limits, waiting times and freeze policy           |
+| Cost                    | Trading fees, deposit and withdrawal fees, and the hidden spread                   |
+| Regulatory status       | Licence or registration (for the EU, the MiCA register), warnings and jurisdiction |
+| Privacy and data        | Scope of identity checks (KYC), data use and data jurisdiction                     |
+| Usability and support   | Onboarding, interface, support quality and transparency                            |
+| Liquidity and execution | Depth, slippage and how orders are executed                                        |
+| Fiat access             | Payment rails for the national currency: SEPA, cards and local rails               |
+
+The ESMA MiCA register is evidence for the regulatory criterion, next to national registers and
+supervisory warnings. It is not a rating: a register entry does not set a score by itself. Whether
+a product may serve a given country is shown next to the rating as availability, with the register
+reference and date, and never changes a score or the order of a list.
 
 The catalogue lists, for each criterion, what counts as evidence. Some criteria also list
 sub-criteria. They document how an assessor arrives at the criterion score; the published value is
@@ -67,7 +96,7 @@ A criterion without a score is **not rated**. It is `null` in the data and shown
 never as 0. The overall score is computed over the rated criteria only, so a missing value neither
 lowers nor raises it by being counted as 0.
 
-In version 1.0.0, a product with a weighted criterion that is not rated stays in the ranking, with a
+In version 1.1.0, a product with a weighted criterion that is not rated stays in the ranking, with a
 visible gap marker on that criterion (rule `ranked_with_gap`). A product with no rated criterion
 under the current weighting is not ranked; it is listed below the ranking as not fully rated.
 
@@ -93,11 +122,22 @@ products do not count towards the frontier.
 
 ## Weighting
 
-The **default weighting** of version 1.0.0 for hardware and mobile wallets:
+The **default weighting** of version 1.1.0 for hardware and mobile wallets:
 
 | Security | Control | Cost | Regulatory | Privacy | Usability | Recovery | Compatibility |
 | -------: | ------: | ---: | ---------: | ------: | --------: | -------: | ------------: |
 |       25 |      20 |   10 |         10 |      15 |        10 |        5 |             5 |
+
+For exchanges and brokers, and for on-ramps:
+
+| Category              | Security | Control | Cost | Regulatory | Privacy | Usability | Liquidity | Fiat access |
+| --------------------- | -------: | ------: | ---: | ---------: | ------: | --------: | --------: | ----------: |
+| Exchanges and brokers |       25 |      20 |   15 |         15 |      10 |         5 |         5 |           5 |
+| On-ramps              |       20 |      15 |   20 |         15 |      10 |         5 |         5 |          10 |
+
+The reasoning behind each weighting is in the [changelog](CHANGELOG.md). With every method change,
+a sensitivity report shows on the test data how far each default weight has to move before the
+first place of a list changes.
 
 The default weighting produces the standard overall score and the list shown as "highest rated
 under the default weighting". It is a published convention, not a judgement of what matters to a
@@ -110,6 +150,12 @@ weighting**. Any whole-number weights are accepted and scaled to sum to 100 (lar
 method: each criterion first gets its whole share, and the points still missing go to the largest
 remainders, ties in method order). The weighting is part of the page address, so two readers with
 the same weights see the same list, in every language, and every weighting can be shared as a link.
+
+## Information-only categories
+
+A category can be marked as information only. Its products are rated and ranked by the same rules,
+but its pages never show availability, access routes or any commercial link. The mark is a
+presentation rule; it changes no score, weight or order.
 
 ## Order and ties
 

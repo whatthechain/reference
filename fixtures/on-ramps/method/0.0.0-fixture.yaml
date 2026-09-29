@@ -1,0 +1,44 @@
+# Fixture method version: the on-ramps catalogue only. Test data, never part of a release.
+# Default weights: the method v1.1.0 draft for on-ramps (20/15/20/15/10/5/5/10).
+version: 0.0.0-fixture
+rules:
+  rounding: half_even
+  tie_break: product_id_ascii
+  null_policy: ranked_with_gap
+  overall_confidence: lowest_weighted
+catalogues:
+  on-ramps:
+    criteria:
+      - id: security
+        name: Security
+        description: Custody model, proof of reserves, incidents, protection mechanisms.
+      - id: control
+        name: Control and sovereignty
+        description: On-chain withdrawal, limits, waiting times, freeze policy.
+      - id: cost
+        name: Cost
+        description: Trading fees, deposit and withdrawal fees, hidden spread.
+      - id: regulatory
+        name: Regulatory status
+        description: Licence or registration (MiCA register for the EU), warnings, jurisdiction.
+      - id: privacy
+        name: Privacy and data
+        description: Scope of KYC, data use, data jurisdiction.
+      - id: usability
+        name: Usability and support
+        description: Onboarding, interface, support quality, transparency.
+      - id: liquidity-execution
+        name: Liquidity and execution
+        description: Depth, slippage and the execution model.
+      - id: fiat-access
+        name: Fiat access
+        description: SEPA, cards, local rails.
+    default_weights:
+      security: 20
+      control: 15
+      cost: 20
+      regulatory: 15
+      privacy: 10
+      usability: 5
+      liquidity-execution: 5
+      fiat-access: 10

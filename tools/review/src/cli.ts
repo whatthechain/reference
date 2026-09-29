@@ -4,6 +4,7 @@
 //   node tools/review/src/cli.ts changelog --base <ref> [--head <ref>]
 //   node tools/review/src/cli.ts method-check --base <ref> [--head <ref>] --labels <csv>
 //   node tools/review/src/cli.ts wording [--locale en]
+//   node tools/review/src/cli.ts sensitivity [--base <ref> [--head <ref>] | --from <v> --to <v>] [--out <file>]
 //
 // Every command takes --root <dir> (default: the working directory). Exit codes: 0 pass, 1 a check
 // failed, 2 usage error or content that cannot be read (run `pnpm validate` for the details).
@@ -18,6 +19,12 @@ import { shortCommit } from './git.ts';
 import { loadTree } from './load.ts';
 import { checkMethod, formatMethodResult, parseLabels } from './method-check.ts';
 import { snapshot } from './scores.ts';
+import {
+  loadSensitivityProducts,
+  pickVersions,
+  renderSensitivity,
+  sensitivity,
+} from './sensitivity.ts';
 import { formatWordingResult, lintWording } from './wording.ts';
 
 export interface Io {
@@ -29,7 +36,9 @@ const USAGE = `usage: review <command> [--root <dir>]
   diff          --base <ref> [--head <ref>] [--out <file>]   Markdown rating diff
   changelog     --base <ref> [--head <ref>]                  every changed score has an entry
   method-check  --base <ref> [--head <ref>] --labels <csv>   method changes are labelled and versioned
-  wording       [--locale en]                                prohibited terms in content`;
+  wording       [--locale en]                                prohibited terms in content
+  sensitivity   [--base <ref> [--head <ref>]] [--from <v>] [--to <v>] [--out <file>]
+                rankings, frontiers and weight margins from one method version to the next`;
 
 const OPTIONS = {
   root: { type: 'string' },
@@ -38,6 +47,8 @@ const OPTIONS = {
   labels: { type: 'string' },
   out: { type: 'string' },
   locale: { type: 'string', default: 'en' },
+  from: { type: 'string' },
+  to: { type: 'string' },
 } as const;
 
 class UsageError extends Error {}
@@ -97,6 +108,33 @@ export function main(argv: readonly string[], io: Io): number {
         const clean = result.findings.length === 0 && result.errors.length === 0;
         (clean ? io.out : io.err)(formatWordingResult(result, locale));
         return clean ? 0 : 1;
+      }
+      case 'sensitivity': {
+        let markdown: string;
+        if (values.base !== undefined) {
+          if (values.from !== undefined || values.to !== undefined) {
+            throw new UsageError(
+              '--base compares the active method versions: omit --from and --to',
+            );
+          }
+          markdown = withComparison(root, required(values.base, 'base'), values.head, (c) => {
+            const before = loadTree(c.baseDir).active;
+            const after = loadTree(c.headDir).active;
+            if (after === null) throw new Error('no method version at the head');
+            return renderSensitivity(
+              sensitivity(before, after, loadSensitivityProducts(c.headDir)),
+              { base: shortCommit(root, c.baseCommit), head: shortCommit(root, c.headCommit) },
+            );
+          });
+        } else {
+          const versions = pickVersions(loadTree(root).methods, values.from, values.to);
+          markdown = renderSensitivity(
+            sensitivity(versions.from, versions.to, loadSensitivityProducts(root)),
+          );
+        }
+        if (values.out === undefined) io.out(markdown.trimEnd());
+        else writeFileSync(resolve(values.out), markdown);
+        return 0;
       }
       default:
         throw new UsageError(

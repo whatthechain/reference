@@ -1,0 +1,24 @@
+# Fixture method version: the privacy-assets catalogue only. Test data, never part of a release.
+# A neutral three-criterion catalogue for the information-only fixture category; not a draft method.
+version: 0.0.0-fixture
+rules:
+  rounding: half_even
+  tie_break: product_id_ascii
+  null_policy: ranked_with_gap
+  overall_confidence: lowest_weighted
+catalogues:
+  privacy-assets:
+    criteria:
+      - id: security
+        name: Security
+        description: Protocol maturity, audits and incident history.
+      - id: privacy
+        name: Privacy and data
+        description: What an observer of the network can learn about a transaction.
+      - id: usability
+        name: Usability and support
+        description: Wallet support, documentation and ease of use.
+    default_weights:
+      security: 40
+      privacy: 40
+      usability: 20

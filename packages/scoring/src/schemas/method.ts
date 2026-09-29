@@ -47,6 +47,15 @@ export const categorySchema = z
     id: categoryIdSchema,
     name: textSchema,
     description: textSchema,
+    /**
+     * Information only (architecture risk 7, concept Q8): the category is rated and shown, but
+     * never with an availability block, access routes or any commercial decoration. Absent means
+     * false, so files and bundles written before the flag existed keep their meaning.
+     */
+    information_only: z.boolean().optional().meta({
+      description:
+        'Information only: rated and shown, but never with availability, access routes or commercial decorations. Absent means false.',
+    }),
   })
   .meta({ title: 'Category', description: 'A product category (categories/<id>.yaml).' });
 

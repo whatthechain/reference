@@ -153,6 +153,16 @@ describe('category, criterion and weights', () => {
     ]);
   });
 
+  it('parses the optional information_only flag (absent means false)', () => {
+    const category = { id: 'privacy-assets', name: 'Privacy assets', description: 'Information.' };
+    expect(parseCategory(category).information_only).toBe(undefined);
+    expect(parseCategory({ ...category, information_only: true }).information_only).toBe(true);
+    expect(parseCategory({ ...category, information_only: false }).information_only).toBe(false);
+    expect(validate(categorySchema, { ...category, information_only: 'yes' })).toEqual([
+      { path: 'information_only', message: expect.any(String) as string },
+    ]);
+  });
+
   it('parses a criterion with and without sub-criteria', () => {
     expect(parseCriterion({ id: 'cost', name: 'Cost', description: 'Fees.' }).sub_criteria).toBe(
       undefined,

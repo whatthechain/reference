@@ -7,6 +7,9 @@ import { frontier, overall, rank, type Weights } from '@whatthechain/scoring';
 import {
   CASES,
   ROOT,
+  caseWeights,
+  casesFor,
+  GENERIC_CASES,
   committedGoldenFiles,
   computeGolden,
   goldenFiles,
@@ -26,7 +29,7 @@ const product = (name: string) => {
 const weightsOf = (name: string): Weights => {
   const spec = CASES.find((c) => c.name === name);
   if (spec === undefined) throw new Error(`missing case ${name}`);
-  return spec.weights ?? defaultWeights;
+  return caseWeights(spec, fixture);
 };
 
 describe('concept Appendix A (P1-M1 exit)', () => {
@@ -110,7 +113,7 @@ describe('golden cases', () => {
   it('never rank a retired product', () => {
     expect(product('hardware-f').retired).toBe(true);
     for (const spec of CASES) {
-      const ranking = rank(products, spec.weights ?? defaultWeights, rules);
+      const ranking = rank(products, caseWeights(spec, fixture), rules);
       expect(ranking.ranked.map((entry) => entry.id)).not.toContain(id('hardware-f'));
     }
   });
@@ -134,7 +137,7 @@ describe('golden files', () => {
     const expected = goldenFiles();
     const [path] = [...expected.keys()];
     if (path === undefined) throw new Error('no golden files');
-    expect(staleGoldenFiles(new Map([[path, '{}\n']]))).toEqual([path]);
+    expect(staleGoldenFiles(new Map([...expected, [path, '{}\n']]))).toEqual([path]);
     expect(staleGoldenFiles(new Map())).toEqual(committedGoldenFiles());
   });
 });
@@ -167,5 +170,58 @@ describe('py-check', () => {
     expect(result.status).toBe(1);
     expect(result.stdout).toContain('FAIL');
     expect(result.stderr).toContain('MISMATCH');
+  });
+});
+
+describe('exchange, on-ramp and information-only fixtures (P2-M2)', () => {
+  const overalls = (name: string) => {
+    const loaded = loadFixture(name);
+    return Object.fromEntries(
+      loaded.products.map((p) => [p.id, overall(p, loaded.defaultWeights, loaded.rules)]),
+    );
+  };
+
+  it('score the exchanges under the method v1.1.0 draft weights', () => {
+    const exchanges = loadFixture('exchanges');
+    expect(exchanges.defaultWeights).toEqual({
+      security: 25,
+      control: 20,
+      cost: 15,
+      regulatory: 15,
+      privacy: 10,
+      usability: 5,
+      'liquidity-execution': 5,
+      'fiat-access': 5,
+    });
+    expect(overalls('exchanges')).toEqual({
+      'exchanges/exchange-a': 78,
+      'exchanges/exchange-b': 77,
+      'exchanges/exchange-c': 78,
+      'exchanges/exchange-d': 63,
+    });
+    const ranked = rank(exchanges.products, exchanges.defaultWeights, exchanges.rules).ranked;
+    expect(ranked.map((entry) => [entry.id, entry.gaps])).toEqual([
+      ['exchanges/exchange-a', []],
+      ['exchanges/exchange-c', ['liquidity-execution']],
+      ['exchanges/exchange-b', []],
+      ['exchanges/exchange-d', []],
+    ]);
+  });
+
+  it('score the on-ramps and the information-only category', () => {
+    expect(overalls('on-ramps')).toEqual({ 'on-ramps/on-ramp-a': 76, 'on-ramps/on-ramp-b': 73 });
+    expect(overalls('privacy-assets')).toEqual({
+      'privacy-assets/asset-a': 74,
+      'privacy-assets/asset-b': 70,
+    });
+  });
+
+  it('use weight 1 on every criterion in the equal case', () => {
+    const onRamps = loadFixture('on-ramps');
+    const spec = GENERIC_CASES.find((c) => c.name === 'equal');
+    if (spec === undefined) throw new Error('missing case equal');
+    expect(Object.values(caseWeights(spec, onRamps))).toEqual(Array(8).fill(1));
+    expect(casesFor('exchanges')).toBe(GENERIC_CASES);
+    expect(casesFor('appendix-a')).toBe(CASES);
   });
 });

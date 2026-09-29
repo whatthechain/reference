@@ -32,12 +32,15 @@ export const GOLDEN_DIR = join(ROOT, 'golden');
 interface CaseSpec {
   readonly name: string;
   readonly description: string;
-  /** `null` means the method version's default weights. */
-  readonly weights: Weights | null;
+  /** `null` means the method version's default weights; `'equal'` weight 1 on every criterion. */
+  readonly weights: Weights | null | 'equal';
   readonly rules?: Partial<Pick<ScoringRules, 'nullPolicy'>>;
 }
 
-/** The weightings every fixture is computed under. Names are stable: py-check and tests use them. */
+/**
+ * The weightings the Appendix A fixture is computed under. Names are stable: py-check and tests
+ * use them.
+ */
 export const CASES: readonly CaseSpec[] = [
   {
     name: 'default',
@@ -77,6 +80,44 @@ export const CASES: readonly CaseSpec[] = [
     rules: { nullPolicy: 'not_fully_rated' },
   },
 ];
+
+/**
+ * The weightings every other fixture is computed under: they name no criterion, so they apply to
+ * any catalogue (exchanges, on-ramps, the information-only fixture).
+ */
+export const GENERIC_CASES: readonly CaseSpec[] = [
+  {
+    name: 'default',
+    description: 'The fixture method version default weights.',
+    weights: null,
+  },
+  {
+    name: 'equal',
+    description: 'Weight 1 on every criterion of the catalogue.',
+    weights: 'equal',
+  },
+  {
+    name: 'default-not-fully-rated',
+    description:
+      'The default weights under the null policy not_fully_rated: a product with a weighted null is listed below the ranking.',
+    weights: null,
+    rules: { nullPolicy: 'not_fully_rated' },
+  },
+];
+
+/** The cases of one fixture: Appendix A keeps its own, every other fixture the generic ones. */
+export function casesFor(name: string): readonly CaseSpec[] {
+  return name === 'appendix-a' ? CASES : GENERIC_CASES;
+}
+
+/** The weights of one case for a fixture. */
+export function caseWeights(spec: CaseSpec, fixture: Fixture): Weights {
+  if (spec.weights === null) return fixture.defaultWeights;
+  if (spec.weights === 'equal') {
+    return Object.fromEntries(fixture.rules.criteria.map((criterion) => [criterion, 1]));
+  }
+  return spec.weights;
+}
 
 /** Reads a YAML file (YAML 1.2 core schema) and parses it with a reference schema parser. */
 function readYaml<T>(path: string, parser: (input: unknown, source?: string) => T): T {
@@ -164,9 +205,9 @@ export function computeGolden(fixture: Fixture): unknown {
       confidence: inMethodOrder(rules, (c) => product.confidence[c] ?? null),
     })),
     frontier: frontier(products, rules),
-    cases: CASES.map((spec) => {
+    cases: casesFor(fixture.name).map((spec) => {
       const caseRules: ScoringRules = { ...rules, ...spec.rules };
-      const weights = spec.weights ?? fixture.defaultWeights;
+      const weights = caseWeights(spec, fixture);
       const ranking = rank(products, weights, caseRules);
       return {
         name: spec.name,

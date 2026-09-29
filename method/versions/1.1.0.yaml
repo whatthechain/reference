@@ -1,0 +1,740 @@
+# WhatTheChain Rating method, version 1.1.0.
+#
+# Status: draft, pending committee approval. Not published until the rating committee approves it
+# and a `method-v1.1.0` tag is signed.
+# LEGAL_REVIEW(method-v1): counsel reviews the wallet criteria, their descriptions and the default
+# weights before the first release (advice boundary, concept §15; regulated territory in
+# `regulatory`).
+# LEGAL_REVIEW(method-v1.1): counsel reviews the exchange and on-ramp criteria, their descriptions
+# and the default weights, in particular how the MiCA register is used as evidence under
+# `regulatory` (concept §11) and the scope of identity checks under `privacy`.
+#
+# Changes from 1.0.0 (method/CHANGELOG.md): two new catalogues, `exchanges` and `on-ramps`, from the
+# concept paper §8.1, column "Exchanges, brokers, on-ramps". The wallet catalogues are unchanged,
+# byte for byte, so no wallet score or ranking moves.
+#
+# Criteria: every catalogue shares the six common criterion ids (security, control, cost,
+# regulatory, privacy, usability), so a reader learns one logic and reuses it. The category-specific
+# criteria are `recovery` and `compatibility` for wallets, and `liquidity-execution` and
+# `fiat-access` for exchanges and on-ramps. Sub-criteria document how an assessor arrives at the
+# criterion score (architecture §8.1); they are never read by the scoring core.
+#
+# Default weights: wallets 25/20/10/10/15/10/5/5 as in 1.0.0. Exchanges 25/20/15/15/10/5/5/5 and
+# on-ramps 20/15/20/15/10/5/5/10 (security/control/cost/regulatory/privacy/usability/
+# liquidity-execution/fiat-access) are drafts: the committee must confirm them (reasoning in
+# method/CHANGELOG.md).
+version: 1.1.0
+rules:
+  rounding: half_even
+  tie_break: product_id_ascii
+  null_policy: ranked_with_gap
+  overall_confidence: lowest_weighted
+catalogues:
+  hardware-wallets:
+    criteria:
+      - id: security
+        name: Security
+        description: >-
+          How well the device protects private keys against extraction, tampering and faulty
+          firmware. Evidence: the key storage hardware (secure element or general-purpose chip),
+          whether firmware and companion software are open source and reproducibly built,
+          published independent audits, the documented incident and vulnerability history with the
+          maker's response, and multisig support.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: secure-element
+              name: Secure element
+              description: >-
+                Key storage in dedicated tamper-resistant hardware, and the published resistance
+                to physical and side-channel attacks.
+            - id: open-source
+              name: Open source
+              description: >-
+                Firmware and companion software whose source code is public and whose builds can be
+                reproduced from it.
+            - id: audits
+              name: Audits
+              description: Independent security audits, their scope, date and published findings.
+            - id: track-record
+              name: Track record
+              description: >-
+                Known incidents and vulnerabilities, their severity, and how quickly and openly the
+                maker fixed and disclosed them.
+            - id: multisig-support
+              name: Multisig support
+              description: Whether the device can take part in multisig setups with other devices.
+      - id: control
+        name: Control and sovereignty
+        description: >-
+          The degree to which the user, rather than the maker or a service, holds ultimate power over
+          the assets. Evidence: whether the user alone generates and holds the keys, whether keys
+          and backups can be exported in open standards to other wallets, and which functions depend
+          on the maker's servers, accounts or continued existence.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: key-control
+              name: Key control
+              description: Keys generated on and held by the device under the user's sole control.
+            - id: exportability
+              name: Exportability
+              description: >-
+                Backups in open standards (for example BIP-39 or SLIP-39) that restore in wallets
+                from other makers.
+            - id: provider-dependence
+              name: Provider dependence
+              description: >-
+                Functions that stop working without the maker's servers, account or company, and
+                whether the device can be used with independent software.
+      - id: cost
+        name: Cost
+        description: >-
+          What the device and its use cost the user. Evidence: the device price from the maker's
+          official shop at the time of assessment, any subscription for features, and fees or
+          spreads on swaps and purchases offered inside the companion app, as published by the maker
+          or measured by WhatTheChain.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: device-price
+              name: Device or subscription price
+              description: The device price and any recurring subscription needed for its features.
+            - id: in-app-fees
+              name: In-app swap fees
+              description: Fees and spreads on swaps and purchases inside the companion app.
+      - id: regulatory
+        name: Regulatory status
+        description: >-
+          The legal setting of the maker and of the services built into the product. Evidence: the
+          maker's jurisdiction and legal entity, and for built-in services (swaps, purchases,
+          staking) whether the provider holds the licence or registration it needs, for example an
+          entry in the ESMA MiCA register for the EU.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: manufacturer-jurisdiction
+              name: Manufacturer jurisdiction
+              description: Where the maker is established and which law governs its products.
+            - id: built-in-services-compliance
+              name: Compliance of built-in services
+              description: >-
+                Licence or registration of the providers behind built-in swaps, purchases and
+                staking, from official registers.
+      - id: privacy
+        name: Privacy and data
+        description: >-
+          How much the device and its companion software reveal about the user. Evidence: telemetry
+          and whether it is off by default or can be disabled, how addresses are handled (reuse,
+          which servers learn them), whether the user can connect to their own node, and which
+          network connections the software makes, from documentation, privacy policies and
+          WhatTheChain's own traffic tests.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: telemetry
+              name: Telemetry
+              description: Data sent to the maker or third parties, its default, and opt-out.
+            - id: address-handling
+              name: Address handling
+              description: >-
+                Fresh addresses per receipt, and which servers learn the user's addresses and
+                balances.
+            - id: network-connections
+              name: Network connections
+              description: >-
+                Connections the software makes, and support for the user's own node or Tor.
+      - id: usability
+        name: Usability and support
+        description: >-
+          How reliably a newcomer can set up and use the device without costly mistakes. Evidence:
+          WhatTheChain's own setup test, how the device prevents and explains errors (address
+          verification on the device screen, clear signing), how the recovery flow is guided, and
+          the quality and language coverage of documentation and support.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: setup
+              name: Setup
+              description: Steps and time to a verified backup and a first receipt.
+            - id: error-tolerance
+              name: Error tolerance
+              description: >-
+                How the device and app prevent and explain mistakes, including verification of
+                addresses and amounts on the device screen.
+            - id: recovery-flow
+              name: Recovery flow
+              description: How clearly the product guides the user through writing and checking a backup.
+            - id: documentation
+              name: Documentation and support
+              description: Quality, currency and language coverage of manuals and support channels.
+      - id: recovery
+        name: Recovery options
+        description: >-
+          The ways to restore access after the loss, theft or failure of the device. Evidence: the
+          supported backup schemes (seed phrase, passphrase, Shamir or multi-share backups, social
+          recovery), whether recovery works without the maker, and whether it was tested by
+          WhatTheChain.
+      - id: compatibility
+        name: Compatibility
+        description: >-
+          The assets, networks and software the device works with. Evidence: the supported
+          blockchains, networks and token standards, and the independent wallet software and
+          operating systems the device works with, from the maker's documentation and
+          WhatTheChain's tests.
+    default_weights:
+      security: 25
+      control: 20
+      cost: 10
+      regulatory: 10
+      privacy: 15
+      usability: 10
+      recovery: 5
+      compatibility: 5
+  mobile-wallets:
+    criteria:
+      - id: security
+        name: Security
+        description: >-
+          How well the app protects keys and funds on a general-purpose phone. Evidence: use of the
+          phone's hardware-backed key storage, whether the app is open source and reproducibly built,
+          published independent audits, the documented incident and vulnerability history with the
+          provider's response, and multisig support.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: secure-element
+              name: Secure element
+              description: >-
+                Use of the phone's secure enclave or hardware-backed keystore, and app-level
+                protection (PIN, biometrics, encryption at rest).
+            - id: open-source
+              name: Open source
+              description: App source code that is public and whose builds can be reproduced from it.
+            - id: audits
+              name: Audits
+              description: Independent security audits, their scope, date and published findings.
+            - id: track-record
+              name: Track record
+              description: >-
+                Known incidents and vulnerabilities, their severity, and how quickly and openly the
+                provider fixed and disclosed them.
+            - id: multisig-support
+              name: Multisig support
+              description: Whether the app can create or take part in multisig setups.
+      - id: control
+        name: Control and sovereignty
+        description: >-
+          The degree to which the user, rather than the provider or an authority, holds ultimate
+          power over the assets. Evidence: whether the app is non-custodial (the user holds the keys)
+          or custodial (the provider holds them and the user holds a claim), whether keys can be
+          exported in open standards, and whether the provider can freeze, block or delay
+          withdrawals.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: key-control
+              name: Key control
+              description: >-
+                Who holds the keys: the user alone, the user and the provider, or the provider.
+            - id: exportability
+              name: Exportability
+              description: >-
+                Backups and keys in open standards that restore in wallets from other providers.
+            - id: provider-dependence
+              name: Provider dependence
+              description: >-
+                Functions that stop working without the provider's servers or account, and the
+                provider's documented ability to freeze or block funds.
+      - id: cost
+        name: Cost
+        description: >-
+          What using the app costs the user. Evidence: subscription or premium prices, fees and
+          spreads on swaps and purchases inside the app, and network fee handling (whether the user
+          can set the fee), as published by the provider or measured by WhatTheChain.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: subscription-price
+              name: Subscription price
+              description: Recurring or one-off prices for the app and its features.
+            - id: in-app-fees
+              name: In-app swap fees
+              description: Fees and spreads on swaps and purchases inside the app.
+      - id: regulatory
+        name: Regulatory status
+        description: >-
+          The legal setting of the provider and of the services built into the app. Evidence: the
+          provider's jurisdiction and legal entity, whether a custodial provider holds the licence or
+          registration it needs (for the EU, an entry in the ESMA MiCA register), and the licence
+          status of the providers behind built-in swaps, purchases and staking.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: provider-jurisdiction
+              name: Provider jurisdiction
+              description: Where the provider is established and which law governs the app.
+            - id: built-in-services-compliance
+              name: Compliance of built-in services
+              description: >-
+                Licence or registration of the provider and of the providers behind built-in
+                services, from official registers.
+      - id: privacy
+        name: Privacy and data
+        description: >-
+          How much the app reveals about the user. Evidence: identity checks required to use the
+          app, telemetry and analytics and whether they can be disabled, how addresses are handled
+          (reuse, which servers learn them), whether the user can connect to their own node, and
+          which network connections the app makes, from documentation, privacy policies and
+          WhatTheChain's own traffic tests.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: telemetry
+              name: Telemetry
+              description: Data sent to the provider or third parties, its default, and opt-out.
+            - id: address-handling
+              name: Address handling
+              description: >-
+                Fresh addresses per receipt, and which servers learn the user's addresses and
+                balances.
+            - id: network-connections
+              name: Network connections
+              description: >-
+                Connections the app makes, and support for the user's own node or Tor.
+      - id: usability
+        name: Usability and support
+        description: >-
+          How reliably a newcomer can set up and use the app without costly mistakes. Evidence:
+          WhatTheChain's own setup test, how the app prevents and explains errors (address checks,
+          fee warnings), how the backup and recovery flow is guided, and the quality and language
+          coverage of documentation and support.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: setup
+              name: Setup
+              description: Steps and time to a verified backup and a first receipt.
+            - id: error-tolerance
+              name: Error tolerance
+              description: How the app prevents and explains mistakes before funds move.
+            - id: recovery-flow
+              name: Recovery flow
+              description: How clearly the app guides the user through creating and checking a backup.
+            - id: documentation
+              name: Documentation and support
+              description: Quality, currency and language coverage of help pages and support channels.
+      - id: recovery
+        name: Recovery options
+        description: >-
+          The ways to restore access after the loss, theft or failure of the phone, or the loss of
+          an account. Evidence: the supported backup schemes (seed phrase, passphrase, encrypted
+          cloud backup, social recovery, provider-assisted account recovery), whether recovery works
+          without the provider, and whether it was tested by WhatTheChain.
+      - id: compatibility
+        name: Compatibility
+        description: >-
+          The assets, networks and devices the app works with. Evidence: the supported blockchains,
+          networks and token standards, the supported phone operating systems and versions, and
+          whether the app works with hardware wallets, from the provider's documentation and
+          WhatTheChain's tests.
+    default_weights:
+      security: 25
+      control: 20
+      cost: 10
+      regulatory: 10
+      privacy: 15
+      usability: 10
+      recovery: 5
+      compatibility: 5
+  exchanges:
+    criteria:
+      - id: security
+        name: Security
+        description: >-
+          How well the platform protects the assets it holds for its customers. Evidence: the
+          custody model (which share is held in cold storage, with whom, and whether customer assets
+          are segregated from the company's own), published proof of reserves and whether it covers
+          liabilities as well as assets, the documented incident history (hacks, losses, outages)
+          with the platform's response, and protection mechanisms such as two-factor
+          authentication, withdrawal address allowlists and insurance or compensation funds with
+          their published terms.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: custody-model
+              name: Custody model
+              description: >-
+                How customer assets are held: cold and hot storage shares, the custodian, and
+                segregation from the company's own assets.
+            - id: proof-of-reserves
+              name: Proof of reserves
+              description: >-
+                Published attestations of reserves, how often, by whom, and whether liabilities are
+                included.
+            - id: incidents
+              name: Incidents
+              description: >-
+                Known hacks, losses and outages, their size, and how quickly and openly the platform
+                disclosed them and compensated customers.
+            - id: protection-mechanisms
+              name: Protection mechanisms
+              description: >-
+                Account protection (two-factor authentication, address allowlists, withdrawal
+                delays on change) and compensation funds or insurance with their published terms.
+      - id: control
+        name: Control and sovereignty
+        description: >-
+          How far customers can move their assets out of the platform to their own keys, and under
+          which conditions. Evidence: whether on-chain withdrawal to an external address is
+          supported for the assets offered (and not only an internal balance), withdrawal limits,
+          typical and maximum waiting times, and the published policy on freezing or blocking
+          accounts and withdrawals, from the terms of service, help pages and WhatTheChain's own
+          withdrawal test.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: on-chain-withdrawal
+              name: On-chain withdrawal
+              description: >-
+                Withdrawal to an external address for each asset offered, and the networks
+                supported for it.
+            - id: limits
+              name: Limits
+              description: Daily and per-transaction withdrawal limits, and what raises them.
+            - id: waiting-times
+              name: Waiting times
+              description: Typical and maximum time from a withdrawal request to its broadcast.
+            - id: freeze-policy
+              name: Freeze policy
+              description: >-
+                The published conditions under which the platform freezes or blocks accounts and
+                withdrawals, and how customers are informed.
+      - id: cost
+        name: Cost
+        description: >-
+          What buying, selling and moving assets on the platform costs. Evidence: trading fees
+          (maker and taker, or the fee of a simple purchase), deposit and withdrawal fees in fiat
+          and in crypto assets, and the hidden spread: the difference between the price the
+          customer gets and a reference market price at the same time, from the published fee
+          schedule and WhatTheChain's own test purchases.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: trading-fees
+              name: Trading fees
+              description: Maker and taker fees, or the fee of a simple purchase or sale.
+            - id: deposit-withdrawal-fees
+              name: Deposit and withdrawal fees
+              description: Fees for fiat and crypto deposits and withdrawals.
+            - id: spread
+              name: Hidden spread
+              description: >-
+                The measured difference between the executed price and a reference market price,
+                beyond the published fees.
+      - id: regulatory
+        name: Regulatory status
+        description: >-
+          The licence or registration the platform holds for the services it offers, and warnings
+          about it. Evidence: for the EU, an entry in the ESMA MiCA register (the interim register
+          of crypto-asset service providers) with the home member state, the services and the
+          member states it may serve; national licences and registrations elsewhere; public
+          warnings by supervisors; and the jurisdiction of the legal entity that contracts with the
+          customer. The register is evidence for this criterion only; it is not a rating.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: licence
+              name: Licence or registration
+              description: >-
+                Authorisation under MiCA (ESMA register) or national law, the services covered and
+                the member states served.
+            - id: warnings
+              name: Supervisory warnings
+              description: >-
+                Public warnings, sanctions or enforcement actions by supervisors against the
+                platform or its group.
+            - id: jurisdiction
+              name: Jurisdiction
+              description: >-
+                Where the contracting entity is established and which law governs the customer
+                relationship.
+      - id: privacy
+        name: Privacy and data
+        description: >-
+          What the platform collects about its customers and what it does with it. Evidence: the
+          scope of identity checks (KYC) beyond what the law requires for the service, the data
+          use and sharing described in the privacy policy (analytics, advertising, data sale), the
+          retention periods, and the jurisdiction where customer data is stored and processed.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: kyc-scope
+              name: Scope of KYC
+              description: >-
+                Which identity data and documents are required, and whether more is collected than
+                the service needs by law.
+            - id: data-use
+              name: Data use
+              description: >-
+                Uses and sharing of customer data named in the privacy policy, and whether they can
+                be refused.
+            - id: data-jurisdiction
+              name: Data jurisdiction
+              description: Where customer data is stored and processed, and under which law.
+      - id: usability
+        name: Usability and support
+        description: >-
+          How reliably a newcomer can open an account, buy, and withdraw without costly mistakes.
+          Evidence: WhatTheChain's own onboarding test (steps and time to a verified account),
+          whether the interface shows fees, networks and withdrawal addresses clearly before
+          confirmation, the reachability and quality of support in the reader's language, and
+          transparency: published fee schedules, status pages and incident reports.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: onboarding
+              name: Onboarding
+              description: Steps and time to a verified account and a first purchase.
+            - id: interface
+              name: Interface
+              description: >-
+                How clearly fees, networks and addresses are shown before a customer confirms.
+            - id: support-quality
+              name: Support quality
+              description: Reachability, response times and language coverage of support.
+            - id: transparency
+              name: Transparency
+              description: Published fee schedules, status pages and incident reports.
+      - id: liquidity-execution
+        name: Liquidity and execution
+        description: >-
+          Whether orders are filled close to the market price, also for larger amounts. Evidence:
+          order book depth and slippage for standard order sizes in the main markets, the order
+          types offered, and how orders are executed (own order book, routing to other venues or
+          the platform as counterparty), from published data and WhatTheChain's own test orders.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: depth-slippage
+              name: Depth and slippage
+              description: Measured slippage for standard order sizes in the main markets.
+            - id: execution-model
+              name: Execution model
+              description: >-
+                Own order book, routing to other venues, or the platform as counterparty, and
+                whether this is disclosed.
+      - id: fiat-access
+        name: Fiat access
+        description: >-
+          How customers get money in and out in their own currency. Evidence: the payment rails
+          supported for deposits and withdrawals (SEPA and SEPA Instant, cards, local rails such as
+          national instant payment schemes), the currencies supported, and the published limits and
+          settlement times, per country where they differ.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: sepa
+              name: SEPA
+              description: SEPA and SEPA Instant deposits and withdrawals, limits and settlement times.
+            - id: cards
+              name: Cards
+              description: Card purchases and payouts, their fees and limits.
+            - id: local-rails
+              name: Local rails
+              description: National payment schemes and the fiat currencies supported.
+    default_weights:
+      security: 25
+      control: 20
+      cost: 15
+      regulatory: 15
+      privacy: 10
+      usability: 5
+      liquidity-execution: 5
+      fiat-access: 5
+  on-ramps:
+    criteria:
+      - id: security
+        name: Security
+        description: >-
+          How well the service protects customers' money and assets during a purchase or sale.
+          Evidence: the custody model (whether purchased assets are delivered straight to the
+          customer's own address or held by the service first, and for how long), published proof
+          of reserves where the service holds balances, the documented incident history with the
+          service's response, and protection mechanisms such as address checks and account
+          protection.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: custody-model
+              name: Custody model
+              description: >-
+                Direct delivery to the customer's own address, or a custodial balance first, and
+                how long assets stay with the service.
+            - id: proof-of-reserves
+              name: Proof of reserves
+              description: Published attestations where the service holds customer balances.
+            - id: incidents
+              name: Incidents
+              description: >-
+                Known losses, fraud cases and outages, and how quickly and openly the service
+                disclosed them and compensated customers.
+            - id: protection-mechanisms
+              name: Protection mechanisms
+              description: Address checks before sending, account protection and refund terms.
+      - id: control
+        name: Control and sovereignty
+        description: >-
+          How directly customers receive what they paid for. Evidence: whether purchased assets are
+          sent on-chain to an address the customer chooses, purchase and payout limits, typical and
+          maximum waiting times from payment to delivery, and the published policy on holding or
+          refusing transactions, from the terms of service and WhatTheChain's own test purchases.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: on-chain-withdrawal
+              name: On-chain delivery
+              description: Delivery to an address the customer chooses, and the networks supported.
+            - id: limits
+              name: Limits
+              description: Purchase and payout limits, and what raises them.
+            - id: waiting-times
+              name: Waiting times
+              description: Typical and maximum time from payment to on-chain delivery.
+            - id: freeze-policy
+              name: Freeze policy
+              description: >-
+                The published conditions under which the service holds, reverses or refuses
+                transactions, and how customers are informed.
+      - id: cost
+        name: Cost
+        description: >-
+          What a purchase or sale costs in total. Evidence: the service fee, payment method fees
+          (card, bank transfer), network fees passed on to the customer, and the hidden spread: the
+          difference between the quoted price and a reference market price at the same time, from
+          the published fee schedule and WhatTheChain's own test purchases.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: trading-fees
+              name: Service fees
+              description: The fee of a purchase or sale, fixed and relative.
+            - id: deposit-withdrawal-fees
+              name: Payment and network fees
+              description: Fees per payment method and network fees passed on.
+            - id: spread
+              name: Hidden spread
+              description: >-
+                The measured difference between the quoted price and a reference market price,
+                beyond the published fees.
+      - id: regulatory
+        name: Regulatory status
+        description: >-
+          The licence or registration the service holds, and warnings about it. Evidence: for the
+          EU, an entry in the ESMA MiCA register with the home member state, the services and the
+          member states it may serve; payment or e-money licences for the fiat side; public
+          warnings by supervisors; and the jurisdiction of the contracting entity. The register is
+          evidence for this criterion only; it is not a rating.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: licence
+              name: Licence or registration
+              description: >-
+                Authorisation under MiCA (ESMA register) or national law, and payment licences for
+                the fiat side.
+            - id: warnings
+              name: Supervisory warnings
+              description: Public warnings, sanctions or enforcement actions by supervisors.
+            - id: jurisdiction
+              name: Jurisdiction
+              description: >-
+                Where the contracting entity is established and which law governs the customer
+                relationship.
+      - id: privacy
+        name: Privacy and data
+        description: >-
+          What the service collects about its customers and what it does with it. Evidence: the
+          scope of identity checks per amount (KYC), the data use and sharing described in the
+          privacy policy, the payment data passed to third parties, and the jurisdiction where
+          customer data is stored and processed.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: kyc-scope
+              name: Scope of KYC
+              description: >-
+                Which identity data is required per amount, and whether more is collected than the
+                law requires.
+            - id: data-use
+              name: Data use
+              description: Uses and sharing of customer and payment data named in the privacy policy.
+            - id: data-jurisdiction
+              name: Data jurisdiction
+              description: Where customer data is stored and processed, and under which law.
+      - id: usability
+        name: Usability and support
+        description: >-
+          How reliably a newcomer can complete a first purchase without costly mistakes. Evidence:
+          WhatTheChain's own purchase test (steps and time from start to delivery), whether the
+          total price, network and address are shown clearly before payment, the reachability and
+          quality of support, and transparency: published fee schedules and status pages.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: onboarding
+              name: Onboarding
+              description: Steps and time from start to a first delivery.
+            - id: interface
+              name: Interface
+              description: How clearly the total price, network and address are shown before payment.
+            - id: support-quality
+              name: Support quality
+              description: Reachability, response times and language coverage of support.
+            - id: transparency
+              name: Transparency
+              description: Published fee schedules, status pages and incident reports.
+      - id: liquidity-execution
+        name: Liquidity and execution
+        description: >-
+          Whether the quoted price holds and larger purchases are filled. Evidence: how long a quote
+          is valid, how often the delivered amount differs from the quote, and the largest amount
+          that can be bought in one order, from published terms and WhatTheChain's own test
+          purchases.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: quote-reliability
+              name: Quote reliability
+              description: Quote validity and the measured difference between quote and delivery.
+            - id: order-size
+              name: Order size
+              description: The largest amount that can be bought or sold in one order.
+      - id: fiat-access
+        name: Fiat access
+        description: >-
+          How customers pay and get paid in their own currency. Evidence: the payment methods
+          supported (SEPA and SEPA Instant, cards, local rails such as national instant payment
+          schemes), the currencies and countries supported, and the published limits and settlement
+          times, per country where they differ.
+        sub_criteria:
+          scale: 100
+          items:
+            - id: sepa
+              name: SEPA
+              description: SEPA and SEPA Instant payments and payouts, limits and settlement times.
+            - id: cards
+              name: Cards
+              description: Card payments and payouts, their fees and limits.
+            - id: local-rails
+              name: Local rails
+              description: National payment schemes and the fiat currencies supported.
+    default_weights:
+      security: 20
+      control: 15
+      cost: 20
+      regulatory: 15
+      privacy: 10
+      usability: 5
+      liquidity-execution: 5
+      fiat-access: 10

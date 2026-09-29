@@ -83,6 +83,15 @@ describe('bundle library', () => {
   const messages = (input: unknown) =>
     validate(bundleSchema, input).map((issue) => `${issue.path}: ${issue.message}`);
 
+  it('carries the information_only flag of a category, and accepts bundles without it', () => {
+    const input = sample();
+    expect(parseBundle(input).library.categories[0]?.information_only).toBe(undefined);
+    input['library']['categories'][0]['information_only'] = true;
+    expect(parseBundle(input).library.categories[0]?.information_only).toBe(true);
+    input['library']['categories'][0]['information_only'] = 'no';
+    expect(paths(input)).toEqual(['library.categories[0].information_only']);
+  });
+
   it('is required', () => {
     const input = sample();
     delete input['library'];

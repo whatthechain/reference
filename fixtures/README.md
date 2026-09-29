@@ -21,3 +21,24 @@ The fictional wallet scorecard from concept paper Appendix A, with its scores an
 - **Hardware F** is retired and scores 99 on every criterion: it must stay out of the frontier and the ranking.
 
 The golden files in `golden/<method-version>/` are computed from these fixtures (`pnpm golden`).
+
+## `exchanges/`, `on-ramps/` and `privacy-assets/`
+
+Fictional products for the method v1.1.0 categories (P2-M2) and for the `information_only` flag. Each directory holds one category with its own fixture method file. All fixture method files carry the version `0.0.0-fixture` and the same rules as Appendix A, so the platform's fixture bundle can merge their catalogues into one method version (`apps/web/src/server/reference/testing/fixtures/regenerate.sh` in the platform repository).
+
+The exchange and on-ramp fixtures use the eight criteria of method v1.1.0 and its draft default weights (exchanges 25/20/15/15/10/5/5/5, on-ramps 20/15/20/15/10/5/5/10). If the committee changes the real weights, these fixtures keep theirs: they pin the scoring, not the method.
+
+| Product id               | Case                                                                                       | Overall (default weights)                         |
+| ------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| `exchanges/exchange-a`   | Custodial exchange with a MiCA registration. Exactly 78.5, rounds half even to 78          | 78                                                |
+| `exchanges/exchange-b`   | Low-cost broker                                                                            | 77                                                |
+| `exchanges/exchange-c`   | `liquidity-execution` not rated: ranked with a gap, ties Exchange A (product id tie-break) | 78 (gap), not fully rated under `not_fully_rated` |
+| `exchanges/exchange-d`   | No licence in the EU (low regulatory score)                                                | 63                                                |
+| `on-ramps/on-ramp-a`     | Delivers to the customer's own address                                                     | 76                                                |
+| `on-ramps/on-ramp-b`     | Low cost, custodial balance first                                                          | 73                                                |
+| `privacy-assets/asset-a` | Product in the information-only category                                                   | 74                                                |
+| `privacy-assets/asset-b` | Product in the information-only category                                                   | 70                                                |
+
+- **`privacy-assets`** is the information-only fixture category (`information_only: true`, architecture risk 7, concept question 8). Its three-criterion catalogue (security 40, privacy 40, usability 20) is neutral test data, not a method draft. The platform uses it to check that an information-only category shows no availability block and no access-route or commercial markup.
+- These fixtures are computed under the generic golden cases (`default`, `equal`, `default-not-fully-rated`); Appendix A keeps its own cases.
+- The sensitivity report (`pnpm sensitivity`) scores these products under the real method versions in `method/versions/`, per category.
