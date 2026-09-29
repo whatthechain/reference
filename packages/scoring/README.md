@@ -188,6 +188,8 @@ These products are fictional and exist only as test fixtures; they are never par
 
 ## Also exported
 
+- `VERSION`: this package's version (equal to `package.json`), for consumers that record which
+  scoring code computed their numbers next to a bundle's `scoring_version`.
 - `compareProductIds(a, b)`: the tie-break comparator.
 - `MAX_WEIGHT_SUM`: the largest accepted sum of weights.
 - `CONFIDENCE_LEVELS`, `ROUNDING_MODES`, `TIE_BREAKS`, `NULL_POLICIES`,
