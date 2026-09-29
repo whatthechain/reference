@@ -123,7 +123,7 @@ describe('bundle', () => {
       true,
     );
     expect([library.evidence, library.glossary, library.sources]).toEqual([[], [], []]);
-    expect([library.matrices, library.incidents]).toEqual([[], []]);
+    expect([library.matrices, library.incidents, library.committee]).toEqual([[], [], []]);
   });
 
   it('leaves unassessed products out of the library, and keeps evidence and registers', () => {
@@ -155,6 +155,25 @@ describe('bundle', () => {
     ]);
     expect(library.glossary.map((term) => term.id)).toEqual(['seed-phrase', 'wallet']);
     expect(library.sources.map((source) => source.id)).toEqual(['src-example-vendor']);
+  });
+
+  it('carries committee documents by path, hashed like their checksums', () => {
+    const root = fixtureTree();
+    const front = (kind: string, date: string, refs: string) =>
+      `---\nkind: ${kind}\ndate: ${date}\ntitle: T\nrefs: [${refs}]\n---\nText.\n`;
+    put(root, 'committee/minutes/2026-10-01.md', front('minutes', '2026-10-01', ''));
+    put(
+      root,
+      'committee/disputes/D-2026-7K3QX9.md',
+      front('dispute_decision', '2026-10-20', 'D-2026-7K3QX9'),
+    );
+    const bundle = buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: AT });
+    const docs = bundle.library.committee ?? [];
+    expect(docs.map((doc) => [doc.path, doc.kind])).toEqual([
+      ['committee/disputes/D-2026-7K3QX9.md', 'dispute_decision'],
+      ['committee/minutes/2026-10-01.md', 'minutes'],
+    ]);
+    for (const doc of docs) expect(bundle.checksums[doc.path]).toBe(doc.sha256);
   });
 
   it('is byte-identical across runs, and SHA256SUMS names its hash', () => {

@@ -103,6 +103,28 @@ One entry per changed (product, criterion). A release's changes are the entries 
 previous release tag. Correcting the reason of an earlier entry is allowed and does not count as a
 new change.
 
+## Committee documents
+
+Minutes go in `committee/minutes/<YYYY-MM-DD>.md` (the session date; add `-<slug>` for a second
+session on the same day). The decision on a dispute goes in `committee/disputes/<dispute id>.md`,
+named after the id the platform gave the dispute (`D-2026-7K3QX9`). Both start with front matter
+(schema `schemas/committee-front-matter.schema.json`); the Markdown below it is the published text:
+
+```markdown
+---
+kind: dispute_decision # or minutes
+date: 2026-10-20 # the session or decision date; for minutes the date in the file name
+title: Decision on dispute D-2026-7K3QX9
+refs: [D-2026-7K3QX9, hardware-wallets/example-a, changes/2026-10-20-example-a-privacy.yaml]
+---
+```
+
+`refs` lists dispute ids, product ids, incident ids, release tags or change files; a decision must
+list its own dispute id. Every release carries all committee documents with their sha256, and the
+wording lint checks them. When a release with a dispute's decision becomes current, the platform
+publishes the decision on the dispute's status page. A decision says what changed and why; it never
+recommends a product.
+
 ## What partnerships staff cannot do
 
 People who work on partnerships, affiliate relationships or sponsorship (concept §17–18):

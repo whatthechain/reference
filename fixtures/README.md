@@ -42,3 +42,7 @@ The exchange and on-ramp fixtures use the eight criteria of method v1.1.0 and it
 - **`privacy-assets`** is the information-only fixture category (`information_only: true`, architecture risk 7, concept question 8). Its three-criterion catalogue (security 40, privacy 40, usability 20) is neutral test data, not a method draft. The platform uses it to check that an information-only category shows no availability block and no access-route or commercial markup.
 - These fixtures are computed under the generic golden cases (`default`, `equal`, `default-not-fully-rated`); Appendix A keeps its own cases.
 - The sensitivity report (`pnpm sensitivity`) scores these products under the real method versions in `method/versions/`, per category.
+
+## `committee/`
+
+Fictional committee documents (P2-M3) for the platform's fixture bundles: `minutes/2026-10-01.md` (minutes of a fixture session) and `disputes/D-2026-FX0001.md` (an upheld dispute decision on `hardware-wallets/hardware-a`). The platform's `regenerate.sh` puts the minutes into every fixture bundle and the decision into the next release (`ratings-2026-11-15`), whose change entry it explains. The front matter format is the one of `committee/minutes/*.md` and `committee/disputes/*.md` (schema `committee-front-matter`).

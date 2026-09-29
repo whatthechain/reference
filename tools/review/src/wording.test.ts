@@ -46,6 +46,7 @@ describe('wording', () => {
   it('lints every human-readable field kind and nothing else', () => {
     const r = repo();
     r.write('method/methodology.md', '# Method\n\nThe best choice for you.\n')
+      .write('committee/disputes/D-2026-7K3QX9.md', '---\ntitle: T\n---\nWe recommend it.\n')
       .write(
         'glossary/terms/seed-phrase.yaml',
         [
@@ -92,6 +93,7 @@ describe('wording', () => {
       findings.map((f) => [f.file, f.line, f.column, f.field, f.hit.ruleId, f.hit.match]),
     ).toEqual([
       ['changes/2026-10-15-x.yaml', 8, 18, 'changes[0].reason', 'recommend', 'Our pick'],
+      ['committee/disputes/D-2026-7K3QX9.md', 4, 4, '(text)', 'recommend', 'recommend'],
       ['glossary/terms/seed-phrase.yaml', 5, 3, 'definition', 'you-should', 'You should'],
       [
         'glossary/terms/seed-phrase.yaml',

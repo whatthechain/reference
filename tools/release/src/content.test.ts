@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -280,6 +281,77 @@ sources: [src-missing-two]
     edit(root, `${HARDWARE_A}/assessment.yaml`, 'evidence: []', 'evidence: [ev-404]');
     expect(() => loadValidTree(root)).toThrow(ValidationError);
     expect(() => loadValidTree(root)).toThrow(/1 validation issue/);
+  });
+});
+
+describe('committee documents', () => {
+  const MINUTES = `---
+kind: minutes
+date: 2026-10-01
+title: Minutes of the session on 1 October 2026
+refs: [hardware-wallets/hardware-a]
+---
+
+## Attendance
+
+Three members.
+`;
+  const DECISION = `---\r
+kind: dispute_decision\r
+date: 2026-10-20\r
+title: Decision on dispute D-2026-7K3QX9\r
+refs: [D-2026-7K3QX9]\r
+---\r
+The committee kept the score.\r
+`;
+
+  it('loads minutes and dispute decisions with their front matter, text and sha256', () => {
+    const root = fixtureTree();
+    put(root, 'committee/minutes/2026-10-01.md', MINUTES);
+    put(root, 'committee/disputes/D-2026-7K3QX9.md', DECISION);
+    put(root, 'committee/rules-of-procedure.md', '# Rules\n');
+    const { content, issues } = checkTree(root);
+    expect(issues).toEqual([]);
+    expect(content.committee.map((entry) => entry.data)).toEqual([
+      {
+        path: 'committee/disputes/D-2026-7K3QX9.md',
+        kind: 'dispute_decision',
+        date: '2026-10-20',
+        title: 'Decision on dispute D-2026-7K3QX9',
+        refs: ['D-2026-7K3QX9'],
+        body: 'The committee kept the score.',
+        sha256: `sha256:${createHash('sha256').update(DECISION).digest('hex')}`,
+      },
+      expect.objectContaining({
+        path: 'committee/minutes/2026-10-01.md',
+        body: '## Attendance\n\nThree members.',
+      }),
+    ]);
+    expect(inputFiles(root)).toContain('committee/rules-of-procedure.md');
+  });
+
+  it('reports misplaced files, missing or invalid front matter and schema errors', () => {
+    const root = fixtureTree();
+    put(root, 'committee/minutes/october.md', MINUTES);
+    put(root, 'committee/minutes/2026-10-02.md', '# No front matter\n');
+    put(root, 'committee/minutes/2026-10-03.md', '---\nkind: [\n---\nText\n');
+    put(root, 'committee/minutes/2026-10-04.md', MINUTES);
+    put(
+      root,
+      'committee/disputes/D-2026-7K3QX9.md',
+      '---\nkind: minutes\ndate: 2026-10-20\ntitle: X\n---\n',
+    );
+    expect(issuesOf(root)).toEqual([
+      'committee/disputes/D-2026-7K3QX9.md: body: must not be empty',
+      'committee/disputes/D-2026-7K3QX9.md: kind: must be dispute_decision for committee/disputes/D-2026-7K3QX9.md',
+      'committee/disputes/D-2026-7K3QX9.md: refs: must include the dispute id D-2026-7K3QX9',
+      'committee/minutes/2026-10-02.md: (file): must start with YAML front matter between --- lines',
+      expect.stringMatching(
+        /^committee\/minutes\/2026-10-03\.md: \(front matter\): invalid YAML: /,
+      ),
+      'committee/minutes/2026-10-04.md: date: must match the date in the file name (2026-10-04)',
+      'committee/minutes/october.md: (file): must be committee/minutes/<YYYY-MM-DD>[-<slug>].md or committee/disputes/<dispute id>.md',
+    ]);
   });
 });
 

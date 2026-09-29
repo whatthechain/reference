@@ -51,6 +51,8 @@ export const FIELD_RULES: readonly FieldRule[] = [
   },
   { file: /^incidents\/[^/]+\.yaml$/, fields: [p('title'), p('summary'), p('affected')] },
   { file: /^changes\/[^/]+\.yaml$/, fields: [p('changes.*.reason')] },
+  // Minutes and dispute decisions: the whole file, front matter included (the title is text).
+  { file: /^committee\/.+\.md$/, fields: [] },
 ];
 
 /** The content directories the lint walks; fixtures/, wording/ and tooling are never linted. */
@@ -62,6 +64,7 @@ const CONTENT_DIRS = [
   'matrix',
   'incidents',
   'changes',
+  'committee',
 ];
 
 export interface WordingFinding {

@@ -1,6 +1,7 @@
 // Loads a reference tree and checks it: every file against its schema, then referential integrity
 // across files. Every problem is an Issue with the file (relative to the root) and a JSON path, so
 // `pnpm validate` can list them all at once instead of stopping at the first.
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
@@ -8,11 +9,15 @@ import { compareProductIds, type ProductInput } from '@whatthechain/scoring';
 import {
   CHANGES_FILE,
   catalogueOf,
+  DISPUTE_DECISION_FILE,
+  MINUTES_FILE,
   compareSemver,
   formatPath,
   parseAssessment,
   parseCategory,
   parseChanges,
+  parseCommitteeDocument,
+  parseCommitteeFrontMatter,
   parseEvidence,
   parseGlossaryTerm,
   parseIncident,
@@ -26,6 +31,7 @@ import {
   type Assessment,
   type Category,
   type ChangeEntry,
+  type CommitteeDocument,
   type EvidenceFile,
   type GlossaryTerm,
   type Incident,
@@ -51,11 +57,12 @@ export const compareText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0
 
 /**
  * The directories a release is built from. Everything else (fixtures/, golden/, packages/, tools/,
- * docs/, committee/) never enters a bundle.
+ * docs/) never enters a bundle.
  */
 export const CONTENT_DIRS = [
   'categories',
   'changes',
+  'committee',
   'glossary',
   'incidents',
   'matrix',
@@ -94,6 +101,8 @@ export interface Content {
   readonly matrices: ReadonlyMap<string, Loaded<Matrix>>;
   readonly changes: readonly Loaded<readonly ChangeEntry[]>[];
   readonly wording: ReadonlyMap<string, Loaded<WordingList>>;
+  /** Minutes and dispute decisions (committee/minutes/, committee/disputes/), in path order. */
+  readonly committee: readonly Loaded<CommitteeDocument>[];
 }
 
 const isDir = (path: string) => existsSync(path) && statSync(path).isDirectory();
@@ -126,6 +135,9 @@ function methodDir(root: string): string {
   return isDir(join(root, 'method', 'versions')) ? 'method/versions' : 'method';
 }
 
+/** `---` front matter `---` then the Markdown body (LF or CRLF line ends). */
+const FRONT_MATTER = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/;
+
 const stem = (file: string) => file.slice(file.lastIndexOf('/') + 1).replace(/\.yaml$/, '');
 
 class Collector {
@@ -138,6 +150,43 @@ class Collector {
 
   add(file: string, path: string, message: string): void {
     this.issues.push({ file, path, message });
+  }
+
+  /**
+   * Reads a committee document: YAML front matter between `---` lines, then the Markdown text. The
+   * sha256 is of the whole file, as in the bundle's checksums. Null (with issues) when not valid.
+   */
+  readDocument(file: string): CommitteeDocument | null {
+    const bytes = readFileSync(join(this.root, file));
+    const match = FRONT_MATTER.exec(bytes.toString('utf8'));
+    if (!match) {
+      this.add(file, '(file)', 'must start with YAML front matter between --- lines');
+      return null;
+    }
+    let data: unknown;
+    try {
+      data = parse(match[1] ?? '');
+    } catch (error) {
+      const message = error instanceof Error ? error.message.split('\n')[0] : String(error);
+      this.add(file, '(front matter)', `invalid YAML: ${message ?? ''}`);
+      return null;
+    }
+    try {
+      const front = parseCommitteeFrontMatter(data, file);
+      return parseCommitteeDocument(
+        {
+          path: file,
+          ...front,
+          body: match[2] ?? '',
+          sha256: `sha256:${createHash('sha256').update(bytes).digest('hex')}`,
+        },
+        file,
+      );
+    } catch (error) {
+      if (!(error instanceof SchemaError)) throw error;
+      for (const issue of error.issues) this.add(file, issue.path, issue.message);
+      return null;
+    }
   }
 
   /** Reads and parses a YAML file; null (with issues recorded) when it is not valid. */
@@ -232,6 +281,23 @@ function load(root: string, out: Collector) {
     if (data !== null) changes.push({ file, data: data.changes });
   }
 
+  // Minutes and dispute decisions. Other Markdown directly under committee/ (rules of procedure)
+  // is an input file but not a committee document.
+  const committee: Loaded<CommitteeDocument>[] = [];
+  for (const file of files.filter((f) => /^committee\/(?:minutes|disputes)\//.test(f))) {
+    expect(file);
+    if (!MINUTES_FILE.test(file) && !DISPUTE_DECISION_FILE.test(file)) {
+      out.add(
+        file,
+        '(file)',
+        'must be committee/minutes/<YYYY-MM-DD>[-<slug>].md or committee/disputes/<dispute id>.md',
+      );
+      continue;
+    }
+    const data = out.readDocument(file);
+    if (data !== null) committee.push({ file, data });
+  }
+
   const products = new Map<string, ProductEntry>();
   const productFile = /^products\/([^/]+)\/([^/]+)\/(product|assessment|evidence)\.yaml$/;
   const dirs = new Set<string>();
@@ -290,6 +356,7 @@ function load(root: string, out: Collector) {
     matrices,
     changes,
     wording,
+    committee,
   } satisfies Content;
 }
 

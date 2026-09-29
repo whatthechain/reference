@@ -15,6 +15,7 @@ import {
   uniqueList,
 } from './ids.ts';
 import { CHANGE_EVENT_TYPES } from './changes.ts';
+import { committeeDocumentSchema } from './committee.ts';
 import { glossaryTermSchema, incidentSchema, matrixSchema, sourceSchema } from './library.ts';
 import {
   categorySchema,
@@ -86,8 +87,9 @@ function checkSortedKeys(
 /**
  * The parsed reference files behind the numbers, so that a consumer can load a release without the
  * repository: the active method version and every category, product, assessment (with rationale,
- * confidence and evidence ids), evidence file, glossary term, source, matrix and incident. Each
- * list is sorted by id (evidence files and assessments by product_id).
+ * confidence and evidence ids), evidence file, glossary term, source, matrix, incident and committee
+ * document. Each list is sorted by id (evidence files and assessments by product_id, committee
+ * documents by path).
  */
 export const bundleLibrarySchema = z
   .strictObject({
@@ -101,6 +103,11 @@ export const bundleLibrarySchema = z
     sources: z.array(sourceSchema),
     matrices: z.array(matrixSchema),
     incidents: z.array(incidentSchema),
+    /**
+     * Committee minutes and dispute decisions (committee/**), sorted by path. Optional: bundles
+     * built before committee documents were carried have none.
+     */
+    committee: z.array(committeeDocumentSchema).optional(),
   })
   .superRefine((library, ctx) => {
     const byId = (list: readonly { id: string }[]) => list.map((entry) => entry.id);
@@ -114,6 +121,12 @@ export const bundleLibrarySchema = z
     checkSortedKeys(byId(library.sources), ctx, ['sources'], 'id');
     checkSortedKeys(byId(library.matrices), ctx, ['matrices'], 'id');
     checkSortedKeys(byId(library.incidents), ctx, ['incidents'], 'id');
+    checkSortedKeys(
+      (library.committee ?? []).map((doc) => doc.path),
+      ctx,
+      ['committee'],
+      'path',
+    );
 
     const products = new Set(byId(library.products));
     const evidenceIds = new Map(
@@ -231,10 +244,7 @@ function checkLibrary(bundle: BundleShape, ctx: z.core.$RefinementCtx): void {
           path: [...path, 'retired'],
         });
       }
-      const criteria = new Set([
-        ...Object.keys(entry.scores),
-        ...Object.keys(assessment.criteria),
-      ]);
+      const criteria = new Set([...Object.keys(entry.scores), ...Object.keys(assessment.criteria)]);
       for (const criterion of criteria) {
         const assessed = Object.hasOwn(assessment.criteria, criterion)
           ? assessment.criteria[criterion]
@@ -261,6 +271,16 @@ function checkLibrary(bundle: BundleShape, ctx: z.core.$RefinementCtx): void {
       }
     }
   }
+  (library.committee ?? []).forEach((doc, index) => {
+    const checksum = Object.hasOwn(bundle.checksums, doc.path) ? bundle.checksums[doc.path] : null;
+    if (checksum !== doc.sha256) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `must be the bundle's checksum of ${doc.path}`,
+        path: ['library', 'committee', index, 'sha256'],
+      });
+    }
+  });
   library.products.forEach((product, index) => {
     if (!bundled.has(product.id)) {
       ctx.addIssue({

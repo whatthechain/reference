@@ -130,7 +130,8 @@ const sortedById = <T extends { id: string }>(map: ReadonlyMap<string, Loaded<T>
 /**
  * The parsed files behind the numbers (contract: docs/spec/reference-import.md §2 of the platform):
  * the active method version and the categories, scored products with their assessments and
- * evidence, glossary, sources, matrices and incidents. Every list is sorted by id.
+ * evidence, glossary, sources, matrices, incidents and committee documents. Every list is sorted by
+ * id (committee documents by path).
  */
 function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibrary {
   if (content.active === null) throw new BundleError('no method version to bundle');
@@ -147,6 +148,9 @@ function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibr
     sources: sortedById(content.sources),
     matrices: sortedById(content.matrices),
     incidents: sortedById(content.incidents),
+    committee: content.committee
+      .map((entry) => entry.data)
+      .sort((a, b) => compareText(a.path, b.path)),
   };
 }
 

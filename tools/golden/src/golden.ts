@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -236,9 +236,10 @@ export function serialise(document: unknown): string {
   return `${JSON.stringify(document, null, 2)}\n`;
 }
 
+/** The scoring fixtures: directories of fixtures/ with a method (fixtures/committee has none). */
 export function fixtureNames(): string[] {
   return readdirSync(FIXTURES_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    .filter((entry) => entry.isDirectory() && existsSync(join(FIXTURES_DIR, entry.name, 'method')))
     .map((entry) => entry.name)
     .sort();
 }

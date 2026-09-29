@@ -16,6 +16,11 @@ export const PRODUCT_ID = new RegExp(`^(${KEBAB})/(${KEBAB})$`);
 export const SOURCE_ID = new RegExp(`^src-${SEGMENT}(?:-${SEGMENT})+$`);
 /** `inc-<year>-<country>-<slug>`, e.g. `inc-2013-cy-bail-in`; `xx` for no single country. */
 export const INCIDENT_ID = new RegExp(`^inc-(\\d{4})-([a-z]{2})-${SEGMENT}(?:-${SEGMENT})*$`);
+/**
+ * A dispute's public id, assigned by the platform: `D-<year>-<6 Crockford base32 digits>` (upper
+ * case, without I, L, O and U), e.g. `D-2026-7K3QX9`.
+ */
+export const DISPUTE_ID = /^D-\d{4}-[0-9A-HJKMNP-TV-Z]{6}$/;
 /** Evidence items are numbered per product: `ev-001`, `ev-fee-schedule`. */
 export const EVIDENCE_ID = new RegExp(`^ev-${SEGMENT}(?:-${SEGMENT})*$`);
 /** `<publisher>-<dataset>-<variant>`, e.g. `ecb-hicp-ea-yoy`. */
@@ -48,6 +53,7 @@ export const termIdSchema = kebabIdSchema.meta({
 export const productIdSchema = id(PRODUCT_ID, '<category>/<kebab-name>');
 export const sourceIdSchema = id(SOURCE_ID, 'src-<publisher>-<slug>');
 export const incidentIdSchema = id(INCIDENT_ID, 'inc-<year>-<country>-<slug>');
+export const disputeIdSchema = id(DISPUTE_ID, 'D-<year>-<6 Crockford base32 digits>');
 export const evidenceIdSchema = id(EVIDENCE_ID, 'ev-<slug>');
 export const seriesIdSchema = id(SERIES_ID, '<publisher>-<dataset>-<variant>');
 export const contentIdSchema = id(CONTENT_ID, '<kind>/<kebab-name>');

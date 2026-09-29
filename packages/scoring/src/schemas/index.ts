@@ -8,6 +8,7 @@
  */
 import { bundleSchema } from './bundle.ts';
 import { changesFileSchema } from './changes.ts';
+import { committeeDocumentSchema, committeeFrontMatterSchema } from './committee.ts';
 import { parseWith } from './errors.ts';
 import {
   glossaryTermSchema,
@@ -28,6 +29,7 @@ import { wordingListSchema } from './wording.ts';
 export * from './adapters.ts';
 export * from './bundle.ts';
 export * from './changes.ts';
+export * from './committee.ts';
 export * from './errors.ts';
 export * from './ids.ts';
 export * from './json-schema.ts';
@@ -69,3 +71,7 @@ export const parseBundle = (input: unknown, source?: string) =>
   parseWith(bundleSchema, input, source);
 export const parseChanges = (input: unknown, source?: string) =>
   parseWith(changesFileSchema, input, source);
+export const parseCommitteeFrontMatter = (input: unknown, source?: string) =>
+  parseWith(committeeFrontMatterSchema, input, source);
+export const parseCommitteeDocument = (input: unknown, source?: string) =>
+  parseWith(committeeDocumentSchema, input, source);
