@@ -183,6 +183,97 @@ describe('German list', () => {
   });
 });
 
+describe('Spanish list', () => {
+  it.each([
+    ['Recomendamos un monedero de hardware.', 'recommend', 'Recomendamos'],
+    ['No recomendamos esta plataforma.', 'recommend', 'recomendamos'],
+    ['Muy recomendable para principiantes', 'recommend', 'recomendable'],
+    ['Nuestras recomendaciones para 2027', 'recommend', 'recomendaciones'],
+    ['RECOMENDACIÓN DE COMPRA', 'recommend', 'RECOMENDACIÓN'],
+    ['Te lo recomiendo.', 'recommend', 'recomiendo'],
+    ['La redacción recomienda el monedero A.', 'recommend', 'recomienda'],
+    ['Queremos recomendártelo.', 'recommend', 'recomendártelo'],
+    ['Le aconsejamos un monedero frío.', 'recommend', 'Le aconsejamos'],
+    ['Nuestra elección: el monedero B', 'recommend', 'Nuestra elección'],
+    ['Nuestra seleccion de monederos', 'recommend', 'Nuestra seleccion'],
+    ['Es la mejor opción.', 'best-choice', 'mejor opción'],
+    ['Los mejores monederos de 2027', 'best-choice', 'mejores monederos'],
+    ['El mejor monedero frío', 'best-choice', 'mejor monedero'],
+    ['Las mejores criptomonedas', 'best-choice', 'mejores criptomonedas'],
+    ['Lo mejor para usted', 'best-choice', 'mejor para usted'],
+    ['Este monedero es adecuado para ti.', 'suitable-for-you', 'adecuado para ti'],
+    ['productos adecuados para ustedes', 'suitable-for-you', 'adecuados para ustedes'],
+    ['Ideal para usted', 'suitable-for-you', 'Ideal para usted'],
+    ['Te conviene diversificar.', 'suitable-for-you', 'Te conviene'],
+    ['Deberías comprar bitcoin.', 'you-should', 'Deberías'],
+    ['deberias vender', 'you-should', 'deberias'],
+    ['Usted debería esperar.', 'you-should', 'Usted debería'],
+    ['Debes guardar la frase semilla aquí.', 'you-should', 'Debes'],
+    ['Debe usted actuar hoy.', 'you-should', 'Debe usted'],
+    ['¡Compra ahora!', 'buy-now', 'Compra ahora'],
+    ['¡Cómpralo ahora!', 'buy-now', 'Cómpralo ahora'],
+    ['Véndeselo ahora.', 'buy-now', 'Véndeselo ahora'],
+    ['Invierta ahora en oro.', 'buy-now', 'Invierta ahora'],
+    ['Comprar en la caída', 'buy-now', 'Comprar en la caída'],
+    ['No te lo pierdas.', 'buy-now', 'No te lo pierdas'],
+    ['antes de que sea demasiado tarde', 'buy-now', 'antes de que sea demasiado tarde'],
+    ['Nuestro precio objetivo es 150.000.', 'price-target', 'precio objetivo'],
+    ['Predicción de precio para 2030', 'price-target', 'Predicción de precio'],
+    ['Una fuerte señal de compra', 'price-target', 'señal de compra'],
+    ['senales de venta', 'price-target', 'senales de venta'],
+    ['Asesoramiento independiente desde 2026', 'independent-advice', 'Asesoramiento independiente'],
+    [
+      'asesoría financiera independiente',
+      'independent-advice',
+      'asesoría financiera independiente',
+    ],
+    ['Asesores imparciales', 'independent-advice', 'Asesores imparciales'],
+    ['Rentabilidad garantizada del 8 %', 'guaranteed-returns', 'Rentabilidad garantizada'],
+    ['ganancias garantizadas', 'guaranteed-returns', 'ganancias garantizadas'],
+    ['El staking es sin riesgo.', 'guaranteed-returns', 'sin riesgo'],
+    ['una inversión libre de riesgos', 'guaranteed-returns', 'libre de riesgos'],
+    ['Es una apuesta segura.', 'guaranteed-returns', 'apuesta segura'],
+  ])('flags %j as %s', (text, ruleId, match) => {
+    expect(hitsOf(text, 'es')).toEqual([[ruleId, match]]);
+  });
+
+  it.each([
+    'Se clasifica así con esta ponderación: 82 de 100.',
+    'Clasificación según su ponderación',
+    'Una calificación independiente según la metodología publicada.',
+    'El criterio mide quién controla las claves; el gráfico muestra la propiedad.',
+    'WhatTheChain explica, mide y compara. WhatTheChain no ofrece asesoramiento de inversión, jurídico ni fiscal y no indica a nadie qué comprar.',
+    'Esto no es asesoramiento de inversión.',
+    '¿Qué se considera asesoramiento en materia de inversión según MiFID II?',
+    'Sin cuenta. Sin publicidad. Sin señales de precio. La metodología y los conflictos de interés son públicos.',
+    'El personal debe iniciar sesión con una llave de acceso.',
+    'El lector debería poder comprobarlo.',
+    'A la economía le conviene la estabilidad.',
+    'El Banco de España publica una previsión de crecimiento.',
+    'El tipo libre de riesgo es una referencia de la política monetaria.',
+    'La tasa de interés libre de riesgo bajó.',
+    'Los depósitos están garantizados hasta 100.000 euros.',
+    'La Recomendación de la Comisión sobre el euro digital',
+    'Las Recomendaciones del GAFI se aplican a las plataformas de intercambio.',
+    'El Consejo de la UE adoptó el reglamento.',
+    'Buenas prácticas, en el mejor de los casos, y mejor documentado.',
+    'No perder el plazo de presentación.',
+    'La recompensa por bloque se reduce a la mitad.',
+    'Compramos datos a fuentes oficiales.',
+    'Iniciar sesión con una llave de acceso',
+    'Año de nacimiento: 1985. Niñez, pingüino, cigüeña.',
+    'Independencia de la calificación',
+  ])('keeps %j clean', (text) => {
+    expect(hitsOf(text, 'es')).toEqual([]);
+  });
+
+  it('reports a hit next to an exception that does not cover it', () => {
+    expect(hitsOf('Recomendamos las Recomendaciones del GAFI.', 'es')).toEqual([
+      ['recommend', 'Recomendamos'],
+    ]);
+  });
+});
+
 describe('lists', () => {
   it.each(LIST_LOCALES)('%s: every permitted alternative passes its own list', (locale) => {
     for (const rule of LISTS[locale].rules) {
@@ -193,6 +284,7 @@ describe('lists', () => {
   it('keeps the same rule ids in every locale', () => {
     const ids = (locale: WordingLocale) => LISTS[locale].rules.map((rule) => rule.id);
     expect(ids('de')).toEqual(ids('en'));
+    expect(ids('es')).toEqual(ids('en'));
   });
 
   it.each(LIST_LOCALES)(
@@ -236,6 +328,47 @@ describe('normalisation', () => {
     expect(hitsOf('Kursziel', 'de')).toEqual(
       hitsOf('KURSZIEL', 'de').map(() => ['price-target', 'Kursziel']),
     );
+  });
+
+  it.each([
+    ['RECOMENDACIÓN', 'RECOMENDACIÓN'],
+    ['recomendacion', 'recomendacion'],
+    ['recomendación', 'recomendación'],
+    ['Recomendaci\u0301on', 'Recomendaci\u0301on'],
+    ['¿Deberías?', 'Deberías'],
+    ['¡DEBERIAS!', 'DEBERIAS'],
+    ['«señal de compra»', 'señal de compra'],
+    ['SEÑAL-DE-COMPRA', 'SEÑAL-DE-COMPRA'],
+  ])('folds Spanish accents, ñ and punctuation in %j', (text, match) => {
+    expect(hitsOf(text, 'es').map(([, m]) => m)).toEqual([match]);
+  });
+
+  it.each([
+    ['cómpralo ahora', 'compra ahora'],
+    ['cómpralos ahora', 'compra ahora'],
+    ['véndeselo ahora', 'vende ahora'],
+    ['invertirlo ahora', 'invertir ahora'],
+    ['aprovéchala ahora', 'aprovecha ahora'],
+  ])('lets a Spanish verb take enclitic pronouns: %j', (text, term) => {
+    const match = createMatcher([{ id: 'x', terms: [term], permitted: ['y'] }], 'es');
+    expect(match(text).map((hit) => hit.match)).toEqual([text]);
+  });
+
+  it('adds enclitics only to Spanish words of four or more letters without a trailing *', () => {
+    expect(compileTerm('compra ya', 'es')).toBe(
+      '(?<![\\p{L}\\p{N}])compra(?:me|te|se|nos|os|l[aeo]s?){0,2} ?ya(?![\\p{L}\\p{N}])',
+    );
+    expect(compileTerm('recomend*', 'es')).toBe('(?<![\\p{L}\\p{N}])recomend[\\p{L}\\p{N}]*');
+    const short = createMatcher([{ id: 'x', terms: ['para ti'], permitted: ['y'] }], 'es');
+    expect(short('para tilo')).toEqual([]);
+    const en = createMatcher([{ id: 'x', terms: ['compra'], permitted: ['y'] }], 'en');
+    expect(en('compralo')).toEqual([]);
+  });
+
+  it('folds ü and ñ to the base letter in Spanish, not as in German', () => {
+    const match = createMatcher([{ id: 'x', terms: ['pingüino', 'año'], permitted: ['y'] }], 'es');
+    expect(match('PINGUINO ANO').map((hit) => hit.match)).toEqual(['PINGUINO', 'ANO']);
+    expect(match('pingueino')).toEqual([]);
   });
 
   it('keeps an empty text clean', () => {
@@ -417,6 +550,8 @@ describe('list input', () => {
     const text = 'We recommend the best choice. Wir empfehlen die beste Wahl.';
     expect(createListMatcher(LISTS.en)(text)).toEqual(findProhibited(text, 'en'));
     expect(createListMatcher(LISTS.de)(text)).toEqual(findProhibited(text, 'de'));
+    const es = 'Recomendamos la mejor opción.';
+    expect(createListMatcher(LISTS.es)(es)).toEqual(findProhibited(es, 'es'));
   });
 
   it('orders rule ids by code units, not by locale collation', () => {
@@ -440,7 +575,7 @@ describe('list input', () => {
     expect(isWordingLocale(undefined)).toBe(false);
   });
 
-  it('normalises Spanish like English (no German folding)', () => {
+  it('normalises Spanish without German folding', () => {
     const match = createMatcher([{ id: 'x', terms: ['recomendamos'], permitted: ['mide'] }], 'es');
     expect(match('Recomendámos').map((hit) => hit.match)).toEqual(['Recomendámos']);
     const de = createMatcher([{ id: 'x', terms: ['fuer'], permitted: ['y'] }], 'es');

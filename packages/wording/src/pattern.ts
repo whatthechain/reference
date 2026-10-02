@@ -3,12 +3,19 @@ import type { WordingLocale } from './types.ts';
 
 const WORD_CHAR = '[\\p{L}\\p{N}]';
 const WORD_CORE = /^[\p{L}\p{N}]+$/u;
+// Spanish attaches unstressed object pronouns to imperatives, infinitives and gerunds ("cómprelo",
+// "véndeselo", "recomendárnoslo"); the stress accent this adds is folded away by `normalise`.
+const ES_ENCLITICS = '(?:me|te|se|nos|os|l[aeo]s?){0,2}';
+// Shorter words ("ti", "te", "ya") are pronouns and particles, never verbs that take enclitics.
+const ES_ENCLITIC_MIN = 4;
 
 /**
  * Compiles one list term (README term syntax) to a regular-expression source that runs on
  * normalised text. Words are joined by an optional space, so a phrase also matches its compound
  * ("kauf signal" matches "kaufsignal"); `*` at a word's start or end allows a compound head or an
- * ending. Throws on a term that is empty or contains anything but letters, digits and `*`.
+ * ending. German folded umlauts also match the bare vowel; a Spanish word of four or more letters
+ * without a trailing `*` also matches with up to two enclitic pronouns attached.
+ * Throws on a term that is empty or contains anything but letters, digits and `*`.
  */
 export function compileTerm(term: string, locale: WordingLocale): string {
   const words = normalise(term, locale).text.split(' ').filter(Boolean);
@@ -23,7 +30,10 @@ export function compileTerm(term: string, locale: WordingLocale): string {
       );
     }
     // German text may drop the umlaut ("fur" for "für"): the folded "ue" also matches a bare "u".
-    const letters = locale === 'de' ? core.replace(/([aou])e/g, '$1e?') : core;
+    let letters = locale === 'de' ? core.replace(/([aou])e/g, '$1e?') : core;
+    // Spanish: a whole word also matches with attached enclitic pronouns ("compra ahora" covers
+    // "cómpralo ahora"); a word ending in `*` already allows any ending.
+    if (locale === 'es' && !tail && core.length >= ES_ENCLITIC_MIN) letters += ES_ENCLITICS;
     // Whole-word boundaries only at the ends of the phrase, and only where no `*` is written.
     const lead = head ? `${WORD_CHAR}*` : index === 0 ? `(?<!${WORD_CHAR})` : '';
     const trail = tail ? `${WORD_CHAR}*` : index === words.length - 1 ? `(?!${WORD_CHAR})` : '';

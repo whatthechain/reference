@@ -6,7 +6,7 @@ import { createListMatcher } from './matcher.ts';
 import type { WordingHit, WordingList, WordingLocale } from './types.ts';
 
 /** Locales with a list in wording/ today. */
-export const LIST_LOCALES = ['en', 'de'] as const satisfies readonly WordingLocale[];
+export const LIST_LOCALES = ['en', 'de', 'es'] as const satisfies readonly WordingLocale[];
 export type ListLocale = (typeof LIST_LOCALES)[number];
 
 function load(locale: ListLocale): WordingList {
@@ -14,9 +14,17 @@ function load(locale: ListLocale): WordingList {
   return parseWordingList(parse(readFileSync(url, 'utf8')), `wording/${locale}.yaml`);
 }
 
-export const LISTS: Readonly<Record<ListLocale, WordingList>> = { en: load('en'), de: load('de') };
+export const LISTS: Readonly<Record<ListLocale, WordingList>> = {
+  en: load('en'),
+  de: load('de'),
+  es: load('es'),
+};
 
-const MATCHERS = { en: createListMatcher(LISTS.en), de: createListMatcher(LISTS.de) };
+const MATCHERS = {
+  en: createListMatcher(LISTS.en),
+  de: createListMatcher(LISTS.de),
+  es: createListMatcher(LISTS.es),
+};
 
 export function findProhibited(text: string, locale: ListLocale): WordingHit[] {
   return MATCHERS[locale](text);

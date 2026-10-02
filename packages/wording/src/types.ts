@@ -1,7 +1,8 @@
 /**
  * Locales that can have a wording list: the same set as the `locale` of the reference wording
- * list schema. ES joins in Phase 3 through the readiness gate; until then `wording/es.yaml` is
- * absent and Spanish text normalises like English.
+ * list schema. ES joined in Phase 3 (P3-M5) as a draft list behind the readiness gate. Spanish
+ * text normalises like English (accents, `ü` and `ñ` fold to the base letter); term compilation
+ * adds Spanish enclitic pronouns (see `compileTerm`).
  */
 export const WORDING_LOCALES = ['en', 'de', 'es'] as const;
 export type WordingLocale = (typeof WORDING_LOCALES)[number];

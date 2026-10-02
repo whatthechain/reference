@@ -1,0 +1,247 @@
+# WhatTheChain lista de redacción: español.
+#
+# LEGAL_REVIEW(wording-es): counsel reviews every rule, term and exception before launch and after
+# each change (CNMV practice on "asesoramiento en materia de inversión", art. 125.1.g) LMV/Ley
+# 6/2023, MiFID II art. 4(1)(4); CNMV Circular 1/2022 on crypto-asset advertising; and the
+# equivalents in each Spanish-speaking jurisdiction served). Until then this list is a defensible
+# engineering draft written for review by a native editor, not legal advice.
+#
+# Sources (binding): concept paper §15, architecture Appendix C and the homepage design prompt's
+# "Wording guide" table (see en.yaml). This list carries the same rule ids as en.yaml, written as a
+# careful Spanish editor would, with the inflections Spanish needs (gender and number endings,
+# tú/usted/vosotros forms, enclitic pronouns).
+#
+# Format: see README.md. Case, accents (á é í ó ú = a e i o u, ü = u, ñ = n), apostrophes and
+# hyphens do not matter; a space or hyphen inside a term matches a space, a hyphen or nothing;
+# `*` at the end of a word allows any ending (recomend* covers recomendamos, recomendación,
+# recomendable, recomendárselo). A Spanish term word of four or more letters without `*` also
+# matches with up to two attached enclitic pronouns (compra ahora covers "cómpralo ahora",
+# vende ahora covers "véndeselo ahora").
+# The platform generates packages/wording/src/lists/es.ts from this file (`pnpm wording:sync`).
+
+locale: es
+rules:
+  - id: recommend
+    terms:
+      - recomend*
+      - recomiend*
+      - aconsejamos
+      - le aconsejamos
+      - te aconsejamos
+      - asesoramos
+      - nuestro consejo
+      - nuestros consejos
+      - nuestra elección
+      - nuestras elecciones
+      - nuestra selección
+      - nuestro favorito
+      - nuestros favoritos
+      - nuestra apuesta
+      - selección del editor
+      - selección de la redacción
+      - elección del editor
+      - elección de la redacción
+    except:
+      # Nombres propios de instrumentos normativos, citados como hechos en contenidos de regulación.
+      - Recomendación* del GAFI
+      - Recomendacion* del GAFI
+      - Recomendación* de la FATF
+      - Recomendación* de la Comisión
+      - Recomendación* del Consejo
+    permitted:
+      - se clasifica así con esta ponderación
+      - calificado según
+      - según la metodología publicada
+    note: >-
+      Cualquier forma de «recomendar» queda excluida, también negada («no recomendamos») y en
+      sustantivos («recomendación», «recomendable»): una recomendación negada sigue orientando al
+      lector. «Consejo» solo no se marca (Consejo de la UE, Consejo de Estabilidad Financiera);
+      solo «nuestro consejo». Describir lo que mide la metodología.
+
+  - id: best-choice
+    terms:
+      - mejor opción
+      - mejores opciones
+      - mejor elección
+      - mejor para ti
+      - mejor para usted*
+      - mejor inversión
+      - mejores inversiones
+      - mejor monedero*
+      - mejores monederos
+      - mejor billetera*
+      - mejores billeteras
+      - mejor wallet*
+      - mejores wallets
+      - mejor criptomoneda*
+      - mejores criptomonedas
+      - mejores criptos
+      - mejores monedas
+      - ganador* de la comparativa
+    permitted:
+      - clasificación según su ponderación
+      - la mejor calificada con la ponderación por defecto
+    note: >-
+      «mejor» solo no se marca («buenas prácticas», «en el mejor de los casos», «mejor
+      documentado»); solo la afirmación de selección. Una clasificación vale siempre «con esta
+      ponderación».
+
+  - id: suitable-for-you
+    terms:
+      - adecuad* para ti
+      - adecuad* para usted*
+      - apropiad* para ti
+      - apropiad* para usted*
+      - idóne* para ti
+      - idóne* para usted*
+      - ideal para ti
+      - ideal para usted*
+      - perfect* para ti
+      - perfect* para usted*
+      - óptim* para ti
+      - óptim* para usted*
+      - hecho para ti
+      - hecha para ti
+      - lo que necesitas
+      - te conviene
+      - encaja contigo
+      - encaja con usted*
+    permitted:
+      - mide
+      - muestra
+      - propiedad
+    note: >-
+      La idoneidad para una persona es el núcleo del asesoramiento de inversión (test de idoneidad
+      de MiFID II). Describir propiedades del producto. «le conviene» no se marca: también es
+      tercera persona («a la economía le conviene»).
+
+  - id: you-should
+    terms:
+      - deberías
+      - deberíais
+      - debería usted
+      - usted debería
+      - deberían ustedes
+      - ustedes deberían
+      - debes
+      - debéis
+      - debe usted
+      - usted debe
+      - deben ustedes
+      - ustedes deben
+      - más te vale
+    permitted:
+      - según la metodología publicada
+      - la metodología muestra
+    note: >-
+      «debería» y «debe» solos no se marcan: son también tercera persona («el personal debe
+      iniciar sesión con una llave de acceso», «el lector debería poder comprobarlo»). Solo la
+      instrucción dirigida al lector.
+
+  - id: buy-now
+    terms:
+      - compra ahora
+      - compre ahora
+      - comprar ahora
+      - compra ya
+      - compre ya
+      - compra hoy
+      - compre hoy
+      - vende ahora
+      - venda ahora
+      - vender ahora
+      - invierte ahora
+      - invierta ahora
+      - invertir ahora
+      - compra* la bajada
+      - compra* en la caída
+      - no te lo pierdas
+      - no se lo pierda
+      - no te pierdas esta
+      - no se pierda esta
+      - aprovecha ahora
+      - aprovecha esta oportunidad
+      - antes de que sea tarde
+      - antes de que sea demasiado tarde
+    permitted:
+      - según la metodología publicada
+    note: >-
+      Llamadas a operar. «no perder» solo no se marca, para que una guía fiscal pueda decir «no
+      perder el plazo de presentación».
+
+  - id: price-target
+    terms:
+      - precio objetivo
+      - precios objetivo
+      - objetivo* de precio*
+      - predicción* de precio*
+      - predicciones de precio*
+      - pronóstico* de precio*
+      - previsión* de precio*
+      - previsiones de precio*
+      - señal* de compra
+      - señales de compra
+      - señal* de venta
+      - señales de venta
+      - señal* de trading
+      - señales de trading
+      - señal* de negociación
+      - señales de negociación
+      - to the moon
+      - hasta la luna
+    permitted:
+      - datos
+      - fuente
+      - tesis y contratesis
+    note: >-
+      «previsión» y «señal» solas no se marcan: los contenidos macro informan de previsiones de
+      los bancos centrales, y el sitio dice «sin señales de precio».
+
+  - id: independent-advice
+    terms:
+      - asesor* independiente*
+      - asesor* financier* independiente*
+      - asesor* de inversión independiente*
+      - asesor* imparcial*
+      - asesor* objetiv*
+      - asesor* neutral*
+    permitted:
+      - calificación independiente
+      - valoración independiente
+    note: >-
+      La plataforma califica, no asesora. «asesoramiento de inversión» solo no se marca: el aviso
+      «no ofrece asesoramiento de inversión, jurídico ni fiscal» y los contenidos de regulación lo
+      necesitan. Solo la pretensión de asesorar (de forma independiente).
+
+  - id: guaranteed-returns
+    terms:
+      - rentabilidad* garantizada*
+      - rendimiento* garantizado*
+      - beneficio* garantizado*
+      - ganancia* garantizada*
+      - ingresos garantizados
+      - subida* garantizada*
+      - rentabilidad* segura*
+      - ganancia* segura*
+      - sin riesgo*
+      - libre* de riesgo*
+      - exent* de riesgo*
+      - apuesta segura
+      - no puede salir mal
+      - no puedes perder
+      - no se puede perder
+    except:
+      # El tipo libre de riesgo es un término económico que explica la Lente Macro.
+      - tipo* libre* de riesgo
+      - tipo* de interés libre* de riesgo
+      - tipo* sin riesgo
+      - tasa* libre* de riesgo
+      - tasa* de interés libre* de riesgo
+      - tasa* sin riesgo
+    permitted:
+      - muestra
+      - según la metodología publicada
+      - datos
+    note: >-
+      Promesas de resultado. «garantizado» solo no se marca («los depósitos están garantizados
+      hasta 100.000 euros»).
