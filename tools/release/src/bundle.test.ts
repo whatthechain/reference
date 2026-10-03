@@ -93,7 +93,7 @@ describe('bundle', () => {
       tag: 'ratings-2026-10-15',
       method_version: '0.0.0-fixture',
       generated_at: AT,
-      licence: 'TODO',
+      licence: 'CC-BY-4.0',
       changes: [],
     });
     expect(parseBundle(JSON.parse(renderBundle(bundle).bundle))).toEqual(bundle);

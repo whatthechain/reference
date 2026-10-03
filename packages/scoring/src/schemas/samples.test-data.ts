@@ -178,7 +178,7 @@ export const APPENDIX_A_BUNDLE = `{
   "method_version": "1.0.0",
   "scoring_version": "1.0.3",
   "generated_at": "2026-10-15T09:00:00Z",
-  "licence": "TODO",
+  "licence": "CC-BY-4.0",
   "categories": {
     "hardware-wallets": {
       "default_weights": { "security": 25, "control": 20, "cost": 10, "regulatory": 10, "privacy": 15, "usability": 10, "recovery": 5, "compatibility": 5 },

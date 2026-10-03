@@ -4,9 +4,14 @@ How a change to a published rating, the method or the committee record gets into
 may approve it. Sources: architecture §6.2 (pipeline and four-eyes rule) and §13, concept paper
 §16–17.
 
-> Status: written before the GitHub organisation exists. The settings below are applied with the
-> `gh` recipe at the end once it does. TODO(to be provided by the client): the organisation name
-> (assumed `whatthechain`), the members of each team, and who chairs the rating committee.
+> Status: the GitHub organisation is `whatthechain`, this repository is `whatthechain/reference`,
+> and the npm scope `@whatthechain` is secured. Every team currently has one member, `@kwizzn`, who
+> also chairs the rating committee (decided 2026-10-03). The teams and labels are created with the
+> `gh` recipe at the end. With one member, the four-eyes rule (two approvals, no self-approval)
+> cannot be met yet: a ruleset that requires it would block every merge. The ruleset for `main` is
+> therefore applied once a second member joins; the release-tag ruleset applies now. The rules
+> themselves stay as written; until then the four-eyes rule is a commitment, not an enforced
+> setting.
 
 ## Principles
 
@@ -30,9 +35,32 @@ may approve it. Sources: architecture §6.2 (pipeline and four-eyes rule) and §
 | `@whatthechain/editors`          | Write           | Editorial staff                | `glossary/`, `sources/`, `incidents/`, `matrix/`, `wording/` (with the committee) |
 | `@whatthechain/maintainers`      | Maintain        | Engineers                      | everything else: `packages/`, `tools/`, `schemas/`, CI                            |
 
-- The chair team has two members so that the deputy can approve the chair's own minutes.
+- The chair team has two members so that the deputy can approve the chair's own minutes (once a
+  second member joins; see the status note above).
 - Nobody has the Admin role on the repository day to day. Organisation owners change settings only
   through a pull request to this document followed by the recipe below.
+
+Current members (2026-10-03):
+
+| Team               | Members   |
+| ------------------ | --------- |
+| `rating-committee` | `@kwizzn` |
+| `committee-chair`  | `@kwizzn` |
+| `editors`          | `@kwizzn` |
+| `maintainers`      | `@kwizzn` |
+
+The chair of the rating committee is `@kwizzn`.
+
+## Roles
+
+### `data-desk`
+
+The `owner` of every source register entry (`sources/*.yaml`). Held by `@kwizzn`. The data desk:
+
+- re-checks each source on its `cadence`;
+- notices changes to a source's URL or data format and updates the entry (and the adapter);
+- confirms the `licence`, the `attribution` and whether the series is `redistributable`;
+- signs off the next review of the entry (the "Checked" date in its header comment).
 
 ## Branch protection on `main`
 
@@ -148,7 +176,7 @@ docs/releasing.md.
 
 ## Applying the settings with `gh`
 
-Run as an organisation owner once the organisation and repository exist. Replace `ORG` and `REPO`.
+Run as an organisation owner of `whatthechain`.
 
 ```sh
 ORG=whatthechain REPO=reference
@@ -161,7 +189,10 @@ for team in rating-committee committee-chair editors; do
   gh api --method PUT "orgs/$ORG/teams/$team/repos/$ORG/$REPO" -f permission=push
 done
 gh api --method PUT "orgs/$ORG/teams/maintainers/repos/$ORG/$REPO" -f permission=maintain
-# Members: gh api --method PUT "orgs/$ORG/teams/<team>/memberships/<login>" -f role=member
+# Members (docs/governance.md, Teams): currently @kwizzn in every team.
+for team in rating-committee committee-chair editors maintainers; do
+  gh api --method PUT "orgs/$ORG/teams/$team/memberships/kwizzn" -f role=member
+done
 
 # Labels.
 gh label create method-change --repo "$ORG/$REPO" --color B60205 \
@@ -171,7 +202,9 @@ gh label create method-change --repo "$ORG/$REPO" --color B60205 \
 COMMITTEE=$(gh api "orgs/$ORG/teams/rating-committee" --jq .id)
 CHAIR=$(gh api "orgs/$ORG/teams/committee-chair" --jq .id)
 
-# Ruleset for main. The required_reviewers parameter is GitHub's required-reviewers rule; check the
+# Ruleset for main: it enforces the four-eyes rule. Apply it once a second member has joined; with a
+# single member no pull request could collect two approvals from someone other than its author.
+# The required_reviewers parameter is GitHub's required-reviewers rule; check the
 # current REST documentation for its availability and shape when applying, and fall back to the
 # manual rule above if the organisation's plan lacks it.
 gh api --method POST "repos/$ORG/$REPO/rulesets" --input - <<JSON

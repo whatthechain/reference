@@ -210,4 +210,4 @@ floating-point, locale or host APIs.
 
 ## Licence
 
-TODO(to be provided by the client): Apache-2.0 by default until decided.
+[Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0); full text in `LICENSE`.

@@ -73,5 +73,10 @@ A golden file holds the inputs (rules, products with scores and confidence label
 
 ## Licence
 
-- Data: Creative Commons, `TODO(to be provided by the client)`: CC BY or CC BY-SA (concept Q5).
-- Code: Apache-2.0 by default until decided (`TODO(to be provided by the client)`).
+- Code: [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) for `@whatthechain/scoring`,
+  `@whatthechain/wording` and the tools under `tools/` (full text in `packages/*/LICENSE`).
+- Data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (SPDX `CC-BY-4.0`) for the
+  method, the ratings, the glossary, the source register and the release bundles. Every release
+  carries `"licence": "CC-BY-4.0"`.
+- Third-party series and documents keep their own licence, recorded per source in `sources/`
+  (`licence`, `attribution`, `redistributable`).

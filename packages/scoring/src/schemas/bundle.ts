@@ -298,7 +298,7 @@ const bundleShape = z.strictObject({
   /** Version of @whatthechain/scoring that computed the numbers. */
   scoring_version: semverSchema,
   generated_at: timestampSchema,
-  /** Data licence of the release. TODO(to be provided by the client): the open-data licence. */
+  /** Data licence of the release, an SPDX identifier (`CC-BY-4.0`). */
   licence: textSchema,
   /** The method version's scoring rules, so a verifier can recompute without the method file. */
   rules: methodRulesSchema.optional(),

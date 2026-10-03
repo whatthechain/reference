@@ -16,8 +16,12 @@ import { compareText, loadValidTree, type Content, type Loaded } from './content
 import { commitOf, git, isRepositoryRoot } from './git.ts';
 import { scoreContent, serialise } from './score.ts';
 
-/** The data licence of a release until the open-data licence is decided (concept Q5). */
-export const LICENCE_TODO = 'TODO';
+/**
+ * The data licence of every release (SPDX identifier; decided 2026-10-03, concept Q5): Creative
+ * Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/. Third-party series keep
+ * their own licence, recorded per source in `sources/`.
+ */
+export const DATA_LICENCE = 'CC-BY-4.0';
 
 const RELEASE_TAG_PATTERNS = ['ratings-*', 'method-v*'];
 
@@ -202,7 +206,7 @@ export function buildBundle(options: BundleOptions): Bundle {
     method_version: scores.method_version,
     scoring_version: scores.scoring_version,
     generated_at: resolveGeneratedAt(options),
-    licence: LICENCE_TODO,
+    licence: DATA_LICENCE,
     rules: scores.rules,
     categories,
     changes,
