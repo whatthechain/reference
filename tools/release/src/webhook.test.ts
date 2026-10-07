@@ -13,7 +13,7 @@ import {
 const payload: WebhookPayload = {
   tag: 'ratings-2026-10-15',
   bundle_url:
-    'https://github.com/whatthechain/reference/releases/download/ratings-2026-10-15/bundle.json',
+    'https://github.com/type10/whatthechain-reference/releases/download/ratings-2026-10-15/bundle.json',
   sha256: 'a'.repeat(64),
 };
 const secret = 'test-secret';

@@ -67,7 +67,7 @@ Content-Type: application/json
 X-WTC-Timestamp: <unix seconds>
 X-WTC-Signature: sha256=<hex HMAC-SHA256(WTC_WEBHOOK_SECRET, "<timestamp>.<raw body>")>
 
-{"tag":"ratings-2026-10-15","bundle_url":"https://github.com/whatthechain/reference/releases/download/ratings-2026-10-15/bundle.json","sha256":"<hex of bundle.json>"}
+{"tag":"ratings-2026-10-15","bundle_url":"https://github.com/type10/whatthechain-reference/releases/download/ratings-2026-10-15/bundle.json","sha256":"<hex of bundle.json>"}
 ```
 
 The timestamp is inside the MAC, so a captured request cannot be replayed with a fresh timestamp. The receiver (platform, P1-M3) compares in constant time and rejects timestamps more than 300 seconds away from its clock. Network errors, 429 and 5xx are retried twice, each attempt re-signed. The webhook only announces a release: the platform still downloads the bundle and verifies signature, checksums and every score itself.

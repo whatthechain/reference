@@ -4,14 +4,17 @@ How a change to a published rating, the method or the committee record gets into
 may approve it. Sources: architecture §6.2 (pipeline and four-eyes rule) and §13, concept paper
 §16–17.
 
-> Status: the GitHub organisation is `whatthechain`, this repository is `whatthechain/reference`,
-> and the npm scope `@whatthechain` is secured. Every team currently has one member, `@kwizzn`, who
-> also chairs the rating committee (decided 2026-10-03). The teams and labels are created with the
-> `gh` recipe at the end. With one member, the four-eyes rule (two approvals, no self-approval)
-> cannot be met yet: a ruleset that requires it would block every merge. The ruleset for `main` is
-> therefore applied once a second member joins; the release-tag ruleset applies now. The rules
-> themselves stay as written; until then the four-eyes rule is a commitment, not an enforced
-> setting.
+> Status: this repository is `type10/whatthechain-reference` and stays in the `type10` organisation
+> for now (decided 2026-10-07; a separate organisation would need its own paid plan). The
+> organisation name `whatthechain` and the npm scope `@whatthechain` are secured. In `type10` the
+> teams carry the prefix `wtc-` (`wtc-rating-committee`, `wtc-committee-chair`, `wtc-editors`,
+> `wtc-maintainers`); the text below uses the role names without it. Every team currently has one
+> member, `@kwizzn`, who also chairs the rating committee (decided 2026-10-03). The teams and
+> labels are created with the `gh` recipe at the end. With one member, the four-eyes rule (two
+> approvals, no self-approval) cannot be met yet: a ruleset that requires it would block every
+> merge. The ruleset for `main` is therefore applied once a second member joins; the release-tag
+> ruleset applies now. The rules themselves stay as written; until then the four-eyes rule is a
+> commitment, not an enforced setting.
 
 ## Principles
 
@@ -28,12 +31,12 @@ may approve it. Sources: architecture §6.2 (pipeline and four-eyes rule) and §
 
 ## Teams
 
-| Team                             | Repository role | Members                        | Owns (`.github/CODEOWNERS`)                                                       |
-| -------------------------------- | --------------- | ------------------------------ | --------------------------------------------------------------------------------- |
-| `@whatthechain/rating-committee` | Write           | Rating committee members       | `method/`, `products/`, `categories/`, `changes/`, `registers/`                   |
-| `@whatthechain/committee-chair`  | Write           | The chair and the deputy chair | `committee/`, `.github/`, `docs/governance.md`                                    |
-| `@whatthechain/editors`          | Write           | Editorial staff                | `glossary/`, `sources/`, `incidents/`, `matrix/`, `wording/` (with the committee) |
-| `@whatthechain/maintainers`      | Maintain        | Engineers                      | everything else: `packages/`, `tools/`, `schemas/`, CI                            |
+| Team                           | Repository role | Members                        | Owns (`.github/CODEOWNERS`)                                                       |
+| ------------------------------ | --------------- | ------------------------------ | --------------------------------------------------------------------------------- |
+| `@type10/wtc-rating-committee` | Write           | Rating committee members       | `method/`, `products/`, `categories/`, `changes/`, `registers/`                   |
+| `@type10/wtc-committee-chair`  | Write           | The chair and the deputy chair | `committee/`, `.github/`, `docs/governance.md`                                    |
+| `@type10/wtc-editors`          | Write           | Editorial staff                | `glossary/`, `sources/`, `incidents/`, `matrix/`, `wording/` (with the committee) |
+| `@type10/wtc-maintainers`      | Maintain        | Engineers                      | everything else: `packages/`, `tools/`, `schemas/`, CI                            |
 
 - The chair team has two members so that the deputy can approve the chair's own minutes (once a
   second member joins; see the status note above).
@@ -176,21 +179,21 @@ docs/releasing.md.
 
 ## Applying the settings with `gh`
 
-Run as an organisation owner of `whatthechain`.
+Run as an organisation owner of `type10`.
 
 ```sh
-ORG=whatthechain REPO=reference
+ORG=type10 REPO=whatthechain-reference
 
 # Teams and their repository roles.
-for team in rating-committee committee-chair editors maintainers; do
+for team in wtc-rating-committee wtc-committee-chair wtc-editors wtc-maintainers; do
   gh api --method POST "orgs/$ORG/teams" -f name="$team" -f privacy=closed
 done
-for team in rating-committee committee-chair editors; do
+for team in wtc-rating-committee wtc-committee-chair wtc-editors; do
   gh api --method PUT "orgs/$ORG/teams/$team/repos/$ORG/$REPO" -f permission=push
 done
-gh api --method PUT "orgs/$ORG/teams/maintainers/repos/$ORG/$REPO" -f permission=maintain
+gh api --method PUT "orgs/$ORG/teams/wtc-maintainers/repos/$ORG/$REPO" -f permission=maintain
 # Members (docs/governance.md, Teams): currently @kwizzn in every team.
-for team in rating-committee committee-chair editors maintainers; do
+for team in wtc-rating-committee wtc-committee-chair wtc-editors wtc-maintainers; do
   gh api --method PUT "orgs/$ORG/teams/$team/memberships/kwizzn" -f role=member
 done
 
@@ -199,8 +202,8 @@ gh label create method-change --repo "$ORG/$REPO" --color B60205 \
   --description "Changes the method: needs a new method/versions/<semver>.yaml"
 
 # Team ids for the rulesets.
-COMMITTEE=$(gh api "orgs/$ORG/teams/rating-committee" --jq .id)
-CHAIR=$(gh api "orgs/$ORG/teams/committee-chair" --jq .id)
+COMMITTEE=$(gh api "orgs/$ORG/teams/wtc-rating-committee" --jq .id)
+CHAIR=$(gh api "orgs/$ORG/teams/wtc-committee-chair" --jq .id)
 
 # Ruleset for main: it enforces the four-eyes rule. Apply it once a second member has joined; with a
 # single member no pull request could collect two approvals from someone other than its author.
