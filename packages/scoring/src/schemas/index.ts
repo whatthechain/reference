@@ -13,6 +13,7 @@ import { parseWith } from './errors.ts';
 import {
   glossaryTermSchema,
   incidentSchema,
+  institutionSchema,
   matrixCellSchema,
   matrixSchema,
   sourceSchema,
@@ -61,6 +62,8 @@ export const parseSource = (input: unknown, source?: string) =>
   parseWith(sourceSchema, input, source);
 export const parseIncident = (input: unknown, source?: string) =>
   parseWith(incidentSchema, input, source);
+export const parseInstitution = (input: unknown, source?: string) =>
+  parseWith(institutionSchema, input, source);
 export const parseMatrix = (input: unknown, source?: string) =>
   parseWith(matrixSchema, input, source);
 export const parseMatrixCell = (input: unknown, source?: string) =>

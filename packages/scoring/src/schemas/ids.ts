@@ -29,6 +29,10 @@ export const SERIES_ID = new RegExp(`^${SEGMENT}-${SEGMENT}-${SEGMENT}(?:-${SEGM
 export const CONTENT_ID = new RegExp(`^[a-z]+(?:_[a-z]+)*/${KEBAB}$`);
 /** ISO 3166-1 alpha-2, upper case. */
 export const JURISDICTION = /^[A-Z]{2}$/;
+/** An institution, law or standard in the institutions register (`inst-bafin`, `law-mica`, `std-bips`). */
+export const INSTITUTION_ID = new RegExp(`^(?:inst|law|std)-${SEGMENT}(?:-${SEGMENT})*$`);
+/** Where an institution or law applies: an ISO code, `EU`, `EA` (euro area), or `INT`. */
+export const REGION = /^(?:[A-Z]{2}|INT)$/;
 /** Semantic Versioning 2.0.0 (the regex from semver.org). */
 export const SEMVER =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
@@ -58,6 +62,8 @@ export const evidenceIdSchema = id(EVIDENCE_ID, 'ev-<slug>');
 export const seriesIdSchema = id(SERIES_ID, '<publisher>-<dataset>-<variant>');
 export const contentIdSchema = id(CONTENT_ID, '<kind>/<kebab-name>');
 export const jurisdictionSchema = id(JURISDICTION, 'an ISO 3166-1 alpha-2 code in upper case');
+export const institutionIdSchema = id(INSTITUTION_ID, 'inst-, law- or std-<slug>');
+export const regionSchema = id(REGION, 'an ISO 3166-1 alpha-2 code, EU, EA or INT');
 export const semverSchema = id(SEMVER, 'a semantic version (1.0.0)');
 export const releaseTagSchema = id(RELEASE_TAG, '<kind>-<YYYY-MM-DD> or method-v<semver>');
 export const checksumSchema = id(SHA256_CHECKSUM, 'sha256:<64 lowercase hex digits>');

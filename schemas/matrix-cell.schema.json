@@ -4,13 +4,26 @@
   "description": "A value with its sources and date, or null.",
   "type": "object",
   "properties": {
-    "form": {
+    "row": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
     },
     "property": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "jurisdiction": {
+      "default": "*",
+      "anyOf": [
+        {
+          "type": "string",
+          "const": "*"
+        },
+        {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        }
+      ]
     },
     "value": {
       "anyOf": [
@@ -47,7 +60,7 @@
     }
   },
   "required": [
-    "form",
+    "row",
     "property",
     "value"
   ],

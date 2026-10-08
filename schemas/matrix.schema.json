@@ -34,6 +34,51 @@
         "additionalProperties": false
       }
     },
+    "rows": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "form": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "arrangement": {
+            "type": "string",
+            "enum": [
+              "held-by-you",
+              "regulated-intermediary",
+              "unregulated-custodian"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "charts": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "form",
+          "arrangement",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
     "properties": {
       "minItems": 1,
       "type": "array",
@@ -56,18 +101,108 @@
         "additionalProperties": false
       }
     },
+    "row_variants": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "row": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "present",
+              "absent",
+              "to_verify"
+            ]
+          },
+          "name": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "statement": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sources": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+            },
+            "uniqueItems": true
+          },
+          "as_of": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "row",
+          "jurisdiction",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
     "cells": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "form": {
+          "row": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },
           "property": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "jurisdiction": {
+            "default": "*",
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "*"
+              },
+              {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              }
+            ]
           },
           "value": {
             "anyOf": [
@@ -104,7 +239,7 @@
           }
         },
         "required": [
-          "form",
+          "row",
           "property",
           "value"
         ],
@@ -118,6 +253,7 @@
     "id",
     "title",
     "forms",
+    "rows",
     "properties",
     "cells"
   ],

@@ -16,7 +16,13 @@ import {
 } from './ids.ts';
 import { CHANGE_EVENT_TYPES } from './changes.ts';
 import { committeeDocumentSchema } from './committee.ts';
-import { glossaryTermSchema, incidentSchema, matrixSchema, sourceSchema } from './library.ts';
+import {
+  glossaryTermSchema,
+  incidentSchema,
+  institutionSchema,
+  matrixSchema,
+  sourceSchema,
+} from './library.ts';
 import {
   categorySchema,
   methodRulesSchema,
@@ -104,6 +110,11 @@ export const bundleLibrarySchema = z
     matrices: z.array(matrixSchema),
     incidents: z.array(incidentSchema),
     /**
+     * The institutions register (registers/institutions/**, ADR-105). Optional: bundles built
+     * before the register existed have none.
+     */
+    institutions: z.array(institutionSchema).optional(),
+    /**
      * Committee minutes and dispute decisions (committee/**), sorted by path. Optional: bundles
      * built before committee documents were carried have none.
      */
@@ -121,6 +132,7 @@ export const bundleLibrarySchema = z
     checkSortedKeys(byId(library.sources), ctx, ['sources'], 'id');
     checkSortedKeys(byId(library.matrices), ctx, ['matrices'], 'id');
     checkSortedKeys(byId(library.incidents), ctx, ['incidents'], 'id');
+    checkSortedKeys(byId(library.institutions ?? []), ctx, ['institutions'], 'id');
     checkSortedKeys(
       (library.committee ?? []).map((doc) => doc.path),
       ctx,

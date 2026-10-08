@@ -183,7 +183,7 @@ describe('validate', () => {
     ]);
   });
 
-  it('reports matrix and incident sources that do not resolve', () => {
+  it('reports matrix, register and incident references that do not resolve', () => {
     const root = fixtureTree();
     put(
       root,
@@ -191,9 +191,28 @@ describe('validate', () => {
       `id: money
 title: Money in everyday life
 forms: [{ id: cash, name: Cash }]
+rows: [{ id: cash, form: cash, arrangement: held-by-you, name: Cash }]
 properties: [{ id: privacy, name: Privacy }]
+row_variants:
+  - { row: cash, jurisdiction: US, status: to_verify, sources: [src-missing-three] }
 cells:
-  - { form: cash, property: privacy, value: High, sources: [src-missing-one], as_of: 2026-09-01 }
+  - { row: cash, property: privacy, value: High, sources: [src-missing-one], as_of: 2026-09-01 }
+`,
+    );
+    put(
+      root,
+      'registers/institutions/inst-bafin.yaml',
+      `id: inst-bafin
+kind: institution
+name: BaFin
+jurisdiction: DE
+tier: local
+reason: Supervises providers in Germany.
+status: first_classification
+assigned_by: country-editor-de
+assigned_at: 2026-10-08
+equivalents: { AT: inst-fma-at, CH: none }
+sources: [src-missing-four]
 `,
     );
     put(
@@ -213,6 +232,9 @@ sources: [src-missing-two]
     expect(issuesOf(root)).toEqual([
       'incidents/inc-2013-cy-bail-in.yaml: sources[0]: unknown source "src-missing-two"',
       'matrix/money.yaml: cells[0].sources[0]: unknown source "src-missing-one"',
+      'matrix/money.yaml: row_variants[0].sources[0]: unknown source "src-missing-three"',
+      'registers/institutions/inst-bafin.yaml: equivalents.AT: unknown entry "inst-fma-at"',
+      'registers/institutions/inst-bafin.yaml: sources[0]: unknown source "src-missing-four"',
     ]);
   });
 

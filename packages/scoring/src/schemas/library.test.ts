@@ -3,10 +3,12 @@ import { describe, expect, it } from 'vitest';
 import {
   glossaryTermSchema,
   incidentSchema,
+  institutionSchema,
   matrixCellSchema,
   matrixSchema,
   parseGlossaryTerm,
   parseIncident,
+  parseInstitution,
   parseMatrix,
   parseMatrixCell,
   parseSource,
@@ -161,69 +163,169 @@ describe('incident', () => {
   });
 });
 
-describe('"Money in everyday life" matrix', () => {
+describe('"Money in everyday life" matrix (v2, ADR-106)', () => {
   const skeleton = `id: money-in-everyday-life
 title: Money in everyday life
 forms:
   - { id: cash, name: Cash }
-  - { id: bank-deposits, name: Bank deposits }
+  - { id: bitcoin-on-chain, name: Bitcoin on-chain }
+rows:
+  - { id: cash, form: cash, arrangement: held-by-you, name: Cash }
+  - { id: bitcoin-own-key, form: bitcoin-on-chain, arrangement: held-by-you, name: Own key }
+  - { id: bitcoin-at-provider, form: bitcoin-on-chain, arrangement: regulated-intermediary, name: At a provider }
 properties:
   - { id: who-can-freeze, name: Who can freeze a balance }
 cells:
-  - { form: cash, property: who-can-freeze, value: null }
-  - { form: bank-deposits, property: who-can-freeze, value: null }
+  - { row: cash, property: who-can-freeze, value: null }
+  - { row: bitcoin-own-key, property: who-can-freeze, value: null }
+  - { row: bitcoin-at-provider, property: who-can-freeze, value: null }
 `;
 
-  it('parses a skeleton with null cells', () => {
+  it('parses a skeleton with null cells for every jurisdiction', () => {
     const matrix = parseMatrix(parse(skeleton));
     expect(matrix.cells[0]).toEqual({
-      form: 'cash',
+      row: 'cash',
       property: 'who-can-freeze',
+      jurisdiction: '*',
       value: null,
       sources: [],
       as_of: null,
     });
+    expect(matrix.rows[0]?.charts).toEqual([]);
+    expect(matrix.row_variants).toEqual([]);
   });
 
   it('requires a source and a date once a cell has a value', () => {
     expect(
       parseMatrixCell({
-        form: 'cash',
+        row: 'cash',
         property: 'who-can-freeze',
+        jurisdiction: 'DE',
         value: 'Nobody but the holder',
         sources: ['src-ecb-cash'],
         as_of: '2026-09-01',
       }).value,
     ).toBe('Nobody but the holder');
     expect(
-      validate(matrixCellSchema, { form: 'cash', property: 'who-can-freeze', value: 'x' }),
+      validate(matrixCellSchema, { row: 'cash', property: 'who-can-freeze', value: 'x' }),
     ).toEqual([
       { path: 'sources', message: 'a value needs a source' },
       { path: 'as_of', message: 'a value needs a date' },
     ]);
-    expect(validate(matrixCellSchema, { form: 'cash', property: 'x', value: 0 })[0]?.path).toBe(
+    expect(validate(matrixCellSchema, { row: 'cash', property: 'x', value: 0 })[0]?.path).toBe(
       'value',
     );
+    expect(
+      validate(matrixCellSchema, { row: 'cash', property: 'x', jurisdiction: 'UK1', value: null })
+        .length,
+    ).toBeGreaterThan(0);
   });
 
-  it('requires exactly one cell per form and property', () => {
-    const matrix = parse(skeleton) as { cells: Record<string, unknown>[]; forms: unknown[] };
-    matrix.cells.push({ form: 'cash', property: 'who-can-freeze', value: null });
-    matrix.cells.push({ form: 'gold', property: 'offline-use', value: null });
-    matrix.forms.push({ id: 'cash', name: 'Cash again' });
+  it('requires one cell per row and property for every jurisdiction, and real rows', () => {
+    const matrix = parse(skeleton) as {
+      cells: Record<string, unknown>[];
+      rows: Record<string, unknown>[];
+      forms: unknown[];
+    };
+    matrix.cells.push({ row: 'cash', property: 'who-can-freeze', value: null });
+    matrix.cells.push({ row: 'gold', property: 'offline-use', value: null });
+    matrix.rows.push({ id: 'cash-again', form: 'cash', arrangement: 'held-by-you', name: 'x' });
+    matrix.forms.push({ id: 'gold', name: 'Gold' });
     expect(validate(matrixSchema, matrix)).toEqual([
-      { path: 'forms[2].id', message: 'duplicate id "cash"' },
-      { path: 'cells[2]', message: 'duplicate cell cash × who-can-freeze' },
-      { path: 'cells[3].form', message: 'unknown form "gold"' },
-      { path: 'cells[3].property', message: 'unknown property "offline-use"' },
+      { path: 'rows[3]', message: 'duplicate row cash × held-by-you' },
+      { path: 'forms', message: 'form gold has no row' },
+      { path: 'cells[3]', message: 'duplicate cell cash × who-can-freeze @ *' },
+      { path: 'cells[4].row', message: 'unknown row "gold"' },
+      { path: 'cells[4].property', message: 'unknown property "offline-use"' },
+      {
+        path: 'cells',
+        message:
+          'missing cell cash-again × who-can-freeze for every jurisdiction (write value: null until sourced)',
+      },
     ]);
     const incomplete = parse(skeleton) as { cells: unknown[] };
     incomplete.cells.pop();
     expect(validate(matrixSchema, incomplete)).toEqual([
       {
         path: 'cells',
-        message: 'missing cell bank-deposits × who-can-freeze (write value: null until sourced)',
+        message:
+          'missing cell bitcoin-at-provider × who-can-freeze for every jurisdiction (write value: null until sourced)',
       },
+    ]);
+  });
+
+  it('allows a jurisdiction its own cells next to the cell for every jurisdiction', () => {
+    const matrix = parse(skeleton) as { cells: Record<string, unknown>[] };
+    matrix.cells.push({ row: 'cash', property: 'who-can-freeze', jurisdiction: 'DE', value: null });
+    expect(validate(matrixSchema, matrix)).toEqual([]);
+  });
+
+  it('states an absence with its source and date, and names a present row', () => {
+    const base = { row: 'cash', jurisdiction: 'US' };
+    expect(
+      validate(matrixSchema, {
+        ...(parse(skeleton) as object),
+        row_variants: [
+          { ...base, status: 'absent' },
+          { row: 'cash', jurisdiction: 'GB', status: 'present' },
+          { row: 'nope', jurisdiction: 'CH', status: 'to_verify' },
+          { ...base, status: 'to_verify' },
+        ],
+      }),
+    ).toEqual([
+      { path: 'row_variants[0].statement', message: 'an absence states what is missing' },
+      { path: 'row_variants[0].sources', message: 'an absence needs a source' },
+      { path: 'row_variants[0].as_of', message: 'an absence needs a date' },
+      { path: 'row_variants[1].name', message: 'a present row needs its name' },
+      { path: 'row_variants[2].row', message: 'unknown row "nope"' },
+      { path: 'row_variants[3]', message: 'duplicate row variant cash @ US' },
+    ]);
+  });
+});
+
+describe('institutions register (ADR-105)', () => {
+  const entry = {
+    id: 'inst-bafin',
+    kind: 'institution',
+    name: 'BaFin',
+    jurisdiction: 'DE',
+    tier: 'local',
+    reason: 'Supervises providers in Germany.',
+    status: 'first_classification',
+    assigned_by: 'country-editor-de',
+    assigned_at: '2026-10-08',
+    equivalents: { AT: 'inst-fma-at', US: 'none' },
+  };
+
+  it('parses an entry with its tier, equivalents and defaults', () => {
+    expect(parseInstitution(entry)).toMatchObject({
+      tier: 'local',
+      dispute: null,
+      sources: [],
+      equivalents: { AT: 'inst-fma-at', US: 'none' },
+    });
+    expect(parseInstitution({ ...entry, id: 'law-mica', tier: 'regional_reference', jurisdiction: 'EU', equivalents: {} }).jurisdiction).toBe('EU');
+    expect(parseInstitution({ ...entry, id: 'inst-bis', tier: 'global', jurisdiction: 'INT', equivalents: {} }).jurisdiction).toBe('INT');
+  });
+
+  it('refuses unknown ids, tiers and regions', () => {
+    expect(validate(institutionSchema, { ...entry, id: 'bafin' })[0]?.path).toBe('id');
+    expect(validate(institutionSchema, { ...entry, tier: 'national' })[0]?.path).toBe('tier');
+    expect(validate(institutionSchema, { ...entry, jurisdiction: 'UK1' })[0]?.path).toBe(
+      'jurisdiction',
+    );
+    expect(validate(institutionSchema, { ...entry, equivalents: { FR: 'none' } }).length).toBe(1);
+  });
+
+  it('needs sources once confirmed; maps equivalents only for local entries, never itself', () => {
+    expect(validate(institutionSchema, { ...entry, status: 'confirmed' })).toEqual([
+      { path: 'sources', message: 'a confirmed entry needs a source' },
+    ]);
+    expect(validate(institutionSchema, { ...entry, tier: 'global' })).toEqual([
+      { path: 'equivalents', message: 'only local entries map equivalents' },
+    ]);
+    expect(validate(institutionSchema, { ...entry, equivalents: { AT: 'inst-bafin' } })).toEqual([
+      { path: 'equivalents', message: 'an entry is not its own equivalent' },
     ]);
   });
 });

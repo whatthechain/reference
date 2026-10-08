@@ -27,7 +27,11 @@ changes/            changelog entries, one file per pull request that changes sc
 keys/minisign.pub   the release signing public key (after the key ceremony, docs/releasing.md)
 docs/releasing.md   release workflow, bundle and signature formats, key ceremony and rotation
 docs/governance.md  code owners, branch protection, the four-eyes rule and labels
-wording/            wording lists (en, de)
+wording/            wording lists (en, de, es)
+matrix/             the "Money in everyday life" matrix: rows (form × holding arrangement) × properties,
+                    cells per jurisdiction (ADR-106 of the platform)
+registers/institutions/  laws, institutions and standards with their tier (global, regional reference,
+                    local) and equivalents per launch jurisdiction (ADR-105 of the platform)
 .github/workflows/  CI
 ```
 

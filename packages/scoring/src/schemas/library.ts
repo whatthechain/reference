@@ -6,8 +6,10 @@ import {
   httpUrlSchema,
   INCIDENT_ID,
   incidentIdSchema,
+  institutionIdSchema,
   jurisdictionSchema,
   kebabIdSchema,
+  regionSchema,
   seriesIdSchema,
   sourceIdSchema,
   termIdSchema,
@@ -160,14 +162,91 @@ export const incidentSchema = z
   })
   .meta({ title: 'Incident', description: 'A sovereignty incidents database entry.' });
 
+/** Who holds the money, the matrix's second axis (curriculum §10.9 (a)). */
+export const HOLDING_ARRANGEMENTS = [
+  /** A bearer instrument, or a key the holder controls. */
+  'held-by-you',
+  /** A bank, an e-money institution or a licensed crypto provider holds it for the holder. */
+  'regulated-intermediary',
+  /** A custodian outside financial supervision holds it. */
+  'unregulated-custodian',
+] as const;
+
+/** `*`: the cell or row variant for every jurisdiction without one of its own. */
+export const ANY_JURISDICTION = '*';
+
+/** Whether a form of money exists in a jurisdiction (the CBDC row states an absence, rule 4). */
+export const ROW_VARIANT_STATUSES = ['present', 'absent', 'to_verify'] as const;
+
+const matrixAxisSchema = z.strictObject({ id: kebabIdSchema, name: textSchema });
+
+const sourced = <T extends { sources: readonly string[]; as_of: string | null }>(
+  entry: T,
+  ctx: z.RefinementCtx,
+  what: string,
+) => {
+  if (entry.sources.length === 0) {
+    ctx.addIssue({ code: 'custom', message: `${what} needs a source`, path: ['sources'] });
+  }
+  if (entry.as_of === null) {
+    ctx.addIssue({ code: 'custom', message: `${what} needs a date`, path: ['as_of'] });
+  }
+};
+
 /**
- * One cell of the "Money in everyday life" matrix. `value` stays null until sourced; a value
- * needs at least one source and an as-of date.
+ * A row of the matrix: one form of money under one holding arrangement, only for combinations
+ * that exist (a bitcoin under your own key, a bitcoin at a provider). `charts` are the dated
+ * purchasing-power and denominator charts the row links to: what happened, not a cell value.
+ */
+export const matrixRowSchema = z.strictObject({
+  id: kebabIdSchema,
+  form: kebabIdSchema,
+  arrangement: z.enum(HOLDING_ARRANGEMENTS),
+  name: textSchema,
+  charts: uniqueList(kebabIdSchema).default([]),
+});
+
+/**
+ * A row in one jurisdiction: its local name (the digital euro, the digital pound), or the
+ * statement that it does not exist there. An absence is a sourced, dated fact; `to_verify`
+ * marks a claim the research has not confirmed yet (shown as "not yet sourced").
+ */
+export const matrixRowVariantSchema = z
+  .strictObject({
+    row: kebabIdSchema,
+    jurisdiction: jurisdictionSchema,
+    status: z.enum(ROW_VARIANT_STATUSES),
+    name: textSchema.nullable().default(null),
+    statement: textSchema.nullable().default(null),
+    sources: uniqueList(sourceIdSchema).default([]),
+    as_of: dateSchema.nullable().default(null),
+  })
+  .superRefine((variant, ctx) => {
+    if (variant.status === 'absent') {
+      if (variant.statement === null) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'an absence states what is missing',
+          path: ['statement'],
+        });
+      }
+      sourced(variant, ctx, 'an absence');
+    }
+    if (variant.status === 'present' && variant.name === null) {
+      ctx.addIssue({ code: 'custom', message: 'a present row needs its name', path: ['name'] });
+    }
+  });
+
+/**
+ * One cell of the "Money in everyday life" matrix: a row against a property, for every
+ * jurisdiction (`*`) or for one. `value` stays null until sourced; a value needs at least one
+ * source and an as-of date.
  */
 export const matrixCellSchema = z
   .strictObject({
-    form: kebabIdSchema,
+    row: kebabIdSchema,
     property: kebabIdSchema,
+    jurisdiction: z.union([z.literal(ANY_JURISDICTION), jurisdictionSchema]).default('*'),
     value: textSchema.nullable(),
     sources: uniqueList(sourceIdSchema).default([]),
     /** The date the value was last checked against its sources. */
@@ -175,38 +254,82 @@ export const matrixCellSchema = z
   })
   .superRefine((cell, ctx) => {
     if (cell.value === null) return;
-    if (cell.sources.length === 0) {
-      ctx.addIssue({ code: 'custom', message: 'a value needs a source', path: ['sources'] });
-    }
-    if (cell.as_of === null) {
-      ctx.addIssue({ code: 'custom', message: 'a value needs a date', path: ['as_of'] });
-    }
+    sourced(cell, ctx, 'a value');
   })
   .meta({ title: 'Matrix cell', description: 'A value with its sources and date, or null.' });
 
-const matrixAxisSchema = z.strictObject({ id: kebabIdSchema, name: textSchema });
-
-/** matrix/<id>.yaml: forms of money (columns) × properties (rows), one cell for each pair. */
+/**
+ * matrix/<id>.yaml (curriculum §10.9, ADR-106): rows (form × holding arrangement) against
+ * properties, one cell for every row and property for all jurisdictions (`*`), plus cells and row
+ * variants of their own where a jurisdiction differs.
+ */
 export const matrixSchema = z
   .strictObject({
     id: kebabIdSchema,
     title: textSchema,
     forms: z.array(matrixAxisSchema).min(1),
+    rows: z.array(matrixRowSchema).min(1),
     properties: z.array(matrixAxisSchema).min(1),
+    row_variants: z.array(matrixRowVariantSchema).default([]),
     cells: z.array(matrixCellSchema),
   })
   .superRefine((matrix, ctx) => {
     checkUniqueIds(matrix.forms, ctx, ['forms']);
+    checkUniqueIds(matrix.rows, ctx, ['rows']);
     checkUniqueIds(matrix.properties, ctx, ['properties']);
     const forms = new Set(matrix.forms.map((form) => form.id));
+    const rows = new Set(matrix.rows.map((row) => row.id));
     const properties = new Set(matrix.properties.map((property) => property.id));
-    const seen = new Set<string>();
-    matrix.cells.forEach((cell, index) => {
-      if (!forms.has(cell.form)) {
+    const used = new Set<string>();
+    matrix.rows.forEach((row, index) => {
+      if (!forms.has(row.form)) {
         ctx.addIssue({
           code: 'custom',
-          message: `unknown form ${JSON.stringify(cell.form)}`,
-          path: ['cells', index, 'form'],
+          message: `unknown form ${JSON.stringify(row.form)}`,
+          path: ['rows', index, 'form'],
+        });
+      }
+      const pair = `${row.form} × ${row.arrangement}`;
+      if (used.has(pair)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `duplicate row ${pair}`,
+          path: ['rows', index],
+        });
+      }
+      used.add(pair);
+    });
+    for (const form of forms) {
+      if (!matrix.rows.some((row) => row.form === form)) {
+        ctx.addIssue({ code: 'custom', message: `form ${form} has no row`, path: ['forms'] });
+      }
+    }
+    const variants = new Set<string>();
+    matrix.row_variants.forEach((variant, index) => {
+      if (!rows.has(variant.row)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `unknown row ${JSON.stringify(variant.row)}`,
+          path: ['row_variants', index, 'row'],
+        });
+      }
+      const key = `${variant.row} @ ${variant.jurisdiction}`;
+      if (variants.has(key)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `duplicate row variant ${key}`,
+          path: ['row_variants', index],
+        });
+      }
+      variants.add(key);
+    });
+    const seen = new Set<string>();
+    matrix.cells.forEach((cell, index) => {
+      if (!rows.has(cell.row)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `unknown row ${JSON.stringify(cell.row)}`,
+          path: ['cells', index, 'row'],
         });
       }
       if (!properties.has(cell.property)) {
@@ -216,18 +339,18 @@ export const matrixSchema = z
           path: ['cells', index, 'property'],
         });
       }
-      const key = `${cell.form} × ${cell.property}`;
+      const key = `${cell.row} × ${cell.property} @ ${cell.jurisdiction}`;
       if (seen.has(key)) {
         ctx.addIssue({ code: 'custom', message: `duplicate cell ${key}`, path: ['cells', index] });
       }
       seen.add(key);
     });
-    for (const form of forms) {
+    for (const row of rows) {
       for (const property of properties) {
-        if (!seen.has(`${form} × ${property}`)) {
+        if (!seen.has(`${row} × ${property} @ ${ANY_JURISDICTION}`)) {
           ctx.addIssue({
             code: 'custom',
-            message: `missing cell ${form} × ${property} (write value: null until sourced)`,
+            message: `missing cell ${row} × ${property} for every jurisdiction (write value: null until sourced)`,
             path: ['cells'],
           });
         }
@@ -236,8 +359,91 @@ export const matrixSchema = z
   })
   .meta({ title: 'Matrix', description: 'The "Money in everyday life" matrix.' });
 
+/** What the register holds (curriculum §10.6 rule 3). */
+export const INSTITUTION_KINDS = ['institution', 'law', 'standard'] as const;
+
+/**
+ * The tier of a law or institution (curriculum §10.6 rule 3, ADR-105):
+ * - `global`: its decisions or standards move markets or shape rules beyond its jurisdiction;
+ *   named in the core in every language;
+ * - `regional_reference`: binding in one region and used elsewhere as a model, or with
+ *   cross-border effect; a labelled comparative example in the core;
+ * - `local`: matters to residents of one jurisdiction only; localisation layer only (a core
+ *   lesson may name it only as a country's case).
+ */
+export const INSTITUTION_TIERS = ['global', 'regional_reference', 'local'] as const;
+
+/** `first_classification` until the country editor confirmed the entry. */
+export const INSTITUTION_STATUSES = ['first_classification', 'confirmed'] as const;
+
+/** The launch jurisdictions every local item maps an equivalent for (rule 4). */
+export const LAUNCH_JURISDICTIONS = ['US', 'GB', 'DE', 'AT', 'CH', 'ES'] as const;
+
+/**
+ * registers/institutions/<id>.yaml: a law, institution or standard that lessons name, with its
+ * tier and who assigned it. Country editors assign tiers, the editor-in-chief decides disputes.
+ */
+export const institutionSchema = z
+  .strictObject({
+    id: institutionIdSchema,
+    kind: z.enum(INSTITUTION_KINDS),
+    name: textSchema,
+    /** Where it applies: an ISO code, `EU`, `EA` or `INT`. */
+    jurisdiction: regionSchema,
+    tier: z.enum(INSTITUTION_TIERS),
+    /** One line: why this tier (the test of rule 3). */
+    reason: textSchema,
+    status: z.enum(INSTITUTION_STATUSES),
+    /** The role that assigned the tier (`country-editor-de`, `editor-in-chief`). */
+    assigned_by: kebabIdSchema,
+    assigned_at: dateSchema,
+    /** A dispute about the tier, decided by the editor-in-chief. */
+    dispute: z
+      .strictObject({ decided_by: kebabIdSchema, decided_at: dateSchema, note: textSchema })
+      .nullable()
+      .default(null),
+    /**
+     * Its counterpart in each launch jurisdiction (rule 4): another entry's id, or `none` when
+     * the jurisdiction has none (the absence is information). Missing: not researched yet.
+     */
+    equivalents: z
+      .partialRecord(z.enum(LAUNCH_JURISDICTIONS), z.union([institutionIdSchema, z.literal('none')]))
+      .default({}),
+    sources: uniqueList(sourceIdSchema).default([]),
+  })
+  .superRefine((entry, ctx) => {
+    if (entry.status === 'confirmed' && entry.sources.length === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'a confirmed entry needs a source',
+        path: ['sources'],
+      });
+    }
+    if (entry.tier !== 'local' && Object.keys(entry.equivalents).length > 0) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'only local entries map equivalents',
+        path: ['equivalents'],
+      });
+    }
+    if (Object.values(entry.equivalents).includes(entry.id)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'an entry is not its own equivalent',
+        path: ['equivalents'],
+      });
+    }
+  })
+  .meta({
+    title: 'Institution',
+    description: 'A law, institution or standard with its tier (institutions register).',
+  });
+
 export type GlossaryTerm = z.infer<typeof glossaryTermSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type Incident = z.infer<typeof incidentSchema>;
 export type MatrixCell = z.infer<typeof matrixCellSchema>;
+export type MatrixRow = z.infer<typeof matrixRowSchema>;
+export type MatrixRowVariant = z.infer<typeof matrixRowVariantSchema>;
 export type Matrix = z.infer<typeof matrixSchema>;
+export type Institution = z.infer<typeof institutionSchema>;

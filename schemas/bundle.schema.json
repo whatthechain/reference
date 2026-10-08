@@ -923,6 +923,51 @@
                   "additionalProperties": false
                 }
               },
+              "rows": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "form": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "arrangement": {
+                      "type": "string",
+                      "enum": [
+                        "held-by-you",
+                        "regulated-intermediary",
+                        "unregulated-custodian"
+                      ]
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "charts": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "form",
+                    "arrangement",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
               "properties": {
                 "minItems": 1,
                 "type": "array",
@@ -945,18 +990,108 @@
                   "additionalProperties": false
                 }
               },
+              "row_variants": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "row": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "jurisdiction": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}$"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "present",
+                        "absent",
+                        "to_verify"
+                      ]
+                    },
+                    "name": {
+                      "default": null,
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "statement": {
+                      "default": null,
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sources": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                      },
+                      "uniqueItems": true
+                    },
+                    "as_of": {
+                      "default": null,
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "row",
+                    "jurisdiction",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              },
               "cells": {
                 "type": "array",
                 "items": {
                   "type": "object",
                   "properties": {
-                    "form": {
+                    "row": {
                       "type": "string",
                       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
                     },
                     "property": {
                       "type": "string",
                       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "jurisdiction": {
+                      "default": "*",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "*"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Z]{2}$"
+                        }
+                      ]
                     },
                     "value": {
                       "anyOf": [
@@ -993,7 +1128,7 @@
                     }
                   },
                   "required": [
-                    "form",
+                    "row",
                     "property",
                     "value"
                   ],
@@ -1007,6 +1142,7 @@
               "id",
               "title",
               "forms",
+              "rows",
               "properties",
               "cells"
             ],
@@ -1119,6 +1255,144 @@
             "additionalProperties": false,
             "title": "Incident",
             "description": "A sovereignty incidents database entry."
+          }
+        },
+        "institutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(?:inst|law|std)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "institution",
+                  "law",
+                  "standard"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "jurisdiction": {
+                "type": "string",
+                "pattern": "^(?:[A-Z]{2}|INT)$"
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "global",
+                  "regional_reference",
+                  "local"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "first_classification",
+                  "confirmed"
+                ]
+              },
+              "assigned_by": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "assigned_at": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "dispute": {
+                "default": null,
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "decided_by": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "decided_at": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      "note": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "decided_by",
+                      "decided_at",
+                      "note"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "equivalents": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "US",
+                    "GB",
+                    "DE",
+                    "AT",
+                    "CH",
+                    "ES"
+                  ]
+                },
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^(?:inst|law|std)-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    {
+                      "type": "string",
+                      "const": "none"
+                    }
+                  ]
+                }
+              },
+              "sources": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "jurisdiction",
+              "tier",
+              "reason",
+              "status",
+              "assigned_by",
+              "assigned_at"
+            ],
+            "additionalProperties": false,
+            "title": "Institution",
+            "description": "A law, institution or standard with its tier (institutions register)."
           }
         },
         "committee": {

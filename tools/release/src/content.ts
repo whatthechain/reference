@@ -21,6 +21,7 @@ import {
   parseEvidence,
   parseGlossaryTerm,
   parseIncident,
+  parseInstitution,
   parseMatrix,
   parseMethodVersion,
   parseProduct,
@@ -33,6 +34,7 @@ import {
   type ChangeEntry,
   type CommitteeDocument,
   type EvidenceFile,
+  type Institution,
   type GlossaryTerm,
   type Incident,
   type Matrix,
@@ -68,6 +70,7 @@ export const CONTENT_DIRS = [
   'matrix',
   'method',
   'products',
+  'registers',
   'sources',
   'wording',
 ] as const;
@@ -98,6 +101,8 @@ export interface Content {
   readonly terms: ReadonlyMap<string, Loaded<GlossaryTerm>>;
   readonly sources: ReadonlyMap<string, Loaded<Source>>;
   readonly incidents: ReadonlyMap<string, Loaded<Incident>>;
+  /** The institutions register (registers/institutions/, ADR-105). */
+  readonly institutions: ReadonlyMap<string, Loaded<Institution>>;
   readonly matrices: ReadonlyMap<string, Loaded<Matrix>>;
   readonly changes: readonly Loaded<readonly ChangeEntry[]>[];
   readonly wording: ReadonlyMap<string, Loaded<WordingList>>;
@@ -258,6 +263,7 @@ function load(root: string, out: Collector) {
   const sources = byId('sources', parseSource);
   const incidents = byId('incidents', parseIncident);
   const matrices = byId('matrix', parseMatrix);
+  const institutions = byId('registers/institutions', parseInstitution);
 
   const wording = new Map<string, Loaded<WordingList>>();
   for (const file of yamlIn('wording').filter((f) => f.endsWith('.yaml'))) {
@@ -353,6 +359,7 @@ function load(root: string, out: Collector) {
     terms,
     sources,
     incidents,
+    institutions,
     matrices,
     changes,
     wording,
@@ -463,6 +470,19 @@ function checkReferences(content: Content, out: Collector): void {
         source(file, `cells[${String(i)}].sources[${String(j)}]`, id),
       ),
     );
+    data.row_variants.forEach((variant, i) =>
+      variant.sources.forEach((id, j) =>
+        source(file, `row_variants[${String(i)}].sources[${String(j)}]`, id),
+      ),
+    );
+  }
+  for (const { file, data } of content.institutions.values()) {
+    data.sources.forEach((id, i) => source(file, `sources[${String(i)}]`, id));
+    for (const [jurisdiction, other] of Object.entries(data.equivalents)) {
+      if (other !== 'none' && !content.institutions.has(other)) {
+        out.add(file, `equivalents.${jurisdiction}`, `unknown entry ${JSON.stringify(other)}`);
+      }
+    }
   }
 
   for (const { file, data } of content.changes) {

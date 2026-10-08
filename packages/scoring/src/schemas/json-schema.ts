@@ -5,6 +5,7 @@ import { committeeFrontMatterSchema } from './committee.ts';
 import {
   glossaryTermSchema,
   incidentSchema,
+  institutionSchema,
   matrixCellSchema,
   matrixSchema,
   sourceSchema,
@@ -30,6 +31,7 @@ export const FILE_SCHEMAS = {
   'evidence-item': evidenceItemSchema,
   'glossary-term': glossaryTermSchema,
   incident: incidentSchema,
+  institution: institutionSchema,
   matrix: matrixSchema,
   'matrix-cell': matrixCellSchema,
   'method-version': methodVersionSchema,
