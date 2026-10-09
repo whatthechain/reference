@@ -22,6 +22,7 @@ import {
   parseGlossaryTerm,
   parseIncident,
   parseInstitution,
+  parseMarketSymbol,
   parseMatrix,
   parseMethodVersion,
   parseProduct,
@@ -35,6 +36,7 @@ import {
   type CommitteeDocument,
   type EvidenceFile,
   type Institution,
+  type MarketSymbol,
   type GlossaryTerm,
   type Incident,
   type Matrix,
@@ -103,6 +105,8 @@ export interface Content {
   readonly incidents: ReadonlyMap<string, Loaded<Incident>>;
   /** The institutions register (registers/institutions/, ADR-105). */
   readonly institutions: ReadonlyMap<string, Loaded<Institution>>;
+  /** The market symbols of the daily worker (registers/market-symbols/, ADR-108). */
+  readonly marketSymbols: ReadonlyMap<string, Loaded<MarketSymbol>>;
   readonly matrices: ReadonlyMap<string, Loaded<Matrix>>;
   readonly changes: readonly Loaded<readonly ChangeEntry[]>[];
   readonly wording: ReadonlyMap<string, Loaded<WordingList>>;
@@ -264,6 +268,7 @@ function load(root: string, out: Collector) {
   const incidents = byId('incidents', parseIncident);
   const matrices = byId('matrix', parseMatrix);
   const institutions = byId('registers/institutions', parseInstitution);
+  const marketSymbols = byId('registers/market-symbols', parseMarketSymbol);
 
   const wording = new Map<string, Loaded<WordingList>>();
   for (const file of yamlIn('wording').filter((f) => f.endsWith('.yaml'))) {
@@ -360,6 +365,7 @@ function load(root: string, out: Collector) {
     sources,
     incidents,
     institutions,
+    marketSymbols,
     matrices,
     changes,
     wording,
@@ -475,6 +481,23 @@ function checkReferences(content: Content, out: Collector): void {
         source(file, `row_variants[${String(i)}].sources[${String(j)}]`, id),
       ),
     );
+  }
+  const symbols = new Map<string, string>();
+  for (const { file, data } of content.marketSymbols.values()) {
+    source(file, 'source', data.source);
+    const other = symbols.get(data.symbol);
+    if (other !== undefined) {
+      out.add(file, 'symbol', `${data.symbol} is already registered as ${other}`);
+    }
+    symbols.set(data.symbol, data.id);
+    const register = sources.get(data.source)?.data;
+    if (
+      data.series !== null &&
+      register !== undefined &&
+      !(register.series ?? []).includes(data.series)
+    ) {
+      out.add(file, 'series', `${data.series} is not a series of ${data.source}`);
+    }
   }
   for (const { file, data } of content.institutions.values()) {
     data.sources.forEach((id, i) => source(file, `sources[${String(i)}]`, id));

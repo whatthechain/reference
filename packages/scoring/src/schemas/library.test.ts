@@ -4,10 +4,12 @@ import {
   glossaryTermSchema,
   incidentSchema,
   institutionSchema,
+  marketSymbolSchema,
   matrixCellSchema,
   matrixSchema,
   parseGlossaryTerm,
   parseIncident,
+  parseMarketSymbol,
   parseInstitution,
   parseMatrix,
   parseMatrixCell,
@@ -326,6 +328,66 @@ describe('institutions register (ADR-105)', () => {
     ]);
     expect(validate(institutionSchema, { ...entry, equivalents: { AT: 'inst-bafin' } })).toEqual([
       { path: 'equivalents', message: 'an entry is not its own equivalent' },
+    ]);
+  });
+});
+
+describe('market symbol register (ADR-108)', () => {
+  const quote = {
+    id: 'example-btcusd',
+    symbol: 'CRYPTO:BTCUSD',
+    venue: 'Example crypto composite',
+    kind: 'asset_quote',
+    asset: 'btc',
+    levels_symbol: 'EXAMPLE:CAP',
+    quote_currency: 'USD',
+    close_timezone: 'UTC',
+    adjustment: 'none',
+    source: 'src-example-vendor',
+    courses: ['MKT 201'],
+    added_at: '2026-10-03',
+  };
+  const series = {
+    ...quote,
+    id: 'example-gold',
+    symbol: 'EXAMPLE:GOLD',
+    kind: 'series',
+    asset: null,
+    levels_symbol: null,
+    series: 'example-gold-usd-close',
+    close_timezone: 'America/New_York',
+  };
+
+  it('parses an asset quote and a series symbol with defaults', () => {
+    expect(parseMarketSymbol(quote)).toMatchObject({ series: null, note: null });
+    expect(parseMarketSymbol(series)).toMatchObject({ series: 'example-gold-usd-close' });
+  });
+
+  it('refuses malformed symbols, currencies, timezones and course codes', () => {
+    expect(validate(marketSymbolSchema, { ...quote, symbol: 'btcusd' })[0]?.path).toBe('symbol');
+    expect(validate(marketSymbolSchema, { ...quote, quote_currency: 'usd' })[0]?.path).toBe(
+      'quote_currency',
+    );
+    expect(validate(marketSymbolSchema, { ...quote, close_timezone: 'CET+1' })[0]?.path).toBe(
+      'close_timezone',
+    );
+    expect(validate(marketSymbolSchema, { ...quote, courses: ['mkt201'] })[0]?.path).toBe(
+      'courses[0]',
+    );
+  });
+
+  it('ties an asset quote to its asset and a series symbol to its series', () => {
+    expect(validate(marketSymbolSchema, { ...quote, asset: null })).toEqual([
+      { path: 'asset', message: 'an asset quote names its asset' },
+    ]);
+    expect(validate(marketSymbolSchema, { ...quote, series: 'example-gold-usd-close' })).toEqual([
+      { path: 'series', message: 'an asset quote feeds no series' },
+    ]);
+    expect(validate(marketSymbolSchema, { ...series, series: null })).toEqual([
+      { path: 'series', message: 'a series symbol names its series' },
+    ]);
+    expect(validate(marketSymbolSchema, { ...series, asset: 'btc' })).toEqual([
+      { path: 'asset', message: 'a series symbol has no asset or levels symbol' },
     ]);
   });
 });

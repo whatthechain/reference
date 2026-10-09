@@ -153,6 +153,7 @@ function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibr
     matrices: sortedById(content.matrices),
     incidents: sortedById(content.incidents),
     institutions: sortedById(content.institutions),
+    market_symbols: sortedById(content.marketSymbols),
     committee: content.committee
       .map((entry) => entry.data)
       .sort((a, b) => compareText(a.path, b.path)),

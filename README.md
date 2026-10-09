@@ -30,6 +30,8 @@ docs/governance.md  code owners, branch protection, the four-eyes rule and label
 wording/            wording lists (en, de, es)
 matrix/             the "Money in everyday life" matrix: rows (form × holding arrangement) × properties,
                     cells per jurisdiction (ADR-106 of the platform)
+registers/market-symbols/  the daily worker's market data symbols with venue, currency, close timezone and
+                    adjustment (ADR-108 of the platform)
 registers/institutions/  laws, institutions and standards with their tier (global, regional reference,
                     local) and equivalents per launch jurisdiction (ADR-105 of the platform)
 .github/workflows/  CI

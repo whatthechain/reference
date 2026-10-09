@@ -20,6 +20,7 @@ import {
   glossaryTermSchema,
   incidentSchema,
   institutionSchema,
+  marketSymbolSchema,
   matrixSchema,
   sourceSchema,
 } from './library.ts';
@@ -115,6 +116,11 @@ export const bundleLibrarySchema = z
      */
     institutions: z.array(institutionSchema).optional(),
     /**
+     * The market symbols of the daily worker (registers/market-symbols/**, ADR-108). Optional:
+     * bundles built before the register existed have none.
+     */
+    market_symbols: z.array(marketSymbolSchema).optional(),
+    /**
      * Committee minutes and dispute decisions (committee/**), sorted by path. Optional: bundles
      * built before committee documents were carried have none.
      */
@@ -133,6 +139,7 @@ export const bundleLibrarySchema = z
     checkSortedKeys(byId(library.matrices), ctx, ['matrices'], 'id');
     checkSortedKeys(byId(library.incidents), ctx, ['incidents'], 'id');
     checkSortedKeys(byId(library.institutions ?? []), ctx, ['institutions'], 'id');
+    checkSortedKeys(byId(library.market_symbols ?? []), ctx, ['market_symbols'], 'id');
     checkSortedKeys(
       (library.committee ?? []).map((doc) => doc.path),
       ctx,

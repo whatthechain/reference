@@ -238,6 +238,39 @@ sources: [src-missing-two]
     ]);
   });
 
+  it('reports market symbols with unknown sources, duplicates and foreign series', () => {
+    const root = fixtureTree();
+    const symbol = (id: string, extra: string) =>
+      put(
+        root,
+        `registers/market-symbols/${id}.yaml`,
+        `id: ${id}
+venue: Test venue
+quote_currency: USD
+close_timezone: UTC
+adjustment: none
+added_at: 2026-10-03
+${extra}`,
+      );
+    symbol(
+      'sym-a',
+      'symbol: CRYPTO:AUSD\nkind: asset_quote\nasset: btc\nsource: src-missing-five\n',
+    );
+    symbol(
+      'sym-b',
+      'symbol: CRYPTO:AUSD\nkind: asset_quote\nasset: btc\nsource: src-example-vendor\n',
+    );
+    symbol(
+      'sym-c',
+      'symbol: EXAMPLE:GOLD\nkind: series\nseries: example-gold-usd-close\nsource: src-example-vendor\n',
+    );
+    expect(issuesOf(root)).toEqual([
+      'registers/market-symbols/sym-a.yaml: source: unknown source "src-missing-five"',
+      'registers/market-symbols/sym-b.yaml: symbol: CRYPTO:AUSD is already registered as sym-a',
+      'registers/market-symbols/sym-c.yaml: series: example-gold-usd-close is not a series of src-example-vendor',
+    ]);
+  });
+
   it('reports change entries for unknown products, criteria and sources, and bad file names', () => {
     const root = fixtureTree();
     put(

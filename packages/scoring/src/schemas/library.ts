@@ -439,6 +439,82 @@ export const institutionSchema = z
     description: 'A law, institution or standard with its tier (institutions register).',
   });
 
+/** What a market symbol feeds (ADR-090, ADR-108). */
+export const MARKET_SYMBOL_KINDS = [
+  /** A daily close of an asset in a quote currency (data.market_quotes). */
+  'asset_quote',
+  /** A daily series of its own, stored raw-first like any series (data.series). */
+  'series',
+] as const;
+
+/** How a venue adjusts its history (none for spot pairs and indices as the data provider serves them). */
+export const MARKET_SYMBOL_ADJUSTMENTS = ['none', 'split_adjusted', 'continuous_contract'] as const;
+
+/** A market-data symbol: `EXCHANGE:TICKER` (`CRYPTO:BTCUSD`, `KRAKEN:BTCEUR`, `EXAMPLE:GOLD`). */
+const MARKET_SYMBOL = /^[A-Z0-9_]+:[A-Z0-9_.!]+$/;
+/** A course code of the academy catalogue (`MKT 201`). */
+const COURSE_CODE = /^[A-Z]{2,3} \d{3}$/;
+
+/**
+ * registers/market-symbols/<id>.yaml (curriculum §10.8, ADR-108): a market data symbol the daily
+ * worker reads, registered like any series: what it is, which venue or index, which currency,
+ * which timezone defines its daily close, how its history is adjusted, and which courses need it.
+ * The pull dates are runtime facts and live in the platform, not here.
+ */
+export const marketSymbolSchema = z
+  .strictObject({
+    id: kebabIdSchema,
+    symbol: z.string().regex(MARKET_SYMBOL, { error: 'EXCHANGE:TICKER in upper case' }),
+    /** The exchange or index whose price this is: "price" on a chart always names its venue. */
+    venue: textSchema,
+    kind: z.enum(MARKET_SYMBOL_KINDS),
+    /** `asset_quote`: the asset (data.assets id) and the symbol for its market cap and volume. */
+    asset: kebabIdSchema.nullable().default(null),
+    levels_symbol: z
+      .string()
+      .regex(MARKET_SYMBOL, { error: 'EXCHANGE:TICKER in upper case' })
+      .nullable()
+      .default(null),
+    /** `series`: the series it feeds. */
+    series: seriesIdSchema.nullable().default(null),
+    /** ISO 4217 code of the quote currency. */
+    quote_currency: z.string().regex(/^[A-Z]{3}$/, { error: 'an ISO 4217 code' }),
+    /** IANA timezone whose day boundary closes the daily bar (`UTC`, `America/New_York`). */
+    close_timezone: z.string().regex(/^(?:UTC|[A-Z][A-Za-z_]+\/[A-Za-z_]+(?:\/[A-Za-z_]+)?)$/, {
+      error: 'an IANA timezone (UTC, Region/City)',
+    }),
+    adjustment: z.enum(MARKET_SYMBOL_ADJUSTMENTS),
+    source: sourceIdSchema,
+    /** Course codes that need the symbol (course research, curriculum §10.8). */
+    courses: uniqueList(z.string().regex(COURSE_CODE, { error: 'a course code (MKT 201)' })).default(
+      [],
+    ),
+    added_at: dateSchema,
+    note: textSchema.nullable().default(null),
+  })
+  .superRefine((entry, ctx) => {
+    if (entry.kind === 'asset_quote') {
+      if (entry.asset === null) {
+        ctx.addIssue({ code: 'custom', message: 'an asset quote names its asset', path: ['asset'] });
+      }
+      if (entry.series !== null) {
+        ctx.addIssue({ code: 'custom', message: 'an asset quote feeds no series', path: ['series'] });
+      }
+    } else {
+      if (entry.series === null) {
+        ctx.addIssue({ code: 'custom', message: 'a series symbol names its series', path: ['series'] });
+      }
+      if (entry.asset !== null || entry.levels_symbol !== null) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'a series symbol has no asset or levels symbol',
+          path: ['asset'],
+        });
+      }
+    }
+  })
+  .meta({ title: 'Market symbol', description: 'A market data symbol of the daily worker.' });
+
 export type GlossaryTerm = z.infer<typeof glossaryTermSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type Incident = z.infer<typeof incidentSchema>;
@@ -447,3 +523,4 @@ export type MatrixRow = z.infer<typeof matrixRowSchema>;
 export type MatrixRowVariant = z.infer<typeof matrixRowVariantSchema>;
 export type Matrix = z.infer<typeof matrixSchema>;
 export type Institution = z.infer<typeof institutionSchema>;
+export type MarketSymbol = z.infer<typeof marketSymbolSchema>;

@@ -14,6 +14,7 @@ import {
   glossaryTermSchema,
   incidentSchema,
   institutionSchema,
+  marketSymbolSchema,
   matrixCellSchema,
   matrixSchema,
   sourceSchema,
@@ -64,6 +65,8 @@ export const parseIncident = (input: unknown, source?: string) =>
   parseWith(incidentSchema, input, source);
 export const parseInstitution = (input: unknown, source?: string) =>
   parseWith(institutionSchema, input, source);
+export const parseMarketSymbol = (input: unknown, source?: string) =>
+  parseWith(marketSymbolSchema, input, source);
 export const parseMatrix = (input: unknown, source?: string) =>
   parseWith(matrixSchema, input, source);
 export const parseMatrixCell = (input: unknown, source?: string) =>
