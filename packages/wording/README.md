@@ -34,15 +34,16 @@ accepts any object of the same shape.
 
 ## API
 
-| Export                               | What it does                                                                                                                            |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `createListMatcher(list)`            | A matcher for a parsed list `{ locale, rules }`. Skips rules with a `scope` (message-key prefixes; they apply to UI messages only).     |
-| `createMatcher(rules, locale)`       | A matcher for rules of one locale. A rule may carry `locale`; it must then equal `locale`.                                              |
-| `WordingMatcher`                     | `(text) => WordingHit[]`: hits in text order (start, then end, then rule id by code units).                                             |
-| `WordingHit`                         | `{ ruleId, locale, start, end, match, permitted }`; `start` and `end` are UTF-16 offsets into the original text, `match` is that slice. |
-| `normalise(text, locale)`            | The folded text the terms run on, with a map back to the original.                                                                      |
-| `compileTerm`, `compileTerms`        | A term (or list of terms) as a regular expression over normalised text.                                                                 |
-| `WORDING_LOCALES`, `isWordingLocale` | `en`, `de`, `es`: the locales of the wording list schema. Spanish normalises like English.                                              |
+| Export                                 | What it does                                                                                                                                                                                                             |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `createListMatcher(list, ...more)`     | A matcher for parsed lists `{ locale, jurisdiction?, rules }` of one locale: a language list, optionally with per-jurisdiction lists. Skips rules with a `scope` (message-key prefixes; they apply to UI messages only). |
+| `createMatcher(rules, locale)`         | A matcher for rules of one locale. A rule may carry `locale`; it must then equal `locale`.                                                                                                                               |
+| `WordingMatcher`                       | `(text, context?) => WordingHit[]`: hits in text order (start, then end, then rule id by code units). With a `context`, rules whose `skipIn` contains it are skipped.                                                    |
+| `WORDING_CONTEXTS`, `isWordingContext` | `blockquote`, `disputedNote`: the contexts a rule can skip with `skipIn`.                                                                                                                                                |
+| `WordingHit`                           | `{ ruleId, locale, start, end, match, permitted }`; `start` and `end` are UTF-16 offsets into the original text, `match` is that slice.                                                                                  |
+| `normalise(text, locale)`              | The folded text the terms run on, with a map back to the original.                                                                                                                                                       |
+| `compileTerm`, `compileTerms`          | A term (or list of terms) as a regular expression over normalised text.                                                                                                                                                  |
+| `WORDING_LOCALES`, `isWordingLocale`   | `en`, `de`, `es`: the locales of the wording list schema. Spanish normalises like English.                                                                                                                               |
 
 Normalisation: case, Unicode NFKC, diacritics (German `ä ö ü ß` also as `ae oe ue ss`), apostrophes
 and invisible characters dropped, and every run of whitespace, hyphens and dashes read as one space.

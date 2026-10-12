@@ -103,9 +103,61 @@ export function lintedFiles(root: string): { path: string; rule: FieldRule }[] {
     });
 }
 
-/** Loads `wording/<locale>.yaml` below root with the reference schema and builds its matcher. */
+/** The per-jurisdiction lists of a locale below root (`wording/<locale>-<XX>.yaml`), sorted. */
+export function jurisdictionListFiles(root: string, locale: WordingLocale): string[] {
+  const dir = join(root, 'wording');
+  if (!existsSync(dir)) return [];
+  const pattern = new RegExp(`^${locale}-[A-Z]{2}\\.yaml$`);
+  return readdirSync(dir)
+    .filter((name) => pattern.test(name))
+    .sort(compareText)
+    .map((name) => `wording/${name}`);
+}
+
+/**
+ * Loads `wording/<locale>.yaml` below root with the reference schema and builds its matcher,
+ * together with every per-jurisdiction list of the locale (`wording/<locale>-<XX>.yaml`). The
+ * reference content carries no jurisdiction and is read wherever its language is served, so every
+ * jurisdiction's rules apply to it (ADR-140 of the platform).
+ */
 export function loadMatcher(root: string, locale: WordingLocale): WordingMatcher {
-  return createListMatcher(readYamlFile(root, `wording/${locale}.yaml`, parseWordingList));
+  const language = readYamlFile(root, `wording/${locale}.yaml`, parseWordingList);
+  const jurisdictions = jurisdictionListFiles(root, locale).map((file) =>
+    readYamlFile(root, file, parseWordingList),
+  );
+  return createListMatcher(language, ...jurisdictions);
+}
+
+/** A Markdown blockquote line (`> …`, up to three spaces of indentation). */
+const BLOCKQUOTE_LINE = /^ {0,3}>/;
+
+/**
+ * Lints Markdown in runs of lines: blockquote runs with the `blockquote` context (a rule with
+ * `skipIn: [blockquote]` does not apply to a quotation), every other run without a context.
+ */
+function lintMarkdown(source: string, match: WordingMatcher): WordingHit[] {
+  const hits: WordingHit[] = [];
+  let from = 0;
+  let quoted = false;
+  const flush = (to: number) => {
+    if (to <= from) return;
+    const text = source.slice(from, to);
+    for (const hit of match(text, quoted ? 'blockquote' : undefined)) {
+      hits.push({ ...hit, start: hit.start + from, end: hit.end + from });
+    }
+  };
+  let offset = 0;
+  for (const line of source.split(/(?<=\n)/)) {
+    const isQuote = BLOCKQUOTE_LINE.test(line);
+    if (isQuote !== quoted) {
+      flush(offset);
+      from = offset;
+      quoted = isQuote;
+    }
+    offset += line.length;
+  }
+  flush(offset);
+  return hits;
 }
 
 /** Expands a pattern against a YAML node into concrete paths of string scalars. */
@@ -200,7 +252,7 @@ export function lintWording(root: string, locale: WordingLocale = 'en'): Wording
   for (const { path, rule } of files) {
     const source = readFileSync(join(root, path), 'utf8');
     if (rule.fields.length === 0) {
-      for (const hit of match(source)) {
+      for (const hit of lintMarkdown(source, match)) {
         findings.push({ file: path, ...lineColumn(source, hit.start), field: '(text)', hit });
       }
     } else {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { lintedFiles, lintWording } from './wording.ts';
+import { jurisdictionListFiles, lintedFiles, lintWording } from './wording.ts';
 import { change, changesYaml, fixtureRepo, type Repo } from './repo.test-data.ts';
 
 const repos: Repo[] = [];
@@ -121,6 +121,31 @@ describe('wording', () => {
         'best-choice',
         'Top wallets',
       ],
+    ]);
+  });
+
+  it('applies the per-jurisdiction lists of the locale in addition to the language list', () => {
+    const r = repo();
+    r.write('categories/c.yaml', 'id: c\nname: C\ndescription: "A regulated offer."\n');
+    expect(lintWording(r.dir).findings).toEqual([]);
+    r.write(
+      'wording/en-GB.yaml',
+      'locale: en\njurisdiction: GB\nrules:\n  - id: uk-only\n    terms: [regulated offer]\n    permitted: [x]\n',
+    ).write('wording/de-AT.yaml', 'locale: de\njurisdiction: AT\nrules: []\n');
+    expect(jurisdictionListFiles(r.dir, 'en')).toEqual(['wording/en-GB.yaml']);
+    expect(lintWording(r.dir).findings.map((f) => [f.file, f.hit.ruleId, f.hit.match])).toEqual([
+      ['categories/c.yaml', 'uk-only', 'regulated offer'],
+    ]);
+  });
+
+  it('skips verdict words inside a Markdown blockquote, not outside it', () => {
+    const r = repo();
+    r.write(
+      'committee/minutes/2026-10-01.md',
+      '# Minutes\n\n> It is a scam,\n> wrote the complainant.\n\nThe committee does not call it a scam.\n',
+    );
+    expect(lintWording(r.dir).findings.map((f) => [f.line, f.column, f.hit.match])).toEqual([
+      [6, 34, 'scam'],
     ]);
   });
 

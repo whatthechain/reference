@@ -5,6 +5,17 @@ import { checkUniqueIds, kebabIdSchema, textSchema } from './ids.ts';
 export const WORDING_LOCALES = ['en', 'de', 'es'] as const;
 
 /**
+ * Content-model contexts a rule can skip (platform ADR-140): text inside a quotation
+ * (`blockquote`) or inside the attributed "disputed" note (`disputedNote`). A gate that knows the
+ * context of a text segment passes it to the matcher; UI strings and assistant output have none,
+ * so every rule applies to them.
+ */
+export const WORDING_CONTEXTS = ['blockquote', 'disputedNote'] as const;
+
+/** A jurisdiction of a per-jurisdiction list (`wording/<locale>-<JURISDICTION>.yaml`). */
+const JURISDICTION = /^[A-Z]{2}$/;
+
+/**
  * A term or exception phrase (wording/README.md, "Term syntax"): words of letters and digits,
  * joined by spaces or hyphens, with `*` only at the start or end of a word. Apostrophes are
  * ignored by the matcher and allowed here.
@@ -44,17 +55,48 @@ export const wordingRuleSchema = z.strictObject({
    * without message keys (this repository's CI, the CMS publish gate, the assistant filter) skip it.
    */
   scope: z.array(scopeSchema).min(1).optional(),
+  /**
+   * Optional: content-model contexts in which the rule does not apply (a quotation, the attributed
+   * disputed note). Without a context passed by the gate, the rule applies.
+   */
+  skipIn: z.array(z.enum(WORDING_CONTEXTS)).min(1).optional(),
   note: textSchema.optional(),
 });
 
-/** wording/<locale>.yaml, exactly the format of wording/README.md. */
+/**
+ * wording/<locale>.yaml (a language list) or wording/<locale>-<JURISDICTION>.yaml (a
+ * per-jurisdiction list, applied in addition to the language list), exactly the format of
+ * wording/README.md. A language list needs at least one rule; a jurisdiction list may be empty
+ * while its rules await legal research.
+ */
 export const wordingListSchema = z
   .strictObject({
     locale: z.enum(WORDING_LOCALES),
-    rules: z.array(wordingRuleSchema).min(1),
+    jurisdiction: z
+      .string()
+      .regex(JURISDICTION, { error: 'must be two capital letters (ISO 3166-1 alpha-2)' })
+      .optional(),
+    rules: z.array(wordingRuleSchema),
   })
-  .superRefine((list, ctx) => checkUniqueIds(list.rules, ctx, ['rules']))
+  .superRefine((list, ctx) => {
+    if (list.jurisdiction === undefined && list.rules.length === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['rules'],
+        message: 'a language list needs at least one rule',
+      });
+    }
+    checkUniqueIds(list.rules, ctx, ['rules']);
+  })
   .meta({ title: 'Wording list', description: 'Prohibited terms and permitted alternatives.' });
 
 export type WordingRule = z.infer<typeof wordingRuleSchema>;
 export type WordingList = z.infer<typeof wordingListSchema>;
+export type WordingContext = (typeof WORDING_CONTEXTS)[number];
+
+/** The file a list must live in: `<locale>.yaml`, or `<locale>-<jurisdiction>.yaml`. */
+export function wordingListFile(list: Pick<WordingList, 'locale' | 'jurisdiction'>): string {
+  return list.jurisdiction === undefined
+    ? `${list.locale}.yaml`
+    : `${list.locale}-${list.jurisdiction}.yaml`;
+}

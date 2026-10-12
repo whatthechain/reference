@@ -306,7 +306,23 @@ ${extra}`,
     put(root, 'wording/es.yaml', 'locale: es\nrules: []\n');
     expect(issuesOf(root)).toEqual([
       'wording/de.yaml: locale: must match the file name (de)',
-      'wording/es.yaml: rules: Too small: expected array to have >=1 items',
+      'wording/es.yaml: rules: a language list needs at least one rule',
+    ]);
+  });
+
+  it('validates per-jurisdiction wording lists against the file name and their language list', () => {
+    const root = fixtureTree();
+    const en = readFileSync(join(REPO_ROOT, 'wording/en.yaml'), 'utf8');
+    put(root, 'wording/en.yaml', en);
+    put(root, 'wording/en-GB.yaml', 'locale: en\njurisdiction: GB\nrules: []\n');
+    expect(issuesOf(root)).toEqual([]);
+    put(root, 'wording/en-US.yaml', 'locale: en\njurisdiction: GB\nrules: []\n');
+    put(root, 'wording/de-AT.yaml', 'locale: de\njurisdiction: AT\nrules: []\n');
+    put(root, 'wording/es-ES.yaml', 'locale: es\nrules: []\n');
+    expect(issuesOf(root)).toEqual([
+      'wording/de-AT.yaml: locale: has no language list wording/de.yaml (de-AT)',
+      'wording/en-US.yaml: jurisdiction: must match the file name (en-US)',
+      'wording/es-ES.yaml: rules: a language list needs at least one rule',
     ]);
   });
 

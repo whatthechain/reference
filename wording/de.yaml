@@ -180,6 +180,51 @@ rules:
       Ertragsversprechen. „garantiert“ allein ist nicht markiert („Einlagen sind bis 100.000 Euro
       gesetzlich garantiert“).
 
+  # ADR-140 (Plattform): Urteilswörter. `skipIn` hebt die Regel in einem Zitat und in der
+  # zugeschriebenen „umstritten“-Notiz auf, den beiden Stellen, an denen das Urteil Dritter berichtet
+  # werden darf.
+  - id: verdict
+    terms:
+      # „Betrug“ steht nur in Wendungen, weil „betrug“ auch Präteritum von „betragen“ ist („der
+      # Verlust betrug …“); „betrugen“, „betrogen“ („ich wurde betrogen“, die Worte eines Opfers)
+      # und „betrügerisch“ bleiben frei.
+      - ist Betrug
+      - ist ein Betrug
+      - ist reiner Betrug
+      - sind Betrug
+      - war Betrug
+      - war ein Betrug
+      - Betrugs
+      - Betrüger
+      - Betrügers
+      - Betrügern
+      - Betrügerin
+      - Betrügerinnen
+      - Abzocke*
+      # „manipuliert“ allein bleibt frei: es beschreibt auch ein manipuliertes Gerät (Tamper-Schutz).
+      - abgekartet*
+    except:
+      # Verurteilungen, Anklagen und Vorwürfe sind Tatsachen, die genannt werden dürfen.
+      - wegen Betrugs verurteilt
+      - wegen Betrugs angeklagt
+      - Betrugs-Vorwürf*
+      - Opfer eines Betrugs
+    permitted:
+      - wurde wegen … verurteilt
+      - wurde wegen … angeklagt
+      - die Aufsicht stellte fest, dass …
+      - soll laut … haben
+      - ein Zitat mit Quelle
+    skipIn:
+      - blockquote
+      - disputedNote
+    note: >-
+      Ein Urteil („X ist Betrug“, „das Spiel ist abgekartet“) ist eine Tatsachenbehauptung oder
+      Meinungsäußerung über eine benannte Partei, die die Redaktionslinie vermeidet
+      (Äußerungsrecht, Risiko der üblen Nachrede): Es muss bewiesen werden. Ein solches Urteil steht
+      als Zitat mit Quelle oder wird durch die Tatsachen ersetzt (Verurteilungen, Anklagen,
+      Feststellungen der Aufsicht).
+
   # ADR-134 (Plattform): eine Regel mit `scope`. Sie gilt nur für UI-Texte unter diesen
   # Schlüssel-Präfixen; die CI dieses Repositorys, das CMS-Veröffentlichungs-Gate und der
   # Assistenten-Filter überspringen sie, Kurstitel und Lektionen über diese Themen bleiben unberührt.

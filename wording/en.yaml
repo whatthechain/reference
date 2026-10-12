@@ -183,6 +183,45 @@ rules:
       Promises about outcomes. "guaranteed" alone is not flagged ("deposits are guaranteed up to
       EUR 100,000").
 
+  # ADR-140 (platform): verdict words. `skipIn` lifts the rule inside a quotation and inside the
+  # attributed "disputed" note, the two places where someone else's verdict can be reported.
+  - id: verdict
+    terms:
+      # Whole words: "scammed" ("I think I have been scammed", a victim's own words) and
+      # "fraudulent" ("fraudulent payments" in a legal text) stay clean.
+      - scam
+      - scams
+      - scammer*
+      - fraud
+      - frauds
+      - fraudster*
+      - rigged
+    except:
+      # Convictions, charges and findings are facts that can be stated.
+      - convicted of fraud*
+      - charged with fraud*
+      - guilty of fraud*
+      - guilty to fraud*
+      - fraud charge*
+      - fraud conviction*
+      - fraud case*
+      - victim* of a scam
+      - victim* of fraud
+    permitted:
+      - was convicted of …
+      - was charged with …
+      - the regulator found …
+      - is alleged to have …
+      - a quotation with its source
+    skipIn:
+      - blockquote
+      - disputedNote
+    note: >-
+      A verdict ("X is a scam", "the market is rigged") is a statement of fact or opinion about a
+      named party that the editorial line avoids: it carries defamation risk and has to be proven.
+      Quote such a verdict in a blockquote with attribution, or describe the facts instead
+      (convictions, charges, a regulator's findings).
+
   # ADR-134 (platform): a scoped rule. It applies only to UI messages under the `scope` key
   # prefixes; this repository's CI, the CMS publish gate and the assistant filter skip it, so course
   # titles and lessons that teach these topics stay unaffected.

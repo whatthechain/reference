@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { parseWordingList, validate, wordingListSchema } from './index.ts';
+import { parseWordingList, validate, wordingListFile, wordingListSchema } from './index.ts';
 
 const WORDING_DIR = new URL('../../../../wording/', import.meta.url);
 const files = readdirSync(WORDING_DIR).filter((file) => file.endsWith('.yaml'));
@@ -16,8 +16,12 @@ describe('wording lists (wording/README.md)', () => {
       parse(readFileSync(new URL(file, WORDING_DIR), 'utf8')),
       `wording/${file}`,
     );
-    expect(list.locale).toBe(file.replace(/\.yaml$/, ''));
-    expect(list.rules.length).toBeGreaterThan(0);
+    expect(wordingListFile(list)).toBe(file);
+    if (list.jurisdiction === undefined) expect(list.rules.length).toBeGreaterThan(0);
+  });
+
+  it('finds the empty en-GB jurisdiction list', () => {
+    expect(files).toContain('en-GB.yaml');
   });
 
   const rule = {
@@ -85,6 +89,36 @@ describe('wording lists (wording/README.md)', () => {
     expect(
       validate(wordingListSchema, { locale: 'en', rules: [{ ...rule, terms: [] }] })[0]?.path,
     ).toBe('rules[0].terms');
-    expect(validate(wordingListSchema, { locale: 'en', rules: [] })[0]?.path).toBe('rules');
+    expect(validate(wordingListSchema, { locale: 'en', rules: [] })).toEqual([
+      { path: 'rules', message: 'a language list needs at least one rule' },
+    ]);
+  });
+
+  it('accepts skipIn contexts and rejects unknown or empty ones', () => {
+    const skipIn = ['blockquote', 'disputedNote'];
+    expect(validate(wordingListSchema, { locale: 'en', rules: [{ ...rule, skipIn }] })).toEqual(
+      [],
+    );
+    const issues = validate(wordingListSchema, {
+      locale: 'en',
+      rules: [
+        { ...rule, id: 'a', skipIn: [] },
+        { ...rule, id: 'b', skipIn: ['quote'] },
+      ],
+    });
+    expect(issues.map((issue) => issue.path)).toEqual(['rules[0].skipIn', 'rules[1].skipIn[0]']);
+  });
+
+  it('accepts a jurisdiction list, empty or not, and names its file', () => {
+    const empty = { locale: 'en', jurisdiction: 'GB', rules: [] };
+    expect(validate(wordingListSchema, empty)).toEqual([]);
+    expect(validate(wordingListSchema, { ...empty, rules: [rule] })).toEqual([]);
+    expect(wordingListFile(parseWordingList(empty))).toBe('en-GB.yaml');
+    expect(wordingListFile({ locale: 'de' })).toBe('de.yaml');
+    for (const jurisdiction of ['gb', 'GBR', 'G', '']) {
+      expect(
+        validate(wordingListSchema, { ...empty, jurisdiction }).map((issue) => issue.path),
+      ).toEqual(['jurisdiction']);
+    }
   });
 });

@@ -12,8 +12,11 @@
         "es"
       ]
     },
+    "jurisdiction": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
     "rules": {
-      "minItems": 1,
       "type": "array",
       "items": {
         "type": "object",
@@ -52,6 +55,17 @@
               "type": "string",
               "minLength": 1,
               "pattern": "^[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*\\*?$"
+            }
+          },
+          "skipIn": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "blockquote",
+                "disputedNote"
+              ]
             }
           },
           "note": {

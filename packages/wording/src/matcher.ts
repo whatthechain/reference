@@ -1,6 +1,12 @@
 import { normalise } from './normalise.ts';
 import { compileTerms } from './pattern.ts';
-import type { WordingHit, WordingList, WordingLocale, WordingRule } from './types.ts';
+import type {
+  WordingContext,
+  WordingHit,
+  WordingList,
+  WordingLocale,
+  WordingRule,
+} from './types.ts';
 
 interface CompiledRule {
   rule: WordingRule;
@@ -20,8 +26,12 @@ function compareIds(a: string, b: string): number {
   return a > b ? 1 : 0;
 }
 
-/** Finds the prohibited terms of a set of rules in a text. */
-export type WordingMatcher = (text: string) => WordingHit[];
+/**
+ * Finds the prohibited terms of a set of rules in a text. `context` names the content-model node
+ * the text sits in (a quotation, the disputed note); rules whose `skipIn` contains it are skipped.
+ * Without a context (UI strings, assistant output) every rule applies.
+ */
+export type WordingMatcher = (text: string, context?: WordingContext) => WordingHit[];
 
 /**
  * Builds a matcher for a set of rules (all of one locale). Throws on a rule whose locale differs or
@@ -40,10 +50,11 @@ export function createMatcher(
     return { rule, terms, except: compileTerms(rule.except ?? [], locale) };
   });
 
-  return (original) => {
+  return (original, context) => {
     const { text, starts, ends } = normalise(original, locale);
     const hits: WordingHit[] = [];
     for (const { rule, terms, except } of compiled) {
+      if (context !== undefined && rule.skipIn?.includes(context) === true) continue;
       const allowed = except ? spans(except, text) : [];
       for (const [from, to] of spans(terms, text)) {
         if (allowed.some(([a, b]) => a <= from && to <= b)) continue;
@@ -66,13 +77,23 @@ export function createMatcher(
 }
 
 /**
- * A matcher for a whole parsed list (`wording/<locale>.yaml`), in the list's locale. Rules with a
- * `scope` are skipped: they apply only to UI messages under their key prefixes, which a plain text
- * gate cannot know.
+ * A matcher for one or more whole parsed lists of one locale, in that locale: a language list
+ * (`wording/<locale>.yaml`) alone, or together with per-jurisdiction lists
+ * (`wording/<locale>-<JURISDICTION>.yaml`) that apply in addition to it. Rules with a `scope` are
+ * skipped: they apply only to UI messages under their key prefixes, which a plain text gate cannot
+ * know. Throws when no list is given or the lists' locales differ.
  */
-export function createListMatcher(list: WordingList): WordingMatcher {
+export function createListMatcher(
+  list: WordingList,
+  ...more: readonly WordingList[]
+): WordingMatcher {
+  const lists = [list, ...more];
+  const other = lists.find((candidate) => candidate.locale !== list.locale);
+  if (other !== undefined) {
+    throw new Error(`wording: list ${other.locale} combined with ${list.locale}`);
+  }
   return createMatcher(
-    list.rules.filter((rule) => rule.scope === undefined),
+    lists.flatMap((candidate) => candidate.rules.filter((rule) => rule.scope === undefined)),
     list.locale,
   );
 }

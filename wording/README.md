@@ -14,11 +14,14 @@ per jurisdiction before launch and after each change.
 - `de.yaml`: German
 - `es.yaml`: Spanish (P3-M5), a draft for native and counsel review; served only once the readiness
   gate approves the locale
+- `en-GB.yaml`: United Kingdom, in addition to `en.yaml` (see "Per-jurisdiction lists"); empty until
+  the UK legal research fills it with the FCA financial-promotion rules, `LEGAL_REVIEW(locale-uk)`
 
 ## Format
 
 ```yaml
 locale: en # must match the file name
+jurisdiction: GB # only in a per-jurisdiction list: the file is then en-GB.yaml
 rules:
   - id: recommend # kebab-case; the same concept keeps the same id in every language
     terms: # prohibited terms and phrases (at least one)
@@ -29,9 +32,50 @@ rules:
       - ranks under this weighting
     scope: # optional: message-key prefixes; the rule then applies to those UI messages only
       - Academy
+    skipIn: # optional: content-model contexts in which the rule does not apply
+      - blockquote
+      - disputedNote
     note: >- # optional: why, and what is deliberately not flagged
       ...
 ```
+
+A language list needs at least one rule; a per-jurisdiction list may be empty.
+
+### Per-jurisdiction lists
+
+`<locale>-<JURISDICTION>.yaml` (platform ADR-140) carries `locale` and a `jurisdiction` (ISO 3166-1
+alpha-2, `GB`) and applies **in addition to** the language list `<locale>.yaml`, which must exist.
+It holds the rules one jurisdiction adds, such as the UK financial-promotion rules.
+
+- Content with a jurisdiction gets that jurisdiction's list. Content without one gets the lists of
+  every jurisdiction of its language: English text is read in the UK too. The wording CI of this
+  repository lints the reference content (which has no jurisdiction) with the language list and
+  every `<locale>-*.yaml` list of that language.
+- The platform's UI string lint applies the lists of every locale of a language to the base
+  message file (`en.json`), and a locale's own list to its sparse file (`en-GB.json`).
+
+### Contexts (`skipIn`)
+
+A rule with `skipIn` (platform ADR-140) does not apply to text inside the named content-model
+contexts:
+
+- `blockquote`: a quotation, with its attribution.
+- `disputedNote`: the attributed "disputed" note.
+
+A gate that knows the context of a text segment passes it to the matcher; the CMS publish gate does
+for those two nodes, and this repository's CI does for Markdown blockquote lines (`> …`). UI
+strings, assistant output, licence and embed texts have no context, so every rule applies to them.
+
+### The verdict rule
+
+`verdict` names words that pass judgement on a party: "scam", "fraud", "rigged" ("Betrüger",
+"Abzocke", "abgekartet"; "estafa", "fraude", "amañado"). A verdict about a named party is a
+statement of fact or opinion that the editorial line avoids (defamation risk; in German law
+Äußerungsrecht): it has to be proven. Quote it in a blockquote with attribution, or describe the
+facts (convictions, charges, a regulator's findings). The terms are whole words with narrow
+exceptions, so a victim's own words ("I think I have been scammed", "ich wurde betrogen", "he
+sufrido una estafa"), "fraudulent payments" and the German "betrug" (amounted to) stay clean, and
+convictions and charges can be stated ("convicted of fraud", "wegen Betrugs verurteilt").
 
 ### Scoped rules
 

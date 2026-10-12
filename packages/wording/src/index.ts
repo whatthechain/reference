@@ -7,5 +7,11 @@ export type { WordingMatcher } from './matcher.ts';
 export { normalise } from './normalise.ts';
 export type { NormalisedText } from './normalise.ts';
 export { compileTerm, compileTerms } from './pattern.ts';
-export { isWordingLocale, WORDING_LOCALES } from './types.ts';
-export type { WordingHit, WordingList, WordingLocale, WordingRule } from './types.ts';
+export { isWordingContext, isWordingLocale, WORDING_CONTEXTS, WORDING_LOCALES } from './types.ts';
+export type {
+  WordingContext,
+  WordingHit,
+  WordingList,
+  WordingLocale,
+  WordingRule,
+} from './types.ts';

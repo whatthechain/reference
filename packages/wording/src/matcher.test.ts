@@ -4,7 +4,7 @@ import { findProhibited, isClean, LIST_LOCALES, LISTS } from './lists.test-data.
 import type { ListLocale } from './lists.test-data.ts';
 import { createListMatcher, createMatcher } from './matcher.ts';
 import { compileTerm } from './pattern.ts';
-import { isWordingLocale, WORDING_LOCALES } from './types.ts';
+import { isWordingContext, isWordingLocale, WORDING_CONTEXTS, WORDING_LOCALES } from './types.ts';
 
 type WordingLocale = ListLocale;
 
@@ -271,6 +271,85 @@ describe('Spanish list', () => {
     expect(hitsOf('Recomendamos las Recomendaciones del GAFI.', 'es')).toEqual([
       ['recommend', 'Recomendamos'],
     ]);
+  });
+});
+
+// ── Verdict words (ADR-140 of the platform) ─────────────────────────────────────────────────
+
+describe('verdict rule', () => {
+  const verdicts = (text: string, locale: WordingLocale) =>
+    hitsOf(text, locale)
+      .filter(([ruleId]) => ruleId === 'verdict')
+      .map(([, match]) => match);
+
+  it.each([
+    ['en', 'This token is a scam.', 'scam'],
+    ['en', 'Five crypto scams to know', 'scams'],
+    ['en', 'The founders are scammers.', 'scammers'],
+    ['en', 'A Scammer took the deposits.', 'Scammer'],
+    ['en', 'The exchange was a fraud.', 'fraud'],
+    ['en', 'Frauds, all of them.', 'Frauds'],
+    ['en', 'The fraudster behind it', 'fraudster'],
+    ['en', 'The market is rigged.', 'rigged'],
+    ['de', 'Das Projekt ist Betrug.', 'ist Betrug'],
+    ['de', 'Das ist ein Betrug!', 'ist ein Betrug'],
+    ['de', 'Es war reiner Betrug? Nein: es ist reiner Betrug.', 'ist reiner Betrug'],
+    ['de', 'Die Ermittlungen wegen Betrugs laufen.', 'Betrugs'],
+    ['de', 'Die Betrüger hinter der Börse', 'Betrüger'],
+    ['de', 'Den Betruegern auf der Spur', 'Betruegern'],
+    ['de', 'Eine Betrügerin', 'Betrügerin'],
+    ['de', 'Reine Abzocke', 'Abzocke'],
+    ['de', 'Die Abzocker vom Markt', 'Abzocker'],
+    ['de', 'Ein abgekartetes Spiel', 'abgekartetes'],
+    ['es', 'Este token es una estafa.', 'estafa'],
+    ['es', 'Cinco estafas cripto', 'estafas'],
+    ['es', 'Los estafadores detrás del proyecto', 'estafadores'],
+    ['es', 'El exchange fue un fraude.', 'fraude'],
+    ['es', 'Fraudes en serie', 'Fraudes'],
+    ['es', 'El mercado está amañado.', 'amañado'],
+    ['es', 'Una votación amañada', 'amañada'],
+  ] as const)('%s: flags %j', (locale, text, match) => {
+    expect(verdicts(text, locale)).toContain(match);
+  });
+
+  it.each([
+    ['en', 'I think I have been scammed'],
+    ['en', 'The bank refunds fraudulent payments.'],
+    ['en', 'He was convicted of fraud in 2023.'],
+    ['en', 'She was charged with fraud.'],
+    ['en', 'He pleaded guilty to fraud.'],
+    ['en', 'The fraud charges were dropped.'],
+    ['en', 'A fraud conviction in 2024'],
+    ['en', 'Known losses, fraud cases and outages'],
+    ['en', 'Victims of a scam can report it.'],
+    ['en', 'The regulator found that client assets were misused.'],
+    ['de', 'Der Verlust betrug fünf Millionen Euro.'],
+    ['de', 'Die Gebühren betrugen 2 Euro.'],
+    ['de', 'Ich glaube, ich wurde betrogen'],
+    ['de', 'Die Bank erstattet betrügerische Zahlungen.'],
+    ['de', 'Er wurde wegen Betrugs verurteilt.'],
+    ['de', 'Sie wurde wegen Betrugs angeklagt.'],
+    ['de', 'Die Betrugsvorwürfe und der Betrugs-Vorwurf'],
+    ['de', 'Hilfe für Opfer eines Betrugs'],
+    ['de', 'Prüfen Sie, ob das Gerät manipuliert wurde.'],
+    ['es', 'Creo que he sufrido una estafa'],
+    ['es', 'Las víctimas de una estafa pueden denunciarla.'],
+    ['es', 'Fue condenado por fraude en 2023.'],
+    ['es', 'Fue condenada por estafa.'],
+    ['es', 'Los acusados de fraude declararon.'],
+    ['es', 'El banco devuelve los pagos fraudulentos.'],
+  ] as const)('%s: keeps %j clean', (locale, text) => {
+    expect(verdicts(text, locale)).toEqual([]);
+  });
+
+  it.each(LIST_LOCALES)('%s: skips the rule in a quotation and a disputed note', (locale) => {
+    const rule = LISTS[locale].rules.find((candidate) => candidate.id === 'verdict');
+    expect(rule?.skipIn).toEqual(['blockquote', 'disputedNote']);
+    const text = { en: 'It is a scam.', de: 'Es ist Betrug.', es: 'Es una estafa.' }[locale];
+    const match = createListMatcher(LISTS[locale]);
+    expect(match(text).map((hit) => hit.ruleId)).toEqual(['verdict']);
+    expect(match(text, 'blockquote')).toEqual([]);
+    expect(match(text, 'disputedNote')).toEqual([]);
   });
 });
 
@@ -577,6 +656,44 @@ describe('list input', () => {
       'en',
     );
     expect(match('alpha').map((hit) => hit.ruleId)).toEqual(['a-b', 'a0', 'ab', 'b']);
+  });
+
+  it('skips a rule only in the contexts it names; other rules still apply there', () => {
+    const match = createMatcher(
+      [
+        { id: 'v', terms: ['scam'], permitted: ['x'], skipIn: ['blockquote'] },
+        { id: 'w', terms: ['recommend'], permitted: ['y'] },
+      ],
+      'en',
+    );
+    const text = 'We recommend calling it a scam.';
+    expect(match(text).map((hit) => hit.ruleId)).toEqual(['w', 'v']);
+    expect(match(text, 'blockquote').map((hit) => hit.ruleId)).toEqual(['w']);
+    expect(match(text, 'disputedNote').map((hit) => hit.ruleId)).toEqual(['w', 'v']);
+  });
+
+  it('combines a language list with jurisdiction lists of the same locale', () => {
+    const en = { locale: 'en' as const, rules: [{ id: 'x', terms: ['alpha'], permitted: ['a'] }] };
+    const gb = {
+      locale: 'en' as const,
+      jurisdiction: 'GB',
+      rules: [{ id: 'y', terms: ['beta'], permitted: ['b'] }],
+    };
+    const empty = { locale: 'en' as const, jurisdiction: 'US', rules: [] };
+    const text = 'alpha beta';
+    expect(createListMatcher(en)(text).map((hit) => hit.ruleId)).toEqual(['x']);
+    expect(createListMatcher(en, gb, empty)(text).map((hit) => hit.ruleId)).toEqual(['x', 'y']);
+    expect(createListMatcher(empty)(text)).toEqual([]);
+    expect(() => createListMatcher(en, { locale: 'de', rules: [] })).toThrow(
+      'wording: list de combined with en',
+    );
+  });
+
+  it('knows the contexts of the reference wording list schema', () => {
+    expect(WORDING_CONTEXTS).toEqual(['blockquote', 'disputedNote']);
+    expect(isWordingContext('blockquote')).toBe(true);
+    expect(isWordingContext('quote')).toBe(false);
+    expect(isWordingContext(undefined)).toBe(false);
   });
 
   it('knows the locales of the reference wording list schema', () => {

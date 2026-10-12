@@ -44,6 +44,7 @@ import {
   type Product,
   type Source,
   type WordingList,
+  wordingListFile,
 } from '@whatthechain/scoring/schemas';
 
 export interface Issue {
@@ -109,6 +110,7 @@ export interface Content {
   readonly marketSymbols: ReadonlyMap<string, Loaded<MarketSymbol>>;
   readonly matrices: ReadonlyMap<string, Loaded<Matrix>>;
   readonly changes: readonly Loaded<readonly ChangeEntry[]>[];
+  /** Wording lists by file stem: `en` (language list), `en-GB` (per-jurisdiction list). */
   readonly wording: ReadonlyMap<string, Loaded<WordingList>>;
   /** Minutes and dispute decisions (committee/minutes/, committee/disputes/), in path order. */
   readonly committee: readonly Loaded<CommitteeDocument>[];
@@ -275,11 +277,20 @@ function load(root: string, out: Collector) {
     expect(file);
     const data = out.read(file, parseWordingList);
     if (data === null) continue;
-    if (data.locale !== stem(file)) {
-      out.add(file, 'locale', `must match the file name (${stem(file)})`);
+    // A language list is <locale>.yaml; a per-jurisdiction list (ADR-140 of the platform) is
+    // <locale>-<jurisdiction>.yaml and applies in addition to its language list.
+    const expected = wordingListFile(data).replace(/\.yaml$/, '');
+    if (expected !== stem(file)) {
+      const field = data.jurisdiction === undefined ? 'locale' : 'jurisdiction';
+      out.add(file, field, `must match the file name (${stem(file)})`);
       continue;
     }
-    wording.set(data.locale, { file, data });
+    wording.set(expected, { file, data });
+  }
+  for (const [key, { file, data }] of wording) {
+    if (data.jurisdiction !== undefined && !wording.has(data.locale)) {
+      out.add(file, 'locale', `has no language list wording/${data.locale}.yaml (${key})`);
+    }
   }
 
   const changes: Loaded<readonly ChangeEntry[]>[] = [];
