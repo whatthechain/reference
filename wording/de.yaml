@@ -179,3 +179,38 @@ rules:
     note: >-
       Ertragsversprechen. „garantiert“ allein ist nicht markiert („Einlagen sind bis 100.000 Euro
       gesetzlich garantiert“).
+
+  # ADR-134 (Plattform): eine Regel mit `scope`. Sie gilt nur für UI-Texte unter diesen
+  # Schlüssel-Präfixen; die CI dieses Repositorys, das CMS-Veröffentlichungs-Gate und der
+  # Assistenten-Filter überspringen sie, Kurstitel und Lektionen über diese Themen bleiben unberührt.
+  - id: credential-token-vocabulary
+    terms:
+      - NFT*
+      - Token*
+      - minten
+      - gemintet
+      - geprägt
+      - sammeln
+      - Sammler*
+      - besitzen
+      - Besitz
+      - investier*
+      - Investition*
+      - Airdrop*
+    permitted:
+      - Nachweis
+      - digitaler Nachweis
+      - ausgestellt
+      - in Bitcoin verankert
+    scope:
+      - Academy
+      - Exam
+      - Credentials
+      - account.academy
+      - Admin.exam
+      - Mail.exam*
+    note: >-
+      ADR-115: Ein Prüfungsnachweis ist ein signierter Open-Badges-3.0-Nachweis, dessen Hash in
+      Bitcoin verankert ist, kein NFT und kein Token. Akademie-, Prüfungs- und Nachweistexte nennen
+      ihn nie Token oder Sammlerstück und sprechen nie von Minten, Besitzen, Investieren oder
+      Airdrops. Ein Nachweis wird „ausgestellt“; man „hat“ oder „bewahrt“ ihn.

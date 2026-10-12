@@ -36,7 +36,7 @@ accepts any object of the same shape.
 
 | Export                               | What it does                                                                                                                            |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `createListMatcher(list)`            | A matcher for a parsed list `{ locale, rules }`.                                                                                        |
+| `createListMatcher(list)`            | A matcher for a parsed list `{ locale, rules }`. Skips rules with a `scope` (message-key prefixes; they apply to UI messages only).     |
 | `createMatcher(rules, locale)`       | A matcher for rules of one locale. A rule may carry `locale`; it must then equal `locale`.                                              |
 | `WordingMatcher`                     | `(text) => WordingHit[]`: hits in text order (start, then end, then rule id by code units).                                             |
 | `WordingHit`                         | `{ ruleId, locale, start, end, match, permitted }`; `start` and `end` are UTF-16 offsets into the original text, `match` is that slice. |

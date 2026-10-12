@@ -43,6 +43,26 @@ describe('wording lists (wording/README.md)', () => {
     ).toEqual([]);
   });
 
+  it('accepts message-key scopes and rejects malformed ones', () => {
+    const scope = ['Academy', 'account.academy', 'Mail.exam*', 'Admin.exam_2'];
+    expect(validate(wordingListSchema, { locale: 'en', rules: [{ ...rule, scope }] })).toEqual([]);
+    const issues = validate(wordingListSchema, {
+      locale: 'en',
+      rules: [
+        { ...rule, id: 'a', scope: [] },
+        { ...rule, id: 'b', scope: ['Mail.*exam', 'Academy.', '.Exam', 'Exam**', 'a b'] },
+      ],
+    });
+    expect(issues.map((issue) => issue.path)).toEqual([
+      'rules[0].scope',
+      'rules[1].scope[0]',
+      'rules[1].scope[1]',
+      'rules[1].scope[2]',
+      'rules[1].scope[3]',
+      'rules[1].scope[4]',
+    ]);
+  });
+
   it('rejects malformed terms, unknown keys, duplicate ids and a missing permitted list', () => {
     const issues = validate(wordingListSchema, {
       locale: 'fr',

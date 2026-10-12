@@ -245,3 +245,36 @@ rules:
     note: >-
       Promesas de resultado. «garantizado» solo no se marca («los depósitos están garantizados
       hasta 100.000 euros»).
+
+  # ADR-134 (plataforma): una regla con `scope`. Solo se aplica a los textos de la interfaz bajo
+  # esos prefijos de clave; la CI de este repositorio, la puerta de publicación del CMS y el filtro
+  # del asistente la omiten, así que los títulos de cursos y las lecciones sobre estos temas no se
+  # ven afectados.
+  - id: credential-token-vocabulary
+    terms:
+      - NFT*
+      - token*
+      - acuñ*
+      - coleccion*
+      - poseer
+      - posee*
+      - invertir
+      - inversión*
+      - airdrop*
+    permitted:
+      - credencial
+      - credencial verificable
+      - emitida
+      - anclada en Bitcoin
+    scope:
+      - Academy
+      - Exam
+      - Credentials
+      - account.academy
+      - Admin.exam
+      - Mail.exam*
+    note: >-
+      ADR-115: una credencial de examen es una credencial Open Badges 3.0 firmada cuyo hash está
+      anclado en Bitcoin, no un NFT ni un token. Los textos de la academia, del examen y de las
+      credenciales nunca la llaman token ni objeto coleccionable y nunca hablan de acuñar, poseer,
+      invertir ni airdrops. Una credencial se «emite»; quien la recibe la «conserva».

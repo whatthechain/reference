@@ -23,11 +23,27 @@ const termSchema = textSchema.refine(isValidTerm, {
   error: 'must be words of letters and digits, with * only at the start or end of a word',
 });
 
+/**
+ * A message-key prefix of a scoped rule (ADR-134 of the platform): dot-separated key segments such
+ * as `Academy` or `account.academy`, the last of which may end in `*` to cover every segment that
+ * starts with it (`Mail.exam*` covers `Mail.examSignIn`).
+ */
+const SCOPE = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\*?$/;
+
+const scopeSchema = textSchema.regex(SCOPE, {
+  error: 'must be message key segments joined by dots, optionally ending in *',
+});
+
 export const wordingRuleSchema = z.strictObject({
   id: kebabIdSchema,
   terms: z.array(termSchema).min(1),
   except: z.array(termSchema).optional(),
   permitted: z.array(textSchema).min(1),
+  /**
+   * Optional: the rule applies only to the platform's UI messages under these key prefixes. Gates
+   * without message keys (this repository's CI, the CMS publish gate, the assistant filter) skip it.
+   */
+  scope: z.array(scopeSchema).min(1).optional(),
   note: textSchema.optional(),
 });
 

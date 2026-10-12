@@ -3,7 +3,7 @@
 The wording guide (concept paper §15) draws the advice boundary with words. These lists name the
 prohibited terms per language and the permitted alternatives. All five gates use them (architecture,
 Appendix C): reference CI, the CMS publish gate, the UI string lint, the assistant output filter, and
-licence and embed texts.
+licence and embed texts. Scoped rules apply at the UI string lint only (see "Scoped rules").
 
 Every list is marked `LEGAL_REVIEW(wording-<locale>)`: counsel reviews each rule, term and exception
 per jurisdiction before launch and after each change.
@@ -27,9 +27,25 @@ rules:
       - FATF recommendation*
     permitted: # suggested alternatives, shown to editors and in lint messages
       - ranks under this weighting
+    scope: # optional: message-key prefixes; the rule then applies to those UI messages only
+      - Academy
     note: >- # optional: why, and what is deliberately not flagged
       ...
 ```
+
+### Scoped rules
+
+A rule with `scope` (platform ADR-134) applies only to the platform's UI messages whose key path
+starts with one of the prefixes. A prefix is one or more key segments joined by dots and matches
+whole segments: `Academy` covers `Academy` and `Academy.hero.title`, not `AcademyNews`;
+`account.academy` covers `account.academy.overview`. A `*` at the end of the last segment covers
+every segment that starts with it: `Mail.exam*` covers `Mail.examSignIn.subject` and
+`Mail.examCredential.body`.
+
+Every other gate skips scoped rules: the CI of this repository, the CMS publish gate, the assistant
+filter, licence and embed texts, and string literals in the platform's components. Use a scope for
+words that are wrong only in a narrow context (calling an exam credential a "token"), and that
+course titles or lessons legitimately use when they teach the topic.
 
 ### Term syntax
 

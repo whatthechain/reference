@@ -65,7 +65,14 @@ export function createMatcher(
   };
 }
 
-/** A matcher for a whole parsed list (`wording/<locale>.yaml`), in the list's locale. */
+/**
+ * A matcher for a whole parsed list (`wording/<locale>.yaml`), in the list's locale. Rules with a
+ * `scope` are skipped: they apply only to UI messages under their key prefixes, which a plain text
+ * gate cannot know.
+ */
 export function createListMatcher(list: WordingList): WordingMatcher {
-  return createMatcher(list.rules, list.locale);
+  return createMatcher(
+    list.rules.filter((rule) => rule.scope === undefined),
+    list.locale,
+  );
 }

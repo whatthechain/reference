@@ -182,3 +182,38 @@ rules:
     note: >-
       Promises about outcomes. "guaranteed" alone is not flagged ("deposits are guaranteed up to
       EUR 100,000").
+
+  # ADR-134 (platform): a scoped rule. It applies only to UI messages under the `scope` key
+  # prefixes; this repository's CI, the CMS publish gate and the assistant filter skip it, so course
+  # titles and lessons that teach these topics stay unaffected.
+  - id: credential-token-vocabulary
+    terms:
+      - nft*
+      - token*
+      - mint
+      - minted
+      - minting
+      - collect*
+      - own
+      - owns
+      - owned
+      - ownership
+      - invest*
+      - airdrop*
+    permitted:
+      - credential
+      - verifiable credential
+      - issued
+      - anchored on Bitcoin
+    scope:
+      - Academy
+      - Exam
+      - Credentials
+      - account.academy
+      - Admin.exam
+      - Mail.exam*
+    note: >-
+      ADR-115: an exam credential is a signed Open Badges 3.0 credential whose hash is anchored on
+      Bitcoin, not an NFT or a token. Academy, exam and credential copy never calls it a token or a
+      collectible and never speaks of minting, owning, investing or air-drops. A credential is
+      "issued" to a learner, who "holds" or "keeps" it.

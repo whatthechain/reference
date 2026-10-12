@@ -546,6 +546,17 @@ describe('list input', () => {
     ]);
   });
 
+  it('skips scoped rules in a list matcher, and matches them when passed directly', () => {
+    const scoped = { id: 'y', terms: ['token*'], permitted: ['credential'], scope: ['Academy'] };
+    const list = {
+      locale: 'en' as const,
+      rules: [{ id: 'x', terms: ['recommend*'], permitted: ['measures'] }, scoped],
+    };
+    const text = 'We recommend tokens.';
+    expect(createListMatcher(list)(text).map((hit) => hit.ruleId)).toEqual(['x']);
+    expect(createMatcher(list.rules, 'en')(text).map((hit) => hit.ruleId)).toEqual(['x', 'y']);
+  });
+
   it('matches the parsed reference lists exactly like the per-locale helper', () => {
     const text = 'We recommend the best choice. Wir empfehlen die beste Wahl.';
     expect(createListMatcher(LISTS.en)(text)).toEqual(findProhibited(text, 'en'));

@@ -24,6 +24,12 @@ export interface WordingRule {
   readonly except?: readonly string[] | undefined;
   /** Suggested alternatives, shown to editors and in lint messages. */
   readonly permitted: readonly string[];
+  /**
+   * Optional message-key prefixes (`Academy`, `Mail.exam*`): the rule applies only to UI messages
+   * under them. `createListMatcher` skips scoped rules; a caller that knows the message key passes
+   * them to `createMatcher` itself.
+   */
+  readonly scope?: readonly string[] | undefined;
   readonly note?: string | undefined;
   /** Optional. When present it must equal the matcher's locale. */
   readonly locale?: WordingLocale | undefined;
