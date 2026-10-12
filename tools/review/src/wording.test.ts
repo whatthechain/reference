@@ -142,10 +142,10 @@ describe('wording', () => {
     const r = repo();
     r.write(
       'committee/minutes/2026-10-01.md',
-      '# Minutes\n\n> It is a scam,\n> wrote the complainant.\n\nThe committee does not call it a scam.\n',
+      '# Minutes\n\n> It is a scam,\n> wrote the complainant.\n\nThe complainant says the token is a scam.\n',
     );
     expect(lintWording(r.dir).findings.map((f) => [f.line, f.column, f.hit.match])).toEqual([
-      [6, 34, 'scam'],
+      [6, 32, 'is a scam'],
     ]);
   });
 

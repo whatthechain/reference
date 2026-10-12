@@ -250,22 +250,23 @@ rules:
   # la nota atribuida de «disputado», los dos lugares donde se puede informar del veredicto de otros.
   - id: verdict
     terms:
-      - estafa
-      - estafas
-      - estafador*
-      - fraude
-      - fraudes
-      - amañad*
-    except:
-      # Las palabras de una víctima («creo que he sufrido una estafa») y las condenas, acusaciones y
-      # conclusiones son hechos que se pueden contar. «fraudulento» no se marca.
-      - sufrido una estafa
-      - víctima* de una estafa
-      - víctima* de fraude
-      - condenad* por fraude
-      - condenad* por estafa
-      - acusad* de fraude
-      - acusad* de estafa
+      # Solo formas de veredicto: se llama estafa, fraude o amañado a una parte. Hablar de estafas y
+      # fraude como categoría no se marca («cómo reconocer una estafa», «fraude con tarjeta»), ni las
+      # palabras de una víctima («creo que he sufrido una estafa») ni los hechos («acusado de
+      # fraude», «pagos fraudulentos»).
+      - es una estafa
+      - fue una estafa
+      - son una estafa
+      - es un fraude
+      - fue un fraude
+      - son un fraude
+      - es un estafador
+      - es una estafadora
+      - son estafadores
+      - está amañad*
+      - estaba amañad*
+      - están amañad*
+      - fue amañad*
     permitted:
       - fue condenado por …
       - fue acusado de …

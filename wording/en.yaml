@@ -187,26 +187,25 @@ rules:
   # attributed "disputed" note, the two places where someone else's verdict can be reported.
   - id: verdict
     terms:
-      # Whole words: "scammed" ("I think I have been scammed", a victim's own words) and
-      # "fraudulent" ("fraudulent payments" in a legal text) stay clean.
-      - scam
-      - scams
-      - scammer*
-      - fraud
-      - frauds
-      - fraudster*
-      - rigged
-    except:
-      # Convictions, charges and findings are facts that can be stated.
-      - convicted of fraud*
-      - charged with fraud*
-      - guilty of fraud*
-      - guilty to fraud*
-      - fraud charge*
-      - fraud conviction*
-      - fraud case*
-      - victim* of a scam
-      - victim* of fraud
+      # Verdict forms only: a party is called a scam, a fraud or rigged. Talking about scams and fraud
+      # as a category stays clean ("how to spot a scam", "payment fraud", "scammers pose as
+      # support"), as do a victim's words ("I have been scammed") and stated facts ("charged with
+      # fraud", "fraudulent payments").
+      - is a scam
+      - is just a scam
+      - was a scam
+      - it's a scam
+      - are scams
+      - are a scam
+      - is a fraud
+      - was a fraud
+      - are frauds
+      - is a fraudster
+      - was a fraudster
+      - are fraudsters
+      - is rigged
+      - was rigged
+      - are rigged
     permitted:
       - was convicted of …
       - was charged with …
