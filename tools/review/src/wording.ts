@@ -35,6 +35,8 @@ export const FIELD_RULES: readonly FieldRule[] = [
       p('catalogues.*.criteria.*.description'),
       p('catalogues.*.criteria.*.sub_criteria.items.*.name'),
       p('catalogues.*.criteria.*.sub_criteria.items.*.description'),
+      p('catalogues.*.criteria.*.sub_criteria.items.*.anchors.*.description'),
+      p('catalogues.*.criteria.*.anchors.*.description'),
     ],
   },
   { file: /^method\/.+\.md$/, fields: [] },

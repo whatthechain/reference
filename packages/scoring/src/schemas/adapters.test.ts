@@ -1,6 +1,7 @@
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import {
+  aggregateSubScores,
   defaultWeights,
   formatPath,
   parseAssessment,
@@ -151,5 +152,119 @@ describe('formatPath', () => {
       'products["hardware-wallets/example-a"]',
     );
     expect(formatPath([Symbol.for('x')])).toBe('["Symbol(x)"]');
+  });
+});
+
+describe('anchors and weighted_mean (method 1.2.0)', () => {
+  const anchors = [
+    { score: 0, description: 'None.' },
+    { score: 500, description: 'Some.' },
+    { score: 1000, description: 'All.' },
+  ];
+  function anchoredMethod() {
+    const raw = methodSample();
+    const criteria = raw.catalogues['hardware-wallets']?.criteria ?? [];
+    const security = criteria.find((criterion) => criterion.id === 'security');
+    if (security?.sub_criteria === undefined) throw new Error('fixture has no security sub-criteria');
+    Object.assign(security.sub_criteria, { aggregation: 'weighted_mean', min_rated_weight: 50 });
+    security.sub_criteria.items = security.sub_criteria.items.map((item, i) => ({
+      ...item,
+      weight: i === 0 ? 60 : 40,
+      anchors,
+    }));
+    const recovery = criteria.find((criterion) => criterion.id === 'recovery');
+    Object.assign(recovery ?? {}, {
+      anchors: [
+        { score: 0, description: 'No backup.' },
+        { score: 50, description: 'Seed only.' },
+        { score: 100, description: 'Seed and Shamir.' },
+      ],
+    });
+    return parseMethodVersion(raw);
+  }
+  const anchored = anchoredMethod();
+  const assess = (security: object, recovery: object = { score: null, confidence: null }) =>
+    parseAssessment({
+      product_id: 'hardware-wallets/example-a',
+      method_version: '1.0.0',
+      criteria: {
+        security: { rationale: 'R.', ...security },
+        recovery: { rationale: 'R.', ...recovery },
+      },
+    });
+  const issues = (a: ReturnType<typeof assess>) =>
+    schemaError(() => toProductInput(product, a, anchored)).issues;
+
+  it('computes the weighted mean with integer arithmetic and half-even rounding', () => {
+    const sub = anchored.catalogues['hardware-wallets']?.criteria[0]?.sub_criteria;
+    if (sub === undefined) throw new Error('no sub-criteria');
+    expect(aggregateSubScores(sub, { 'secure-element': 1000, audits: 500 })).toEqual({
+      score: 80,
+      ratedWeight: 100,
+    });
+    expect(aggregateSubScores(sub, { 'secure-element': 500, audits: null })).toEqual({
+      score: 50,
+      ratedWeight: 60,
+    });
+    expect(aggregateSubScores(sub, { 'secure-element': null, audits: 1000 })).toEqual({
+      score: null,
+      ratedWeight: 40,
+    });
+  });
+
+  it('accepts a score that equals the weighted mean of anchored sub-scores', () => {
+    const ok = assess(
+      { score: 80, confidence: 'high', sub_scores: { 'secure-element': 1000, audits: 500 } },
+      { score: 50, confidence: 'medium' },
+    );
+    expect(toProductInput(product, ok, anchored).scores).toMatchObject({ security: 80, recovery: 50 });
+  });
+
+  it('rejects a score that differs from the weighted mean', () => {
+    expect(
+      issues(assess({ score: 81, confidence: 'high', sub_scores: { 'secure-element': 1000, audits: 500 } })),
+    ).toEqual([
+      {
+        path: 'criteria.security.score',
+        message: 'is 81, but the weighted mean of the sub-scores is 80',
+      },
+    ]);
+  });
+
+  it('rejects sub-scores and criterion scores off the anchors', () => {
+    expect(
+      issues(
+        assess(
+          { score: 82, confidence: 'high', sub_scores: { 'secure-element': 1000, audits: 550 } },
+          { score: 60, confidence: 'medium' },
+        ),
+      ).map((issue) => issue.path),
+    ).toEqual(['criteria.security.sub_scores.audits', 'criteria.recovery.score']);
+  });
+
+  it('requires every sub-criterion to be listed and sub-scores for a score', () => {
+    expect(issues(assess({ score: 100, confidence: 'high', sub_scores: { 'secure-element': 1000 } }))[0]?.message).toBe(
+      'list every sub-criterion, null when not rated (missing: audits)',
+    );
+    expect(issues(assess({ score: 100, confidence: 'high' }))[0]?.path).toBe('criteria.security.sub_scores');
+  });
+
+  it('applies the minimum rated weight in both directions', () => {
+    expect(
+      issues(assess({ score: 100, confidence: 'low', sub_scores: { 'secure-element': null, audits: 1000 } }))[0]
+        ?.message,
+    ).toBe('must be null: the rated sub-criteria carry weight 40, less than 50');
+    expect(
+      issues(assess({ score: null, confidence: null, sub_scores: { 'secure-element': 500, audits: null } }))[0]
+        ?.message,
+    ).toBe('is null, but the rated sub-criteria carry weight 60 (at least 50): the score is 50');
+  });
+
+  it('caps the confidence below high while a sub-criterion is not rated', () => {
+    expect(
+      issues(assess({ score: 50, confidence: 'high', sub_scores: { 'secure-element': 500, audits: null } })),
+    ).toEqual([
+      { path: 'criteria.security.confidence', message: 'cannot be high while a sub-criterion is not rated' },
+    ]);
   });
 });

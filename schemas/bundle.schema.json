@@ -352,6 +352,15 @@
                               "minimum": 1,
                               "maximum": 1000000
                             },
+                            "aggregation": {
+                              "type": "string",
+                              "const": "weighted_mean"
+                            },
+                            "min_rated_weight": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            },
                             "items": {
                               "minItems": 1,
                               "type": "array",
@@ -369,6 +378,36 @@
                                   "description": {
                                     "type": "string",
                                     "minLength": 1
+                                  },
+                                  "weight": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 100
+                                  },
+                                  "anchors": {
+                                    "minItems": 2,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "score": {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 1000000
+                                        },
+                                        "description": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      },
+                                      "required": [
+                                        "score",
+                                        "description"
+                                      ],
+                                      "additionalProperties": false,
+                                      "title": "Anchor",
+                                      "description": "A score an assessor may give and the facts that earn it."
+                                    }
                                   }
                                 },
                                 "required": [
@@ -385,6 +424,31 @@
                             "items"
                           ],
                           "additionalProperties": false
+                        },
+                        "anchors": {
+                          "minItems": 2,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "score": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000000
+                              },
+                              "description": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "score",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "title": "Anchor",
+                            "description": "A score an assessor may give and the facts that earn it."
+                          }
                         }
                       },
                       "required": [

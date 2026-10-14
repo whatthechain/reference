@@ -9,24 +9,115 @@ import {
   weightSchema,
 } from './ids.ts';
 
+/** Criterion scores are integers 0..100 (architecture §8.1). */
+export const CRITERION_SCALE = 100;
+
 /**
- * Sub-criteria refine a criterion on a finer internal integer scale (architecture §8.1). They are
- * documentation of how an assessor arrives at the criterion score; the published criterion score
- * stays the integer 0..100 in the assessment, and the core never reads sub-scores.
+ * An anchor: a score an assessor may give, and the facts that earn it (method 1.2.0). Anchors make
+ * a score checkable: a second assessor reads the facts against the descriptions and arrives at the
+ * same anchor.
+ */
+export const anchorSchema = z
+  .strictObject({
+    score: z.int().min(0).max(1_000_000),
+    description: textSchema,
+  })
+  .meta({ title: 'Anchor', description: 'A score an assessor may give and the facts that earn it.' });
+
+/** Anchors run from 0 to the top of the scale in strictly ascending order. */
+function checkAnchors(
+  anchors: readonly { score: number }[],
+  top: number,
+  ctx: z.core.$RefinementCtx,
+  path: readonly PropertyKey[],
+): void {
+  if (anchors[0]?.score !== 0) {
+    ctx.addIssue({ code: 'custom', message: 'the first anchor must be 0', path: [...path, 0, 'score'] });
+  }
+  if (anchors.at(-1)?.score !== top) {
+    ctx.addIssue({
+      code: 'custom',
+      message: `the last anchor must be ${String(top)}, the top of the scale`,
+      path: [...path, anchors.length - 1, 'score'],
+    });
+  }
+  anchors.forEach((anchor, i) => {
+    const previous = i > 0 ? anchors[i - 1] : undefined;
+    if (previous !== undefined && anchor.score <= previous.score) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'anchors must be in strictly ascending order of score',
+        path: [...path, i, 'score'],
+      });
+    }
+  });
+}
+
+/**
+ * Sub-criteria refine a criterion on a finer internal integer scale (architecture §8.1). Up to
+ * method 1.1.0 they only document how an assessor arrives at the criterion score. From 1.2.0 a
+ * catalogue may set `aggregation: weighted_mean`: every sub-criterion then has a weight (summing to
+ * 100) and anchors, and the criterion score is the weighted mean of the rated sub-scores, checked
+ * by `toProductInput`. The scoring core still never reads sub-scores.
  */
 export const subCriterionSchema = z.strictObject({
   id: kebabIdSchema,
   name: textSchema,
   description: textSchema,
+  /** Share of the criterion score, 1..100; required with `aggregation`. */
+  weight: z.int().min(1).max(100).optional(),
+  /** The scores an assessor may give for this sub-criterion and the facts that earn each. */
+  anchors: z.array(anchorSchema).min(2).optional(),
 });
 
 export const subCriteriaSchema = z
   .strictObject({
     /** Sub-scores are integers 0..scale. */
     scale: z.int().min(1).max(1_000_000),
+    /** Absent: assessor judgement (method 1.0.0 and 1.1.0). */
+    aggregation: z.literal('weighted_mean').optional(),
+    /** With `aggregation`: the criterion is scored only when the rated sub-criteria carry at least this much weight. */
+    min_rated_weight: z.int().min(1).max(100).optional(),
     items: z.array(subCriterionSchema).min(1),
   })
-  .superRefine((value, ctx) => checkUniqueIds(value.items, ctx, ['items']));
+  .superRefine((value, ctx) => {
+    checkUniqueIds(value.items, ctx, ['items']);
+    value.items.forEach((item, i) => {
+      if (item.anchors !== undefined) checkAnchors(item.anchors, value.scale, ctx, ['items', i, 'anchors']);
+    });
+    if (value.aggregation === undefined) {
+      if (value.min_rated_weight !== undefined) {
+        ctx.addIssue({ code: 'custom', message: 'only with aggregation', path: ['min_rated_weight'] });
+      }
+      value.items.forEach((item, i) => {
+        if (item.weight !== undefined) {
+          ctx.addIssue({ code: 'custom', message: 'only with aggregation', path: ['items', i, 'weight'] });
+        }
+      });
+      return;
+    }
+    if (value.min_rated_weight === undefined) {
+      ctx.addIssue({ code: 'custom', message: 'required with aggregation', path: ['min_rated_weight'] });
+    }
+    let sum = 0;
+    value.items.forEach((item, i) => {
+      if (item.weight === undefined) {
+        ctx.addIssue({ code: 'custom', message: 'required with aggregation', path: ['items', i, 'weight'] });
+      } else {
+        sum += item.weight;
+      }
+      if (item.anchors === undefined) {
+        ctx.addIssue({ code: 'custom', message: 'required with aggregation', path: ['items', i, 'anchors'] });
+      }
+    });
+    if (sum !== 100) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `sub-criterion weights must sum to 100, not ${String(sum)}`,
+        path: ['items'],
+      });
+    }
+  });
 
 export const criterionSchema = z
   .strictObject({
@@ -34,6 +125,20 @@ export const criterionSchema = z
     name: textSchema,
     description: textSchema,
     sub_criteria: subCriteriaSchema.optional(),
+    /** Anchors for a criterion without sub-criteria, on the criterion scale 0..100. */
+    anchors: z.array(anchorSchema).min(2).optional(),
+  })
+  .superRefine((criterion, ctx) => {
+    if (criterion.anchors === undefined) return;
+    if (criterion.sub_criteria !== undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'a criterion with sub-criteria carries its anchors on the sub-criteria',
+        path: ['anchors'],
+      });
+      return;
+    }
+    checkAnchors(criterion.anchors, CRITERION_SCALE, ctx, ['anchors']);
   })
   .meta({ title: 'Criterion', description: 'One criterion of a category catalogue.' });
 
@@ -130,7 +235,9 @@ export const methodVersionSchema = z
     description: 'Scoring rules and the criteria catalogue per category of one method version.',
   });
 
+export type Anchor = z.infer<typeof anchorSchema>;
 export type SubCriterion = z.infer<typeof subCriterionSchema>;
+export type SubCriteria = z.infer<typeof subCriteriaSchema>;
 export type Criterion = z.infer<typeof criterionSchema>;
 export type WeightsFile = z.infer<typeof weightsSchema>;
 export type Category = z.infer<typeof categorySchema>;
