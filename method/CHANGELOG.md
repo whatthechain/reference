@@ -1,12 +1,103 @@
 <!-- LEGAL_REVIEW(method-v1): draft entries, pending committee approval. -->
-<!-- LEGAL_REVIEW(method-v1.1): the 1.1.0 entry, pending committee approval and counsel review. -->
+<!-- LEGAL_REVIEW(method-v1.1): the 1.1.0 entry, approved by the committee, pending counsel review. -->
+<!-- LEGAL_REVIEW(method-v1.2): the 1.2.0 entry, approved by the committee, pending counsel review. -->
 
 # Method changelog
 
 Every method version, with the reasoning behind it. Published version files in `versions/` are
 never edited; a change is a new version.
 
-## 1.1.0 (draft, pending committee approval)
+## 1.2.0 (approved 2026-10-14)
+
+Approved by the rating committee on 2026-10-14 after the calibration pilot
+(`committee/minutes/2026-10-14.md`). Counsel's review (`LEGAL_REVIEW(method-v1.2)`) is still open.
+
+Scoring anchors and a computed criterion score for `hardware-wallets`. Criteria, sub-criterion ids,
+their descriptions and the default weights are unchanged; the `mobile-wallets`, `exchanges` and
+`on-ramps` catalogues are unchanged byte for byte. No product was assessed under 1.1.0, so no
+published score moves.
+
+**Why.** Up to 1.1.0 the catalogue said what a criterion measures but not what earns a 30 or an 80.
+The arithmetic from criterion scores to the overall score was reproducible; the criterion scores
+themselves were the assessor's judgement. A second assessor had nothing to check a score against,
+and a maker who disputed a score could only be told what the assessor thought. Anchors close that
+gap: the facts recorded in the evidence decide the anchor, and the anchors decide the score.
+
+**Anchors.** Every hardware-wallet sub-criterion has five anchors (0, 25, 50, 75, 100), each
+described by facts the evidence records (a certificate level, a published audit, a price band, a
+documented restore in another maker's wallet). A sub-score is one of its anchors. Recovery and
+compatibility have no sub-criteria and carry five anchors on the criterion itself; their score is
+one of them. Four assessment rules (methodology, "Anchors and sub-scores") decide the anchor: a
+fault named in an anchor caps the score at that anchor; the default configuration with the maker's
+software is rated; "not found" needs a recorded search, otherwise the sub-criterion is not rated;
+and the absence of incidents counts only with a positive source.
+
+**Calibration.** The anchors were tried on five hardware wallets of different design (Trezor Safe 7,
+Ledger Nano Gen5, Coldcard Q, Tangem, Arculus) by two assessors working independently from the
+same evidence (`business/strategy/2026-10-14_WhatTheChain-Hardware-Calibration-Pilot_EN.md` in the
+platform repository). Their disagreements and notes led to the four rules and to anchor wording
+for screenless cards, devices without companion software, price conversion, track-record time
+windows and the line between chip certification and audits.
+
+**Weighted mean.** The criterion score is computed, not chosen (`aggregation: weighted_mean`):
+
+```
+criterion = round_half_even( Σ(wᵢ · sᵢ) / Σwᵢ )     over the rated sub-criteria
+```
+
+with the sub-criterion weights below (they sum to 100 per criterion). A sub-criterion that cannot be
+rated yet (no test, no source) is `null` and drops out of the mean, as missing criteria drop out of
+the overall score. The criterion is scored only when the rated sub-criteria carry at least
+`min_rated_weight`; below that it is `null` (not rated). While any sub-criterion is `null`, the
+criterion's confidence cannot be `high`. The release validator checks all of this, so a score that
+does not follow from its sub-scores cannot be released.
+
+| Criterion  | Sub-criterion weights                                                              | Min. rated |
+| ---------- | ---------------------------------------------------------------------------------- | ---------: |
+| security   | secure-element 25, open-source 25, audits 15, track-record 25, multisig-support 10 |         60 |
+| control    | key-control 40, exportability 35, provider-dependence 25                           |         60 |
+| cost       | device-price 60, in-app-fees 40                                                    |         60 |
+| regulatory | manufacturer-jurisdiction 40, built-in-services-compliance 60                      |         60 |
+| privacy    | telemetry 40, address-handling 30, network-connections 30                          |         60 |
+| usability  | setup 30, error-tolerance 35, recovery-flow 20, documentation 15                   |         50 |
+
+Reasoning:
+
+- Security: key storage, source transparency and the track record carry 25 each, because each
+  alone can decide whether keys stay safe; audits (15) are a point-in-time check that the other
+  three partly reflect, and multisig (10) is used by a minority of readers.
+- Control: who generates and holds the keys (40) decides custody; a standard backup that restores
+  elsewhere (35) is what makes the user independent of the maker; server dependence (25) matters
+  mostly for continued use, not for access to the funds.
+- Cost: the device price (60) is paid by every buyer; in-app fees (40) only by those who use the
+  built-in services.
+- Regulatory: built-in services move readers' money through third parties, so their licences (60)
+  weigh more than the maker's seat (40).
+- Privacy: telemetry (40) is the most common leak and the easiest to observe; address handling and
+  network connections (30 each) describe what a server can learn.
+- Usability: `min_rated_weight` is 50, not 60, because setup and recovery flow can only be rated
+  from a test; error tolerance and documentation (50 together) are documented facts, so a product
+  without a test is still scored, with a confidence below high.
+
+**Bands and lines.** The price bands (EUR 80, 150, 250 and 400, Germany, VAT included) follow the
+spread of official shop prices in the October 2026 research run. The jurisdiction anchors use the
+EU, the EEA and Switzerland because they are the readers' markets (DE, AT, CH, ES), where a buyer
+can enforce consumer law against an established seller; they say nothing about the quality of
+other legal systems. A device that supports one network family by design reaches at most 75 for
+compatibility, because the criterion measures breadth; the rationale says when that is a design
+choice.
+
+**Schema.** `sub_criteria` may carry `aggregation`, `min_rated_weight` and, per item, `weight` and
+`anchors`; a criterion without sub-criteria may carry `anchors`. Version files without these fields
+keep their meaning (assessor judgement).
+
+**Rules.** Unchanged from 1.1.0.
+
+## 1.1.0 (approved 2026-10-14, superseded by 1.2.0 before release)
+
+Approved by the rating committee on 2026-10-14 (`committee/minutes/2026-10-14.md`). It was never
+tagged: 1.2.0 supersedes it before the first release, and a `method-v` tag must name the highest
+version. Counsel's review (`LEGAL_REVIEW(method-v1.1)`) is still open.
 
 New categories: `exchanges` (exchanges and brokers) and `on-ramps`. The wallet catalogues
 (`hardware-wallets`, `mobile-wallets`) are unchanged, criterion for criterion and weight for

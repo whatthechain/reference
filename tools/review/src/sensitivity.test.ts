@@ -256,9 +256,11 @@ describe('cli sensitivity', () => {
   it('compares the two newest method versions of the working tree', () => {
     const result = run(['sensitivity', '--root', REFERENCE_ROOT]);
     expect(result.code).toBe(0);
-    expect(result.out).toContain('## Method sensitivity: 1.0.0 → 1.1.0');
-    expect(result.out).toContain('### `exchanges` (new in 1.1.0)');
-    expect(result.out).toContain('### `on-ramps` (new in 1.1.0)');
+    // 1.2.0 adds anchors and sub-criterion weights only: criteria and default weights, which the
+    // sensitivity report compares, are unchanged in every catalogue.
+    expect(result.out).toContain('## Method sensitivity: 1.1.0 → 1.2.0');
+    expect(result.out).toContain('### `exchanges` (catalogue unchanged)');
+    expect(result.out).toContain('### `on-ramps` (catalogue unchanged)');
     expect(result.out).toContain('### `hardware-wallets` (catalogue unchanged)');
     expect(result.out).toContain(
       'Not compared (no catalogue in either version): `privacy-assets`.',

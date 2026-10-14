@@ -2,13 +2,15 @@
 LEGAL_REVIEW(method-v1): draft, pending committee approval and counsel review (advice boundary,
 concept paper §15). Items marked "to be set by the committee" are open.
 LEGAL_REVIEW(method-v1.1): the exchange and on-ramp criteria, their default weights and the use of
-the MiCA register as evidence, pending committee approval and counsel review.
+the MiCA register as evidence, approved by the committee, pending counsel review.
+LEGAL_REVIEW(method-v1.2): the hardware-wallet anchors, approved by the committee, pending
+counsel review.
 -->
 
 # WhatTheChain Rating methodology
 
-Method version: **1.1.0 (draft, pending committee approval)**. The machine-readable catalogue is
-[`versions/1.1.0.yaml`](versions/1.1.0.yaml); changes and their reasoning are in
+Method version: **1.2.0 (approved 2026-10-14, not yet released)**. The machine-readable catalogue is
+[`versions/1.2.0.yaml`](versions/1.2.0.yaml); changes and their reasoning are in
 [`CHANGELOG.md`](CHANGELOG.md).
 
 WhatTheChain rates products, not people. A rating describes measurable, documented properties of a
@@ -61,12 +63,53 @@ reference and date, and never changes a score or the order of a list.
 
 The catalogue lists, for each criterion, what counts as evidence. Some criteria also list
 sub-criteria. They document how an assessor arrives at the criterion score; the published value is
-the criterion score.
+the criterion score. For hardware wallets the catalogue also fixes how the sub-criteria combine
+(see "Anchors and sub-scores").
 
 ## Scale
 
 Every criterion score is a whole number from 0 to 100. The overall score is also a whole number
 from 0 to 100. Finer numbers would suggest a precision that qualitative criteria cannot deliver.
+
+## Anchors and sub-scores
+
+For hardware wallets, every sub-criterion has five **anchors**: the scores 0, 25, 50, 75 and 100,
+each described by facts the evidence records, for example a certificate level, a published audit
+or a documented restore in another maker's wallet. Recovery and compatibility have no
+sub-criteria; their anchors apply to the criterion itself. Four rules decide the anchor:
+
+1. **Faults cap.** The lower anchors name faults (a published attack, a missing backup check). If
+   the evidence shows a fault named in an anchor, the score is at most that anchor; if it shows
+   several, the lowest of them. Otherwise the score is the highest anchor whose conditions the
+   evidence meets in full, where every condition of an anchor must hold and "as for 75, and …"
+   includes all conditions of 75.
+2. **The default configuration is rated.** The rating describes the product as a newcomer gets it
+   from the maker's own setup, with the maker's companion software. Better optional modes are named
+   in the rationale, not scored. A product without companion software is rated with the
+   coordinator its setup guide names first. Recovery is the exception: it measures the ways to
+   restore access, so every backup scheme the maker's software offers at setup counts.
+3. **Not found is not the same as not checked.** An anchor that rests on something not being found
+   (no audit, no register entry) needs the research to have searched for it, with the places
+   recorded. If it was not checked, the sub-criterion is not rated.
+4. **No record is not a clean record.** An anchor that rewards the absence of incidents needs a
+   positive source, for example the maker's security advisories, a bug-bounty programme or
+   independent research on the device.
+
+The rationale names the facts that decided each anchor.
+
+The criterion score is then computed, not chosen. It is the weighted mean of the rated sub-scores,
+with the sub-criterion weights the catalogue publishes:
+
+```
+criterion = round_half_even( Σ(wᵢ · sᵢ) / Σwᵢ )     over the rated sub-criteria
+```
+
+A sub-criterion that cannot be rated yet, for example because it needs a test that has not taken
+place, is not rated and drops out of the mean. The criterion is scored only when the rated
+sub-criteria carry at least the catalogue's minimum weight (60 of 100, or 50 for usability);
+otherwise it is not rated. While a sub-criterion is not rated, the criterion's confidence is at
+most medium. Anyone can recompute a criterion score from the published sub-scores with a
+calculator, and the release check refuses a score that does not follow from them.
 
 ## Evidence and rationale
 
