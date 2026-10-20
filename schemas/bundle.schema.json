@@ -557,6 +557,55 @@
                   "pattern": "^[A-Z]{2}$"
                 },
                 "uniqueItems": true
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "official": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://[^?#]+$",
+                    "description": "An https URL without query string or fragment."
+                  },
+                  "official_by_jurisdiction": {
+                    "type": "object",
+                    "propertyNames": {
+                      "pattern": "^[A-Z]{2}$"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://[^?#]+$",
+                      "description": "An https URL without query string or fragment."
+                    }
+                  },
+                  "app_stores": {
+                    "type": "object",
+                    "properties": {
+                      "ios": {
+                        "type": "string",
+                        "pattern": "^\\d{6,12}$"
+                      },
+                      "android": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]\\w*(?:\\.[A-Za-z_]\\w*)+$"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "checked_on": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  }
+                },
+                "required": [
+                  "official",
+                  "checked_on"
+                ],
+                "additionalProperties": false,
+                "title": "Product links",
+                "description": "Neutral vendor links of a product."
               }
             },
             "required": [

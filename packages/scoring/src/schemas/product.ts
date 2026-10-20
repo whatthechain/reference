@@ -16,6 +16,7 @@ import {
   textSchema,
   uniqueList,
 } from './ids.ts';
+import { productLinksSchema } from './links.ts';
 
 /** products/<category>/<name>/product.yaml */
 export const productSchema = z
@@ -27,6 +28,8 @@ export const productSchema = z
     retired: z.boolean().default(false),
     /** Jurisdictions (ISO 3166-1 alpha-2) where the product is available. */
     availability: uniqueList(jurisdictionSchema).default([]),
+    /** Neutral vendor links; absent until the research desk has checked them. */
+    links: productLinksSchema.optional(),
   })
   .superRefine((product, ctx) => {
     const category = PRODUCT_ID.exec(product.id)?.[1];
@@ -36,6 +39,17 @@ export const productSchema = z
         message: `product id must start with its category "${product.category}/"`,
         path: ['id'],
       });
+    }
+    // A country page only where the product is recorded as available (when that is recorded).
+    const available = new Set(product.availability);
+    for (const code of Object.keys(product.links?.official_by_jurisdiction ?? {})) {
+      if (available.size > 0 && !available.has(code)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `not in availability`,
+          path: ['links', 'official_by_jurisdiction', code],
+        });
+      }
     }
   })
   .meta({ title: 'Product', description: 'A rated product (products/<category>/<name>/).' });

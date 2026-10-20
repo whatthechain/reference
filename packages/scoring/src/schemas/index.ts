@@ -36,6 +36,7 @@ export * from './errors.ts';
 export * from './ids.ts';
 export * from './json-schema.ts';
 export * from './library.ts';
+export * from './links.ts';
 export * from './method.ts';
 export * from './product.ts';
 export * from './semver.ts';
