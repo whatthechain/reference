@@ -32,14 +32,14 @@ describe('cli', () => {
   it('validate: ok on the fixtures, file: path: message lines otherwise', async () => {
     expect(await run(['validate', '--root', FIXTURE])).toMatchObject({
       code: 0,
-      out: 'validate: 14 files ok (active method version 0.0.0-fixture)',
+      out: 'validate: 17 files ok (active method version 0.0.0-fixture)',
     });
     const root = fixtureTree();
     put(root, 'categories/broken.yaml', 'id: broken\nname: Broken\n');
     const result = await run(['validate', '--root', root]);
     expect(result.code).toBe(1);
     expect(result.err).toContain('categories/broken.yaml: description: ');
-    expect(result.err).toContain('validate: 1 issue(s) in 16 files');
+    expect(result.err).toContain('validate: 1 issue(s) in 19 files');
   });
 
   it('score: deterministic JSON to stdout or a file; refuses an invalid tree', async () => {
@@ -307,7 +307,7 @@ describe('cli', () => {
         encoding: 'utf8',
       },
     );
-    expect(result.stdout).toContain('14 files ok');
+    expect(result.stdout).toContain('17 files ok');
     expect(result.status).toBe(0);
   });
 });

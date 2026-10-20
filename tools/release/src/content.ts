@@ -21,6 +21,7 @@ import {
   parseEvidence,
   parseGlossaryTerm,
   parseIncident,
+  parseConflictEntry,
   parseInstitution,
   parseMarketSymbol,
   parseMatrix,
@@ -35,6 +36,7 @@ import {
   type ChangeEntry,
   type CommitteeDocument,
   type EvidenceFile,
+  type ConflictEntry,
   type Institution,
   type MarketSymbol,
   type GlossaryTerm,
@@ -108,6 +110,8 @@ export interface Content {
   readonly institutions: ReadonlyMap<string, Loaded<Institution>>;
   /** The market symbols of the daily worker (registers/market-symbols/, ADR-108). */
   readonly marketSymbols: ReadonlyMap<string, Loaded<MarketSymbol>>;
+  /** The conflict-of-interest register (registers/conflicts/, ADR-150 of the platform). */
+  readonly conflicts: ReadonlyMap<string, Loaded<ConflictEntry>>;
   readonly matrices: ReadonlyMap<string, Loaded<Matrix>>;
   readonly changes: readonly Loaded<readonly ChangeEntry[]>[];
   /** Wording lists by file stem: `en` (language list), `en-GB` (per-jurisdiction list). */
@@ -271,6 +275,7 @@ function load(root: string, out: Collector) {
   const matrices = byId('matrix', parseMatrix);
   const institutions = byId('registers/institutions', parseInstitution);
   const marketSymbols = byId('registers/market-symbols', parseMarketSymbol);
+  const conflicts = byId('registers/conflicts', parseConflictEntry);
 
   const wording = new Map<string, Loaded<WordingList>>();
   for (const file of yamlIn('wording').filter((f) => f.endsWith('.yaml'))) {
@@ -377,6 +382,7 @@ function load(root: string, out: Collector) {
     incidents,
     institutions,
     marketSymbols,
+    conflicts,
     matrices,
     changes,
     wording,
