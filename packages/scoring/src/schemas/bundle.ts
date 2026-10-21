@@ -16,6 +16,7 @@ import {
 } from './ids.ts';
 import { CHANGE_EVENT_TYPES } from './changes.ts';
 import { committeeDocumentSchema } from './committee.ts';
+import { conflictEntrySchema } from './conflicts.ts';
 import {
   glossaryTermSchema,
   incidentSchema,
@@ -121,6 +122,11 @@ export const bundleLibrarySchema = z
      */
     market_symbols: z.array(marketSymbolSchema).optional(),
     /**
+     * The conflict-of-interest register (registers/conflicts/**). Optional: bundles built before
+     * the register existed have none.
+     */
+    conflicts: z.array(conflictEntrySchema).optional(),
+    /**
      * Committee minutes and dispute decisions (committee/**), sorted by path. Optional: bundles
      * built before committee documents were carried have none.
      */
@@ -140,6 +146,7 @@ export const bundleLibrarySchema = z
     checkSortedKeys(byId(library.incidents), ctx, ['incidents'], 'id');
     checkSortedKeys(byId(library.institutions ?? []), ctx, ['institutions'], 'id');
     checkSortedKeys(byId(library.market_symbols ?? []), ctx, ['market_symbols'], 'id');
+    checkSortedKeys(byId(library.conflicts ?? []), ctx, ['conflicts'], 'id');
     checkSortedKeys(
       (library.committee ?? []).map((doc) => doc.path),
       ctx,

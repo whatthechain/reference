@@ -9,6 +9,7 @@
 import { bundleSchema } from './bundle.ts';
 import { changesFileSchema } from './changes.ts';
 import { committeeDocumentSchema, committeeFrontMatterSchema } from './committee.ts';
+import { conflictEntrySchema } from './conflicts.ts';
 import { parseWith } from './errors.ts';
 import {
   glossaryTermSchema,
@@ -32,10 +33,12 @@ export * from './adapters.ts';
 export * from './bundle.ts';
 export * from './changes.ts';
 export * from './committee.ts';
+export * from './conflicts.ts';
 export * from './errors.ts';
 export * from './ids.ts';
 export * from './json-schema.ts';
 export * from './library.ts';
+export * from './links.ts';
 export * from './method.ts';
 export * from './product.ts';
 export * from './semver.ts';
@@ -65,6 +68,8 @@ export const parseIncident = (input: unknown, source?: string) =>
   parseWith(incidentSchema, input, source);
 export const parseInstitution = (input: unknown, source?: string) =>
   parseWith(institutionSchema, input, source);
+export const parseConflictEntry = (input: unknown, source?: string) =>
+  parseWith(conflictEntrySchema, input, source);
 export const parseMarketSymbol = (input: unknown, source?: string) =>
   parseWith(marketSymbolSchema, input, source);
 export const parseMatrix = (input: unknown, source?: string) =>

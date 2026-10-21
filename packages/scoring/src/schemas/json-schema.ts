@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { bundleSchema } from './bundle.ts';
 import { changesFileSchema } from './changes.ts';
 import { committeeFrontMatterSchema } from './committee.ts';
+import { conflictEntrySchema } from './conflicts.ts';
 import {
   glossaryTermSchema,
   incidentSchema,
@@ -27,6 +28,7 @@ export const FILE_SCHEMAS = {
   category: categorySchema,
   changes: changesFileSchema,
   'committee-front-matter': committeeFrontMatterSchema,
+  'conflict-entry': conflictEntrySchema,
   criterion: criterionSchema,
   evidence: evidenceFileSchema,
   'evidence-item': evidenceItemSchema,

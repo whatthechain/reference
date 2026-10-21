@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conflict register entry",
+  "description": "A commercial relationship of WhatTheChain (conflict-of-interest register).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^coi-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "party": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relationship_type": {
+      "type": "string",
+      "enum": [
+        "affiliate",
+        "sponsorship",
+        "customer",
+        "grant",
+        "staff_holding"
+      ]
+    },
+    "since": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "until": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "tier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "is_rated_party": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "party",
+    "relationship_type",
+    "since",
+    "is_rated_party"
+  ],
+  "additionalProperties": false
+}
