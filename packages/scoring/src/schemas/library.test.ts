@@ -390,4 +390,18 @@ describe('market symbol register (ADR-108)', () => {
       { path: 'asset', message: 'a series symbol has no asset or levels symbol' },
     ]);
   });
+
+  it('takes an optional unit for a series symbol (ADR-158)', () => {
+    expect(parseMarketSymbol(series)).not.toHaveProperty('unit');
+    expect(parseMarketSymbol({ ...series, unit: 'index points' })).toMatchObject({
+      unit: 'index points',
+    });
+    expect(validate(marketSymbolSchema, { ...series, unit: ' ' })[0]?.path).toBe('unit');
+    expect(validate(marketSymbolSchema, { ...series, unit: 'x'.repeat(101) })[0]?.path).toBe(
+      'unit',
+    );
+    expect(validate(marketSymbolSchema, { ...quote, unit: 'USD' })).toEqual([
+      { path: 'unit', message: 'an asset quote is priced in its quote currency' },
+    ]);
+  });
 });

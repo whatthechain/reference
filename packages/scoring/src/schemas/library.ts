@@ -479,6 +479,12 @@ export const marketSymbolSchema = z
     series: seriesIdSchema.nullable().default(null),
     /** ISO 4217 code of the quote currency. */
     quote_currency: z.string().regex(/^[A-Z]{3}$/, { error: 'an ISO 4217 code' }),
+    /**
+     * `series`: the unit of the values when it is not the quote currency (`index points`,
+     * `percent`); absent: the quote currency (ADR-158). The platform's series catalogue derives the
+     * series' unit from it, so a new series symbol needs no code change.
+     */
+    unit: textSchema.max(100, { error: 'at most 100 characters' }).optional(),
     /** IANA timezone whose day boundary closes the daily bar (`UTC`, `America/New_York`). */
     close_timezone: z.string().regex(/^(?:UTC|[A-Z][A-Za-z_]+\/[A-Za-z_]+(?:\/[A-Za-z_]+)?)$/, {
       error: 'an IANA timezone (UTC, Region/City)',
@@ -499,6 +505,13 @@ export const marketSymbolSchema = z
       }
       if (entry.series !== null) {
         ctx.addIssue({ code: 'custom', message: 'an asset quote feeds no series', path: ['series'] });
+      }
+      if (entry.unit !== undefined) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'an asset quote is priced in its quote currency',
+          path: ['unit'],
+        });
       }
     } else {
       if (entry.series === null) {
