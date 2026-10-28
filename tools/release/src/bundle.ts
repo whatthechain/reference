@@ -134,7 +134,7 @@ const sortedById = <T extends { id: string }>(map: ReadonlyMap<string, Loaded<T>
 /**
  * The parsed files behind the numbers (contract: docs/spec/reference-import.md §2 of the platform):
  * the active method version and the categories, scored products with their assessments and
- * evidence, glossary, sources, matrices, incidents and committee documents. Every list is sorted by
+ * evidence, sources, the conflict register and committee documents. Every list is sorted by
  * id (committee documents by path).
  */
 function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibrary {
@@ -148,12 +148,7 @@ function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibr
     products: products.map((entry) => entry.product.data),
     assessments: products.flatMap((entry) => (entry.assessment ? [entry.assessment.data] : [])),
     evidence: products.flatMap((entry) => (entry.evidence ? [entry.evidence.data] : [])),
-    glossary: sortedById(content.terms),
     sources: sortedById(content.sources),
-    matrices: sortedById(content.matrices),
-    incidents: sortedById(content.incidents),
-    institutions: sortedById(content.institutions),
-    market_symbols: sortedById(content.marketSymbols),
     conflicts: sortedById(content.conflicts),
     committee: content.committee
       .map((entry) => entry.data)

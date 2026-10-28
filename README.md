@@ -1,6 +1,6 @@
 # WhatTheChain – Reference
 
-The public reference layer of WhatTheChain: the methodology, criteria catalogues, product evidence and ratings, glossary registry, source register, incidents, committee minutes, conflict register snapshots, and the `@whatthechain/scoring` package.
+The public reference layer of WhatTheChain: the methodology, criteria catalogues, product evidence and ratings, the sources the ratings cite, committee minutes, conflict register snapshots, and the `@whatthechain/scoring` package. It holds what a rating needs to be computed or checked, and nothing else: the glossary, the sovereignty incidents, the "Money in everyday life" matrix, the institutions and market symbol registers and the sources only editorial texts cite are content and live in the editorial repository (ADR-161 and ADR-162 of the platform, 2026-10-28). A release refuses a tree that still holds them.
 
 Anyone can check a published rating: the release bundles are signed, and the platform recomputes every score from this repository before it shows it.
 
@@ -28,12 +28,7 @@ keys/minisign.pub   the release signing public key (after the key ceremony, docs
 docs/releasing.md   release workflow, bundle and signature formats, key ceremony and rotation
 docs/governance.md  code owners, branch protection, the four-eyes rule and labels
 wording/            wording lists (en, de, es)
-matrix/             the "Money in everyday life" matrix: rows (form × holding arrangement) × properties,
-                    cells per jurisdiction (ADR-106 of the platform)
-registers/market-symbols/  the daily worker's market data symbols with venue, currency, close timezone and
-                    adjustment (ADR-108 of the platform)
-registers/institutions/  laws, institutions and standards with their tier (global, regional reference,
-                    local) and equivalents per launch jurisdiction (ADR-105 of the platform)
+registers/conflicts/  the conflict-of-interest register (ADR-150 of the platform)
 .github/workflows/  CI
 ```
 
@@ -82,7 +77,7 @@ A golden file holds the inputs (rules, products with scores and confidence label
 - Code: [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) for `@whatthechain/scoring`,
   `@whatthechain/wording` and the tools under `tools/` (full text in `packages/*/LICENSE`).
 - Data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (SPDX `CC-BY-4.0`) for the
-  method, the ratings, the glossary, the source register and the release bundles. Every release
+  method, the ratings, the source register and the release bundles. Every release
   carries `"licence": "CC-BY-4.0"`.
 - Third-party series and documents keep their own licence, recorded per source in `sources/`
   (`licence`, `attribution`, `redistributable`).

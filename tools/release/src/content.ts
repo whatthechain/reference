@@ -19,12 +19,7 @@ import {
   parseCommitteeDocument,
   parseCommitteeFrontMatter,
   parseEvidence,
-  parseGlossaryTerm,
-  parseIncident,
   parseConflictEntry,
-  parseInstitution,
-  parseMarketSymbol,
-  parseMatrix,
   parseMethodVersion,
   parseProduct,
   parseSource,
@@ -37,11 +32,6 @@ import {
   type CommitteeDocument,
   type EvidenceFile,
   type ConflictEntry,
-  type Institution,
-  type MarketSymbol,
-  type GlossaryTerm,
-  type Incident,
-  type Matrix,
   type MethodVersion,
   type Product,
   type Source,
@@ -64,20 +54,30 @@ export const compareText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0
 
 /**
  * The directories a release is built from. Everything else (fixtures/, golden/, packages/, tools/,
- * docs/) never enters a bundle.
+ * docs/) never enters a bundle. The glossary, incidents, the matrix and the institutions and market
+ * symbol registers are content and live in the editorial repository (ADR-162 of the platform).
  */
 export const CONTENT_DIRS = [
   'categories',
   'changes',
   'committee',
-  'glossary',
-  'incidents',
-  'matrix',
   'method',
   'products',
   'registers',
   'sources',
   'wording',
+] as const;
+
+/**
+ * Content that moved to the editorial repository (ADR-161 and ADR-162 of the platform, 2026-10-28):
+ * a release refuses a tree that still holds any of it.
+ */
+export const MOVED_DIRS = [
+  'glossary',
+  'incidents',
+  'matrix',
+  'registers/institutions',
+  'registers/market-symbols',
 ] as const;
 
 export interface Loaded<T> {
@@ -103,16 +103,10 @@ export interface Content {
   readonly active: Loaded<MethodVersion> | null;
   readonly categories: ReadonlyMap<string, Loaded<Category>>;
   readonly products: ReadonlyMap<string, ProductEntry>;
-  readonly terms: ReadonlyMap<string, Loaded<GlossaryTerm>>;
+  /** The sources a rating cites (evidence, changes); editorial sources live in the editorial repository. */
   readonly sources: ReadonlyMap<string, Loaded<Source>>;
-  readonly incidents: ReadonlyMap<string, Loaded<Incident>>;
-  /** The institutions register (registers/institutions/, ADR-105). */
-  readonly institutions: ReadonlyMap<string, Loaded<Institution>>;
-  /** The market symbols of the daily worker (registers/market-symbols/, ADR-108). */
-  readonly marketSymbols: ReadonlyMap<string, Loaded<MarketSymbol>>;
   /** The conflict-of-interest register (registers/conflicts/, ADR-150 of the platform). */
   readonly conflicts: ReadonlyMap<string, Loaded<ConflictEntry>>;
-  readonly matrices: ReadonlyMap<string, Loaded<Matrix>>;
   readonly changes: readonly Loaded<readonly ChangeEntry[]>[];
   /** Wording lists by file stem: `en` (language list), `en-GB` (per-jurisdiction list). */
   readonly wording: ReadonlyMap<string, Loaded<WordingList>>;
@@ -269,12 +263,7 @@ function load(root: string, out: Collector) {
     return map;
   };
   const categories = byId('categories', parseCategory);
-  const terms = byId('glossary/terms', parseGlossaryTerm);
   const sources = byId('sources', parseSource);
-  const incidents = byId('incidents', parseIncident);
-  const matrices = byId('matrix', parseMatrix);
-  const institutions = byId('registers/institutions', parseInstitution);
-  const marketSymbols = byId('registers/market-symbols', parseMarketSymbol);
   const conflicts = byId('registers/conflicts', parseConflictEntry);
 
   const wording = new Map<string, Loaded<WordingList>>();
@@ -365,9 +354,15 @@ function load(root: string, out: Collector) {
     });
   }
 
+  const moved = (file: string) => MOVED_DIRS.some((dir) => file.startsWith(`${dir}/`));
   for (const file of files) {
-    if (known.has(file) || file.endsWith('.md')) continue;
+    if (known.has(file) || file.endsWith('.md') || moved(file)) continue;
     out.add(file, '(file)', 'unexpected file in the reference tree');
+  }
+  for (const dir of MOVED_DIRS) {
+    if (walk(root, dir).length > 0) {
+      out.add(dir, '(directory)', 'moved to the editorial repository (ADR-162 of the platform)');
+    }
   }
 
   return {
@@ -377,13 +372,8 @@ function load(root: string, out: Collector) {
     active,
     categories,
     products,
-    terms,
     sources,
-    incidents,
-    institutions,
-    marketSymbols,
     conflicts,
-    matrices,
     changes,
     wording,
     committee,
@@ -392,7 +382,7 @@ function load(root: string, out: Collector) {
 
 /** Referential integrity across files. */
 function checkReferences(content: Content, out: Collector): void {
-  const { active, categories, sources, terms, products } = content;
+  const { active, categories, sources, products } = content;
   const source = (file: string, path: string, id: string) => {
     if (!sources.has(id)) out.add(file, path, `unknown source ${JSON.stringify(id)}`);
   };
@@ -456,71 +446,6 @@ function checkReferences(content: Content, out: Collector): void {
             ? `${issue.message} (the active method version)`
             : issue.message;
         out.add(assessment.file, issue.path, message);
-      }
-    }
-  }
-
-  for (const { file, data } of terms.values()) {
-    data.relations.forEach((relation, i) => {
-      if (!terms.has(relation.term)) {
-        out.add(
-          file,
-          `relations[${String(i)}].term`,
-          `unknown term ${JSON.stringify(relation.term)}`,
-        );
-      }
-    });
-    data.confusions.forEach((confusion, i) => {
-      if (!terms.has(confusion.term)) {
-        out.add(
-          file,
-          `confusions[${String(i)}].term`,
-          `unknown term ${JSON.stringify(confusion.term)}`,
-        );
-      }
-    });
-    if (data.explainer !== undefined && !data.explainer.startsWith('explainer/')) {
-      out.add(file, 'explainer', 'must reference an explainer (explainer/<name>)');
-    }
-  }
-
-  for (const { file, data } of content.incidents.values()) {
-    data.sources.forEach((id, i) => source(file, `sources[${String(i)}]`, id));
-  }
-  for (const { file, data } of content.matrices.values()) {
-    data.cells.forEach((cell, i) =>
-      cell.sources.forEach((id, j) =>
-        source(file, `cells[${String(i)}].sources[${String(j)}]`, id),
-      ),
-    );
-    data.row_variants.forEach((variant, i) =>
-      variant.sources.forEach((id, j) =>
-        source(file, `row_variants[${String(i)}].sources[${String(j)}]`, id),
-      ),
-    );
-  }
-  const symbols = new Map<string, string>();
-  for (const { file, data } of content.marketSymbols.values()) {
-    source(file, 'source', data.source);
-    const other = symbols.get(data.symbol);
-    if (other !== undefined) {
-      out.add(file, 'symbol', `${data.symbol} is already registered as ${other}`);
-    }
-    symbols.set(data.symbol, data.id);
-    const register = sources.get(data.source)?.data;
-    if (
-      data.series !== null &&
-      register !== undefined &&
-      !(register.series ?? []).includes(data.series)
-    ) {
-      out.add(file, 'series', `${data.series} is not a series of ${data.source}`);
-    }
-  }
-  for (const { file, data } of content.institutions.values()) {
-    data.sources.forEach((id, i) => source(file, `sources[${String(i)}]`, id));
-    for (const [jurisdiction, other] of Object.entries(data.equivalents)) {
-      if (other !== 'none' && !content.institutions.has(other)) {
-        out.add(file, `equivalents.${jurisdiction}`, `unknown entry ${JSON.stringify(other)}`);
       }
     }
   }

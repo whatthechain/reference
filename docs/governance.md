@@ -31,12 +31,12 @@ may approve it. Sources: architecture §6.2 (pipeline and four-eyes rule) and §
 
 ## Teams
 
-| Team                           | Repository role | Members                        | Owns (`.github/CODEOWNERS`)                                                       |
-| ------------------------------ | --------------- | ------------------------------ | --------------------------------------------------------------------------------- |
-| `@type10/wtc-rating-committee` | Write           | Rating committee members       | `method/`, `products/`, `categories/`, `changes/`, `registers/`                   |
-| `@type10/wtc-committee-chair`  | Write           | The chair and the deputy chair | `committee/`, `.github/`, `docs/governance.md`                                    |
-| `@type10/wtc-editors`          | Write           | Editorial staff                | `glossary/`, `sources/`, `incidents/`, `matrix/`, `wording/` (with the committee) |
-| `@type10/wtc-maintainers`      | Maintain        | Engineers                      | everything else: `packages/`, `tools/`, `schemas/`, CI                            |
+| Team                           | Repository role | Members                        | Owns (`.github/CODEOWNERS`)                                     |
+| ------------------------------ | --------------- | ------------------------------ | --------------------------------------------------------------- |
+| `@type10/wtc-rating-committee` | Write           | Rating committee members       | `method/`, `products/`, `categories/`, `changes/`, `registers/` |
+| `@type10/wtc-committee-chair`  | Write           | The chair and the deputy chair | `committee/`, `.github/`, `docs/governance.md`                  |
+| `@type10/wtc-editors`          | Write           | Editorial staff                | `sources/`, `wording/` (with the committee)                     |
+| `@type10/wtc-maintainers`      | Maintain        | Engineers                      | everything else: `packages/`, `tools/`, `schemas/`, CI          |
 
 - The chair team has two members so that the deputy can approve the chair's own minutes (once a
   second member joins; see the status note above).

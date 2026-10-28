@@ -60,7 +60,7 @@ def check(path):
     return errors
 
 
-CONTENT = ["categories", "changes", "committee", "glossary", "incidents", "matrix", "method", "products", "registers", "sources", "wording"]
+CONTENT = ["categories", "changes", "committee", "method", "products", "registers", "sources", "wording"]
 
 
 def check_bundle(b, root):

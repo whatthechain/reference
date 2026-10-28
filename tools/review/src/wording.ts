@@ -43,31 +43,13 @@ export const FIELD_RULES: readonly FieldRule[] = [
   { file: /^categories\/[^/]+\.yaml$/, fields: [p('name'), p('description')] },
   { file: /^products\/[^/]+\/[^/]+\/assessment\.yaml$/, fields: [p('criteria.*.rationale')] },
   { file: /^products\/[^/]+\/[^/]+\/evidence\.yaml$/, fields: [p('items.*.statement')] },
-  {
-    file: /^glossary\/terms\/[^/]+\.yaml$/,
-    fields: [p('definition'), p('confusions.*.explanation')],
-  },
-  {
-    file: /^matrix\/[^/]+\.yaml$/,
-    fields: [p('title'), p('forms.*.name'), p('properties.*.name'), p('cells.*.value')],
-  },
-  { file: /^incidents\/[^/]+\.yaml$/, fields: [p('title'), p('summary'), p('affected')] },
   { file: /^changes\/[^/]+\.yaml$/, fields: [p('changes.*.reason')] },
   // Minutes and dispute decisions: the whole file, front matter included (the title is text).
   { file: /^committee\/.+\.md$/, fields: [] },
 ];
 
 /** The content directories the lint walks; fixtures/, wording/ and tooling are never linted. */
-const CONTENT_DIRS = [
-  'method',
-  'categories',
-  'products',
-  'glossary',
-  'matrix',
-  'incidents',
-  'changes',
-  'committee',
-];
+const CONTENT_DIRS = ['method', 'categories', 'products', 'changes', 'committee'];
 
 export interface WordingFinding {
   readonly file: string;

@@ -50,12 +50,6 @@ items:
     retrieved_on: 2026-09-01
 `;
 
-export const TERM = (id: string, extra = '') => `id: ${id}
-term: ${id}
-definition: A test definition.
-category: ownership-and-custody
-${extra}`;
-
 export const CHANGE = `changes:
   - product: hardware-wallets/hardware-a
     criterion: privacy

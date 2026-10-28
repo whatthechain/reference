@@ -15,8 +15,6 @@ import {
   FIXTURE,
   fixtureTree,
   put,
-  SOURCE,
-  TERM,
   tempDir,
 } from './test-support.ts';
 
@@ -123,8 +121,15 @@ describe('bundle', () => {
     expect(library.products.find((product) => product.id.endsWith('hardware-f'))?.retired).toBe(
       true,
     );
-    expect([library.evidence, library.glossary, library.sources]).toEqual([[], [], []]);
-    expect([library.matrices, library.incidents, library.committee]).toEqual([[], [], []]);
+    expect([library.evidence, library.sources, library.committee]).toEqual([[], [], []]);
+    // ADR-162: the glossary, matrices, incidents and both registers are no longer carried.
+    expect([
+      library.glossary,
+      library.matrices,
+      library.incidents,
+      library.institutions,
+      library.market_symbols,
+    ]).toEqual([undefined, undefined, undefined, undefined, undefined]);
   });
 
   it('leaves unassessed products out of the library, and keeps evidence and registers', () => {
@@ -135,8 +140,6 @@ describe('bundle', () => {
       'products/hardware-wallets/hardware-z/product.yaml',
       'id: hardware-wallets/hardware-z\ncategory: hardware-wallets\nname: Hardware Z\n',
     );
-    put(root, 'glossary/terms/wallet.yaml', TERM('wallet'));
-    put(root, 'glossary/terms/seed-phrase.yaml', TERM('seed-phrase'));
     const { library } = buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: AT });
     expect(library.products.map((product) => product.id)).not.toContain(
       'hardware-wallets/hardware-z',
@@ -154,40 +157,7 @@ describe('bundle', () => {
         ],
       },
     ]);
-    expect(library.glossary.map((term) => term.id)).toEqual(['seed-phrase', 'wallet']);
     expect(library.sources.map((source) => source.id)).toEqual(['src-example-vendor']);
-  });
-
-  it('carries the market symbols with their unit (ADR-158)', () => {
-    const root = fixtureTree();
-    put(
-      root,
-      'sources/src-example-vendor.yaml',
-      `${SOURCE}series: [example-cpi-index-level, example-gold-usd-close]\n`,
-    );
-    const symbol = (id: string, extra: string) =>
-      put(
-        root,
-        `registers/market-symbols/${id}.yaml`,
-        `id: ${id}
-venue: Test venue
-kind: series
-asset: null
-levels_symbol: null
-quote_currency: USD
-close_timezone: UTC
-adjustment: none
-source: src-example-vendor
-added_at: 2026-10-25
-${extra}`,
-      );
-    symbol('sym-b', 'symbol: FRED:CPIAUCSL\nseries: example-cpi-index-level\nunit: index points\n');
-    symbol('sym-a', 'symbol: EXAMPLE:GOLD\nseries: example-gold-usd-close\n');
-    const { library } = buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: AT });
-    expect(library.market_symbols?.map((s) => [s.id, s.unit])).toEqual([
-      ['sym-a', undefined],
-      ['sym-b', 'index points'],
-    ]);
   });
 
   it('carries committee documents by path, hashed like their checksums', () => {

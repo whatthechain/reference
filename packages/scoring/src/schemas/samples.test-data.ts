@@ -144,16 +144,6 @@ export function librarySample() {
         items: ['ev-001', 'ev-002', 'ev-007', 'ev-011'].map(evidence),
       },
     ],
-    glossary: [
-      {
-        id: 'seed-phrase',
-        term: 'Seed phrase',
-        definition: 'Words that encode the keys of a wallet.',
-        category: 'ownership-and-custody',
-        relations: [],
-        confusions: [],
-      },
-    ],
     sources: [
       {
         id: SOURCE_ID,
@@ -167,8 +157,6 @@ export function librarySample() {
         owner: 'Rating team',
       },
     ],
-    matrices: [],
-    incidents: [],
   };
 }
 

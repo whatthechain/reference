@@ -11,15 +11,7 @@ import { changesFileSchema } from './changes.ts';
 import { committeeDocumentSchema, committeeFrontMatterSchema } from './committee.ts';
 import { conflictEntrySchema } from './conflicts.ts';
 import { parseWith } from './errors.ts';
-import {
-  glossaryTermSchema,
-  incidentSchema,
-  institutionSchema,
-  marketSymbolSchema,
-  matrixCellSchema,
-  matrixSchema,
-  sourceSchema,
-} from './library.ts';
+import { sourceSchema } from './library.ts';
 import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
 import {
   assessmentSchema,
@@ -60,22 +52,10 @@ export const parseEvidenceItem = (input: unknown, source?: string) =>
   parseWith(evidenceItemSchema, input, source);
 export const parseAssessment = (input: unknown, source?: string) =>
   parseWith(assessmentSchema, input, source);
-export const parseGlossaryTerm = (input: unknown, source?: string) =>
-  parseWith(glossaryTermSchema, input, source);
 export const parseSource = (input: unknown, source?: string) =>
   parseWith(sourceSchema, input, source);
-export const parseIncident = (input: unknown, source?: string) =>
-  parseWith(incidentSchema, input, source);
-export const parseInstitution = (input: unknown, source?: string) =>
-  parseWith(institutionSchema, input, source);
 export const parseConflictEntry = (input: unknown, source?: string) =>
   parseWith(conflictEntrySchema, input, source);
-export const parseMarketSymbol = (input: unknown, source?: string) =>
-  parseWith(marketSymbolSchema, input, source);
-export const parseMatrix = (input: unknown, source?: string) =>
-  parseWith(matrixSchema, input, source);
-export const parseMatrixCell = (input: unknown, source?: string) =>
-  parseWith(matrixCellSchema, input, source);
 export const parseWordingList = (input: unknown, source?: string) =>
   parseWith(wordingListSchema, input, source);
 export const parseBundle = (input: unknown, source?: string) =>

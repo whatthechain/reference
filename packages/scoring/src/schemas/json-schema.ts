@@ -4,12 +4,6 @@ import { changesFileSchema } from './changes.ts';
 import { committeeFrontMatterSchema } from './committee.ts';
 import { conflictEntrySchema } from './conflicts.ts';
 import {
-  glossaryTermSchema,
-  incidentSchema,
-  institutionSchema,
-  marketSymbolSchema,
-  matrixCellSchema,
-  matrixSchema,
   sourceSchema,
 } from './library.ts';
 import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
@@ -32,12 +26,6 @@ export const FILE_SCHEMAS = {
   criterion: criterionSchema,
   evidence: evidenceFileSchema,
   'evidence-item': evidenceItemSchema,
-  'glossary-term': glossaryTermSchema,
-  incident: incidentSchema,
-  institution: institutionSchema,
-  'market-symbol': marketSymbolSchema,
-  matrix: matrixSchema,
-  'matrix-cell': matrixCellSchema,
   'method-version': methodVersionSchema,
   product: productSchema,
   source: sourceSchema,

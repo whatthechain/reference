@@ -11,7 +11,7 @@ import {
   productInputs,
   ValidationError,
 } from './content.ts';
-import { CHANGE, cleanTemps, EVIDENCE, FIXTURE, fixtureTree, put, TERM } from './test-support.ts';
+import { CHANGE, cleanTemps, EVIDENCE, FIXTURE, fixtureTree, put } from './test-support.ts';
 
 afterAll(cleanTemps);
 
@@ -37,20 +37,10 @@ describe('validate', () => {
     );
   });
 
-  it('accepts evidence, sources, glossary terms, changes and a matrix that resolve', () => {
+  it('accepts evidence, sources and changes that resolve', () => {
     const root = fixtureTree();
     put(root, `${HARDWARE_A}/evidence.yaml`, EVIDENCE);
     edit(root, `${HARDWARE_A}/assessment.yaml`, 'evidence: []', 'evidence: [ev-001]');
-    put(
-      root,
-      'glossary/terms/seed-phrase.yaml',
-      TERM('seed-phrase', 'explainer: explainer/seed-phrase\n'),
-    );
-    put(
-      root,
-      'glossary/terms/private-key.yaml',
-      TERM('private-key', 'relations:\n  - type: related\n    term: seed-phrase\n'),
-    );
     put(root, 'changes/2026-09-28-telemetry.yaml', CHANGE);
     put(root, 'changes/README.md', '# Changes\n');
     expect(issuesOf(root)).toEqual([]);
@@ -133,7 +123,7 @@ describe('validate', () => {
   it('reports schema errors, invalid YAML, file name mismatches and unexpected files', () => {
     const root = fixtureTree();
     edit(root, `${HARDWARE_A}/assessment.yaml`, 'score: 94', 'score: 101');
-    put(root, 'glossary/terms/wrong-name.yaml', TERM('seed-phrase'));
+    put(root, 'sources/src-wrong-name.yaml', 'id: src-example-vendor\n');
     put(root, 'sources/src-broken-yaml.yaml', 'id: [unclosed\n');
     put(root, 'products/hardware-wallets/hardware-a/availability.yaml', 'DE: true\n');
     put(root, 'categories/extra.yml', 'id: extra\n');
@@ -142,9 +132,7 @@ describe('validate', () => {
     expect(issues).toContain(
       `${HARDWARE_A}/assessment.yaml: criteria.security.score: must be at most 100`,
     );
-    expect(issues).toContain(
-      'glossary/terms/wrong-name.yaml: id: must match the file name (wrong-name)',
-    );
+    expect(issues.some((i) => i.startsWith('sources/src-wrong-name.yaml: '))).toBe(true);
     expect(
       issues.some((i) => i.startsWith('sources/src-broken-yaml.yaml: (file): invalid YAML')),
     ).toBe(true);
@@ -166,108 +154,19 @@ describe('validate', () => {
     expect(issuesOf(root)).toContain('method/versions: (file): no method version found');
   });
 
-  it('reports glossary relations, confusions and explainers that do not resolve', () => {
+  it('refuses the directories that moved to the editorial repository (ADR-162)', () => {
     const root = fixtureTree();
-    put(
-      root,
-      'glossary/terms/seed-phrase.yaml',
-      TERM(
-        'seed-phrase',
-        'relations:\n  - type: broader\n    term: nothing-here\nconfusions:\n  - term: nor-here\n    explanation: Test.\nexplainer: glossary/seed-phrase\n',
-      ),
-    );
+    put(root, 'glossary/terms/seed-phrase.yaml', 'id: seed-phrase\n');
+    put(root, 'incidents/inc-2013-cy-bail-in.yaml', 'id: inc-2013-cy-bail-in\n');
+    put(root, 'matrix/money.yaml', 'id: money\n');
+    put(root, 'registers/institutions/inst-bafin.yaml', 'id: inst-bafin\n');
+    put(root, 'registers/market-symbols/sym-a.yaml', 'id: sym-a\n');
     expect(issuesOf(root)).toEqual([
-      'glossary/terms/seed-phrase.yaml: confusions[0].term: unknown term "nor-here"',
-      'glossary/terms/seed-phrase.yaml: explainer: must reference an explainer (explainer/<name>)',
-      'glossary/terms/seed-phrase.yaml: relations[0].term: unknown term "nothing-here"',
-    ]);
-  });
-
-  it('reports matrix, register and incident references that do not resolve', () => {
-    const root = fixtureTree();
-    put(
-      root,
-      'matrix/money.yaml',
-      `id: money
-title: Money in everyday life
-forms: [{ id: cash, name: Cash }]
-rows: [{ id: cash, form: cash, arrangement: held-by-you, name: Cash }]
-properties: [{ id: privacy, name: Privacy }]
-row_variants:
-  - { row: cash, jurisdiction: US, status: to_verify, sources: [src-missing-three] }
-cells:
-  - { row: cash, property: privacy, value: High, sources: [src-missing-one], as_of: 2026-09-01 }
-`,
-    );
-    put(
-      root,
-      'registers/institutions/inst-bafin.yaml',
-      `id: inst-bafin
-kind: institution
-name: BaFin
-jurisdiction: DE
-tier: local
-reason: Supervises providers in Germany.
-status: first_classification
-assigned_by: country-editor-de
-assigned_at: 2026-10-08
-equivalents: { AT: inst-fma-at, CH: none }
-sources: [src-missing-four]
-`,
-    );
-    put(
-      root,
-      'incidents/inc-2013-cy-bail-in.yaml',
-      `id: inc-2013-cy-bail-in
-title: Bail-in
-date: 2013-03-16
-jurisdictions: [CY]
-kinds: [freeze]
-summary: Test.
-affected: Depositors.
-money_affected: [bank-deposits]
-sources: [src-missing-two]
-`,
-    );
-    expect(issuesOf(root)).toEqual([
-      'incidents/inc-2013-cy-bail-in.yaml: sources[0]: unknown source "src-missing-two"',
-      'matrix/money.yaml: cells[0].sources[0]: unknown source "src-missing-one"',
-      'matrix/money.yaml: row_variants[0].sources[0]: unknown source "src-missing-three"',
-      'registers/institutions/inst-bafin.yaml: equivalents.AT: unknown entry "inst-fma-at"',
-      'registers/institutions/inst-bafin.yaml: sources[0]: unknown source "src-missing-four"',
-    ]);
-  });
-
-  it('reports market symbols with unknown sources, duplicates and foreign series', () => {
-    const root = fixtureTree();
-    const symbol = (id: string, extra: string) =>
-      put(
-        root,
-        `registers/market-symbols/${id}.yaml`,
-        `id: ${id}
-venue: Test venue
-quote_currency: USD
-close_timezone: UTC
-adjustment: none
-added_at: 2026-10-03
-${extra}`,
-      );
-    symbol(
-      'sym-a',
-      'symbol: CRYPTO:AUSD\nkind: asset_quote\nasset: btc\nsource: src-missing-five\n',
-    );
-    symbol(
-      'sym-b',
-      'symbol: CRYPTO:AUSD\nkind: asset_quote\nasset: btc\nsource: src-example-vendor\n',
-    );
-    symbol(
-      'sym-c',
-      'symbol: EXAMPLE:GOLD\nkind: series\nseries: example-gold-usd-close\nsource: src-example-vendor\n',
-    );
-    expect(issuesOf(root)).toEqual([
-      'registers/market-symbols/sym-a.yaml: source: unknown source "src-missing-five"',
-      'registers/market-symbols/sym-b.yaml: symbol: CRYPTO:AUSD is already registered as sym-a',
-      'registers/market-symbols/sym-c.yaml: series: example-gold-usd-close is not a series of src-example-vendor',
+      'glossary: (directory): moved to the editorial repository (ADR-162 of the platform)',
+      'incidents: (directory): moved to the editorial repository (ADR-162 of the platform)',
+      'matrix: (directory): moved to the editorial repository (ADR-162 of the platform)',
+      'registers/institutions: (directory): moved to the editorial repository (ADR-162 of the platform)',
+      'registers/market-symbols: (directory): moved to the editorial repository (ADR-162 of the platform)',
     ]);
   });
 
