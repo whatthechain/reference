@@ -92,6 +92,16 @@ describe('bundle library', () => {
     expect(paths(input)).toEqual(['library.categories[0].information_only']);
   });
 
+  it('carries the party of a category, and accepts bundles without it', () => {
+    const input = sample();
+    delete input['library']['categories'][0]['party'];
+    expect(parseBundle(input).library.categories[0]?.party).toBe(undefined);
+    input['library']['categories'][0]['party'] = 'provider';
+    expect(parseBundle(input).library.categories[0]?.party).toBe('provider');
+    input['library']['categories'][0]['party'] = 'vendor';
+    expect(paths(input)).toEqual(['library.categories[0].party']);
+  });
+
   it('is required', () => {
     const input = sample();
     delete input['library'];
