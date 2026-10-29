@@ -45,6 +45,8 @@ describe('wording', () => {
 
   it('lints every human-readable field kind and nothing else', () => {
     const r = repo();
+    // The glossary, matrix and incidents moved to the editorial repository (ADR-162 of the
+    // platform); the platform checks their wording on import. Files left here are not linted.
     r.write('method/methodology.md', '# Method\n\nThe best choice for you.\n')
       .write('committee/disputes/D-2026-7K3QX9.md', '---\ntitle: T\n---\nWe recommend it.\n')
       .write(
@@ -94,24 +96,6 @@ describe('wording', () => {
     ).toEqual([
       ['changes/2026-10-15-x.yaml', 8, 18, 'changes[0].reason', 'recommend', 'Our pick'],
       ['committee/disputes/D-2026-7K3QX9.md', 4, 4, '(text)', 'recommend', 'recommend'],
-      ['glossary/terms/seed-phrase.yaml', 5, 3, 'definition', 'you-should', 'You should'],
-      [
-        'glossary/terms/seed-phrase.yaml',
-        9,
-        21,
-        'confusions[0].explanation',
-        'price-target',
-        'price target',
-      ],
-      ['incidents/inc-2013-cy-bail-in.yaml', 2, 8, 'title', 'guaranteed-returns', 'Risk-free'],
-      [
-        'matrix/money.yaml',
-        4,
-        31,
-        'properties[0].name',
-        'guaranteed-returns',
-        'Guaranteed returns',
-      ],
       ['method/methodology.md', 3, 5, '(text)', 'best-choice', 'best choice'],
       [
         'products/hardware-wallets/hardware-a/evidence.yaml',

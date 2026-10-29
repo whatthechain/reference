@@ -101,16 +101,26 @@ describe('bundle library', () => {
   it('requires every list sorted by id, without duplicates', () => {
     const input = sample();
     const library = input['library'] as Mutable;
-    const term = library['glossary'][0];
-    library['glossary'] = [{ ...term, id: 'wallet' }, term, term];
+    const source = library['sources'][0];
+    library['sources'] = [{ ...source, id: 'src-zz-last' }, source, source];
     expect(messages(input)).toEqual([
-      'library.glossary[1].id: must be sorted by id ("seed-phrase" after "wallet")',
-      'library.glossary[2].id: duplicate id "seed-phrase"',
+      'library.sources[1].id: must be sorted by id ("src-vendor-release-notes-2-3" after "src-zz-last")',
+      'library.sources[2].id: duplicate id "src-vendor-release-notes-2-3"',
     ]);
     const other = sample();
     const evidence = other['library']['evidence'][0];
     other['library']['evidence'] = [evidence, evidence];
     expect(paths(other)).toEqual(['library.evidence[1].product_id']);
+  });
+
+  it('accepts and ignores the library content of bundles built before ADR-162', () => {
+    const input = sample();
+    const library = input['library'] as Mutable;
+    const legacy = [{ id: 'wallet' }, { id: 'seed-phrase' }, { id: 'seed-phrase' }];
+    for (const key of ['glossary', 'matrices', 'incidents', 'institutions', 'market_symbols']) {
+      library[key] = legacy;
+    }
+    expect(messages(input)).toEqual([]);
   });
 
   it('checks that evidence and assessments belong to library products and cite known evidence', () => {

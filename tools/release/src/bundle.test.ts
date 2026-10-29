@@ -15,7 +15,6 @@ import {
   FIXTURE,
   fixtureTree,
   put,
-  TERM,
   tempDir,
 } from './test-support.ts';
 
@@ -122,8 +121,15 @@ describe('bundle', () => {
     expect(library.products.find((product) => product.id.endsWith('hardware-f'))?.retired).toBe(
       true,
     );
-    expect([library.evidence, library.glossary, library.sources]).toEqual([[], [], []]);
-    expect([library.matrices, library.incidents, library.committee]).toEqual([[], [], []]);
+    expect([library.evidence, library.sources, library.committee]).toEqual([[], [], []]);
+    // ADR-162: the glossary, matrices, incidents and both registers are no longer carried.
+    expect([
+      library.glossary,
+      library.matrices,
+      library.incidents,
+      library.institutions,
+      library.market_symbols,
+    ]).toEqual([undefined, undefined, undefined, undefined, undefined]);
   });
 
   it('leaves unassessed products out of the library, and keeps evidence and registers', () => {
@@ -134,8 +140,6 @@ describe('bundle', () => {
       'products/hardware-wallets/hardware-z/product.yaml',
       'id: hardware-wallets/hardware-z\ncategory: hardware-wallets\nname: Hardware Z\n',
     );
-    put(root, 'glossary/terms/wallet.yaml', TERM('wallet'));
-    put(root, 'glossary/terms/seed-phrase.yaml', TERM('seed-phrase'));
     const { library } = buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: AT });
     expect(library.products.map((product) => product.id)).not.toContain(
       'hardware-wallets/hardware-z',
@@ -153,7 +157,6 @@ describe('bundle', () => {
         ],
       },
     ]);
-    expect(library.glossary.map((term) => term.id)).toEqual(['seed-phrase', 'wallet']);
     expect(library.sources.map((source) => source.id)).toEqual(['src-example-vendor']);
   });
 

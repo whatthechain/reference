@@ -46,7 +46,3 @@ The exchange and on-ramp fixtures use the eight criteria of method v1.1.0 and it
 ## `committee/`
 
 Fictional committee documents (P2-M3) for the platform's fixture bundles: `minutes/2026-10-01.md` (minutes of a fixture session) and `disputes/D-2026-FX0001.md` (an upheld dispute decision on `hardware-wallets/hardware-a`). The platform's `regenerate.sh` puts the minutes into every fixture bundle and the decision into the next release (`ratings-2026-11-15`), whose change entry it explains. The front matter format is the one of `committee/minutes/*.md` and `committee/disputes/*.md` (schema `committee-front-matter`).
-
-## `incidents/`
-
-One fictional sovereignty incident (P3-M3), `inc-2013-cy-fixture`, for the platform's fixture bundles: its `regenerate.sh` copies `fixtures/incidents/` into the bundle tree so that the bundle's incident list is not empty. It cites a real source register entry only so that referential integrity holds; its text says it is test data.

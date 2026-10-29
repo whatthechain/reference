@@ -18,11 +18,6 @@ import { CHANGE_EVENT_TYPES } from './changes.ts';
 import { committeeDocumentSchema } from './committee.ts';
 import { conflictEntrySchema } from './conflicts.ts';
 import {
-  glossaryTermSchema,
-  incidentSchema,
-  institutionSchema,
-  marketSymbolSchema,
-  matrixSchema,
   sourceSchema,
 } from './library.ts';
 import {
@@ -95,7 +90,7 @@ function checkSortedKeys(
 /**
  * The parsed reference files behind the numbers, so that a consumer can load a release without the
  * repository: the active method version and every category, product, assessment (with rationale,
- * confidence and evidence ids), evidence file, glossary term, source, matrix, incident and committee
+ * confidence and evidence ids), evidence file, source, conflict register entry and committee
  * document. Each list is sorted by id (evidence files and assessments by product_id, committee
  * documents by path).
  */
@@ -107,20 +102,18 @@ export const bundleLibrarySchema = z
     products: z.array(productSchema),
     assessments: z.array(assessmentSchema),
     evidence: z.array(evidenceFileSchema),
-    glossary: z.array(glossaryTermSchema),
     sources: z.array(sourceSchema),
-    matrices: z.array(matrixSchema),
-    incidents: z.array(incidentSchema),
     /**
-     * The institutions register (registers/institutions/**, ADR-105). Optional: bundles built
-     * before the register existed have none.
+     * Legacy: bundles built before ADR-162 of the platform (2026-10-28) carried the glossary,
+     * matrices, incidents and the institutions and market symbol registers. They are content now
+     * and reach the platform from the editorial repository; these keys are accepted, not checked,
+     * and ignored, so older bundles still parse. New bundles never carry them.
      */
-    institutions: z.array(institutionSchema).optional(),
-    /**
-     * The market symbols of the daily worker (registers/market-symbols/**, ADR-108). Optional:
-     * bundles built before the register existed have none.
-     */
-    market_symbols: z.array(marketSymbolSchema).optional(),
+    glossary: z.array(z.unknown()).optional(),
+    matrices: z.array(z.unknown()).optional(),
+    incidents: z.array(z.unknown()).optional(),
+    institutions: z.array(z.unknown()).optional(),
+    market_symbols: z.array(z.unknown()).optional(),
     /**
      * The conflict-of-interest register (registers/conflicts/**). Optional: bundles built before
      * the register existed have none.
@@ -140,12 +133,7 @@ export const bundleLibrarySchema = z
     checkSortedKeys(byId(library.products), ctx, ['products'], 'id');
     checkSortedKeys(byProduct(library.assessments), ctx, ['assessments'], 'product_id');
     checkSortedKeys(byProduct(library.evidence), ctx, ['evidence'], 'product_id');
-    checkSortedKeys(byId(library.glossary), ctx, ['glossary'], 'id');
     checkSortedKeys(byId(library.sources), ctx, ['sources'], 'id');
-    checkSortedKeys(byId(library.matrices), ctx, ['matrices'], 'id');
-    checkSortedKeys(byId(library.incidents), ctx, ['incidents'], 'id');
-    checkSortedKeys(byId(library.institutions ?? []), ctx, ['institutions'], 'id');
-    checkSortedKeys(byId(library.market_symbols ?? []), ctx, ['market_symbols'], 'id');
     checkSortedKeys(byId(library.conflicts ?? []), ctx, ['conflicts'], 'id');
     checkSortedKeys(
       (library.committee ?? []).map((doc) => doc.path),
