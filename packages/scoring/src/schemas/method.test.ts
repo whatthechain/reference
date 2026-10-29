@@ -163,6 +163,16 @@ describe('category, criterion and weights', () => {
     ]);
   });
 
+  it('parses the optional party (maker or provider; absent means neither or unknown)', () => {
+    const category = { id: 'exchanges', name: 'Exchanges', description: 'Platforms.' };
+    expect(parseCategory(category).party).toBe(undefined);
+    expect(parseCategory({ ...category, party: 'maker' }).party).toBe('maker');
+    expect(parseCategory({ ...category, party: 'provider' }).party).toBe('provider');
+    expect(validate(categorySchema, { ...category, party: 'vendor' })).toEqual([
+      { path: 'party', message: expect.any(String) as string },
+    ]);
+  });
+
   it('parses a criterion with and without sub-criteria', () => {
     expect(parseCriterion({ id: 'cost', name: 'Cost', description: 'Fees.' }).sub_criteria).toBe(
       undefined,

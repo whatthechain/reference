@@ -161,6 +161,16 @@ export const categorySchema = z
       description:
         'Information only: rated and shown, but never with availability, access routes or commercial decorations. Absent means false.',
     }),
+    /**
+     * Who stands behind a product of the category, for the wording around it: a `maker` builds it
+     * (wallets), a `provider` runs it as a service (exchanges, brokers, on-ramps). A presentation
+     * rule, not a scoring rule. Absent: neither fits (privacy assets) or the file predates the
+     * field, and the platform says "maker or provider".
+     */
+    party: z.enum(['maker', 'provider']).optional().meta({
+      description:
+        'Who stands behind a product, for the wording: maker (builds it) or provider (runs it as a service). Absent: neither or unknown.',
+    }),
   })
   .meta({ title: 'Category', description: 'A product category (categories/<id>.yaml).' });
 
