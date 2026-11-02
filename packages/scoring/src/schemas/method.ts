@@ -22,7 +22,10 @@ export const anchorSchema = z
     score: z.int().min(0).max(1_000_000),
     description: textSchema,
   })
-  .meta({ title: 'Anchor', description: 'A score an assessor may give and the facts that earn it.' });
+  .meta({
+    title: 'Anchor',
+    description: 'A score an assessor may give and the facts that earn it.',
+  });
 
 /** Anchors run from 0 to the top of the scale in strictly ascending order. */
 function checkAnchors(
@@ -32,7 +35,11 @@ function checkAnchors(
   path: readonly PropertyKey[],
 ): void {
   if (anchors[0]?.score !== 0) {
-    ctx.addIssue({ code: 'custom', message: 'the first anchor must be 0', path: [...path, 0, 'score'] });
+    ctx.addIssue({
+      code: 'custom',
+      message: 'the first anchor must be 0',
+      path: [...path, 0, 'score'],
+    });
   }
   if (anchors.at(-1)?.score !== top) {
     ctx.addIssue({
@@ -83,31 +90,52 @@ export const subCriteriaSchema = z
   .superRefine((value, ctx) => {
     checkUniqueIds(value.items, ctx, ['items']);
     value.items.forEach((item, i) => {
-      if (item.anchors !== undefined) checkAnchors(item.anchors, value.scale, ctx, ['items', i, 'anchors']);
+      if (item.anchors !== undefined)
+        checkAnchors(item.anchors, value.scale, ctx, ['items', i, 'anchors']);
     });
     if (value.aggregation === undefined) {
       if (value.min_rated_weight !== undefined) {
-        ctx.addIssue({ code: 'custom', message: 'only with aggregation', path: ['min_rated_weight'] });
+        ctx.addIssue({
+          code: 'custom',
+          message: 'only with aggregation',
+          path: ['min_rated_weight'],
+        });
       }
       value.items.forEach((item, i) => {
         if (item.weight !== undefined) {
-          ctx.addIssue({ code: 'custom', message: 'only with aggregation', path: ['items', i, 'weight'] });
+          ctx.addIssue({
+            code: 'custom',
+            message: 'only with aggregation',
+            path: ['items', i, 'weight'],
+          });
         }
       });
       return;
     }
     if (value.min_rated_weight === undefined) {
-      ctx.addIssue({ code: 'custom', message: 'required with aggregation', path: ['min_rated_weight'] });
+      ctx.addIssue({
+        code: 'custom',
+        message: 'required with aggregation',
+        path: ['min_rated_weight'],
+      });
     }
     let sum = 0;
     value.items.forEach((item, i) => {
       if (item.weight === undefined) {
-        ctx.addIssue({ code: 'custom', message: 'required with aggregation', path: ['items', i, 'weight'] });
+        ctx.addIssue({
+          code: 'custom',
+          message: 'required with aggregation',
+          path: ['items', i, 'weight'],
+        });
       } else {
         sum += item.weight;
       }
       if (item.anchors === undefined) {
-        ctx.addIssue({ code: 'custom', message: 'required with aggregation', path: ['items', i, 'anchors'] });
+        ctx.addIssue({
+          code: 'custom',
+          message: 'required with aggregation',
+          path: ['items', i, 'anchors'],
+        });
       }
     });
     if (sum !== 100) {

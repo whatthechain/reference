@@ -57,7 +57,9 @@ describe('changes file (changes/<date>-<slug>.yaml)', () => {
 
   it('rejects an empty file and two entries for the same score', () => {
     expect(validate(changesFileSchema, { changes: [] }).map((i) => i.path)).toEqual(['changes']);
-    expect(() => parseChanges({ changes: [entry, { ...entry, old: 78, new: 80 }] }, 'c.yaml')).toThrow(
+    expect(() =>
+      parseChanges({ changes: [entry, { ...entry, old: 78, new: 80 }] }, 'c.yaml'),
+    ).toThrow(
       new SchemaError(
         [{ path: 'changes[1]', message: 'duplicate entry for hardware-wallets/example-a privacy' }],
         'c.yaml',

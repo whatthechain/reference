@@ -96,9 +96,7 @@ describe('wording lists (wording/README.md)', () => {
 
   it('accepts skipIn contexts and rejects unknown or empty ones', () => {
     const skipIn = ['blockquote', 'disputedNote'];
-    expect(validate(wordingListSchema, { locale: 'en', rules: [{ ...rule, skipIn }] })).toEqual(
-      [],
-    );
+    expect(validate(wordingListSchema, { locale: 'en', rules: [{ ...rule, skipIn }] })).toEqual([]);
     const issues = validate(wordingListSchema, {
       locale: 'en',
       rules: [

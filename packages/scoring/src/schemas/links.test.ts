@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { LINK_HOST_DENYLIST, productLinksSchema, productSchema, validate, vendorUrlProblem } from './index.ts';
+import {
+  LINK_HOST_DENYLIST,
+  productLinksSchema,
+  productSchema,
+  validate,
+  vendorUrlProblem,
+} from './index.ts';
 import { PRODUCT_A } from './samples.test-data.ts';
 
 const LINKS = {
@@ -71,9 +77,7 @@ describe('product links', () => {
         ...LINKS,
         official_by_jurisdiction: { DE: 'https://maker-a.example/de?aff=1' },
       }),
-    ).toEqual([
-      { path: 'official_by_jurisdiction.DE', message: 'must not carry a query string' },
-    ]);
+    ).toEqual([{ path: 'official_by_jurisdiction.DE', message: 'must not carry a query string' }]);
   });
 
   it('allows country pages only where the product is available', () => {

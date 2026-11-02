@@ -85,7 +85,8 @@ export function aggregateSubScores(
   return { score: roundHalfEven(numerator * 100, ratedWeight * sub.scale), ratedWeight };
 }
 
-const anchorScores = (anchors: readonly Anchor[]) => anchors.map((anchor) => anchor.score).join(', ');
+const anchorScores = (anchors: readonly Anchor[]) =>
+  anchors.map((anchor) => anchor.score).join(', ');
 
 /** Checks one criterion entry against its anchors and aggregation (method 1.2.0 and later). */
 function checkAnchored(

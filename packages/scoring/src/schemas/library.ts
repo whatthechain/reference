@@ -1,5 +1,12 @@
 import { z } from 'zod';
-import { httpUrlSchema, kebabIdSchema, seriesIdSchema, sourceIdSchema, textSchema, uniqueList } from './ids.ts';
+import {
+  httpUrlSchema,
+  kebabIdSchema,
+  seriesIdSchema,
+  sourceIdSchema,
+  textSchema,
+  uniqueList,
+} from './ids.ts';
 
 /*
  * The reference's library: the sources a rating cites (evidence, changes). The glossary, incidents,
