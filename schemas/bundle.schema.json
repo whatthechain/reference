@@ -1046,6 +1046,64 @@
             "title": "Committee document",
             "description": "Minutes or a dispute decision, as carried in the release bundle."
           }
+        },
+        "method_translations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "language": {
+                "type": "string",
+                "enum": [
+                  "de",
+                  "es"
+                ]
+              },
+              "category": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "description": "Category id, kebab-case and plural."
+              },
+              "criterion": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "description": "Criterion id, kebab-case."
+              },
+              "field": {
+                "type": "string",
+                "enum": [
+                  "name",
+                  "description"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "reviewed",
+                  "approved"
+                ]
+              },
+              "source_text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "language",
+              "category",
+              "criterion",
+              "field",
+              "text",
+              "state",
+              "source_text"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [

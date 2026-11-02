@@ -19,6 +19,7 @@ import {
   evidenceItemSchema,
   productSchema,
 } from './product.ts';
+import { methodTranslationsSchema } from './translations.ts';
 import { wordingListSchema } from './wording.ts';
 
 export * from './adapters.ts';
@@ -34,6 +35,7 @@ export * from './links.ts';
 export * from './method.ts';
 export * from './product.ts';
 export * from './semver.ts';
+export * from './translations.ts';
 export * from './wording.ts';
 
 export const parseMethodVersion = (input: unknown, source?: string) =>
@@ -58,6 +60,8 @@ export const parseConflictEntry = (input: unknown, source?: string) =>
   parseWith(conflictEntrySchema, input, source);
 export const parseWordingList = (input: unknown, source?: string) =>
   parseWith(wordingListSchema, input, source);
+export const parseMethodTranslations = (input: unknown, source?: string) =>
+  parseWith(methodTranslationsSchema, input, source);
 export const parseBundle = (input: unknown, source?: string) =>
   parseWith(bundleSchema, input, source);
 export const parseChanges = (input: unknown, source?: string) =>

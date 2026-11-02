@@ -42,6 +42,20 @@ cadence: on_publication
 owner: Rating team
 `;
 
+/** German criterion translations for the fixture method (ADR-167 of the platform). */
+export const TRANSLATIONS_DE = `language: de
+method_version: 0.0.0-fixture
+catalogues:
+  hardware-wallets:
+    security:
+      name: Sicherheit
+      description: Secure Element, Open Source, Audits, Erfahrungswerte, Multisig.
+      state: approved
+    cost:
+      name: Kosten
+      state: draft
+`;
+
 export const EVIDENCE = `product_id: hardware-wallets/hardware-a
 items:
   - id: ev-001

@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { jurisdictionListFiles, lintedFiles, lintWording } from './wording.ts';
-import { change, changesYaml, fixtureRepo, type Repo } from './repo.test-data.ts';
+import { change, changesYaml, fixtureRepo, REFERENCE_ROOT, type Repo } from './repo.test-data.ts';
 
 const repos: Repo[] = [];
 const repo = () => {
@@ -104,6 +106,33 @@ describe('wording', () => {
         'items[0].statement',
         'best-choice',
         'Top wallets',
+      ],
+    ]);
+  });
+
+  it("lints a criterion translation under its own language's list (ADR-167)", () => {
+    const r = repo();
+    const es = (description: string) =>
+      [
+        'language: es',
+        'method_version: 0.0.0-fixture',
+        'catalogues:',
+        '  hardware-wallets:',
+        '    security:',
+        '      name: Seguridad',
+        `      description: ${description}`,
+        '      state: draft',
+      ].join('\n');
+    r.write('wording/es.yaml', readFileSync(join(REFERENCE_ROOT, 'wording/es.yaml'), 'utf8'));
+    r.write('translations/es.yaml', es('We recommend a secure element.'));
+    expect(lintWording(r.dir).findings).toEqual([]);
+    r.write('translations/es.yaml', es('Lo recomendamos.'));
+    expect(lintWording(r.dir).findings.map((f) => [f.file, f.line, f.field, f.hit.match])).toEqual([
+      [
+        'translations/es.yaml',
+        7,
+        'catalogues.hardware-wallets.security.description',
+        'recomendamos',
       ],
     ]);
   });

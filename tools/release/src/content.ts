@@ -20,6 +20,7 @@ import {
   parseCommitteeFrontMatter,
   parseEvidence,
   parseConflictEntry,
+  parseMethodTranslations,
   parseMethodVersion,
   parseProduct,
   parseSource,
@@ -32,6 +33,7 @@ import {
   type CommitteeDocument,
   type EvidenceFile,
   type ConflictEntry,
+  type MethodTranslations,
   type MethodVersion,
   type Product,
   type Source,
@@ -65,6 +67,7 @@ export const CONTENT_DIRS = [
   'products',
   'registers',
   'sources',
+  'translations',
   'wording',
 ] as const;
 
@@ -112,6 +115,8 @@ export interface Content {
   readonly wording: ReadonlyMap<string, Loaded<WordingList>>;
   /** Minutes and dispute decisions (committee/minutes/, committee/disputes/), in path order. */
   readonly committee: readonly Loaded<CommitteeDocument>[];
+  /** The criterion translations (translations/<language>.yaml), by language. */
+  readonly translations: ReadonlyMap<string, Loaded<MethodTranslations>>;
 }
 
 const isDir = (path: string) => existsSync(path) && statSync(path).isDirectory();
@@ -241,6 +246,18 @@ function load(root: string, out: Collector) {
   // A missing method/CHANGELOG.md or methodology.md is not this tool's concern; they are inputs.
   for (const file of files.filter((f) => f.startsWith('method/') && !f.endsWith('.yaml'))) {
     expect(file);
+  }
+  // The criterion translations, one file per language (ADR-167 of the platform).
+  const translations = new Map<string, Loaded<MethodTranslations>>();
+  for (const file of yamlIn('translations').filter((f) => f.endsWith('.yaml'))) {
+    expect(file);
+    const data = out.read(file, parseMethodTranslations);
+    if (data === null) continue;
+    if (data.language !== stem(file)) {
+      out.add(file, 'language', `must match the file name (${stem(file)})`);
+      continue;
+    }
+    translations.set(data.language, { file, data });
   }
   const active =
     [...methods.values()].sort((a, b) => compareSemver(b.data.version, a.data.version))[0] ?? null;
@@ -377,6 +394,7 @@ function load(root: string, out: Collector) {
     changes,
     wording,
     committee,
+    translations,
   } satisfies Content;
 }
 
@@ -394,6 +412,35 @@ function checkReferences(content: Content, out: Collector): void {
     for (const category of Object.keys(data.catalogues)) {
       if (!categories.has(category)) {
         out.add(file, `catalogues.${category}`, `no categories/${category}.yaml`);
+      }
+    }
+  }
+
+  // A translation names its method version, and every criterion it translates is in it.
+  for (const { file, data } of content.translations.values()) {
+    const version = content.methods.get(data.method_version);
+    if (version === undefined) {
+      out.add(file, 'method_version', `no method version ${data.method_version}`);
+      continue;
+    }
+    for (const [category, criteria] of Object.entries(data.catalogues)) {
+      if (!Object.hasOwn(version.data.catalogues, category)) {
+        out.add(
+          file,
+          `catalogues.${category}`,
+          `no catalogue ${JSON.stringify(category)} in method ${data.method_version}`,
+        );
+        continue;
+      }
+      const ids = new Set(catalogueOf(version.data, category).criteria.map((c) => c.id));
+      for (const criterion of Object.keys(criteria)) {
+        if (!ids.has(criterion)) {
+          out.add(
+            file,
+            `catalogues.${category}.${criterion}`,
+            `no criterion ${JSON.stringify(criterion)} in ${category} of method ${data.method_version}`,
+          );
+        }
       }
     }
   }

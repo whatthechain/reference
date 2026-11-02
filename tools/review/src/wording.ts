@@ -22,6 +22,12 @@ interface FieldRule {
   readonly file: RegExp;
   /** YAML fields to lint; empty means the whole file is text (Markdown). */
   readonly fields: readonly Pattern[];
+  /**
+   * A file in another language is linted under that language's list, whatever locale the run
+   * names: the criterion translations (translations/<language>.yaml, ADR-167 of the
+   * platform).
+   */
+  readonly language?: (path: string) => WordingLocale;
 }
 
 const p = (path: string): Pattern => path.split('.');
@@ -39,6 +45,11 @@ export const FIELD_RULES: readonly FieldRule[] = [
       p('catalogues.*.criteria.*.anchors.*.description'),
     ],
   },
+  {
+    file: /^translations\/(?:de|es)\.yaml$/,
+    fields: [p('catalogues.*.*.name'), p('catalogues.*.*.description')],
+    language: (path) => (path.endsWith('/de.yaml') ? 'de' : 'es'),
+  },
   { file: /^method\/.+\.md$/, fields: [] },
   { file: /^categories\/[^/]+\.yaml$/, fields: [p('name'), p('description')] },
   { file: /^products\/[^/]+\/[^/]+\/assessment\.yaml$/, fields: [p('criteria.*.rationale')] },
@@ -49,7 +60,7 @@ export const FIELD_RULES: readonly FieldRule[] = [
 ];
 
 /** The content directories the lint walks; fixtures/, wording/ and tooling are never linted. */
-const CONTENT_DIRS = ['method', 'categories', 'products', 'changes', 'committee'];
+const CONTENT_DIRS = ['method', 'categories', 'products', 'changes', 'committee', 'translations'];
 
 export interface WordingFinding {
   readonly file: string;
@@ -229,11 +240,20 @@ function lintYaml(
 
 /** Lints every content file below root; findings in file order, then position. */
 export function lintWording(root: string, locale: WordingLocale = 'en'): WordingResult {
-  const match = loadMatcher(root, locale);
+  const matchers = new Map<WordingLocale, WordingMatcher>();
+  const matcherFor = (language: WordingLocale) => {
+    let found = matchers.get(language);
+    if (found === undefined) {
+      found = loadMatcher(root, language);
+      matchers.set(language, found);
+    }
+    return found;
+  };
   const files = lintedFiles(root);
   const findings: WordingFinding[] = [];
   const errors: string[] = [];
   for (const { path, rule } of files) {
+    const match = matcherFor(rule.language?.(path) ?? locale);
     const source = readFileSync(join(root, path), 'utf8');
     if (rule.fields.length === 0) {
       for (const hit of lintMarkdown(source, match)) {

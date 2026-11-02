@@ -7,10 +7,14 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  catalogueOf,
+  CRITERION_TRANSLATION_FIELDS,
   parseBundle,
   RELEASE_TAG,
   type Bundle,
   type BundleLibrary,
+  type BundleMethodTranslation,
+  type MethodTranslations,
 } from '@whatthechain/scoring/schemas';
 import { compareText, loadValidTree, type Content, type Loaded } from './content.ts';
 import { commitOf, git, isRepositoryRoot } from './git.ts';
@@ -134,11 +138,13 @@ const sortedById = <T extends { id: string }>(map: ReadonlyMap<string, Loaded<T>
 /**
  * The parsed files behind the numbers (contract: docs/spec/reference-import.md §2 of the platform):
  * the active method version and the categories, scored products with their assessments and
- * evidence, sources, the conflict register and committee documents. Every list is sorted by
- * id (committee documents by path).
+ * evidence, sources, the conflict register, committee documents and the criterion translations.
+ * Every list is sorted by id (committee documents by path, translations by language, category,
+ * criterion and field).
  */
 function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibrary {
   if (content.active === null) throw new BundleError('no method version to bundle');
+  const translations = bundleTranslations(content);
   const products = [...content.products.values()]
     .filter((entry) => scored.has(entry.id))
     .sort((a, b) => compareText(a.id, b.id));
@@ -153,7 +159,51 @@ function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibr
     committee: content.committee
       .map((entry) => entry.data)
       .sort((a, b) => compareText(a.path, b.path)),
+    ...(translations.length > 0 ? { method_translations: translations } : {}),
   };
+}
+
+/**
+ * The criterion translations of the tree (translations/, ADR-167 of the platform), one entry
+ * per translated field of a criterion the active method has, each with the English of its own
+ * method version (`source_text`): a newer method version that changed the English leaves the
+ * translation visibly stale. A tree without translations bundles none, so older bundles stay
+ * byte-identical.
+ */
+export function bundleTranslations(content: Content): BundleMethodTranslation[] {
+  const active = content.active?.data;
+  if (active === undefined) return [];
+  const out: BundleMethodTranslation[] = [];
+  for (const language of [...content.translations.keys()].sort(compareText)) {
+    const { data } = content.translations.get(language) as Loaded<MethodTranslations>;
+    const from = content.methods.get(data.method_version)?.data;
+    if (from === undefined) continue;
+    for (const category of Object.keys(data.catalogues).sort(compareText)) {
+      if (!Object.hasOwn(active.catalogues, category)) continue;
+      const current = new Set(catalogueOf(active, category).criteria.map((c) => c.id));
+      const english = new Map(catalogueOf(from, category).criteria.map((c) => [c.id, c]));
+      const criteria = data.catalogues[category] ?? {};
+      for (const criterion of Object.keys(criteria).sort(compareText)) {
+        const translation = criteria[criterion];
+        const source = english.get(criterion);
+        if (translation === undefined || source === undefined || !current.has(criterion)) continue;
+        for (const field of [...CRITERION_TRANSLATION_FIELDS].sort(compareText)) {
+          const text = translation[field];
+          if (text === undefined) continue;
+          out.push({
+            language: data.language,
+            category,
+            criterion,
+            field,
+            text,
+            state: translation.state,
+            source_text: source[field],
+          });
+        }
+      }
+    }
+  }
+  return out;
 }
 
 /** The bundle object for a valid tree. */

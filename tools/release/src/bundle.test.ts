@@ -16,6 +16,7 @@ import {
   fixtureTree,
   put,
   tempDir,
+  TRANSLATIONS_DE,
 } from './test-support.ts';
 
 afterAll(cleanTemps);
@@ -130,6 +131,43 @@ describe('bundle', () => {
       library.institutions,
       library.market_symbols,
     ]).toEqual([undefined, undefined, undefined, undefined, undefined]);
+  });
+
+  it('carries criterion translations with the English they were made from (ADR-167)', () => {
+    expect(fixtureBundle().library).not.toHaveProperty('method_translations');
+    const root = fixtureTree();
+    put(root, 'translations/de.yaml', TRANSLATIONS_DE);
+    const bundle = buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: AT });
+    expect(bundle.library.method_translations).toEqual([
+      {
+        language: 'de',
+        category: 'hardware-wallets',
+        criterion: 'cost',
+        field: 'name',
+        text: 'Kosten',
+        state: 'draft',
+        source_text: 'Cost',
+      },
+      {
+        language: 'de',
+        category: 'hardware-wallets',
+        criterion: 'security',
+        field: 'description',
+        text: 'Secure Element, Open Source, Audits, Erfahrungswerte, Multisig.',
+        state: 'approved',
+        source_text: 'Secure element, open source, audits, track record, multisig support.',
+      },
+      {
+        language: 'de',
+        category: 'hardware-wallets',
+        criterion: 'security',
+        field: 'name',
+        text: 'Sicherheit',
+        state: 'approved',
+        source_text: 'Security',
+      },
+    ]);
+    expect(() => parseBundle(JSON.parse(renderBundle(bundle).bundle))).not.toThrow();
   });
 
   it('leaves unassessed products out of the library, and keeps evidence and registers', () => {

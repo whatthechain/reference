@@ -17,9 +17,7 @@ import {
 import { CHANGE_EVENT_TYPES } from './changes.ts';
 import { committeeDocumentSchema } from './committee.ts';
 import { conflictEntrySchema } from './conflicts.ts';
-import {
-  sourceSchema,
-} from './library.ts';
+import { sourceSchema } from './library.ts';
 import {
   categorySchema,
   methodRulesSchema,
@@ -28,6 +26,7 @@ import {
   type MethodVersion,
 } from './method.ts';
 import { assessmentSchema, evidenceFileSchema, productSchema } from './product.ts';
+import { bundleMethodTranslationSchema } from './translations.ts';
 
 const bundleProductSchema = z.strictObject({
   scores: z.record(criterionIdSchema, scoreSchema),
@@ -64,6 +63,14 @@ const repoPathSchema = z.string().regex(/^(?!\/)(?!.*(?:^|\/)\.\.?(?:\/|$))[A-Za
 
 /** Code-unit order: the same in every runtime and locale. */
 const compareText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** The sort key of a bundled translation: language, category, criterion, field. */
+const translationKey = (entry: {
+  language: string;
+  category: string;
+  criterion: string;
+  field: string;
+}) => [entry.language, entry.category, entry.criterion, entry.field].join('\u0000');
 
 /** Reports an entry whose key repeats or does not follow the previous one in code-unit order. */
 function checkSortedKeys(
@@ -124,6 +131,12 @@ export const bundleLibrarySchema = z
      * built before committee documents were carried have none.
      */
     committee: z.array(committeeDocumentSchema).optional(),
+    /**
+     * The criterion names and descriptions in other languages (translations/, ADR-167 of
+     * the platform), one entry per field, sorted by language, category, criterion and field.
+     * Optional: bundles built before translations existed have none.
+     */
+    method_translations: z.array(bundleMethodTranslationSchema).optional(),
   })
   .superRefine((library, ctx) => {
     const byId = (list: readonly { id: string }[]) => list.map((entry) => entry.id);
@@ -141,6 +154,31 @@ export const bundleLibrarySchema = z
       ['committee'],
       'path',
     );
+    const translations = library.method_translations ?? [];
+    translations.forEach((entry, index) => {
+      const previous = translations[index - 1];
+      const key = translationKey(entry);
+      if (previous !== undefined && compareText(translationKey(previous), key) >= 0) {
+        ctx.addIssue({
+          code: 'custom',
+          message:
+            translationKey(previous) === key
+              ? 'duplicate translation'
+              : 'must be sorted by language, category, criterion and field',
+          path: ['method_translations', index],
+        });
+      }
+      const catalogue = Object.hasOwn(library.method.catalogues, entry.category)
+        ? library.method.catalogues[entry.category]
+        : undefined;
+      if (!catalogue?.criteria.some((criterion) => criterion.id === entry.criterion)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `criterion ${JSON.stringify(`${entry.category}/${entry.criterion}`)} is not in library.method`,
+          path: ['method_translations', index, 'criterion'],
+        });
+      }
+    });
 
     const products = new Set(byId(library.products));
     const evidenceIds = new Map(

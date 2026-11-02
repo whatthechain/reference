@@ -11,7 +11,15 @@ import {
   productInputs,
   ValidationError,
 } from './content.ts';
-import { CHANGE, cleanTemps, EVIDENCE, FIXTURE, fixtureTree, put } from './test-support.ts';
+import {
+  CHANGE,
+  cleanTemps,
+  EVIDENCE,
+  FIXTURE,
+  fixtureTree,
+  put,
+  TRANSLATIONS_DE,
+} from './test-support.ts';
 
 afterAll(cleanTemps);
 
@@ -194,6 +202,49 @@ describe('validate', () => {
       'changes/2026-09-28-mixed.yaml: changes[0].sources[0]: unknown source "src-gone-away"',
       'changes/2026-09-28-mixed.yaml: changes[1].product: unknown product "hardware-wallets/nope"',
       'changes/telemetry.yaml: (file): must be named changes/<YYYY-MM-DD>-<slug>.yaml',
+    ]);
+  });
+
+  it('loads criterion translations by language (ADR-167 of the platform)', () => {
+    const root = fixtureTree();
+    put(root, 'translations/de.yaml', TRANSLATIONS_DE);
+    const { content, issues } = checkTree(root);
+    expect(issues).toEqual([]);
+    expect(content.translations.get('de')?.data.catalogues['hardware-wallets']).toEqual({
+      security: {
+        name: 'Sicherheit',
+        description: 'Secure Element, Open Source, Audits, Erfahrungswerte, Multisig.',
+        state: 'approved',
+      },
+      cost: { name: 'Kosten', state: 'draft' },
+    });
+  });
+
+  it('reports translations of an unknown method version, catalogue or criterion', () => {
+    const root = fixtureTree();
+    put(root, 'translations/es.yaml', TRANSLATIONS_DE);
+    put(
+      root,
+      'translations/de.yaml',
+      TRANSLATIONS_DE.replace('    cost:', '    price:').replace(
+        '  hardware-wallets:',
+        '  exchanges:\n    security: { name: Sicherheit, state: draft }\n  hardware-wallets:',
+      ),
+    );
+    expect(issuesOf(root)).toEqual([
+      'translations/de.yaml: catalogues.exchanges: no catalogue "exchanges" in method 0.0.0-fixture',
+      'translations/de.yaml: catalogues.hardware-wallets.price: no criterion "price" in hardware-wallets of method 0.0.0-fixture',
+      'translations/es.yaml: language: must match the file name (es)',
+    ]);
+    put(
+      root,
+      'translations/es.yaml',
+      TRANSLATIONS_DE.replace('language: de', 'language: es').replace('0.0.0-fixture', '9.9.9'),
+    );
+    put(root, 'translations/de.yaml', TRANSLATIONS_DE.replace('      name: Kosten\n', ''));
+    expect(issuesOf(root)).toEqual([
+      'translations/de.yaml: catalogues.hardware-wallets.cost: a translation needs a name or a description',
+      'translations/es.yaml: method_version: no method version 9.9.9',
     ]);
   });
 
