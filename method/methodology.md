@@ -132,7 +132,7 @@ is offered in that country's app stores. Three further rules apply to mobile wal
 11. **Several wallet types in one app.** The default configuration (rule 2) is the wallet type a new
     user gets by following the first-run setup's path to create a new wallet: the highlighted
     option, otherwise the first one listed, including options on a sheet that opens from "Create a
-    new wallet". An option labelled "recommended" counts as highlighted. If the research did not
+    new wallet". An option the app itself marks as its preferred choice counts as highlighted. If the research did not
     record the first-run screen, the provider's help-centre guide to setting up a new wallet
     decides. An option that needs a separate device (a hardware wallet, card or ring, whether the
     provider's or another's) is skipped; the first option that works with the phone alone decides.
