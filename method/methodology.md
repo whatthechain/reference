@@ -63,7 +63,7 @@ reference and date, and never changes a score or the order of a list.
 
 The catalogue lists, for each criterion, what counts as evidence. Some criteria also list
 sub-criteria. They document how an assessor arrives at the criterion score; the published value is
-the criterion score. For hardware wallets the catalogue also fixes how the sub-criteria combine
+the criterion score. For hardware wallets and exchanges the catalogue also fixes how the sub-criteria combine
 (see "Anchors and sub-scores").
 
 ## Scale
@@ -73,7 +73,7 @@ from 0 to 100. Finer numbers would suggest a precision that qualitative criteria
 
 ## Anchors and sub-scores
 
-For hardware wallets, every sub-criterion has five **anchors**: the scores 0, 25, 50, 75 and 100,
+For hardware wallets and exchanges, every sub-criterion has five **anchors**: the scores 0, 25, 50, 75 and 100,
 each described by facts the evidence records, for example a certificate level, a published audit
 or a documented restore in another maker's wallet. Recovery and compatibility have no
 sub-criteria; their anchors apply to the criterion itself. Four rules decide the anchor:
@@ -94,6 +94,26 @@ sub-criteria; their anchors apply to the criterion itself. Four rules decide the
 4. **No record is not a clean record.** An anchor that rewards the absence of incidents needs a
    positive source, for example the maker's security advisories, a bug-bounty programme or
    independent research on the device.
+
+For exchanges, brokers and other platforms in the `exchanges` catalogue, five further rules apply:
+
+5. **One offer is rated.** The rating describes the offer to a consumer resident in Germany where
+   the platform serves Germany; otherwise the first of Great Britain, Switzerland, the United
+   States, Canada and Australia that it serves; otherwise the covered jurisdiction in which the
+   contracting entity is established, or, if it serves none of these, the covered jurisdiction it
+   serves with the most customers by its own statement. The rating names the jurisdiction it
+   describes, and the rationale names material differences elsewhere.
+6. **Not read is not "not found".** A page the research could not open (for example behind a bot
+   check) is not read. A sub-criterion that depends on it is not rated, rather than rated as absent.
+7. **Bands are absolute.** Cost, depth and limit bands are fixed numbers in the catalogue, not
+   relative to the other platforms, so a later run cannot move a score without a new method version.
+8. **Not applicable.** Where an anchor says a sub-criterion does not apply (SEPA outside the SEPA
+   area, local rails in the euro area), it is not rated and drops out of the mean.
+9. **The floor.** When an anchor is met in full and the facts that would decide the next level up
+   are missing (the page was silent, was not read, or the fact needs a test), the anchor that is met
+   is the score; if those facts were not read or not tested, the criterion's confidence is at most
+   low. A fault caps the score only when it is shown; when a lower fault depends on a page that was
+   not read, the sub-criterion is not rated.
 
 The rationale names the facts that decided each anchor.
 

@@ -1,11 +1,54 @@
 <!-- LEGAL_REVIEW(method-v1): draft entries, pending committee approval. -->
 <!-- LEGAL_REVIEW(method-v1.1): the 1.1.0 entry, approved by the committee, pending counsel review. -->
 <!-- LEGAL_REVIEW(method-v1.2): the 1.2.0 entry, approved by the committee, pending counsel review. -->
+<!-- LEGAL_REVIEW(method-v1.3): the 1.3.0 entry, approved by the committee, pending counsel review. -->
 
 # Method changelog
 
 Every method version, with the reasoning behind it. Published version files in `versions/` are
 never edited; a change is a new version.
+
+## 1.3.0 (approved 2026-10-21)
+
+Approved by the rating committee on 2026-10-21 after two calibration rounds
+(`committee/minutes/2026-10-21.md`). Counsel's review (`LEGAL_REVIEW(method-v1.3)`) is still open.
+
+Scoring anchors and a computed criterion score for `exchanges`. Criteria, sub-criterion ids, their
+descriptions and the default weights are unchanged; the `hardware-wallets`, `mobile-wallets` and
+`on-ramps` catalogues and the rules are unchanged byte for byte. No exchange was assessed under
+1.2.0, so no published score moves.
+
+**Why.** Up to 1.2.0 the exchange catalogue named 26 sub-criteria but not what earns a 30 or an 80.
+As for hardware wallets in 1.2.0, the facts recorded in the evidence now decide an anchor, and the
+anchors decide the score.
+
+**Anchors.** Every exchange sub-criterion has a weight and five anchors (0, 25, 50, 75, 100).
+Cost and depth use fixed bands (fees for a EUR 1,000 purchase in the default buy flow, spread, a
+EUR 1,000 fiat round trip plus one BTC withdrawal, slippage of a EUR 10,000 market buy). Brokers
+without an order book are rated on the same depth bands by the size premium between a EUR 10,000
+and a EUR 100 purchase (from test purchases, pre-login quotes or published all-in pricing). On-chain withdrawal counts the assets of the run's 20-asset list that can
+leave the platform. Regulatory warnings count actions against the contracting entity and its
+parent in full; actions against other group companies count only for the same kind of service or
+for AML and sanctions, within 36 months, and cap the score at 50. Licence 100 needs prudential
+supervision of the contracting entity, or its own MiCA authorisation for both a trading platform
+and custody. Onboarding is rated from tests; without a test, an estimate is allowed only where the
+platform states a review time.
+
+**Rules.** The four assessment rules of 1.2.0 apply. The methodology adds five for exchanges: the
+reference jurisdiction (Germany where served, otherwise the first served of GB, CH, US, CA, AU, otherwise the covered jurisdiction of the contracting entity),
+pages that were not read, absolute bands, not-applicable sub-criteria, and the floor rule.
+
+**Calibration.** Two rounds on Kraken, Bitvavo, Revolut, MEXC, Trade Republic and Binance, each by
+two assessors working independently from the same evidence
+(`business/strategy/2026-10-20_WhatTheChain-Exchange-Calibration-Round-1_EN.md` and `-Round-2_EN.md`
+in the platform repository). Where both rated, 98 % and 99 % of decisions were the same anchor or
+one step apart; the wording was revised after each round for results both assessors reached but a
+reader would find wrong.
+
+**Not in this version.** The ranking threshold the committee decided on 2026-10-14 (decision 6:
+rank a product only when its rated criteria carry at least 80 of 100 weight) needs a change of the
+scoring core and follows in a later version. A sub-criterion marked not applicable is recorded as
+not rated (`null`) until the scoring core can exclude its weight from `min_rated_weight`.
 
 ## 1.2.0 (approved 2026-10-14)
 
