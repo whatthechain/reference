@@ -1,0 +1,2307 @@
+# WhatTheChain Rating method, version 1.4.0.
+#
+# Status: approved by the rating committee on 2026-10-29 (committee/minutes/2026-10-29.md). Not
+# published until a `method-v1.4.0` tag is signed. Supersedes 1.3.0 (approved 2026-10-21).
+# LEGAL_REVIEW(method-v1): counsel reviews the wallet criteria, their descriptions and the default
+# weights before the first release (advice boundary, concept §15; regulated territory in
+# `regulatory`).
+# LEGAL_REVIEW(method-v1.1): counsel reviews the exchange and on-ramp criteria, their descriptions
+# and the default weights, in particular how the MiCA register is used as evidence under
+# `regulatory` (concept §11) and the scope of identity checks under `privacy`.
+# LEGAL_REVIEW(method-v1.2): counsel reviews the hardware-wallet anchors.
+# LEGAL_REVIEW(method-v1.3): counsel reviews the exchange anchors, in particular the licence and
+# warnings ladders under `regulatory` (how supervisory records and group enforcement are used), the
+# privacy ladders, and the reference-jurisdiction rule.
+# LEGAL_REVIEW(method-v1.4): counsel reviews the mobile-wallet anchors, in particular how supervisory
+# warnings and licences of built-in services are used under `regulatory`, the custody rule and the
+# telemetry and network-connection ladders under `privacy`.
+#
+# Changes from 1.3.0 (method/CHANGELOG.md): the mobile-wallets catalogue gains scoring anchors and a
+# computed criterion score, as hardware wallets did in 1.2.0 and exchanges in 1.3.0. Every
+# mobile-wallet sub-criterion has a weight (summing to 100 per criterion) and five anchors;
+# `aggregation: weighted_mean` with `min_rated_weight` 60 (50 for usability); recovery and
+# compatibility have anchors on the criterion. Criteria, sub-criterion ids, descriptions and default
+# weights are unchanged; the hardware-wallets, exchanges and on-ramps catalogues and the rules are
+# unchanged byte for byte.
+version: 1.4.0
+rules:
+  rounding: half_even
+  tie_break: product_id_ascii
+  null_policy: ranked_with_gap
+  overall_confidence: lowest_weighted
+catalogues:
+  hardware-wallets:
+    criteria:
+      - id: security
+        name: Security
+        description:
+          "How well the device protects private keys against extraction, tampering and faulty firmware.
+          Evidence: the key storage hardware (secure element or general-purpose chip), whether firmware and companion
+          software are open source and reproducibly built, published independent audits, the documented incident and
+          vulnerability history with the maker's response, and multisig support."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: secure-element
+              name: Secure element
+              description:
+                Key storage in dedicated tamper-resistant hardware, and the published resistance to physical
+                and side-channel attacks.
+              weight: 25
+              anchors:
+                - score: 0
+                  description:
+                    Keys are held in a general-purpose chip without published countermeasures, or a published
+                    attack on current devices extracts keys or allows signing without the PIN and is not mitigated.
+                - score: 25
+                  description:
+                    Keys are held in a general-purpose chip; the maker publishes countermeasures (encrypted
+                    storage, glitch and side-channel protections).
+                - score: 50
+                  description:
+                    A secure element gates access to the keys (it holds them, or the secret that unlocks them),
+                    but no certificate for it at CC EAL5+ or an equivalent level can be matched by id in the Common Criteria
+                    portal or the scheme's list, or the certificate names a different chip model or a revision the maker
+                    or research says differs.
+                - score: 75
+                  description:
+                    A secure element gates access to the keys, with a certificate at CC EAL5+ or an equivalent
+                    level matched by id; the certificate covers the chip only. Where the maker does not name the revision,
+                    a certificate for the named chip model counts.
+                - score: 100
+                  description:
+                    As for 75, and the device itself has a device-level certificate or published independent
+                    attack research on the device or its chip, and no published attack on current devices extracts keys
+                    or allows signing without the PIN without a mitigation.
+            - id: open-source
+              name: Open source
+              description:
+                Firmware and companion software whose source code is public and whose builds can be reproduced
+                from it.
+              weight: 25
+              anchors:
+                - score: 0
+                  description: No source code of the firmware or the companion software is public.
+                - score: 25
+                  description:
+                    Only parts are public (libraries, the companion software, or an older firmware version);
+                    the current firmware is closed. A device whose operating system runs on the secure element and is
+                    closed is here, whatever else is public.
+                - score: 50
+                  description:
+                    The current firmware source is public (under an open-source or a source-available licence),
+                    but the released binary cannot be reproduced from it, or the maker's companion software is closed.
+                - score: 75
+                  description:
+                    Firmware and the maker's companion software (if the maker offers any) are public; a reproducible
+                    build is documented but not confirmed for the current firmware version, or is confirmed only in part.
+                - score: 100
+                  description:
+                    Firmware and the maker's companion software (if any) are public, and the current released
+                    firmware was reproduced from source by WhatTheChain or an independent party with a published method.
+                    A secure-element applet that the chip vendor's agreement keeps closed does not lower this anchor;
+                    the rationale names it.
+            - id: audits
+              name: Audits
+              description: Independent security audits, their scope, date and published findings.
+              weight: 15
+              anchors:
+                - score: 0
+                  description:
+                    No security audit of the device or its firmware was found. Chip certificates and attack
+                    research count under secure-element, not here.
+                - score: 25
+                  description:
+                    The maker states that an audit took place, but no report or summary with findings is public,
+                    whether or not the auditor is named.
+                - score: 50
+                  description:
+                    An independent audit is public only as a summary without findings, or covers a single component
+                    (for example a library or the companion app).
+                - score: 75
+                  description:
+                    The auditor published a report with findings and their fix status, older than 24 months
+                    at the assessment date or for an earlier device generation.
+                - score: 100
+                  description:
+                    The auditor published a report with findings and their fix status for the current device
+                    generation within 24 months before the assessment date.
+            - id: track-record
+              name: Track record
+              description:
+                Known incidents and vulnerabilities, their severity, and how quickly and openly the maker
+                fixed and disclosed them.
+              weight: 25
+              anchors:
+                - score: 0
+                  description:
+                    A critical vulnerability on current firmware or hardware is unfixed and has no published
+                    mitigation.
+                - score: 25
+                  description:
+                    Within the last 36 months a device or firmware flaw caused documented loss of user funds,
+                    or a known vulnerability on current devices is unfixed but has a published mitigation, or the maker
+                    disputed or withheld a disclosure.
+                - score: 50
+                  description:
+                    Within the last 36 months a critical or high vulnerability took more than 90 days from
+                    disclosure to fix, or a customer-data incident at the maker or a processor acting for it exposed buyers'
+                    personal data.
+                - score: 75
+                  description:
+                    "Within the last 36 months every critical or high vulnerability was fixed within 90 days
+                    with a public advisory, and no customer-data incident occurred at the maker or a processor acting
+                    for it. Needs a positive source: the maker's security advisories, a bug-bounty programme or published
+                    independent research on the device; without one the sub-criterion is not rated."
+                - score: 100
+                  description:
+                    As for 75, and a public bug-bounty programme covers the device and its firmware. Severity
+                    is the CVSS v3 rating (7.0 or more is high) or the maker's rating; without either, a flaw that allows
+                    theft or signing without the PIN counts as critical.
+            - id: multisig-support
+              name: Multisig support
+              description: Whether the device can take part in multisig setups with other devices.
+              weight: 10
+              anchors:
+                - score: 0
+                  description: The device cannot sign in a multisig setup.
+                - score: 25
+                  description: Multisig works only through the maker's own app or service.
+                - score: 50
+                  description: Multisig works with one independent coordinator.
+                - score: 75
+                  description:
+                    Multisig works with at least two independent coordinators (PSBT), as documented for this
+                    model.
+                - score: 100
+                  description:
+                    As for 75, and the device registers the multisig wallet (output descriptors or wallet policies)
+                    and verifies multisig receive and change addresses on its screen.
+      - id: control
+        name: Control and sovereignty
+        description:
+          "The degree to which the user, rather than the maker or a service, holds ultimate power over
+          the assets. Evidence: whether the user alone generates and holds the keys, whether keys and backups can
+          be exported in open standards to other wallets, and which functions depend on the maker's servers, accounts
+          or continued existence."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: key-control
+              name: Key control
+              description: Keys generated on and held by the device under the user's sole control.
+              weight: 40
+              anchors:
+                - score: 0
+                  description: The maker or a third party can sign or recover funds without the user.
+                - score: 25
+                  description:
+                    Key generation or the default backup involves a service of the maker or a third party,
+                    or the maker or a partner holds a key share by default.
+                - score: 50
+                  description:
+                    Keys are generated and held on the device, but an optional service of the maker or a third
+                    party can receive key material or shares (encrypted or not), or the default backup is shown on or
+                    entered through a connected phone or computer.
+                - score: 75
+                  description:
+                    Keys are generated on the device and held on it; no service of the maker or a third party
+                    can receive key material. A transfer that the user starts to another device of their own, end-to-end
+                    encrypted, is allowed. A set of cards cloned at setup counts as one device.
+                - score: 100
+                  description: As for 75, and the user can add or verify entropy (for example dice rolls).
+            - id: exportability
+              name: Exportability
+              description:
+                Backups in open standards (for example BIP-39 or SLIP-39) that restore in wallets from other
+                makers.
+              weight: 35
+              anchors:
+                - score: 0
+                  description: No way to export keys or a backup; recovery runs only through the maker.
+                - score: 25
+                  description: The backup format is the maker's own; published tools convert it to a standard format.
+                - score: 50
+                  description:
+                    The backup is a standard (BIP-39 or SLIP-39), but non-standard derivation paths or settings
+                    keep some assets from restoring in other makers' wallets.
+                - score: 75
+                  description:
+                    The backup is a standard with standard derivation paths; restore in one other maker's wallet
+                    is documented (a walletsrecovery.org entry that marks external recovery as documented counts as one).
+                - score: 100
+                  description:
+                    The backup is a standard with standard derivation paths, and restore is documented in wallets
+                    of at least two other makers, each named.
+            - id: provider-dependence
+              name: Provider dependence
+              description:
+                Functions that stop working without the maker's servers, account or company, and whether
+                the device can be used with independent software.
+              weight: 25
+              anchors:
+                - score: 0
+                  description:
+                    The device needs an account with the maker, or stops working for receiving and signing
+                    if the maker's servers or company cease.
+                - score: 25
+                  description: Receiving and signing need the maker's app and servers; no account is needed.
+                - score: 50
+                  description:
+                    Independent software supports receiving and signing for some of the network families the
+                    device supports (Bitcoin, Ethereum-compatible, others); the others need the maker's app and servers.
+                - score: 75
+                  description:
+                    Independent software (the HWI list, coordinators or wallets) supports receiving and signing
+                    for every network family the device supports; the maker's servers are needed only for firmware updates,
+                    installing apps on the device, or optional features.
+                - score: 100
+                  description:
+                    As for 75, and firmware updates (and apps on the device, if any) can be verified and installed
+                    without the maker's servers or app.
+      - id: cost
+        name: Cost
+        description:
+          "What the device and its use cost the user. Evidence: the device price from the maker's official
+          shop at the time of assessment, any subscription for features, and fees or spreads on swaps and purchases
+          offered inside the companion app, as published by the maker or measured by WhatTheChain."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: device-price
+              name: Device or subscription price
+              description: The device price and any recurring subscription needed for its features.
+              weight: 60
+              anchors:
+                - score: 0
+                  description:
+                    A subscription is required for the device's core functions (receiving, signing, backup),
+                    or the price is above EUR 400.
+                - score: 25
+                  description: Price above EUR 250 and at most EUR 400.
+                - score: 50
+                  description: Price above EUR 150 and at most EUR 250.
+                - score: 75
+                  description: Price above EUR 80 and at most EUR 150.
+                - score: 100
+                  description:
+                    Price at most EUR 80. The price is that of the cheapest configuration the maker sells with
+                    a usable backup, in the maker's official shop for Germany on the retrieval date; a EUR price shown
+                    to German visitors counts as including VAT unless the shop says otherwise. A price in another currency
+                    or without VAT is converted at the ECB reference rate of the retrieval date, plus 19 % VAT. Optional
+                    paid features do not count.
+            - id: in-app-fees
+              name: In-app swap fees
+              description: Fees and spreads on swaps and purchases inside the companion app.
+              weight: 40
+              anchors:
+                - score: 0
+                  description: Fees or spreads are not shown before the user confirms a swap or purchase.
+                - score: 25
+                  description: The maker's own fee or spread is above 2 %, or its share of the total is not published.
+                - score: 50
+                  description:
+                    The maker's published fee or spread is above 1 % and at most 2 %, or is shown only in each
+                    quote and not in a published schedule.
+                - score: 75
+                  description: The maker's published fee or spread is at most 1 % and is shown before confirmation.
+                - score: 100
+                  description:
+                    The maker offers no swap or purchase in its software, or adds no fee of its own and the
+                    partners' fees are shown before confirmation.
+      - id: regulatory
+        name: Regulatory status
+        description:
+          "The legal setting of the maker and of the services built into the product. Evidence: the maker's
+          jurisdiction and legal entity, and for built-in services (swaps, purchases, staking) whether the provider
+          holds the licence or registration it needs, for example an entry in the ESMA MiCA register for the EU."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: manufacturer-jurisdiction
+              name: Manufacturer jurisdiction
+              description: Where the maker is established and which law governs its products.
+              weight: 40
+              anchors:
+                - score: 0
+                  description: No legal entity behind the product can be identified.
+                - score: 25
+                  description:
+                    A legal entity is named but was searched for and not found in an official register (a company
+                    register or a securities regulator's filings), or the terms do not name the governing law. If the
+                    register was not checked, the sub-criterion is not rated.
+                - score: 50
+                  description:
+                    The entity is verified in an official register outside the EU, the EEA and Switzerland,
+                    and sells to readers there without a seller or representative established in those countries.
+                - score: 75
+                  description:
+                    The entity is verified in an official register outside the EU, the EEA and Switzerland,
+                    and sells to readers there through its own entity, an appointed distributor or a representative established
+                    in them (an independent reseller does not count).
+                - score: 100
+                  description:
+                    The entity is verified in an official register in the EU, the EEA or Switzerland, and the
+                    terms name it and the governing law.
+            - id: built-in-services-compliance
+              name: Compliance of built-in services
+              description:
+                Licence or registration of the providers behind built-in swaps, purchases and staking, from
+                official registers.
+              weight: 60
+              anchors:
+                - score: 0
+                  description:
+                    A provider of a built-in service is named in a public supervisory warning, or offers the
+                    service against a supervisory order.
+                - score: 25
+                  description: The providers of built-in services are not named in the app or the terms.
+                - score: 50
+                  description:
+                    The providers are named, but the licence or registration of at least one was searched for
+                    and not found in an official register.
+                - score: 75
+                  description:
+                    Every provider is named and licensed or registered in an official register, but at least
+                    one only outside the EU, for services offered to EU readers.
+                - score: 100
+                  description:
+                    The maker's software offers no built-in service that needs a licence, or every provider
+                    is named and licensed or registered for EU readers (the ESMA MiCA register or a national register).
+      - id: privacy
+        name: Privacy and data
+        description:
+          "How much the device and its companion software reveal about the user. Evidence: telemetry and
+          whether it is off by default or can be disabled, how addresses are handled (reuse, which servers learn them),
+          whether the user can connect to their own node, and which network connections the software makes, from documentation,
+          privacy policies and WhatTheChain's own traffic tests."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: telemetry
+              name: Telemetry
+              description: Data sent to the maker or third parties, its default, and opt-out.
+              weight: 40
+              anchors:
+                - score: 0
+                  description:
+                    The maker's software shares addresses, balances or personal data with third parties for
+                    analytics or advertising, or observed traffic contradicts the privacy policy.
+                - score: 25
+                  description:
+                    Telemetry is on by default and cannot be switched off, or the maker's app contains advertising
+                    or analytics libraries (as classified by Exodus Privacy; a crash reporter that sends only after consent
+                    is not one).
+                - score: 50
+                  description:
+                    Telemetry is on by default, includes device or usage identifiers, and can be switched off.
+                    A consent switch that is preset to on counts as on by default.
+                - score: 75
+                  description:
+                    Telemetry is on by default, limited to anonymised crash or usage data, and can be switched
+                    off.
+                - score: 100
+                  description:
+                    No telemetry, or telemetry is off until the user opts in, confirmed by a tracker report,
+                    the source code or a traffic test; or the device has no network interface and the maker publishes
+                    no software that connects to a network.
+            - id: address-handling
+              name: Address handling
+              description: Fresh addresses per receipt, and which servers learn the user's addresses and balances.
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    The maker links addresses or extended public keys to an account or an identity (e-mail,
+                    identity check).
+                - score: 25
+                  description:
+                    The software reuses one address per account by default, and a server of the maker or a
+                    third party learns all addresses.
+                - score: 50
+                  description:
+                    A fresh address per receipt, but the maker's or a third party's servers learn all addresses
+                    and the user cannot change that.
+                - score: 75
+                  description:
+                    A fresh address per receipt; the maker's servers learn the addresses by default, but the
+                    user can connect their own node or server instead.
+                - score: 100
+                  description:
+                    A fresh address per receipt, and the software works with the user's own node or server,
+                    or with a method that reveals no addresses (for example compact block filters), for every network
+                    family it supports, so no server of the maker learns them. The software rated is the maker's companion
+                    software; for a device without one, the coordinator the maker's setup guide names first.
+            - id: network-connections
+              name: Network connections
+              description: Connections the software makes, and support for the user's own node or Tor.
+              weight: 30
+              anchors:
+                - score: 0
+                  description: The maker's software connects to tracking or advertising endpoints that cannot be disabled.
+                - score: 25
+                  description:
+                    Connections to third parties that the documentation and the privacy policy do not name
+                    were found in the code or in a traffic test.
+                - score: 50
+                  description:
+                    The endpoints are named in the documentation or the privacy policy; the software offers
+                    no Tor or proxy setting.
+                - score: 75
+                  description:
+                    The endpoints are named in the documentation or the privacy policy, and the software can
+                    connect through Tor or a proxy.
+                - score: 100
+                  description:
+                    As for 75, and a WhatTheChain traffic test found no connection they do not name; or the
+                    device has no network interface and the maker publishes no software that connects to a network.
+      - id: usability
+        name: Usability and support
+        description:
+          "How reliably a newcomer can set up and use the device without costly mistakes. Evidence: WhatTheChain's
+          own setup test, how the device prevents and explains errors (address verification on the device screen,
+          clear signing), how the recovery flow is guided, and the quality and language coverage of documentation
+          and support."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 50
+          items:
+            - id: setup
+              name: Setup
+              description: Steps and time to a verified backup and a first receipt.
+              weight: 30
+              anchors:
+                - score: 0
+                  description: The WhatTheChain setup test could not reach a verified backup and a first receipt.
+                - score: 25
+                  description: The test reached them only with help beyond the maker's documentation (forums, support).
+                - score: 50
+                  description: The test reached them with the maker's documentation, or took more than 30 minutes.
+                - score: 75
+                  description:
+                    The test reached them without documentation within 30 minutes, with one step that needed
+                    a second attempt.
+                - score: 100
+                  description:
+                    The test reached a verified backup and a first receipt, verified on the device, without
+                    documentation and within 20 minutes. Rated only from a WhatTheChain test on the device or the maker's
+                    emulator that records the time, the use of documentation and the first receipt.
+            - id: error-tolerance
+              name: Error tolerance
+              description:
+                How the device and app prevent and explain mistakes, including verification of addresses
+                and amounts on the device screen.
+              weight: 35
+              anchors:
+                - score: 0
+                  description:
+                    The user cannot see the full address and amount before signing on any screen the product
+                    controls.
+                - score: 25
+                  description:
+                    The device has no screen; the maker's app shows the full address and amount on a confirmation
+                    screen before signing.
+                - score: 50
+                  description:
+                    The device screen shows address and amount, but blind signing is on by default for contract
+                    transactions, or the screen shows addresses only in part.
+                - score: 75
+                  description:
+                    The device screen shows the full address and amount; contract transactions on some networks
+                    need blind signing, which is off until the user enables it.
+                - score: 100
+                  description:
+                    The device screen shows the full address and amount, contract and token transactions on
+                    the supported networks are clear-signed (met by a device whose networks have none), and the device
+                    warns both before unusual fees and before change to an address outside the wallet.
+            - id: recovery-flow
+              name: Recovery flow
+              description: How clearly the product guides the user through writing and checking a backup.
+              weight: 20
+              anchors:
+                - score: 0
+                  description: Setup does not create a backup; the user has to find the step later.
+                - score: 25
+                  description: Setup creates a backup with written guidance but no check.
+                - score: 50
+                  description:
+                    The user can finish setup without checking the backup, by skipping the check or the backup
+                    step.
+                - score: 75
+                  description:
+                    Setup cannot be finished without a partial check (some words, or one of several backup
+                    cards).
+                - score: 100
+                  description:
+                    Setup cannot be finished without a check of the whole backup (every word, every share,
+                    or a dry-run restore), guided on the device, or for a device without a screen in the maker's app.
+            - id: documentation
+              name: Documentation and support
+              description: Quality, currency and language coverage of manuals and support channels.
+              weight: 15
+              anchors:
+                - score: 0
+                  description: No official documentation covers the current device.
+                - score: 25
+                  description:
+                    The documentation for the current device shows no update in the last 12 months, or support
+                    is only a community forum.
+                - score: 50
+                  description: Current documentation in English only; the maker offers a support channel.
+                - score: 75
+                  description:
+                    Current documentation and app interface in two of English, German and Spanish; ticket or
+                    e-mail support.
+                - score: 100
+                  description:
+                    Current documentation and app interface in English, German and Spanish; ticket or e-mail
+                    support. Current means an update date within 12 months, or content that covers the current firmware
+                    or app version.
+      - id: recovery
+        name: Recovery options
+        description:
+          'The ways to restore access after the loss, theft or failure of the device. Evidence: the supported
+          backup schemes (seed phrase, passphrase, Shamir or multi-share backups, social recovery), whether recovery
+          works without the maker, and whether it was tested by WhatTheChain.'
+        anchors:
+          - score: 0
+            description: No backup exists, or recovery depends on a service of the maker without an alternative.
+          - score: 25
+            description:
+              Recovery uses the maker's own scheme (backup cards, an encrypted cloud copy), with a documented
+              path that does not need the maker.
+          - score: 50
+            description:
+              A standard seed (BIP-39 or SLIP-39) without a passphrase option, or with non-standard derivation
+              that keeps recovery without the maker to some networks.
+          - score: 75
+            description:
+              A standard seed with a passphrase option, and recovery without the maker documented in third-party
+              wallets (their documentation or walletsrecovery.org).
+          - score: 100
+            description:
+              As for 75, and a multi-share backup in a published standard with an implementation by another
+              maker (SLIP-39 or BIP-93 codex32); formats specific to the maker do not count.
+      - id: compatibility
+        name: Compatibility
+        description:
+          "The assets, networks and software the device works with. Evidence: the supported blockchains,
+          networks and token standards, and the independent wallet software and operating systems the device works
+          with, from the maker's documentation and WhatTheChain's tests."
+        anchors:
+          - score: 0
+            description: The device works only with the maker's software on one operating system.
+          - score: 25
+            description: The device works only with the maker's software, on several operating systems.
+          - score: 50
+            description: The device works with one or two independent wallet programs confirmed for this model.
+          - score: 75
+            description:
+              The device works with at least three independent wallet programs confirmed for this model.
+              A device that supports one network family by design (for example Bitcoin only) reaches at most this anchor.
+          - score: 100
+            description:
+              As for 75, and the device works, with any software, on Windows, macOS, Linux, Android and iOS,
+              and with Bitcoin, Ethereum-compatible networks and at least one further network family.
+    default_weights:
+      security: 25
+      control: 20
+      cost: 10
+      regulatory: 10
+      privacy: 15
+      usability: 10
+      recovery: 5
+      compatibility: 5
+  mobile-wallets:
+    criteria:
+      - id: security
+        name: Security
+        description:
+          "How well the app protects keys and funds on a general-purpose phone. Evidence: use of the phone's
+          hardware-backed key storage, whether the app is open source and reproducibly built, published independent
+          audits, the documented incident and vulnerability history with the provider's response, and multisig support."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: secure-element
+              name: Secure element
+              description:
+                Use of the phone's secure enclave or hardware-backed keystore, and app-level protection (PIN,
+                biometrics, encryption at rest).
+              weight: 20
+              anchors:
+                - score: 0
+                  description:
+                    "Rated for what the phone holds: the keys or seed, or, where the default wallet keeps its
+                    keys in the provider's service (MPC, a key-management service), the share or key on the phone that
+                    authorises signing. Fault: keys or the seed are stored unprotected, or a published finding shows they
+                    can be read from a locked phone, or the app's protection bypassed, without the app passcode, and it
+                    is not fixed."
+                - score: 25
+                  description:
+                    The provider states that keys are encrypted on the phone, or makes no statement about how
+                    keys are stored, and neither its documentation nor the source code or an audit shows the key that
+                    protects them kept in the phone's hardware-backed storage (Android Keystore, iOS Keychain or Secure
+                    Enclave).
+                - score: 50
+                  description:
+                    The source code of the current version (a tag or commit matching a store version released
+                    within the 6 months before), an audit or detailed provider documentation shows the keys, or the key
+                    that encrypts them, kept in the phone's hardware-backed storage, but not limited to this device or not
+                    bound to the user's passcode or biometrics.
+                - score: 75
+                  description:
+                    As for 50, and the protecting key is limited to this device (iOS ThisDeviceOnly, a non-exportable
+                    Android Keystore key) and bound to the user's passcode or biometrics for signing or showing the seed;
+                    the app lock is on by default.
+                - score: 100
+                  description:
+                    As for 75, and a published independent test of the app (an audit or a physical-access test)
+                    within the 24 months before the assessment found no unfixed way to extract keys or bypass the app lock.
+            - id: open-source
+              name: Open source
+              description: App source code that is public and whose builds can be reproduced from it.
+              weight: 25
+              anchors:
+                - score: 0
+                  description:
+                    No source code of the app is public. Public contracts, token code or a provider's other products
+                    do not count.
+                - score: 25
+                  description:
+                    'Only parts are public: key-management libraries or SDKs, an older version, or a repository
+                    that does not build the app in the stores. Where the two platforms differ, the platform with less public
+                    source decides (for example a private key SDK on Android).'
+                - score: 50
+                  description:
+                    The source of the current app is public (under an open-source or a source-available licence,
+                    with a tag or commit matching a store version released within the 6 months before; a commit whose version
+                    string equals the store version counts), but the released app cannot be reproduced from it.
+                - score: 75
+                  description:
+                    As for 50, and a reproducible build of the app is documented by the provider, but not confirmed
+                    for the current version, or confirmed for only one of the two platforms.
+                - score: 100
+                  description:
+                    As for 50, and the current released app was reproduced from source by WhatTheChain or an
+                    independent party with a published method (for example a WalletScrutiny "reproducible" verdict for the
+                    store version).
+            - id: audits
+              name: Audits
+              description: Independent security audits, their scope, date and published findings.
+              weight: 20
+              anchors:
+                - score: 0
+                  description:
+                    No security audit of the app was found. Audits of token or smart contracts, of a protocol,
+                    or of the provider's other products do not count, and neither do checklist ratings without findings
+                    or certifications of the company (ISO 27001, SOC 2), which are named in the rationale.
+                - score: 25
+                  description:
+                    The provider states that an audit of the app took place, but no report or summary with findings
+                    is public, whether or not the auditor is named.
+                - score: 50
+                  description:
+                    An independent audit is public only as a summary without findings, or covers a single component
+                    (a key-management library, an SDK, the backend), or is a report on the app with findings that does not
+                    state their fix status, or is a report older than 60 months; or an independent security test of the
+                    app with a published method and per-version results exists, but no audit report.
+                - score: 75
+                  description:
+                    A report on the app by a named auditor (on the auditor's site, or the auditor's own document
+                    on the provider's site) with findings and their fix status, older than 24 months and at most 60 months
+                    at the assessment date or for an earlier major version of the app.
+                - score: 100
+                  description:
+                    A report by a named auditor, published as for 75, on the current major version of the app
+                    with findings and their fix status, within the 24 months before the assessment date.
+            - id: track-record
+              name: Track record
+              description:
+                Known incidents and vulnerabilities, their severity, and how quickly and openly the provider
+                fixed and disclosed them.
+              weight: 25
+              anchors:
+                - score: 0
+                  description: A critical vulnerability in the current app is unfixed and has no published mitigation.
+                - score: 25
+                  description:
+                    Within the last 36 months a flaw in the app, its update channel, the provider's backend the
+                    app depends on or a service built into it caused documented loss of user funds, or a known vulnerability
+                    in the current app is unfixed but has a published mitigation, or the provider withheld a disclosure
+                    or disputed one that the CVE record or an independent party later confirmed. Incidents of the provider's
+                    other products (a browser extension, an exchange) are named in the rationale, not scored here.
+                - score: 50
+                  description:
+                    Within the last 36 months a critical or high vulnerability took more than 90 days from disclosure
+                    to fix, or a customer-data incident at the provider or a processor acting for it exposed users' personal
+                    data or keys (for example keys written to logs).
+                - score: 75
+                  description:
+                    "Within the last 36 months every critical or high vulnerability was fixed within 90 days
+                    with a public advisory, and no customer-data incident occurred at the provider or a processor acting
+                    for it. Needs a positive source: the provider's security advisories, a bug-bounty programme that accepts
+                    reports (a paused programme does not count), or published independent research on the app; without one
+                    the sub-criterion is not rated. Findings a source lists without severity or fix status are named in
+                    the rationale and decide no anchor."
+                - score: 100
+                  description:
+                    "As for 75, and a public bug-bounty programme that accepts reports names the mobile app in
+                    its scope, and a handled report is on record: a published advisory or disclosed report on the app, or
+                    independent research on the app within the 36 months before that found no unfixed critical or high flaw;
+                    and no incident at the 25 or 50 level within the last 60 months. Severity is the CVSS v3 rating (7.0
+                    or more is high) or the provider's rating; without either, a flaw that allows theft or signing without
+                    the user counts as critical."
+            - id: multisig-support
+              name: Multisig support
+              description: Whether the app can create or take part in multisig setups.
+              weight: 10
+              anchors:
+                - score: 0
+                  description:
+                    The app cannot take part in a multisig setup. Key sharing with the provider (MPC) and smart
+                    accounts in which any one owner can act alone are not multisig. Multisig offered only in a separate
+                    paid tier or product of the provider is 25, not 0.
+                - score: 25
+                  description:
+                    Multisig works only with the provider's own apps or service (shared wallets coordinated
+                    through the provider's server, a separate paid product or tier).
+                - score: 50
+                  description:
+                    The app creates or joins a multisig account on at least one network it supports (the network's
+                    native multisig, or a multisig contract) whose other signers can use another provider's wallet.
+                - score: 75
+                  description:
+                    "As for 50, and the setup can be exported and imported in a standard documented with at least
+                    two independent coordinators or wallets: for Bitcoin output descriptors and PSBT; for other networks
+                    the network's native multisig format or a multisig contract other wallets can join. An app with several
+                    network families is rated on its main one."
+                - score: 100
+                  description:
+                    As for 75, and the app shows the multisig receive and change addresses for checking and verifies
+                    that change returns to the multisig wallet.
+      - id: control
+        name: Control and sovereignty
+        description:
+          'The degree to which the user, rather than the provider or an authority, holds ultimate power over
+          the assets. Evidence: whether the app is non-custodial (the user holds the keys) or custodial (the provider
+          holds them and the user holds a claim), whether keys can be exported in open standards, and whether the provider
+          can freeze, block or delay withdrawals.'
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: key-control
+              name: Key control
+              description: 'Who holds the keys: the user alone, the user and the provider, or the provider.'
+              weight: 40
+              anchors:
+                - score: 0
+                  description:
+                    The provider, or a custodian or a provider-operated enclave acting for it, holds all the
+                    keys or shares, or can sign or move funds without the user (custody).
+                - score: 25
+                  description:
+                    The default setup gives the provider or a partner a key share or key material (encrypted
+                    or not), or the user cannot sign without the provider's share (two-party MPC), or the keys sit in a
+                    key-management service the provider operates that signs only after the user authenticates and from which
+                    the user can export the seed or keys; the provider's policy, not the cryptography, keeps it from signing
+                    alone. A balance on a partner network that co-signs by default (for example a Lightning or statechain
+                    operator) counts as a partner key share when the app adds it to the default wallet.
+                - score: 50
+                  description:
+                    Keys are generated and held on the phone by default, but an optional service of the provider
+                    or a partner can receive key material or shares of that wallet (encrypted or not), for example a quick-login
+                    key part or a server backup. A different wallet type the app also offers (a social-login wallet) is
+                    named in the rationale, not scored here.
+                - score: 75
+                  description:
+                    Keys are generated on the phone and held on it; no service of the provider or a partner receives
+                    key material. An optional backup that the user encrypts with a password or a passkey of their own into
+                    their own cloud account counts as the user's own storage. A transfer the user starts to another device
+                    of their own, end-to-end encrypted, is allowed.
+                - score: 100
+                  description:
+                    As for 75, and the user can add entropy of their own to the seed the app generates, or verify
+                    it (for example dice rolls). Importing a seed generated elsewhere does not count.
+            - id: exportability
+              name: Exportability
+              description: Backups and keys in open standards that restore in wallets from other providers.
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    No way to export keys or a backup; funds leave only by sending them (custodial accounts,
+                    MPC wallets without export).
+                - score: 25
+                  description:
+                    The backup is the provider's own format, or only per-network private keys can be exported;
+                    a published tool or method converts it to a standard format.
+                - score: 50
+                  description:
+                    The backup is a standard seed (BIP-39 or SLIP-39, or the network's own standard mnemonic
+                    for an app that supports one network), or the app exports a standard seed in-app for every wallet of
+                    the default configuration although its own backup uses another format, but standard derivation paths
+                    are not documented or not used for every network, or a restore elsewhere is not documented.
+                - score: 75
+                  description:
+                    The backup is a standard seed with standard derivation paths, documented for the networks
+                    the app supports; restore of the default wallet's main network family in one other provider's wallet
+                    is documented (a walletsrecovery.org entry marking external recovery as documented counts as one).
+                - score: 100
+                  description:
+                    As for 75, and restore is documented in wallets of at least two other providers, each named,
+                    which together cover every network family of the default wallet.
+            - id: provider-dependence
+              name: Provider dependence
+              description:
+                Functions that stop working without the provider's servers or account, and the provider's documented
+                ability to freeze or block funds.
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    An account with the provider (including a Google, Apple or e-mail login through which the
+                    provider identifies the user) is required and its terms allow it to freeze, block or confiscate the
+                    user's balance, or receiving and sending stop if the provider's servers or company cease, without a
+                    documented alternative.
+                - score: 25
+                  description:
+                    Sending needs the provider's server or account (an MPC co-signer, a login, a phone-number
+                    binding), but the provider cannot move funds; or an account with the provider is required. A partner's
+                    servers that the default wallet depends on (a Lightning or statechain operator) count as the provider's.
+                - score: 50
+                  description:
+                    No account is needed and the seed restores in other wallets, but for at least one network
+                    family the app supports, balances and broadcasting use the provider's servers or default nodes and the
+                    app offers no setting to change them.
+                - score: 75
+                  description:
+                    No account is needed; the user can set their own node, server or RPC endpoint for every network
+                    family the app supports; the provider's servers are needed only for optional features (swaps, prices,
+                    notifications).
+                - score: 100
+                  description:
+                    As for 75, and the app is available outside Google Play and the App Store as a signed package
+                    whose signature the provider publishes (a verifiable APK or F-Droid), so it does not depend on the two
+                    stores.
+      - id: cost
+        name: Cost
+        description:
+          'What using the app costs the user. Evidence: subscription or premium prices, fees and spreads
+          on swaps and purchases inside the app, and network fee handling (whether the user can set the fee), as published
+          by the provider or measured by WhatTheChain.'
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: subscription-price
+              name: Subscription price
+              description: Recurring or one-off prices for the app and its features.
+              weight: 40
+              anchors:
+                - score: 0
+                  description: Receiving, sending or creating a backup needs a payment or a subscription.
+                - score: 25
+                  description:
+                    The core functions are free, but holding funds costs a recurring fee (an account maintenance
+                    or inactivity fee).
+                - score: 50
+                  description:
+                    The core functions are free, but security or privacy functions that are part of the core
+                    of comparable wallets are only in a paid tier (for example a fresh address for each receipt, transaction
+                    approval limits).
+                - score: 75
+                  description:
+                    The core functions are free; a one-off in-app purchase is offered to start using a network
+                    (account activation, gas packs) while a free path exists.
+                - score: 100
+                  description:
+                    The core functions are free and no security or privacy function is in a paid tier. Paid features
+                    unrelated to holding, sending and protecting funds do not count.
+            - id: in-app-fees
+              name: In-app swap fees
+              description: Fees and spreads on swaps and purchases inside the app.
+              weight: 60
+              anchors:
+                - score: 0
+                  description: Fees or spreads are not shown before the user confirms a swap or purchase.
+                - score: 25
+                  description:
+                    The provider's own fee or spread on any swap, purchase or sale in the app is above 2 %, or
+                    its share was searched for (in the provider's fee pages, terms and help centre, and the partner's or
+                    aggregator's fee pages) and not found, and no quote showing it was read.
+                - score: 50
+                  description:
+                    The provider's published fee or spread is above 1 % and at most 2 %, or the provider's share
+                    is shown in each quote (as recorded from a quote or a provider statement) and not in a published schedule.
+                - score: 75
+                  description:
+                    The provider's published fee or spread is at most 1 % on every swap, purchase and sale in
+                    the app and is shown before confirmation.
+                - score: 100
+                  description:
+                    The app offers no swap, purchase or sale, or the provider adds no fee of its own and the
+                    partners' fees are shown before confirmation. Counted are the swaps, purchases and sales of crypto-assets
+                    the app offers to a reader in the reference jurisdiction, including a provider fee included in a quoted
+                    rate; derivatives and other financial products are named, not scored. The lowest band of any counted
+                    service decides. A fee meant to deter trading in flagged assets (for example assets marked as scams)
+                    is named in the rationale, not banded. For purchases through a third-party on-ramp or aggregator,
+                    a provider statement that it adds no fee, or a partner page stating the integrator's share, decides;
+                    where the partner shows only its own fee and neither states the provider's share, the search above
+                    applies.
+      - id: regulatory
+        name: Regulatory status
+        description:
+          "The legal setting of the provider and of the services built into the app. Evidence: the provider's
+          jurisdiction and legal entity, whether a custodial provider holds the licence or registration it needs (for
+          the EU, an entry in the ESMA MiCA register), and the licence status of the providers behind built-in swaps,
+          purchases and staking."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: provider-jurisdiction
+              name: Provider jurisdiction
+              description: Where the provider is established and which law governs the app.
+              weight: 40
+              anchors:
+                - score: 0
+                  description:
+                    No legal entity behind the app can be identified. The terms that govern the app (app terms
+                    or EULA) decide; website terms count only where they state that they cover the app.
+                - score: 25
+                  description:
+                    A legal entity is named but was searched for and not found in an official register (a company
+                    register or a securities regulator's filings), or the terms do not name the governing law. If the register
+                    was not checked, the sub-criterion is not rated.
+                - score: 50
+                  description:
+                    The entity is verified in an official register outside the EU, the EEA and Switzerland, and
+                    offers the app to readers there without an entity or a representative established in those countries.
+                - score: 75
+                  description:
+                    The entity is verified in an official register outside the EU, the EEA and Switzerland, and
+                    has an entity or a representative established in them that its terms or privacy policy name (for example
+                    a GDPR Art. 27 representative or an EU contracting entity).
+                - score: 100
+                  description:
+                    The entity that contracts with the reader is verified in an official register in the EU,
+                    the EEA or Switzerland, and the terms name it and the governing law.
+            - id: built-in-services-compliance
+              name: Compliance of built-in services
+              description:
+                Licence or registration of the provider and of the providers behind built-in services, from
+                official registers.
+              weight: 60
+              anchors:
+                - score: 0
+                  description:
+                    The provider, or a provider of a built-in service, is named in a public warning by a supervisor
+                    of the EU or the EEA (for EU readers), or offers the service against a supervisory order. The warning
+                    search needs IOSCO I-SCAN read; the warning list of the provider's home supervisor and the national
+                    list of the reference jurisdiction count when read, and when not read cap confidence at low (rule 9)
+                    rather than leave the sub-criterion unrated. Warnings by supervisors elsewhere (for example the FCA)
+                    are named in the rationale, not scored.
+                - score: 25
+                  description:
+                    The providers of built-in services are not named in the app or the terms. A partner whose
+                    own terms exclude readers in the reference jurisdiction is not counted as offered.
+                - score: 50
+                  description:
+                    The providers are named, but the licence or registration of at least one was searched for
+                    and not found in any official register (for EU readers the ESMA MiCA register, and the registers of
+                    the provider's home state and of the country where it is established).
+                - score: 75
+                  description:
+                    Every provider is named and licensed or registered in an official register for the crypto-asset
+                    service it offers (a licence for another activity, such as lending or money lending, does not count),
+                    but at least one only outside the EU, for services offered to EU readers.
+                - score: 100
+                  description:
+                    The app offers no built-in service that needs a licence, or every provider is named and licensed
+                    or registered for EU readers (the ESMA MiCA register or a national register). For a custodial app, the
+                    provider itself must hold the authorisation for custody for EU readers.
+      - id: privacy
+        name: Privacy and data
+        description:
+          "How much the app reveals about the user. Evidence: identity checks required to use the app, telemetry
+          and analytics and whether they can be disabled, how addresses are handled (reuse, which servers learn them),
+          whether the user can connect to their own node, and which network connections the app makes, from documentation,
+          privacy policies and WhatTheChain's own traffic tests."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: telemetry
+              name: Telemetry
+              description: Data sent to the provider or third parties, its default, and opt-out.
+              weight: 40
+              anchors:
+                - score: 0
+                  description:
+                    The app shares addresses, balances or personal data with third parties for advertising, or
+                    shares addresses or balances for analytics, as the privacy policy or the store data declarations ('shared')
+                    state, or contains a library that Exodus Privacy classifies as advertising, or observed traffic contradicts
+                    the privacy policy. An analytics library alone, or a declared sharing of usage data for analytics, is
+                    25.
+                - score: 25
+                  description:
+                    Telemetry is on by default and cannot be switched off, or the app contains analytics libraries
+                    (as classified by Exodus Privacy) that the source code does not show off until consent, or the store
+                    data declarations contradict a tracker report or the privacy policy. A library or crash reporter that
+                    the source code shows sending nothing before the user opts in is rated under 100.
+                - score: 50
+                  description:
+                    Telemetry is on by default, includes device or usage identifiers, and can be switched off.
+                    A consent switch that is preset to on counts as on by default.
+                - score: 75
+                  description:
+                    Telemetry is on by default, limited to anonymised crash or usage data, and can be switched
+                    off.
+                - score: 100
+                  description:
+                    No telemetry, or telemetry is off until the user opts in, confirmed by a tracker report,
+                    the source code or a traffic test.
+            - id: address-handling
+              name: Address handling
+              description: Fresh addresses per receipt, and which servers learn the user's addresses and balances.
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    The provider links addresses or extended public keys to an account or an identity (e-mail,
+                    phone number, messenger account, user name, identity check) by default.
+                - score: 25
+                  description:
+                    The app reuses one address per account on a UTXO network (Bitcoin and its forks) by default,
+                    and a server of the provider or a third party learns all addresses.
+                - score: 50
+                  description:
+                    A fresh address for each receipt on UTXO networks (account-based networks have one address
+                    per account by design), but the provider's or a third party's servers learn all addresses and the user
+                    cannot change that.
+                - score: 75
+                  description:
+                    As for 50, but the user can connect their own node, server or RPC endpoint instead of the
+                    provider's.
+                - score: 100
+                  description:
+                    As for 50, and the app works with the user's own node or server, or with a method that reveals
+                    no addresses (for example compact block filters), for every network family it supports, so no server
+                    of the provider learns them.
+            - id: network-connections
+              name: Network connections
+              description: Connections the app makes, and support for the user's own node or Tor.
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    The app connects to tracking or advertising endpoints (an advertising, attribution or third-party
+                    analytics service, for example AppsFlyer, Adjust, Amplitude, Mixpanel, Segment, Firebase Analytics or
+                    a hosted PostHog) that cannot be disabled, as a traffic test or the code shows, or the privacy policy
+                    names advertising or tracking partners the app sends data to and a recorded search found no opt-out.
+                - score: 25
+                  description:
+                    Connections to third parties that the documentation and the privacy policy do not name
+                    were found in the code or in a traffic test. A privacy policy that names no third parties at all is
+                    capped at 25, as if a connection to one third party it does not name had been found.
+                - score: 50
+                  description:
+                    The endpoints are named in the documentation or the privacy policy; the app offers no Tor
+                    or proxy setting.
+                - score: 75
+                  description:
+                    The endpoints are named in the documentation or the privacy policy, and the app can connect
+                    through Tor or a proxy.
+                - score: 100
+                  description: As for 75, and a WhatTheChain traffic test found no connection they do not name.
+      - id: usability
+        name: Usability and support
+        description:
+          "How reliably a newcomer can set up and use the app without costly mistakes. Evidence: WhatTheChain's
+          own setup test, how the app prevents and explains errors (address checks, fee warnings), how the backup and
+          recovery flow is guided, and the quality and language coverage of documentation and support."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 50
+          items:
+            - id: setup
+              name: Setup
+              description: Steps and time to a verified backup and a first receipt.
+              weight: 30
+              anchors:
+                - score: 0
+                  description: The WhatTheChain setup test could not reach a verified backup and a first receipt.
+                - score: 25
+                  description: The test reached them only with help beyond the provider's documentation (forums, support).
+                - score: 50
+                  description: The test reached them with the provider's documentation, or took more than 15 minutes.
+                - score: 75
+                  description:
+                    The test reached them without documentation within 15 minutes, with one step that needed
+                    a second attempt.
+                - score: 100
+                  description:
+                    The test reached a verified backup and a first receipt without documentation and within 10
+                    minutes. Rated only from a WhatTheChain test of the app (on a phone or an emulator) that records the
+                    time, the use of documentation and the first receipt.
+            - id: error-tolerance
+              name: Error tolerance
+              description: How the app prevents and explains mistakes before funds move.
+              weight: 35
+              anchors:
+                - score: 0
+                  description: The app does not show the full address and amount before the user confirms a send.
+                - score: 25
+                  description:
+                    The app shows the full address and amount, but shows contract and token signing requests
+                    as raw data, without decoding or simulation.
+                - score: 50
+                  description:
+                    The app shows the full address and amount, but gives no warning before known-malicious addresses
+                    or dApps, as an independent test or the provider's documentation shows.
+                - score: 75
+                  description:
+                    The app shows the full address and amount, decodes or simulates contract requests on the
+                    Ethereum-compatible networks it supports (or, without them, on its main network), and warns before known-malicious
+                    addresses and dApps and before sending to a network the address does not belong to.
+                - score: 100
+                  description:
+                    As for 75, and a published independent test of the current major version confirmed the decoding
+                    and the warnings.
+            - id: recovery-flow
+              name: Recovery flow
+              description: How clearly the app guides the user through creating and checking a backup.
+              weight: 20
+              anchors:
+                - score: 0
+                  description:
+                    Setup offers no backup step and the wallet can be funded without a backup; the user has to
+                    find the step later. A reminder after setup does not count as a backup step.
+                - score: 25
+                  description: Setup creates a backup with written guidance but no check.
+                - score: 50
+                  description:
+                    Setup offers the backup step, but the user can finish setup or fund the wallet without
+                    checking the backup, by skipping or postponing the check or the backup step; or a check of the backup
+                    in setup is documented, but whether it can be skipped is not.
+                - score: 75
+                  description:
+                    The wallet cannot be funded before a partial check of the backup (some words), or before
+                    the app has written the provider's own backup (a cloud recovery file) and confirmed it. A backup that
+                    the user cannot read (a key share, for example one tied to a login) and that the provider's scheme
+                    creates with the wallet without a user step counts as written and confirmed; a copy of the seed, encrypted
+                    or not, that the app writes to a cloud or a server by default does not.
+                - score: 100
+                  description:
+                    The wallet cannot be funded before a check of the whole backup (every word, or a dry-run
+                    restore), guided in the app. Where the source code of the current version and the help centre disagree,
+                    the code decides.
+            - id: documentation
+              name: Documentation and support
+              description: Quality, currency and language coverage of help pages and support channels.
+              weight: 15
+              anchors:
+                - score: 0
+                  description: No official documentation covers the current app.
+                - score: 25
+                  description:
+                    The documentation for the current app shows no update in the last 12 months, or support is
+                    only a community channel.
+                - score: 50
+                  description: Current documentation in English only; the provider offers a support channel.
+                - score: 75
+                  description:
+                    Current documentation, and the app interface, each in at least two of English, German and
+                    Spanish; ticket, e-mail or chat support.
+                - score: 100
+                  description:
+                    Current documentation and app interface in English, German and Spanish, with the main help
+                    articles (setup, backup, recovery, fees) in all three; ticket, e-mail or chat support. Current means
+                    an update date within 12 months, or content that covers the current app version.
+      - id: recovery
+        name: Recovery options
+        description:
+          'The ways to restore access after the loss, theft or failure of the phone, or the loss of an account.
+          Evidence: the supported backup schemes (seed phrase, passphrase, encrypted cloud backup, social recovery,
+          provider-assisted account recovery), whether recovery works without the provider, and whether it was tested
+          by WhatTheChain.'
+        anchors:
+          - score: 0
+            description:
+              No backup exists, or recovery depends on the provider without an alternative (custodial account
+              recovery).
+          - score: 25
+            description:
+              Recovery uses the provider's own scheme (key shares, a provider-encrypted backup, an account
+              plus a cloud file), with a documented path that does not need the provider.
+          - score: 50
+            description:
+              A standard seed (BIP-39 or SLIP-39, or the network's own standard mnemonic) without a passphrase
+              option, or with derivation that keeps recovery without the provider to some networks.
+          - score: 75
+            description:
+              A standard seed with a passphrase option, and recovery without the provider documented in third-party
+              wallets (their documentation or walletsrecovery.org).
+          - score: 100
+            description:
+              As for 75, and a multi-share backup in a published standard with an implementation by another
+              provider (SLIP-39 or BIP-93 codex32); formats specific to the provider do not count.
+      - id: compatibility
+        name: Compatibility
+        description:
+          "The assets, networks and devices the app works with. Evidence: the supported blockchains, networks
+          and token standards, the supported phone operating systems and versions, and whether the app works with hardware
+          wallets, from the provider's documentation and WhatTheChain's tests."
+        anchors:
+          - score: 0
+            description: The app works with one network and on one phone operating system.
+          - score: 25
+            description: The app works with one network family (or only the provider's own network), on Android and iOS.
+          - score: 50
+            description:
+              The app works with two network families (Bitcoin, Ethereum-compatible networks, others), on
+              Android and iOS. Two smaller families (neither Bitcoin nor Ethereum-compatible) count as one.
+          - score: 75
+            description:
+              The app works with Bitcoin, Ethereum-compatible networks and at least one further network family
+              (one family is enough; two smaller families count as one), on Android and iOS.
+          - score: 100
+            description:
+              As for 75, and the app signs with at least one hardware wallet of another provider named in its
+              documentation (the provider's own cards or devices are named in the rationale) and connects to decentralised
+              applications through WalletConnect or the Solana Mobile Wallet Adapter (open standards; a provider's own
+              SDK does not count).
+    default_weights:
+      security: 25
+      control: 20
+      cost: 10
+      regulatory: 10
+      privacy: 15
+      usability: 10
+      recovery: 5
+      compatibility: 5
+  exchanges:
+    criteria:
+      - id: security
+        name: Security
+        description:
+          "How well the platform protects the assets it holds for its customers. Evidence: the custody
+          model (which share is held in cold storage, with whom, and whether customer assets are segregated from the
+          company's own), published proof of reserves and whether it covers liabilities as well as assets, the documented
+          incident history (hacks, losses, outages) with the platform's response, and protection mechanisms such
+          as two-factor authentication, withdrawal address allowlists and insurance or compensation funds with their
+          published terms."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: custody-model
+              name: Custody model
+              description:
+                "How customer assets are held: cold and hot storage shares, the custodian, and segregation
+                from the company's own assets."
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    Customer crypto-assets become the platform's property (title transfer), or the platform
+                    may lend, pledge or rehypothecate them without the customer's consent to a named product, or the terms
+                    give the customer no ownership claim to the assets held.
+                - score: 25
+                  description:
+                    The customer keeps ownership, but the terms pool customer assets with the platform's own
+                    assets, or state no segregation after a recorded search, or are silent on ownership after a recorded
+                    search, or do not name the entity that holds the assets; or staking or lending is switched on by default
+                    with an opt-out while the assets stay the customer's.
+                - score: 50
+                  description:
+                    The terms state customer ownership, segregation from the platform's own assets (omnibus
+                    wallets and internal ledgers count) and no use of the assets without the customer's consent, but the
+                    holding entity has no supervisory authorisation for custody in the rated jurisdiction.
+                - score: 75
+                  description:
+                    As for 50, and the assets are held by an entity authorised or chartered for custody in
+                    the rated jurisdiction (a MiCA CASP authorised for custody and administration, a bank, a trust company
+                    or qualified custodian under state or federal charter, or the national equivalent), whether the platform
+                    itself or a named custodian.
+                - score: 100
+                  description:
+                    As for 75, and a share of customer assets in cold storage is published as a number, confirmed
+                    by a source the platform does not control (audited financial statements, a supervisory filing or an
+                    attestation), and insolvency remoteness of customer assets is stated in the terms or follows from
+                    the law named there.
+            - id: proof-of-reserves
+              name: Proof of reserves
+              description: Published attestations of reserves, how often, by whom, and whether liabilities are included.
+              weight: 25
+              anchors:
+                - score: 0
+                  description:
+                    No proof of reserves, attestation or reserve disclosure is published after a recorded search,
+                    or the platform states that it does not publish one.
+                - score: 25
+                  description:
+                    Only reserve claims or asset-side disclosures without customer liabilities (a statement
+                    or aim of 1:1 reserves without figures, a list of wallet addresses, balances tracked by a third party
+                    such as DefiLlama), or audited financial statements that report customer crypto-assets, or a proof
+                    including liabilities whose latest snapshot is older than 12 months at the assessment date.
+                - score: 50
+                  description:
+                    A proof that includes customer liabilities (a Merkle-tree or zero-knowledge proof that
+                    customers can check their balance against) with a snapshot within 12 months, run by the platform without
+                    a named independent attestor, or with an attestor whose report or summary is not published.
+                - score: 75
+                  description:
+                    A proof that includes customer liabilities, with a named independent auditor or attestor
+                    whose report is published (a summary published on the attestor's own site counts), and a snapshot
+                    within 6 months before the assessment date.
+                - score: 100
+                  description:
+                    As for 75, published at least quarterly, with the latest snapshot within 100 days before
+                    the assessment date, and covering assets that represent at least 90 % of customer balances by value
+                    or every asset the platform lists for withdrawal.
+            - id: incidents
+              name: Incidents
+              description:
+                Known hacks, losses and outages, their size, and how quickly and openly the platform disclosed
+                them and compensated customers.
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    Within the last 60 months the platform or its group lost customer assets without making
+                    customers whole, or entered insolvency, administration or a court restructuring, or suspended withdrawals
+                    platform-wide for more than 30 days.
+                - score: 25
+                  description:
+                    Within the last 36 months a theft or loss of platform-held assets occurred and customers
+                    were made whole, but withdrawals were suspended platform-wide for more than 7 days or the platform
+                    disclosed the event more than 7 days after it; or a customer-data incident exposed identity documents
+                    or account data of customers.
+                - score: 50
+                  description:
+                    Within the last 36 months a theft or loss of platform-held assets occurred, customers were
+                    made whole, the platform disclosed it within 7 days and withdrawals were restored within 7 days; or
+                    a customer-data incident exposed contact data only; or within 37 to 60 months a loss occurred and
+                    customers were made whole, or a customer-data incident of any kind occurred.
+                - score: 75
+                  description:
+                    "No theft or loss of customer or platform-held assets and no customer-data incident within
+                    the last 36 months, and any incident 37 to 60 months ago was compensated in full. Needs a positive
+                    source: a dated search of named incident sources (DefiLlama, SlowMist, rekt.news or equivalent) for
+                    asset losses and a dated search of the platform's own disclosures and news coverage for customer-data
+                    incidents; without both the sub-criterion is not rated. A status page is not required for 75, and
+                    a status page that was only partly read does not lower the score. Incidents older than 60 months do
+                    not count."
+                - score: 100
+                  description:
+                    As for 75 for the last 60 months, and a public status page or incident log of the platform
+                    whose history of at least the last 12 months was read in full shows no platform-wide withdrawal suspension
+                    of more than 24 hours.
+            - id: protection-mechanisms
+              name: Protection mechanisms
+              description:
+                Account protection (two-factor authentication, address allowlists, withdrawal delays on change)
+                and compensation funds or insurance with their published terms.
+              weight: 15
+              anchors:
+                - score: 0
+                  description: No second factor is available for withdrawals.
+                - score: 25
+                  description:
+                    A second factor is available for withdrawals but only by SMS or e-mail code, or it is optional
+                    and off by default and no other withdrawal protection (address allowlist, delay) is documented.
+                - score: 50
+                  description:
+                    An authenticator app, passkey or device-bound approval is available for withdrawals and
+                    an address allowlist or a delay on new withdrawal addresses can be switched on; or such a factor (authenticator,
+                    passkey, or a PIN or biometric confirmation on a device bound to the account) is required by default
+                    for withdrawals.
+                - score: 75
+                  description:
+                    A second factor other than SMS or e-mail is required for withdrawals by default, and either
+                    withdrawals go only to allowlisted or address-book addresses or a delay of at least 24 hours applies
+                    after security changes or to new addresses.
+                - score: 100
+                  description:
+                    As for 75, a phishing-resistant factor (passkey or FIDO security key) is offered, and an
+                    insurance policy or compensation fund for customer assets held by the platform is published with the
+                    insurer or the fund size and terms that cover losses from a breach of the platform (not only liquidation
+                    shortfalls).
+      - id: control
+        name: Control and sovereignty
+        description:
+          "How far customers can move their assets out of the platform to their own keys, and under which
+          conditions. Evidence: whether on-chain withdrawal to an external address is supported for the assets offered
+          (and not only an internal balance), withdrawal limits, typical and maximum waiting times, and the published
+          policy on freezing or blocking accounts and withdrawals, from the terms of service, help pages and WhatTheChain's
+          own withdrawal test."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: on-chain-withdrawal
+              name: On-chain withdrawal
+              description:
+                Withdrawal to an external address for each asset offered, and the networks supported for
+                it.
+              weight: 35
+              anchors:
+                - score: 0
+                  description:
+                    Customers cannot withdraw crypto-assets on-chain to an external address (the platform states
+                    it, or only internal transfers and sales back to fiat exist).
+                - score: 25
+                  description:
+                    On-chain withdrawal to an external address exists, but for fewer than 10 of the run's 20-asset
+                    list, or only to addresses in the customer's own name at another regulated provider, or an asset can
+                    leave only by conversion into another asset.
+                - score: 50
+                  description: At least 10 assets of the 20-asset list can be withdrawn on-chain to an external address.
+                - score: 75
+                  description:
+                    At least 14 assets of the 20-asset list can be withdrawn on-chain to an external address,
+                    on at least one network each.
+                - score: 100
+                  description:
+                    At least 18 assets of the 20-asset list can be withdrawn on-chain to an external address,
+                    with the networks per asset published in a public endpoint, fee table or help page. Assets the platform
+                    does not list count as not withdrawable; the list is the run's top20.yaml for the rated jurisdiction.
+            - id: limits
+              name: Limits
+              description: Daily and per-transaction withdrawal limits, and what raises them.
+              weight: 20
+              anchors:
+                - score: 0
+                  description:
+                    At the first verified level customers cannot withdraw crypto-assets at all. (Discretionary
+                    refusal of withdrawals is rated under freeze-policy, not here.)
+                - score: 25
+                  description:
+                    No withdrawal limit figures are published (limits are set at the platform's discretion
+                    or shown only in the app) after a recorded search.
+                - score: 50
+                  description:
+                    Withdrawal limits per verification level are published for fiat or for crypto-assets, but
+                    not for both, or the first verified level allows less than the equivalent of EUR 10,000 a day in crypto-assets.
+                - score: 75
+                  description:
+                    Withdrawal limits per verification level are published for fiat and crypto-assets, the
+                    first verified level allows at least the equivalent of EUR 10,000 a day in crypto-assets, and the
+                    way to raise the limits is published.
+                - score: 100
+                  description:
+                    As for 75, the first verified level allows at least the equivalent of EUR 100,000 a day
+                    in crypto-assets, and no holding period beyond settlement applies to crypto-assets bought with funds
+                    received by bank transfer.
+            - id: waiting-times
+              name: Waiting times
+              description: Typical and maximum time from a withdrawal request to its broadcast.
+              weight: 20
+              anchors:
+                - score: 0
+                  description:
+                    Contractual or stated holds of more than 7 days apply to crypto withdrawals in normal operation
+                    (outside an incident or an individual investigation).
+                - score: 25
+                  description:
+                    No processing time is stated after a recorded search, or every withdrawal is reviewed manually
+                    without a stated time.
+                - score: 50
+                  description:
+                    A typical processing time is stated without a maximum, or holds of 24 hours to 7 days apply
+                    in normal operation (after a purchase, a deposit or a regulatory waiting period).
+                - score: 75
+                  description:
+                    A maximum time from request to broadcast of 24 hours or less is stated for crypto withdrawals
+                    in normal operation.
+                - score: 100
+                  description:
+                    A maximum time from request to broadcast of 1 hour or less is stated, and a WhatTheChain
+                    withdrawal test was broadcast within it.
+            - id: freeze-policy
+              name: Freeze policy
+              description:
+                The published conditions under which the platform freezes or blocks accounts and withdrawals,
+                and how customers are informed.
+              weight: 25
+              anchors:
+                - score: 0
+                  description:
+                    The terms allow the platform to freeze, liquidate or confiscate customer assets at its
+                    sole discretion for any reason without notice, and name no complaint route other than arbitration
+                    or courts outside the covered jurisdictions.
+                - score: 25
+                  description:
+                    The terms allow suspension or freezing at the platform's sole discretion, or for reasons
+                    the terms do not list, or without notice where the law would allow notice; or ordinary termination
+                    without a notice period.
+                - score: 50
+                  description:
+                    Freezing and suspension are tied to reasons the terms list (legal order, AML or sanctions
+                    checks, security, breach of the terms), but ordinary termination has a notice period of less than
+                    two months, or no external complaint route is named, or the terms do not provide notice and reasons
+                    where the law allows them.
+                - score: 75
+                  description:
+                    Freezing and suspension are tied to listed reasons, with notice and reasons unless the
+                    law forbids them; ordinary termination needs at least two months' notice; and an external complaint
+                    route (an ombudsman, an arbiter or a supervisor's complaint procedure) is named.
+                - score: 100
+                  description:
+                    As for 75, and after termination the customer can still withdraw crypto-assets on-chain
+                    for at least 14 days rather than being sold out, and no platform-wide suspension of withdrawals longer
+                    than 7 days occurred in the last 36 months outside a recorded incident.
+      - id: cost
+        name: Cost
+        description:
+          "What buying, selling and moving assets on the platform costs. Evidence: trading fees (maker
+          and taker, or the fee of a simple purchase), deposit and withdrawal fees in fiat and in crypto assets, and
+          the hidden spread: the difference between the price the customer gets and a reference market price at the
+          same time, from the published fee schedule and WhatTheChain's own test purchases."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: trading-fees
+              name: Trading fees
+              description: Maker and taker fees, or the fee of a simple purchase or sale.
+              weight: 45
+              anchors:
+                - score: 0
+                  description:
+                    The disclosed fee for a EUR 1,000 purchase of BTC in the default buy flow is more than
+                    2.00 %.
+                - score: 25
+                  description: The disclosed fee is more than 1.00 % and at most 2.00 %.
+                - score: 50
+                  description: The disclosed fee is more than 0.25 % and at most 1.00 %.
+                - score: 75
+                  description: The disclosed fee is more than 0.10 % and at most 0.25 %.
+                - score: 100
+                  description:
+                    The disclosed fee is at most 0.10 % (a flat fee counts at its share of EUR 1,000). The
+                    default buy flow is the one behind the primary Buy button of the platform's app for a new retail customer
+                    (simple/lite mode where the app opens in it); on an order-book exchange whose Buy button places an
+                    order on the book it is the taker fee at the entry tier. If the fee of the default flow depends on
+                    the payment method, the fee for paying by bank transfer is rated. If the research does not record
+                    which flow the Buy button uses, the sub-criterion is rated only when every candidate flow falls in
+                    the same band; otherwise it is not rated. Spreads count under spread, not here.
+            - id: deposit-withdrawal-fees
+              name: Deposit and withdrawal fees
+              description: Fees for fiat and crypto deposits and withdrawals.
+              weight: 20
+              anchors:
+                - score: 0
+                  description:
+                    The cost of a round trip (deposit and withdraw the equivalent of EUR 1,000 by the main
+                    domestic rail of the rated jurisdiction, plus one on-chain BTC withdrawal at the platform's fee) is
+                    more than EUR 40, or no fiat withdrawal is offered.
+                - score: 25
+                  description: The round-trip cost is more than EUR 15 and at most EUR 40.
+                - score: 50
+                  description: The round-trip cost is more than EUR 5 and at most EUR 15.
+                - score: 75
+                  description: The round-trip cost is more than EUR 2 and at most EUR 5.
+                - score: 100
+                  description:
+                    The round-trip cost is at most EUR 2. Fees in other currencies and in BTC are converted
+                    at the assessment date. A platform without crypto withdrawals is rated on the fiat part with the BTC
+                    withdrawal at zero, and the rationale says so.
+            - id: spread
+              name: Hidden spread
+              description:
+                The measured difference between the executed price and a reference market price, beyond the
+                published fees.
+              weight: 35
+              anchors:
+                - score: 0
+                  description:
+                    The median spread or markup against the reference mid for a EUR 1,000 BTC purchase in the
+                    default buy flow is more than 2.00 % (a published range counts at its midpoint, and the rationale
+                    states the range).
+                - score: 25
+                  description: The median spread or markup is more than 1.00 % and at most 2.00 %.
+                - score: 50
+                  description: The median spread or markup is more than 0.30 % and at most 1.00 %.
+                - score: 75
+                  description: The median spread or markup is more than 0.10 % and at most 0.30 %.
+                - score: 100
+                  description:
+                    The median spread or markup is at most 0.10 %. On an order book used by the default flow
+                    it is the median half-spread of the route 1 measurement; otherwise a published maximum or range, the
+                    pre-login quote measurement or a WhatTheChain test purchase. Without one of these the sub-criterion
+                    is not rated.
+      - id: regulatory
+        name: Regulatory status
+        description:
+          'The licence or registration the platform holds for the services it offers, and warnings about
+          it. Evidence: for the EU, an entry in the ESMA MiCA register (the interim register of crypto-asset service
+          providers) with the home member state, the services and the member states it may serve; national licences
+          and registrations elsewhere; public warnings by supervisors; and the jurisdiction of the legal entity that
+          contracts with the customer. The register is evidence for this criterion only; it is not a rating.'
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: licence
+              name: Licence or registration
+              description:
+                Authorisation under MiCA (ESMA register) or national law, the services covered and the member
+                states served.
+              weight: 50
+              anchors:
+                - score: 0
+                  description:
+                    The platform serves customers in the rated jurisdiction without the authorisation or registration
+                    the jurisdiction requires for its services, or a supervisor has refused or withdrawn it, barred the
+                    platform from operating, or listed it as non-compliant.
+                - score: 25
+                  description:
+                    Only a provisional, transitional or pending status exists in the rated jurisdiction (a
+                    provisional list, a pending application, a pre-registration undertaking), or the services rest on
+                    a registration outside the covered jurisdictions.
+                - score: 50
+                  description:
+                    The contracting entity holds the required authorisation or registration for part of the
+                    services it provides in the rated jurisdiction (for example reception and transmission of orders while
+                    custody or execution sit with a group entity not named in the customer terms), or the supervisor has
+                    imposed restrictions on its operations.
+                - score: 75
+                  description:
+                    The contracting entity, or the entities the customer terms name for each service, hold
+                    the authorisation or registration the rated jurisdiction requires for every service provided (custody,
+                    exchange, execution, transfer).
+                - score: 100
+                  description:
+                    As for 75, and the contracting entity itself is a prudentially supervised institution in
+                    the rated jurisdiction (a bank, a trust company, an investment firm or an e-money institution with
+                    capital requirements), or the contracting entity itself holds a MiCA authorisation covering both operating
+                    a trading platform and custody.
+            - id: warnings
+              name: Supervisory warnings
+              description:
+                Public warnings, sanctions or enforcement actions by supervisors against the platform or
+                its group.
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    Within the last 60 months the contracting entity or its parent was convicted, pleaded guilty
+                    or was barred from operating by a supervisor or court, or a current warning in a covered jurisdiction
+                    says the platform serves customers there without authorisation.
+                - score: 25
+                  description:
+                    Within the last 60 months a fine, penalty or settlement of more than EUR 10 million (or
+                    equivalent), or one for AML or sanctions failings, was imposed on the contracting entity or its parent,
+                    or a warning in a covered jurisdiction named the platform within the last 36 months.
+                - score: 50
+                  description:
+                    Within the last 60 months a smaller fine, penalty or settlement for other breaches was
+                    imposed on the contracting entity or its parent; or a warning older than 36 months named the platform;
+                    or within the last 36 months an enforcement action was taken against another company of the group
+                    for the same kind of service (crypto trading or custody) or for AML or sanctions failings. Actions
+                    against other group companies cap the score at 50 and never lower it further; other actions against
+                    them do not count.
+                - score: 75
+                  description:
+                    No warning, sanction or enforcement action against the contracting entity or its parent
+                    within the last 60 months, and none against other group companies for the same kind of service or
+                    for AML or sanctions within the last 36 months, after a dated search of the covered warning lists
+                    and the enforcement pages of the supervisors where these companies are authorised; warnings about
+                    impostors and clones do not count.
+                - score: 100
+                  description:
+                    As for 75, and the supervisors' records searched show no action against the contracting
+                    entity or its parent at any time.
+            - id: jurisdiction
+              name: Jurisdiction
+              description: Where the contracting entity is established and which law governs the customer relationship.
+              weight: 20
+              anchors:
+                - score: 0
+                  description:
+                    The contracting entity is established outside the covered jurisdictions, and the terms
+                    require arbitration abroad with a class-action waiver or name no forum and no complaint route.
+                - score: 25
+                  description:
+                    Foreign law and arbitration abroad (for example HKIAC, SIAC, JAMS for non-US customers)
+                    without an ombudsman or out-of-court route in the rated jurisdiction, but the contracting entity is
+                    identified.
+                - score: 50
+                  description:
+                    The contracting entity is established in a covered jurisdiction, and either disputes go
+                    only to arbitration or the law of another state applies without preserving the consumer's mandatory
+                    home law, or the courts and home law are preserved but no external complaint route is named.
+                - score: 75
+                  description:
+                    The contracting entity is established in a covered jurisdiction, the customer can go to
+                    the courts and an external complaint route is named (an ombudsman, an arbiter or a supervisor's complaint
+                    procedure).
+                - score: 100
+                  description:
+                    As for 75, and the consumer's home courts and mandatory home consumer law are preserved,
+                    and the named out-of-court route is free for the consumer and its decisions bind the platform.
+      - id: privacy
+        name: Privacy and data
+        description:
+          'What the platform collects about its customers and what it does with it. Evidence: the scope
+          of identity checks (KYC) beyond what the law requires for the service, the data use and sharing described
+          in the privacy policy (analytics, advertising, data sale), the retention periods, and the jurisdiction where
+          customer data is stored and processed.'
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: kyc-scope
+              name: Scope of KYC
+              description:
+                Which identity data and documents are required, and whether more is collected than the service
+                needs by law.
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    The privacy policy states as standard collection special-category or unrelated personal
+                    data the service does not need under the law (for example racial or ethnic origin, contacts, browsing
+                    history outside the platform, or keystroke logging). Collection that is optional and needs the user's
+                    separate permission (for example contacts for a payment feature the user switches on) does not count
+                    here.
+                - score: 25
+                  description:
+                    Every customer must give data beyond identity verification with liveness at entry (for
+                    example source-of-wealth questions, income or video calls for all customers), or the policy or store
+                    declarations state collection of device identifiers (IMEI, MAC address), precise location or the list
+                    of installed apps. Advertising tracking declared in store labels is rated under data-use.
+                - score: 50
+                  description:
+                    Identity document, liveness check and proof of address are required from every customer
+                    at entry, and source of funds is asked on risk triggers only.
+                - score: 75
+                  description:
+                    Identity document and liveness check at entry; proof of address and source of funds only
+                    for higher limits or on risk triggers, as the law of the rated jurisdiction allows.
+                - score: 100
+                  description:
+                    As for 75, and a retention period for verification data limited to the legal minimum is
+                    published, and the policy states that verification data are not used for marketing or profiling.
+            - id: data-use
+              name: Data use
+              description: Uses and sharing of customer data named in the privacy policy, and whether they can be refused.
+              weight: 40
+              anchors:
+                - score: 0
+                  description:
+                    Personal data are sold or shared with data brokers or used for third-party advertising
+                    without a way to refuse.
+                - score: 25
+                  description:
+                    Personal data are used for targeted or cross-site advertising (advertising SDKs, pixels,
+                    hashed identifiers shared with ad networks, or tracking declared in the App Store label), with an
+                    opt-out.
+                - score: 50
+                  description:
+                    Marketing within the group and consent-based advertising cookies only; third-party analytics
+                    run as processors; the store declarations declare no tracking.
+                - score: 75
+                  description:
+                    No advertising use beyond the platform's own direct marketing with consent; analytics only
+                    by processors; the store declarations declare no tracking and no sharing with third parties, and they
+                    agree with the policy.
+                - score: 100
+                  description:
+                    As for 75, confirmed by an Exodus Privacy report or a WhatTheChain traffic test that finds
+                    no advertising tracker. Where the policy and the store declarations differ, the more data-using statement
+                    decides.
+            - id: data-jurisdiction
+              name: Data jurisdiction
+              description: Where customer data is stored and processed, and under which law.
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    The controller cannot be identified from the privacy policy, or it is established outside
+                    the covered jurisdictions and names no transfer safeguards.
+                - score: 25
+                  description:
+                    The controller is established outside the covered jurisdictions; transfers worldwide rest
+                    on contractual measures.
+                - score: 50
+                  description:
+                    The controller is established in a covered jurisdiction, but transfers to third countries
+                    are made without named safeguards, or the storage location is not stated.
+                - score: 75
+                  description:
+                    The controller is established in a covered jurisdiction with a data protection law equivalent
+                    to the GDPR (EEA, GB, CH); transfers out of the region only under adequacy decisions, standard contractual
+                    clauses or binding corporate rules; the storage region is stated.
+                - score: 100
+                  description:
+                    As for 75, and customer data are stored and processed in the EEA, GB or CH, with transfers
+                    only to countries with an adequacy decision.
+      - id: usability
+        name: Usability and support
+        description:
+          "How reliably a newcomer can open an account, buy, and withdraw without costly mistakes. Evidence:
+          WhatTheChain's own onboarding test (steps and time to a verified account), whether the interface shows
+          fees, networks and withdrawal addresses clearly before confirmation, the reachability and quality of support
+          in the reader's language, and transparency: published fee schedules, status pages and incident reports."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 50
+          items:
+            - id: onboarding
+              name: Onboarding
+              description: Steps and time to a verified account and a first purchase.
+              weight: 25
+              anchors:
+                - score: 0
+                  description:
+                    In a WhatTheChain onboarding test the sign-up was refused for the rated jurisdiction or
+                    the account was not verified within 7 days.
+                - score: 25
+                  description:
+                    In the test a verified account and a first purchase took more than 72 hours elapsed or
+                    more than 40 screens.
+                - score: 50
+                  description:
+                    In the test a verified account and a first purchase took at most 72 hours and at most 40
+                    screens.
+                - score: 75
+                  description:
+                    In the test at most 24 hours and at most 30 screens, and the first purchase could be paid
+                    by an instant rail.
+                - score: 100
+                  description:
+                    In the test at most 1 hour and at most 20 screens, and the platform's stated review time
+                    matched the test. Without a test the assessor may rate from the documented steps with confidence estimate
+                    only when the platform states a review time; the stated time stands in for the elapsed time. Without
+                    a test and without a stated review time the sub-criterion is not rated.
+            - id: interface
+              name: Interface
+              description: How clearly fees, networks and addresses are shown before a customer confirms.
+              weight: 30
+              anchors:
+                - score: 0
+                  description:
+                    Before confirming a crypto withdrawal the screen does not show the network or the full
+                    address, and no warning appears for an address of another network.
+                - score: 25
+                  description: The withdrawal screen shows address and network but not the fee as an amount before confirmation.
+                - score: 50
+                  description:
+                    The withdrawal screen shows address, network and fee before confirmation; the trade confirmation
+                    shows the fee but not the rate or total cost.
+                - score: 75
+                  description:
+                    As for 50, the trade confirmation shows the total cost including the rate used, and a warning
+                    appears for an address of another network.
+                - score: 100
+                  description:
+                    As for 75, and fees are shown as an amount and a percentage, a time estimate is shown for
+                    withdrawals, and the trade confirmation separates fee and spread.
+            - id: support-quality
+              name: Support quality
+              description: Reachability, response times and language coverage of support.
+              weight: 25
+              anchors:
+                - score: 0
+                  description: No support channel exists besides a web form, and no complaint procedure is published.
+                - score: 25
+                  description:
+                    Only written channels (e-mail, ticket or a bot-only chat) without a published response
+                    target, or support only in a language other than the rated jurisdiction's.
+                - score: 50
+                  description: A chat with human escalation or a phone line exists.
+                - score: 75
+                  description:
+                    Human chat or phone support at least on business days, a published complaint procedure
+                    with a response deadline of at most 15 business days, and an external complaint route. Support in
+                    the rated jurisdiction's language counts where the platform's support pages or app state the languages;
+                    English-only support stays at 50 for a non-English jurisdiction.
+                - score: 100
+                  description:
+                    As for 75, human support around the clock, and a WhatTheChain support test was answered
+                    within the published targets.
+            - id: transparency
+              name: Transparency
+              description: Published fee schedules, status pages and incident reports.
+              weight: 20
+              anchors:
+                - score: 0
+                  description: Neither a fee schedule nor the customer terms can be read without an account.
+                - score: 25
+                  description: Fees or terms are only partly published, or only after login.
+                - score: 50
+                  description:
+                    A fee schedule and dated customer terms are published (an undated fee schedule counts when
+                    the terms are dated); no status page, incident reports, reserve report or financial statements.
+                - score: 75
+                  description: As for 50, and a public status page or incident reports cover at least the last 12 months.
+                - score: 100
+                  description:
+                    As for 75, and a reserve attestation of at least the 75 anchor of proof-of-reserves or
+                    audited financial statements of the contracting entity or its group are published. A page behind a
+                    bot check counts as published if a reader can open it; if the research could not read it, the sub-criterion
+                    is not rated.
+      - id: liquidity-execution
+        name: Liquidity and execution
+        description:
+          "Whether orders are filled close to the market price, also for larger amounts. Evidence: order
+          book depth and slippage for standard order sizes in the main markets, the order types offered, and how orders
+          are executed (own order book, routing to other venues or the platform as counterparty), from published data
+          and WhatTheChain's own test orders."
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: depth-slippage
+              name: Depth and slippage
+              description: Measured slippage for standard order sizes in the main markets.
+              weight: 60
+              anchors:
+                - score: 0
+                  description:
+                    The median slippage of a EUR 10,000 market buy of BTC against the platform's own mid is
+                    more than 1.50 %, or the visible book cannot fill it in at least half of the snapshots.
+                - score: 25
+                  description: The median slippage is more than 0.50 % and at most 1.50 %.
+                - score: 50
+                  description: The median slippage is more than 0.15 % and at most 0.50 %.
+                - score: 75
+                  description: The median slippage is more than 0.05 % and at most 0.15 %.
+                - score: 100
+                  description:
+                    "The median slippage is at most 0.05 % (5 basis points). From the route 1 measurement in
+                    the main pair of the rated jurisdiction (BTC/EUR, else BTC against its currency, else BTC/USDT): the
+                    median over all usable snapshots, at least 3 snapshots on at least 2 days; a week of 42 snapshots
+                    is the target, and the score is updated as snapshots are added. A platform without a public order
+                    book is rated on the difference between the effective cost of a EUR 10,000 and a EUR 100 purchase
+                    in the default buy flow, with the same bands: from WhatTheChain test purchases, pre-login quotes,
+                    or the platform's published pricing where it fixes the all-in cost at both sizes (fee and spread
+                    or markup as stated figures, not a range or an 'up to'); a minimum fee that makes the small purchase
+                    dearer counts as no premium for the large one."
+            - id: execution-model
+              name: Execution model
+              description:
+                Own order book, routing to other venues, or the platform as counterparty, and whether this
+                is disclosed.
+              weight: 40
+              anchors:
+                - score: 0
+                  description: How orders are executed is not disclosed after a recorded search.
+                - score: 25
+                  description:
+                    The platform or an affiliate acts as counterparty or internalises orders, disclosed, without
+                    a published order execution policy.
+                - score: 50
+                  description:
+                    A counterparty or request-for-quote model with a published order execution policy, or an
+                    own order book without published matching rules or execution policy.
+                - score: 75
+                  description:
+                    An own central limit order book with published matching rules (price-time priority), or
+                    agency execution across several venues under a published best-execution policy; conflicts of interest
+                    and affiliated venues disclosed.
+                - score: 100
+                  description:
+                    As for 75, operated under a supervisory authorisation for a trading platform or multilateral
+                    trading facility (for example MiCA service b) in the rated jurisdiction, with the policy and the venue
+                    list published.
+      - id: fiat-access
+        name: Fiat access
+        description:
+          'How customers get money in and out in their own currency. Evidence: the payment rails supported
+          for deposits and withdrawals (SEPA and SEPA Instant, cards, local rails such as national instant payment
+          schemes), the currencies supported, and the published limits and settlement times, per country where they
+          differ.'
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: sepa
+              name: SEPA
+              description: SEPA and SEPA Instant deposits and withdrawals, limits and settlement times.
+              weight: 40
+              anchors:
+                - score: 0
+                  description:
+                    The rated jurisdiction is in the SEPA area and the platform offers no SEPA deposits or
+                    withdrawals for it.
+                - score: 25
+                  description:
+                    SEPA deposits only, or SEPA withdrawals costing more than EUR 5 or held for more than 5
+                    business days in normal operation.
+                - score: 50
+                  description: SEPA deposits and withdrawals (standard SEPA), withdrawal fee at most EUR 5.
+                - score: 75
+                  description:
+                    SEPA deposits and withdrawals with SEPA Instant in at least one direction, withdrawal fee
+                    at most EUR 1.
+                - score: 100
+                  description:
+                    SEPA Instant in both directions, free of platform fees, with stated settlement times. Not
+                    applicable when the rated jurisdiction is outside the SEPA area, or when the crypto purchase debits
+                    the customer's current account at another provider directly, with no account at the platform to fund
+                    (for example a bank's own customers buying from their giro account).
+            - id: cards
+              name: Cards
+              description: Card purchases and payouts, their fees and limits.
+              weight: 20
+              anchors:
+                - score: 0
+                  description: No card funding is offered.
+                - score: 25
+                  description: Card purchases or deposits cost more than 3.00 %.
+                - score: 50
+                  description: Card purchases or deposits cost at most 3.00 %, published; no card payouts.
+                - score: 75
+                  description:
+                    Card purchases or deposits cost at most 2.00 %, published with limits; or card payouts
+                    are offered.
+                - score: 100
+                  description:
+                    Card purchases or deposits cost at most 1.00 %, published, and card payouts are offered.
+                    The cheapest published card route for buying crypto counts (a card deposit or a direct card purchase).
+                    Not applicable when the crypto purchase debits the customer's current account directly, with no account
+                    at the platform to fund.
+            - id: local-rails
+              name: Local rails
+              description: National payment schemes and the fiat currencies supported.
+              weight: 40
+              anchors:
+                - score: 0
+                  description: The rated jurisdiction's currency is not EUR and the platform does not support it.
+                - score: 25
+                  description:
+                    The rated jurisdiction's currency is supported only through an international transfer (SWIFT)
+                    or a third-party payment service, or fiat deposits and withdrawals in it cost more than the equivalent
+                    of EUR 5.
+                - score: 50
+                  description:
+                    The currency is supported through a domestic rail of the rated jurisdiction, withdrawal
+                    at most the equivalent of EUR 5, not instant.
+                - score: 75
+                  description:
+                    A domestic instant rail of the rated jurisdiction (for example Faster Payments, RTP, Interac
+                    e-Transfer, PayID/Osko, BLIK, Swish, FAST) in at least one direction, at most the equivalent of EUR
+                    2.
+                - score: 100
+                  description:
+                    A domestic instant rail in both directions without platform fee, with stated settlement
+                    times, and trading pairs in the currency. Not applicable when the rated jurisdiction's currency is
+                    EUR (SEPA carries fiat access there).
+    default_weights:
+      security: 25
+      control: 20
+      cost: 15
+      regulatory: 15
+      privacy: 10
+      usability: 5
+      liquidity-execution: 5
+      fiat-access: 5
+  on-ramps:
+    criteria:
+      - id: security
+        name: Security
+        description:
+          "How well the service protects customers' money and assets during a purchase or sale. Evidence:
+          the custody model (whether purchased assets are delivered straight to the customer's own address or held
+          by the service first, and for how long), published proof of reserves where the service holds balances, the
+          documented incident history with the service's response, and protection mechanisms such as address checks
+          and account protection."
+        sub_criteria:
+          scale: 100
+          items:
+            - id: custody-model
+              name: Custody model
+              description:
+                Direct delivery to the customer's own address, or a custodial balance first, and how long
+                assets stay with the service.
+            - id: proof-of-reserves
+              name: Proof of reserves
+              description: Published attestations where the service holds customer balances.
+            - id: incidents
+              name: Incidents
+              description:
+                Known losses, fraud cases and outages, and how quickly and openly the service disclosed them
+                and compensated customers.
+            - id: protection-mechanisms
+              name: Protection mechanisms
+              description: Address checks before sending, account protection and refund terms.
+      - id: control
+        name: Control and sovereignty
+        description:
+          "How directly customers receive what they paid for. Evidence: whether purchased assets are sent
+          on-chain to an address the customer chooses, purchase and payout limits, typical and maximum waiting times
+          from payment to delivery, and the published policy on holding or refusing transactions, from the terms of
+          service and WhatTheChain's own test purchases."
+        sub_criteria:
+          scale: 100
+          items:
+            - id: on-chain-withdrawal
+              name: On-chain delivery
+              description: Delivery to an address the customer chooses, and the networks supported.
+            - id: limits
+              name: Limits
+              description: Purchase and payout limits, and what raises them.
+            - id: waiting-times
+              name: Waiting times
+              description: Typical and maximum time from payment to on-chain delivery.
+            - id: freeze-policy
+              name: Freeze policy
+              description:
+                The published conditions under which the service holds, reverses or refuses transactions,
+                and how customers are informed.
+      - id: cost
+        name: Cost
+        description:
+          "What a purchase or sale costs in total. Evidence: the service fee, payment method fees (card,
+          bank transfer), network fees passed on to the customer, and the hidden spread: the difference between the
+          quoted price and a reference market price at the same time, from the published fee schedule and WhatTheChain's
+          own test purchases."
+        sub_criteria:
+          scale: 100
+          items:
+            - id: trading-fees
+              name: Service fees
+              description: The fee of a purchase or sale, fixed and relative.
+            - id: deposit-withdrawal-fees
+              name: Payment and network fees
+              description: Fees per payment method and network fees passed on.
+            - id: spread
+              name: Hidden spread
+              description:
+                The measured difference between the quoted price and a reference market price, beyond the
+                published fees.
+      - id: regulatory
+        name: Regulatory status
+        description:
+          'The licence or registration the service holds, and warnings about it. Evidence: for the EU,
+          an entry in the ESMA MiCA register with the home member state, the services and the member states it may
+          serve; payment or e-money licences for the fiat side; public warnings by supervisors; and the jurisdiction
+          of the contracting entity. The register is evidence for this criterion only; it is not a rating.'
+        sub_criteria:
+          scale: 100
+          items:
+            - id: licence
+              name: Licence or registration
+              description:
+                Authorisation under MiCA (ESMA register) or national law, and payment licences for the fiat
+                side.
+            - id: warnings
+              name: Supervisory warnings
+              description: Public warnings, sanctions or enforcement actions by supervisors.
+            - id: jurisdiction
+              name: Jurisdiction
+              description: Where the contracting entity is established and which law governs the customer relationship.
+      - id: privacy
+        name: Privacy and data
+        description:
+          'What the service collects about its customers and what it does with it. Evidence: the scope
+          of identity checks per amount (KYC), the data use and sharing described in the privacy policy, the payment
+          data passed to third parties, and the jurisdiction where customer data is stored and processed.'
+        sub_criteria:
+          scale: 100
+          items:
+            - id: kyc-scope
+              name: Scope of KYC
+              description: Which identity data is required per amount, and whether more is collected than the law requires.
+            - id: data-use
+              name: Data use
+              description: Uses and sharing of customer and payment data named in the privacy policy.
+            - id: data-jurisdiction
+              name: Data jurisdiction
+              description: Where customer data is stored and processed, and under which law.
+      - id: usability
+        name: Usability and support
+        description:
+          "How reliably a newcomer can complete a first purchase without costly mistakes. Evidence: WhatTheChain's
+          own purchase test (steps and time from start to delivery), whether the total price, network and address
+          are shown clearly before payment, the reachability and quality of support, and transparency: published fee
+          schedules and status pages."
+        sub_criteria:
+          scale: 100
+          items:
+            - id: onboarding
+              name: Onboarding
+              description: Steps and time from start to a first delivery.
+            - id: interface
+              name: Interface
+              description: How clearly the total price, network and address are shown before payment.
+            - id: support-quality
+              name: Support quality
+              description: Reachability, response times and language coverage of support.
+            - id: transparency
+              name: Transparency
+              description: Published fee schedules, status pages and incident reports.
+      - id: liquidity-execution
+        name: Liquidity and execution
+        description:
+          "Whether the quoted price holds and larger purchases are filled. Evidence: how long a quote is
+          valid, how often the delivered amount differs from the quote, and the largest amount that can be bought
+          in one order, from published terms and WhatTheChain's own test purchases."
+        sub_criteria:
+          scale: 100
+          items:
+            - id: quote-reliability
+              name: Quote reliability
+              description: Quote validity and the measured difference between quote and delivery.
+            - id: order-size
+              name: Order size
+              description: The largest amount that can be bought or sold in one order.
+      - id: fiat-access
+        name: Fiat access
+        description:
+          'How customers pay and get paid in their own currency. Evidence: the payment methods supported
+          (SEPA and SEPA Instant, cards, local rails such as national instant payment schemes), the currencies and
+          countries supported, and the published limits and settlement times, per country where they differ.'
+        sub_criteria:
+          scale: 100
+          items:
+            - id: sepa
+              name: SEPA
+              description: SEPA and SEPA Instant payments and payouts, limits and settlement times.
+            - id: cards
+              name: Cards
+              description: Card payments and payouts, their fees and limits.
+            - id: local-rails
+              name: Local rails
+              description: National payment schemes and the fiat currencies supported.
+    default_weights:
+      security: 20
+      control: 15
+      cost: 20
+      regulatory: 15
+      privacy: 10
+      usability: 5
+      liquidity-execution: 5
+      fiat-access: 10

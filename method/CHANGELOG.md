@@ -2,11 +2,48 @@
 <!-- LEGAL_REVIEW(method-v1.1): the 1.1.0 entry, approved by the committee, pending counsel review. -->
 <!-- LEGAL_REVIEW(method-v1.2): the 1.2.0 entry, approved by the committee, pending counsel review. -->
 <!-- LEGAL_REVIEW(method-v1.3): the 1.3.0 entry, approved by the committee, pending counsel review. -->
+<!-- LEGAL_REVIEW(method-v1.4): the 1.4.0 entry, approved by the committee, pending counsel review. -->
 
 # Method changelog
 
 Every method version, with the reasoning behind it. Published version files in `versions/` are
 never edited; a change is a new version.
+
+## 1.4.0 (approved 2026-10-29)
+
+Approved by the rating committee on 2026-10-29 after four calibration rounds on 24 apps
+(`committee/minutes/2026-10-29.md`). Counsel's review (`LEGAL_REVIEW(method-v1.4)`) is still open.
+
+Scoring anchors and a computed criterion score for `mobile-wallets`. Criteria, sub-criterion ids,
+their descriptions and the default weights are unchanged; the `hardware-wallets`, `exchanges` and
+`on-ramps` catalogues and the rules are unchanged byte for byte. No mobile wallet was assessed
+under 1.3.0, so no published score moves.
+
+**Why.** Up to 1.3.0 the mobile-wallet catalogue named 19 sub-criteria but not what earns a 30 or
+an 80. As for hardware wallets in 1.2.0 and exchanges in 1.3.0, the facts recorded in the evidence
+now decide an anchor, and the anchors decide the score.
+
+**Anchors.** Every mobile-wallet sub-criterion has a weight and five anchors (0, 25, 50, 75, 100);
+recovery and compatibility have anchors on the criterion. Key-control 0 is custody only: a wallet
+in which the user holds a key share or a signing key (two-party MPC, a key-management service) is
+rated 25, and secure-element rates what the phone holds. Track-record looks back 36 months and
+needs a positive source; 100 also needs a bug bounty naming the app, a handled report on record and
+no incident within 60 months. In-app fees use fixed bands on the provider's own fee or spread
+(above 2 %, up to 2 %, up to 1 %, none). Built-in services count a warning by any supervisor of the
+EU or the EEA for EU readers, and need the licence to cover the crypto-asset service offered.
+Telemetry separates advertising use and shared addresses or balances (0) from analytics (25) and
+from analytics that is off until the user opts in (100). Setup is rated only from a WhatTheChain
+test.
+
+**Rules.** Rules 5, 6, 8 and 9 of 1.3.0 apply to mobile wallets too; the methodology adds three:
+custodial accounts (what does not apply when the provider holds the keys), several wallet types in
+one app (which one is the default), and retired wallet functions.
+
+**Calibration.** Two independent assessors per round, research files only. Same anchor or one step
+apart, where both rated: 100 %, 99 %, 100 % and 100 % in rounds 1 to 4; including decisions not
+rated, 89 %, 88 %, 92 % and 94 %. 1.4.0 includes the nine wording fixes from calibration round 4,
+accepted by the client on 2026-11-02 (rules 10 and 11; secure-element, multisig-support, in-app-fees,
+network-connections, recovery-flow, documentation and compatibility anchors).
 
 ## 1.3.0 (approved 2026-10-21)
 

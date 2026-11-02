@@ -63,7 +63,7 @@ reference and date, and never changes a score or the order of a list.
 
 The catalogue lists, for each criterion, what counts as evidence. Some criteria also list
 sub-criteria. They document how an assessor arrives at the criterion score; the published value is
-the criterion score. For hardware wallets and exchanges the catalogue also fixes how the sub-criteria combine
+the criterion score. For hardware wallets, mobile wallets and exchanges the catalogue also fixes how the sub-criteria combine
 (see "Anchors and sub-scores").
 
 ## Scale
@@ -73,7 +73,7 @@ from 0 to 100. Finer numbers would suggest a precision that qualitative criteria
 
 ## Anchors and sub-scores
 
-For hardware wallets and exchanges, every sub-criterion has five **anchors**: the scores 0, 25, 50, 75 and 100,
+For hardware wallets, mobile wallets and exchanges, every sub-criterion has five **anchors**: the scores 0, 25, 50, 75 and 100,
 each described by facts the evidence records, for example a certificate level, a published audit
 or a documented restore in another maker's wallet. Recovery and compatibility have no
 sub-criteria; their anchors apply to the criterion itself. Four rules decide the anchor:
@@ -114,6 +114,40 @@ For exchanges, brokers and other platforms in the `exchanges` catalogue, five fu
    is the score; if those facts were not read or not tested, the criterion's confidence is at most
    low. A fault caps the score only when it is shown; when a lower fault depends on a page that was
    not read, the sub-criterion is not rated.
+
+For mobile wallets, rules 5, 6, 8 and 9 apply as well; for an app, a country is served where the app
+is offered in that country's app stores. Three further rules apply to mobile wallets:
+
+10. **Custodial accounts.** A wallet is custodial when, in the default configuration, the provider
+    (or a custodian or a provider-operated enclave acting for it) holds all the keys or shares, or
+    can sign without the user (key-control 0). A wallet in which the user holds a share or a signing
+    key (two-party MPC, a key-management service authorised from the phone) is not custodial; this
+    rule does not apply to it and every sub-criterion is rated. For a custodial wallet only:
+    1. `secure-element` and `multisig-support` do not apply (rule 8);
+    2. `recovery-flow` does not apply when the user holds no backup;
+    3. `key-control`, `exportability`, `provider-dependence`, `address-handling` and `recovery` are
+       rated at their anchors, whose lowest bands name custody;
+    4. `telemetry` and `network-connections` are rated as for any app;
+    5. `built-in-services-compliance` includes the provider's own authorisation for custody.
+11. **Several wallet types in one app.** The default configuration (rule 2) is the wallet type a new
+    user gets by following the first-run setup's path to create a new wallet: the highlighted
+    option, otherwise the first one listed, including options on a sheet that opens from "Create a
+    new wallet". An option labelled "recommended" counts as highlighted. If the research did not
+    record the first-run screen, the provider's help-centre guide to setting up a new wallet
+    decides. An option that needs a separate device (a hardware wallet, card or ring, whether the
+    provider's or another's) is skipped; the first option that works with the phone alone decides.
+    Where the provider switches the setup remotely (a feature flag), the variant recorded by the
+    research on its date decides, and the other is named in the rationale. Where setup asks for a
+    network or currency, the first one listed decides which network features (for example a
+    Lightning balance) belong to the default wallet; where several networks are chosen together, all
+    of them belong to it. If setup creates a custodial account and a self-custody wallet together,
+    both are described: the self-custody wallet is rated and the custodial account is named in the
+    rationale. Recovery counts every backup scheme the setup offers for the default wallet; schemes
+    of other wallet types are named in the rationale.
+12. **Retired wallet functions.** An app whose wallet functions the provider has retired everywhere
+    (no sending or receiving any more) is not assessed; its research stays as a record. An app that
+    limits sending or receiving in the reference jurisdiction (for example to named partners) is
+    assessed, and the limit is named under provider-dependence.
 
 The rationale names the facts that decided each anchor.
 
