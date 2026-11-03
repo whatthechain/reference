@@ -232,6 +232,7 @@ export function buildBundle(options: BundleOptions): Bundle {
         confidence: product.confidence,
         overall_confidence: product.overall_confidence,
         retired: product.retired,
+        ...(product.not_applicable === undefined ? {} : { not_applicable: product.not_applicable }),
       };
     }
     categories[id] = {

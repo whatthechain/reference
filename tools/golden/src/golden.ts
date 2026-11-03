@@ -203,6 +203,11 @@ export function computeGolden(fixture: Fixture): unknown {
       ...(product.retired === true ? { retired: true } : {}),
       scores: inMethodOrder(rules, (c) => product.scores[c] ?? null),
       confidence: inMethodOrder(rules, (c) => product.confidence[c] ?? null),
+      ...(product.notApplicable === undefined
+        ? {}
+        : {
+            not_applicable: rules.criteria.filter((c) => product.notApplicable?.includes(c)),
+          }),
     })),
     frontier: frontier(products, rules),
     cases: casesFor(fixture.name).map((spec) => {

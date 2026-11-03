@@ -67,6 +67,7 @@ const product = (
   confidence: Object.fromEntries(
     Object.entries(scores).map(([c, s]) => [c, s === null ? null : 'high']),
   ),
+  notApplicable: [],
 });
 
 const run = (argv: string[]) => {
@@ -219,7 +220,13 @@ describe('loadSensitivityProducts', () => {
   it('reads the fixtures and the products of the reference tree', () => {
     const products = loadSensitivityProducts(REFERENCE_ROOT);
     const origins = new Set(products.map((p) => p.origin));
-    expect([...origins].sort()).toEqual(['appendix-a', 'exchanges', 'on-ramps', 'privacy-assets']);
+    expect([...origins].sort()).toEqual([
+      'appendix-a',
+      'exchanges',
+      'not-applicable',
+      'on-ramps',
+      'privacy-assets',
+    ]);
     expect(products.find((p) => p.id === 'exchanges/exchange-c')?.scores).toMatchObject({
       'liquidity-execution': null,
     });

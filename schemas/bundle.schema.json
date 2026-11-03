@@ -184,6 +184,16 @@
                 },
                 "retired": {
                   "type": "boolean"
+                },
+                "not_applicable": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                    "description": "Criterion id, kebab-case."
+                  },
+                  "uniqueItems": true
                 }
               },
               "required": [
@@ -686,9 +696,17 @@
                           "additionalProperties": {
                             "anyOf": [
                               {
-                                "type": "integer",
-                                "minimum": 0,
-                                "maximum": 9007199254740991
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "string",
+                                    "const": "na"
+                                  }
+                                ]
                               },
                               {
                                 "type": "null"
@@ -713,6 +731,10 @@
                         "score": {
                           "type": "null"
                         },
+                        "applicable": {
+                          "type": "boolean",
+                          "const": false
+                        },
                         "rationale": {
                           "type": "string",
                           "minLength": 1
@@ -734,9 +756,17 @@
                           "additionalProperties": {
                             "anyOf": [
                               {
-                                "type": "integer",
-                                "minimum": 0,
-                                "maximum": 9007199254740991
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "string",
+                                    "const": "na"
+                                  }
+                                ]
                               },
                               {
                                 "type": "null"
@@ -1121,7 +1151,7 @@
       "type": "object",
       "propertyNames": {
         "type": "string",
-        "pattern": "^(?!\\/)(?!.*(?:^|\\/)\\.\\.?(?:\\/|$))[A-Za-z0-9._\\-/]+$"
+        "pattern": "^(?!\\/)(?!.*(?:^|\\/)\\.\\.?(?:\\/|$))[A-Za-z0-9._+\\-/]+$"
       },
       "additionalProperties": {
         "type": "string",

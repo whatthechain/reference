@@ -18,6 +18,7 @@ import {
   FIXTURE,
   fixtureTree,
   put,
+  notApplicableTree,
   TRANSLATIONS_DE,
 } from './test-support.ts';
 
@@ -385,5 +386,39 @@ describe('input files', () => {
     }
     expect(files.some((file) => file.endsWith('README.md'))).toBe(false);
     expect(files).toContain('wording/en.yaml');
+  });
+});
+
+describe('not applicable (method 1.5.0, rule 8)', () => {
+  it('accepts the not-applicable fixture tree', () => {
+    expect(issuesOf(notApplicableTree())).toEqual([]);
+  });
+
+  it('refuses na and applicable: false in an assessment for method 1.4.0', () => {
+    const root = notApplicableTree();
+    const from = join(root, 'method/1.5.0+fixture.yaml');
+    writeFileSync(
+      join(root, 'method/1.4.0.yaml'),
+      readFileSync(from, 'utf8').replace('version: 1.5.0+fixture', 'version: 1.4.0'),
+    );
+    rmSync(from);
+    for (const name of ['exchange-euro', 'exchange-closed', 'exchange-rated']) {
+      edit(
+        root,
+        `products/exchanges/${name}/assessment.yaml`,
+        'method_version: 1.5.0+fixture',
+        'method_version: 1.4.0',
+      );
+    }
+    const issues = issuesOf(root);
+    expect(issues).toContain(
+      'products/exchanges/exchange-euro/assessment.yaml: criteria.cost.applicable: needs method 1.5.0 or later (assessment is 1.4.0)',
+    );
+    expect(issues).toContain(
+      'products/exchanges/exchange-euro/assessment.yaml: criteria.fiat-access.sub_scores.local-rails: "na" needs method 1.5.0 or later (assessment is 1.4.0)',
+    );
+    expect(issues.some((issue) => issue.startsWith('products/exchanges/exchange-rated/'))).toBe(
+      true,
+    );
   });
 });

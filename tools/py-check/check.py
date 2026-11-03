@@ -24,7 +24,8 @@ def normalise(w, crit):  # largest remainder; equal remainders go to the earlier
 
 def overall(p, w, rules):  # round half even of sum(w*s)/sum(w); a null is skipped, never 0
     rated = [c for c in rules["criteria"] if w.get(c, 0) > 0 and p["scores"].get(c) is not None]
-    gaps = [c for c in rules["criteria"] if w.get(c, 0) > 0 and p["scores"].get(c) is None]
+    na = set(p.get("not_applicable", []))  # does not apply (rule 8): left out, not a gap
+    gaps = [c for c in rules["criteria"] if w.get(c, 0) > 0 and p["scores"].get(c) is None and c not in na]
     if not rated or (gaps and rules["null_policy"] == "not_fully_rated"):
         return None, gaps, None, "not_fully_rated"
     d = sum(w[c] for c in rated)
@@ -81,6 +82,8 @@ def check_bundle(b, root):
             crit = assessed.get(pid, {})
             lib = {c: crit.get(c, {}).get("score") for c in sorted(set(p["scores"]) | set(crit))}
             errors += [] if lib == {c: p["scores"].get(c) for c in lib} else [f"{pid}: scores {p['scores']} != library {lib}"]
+            na = sorted(c for c, v in crit.items() if v.get("applicable") is False)
+            errors += [] if na == sorted(p.get("not_applicable", [])) else [f"{pid}: not_applicable {p.get('not_applicable', [])} != library {na}"]
     files = sorted(f.relative_to(root).as_posix() for d in CONTENT for f in (root / d).rglob("*")
                    if f.is_file() and f.name != "README.md" and not any(x.startswith(".") for x in f.relative_to(root).parts))
     errors += [] if files == sorted(b["checksums"]) else [f"checksums list {sorted(b['checksums'])}, inputs are {files}"]

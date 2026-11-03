@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ScoringError } from './errors.ts';
+import { rank } from './rank.ts';
 import { frontier, nullPolicy, overall, overallConfidence } from './score.ts';
 import type { NullPolicyRule, ProductInput, ScoringRules, Weights } from './types.ts';
 
@@ -216,5 +217,50 @@ describe('input validation', () => {
   ])('rejects rules with bad %s', (_what, rules) => {
     expect(code(() => overall(product({}), equal, rules as ScoringRules))).toBe('invalid_rules');
     expect(code(() => frontier([], rules as ScoringRules))).toBe('invalid_rules');
+  });
+});
+
+describe('not applicable criteria (method 1.5.0, rule 8)', () => {
+  const closed = product(
+    { security: 80, control: 60, cost: null },
+    { security: 'high', control: 'low' },
+    {
+      notApplicable: ['cost'],
+    },
+  );
+  const unrated = product(
+    { security: 80, control: 60, cost: null },
+    { security: 'high', control: 'low' },
+  );
+
+  it('leaves the weight out like a null, so the number is the same', () => {
+    expect(overall(closed, equal, gapRules)).toBe(70);
+    expect(overall(unrated, equal, gapRules)).toBe(70);
+    expect(overallConfidence(closed, equal, gapRules)).toBe('low');
+  });
+
+  it('is not a gap: the product is complete, also under not_fully_rated', () => {
+    expect(nullPolicy(closed, equal, gapRules)).toBe('complete');
+    expect(nullPolicy(closed, equal, strictRules)).toBe('complete');
+    expect(overall(closed, equal, strictRules)).toBe(70);
+    expect(nullPolicy(unrated, equal, strictRules)).toBe('not_fully_rated');
+    const ranking = rank([closed], equal, strictRules);
+    expect(ranking.ranked).toEqual([{ id: 'wallets/p', overall: 70, gaps: [] }]);
+  });
+
+  it('gives no overall score when only not-applicable criteria are weighted', () => {
+    expect(overall(closed, { cost: 1 }, gapRules)).toBeNull();
+    expect(nullPolicy(closed, { cost: 1 }, gapRules)).toBe('not_fully_rated');
+  });
+
+  it.each([
+    ['not an array', 'cost', 'invalid_score'],
+    ['an unknown criterion', ['fees'], 'unknown_criterion'],
+    ['a non-string', [1], 'unknown_criterion'],
+    ['a criterion twice', ['cost', 'cost'], 'invalid_score'],
+    ['a criterion with a score', ['security'], 'invalid_score'],
+  ])('rejects %s', (_, notApplicable, expected) => {
+    const bad = { ...closed, notApplicable } as unknown as ProductInput;
+    expect(code(() => overall(bad, equal, gapRules))).toBe(expected);
   });
 });

@@ -43,6 +43,8 @@ export interface SensitivityProduct {
   readonly retired: boolean;
   readonly scores: Readonly<Record<CriterionId, Score>>;
   readonly confidence: Readonly<Record<CriterionId, Confidence | null>>;
+  /** Criteria the assessment marks `applicable: false` (method 1.5.0, rule 8). */
+  readonly notApplicable: readonly CriterionId[];
 }
 
 const subdirectories = (dir: string): string[] =>
@@ -68,11 +70,21 @@ function productsIn(root: string, base: string, origin: string): SensitivityProd
       }
       const scores: Record<CriterionId, Score> = {};
       const confidence: Record<CriterionId, Confidence | null> = {};
+      const notApplicable: CriterionId[] = [];
       for (const [criterion, entry] of Object.entries(assessment.criteria)) {
         scores[criterion] = entry.score;
         confidence[criterion] = entry.confidence;
+        if (entry.confidence === null && entry.applicable === false) notApplicable.push(criterion);
       }
-      out.push({ id: product.id, category, origin, retired: product.retired, scores, confidence });
+      out.push({
+        id: product.id,
+        category,
+        origin,
+        retired: product.retired,
+        scores,
+        confidence,
+        notApplicable,
+      });
     }
   }
   return out;
@@ -112,7 +124,16 @@ function inputFor(product: SensitivityProduct, rules: ScoringRules): ProductInpu
       ? (product.confidence[criterion] ?? null)
       : null;
   }
-  return { id: product.id, scores, confidence, retired: product.retired };
+  const notApplicable = rules.criteria.filter((criterion) =>
+    product.notApplicable.includes(criterion),
+  );
+  return {
+    id: product.id,
+    scores,
+    confidence,
+    retired: product.retired,
+    ...(notApplicable.length > 0 ? { notApplicable } : {}),
+  };
 }
 
 export interface RankRow {

@@ -76,7 +76,14 @@ export const evidenceFileSchema = z
   .superRefine((file, ctx) => checkUniqueIds(file.items, ctx, ['items']))
   .meta({ title: 'Evidence', description: 'The evidence items of one product.' });
 
-const subScoresSchema = z.record(kebabIdSchema, z.int().min(0).nullable());
+/** A sub-score that does not apply to the product (method 1.5.0, rule 8), apart from `null`. */
+export const NOT_APPLICABLE = 'na';
+
+/** Integer sub-score, `null` (not rated) or `"na"` (does not apply, method 1.5.0 and later). */
+const subScoresSchema = z.record(
+  kebabIdSchema,
+  z.union([z.int().min(0), z.literal(NOT_APPLICABLE)]).nullable(),
+);
 const evidenceRefsSchema = uniqueList(evidenceIdSchema);
 
 /** A scored criterion: an integer score, a confidence label and the rationale behind it. */
@@ -96,14 +103,31 @@ const ratedCriterionSchema = z.strictObject({
   sub_scores: subScoresSchema.optional(),
 });
 
-/** Not assessed: score and confidence are both `null` (shown as "not tested", never as 0). */
-const unratedCriterionSchema = z.strictObject({
-  confidence: z.null(),
-  score: z.null({ error: 'must be null when confidence is null' }),
-  rationale: textSchema.optional(),
-  evidence: evidenceRefsSchema.optional(),
-  sub_scores: subScoresSchema.optional(),
-});
+/**
+ * Not assessed: score and confidence are both `null` (shown as "not tested", never as 0). With
+ * `applicable: false` the criterion does not apply to the product (method 1.5.0, rule 8: none of
+ * its sub-criteria applies) and needs a rationale; absent means applicable.
+ */
+const unratedCriterionSchema = z
+  .strictObject({
+    confidence: z.null(),
+    score: z.null({ error: 'must be null when confidence is null' }),
+    applicable: z
+      .literal(false, { error: 'only false (leave it out when the criterion applies)' })
+      .optional(),
+    rationale: textSchema.optional(),
+    evidence: evidenceRefsSchema.optional(),
+    sub_scores: subScoresSchema.optional(),
+  })
+  .superRefine((entry, ctx) => {
+    if (entry.applicable === false && entry.rationale === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'required when the criterion is not applicable',
+        path: ['rationale'],
+      });
+    }
+  });
 
 /** score null ⇔ confidence null, expressed as a union on `confidence` so JSON Schema carries it. */
 export const assessmentCriterionSchema = z.discriminatedUnion(

@@ -18,11 +18,19 @@ import {
   type Weights,
 } from './types.ts';
 
-/** Weighted criteria (weight > 0) without a score, in method order. */
+/**
+ * Weighted criteria (weight > 0) without a score, in method order. A criterion that does not apply
+ * (rule 8) is not a gap: its weight is left out and the others are renormalised.
+ */
 export function gapsOf(product: CheckedProduct, weights: CheckedWeights): CriterionId[] {
   const gaps: CriterionId[] = [];
   for (const [criterion, weight] of weights.byCriterion) {
-    if (weight > 0 && product.scores.get(criterion) === null) gaps.push(criterion);
+    if (
+      weight > 0 &&
+      product.scores.get(criterion) === null &&
+      !product.notApplicable.has(criterion)
+    )
+      gaps.push(criterion);
   }
   return gaps;
 }
@@ -63,7 +71,7 @@ export function overallOf(
 
 /**
  * How a product is treated under a weighting:
- * - `complete`: every weighted criterion has a score;
+ * - `complete`: every weighted criterion that applies has a score;
  * - `ranked_with_gap`: some weighted criteria are null, the method ranks such products, and at
  *   least one weighted criterion has a score;
  * - `not_fully_rated`: some weighted criteria are null and the method does not rank such

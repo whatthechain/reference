@@ -26,6 +26,14 @@ export function fixtureTree(): string {
   return root;
 }
 
+/** A copy of fixtures/not-applicable (method 1.5.0+fixture, rule 8), plus a source register entry. */
+export function notApplicableTree(): string {
+  const root = tempDir('tree-na-');
+  cpSync(join(REPO_ROOT, 'fixtures', 'not-applicable'), root, { recursive: true });
+  put(root, 'sources/src-example-vendor.yaml', SOURCE);
+  return root;
+}
+
 export function put(root: string, path: string, text: string): void {
   mkdirSync(dirname(join(root, path)), { recursive: true });
   writeFileSync(join(root, path), text);
