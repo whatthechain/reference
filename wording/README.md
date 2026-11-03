@@ -66,6 +66,40 @@ A gate that knows the context of a text segment passes it to the matcher; the CM
 for those two nodes, and this repository's CI does for Markdown blockquote lines (`> …`). UI
 strings, assistant output, licence and embed texts have no context, so every rule applies to them.
 
+### What this repository's CI lints
+
+`pnpm wording` (`tools/review/src/wording.ts`, `FIELD_RULES`) lints the human-readable fields of
+the reference content: the criterion, sub-criterion and anchor names and descriptions of
+`method/versions/*.yaml`, the criterion translations (`translations/de.yaml`, `translations/es.yaml`,
+each under its own language's list), `method/**/*.md`, the `name` and `description` of
+`categories/*.yaml`, `criteria.*.rationale` of `products/*/*/assessment.yaml`,
+`items.*.statement` of `products/*/*/evidence.yaml`, `changes.*.reason` of `changes/*.yaml` and the
+whole of `committee/**/*.md`. Ids, source titles, URLs and `fixtures/` are not linted.
+
+Two kinds of text are not WhatTheChain's words and are never a hit. The exceptions live in the tool,
+not in the lists, so the lists (which the platform hashes into its own lint) stay as reviewed:
+
+- **Names of rated products**, in every linted field: the `name` of every
+  `products/<category>/<id>/product.yaml` (the product schema has no brand or alias field).
+  Matching normalises like the matcher (case, accents, apostrophes, hyphens and spaces between the
+  words), so "Best Wallet" also covers "BEST WALLET", "Best-Wallet", "bestwallet" and the
+  possessive "Best Wallet's". A name of several words written without a space may carry any ending
+  ("bestwallettoken"). Domains are covered through the name: a full stop ends a word, so
+  "bestwallet.com" and "help.bestwallet.com" hold the name "bestwallet" and the rest is no term. A
+  generic plural or longer word ("best wallets", without an apostrophe) is not the name and is still
+  a hit; a generic "best wallet" in the singular cannot be told from the name and passes.
+- **Verbatim quotes in evidence statements**, in `items.*.statement` of
+  `products/*/*/evidence.yaml` only: text inside "…", “…”, '…' or ‘…’ (YAML escapes such as `\"`
+  and `''` resolved) is the provider's words. A straight or single mark opens a quote only after a
+  non-word character and before a non-space, and closes it only after a non-space and before a
+  non-word character, so the apostrophes of "it's" and "Ledger's" never start one; a mark without
+  its closing mark quotes nothing. A hit outside the quotes of the same statement is still reported.
+  Rationales, method files, minutes and changes are linted in full, quotes included: there the
+  words are WhatTheChain's, and a quotation belongs in a Markdown blockquote with attribution.
+
+`LEGAL_REVIEW(wording-exceptions)`: counsel reviews that quoted provider text in evidence statements
+and the names of rated products are exempt from the wording lint.
+
 ### The verdict rule
 
 `verdict` names words that pass judgement on a party: "scam", "fraud", "rigged" ("Betrüger",
