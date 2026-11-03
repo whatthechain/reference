@@ -14,6 +14,7 @@ import {
   EVIDENCE,
   FIXTURE,
   fixtureTree,
+  notApplicableTree,
   put,
   tempDir,
   TRANSLATIONS_DE,
@@ -422,5 +423,49 @@ describe('py-check on a bundle', () => {
       expect(result.stdout).toContain('FAIL');
       expect(result.stderr).toContain('MISMATCH');
     }
+  });
+});
+
+describe('not applicable (method 1.5.0, rule 8)', () => {
+  it('scores na with the 1.5.0 arithmetic and lists not-applicable criteria in the bundle', () => {
+    const root = notApplicableTree();
+    const bundle = buildBundle({ root, tag: 'ratings-2026-11-15', generatedAt: AT });
+    expect(parseBundle(JSON.parse(renderBundle(bundle).bundle))).toBeDefined();
+    const products = bundle.categories['exchanges']?.products ?? {};
+    expect(products['exchanges/exchange-euro']).toMatchObject({
+      scores: { security: 14, cost: null, usability: null, 'fiat-access': 75 },
+      not_applicable: ['cost'],
+    });
+    expect(products['exchanges/exchange-rated']).not.toHaveProperty('not_applicable');
+    const report = scoreContent(loadValidTree(root));
+    expect(report.categories['exchanges']?.products['exchanges/exchange-closed']?.null_policy).toBe(
+      'complete',
+    );
+    const file = join(root, 'bundle.json');
+    writeFileSync(file, renderBundle(bundle).bundle);
+    const py = spawnSync(
+      'python3',
+      [join(REPO_ROOT, 'tools/py-check/check.py'), '--root', root, file],
+      {
+        encoding: 'utf8',
+      },
+    );
+    expect(py.stdout).toContain('ok ');
+    expect(py.status).toBe(0);
+  });
+
+  it('refuses a bundle whose not_applicable differs from the library', () => {
+    const bundle = buildBundle({
+      root: notApplicableTree(),
+      tag: 'ratings-2026-11-15',
+      generatedAt: AT,
+    });
+    const raw = JSON.parse(renderBundle(bundle).bundle) as {
+      categories: { exchanges: { products: Record<string, { not_applicable?: string[] }> } };
+    };
+    delete raw.categories.exchanges.products['exchanges/exchange-euro']?.not_applicable;
+    expect(() => parseBundle(raw)).toThrow(
+      'must list the criteria the assessment marks applicable: false (cost)',
+    );
   });
 });

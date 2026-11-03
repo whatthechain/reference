@@ -41,12 +41,20 @@ export interface ProductInput {
   readonly scores: Readonly<Record<CriterionId, Score>>;
   readonly confidence: Readonly<Record<CriterionId, Confidence | null>>;
   readonly retired?: boolean;
+  /**
+   * Criteria that do not apply to the product (method 1.5.0, rule 8). Their score is `null`; they
+   * leave the overall score like any `null`, but they are not gaps.
+   */
+  readonly notApplicable?: readonly CriterionId[];
 }
 
 /** How a product is treated under a weighting. */
 export type NullPolicyResult = 'complete' | NullPolicyRule;
 
-/** One row of a ranked list. `gaps` are the weighted criteria without a score, in method order. */
+/**
+ * One row of a ranked list. `gaps` are the weighted criteria without a score that apply, in method
+ * order.
+ */
 export interface RankedEntry {
   readonly id: ProductId;
   readonly overall: number;

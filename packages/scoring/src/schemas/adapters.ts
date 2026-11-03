@@ -8,8 +8,17 @@ import type {
 } from '../core/types.ts';
 import { roundHalfEven } from '../core/arithmetic.ts';
 import { SchemaError, type SchemaIssue } from './errors.ts';
+import { compareSemver } from './semver.ts';
 import type { Anchor, Catalogue, Criterion, MethodVersion, SubCriteria } from './method.ts';
-import type { Assessment, AssessmentCriterion, Product } from './product.ts';
+import {
+  NOT_APPLICABLE,
+  type Assessment,
+  type AssessmentCriterion,
+  type Product,
+} from './product.ts';
+
+/** One value of `sub_scores`: an integer, `null` (not rated) or `"na"` (does not apply). */
+export type SubScore = number | typeof NOT_APPLICABLE | null;
 
 /** The catalogue of `category`, or a SchemaError naming the categories the method defines. */
 export function catalogueOf(method: MethodVersion, category: string): Catalogue {
@@ -53,40 +62,67 @@ export function defaultWeights(method: MethodVersion, category: string): Weights
   return weights;
 }
 
-/** The criterion score that `weighted_mean` derives from sub-scores, and the weight that was rated. */
+/** The criterion score that `weighted_mean` derives from sub-scores, and the weights behind it. */
 export interface Aggregate {
-  /** `null` when the rated weight is below `min_rated_weight`. */
+  /** `null` when the rated weight is below the minimum share of the weight that applies. */
   readonly score: number | null;
   /** Sum of the weights of the sub-criteria with a sub-score (0..100). */
   readonly ratedWeight: number;
+  /** Sum of the weights of the sub-criteria that are not `na` (0..100; 100 without `na`). */
+  readonly applicableWeight: number;
 }
+
+/** The method version from which `na` sub-scores and `applicable: false` exist (rule 8). */
+export const NOT_APPLICABLE_SINCE = '1.5.0';
+
+/** Whether `version` may record sub-criteria and criteria that do not apply. */
+export const allowsNotApplicable = (version: string): boolean =>
+  compareSemver(version, NOT_APPLICABLE_SINCE) >= 0;
 
 /**
  * Method 1.2.0 `weighted_mean`: round_half_even(Σ weight·sub-score / Σ weight) over the rated
  * sub-criteria, rescaled from the sub-criterion scale to 0..100, and only when the rated weight
- * reaches `min_rated_weight`. Integer arithmetic throughout, so the value is reproducible with a
+ * reaches `min_rated_weight` percent of the weight that applies: ratedWeight × 100 ≥
+ * min_rated_weight × applicableWeight. A sub-criterion that does not apply (`na`, method 1.5.0)
+ * leaves the mean and the applicable weight; without `na` the applicable weight is 100 and the
+ * rule is that of 1.2.0. Integer arithmetic throughout, so the value is reproducible with a
  * calculator. Sub-criteria without a weight count as 0 (a catalogue without aggregation).
  */
 export function aggregateSubScores(
   sub: SubCriteria,
-  subScores: Readonly<Record<string, number | null>>,
+  subScores: Readonly<Record<string, SubScore>>,
 ): Aggregate {
   let numerator = 0;
   let ratedWeight = 0;
+  let applicableWeight = 0;
   for (const item of sub.items) {
     const value = Object.hasOwn(subScores, item.id) ? subScores[item.id] : null;
-    if (value === null || value === undefined || item.weight === undefined) continue;
+    if (item.weight === undefined || value === NOT_APPLICABLE) continue;
+    applicableWeight += item.weight;
+    if (value === null || value === undefined) continue;
     numerator += item.weight * value;
     ratedWeight += item.weight;
   }
-  if (ratedWeight === 0 || ratedWeight < (sub.min_rated_weight ?? 1)) {
-    return { score: null, ratedWeight };
+  const minimum = sub.min_rated_weight ?? 1;
+  if (ratedWeight === 0 || ratedWeight * 100 < minimum * applicableWeight) {
+    return { score: null, ratedWeight, applicableWeight };
   }
-  return { score: roundHalfEven(numerator * 100, ratedWeight * sub.scale), ratedWeight };
+  return {
+    score: roundHalfEven(numerator * 100, ratedWeight * sub.scale),
+    ratedWeight,
+    applicableWeight,
+  };
 }
 
 const anchorScores = (anchors: readonly Anchor[]) =>
   anchors.map((anchor) => anchor.score).join(', ');
+
+/** "weight 40" before 1.5.0, "40 of the 60 that apply" when a sub-criterion is `na`. */
+function carried({ ratedWeight, applicableWeight }: Aggregate, withNa: boolean): string {
+  return withNa
+    ? `${String(ratedWeight)} of the ${String(applicableWeight)} that apply`
+    : `weight ${String(ratedWeight)}`;
+}
 
 /** Checks one criterion entry against its anchors and aggregation (method 1.2.0 and later). */
 function checkAnchored(
@@ -96,6 +132,7 @@ function checkAnchored(
   issues: SchemaIssue[],
 ): void {
   const path = `criteria.${criterion}`;
+  const notApplicable = entry.confidence === null && entry.applicable === false;
   if (definition.anchors !== undefined && entry.score !== null) {
     if (!definition.anchors.some((anchor) => anchor.score === entry.score)) {
       issues.push({
@@ -105,7 +142,15 @@ function checkAnchored(
     }
   }
   const sub = definition.sub_criteria;
-  if (sub === undefined) return;
+  if (sub === undefined) {
+    if (notApplicable) {
+      issues.push({
+        path: `${path}.applicable`,
+        message: 'only a criterion with sub-criteria can be not applicable (rule 8)',
+      });
+    }
+    return;
+  }
   for (const item of sub.items) {
     const value = entry.sub_scores?.[item.id];
     if (item.anchors !== undefined && typeof value === 'number') {
@@ -117,12 +162,25 @@ function checkAnchored(
       }
     }
   }
-  if (sub.aggregation !== 'weighted_mean') return;
+  if (sub.aggregation !== 'weighted_mean') {
+    if (notApplicable) {
+      issues.push({
+        path: `${path}.applicable`,
+        message: 'only a criterion whose sub-scores are aggregated can be not applicable (rule 8)',
+      });
+    }
+    return;
+  }
   if (entry.sub_scores === undefined) {
     if (entry.score !== null) {
       issues.push({
         path: `${path}.sub_scores`,
         message: 'required: the score is the weighted mean of the sub-scores',
+      });
+    } else if (notApplicable) {
+      issues.push({
+        path: `${path}.sub_scores`,
+        message: 'required: applicable: false needs every sub-criterion to be na',
       });
     }
     return;
@@ -135,12 +193,31 @@ function checkAnchored(
     });
     return;
   }
-  const { score, ratedWeight } = aggregateSubScores(sub, entry.sub_scores);
+  const aggregate = aggregateSubScores(sub, entry.sub_scores);
+  const { score, ratedWeight, applicableWeight } = aggregate;
+  const withNa = applicableWeight < 100;
+  if (applicableWeight === 0) {
+    if (!notApplicable) {
+      issues.push({
+        path: `${path}.applicable`,
+        message: 'no sub-criterion applies: the criterion must be applicable: false',
+      });
+    }
+    return;
+  }
+  if (notApplicable) {
+    issues.push({
+      path: `${path}.applicable`,
+      message: 'applicable: false needs every sub-criterion to be na',
+    });
+    return;
+  }
+  const share = `${String(sub.min_rated_weight)}${withNa ? ' %' : ''}`;
   if (entry.score === null) {
     if (score !== null) {
       issues.push({
         path: `${path}.score`,
-        message: `is null, but the rated sub-criteria carry weight ${String(ratedWeight)} (at least ${String(sub.min_rated_weight)}): the score is ${String(score)}`,
+        message: `is null, but the rated sub-criteria carry ${carried(aggregate, withNa)} (at least ${share}): the score is ${String(score)}`,
       });
     }
     return;
@@ -148,7 +225,7 @@ function checkAnchored(
   if (score === null) {
     issues.push({
       path: `${path}.score`,
-      message: `must be null: the rated sub-criteria carry weight ${String(ratedWeight)}, less than ${String(sub.min_rated_weight)}`,
+      message: `must be null: the rated sub-criteria carry ${carried(aggregate, withNa)}, less than ${share}`,
     });
     return;
   }
@@ -158,10 +235,12 @@ function checkAnchored(
       message: `is ${String(entry.score)}, but the weighted mean of the sub-scores is ${String(score)}`,
     });
   }
-  if (entry.confidence === 'high' && ratedWeight < 100) {
+  if (entry.confidence === 'high' && ratedWeight < applicableWeight) {
     issues.push({
       path: `${path}.confidence`,
-      message: 'cannot be high while a sub-criterion is not rated',
+      message: withNa
+        ? 'cannot be high while a sub-criterion that applies is not rated'
+        : 'cannot be high while a sub-criterion is not rated',
     });
   }
 }
@@ -189,11 +268,32 @@ export function toProductInput(
 
   const scores: Record<CriterionId, Score> = {};
   const confidence: Record<CriterionId, Confidence | null> = {};
+  const notApplicable: CriterionId[] = [];
+  const isNotApplicable = (entry: AssessmentCriterion | undefined) =>
+    entry?.confidence === null && entry.applicable === false;
+
+  if (!allowsNotApplicable(assessment.method_version)) {
+    const since = `needs method ${NOT_APPLICABLE_SINCE} or later (assessment is ${assessment.method_version})`;
+    for (const [criterion, entry] of Object.entries(assessment.criteria)) {
+      if (isNotApplicable(entry)) {
+        issues.push({ path: `criteria.${criterion}.applicable`, message: since });
+      }
+      for (const [id, value] of Object.entries(entry.sub_scores ?? {})) {
+        if (value === NOT_APPLICABLE) {
+          issues.push({
+            path: `criteria.${criterion}.sub_scores.${id}`,
+            message: `"${NOT_APPLICABLE}" ${since}`,
+          });
+        }
+      }
+    }
+  }
 
   if (method === undefined) {
     for (const [criterion, entry] of Object.entries(assessment.criteria)) {
       scores[criterion] = entry.score;
       confidence[criterion] = entry.confidence;
+      if (isNotApplicable(entry)) notApplicable.push(criterion);
     }
   } else {
     if (assessment.method_version !== method.version) {
@@ -230,7 +330,7 @@ export function toProductInput(
             path: `criteria.${criterion}.sub_scores.${id}`,
             message: 'unknown sub-criterion',
           });
-        } else if (value !== null && value > sub.scale) {
+        } else if (typeof value === 'number' && value > sub.scale) {
           issues.push({
             path: `criteria.${criterion}.sub_scores.${id}`,
             message: `must be at most ${String(sub.scale)}`,
@@ -244,9 +344,16 @@ export function toProductInput(
         : undefined;
       scores[criterion] = entry?.score ?? null;
       confidence[criterion] = entry?.confidence ?? null;
+      if (isNotApplicable(entry)) notApplicable.push(criterion);
     }
   }
 
   if (issues.length > 0) throw new SchemaError(issues, source);
-  return { id: product.id, scores, confidence, retired: product.retired };
+  return {
+    id: product.id,
+    scores,
+    confidence,
+    retired: product.retired,
+    ...(notApplicable.length > 0 ? { notApplicable } : {}),
+  };
 }

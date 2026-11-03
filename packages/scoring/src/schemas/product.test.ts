@@ -191,3 +191,25 @@ items:
     ).toEqual([{ path: 'items[1].id', message: 'duplicate id "ev-001"' }]);
   });
 });
+
+describe('not applicable in the assessment schema (method 1.5.0)', () => {
+  const at = (cost: object) =>
+    parseAssessment({ product_id: 'exchanges/x', method_version: '1.5.0', criteria: { cost } });
+  const closed = { applicable: false, score: null, confidence: null, rationale: 'Closed.' };
+
+  it('accepts na sub-scores and applicable: false on an unrated criterion', () => {
+    expect(at({ ...closed, sub_scores: { spread: 'na', fees: null, x: 25 } }).criteria['cost']).toEqual({
+      ...closed,
+      sub_scores: { spread: 'na', fees: null, x: 25 },
+    });
+  });
+
+  it.each([
+    ['applicable: true', { ...closed, applicable: true }, 'criteria.cost.applicable'],
+    ['no rationale', { ...closed, rationale: undefined }, 'criteria.cost.rationale'],
+    ['a score', { ...closed, score: 50, confidence: 'low' }, 'unknown key "applicable"'],
+    ['another string', { ...closed, sub_scores: { spread: 'n/a' } }, 'criteria.cost.sub_scores.spread'],
+  ])('refuses %s', (_, cost, path) => {
+    expect(() => at(cost)).toThrow(path);
+  });
+});

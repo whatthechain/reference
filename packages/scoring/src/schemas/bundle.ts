@@ -35,6 +35,8 @@ const bundleProductSchema = z.strictObject({
   confidence: z.record(criterionIdSchema, confidenceSchema.nullable()).optional(),
   overall_confidence: confidenceSchema.nullable().optional(),
   retired: z.boolean().optional(),
+  /** Criteria that do not apply (method 1.5.0, rule 8), in method order; absent when none. */
+  not_applicable: uniqueList(criterionIdSchema).min(1).optional(),
 });
 
 const bundleCategorySchema = z.strictObject({
@@ -56,8 +58,11 @@ const bundleChangeSchema = z.strictObject({
   event_type: z.enum(CHANGE_EVENT_TYPES).optional(),
 });
 
-/** Relative, forward-slash path inside the repository (no `..`, no leading slash). */
-const repoPathSchema = z.string().regex(/^(?!\/)(?!.*(?:^|\/)\.\.?(?:\/|$))[A-Za-z0-9._\-/]+$/, {
+/**
+ * Relative, forward-slash path inside the repository (no `..`, no leading slash). `+` is allowed
+ * for a method version file with semver build metadata (`method/1.5.0+fixture.yaml`).
+ */
+const repoPathSchema = z.string().regex(/^(?!\/)(?!.*(?:^|\/)\.\.?(?:\/|$))[A-Za-z0-9._+\-/]+$/, {
   error: 'must be a relative repository path',
 });
 
@@ -294,6 +299,18 @@ function checkLibrary(bundle: BundleShape, ctx: z.core.$RefinementCtx): void {
           code: 'custom',
           message: `must match library product retired (${String(product.retired)})`,
           path: [...path, 'retired'],
+        });
+      }
+      const notApplicable = Object.entries(assessment.criteria)
+        .filter(([, value]) => value.confidence === null && value.applicable === false)
+        .map(([criterion]) => criterion)
+        .sort();
+      const listed = [...(entry.not_applicable ?? [])].sort();
+      if (JSON.stringify(listed) !== JSON.stringify(notApplicable)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `must list the criteria the assessment marks applicable: false (${notApplicable.join(', ') || 'none'})`,
+          path: [...path, 'not_applicable'],
         });
       }
       const criteria = new Set([...Object.keys(entry.scores), ...Object.keys(assessment.criteria)]);

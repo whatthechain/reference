@@ -24,6 +24,8 @@ export interface CheckedProduct {
   readonly input: ProductInput;
   readonly scores: ReadonlyMap<CriterionId, number | null>;
   readonly confidence: ReadonlyMap<CriterionId, Confidence | null>;
+  /** Criteria that do not apply (rule 8); each has a `null` score. */
+  readonly notApplicable: ReadonlySet<CriterionId>;
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -143,7 +145,37 @@ export function checkProduct(product: ProductInput, rules: ScoringRules): Checke
     scores.set(criterion, score === 0 ? 0 : score);
     confidence.set(criterion, label);
   }
-  return { input: product, scores, confidence };
+  const notApplicable = new Set<CriterionId>();
+  if (product.notApplicable !== undefined) {
+    if (!Array.isArray(product.notApplicable)) {
+      throw new ScoringError('invalid_score', `${id}: notApplicable must be an array`, id);
+    }
+    for (const criterion of product.notApplicable as readonly unknown[]) {
+      if (typeof criterion !== 'string' || !known.has(criterion)) {
+        throw new ScoringError(
+          'unknown_criterion',
+          `${id} notApplicable names an unknown criterion: ${String(criterion)}`,
+          typeof criterion === 'string' ? criterion : undefined,
+        );
+      }
+      if (notApplicable.has(criterion)) {
+        throw new ScoringError(
+          'invalid_score',
+          `${id}: criterion listed twice as not applicable: ${criterion}`,
+          criterion,
+        );
+      }
+      if (scores.get(criterion) !== null) {
+        throw new ScoringError(
+          'invalid_score',
+          `${id}: ${criterion} is not applicable and must have a null score`,
+          criterion,
+        );
+      }
+      notApplicable.add(criterion);
+    }
+  }
+  return { input: product, scores, confidence, notApplicable };
 }
 
 /** Validates every product and rejects duplicate ids. */

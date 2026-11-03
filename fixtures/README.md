@@ -43,6 +43,18 @@ The exchange and on-ramp fixtures use the eight criteria of method v1.1.0 and it
 - These fixtures are computed under the generic golden cases (`default`, `equal`, `default-not-fully-rated`); Appendix A keeps its own cases.
 - The sensitivity report (`pnpm sensitivity`) scores these products under the real method versions in `method/versions/`, per category.
 
+## `not-applicable/`
+
+Fictional exchanges for rule 8 of method 1.5.0 (sub-criteria that do not apply). The fixture method version is `1.5.0+fixture`: build metadata does not count in semver precedence, so the rule of 1.5.0 applies while the name still says fixture. Its catalogue is the exchanges fixture catalogue with weighted sub-criteria on security, cost, usability and fiat access (the weights of method 1.5.0). It is not merged into the platform's fixture bundle, whose method version is `0.0.0-fixture`.
+
+| Product id                  | Case                                                                                                                                                                 | Overall (default weights) |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `exchanges/exchange-euro`   | Fiat access 40 of the 60 that apply (75); security without crypto withdrawals, 55 of 85 (14); cost not applicable; usability 20 of 75, below 50 % (not rated, a gap) | 58 (gap: usability)       |
+| `exchanges/exchange-closed` | Closed to new customers: cost not applicable, everything else rated. Not a gap: `complete`, and ranked under `not_fully_rated` too                                   | 77                        |
+| `exchanges/exchange-rated`  | Fiat access with nothing rated on SEPA and cards and local rails `na`: not rated (a gap)                                                                             | 73 (gap: fiat-access)     |
+
+The release tests derive a 1.4.0 copy of this tree and check that the release refuses every `na` and `applicable: false` in it.
+
 ## `committee/`
 
 Fictional committee documents (P2-M3) for the platform's fixture bundles: `minutes/2026-10-01.md` (minutes of a fixture session) and `disputes/D-2026-FX0001.md` (an upheld dispute decision on `hardware-wallets/hardware-a`). The platform's `regenerate.sh` puts the minutes into every fixture bundle and the decision into the next release (`ratings-2026-11-15`), whose change entry it explains. The front matter format is the one of `committee/minutes/*.md` and `committee/disputes/*.md` (schema `committee-front-matter`).

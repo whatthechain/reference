@@ -28,6 +28,8 @@ export interface ProductScores {
   readonly overall_confidence: Confidence | null;
   readonly null_policy: NullPolicyResult;
   readonly retired: boolean;
+  /** Criteria that do not apply, in method order; absent when none. */
+  readonly not_applicable?: string[];
 }
 
 export interface CategoryScores {
@@ -65,6 +67,13 @@ export function scoreContent(content: Content): ScoreReport {
         overall_confidence: overallConfidence(input, weights, rules),
         null_policy: nullPolicy(input, weights, rules),
         retired: input.retired === true,
+        ...(input.notApplicable === undefined
+          ? {}
+          : {
+              not_applicable: rules.criteria.filter((criterion) =>
+                input.notApplicable?.includes(criterion),
+              ),
+            }),
       };
     }
     const ranking = rank(inputs, weights, rules);
