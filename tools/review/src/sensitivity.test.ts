@@ -1,8 +1,9 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { MethodVersion } from '@whatthechain/scoring/schemas';
+import { parse } from 'yaml';
+import { compareSemver, type MethodVersion } from '@whatthechain/scoring/schemas';
 import { main } from './cli.ts';
 import { loadTree } from './load.ts';
 import { fixtureRepo, REFERENCE_ROOT, type Repo } from './repo.test-data.ts';
@@ -256,12 +257,24 @@ describe('cli sensitivity', () => {
   it('compares the two newest method versions of the working tree', () => {
     const result = run(['sensitivity', '--root', REFERENCE_ROOT]);
     expect(result.code).toBe(0);
-    // 1.2.0 adds anchors and sub-criterion weights only: criteria and default weights, which the
-    // sensitivity report compares, are unchanged in every catalogue.
-    expect(result.out).toContain('## Method sensitivity: 1.1.0 → 1.2.0');
-    expect(result.out).toContain('### `exchanges` (catalogue unchanged)');
-    expect(result.out).toContain('### `on-ramps` (catalogue unchanged)');
-    expect(result.out).toContain('### `hardware-wallets` (catalogue unchanged)');
+    // The two newest versions of the tree, whichever they are: a new method version must not
+    // break this test.
+    const versions = readdirSync(join(REFERENCE_ROOT, 'method', 'versions'))
+      .filter((name) => name.endsWith('.yaml'))
+      .map((name) => name.slice(0, -'.yaml'.length))
+      .sort(compareSemver);
+    const [previous, newest] = versions.slice(-2);
+    expect(result.out).toContain(`## Method sensitivity: ${previous ?? ''} → ${newest ?? ''}`);
+    const catalogues = Object.keys(
+      (
+        parse(
+          readFileSync(join(REFERENCE_ROOT, 'method', 'versions', `${newest ?? ''}.yaml`), 'utf8'),
+        ) as MethodVersion
+      ).catalogues,
+    );
+    expect(catalogues.length).toBeGreaterThan(0);
+    // Each catalogue of the newest version gets its section (changed, unchanged or new).
+    for (const catalogue of catalogues) expect(result.out).toContain(`### \`${catalogue}\` (`);
     expect(result.out).toContain(
       'Not compared (no catalogue in either version): `privacy-assets`.',
     );
