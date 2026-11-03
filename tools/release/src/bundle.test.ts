@@ -171,6 +171,50 @@ describe('bundle', () => {
     expect(() => parseBundle(JSON.parse(renderBundle(bundle).bundle))).not.toThrow();
   });
 
+  it('carries short names with the English name they shorten as their source', () => {
+    const root = fixtureTree();
+    put(
+      root,
+      'translations/en.yaml',
+      'language: en\nmethod_version: 0.0.0-fixture\ncatalogues:\n  hardware-wallets:\n    regulatory:\n      short_name: Regulation\n      state: approved\n',
+    );
+    put(
+      root,
+      'translations/de.yaml',
+      'language: de\nmethod_version: 0.0.0-fixture\ncatalogues:\n  hardware-wallets:\n    regulatory:\n      short_name: Regulierung\n      state: draft\n',
+    );
+    const bundle = buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: AT });
+    const regulatory = bundle.library.method_translations?.map(
+      ({ language, field, text, state, source_text }) => ({
+        language,
+        field,
+        text,
+        state,
+        source_text,
+      }),
+    );
+    const name = bundle.library.method.catalogues['hardware-wallets']?.criteria.find(
+      (c) => c.id === 'regulatory',
+    )?.name;
+    expect(regulatory).toEqual([
+      {
+        language: 'de',
+        field: 'short_name',
+        text: 'Regulierung',
+        state: 'draft',
+        source_text: name,
+      },
+      {
+        language: 'en',
+        field: 'short_name',
+        text: 'Regulation',
+        state: 'approved',
+        source_text: name,
+      },
+    ]);
+    expect(() => parseBundle(JSON.parse(renderBundle(bundle).bundle))).not.toThrow();
+  });
+
   it('leaves unassessed products out of the library, and keeps evidence and registers', () => {
     const root = fixtureTree();
     put(root, 'products/hardware-wallets/hardware-a/evidence.yaml', EVIDENCE);

@@ -1,13 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Method translations",
-  "description": "The criterion names and descriptions of the method in one other language.",
+  "description": "The criterion names, descriptions and short names of the method in one language (English: short names only).",
   "type": "object",
   "properties": {
     "language": {
       "type": "string",
       "enum": [
         "de",
+        "en",
         "es"
       ]
     },
@@ -39,6 +40,11 @@
             "description": {
               "type": "string",
               "minLength": 1
+            },
+            "short_name": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S{1,20}$"
             },
             "state": {
               "type": "string",

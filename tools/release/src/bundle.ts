@@ -197,7 +197,7 @@ export function bundleTranslations(content: Content): BundleMethodTranslation[] 
             field,
             text,
             state: translation.state,
-            source_text: source[field],
+            source_text: field === 'short_name' ? source.name : source[field],
           });
         }
       }

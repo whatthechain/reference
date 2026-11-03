@@ -34,11 +34,26 @@ describe('method translations (ADR-167 of the platform)', () => {
         },
       }),
     ).toEqual([
-      'language: Invalid option: expected one of "de"|"es"',
+      'language: Invalid option: expected one of "de"|"en"|"es"',
       'catalogues.hardware-wallets.security: unknown key "title"',
-      'catalogues.hardware-wallets.security: a translation needs a name or a description',
+      'catalogues.hardware-wallets.security: a translation needs a name, a description or a short name',
       'catalogues.hardware-wallets.cost.state: Invalid option: expected one of "draft"|"reviewed"|"approved"',
-      'catalogues.hardware-wallets.control: a translation needs a name or a description',
+      'catalogues.hardware-wallets.control: a translation needs a name, a description or a short name',
+    ]);
+  });
+
+  it('takes a short name of one word, and English short names only', () => {
+    const at = (language: string, entry: object) =>
+      messages({ ...file, language, catalogues: { 'hardware-wallets': { regulatory: entry } } });
+    expect(at('de', { short_name: 'Regulierung', state: 'approved' })).toEqual([]);
+    expect(at('en', { short_name: 'Regulation', state: 'approved' })).toEqual([]);
+    expect(at('de', { short_name: 'Regulatory status', state: 'draft' })).toEqual([
+      'catalogues.hardware-wallets.regulatory.short_name: must be one word of at most 20 characters',
+    ]);
+    expect(at('es', { short_name: 'Situaciónregulatoria', state: 'draft' })).toEqual([]);
+    expect(at('es', { short_name: 'Situaciónregulatorias', state: 'draft' })).toHaveLength(1);
+    expect(at('en', { name: 'Regulation', short_name: 'Regulation', state: 'approved' })).toEqual([
+      'catalogues.hardware-wallets.regulatory.name: English carries short names only: the method owns the name and description',
     ]);
   });
 
