@@ -27,6 +27,8 @@ changes/            changelog entries, one file per pull request that changes sc
 keys/minisign.pub   the release signing public key (after the key ceremony, docs/releasing.md)
 docs/releasing.md   release workflow, bundle and signature formats, key ceremony and rotation
 docs/governance.md  code owners, branch protection, the four-eyes rule and labels
+translations/       the criterion names and descriptions in German and Spanish (ADR-167 of the
+                    platform); the language's reviewer approves them in the pull request
 wording/            wording lists (en, de, es)
 registers/conflicts/  the conflict-of-interest register (ADR-150 of the platform)
 .github/workflows/  CI

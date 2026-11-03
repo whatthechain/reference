@@ -123,6 +123,41 @@ describe('bundle library', () => {
     expect(paths(other)).toEqual(['library.evidence[1].product_id']);
   });
 
+  it('carries criterion translations sorted, without duplicates, for criteria of its method', () => {
+    const input = sample();
+    const library = input['library'] as Mutable;
+    expect(parseBundle(input).library.method_translations).toBe(undefined);
+    const entry = (criterion: string, field: string) => ({
+      language: 'es',
+      category: 'hardware-wallets',
+      criterion,
+      field,
+      text: 'Seguridad',
+      state: 'draft',
+      source_text: 'Security',
+    });
+    library['method_translations'] = [entry('security', 'name'), entry('cost', 'name')];
+    expect(messages(input)).toEqual([
+      'library.method_translations[1]: must be sorted by language, category, criterion and field',
+    ]);
+    library['method_translations'] = [
+      entry('security', 'description'),
+      entry('security', 'name'),
+      entry('security', 'name'),
+      entry('stability', 'name'),
+      { ...entry('stability', 'title'), language: 'fr' },
+    ];
+    expect(messages(input)).toEqual([
+      'library.method_translations[4].language: Invalid option: expected one of "de"|"es"',
+      'library.method_translations[4].field: Invalid option: expected one of "name"|"description"',
+    ]);
+    library['method_translations'].pop();
+    expect(messages(input)).toEqual([
+      'library.method_translations[2]: duplicate translation',
+      'library.method_translations[3].criterion: criterion "hardware-wallets/stability" is not in library.method',
+    ]);
+  });
+
   it('accepts and ignores the library content of bundles built before ADR-162', () => {
     const input = sample();
     const library = input['library'] as Mutable;

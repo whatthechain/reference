@@ -202,13 +202,17 @@ describe('anchors and aggregation (method 1.2.0)', () => {
     { score: 0, description: 'None.' },
     { score: top, description: 'All.' },
   ];
-  function withAggregation(change: (sub: Record<string, unknown>, items: Record<string, unknown>[]) => void) {
+  function withAggregation(
+    change: (sub: Record<string, unknown>, items: Record<string, unknown>[]) => void,
+  ) {
     return issuesAfter((m) => {
       const security = m.catalogues['hardware-wallets']?.criteria.find((c) => c.id === 'security');
       const sub = security?.sub_criteria as unknown as Record<string, unknown>;
       const items = sub['items'] as Record<string, unknown>[];
       Object.assign(sub, { aggregation: 'weighted_mean', min_rated_weight: 50 });
-      items.forEach((item, i) => Object.assign(item, { weight: i === 0 ? 60 : 40, anchors: anchors(1000) }));
+      items.forEach((item, i) =>
+        Object.assign(item, { weight: i === 0 ? 60 : 40, anchors: anchors(1000) }),
+      );
       change(sub, items);
     });
   }
@@ -218,9 +222,9 @@ describe('anchors and aggregation (method 1.2.0)', () => {
   });
 
   it('requires weights summing to 100, anchors and a minimum rated weight', () => {
-    expect(withAggregation((_, items) => Object.assign(items[0] ?? {}, { weight: 50 }))[0]?.message).toBe(
-      'sub-criterion weights must sum to 100, not 90',
-    );
+    expect(
+      withAggregation((_, items) => Object.assign(items[0] ?? {}, { weight: 50 }))[0]?.message,
+    ).toBe('sub-criterion weights must sum to 100, not 90');
     expect(withAggregation((_, items) => delete items[1]?.['anchors'])[0]?.message).toBe(
       'required with aggregation',
     );
@@ -230,11 +234,9 @@ describe('anchors and aggregation (method 1.2.0)', () => {
   });
 
   it('rejects weights without aggregation and anchors off the scale or out of order', () => {
-    expect(withAggregation((sub) => delete sub['aggregation']).map((issue) => issue.message)).toEqual([
-      'only with aggregation',
-      'only with aggregation',
-      'only with aggregation',
-    ]);
+    expect(
+      withAggregation((sub) => delete sub['aggregation']).map((issue) => issue.message),
+    ).toEqual(['only with aggregation', 'only with aggregation', 'only with aggregation']);
     expect(
       withAggregation((_, items) =>
         Object.assign(items[0] ?? {}, {
@@ -254,13 +256,17 @@ describe('anchors and aggregation (method 1.2.0)', () => {
   it('accepts criterion anchors only without sub-criteria', () => {
     expect(
       issuesAfter((m) => {
-        const recovery = m.catalogues['hardware-wallets']?.criteria.find((c) => c.id === 'recovery');
+        const recovery = m.catalogues['hardware-wallets']?.criteria.find(
+          (c) => c.id === 'recovery',
+        );
         Object.assign(recovery ?? {}, { anchors: anchors(100) });
       }),
     ).toEqual([]);
     expect(
       issuesAfter((m) => {
-        const security = m.catalogues['hardware-wallets']?.criteria.find((c) => c.id === 'security');
+        const security = m.catalogues['hardware-wallets']?.criteria.find(
+          (c) => c.id === 'security',
+        );
         Object.assign(security ?? {}, { anchors: anchors(100) });
       })[0]?.message,
     ).toBe('a criterion with sub-criteria carries its anchors on the sub-criteria');

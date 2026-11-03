@@ -3,9 +3,7 @@ import { bundleSchema } from './bundle.ts';
 import { changesFileSchema } from './changes.ts';
 import { committeeFrontMatterSchema } from './committee.ts';
 import { conflictEntrySchema } from './conflicts.ts';
-import {
-  sourceSchema,
-} from './library.ts';
+import { sourceSchema } from './library.ts';
 import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
 import {
   assessmentSchema,
@@ -13,6 +11,7 @@ import {
   evidenceItemSchema,
   productSchema,
 } from './product.ts';
+import { methodTranslationsSchema } from './translations.ts';
 import { wordingListSchema } from './wording.ts';
 
 /** Every published file format, by the name of its JSON Schema file (`schemas/<name>.schema.json`). */
@@ -26,6 +25,7 @@ export const FILE_SCHEMAS = {
   criterion: criterionSchema,
   evidence: evidenceFileSchema,
   'evidence-item': evidenceItemSchema,
+  'method-translations': methodTranslationsSchema,
   'method-version': methodVersionSchema,
   product: productSchema,
   source: sourceSchema,

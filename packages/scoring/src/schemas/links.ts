@@ -70,7 +70,8 @@ export function vendorUrlProblem(value: string): string | null {
   if (url.search !== '' || value.includes('?')) return 'must not carry a query string';
   if (url.hash !== '' || value.includes('#')) return 'must not carry a fragment';
   if (denied(url.hostname.toLowerCase())) return 'host is on the affiliate and redirect denylist';
-  if (REFERRAL_PATH.test(url.pathname)) return 'path looks like a referral, invite or campaign link';
+  if (REFERRAL_PATH.test(url.pathname))
+    return 'path looks like a referral, invite or campaign link';
   return null;
 }
 
