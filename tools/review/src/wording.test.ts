@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { jurisdictionListFiles, lintedFiles, lintWording } from './wording.ts';
+import {
+  jurisdictionListFiles,
+  lintedFiles,
+  lintWording,
+  productNames,
+  quotedSpans,
+} from './wording.ts';
 import { change, changesYaml, fixtureRepo, REFERENCE_ROOT, type Repo } from './repo.test-data.ts';
 
 const repos: Repo[] = [];
@@ -15,6 +21,20 @@ afterEach(() => {
 });
 
 const ASSESSMENT = 'products/hardware-wallets/hardware-a/assessment.yaml';
+const PRODUCT = 'products/hardware-wallets/hardware-a/product.yaml';
+const EVIDENCE = 'products/hardware-wallets/hardware-a/evidence.yaml';
+const evidence = (...statements: string[]) =>
+  [
+    'product_id: hardware-wallets/hardware-a',
+    'items:',
+    ...statements.flatMap((statement, index) => [
+      `  - id: ev-${String(index + 1).padStart(3, '0')}`,
+      `    statement: ${JSON.stringify(statement)}`,
+    ]),
+    '',
+  ].join('\n');
+const hits = (r: Repo) =>
+  lintWording(r.dir).findings.map((f) => [f.file, f.field, f.hit.ruleId, f.hit.match]);
 
 describe('wording', () => {
   it('passes the fixture content', () => {
@@ -202,5 +222,74 @@ describe('wording', () => {
     const r = repo();
     expect(r.run('wording', '--locale', 'fr')).toMatchObject({ code: 2 });
     expect(r.run('wording', '--locale', 'de').err).toContain('wording/de.yaml');
+  });
+  it('exempts the name of a rated product in every field, with its variants', () => {
+    const r = repo();
+    r.set(PRODUCT, ['name'], 'Best Wallet');
+    expect(productNames(r.dir)).toContain('Best Wallet');
+    r.set(
+      ASSESSMENT,
+      ['criteria', 'privacy', 'rationale'],
+      "Best Wallet's app (BEST WALLET, Best-Wallet) at help.bestwallet.com, bestwallettoken and Best Wallet’s terms.",
+    )
+      .write(EVIDENCE, evidence('The bestwallet.com FAQ names Best Wallet.'))
+      .write('method/methodology.md', '# Method\n\nBest Wallet is rated like every wallet.\n');
+    expect(hits(r)).toEqual([]);
+  });
+
+  it('still flags a generic plural next to a product name', () => {
+    const r = repo();
+    r.set(PRODUCT, ['name'], 'Best Wallet');
+    r.set(
+      ASSESSMENT,
+      ['criteria', 'privacy', 'rationale'],
+      'Best Wallet is not on best wallets lists.',
+    );
+    expect(hits(r)).toEqual([
+      [ASSESSMENT, 'criteria.privacy.rationale', 'best-choice', 'best wallets'],
+    ]);
+  });
+
+  it('exempts a verbatim quote in an evidence statement, in every quotation style', () => {
+    const r = repo();
+    r.write(
+      EVIDENCE,
+      evidence(
+        'The FAQ says "we recommend a backup".',
+        'The site says “You should enable 2FA”.',
+        "The help page says 'buy now and save'.",
+        'The blog calls it ‘the best wallet for beginners’.',
+      ),
+    );
+    expect(hits(r)).toEqual([]);
+  });
+
+  it('still flags the same quote in a rationale', () => {
+    const r = repo();
+    r.set(
+      ASSESSMENT,
+      ['criteria', 'privacy', 'rationale'],
+      'The FAQ says "we recommend a backup".',
+    );
+    expect(hits(r)).toEqual([[ASSESSMENT, 'criteria.privacy.rationale', 'recommend', 'recommend']]);
+  });
+
+  it("does not open a quote at an apostrophe inside a word (it's, Ledger's)", () => {
+    const r = repo();
+    r.write(
+      EVIDENCE,
+      evidence("It's Ledger's view; we recommend nothing, the makers' FAQ says 'none'."),
+    );
+    expect(hits(r)).toEqual([[EVIDENCE, 'items[0].statement', 'recommend', 'recommend']]);
+    expect(quotedSpans("it's Ledger’s users' 'quote' and 4.7\" screens")).toEqual([[21, 28]]);
+  });
+
+  it('still flags a hit outside the quote in the same statement', () => {
+    const r = repo();
+    r.write(EVIDENCE, evidence('The FAQ says "you should back up"; you should too.'));
+    const { findings } = lintWording(r.dir);
+    expect(findings.map((f) => [f.field, f.hit.match, f.line, f.column])).toEqual([
+      ['items[0].statement', 'you should', 4, 54],
+    ]);
   });
 });
