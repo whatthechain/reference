@@ -36,9 +36,9 @@ describe('method translations (ADR-167 of the platform)', () => {
     ).toEqual([
       'language: Invalid option: expected one of "de"|"en"|"es"',
       'catalogues.hardware-wallets.security: unknown key "title"',
-      'catalogues.hardware-wallets.security: a translation needs a name, a description or a short name',
+      'catalogues.hardware-wallets.security: a translation needs a name, a description, a short name or high_means',
       'catalogues.hardware-wallets.cost.state: Invalid option: expected one of "draft"|"reviewed"|"approved"',
-      'catalogues.hardware-wallets.control: a translation needs a name, a description or a short name',
+      'catalogues.hardware-wallets.control: a translation needs a name, a description, a short name or high_means',
     ]);
   });
 
@@ -53,8 +53,27 @@ describe('method translations (ADR-167 of the platform)', () => {
     expect(at('es', { short_name: 'Situaciónregulatoria', state: 'draft' })).toEqual([]);
     expect(at('es', { short_name: 'Situaciónregulatorias', state: 'draft' })).toHaveLength(1);
     expect(at('en', { name: 'Regulation', short_name: 'Regulation', state: 'approved' })).toEqual([
-      'catalogues.hardware-wallets.regulatory.name: English carries short names only: the method owns the name and description',
+      'catalogues.hardware-wallets.regulatory.name: English carries short names and high_means only: the method owns the name and description',
     ]);
+  });
+
+  it('takes high_means as one sentence without the "Higher" the platform adds', () => {
+    const at = (language: string, high_means: string) =>
+      messages({
+        ...file,
+        language,
+        catalogues: { 'hardware-wallets': { cost: { high_means, state: 'approved' } } },
+      });
+    expect(at('en', 'it costs you less: a lower device price and no added fees.')).toEqual([]);
+    expect(at('de', 'es kostet Sie weniger.')).toEqual([]);
+    expect(at('en', 'it costs you less')).toEqual([
+      'catalogues.hardware-wallets.cost.high_means: must be one line of at most 200 characters ending with a full stop',
+    ]);
+    expect(at('en', 'Higher means it costs you less.')).toEqual([
+      'catalogues.hardware-wallets.cost.high_means: leave out "Higher": the platform puts it before the text',
+    ]);
+    expect(at('es', 'Un valor más alto significa que cuesta menos.')).toHaveLength(1);
+    expect(at('en', `${'a'.repeat(200)}.`)).toHaveLength(1);
   });
 
   it('requires a semantic method version and kebab-case ids', () => {

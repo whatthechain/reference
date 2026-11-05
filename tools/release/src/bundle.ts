@@ -197,7 +197,12 @@ export function bundleTranslations(content: Content): BundleMethodTranslation[] 
             field,
             text,
             state: translation.state,
-            source_text: field === 'short_name' ? source.name : source[field],
+            source_text:
+              field === 'short_name'
+                ? source.name
+                : field === 'high_means'
+                  ? source.description
+                  : source[field],
           });
         }
       }

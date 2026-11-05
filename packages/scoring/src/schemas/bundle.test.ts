@@ -149,7 +149,7 @@ describe('bundle library', () => {
     ];
     expect(messages(input)).toEqual([
       'library.method_translations[4].language: Invalid option: expected one of "de"|"en"|"es"',
-      'library.method_translations[4].field: Invalid option: expected one of "name"|"description"|"short_name"',
+      'library.method_translations[4].field: Invalid option: expected one of "name"|"description"|"short_name"|"high_means"',
     ]);
     library['method_translations'].pop();
     expect(messages(input)).toEqual([

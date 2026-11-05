@@ -244,7 +244,7 @@ describe('validate', () => {
     );
     put(root, 'translations/de.yaml', TRANSLATIONS_DE.replace('      name: Kosten\n', ''));
     expect(issuesOf(root)).toEqual([
-      'translations/de.yaml: catalogues.hardware-wallets.cost: a translation needs a name, a description or a short name',
+      'translations/de.yaml: catalogues.hardware-wallets.cost: a translation needs a name, a description, a short name or high_means',
       'translations/es.yaml: method_version: no method version 9.9.9',
     ]);
   });

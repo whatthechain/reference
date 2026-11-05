@@ -57,6 +57,7 @@ export const FIELD_RULES: readonly FieldRule[] = [
       p('catalogues.*.*.name'),
       p('catalogues.*.*.description'),
       p('catalogues.*.*.short_name'),
+      p('catalogues.*.*.high_means'),
     ],
     language: (path) =>
       path.endsWith('/de.yaml') ? 'de' : path.endsWith('/en.yaml') ? 'en' : 'es',

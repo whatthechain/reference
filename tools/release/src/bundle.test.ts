@@ -215,6 +215,31 @@ describe('bundle', () => {
     expect(() => parseBundle(JSON.parse(renderBundle(bundle).bundle))).not.toThrow();
   });
 
+  it('carries high_means with the English description as its source', () => {
+    const root = fixtureTree();
+    put(
+      root,
+      'translations/en.yaml',
+      'language: en\nmethod_version: 0.0.0-fixture\ncatalogues:\n  hardware-wallets:\n    cost:\n      high_means: it costs you less.\n      state: approved\n',
+    );
+    const bundle = buildBundle({ root, tag: 'ratings-2026-10-15', generatedAt: AT });
+    const description = bundle.library.method.catalogues['hardware-wallets']?.criteria.find(
+      (c) => c.id === 'cost',
+    )?.description;
+    expect(bundle.library.method_translations).toEqual([
+      {
+        language: 'en',
+        category: 'hardware-wallets',
+        criterion: 'cost',
+        field: 'high_means',
+        text: 'it costs you less.',
+        state: 'approved',
+        source_text: description,
+      },
+    ]);
+    expect(() => parseBundle(JSON.parse(renderBundle(bundle).bundle))).not.toThrow();
+  });
+
   it('leaves unassessed products out of the library, and keeps evidence and registers', () => {
     const root = fixtureTree();
     put(root, 'products/hardware-wallets/hardware-a/evidence.yaml', EVIDENCE);
