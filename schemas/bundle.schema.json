@@ -485,6 +485,37 @@
                     },
                     "title": "Weights",
                     "description": "Criterion id to non-negative integer weight."
+                  },
+                  "publication": {
+                    "type": "object",
+                    "properties": {
+                      "min_rated_share": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "required_criteria": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                          "description": "Criterion id, kebab-case."
+                        }
+                      }
+                    },
+                    "required": [
+                      "min_rated_share"
+                    ],
+                    "additionalProperties": false,
+                    "title": "Publication threshold",
+                    "description": "Ranked only when the scored criteria carry at least min_rated_share % of the applicable weight in use, and every required criterion has a score."
+                  },
+                  "partial_low_scores_count_up_to": {
+                    "description": "A criterion below its minimum rated share is still scored (confidence low, partial) when every rated sub-score is at most this value.",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
                   }
                 },
                 "required": [
@@ -713,6 +744,10 @@
                               }
                             ]
                           }
+                        },
+                        "partial": {
+                          "type": "boolean",
+                          "const": true
                         }
                       },
                       "required": [

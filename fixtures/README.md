@@ -55,6 +55,21 @@ Fictional exchanges for rule 8 of method 1.5.0 (sub-criteria that do not apply).
 
 The release tests derive a 1.4.0 copy of this tree and check that the release refuses every `na` and `applicable: false` in it.
 
+## `publication/` and `publication-brokers/`
+
+Fictional on-ramps and brokers for the method 1.5.0 catalogue keys `publication` (decision of 2026-11-07 for on-ramps; rule 25 for brokers) and `partial_low_scores_count_up_to` (decision of 2026-11-08, on-ramps). Method version `1.5.0+fixture`, like `not-applicable/`, and not merged into the platform's `0.0.0-fixture` bundle. The on-ramp catalogue has the on-ramp default weights (20/15/20/15/10/5/5/10), control with the sub-criteria of method 1.5.0 (35/20/20/25, minimum 60) and fiat access with three; `publication: { min_rated_share: 70 }` and `partial_low_scores_count_up_to: 50`. The broker catalogue has eight flat criteria and `publication: { min_rated_share: 70, required_criteria: [crypto-access] }`.
+
+| Product id                 | Case                                                                                              | Overall (default weights)            |
+| -------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `on-ramps/ramp-weak`       | Control on 55 of 100 (below 60), sub-scores 25 and 25: scored 25, confidence low, `partial: true` | 64                                   |
+| `on-ramps/ramp-strong`     | Control on 55 of 100 with a sub-score of 75: not rated (strong partial). 85 % rated               | 64 (gap: control), ties Ramp Weak    |
+| `on-ramps/ramp-at-seventy` | Rated on exactly 70 of 100                                                                        | 63 (gaps: cost, fiat-access)         |
+| `on-ramps/ramp-euro`       | Fiat access not applicable: rated on 65 of the 90 that apply (72 %)                               | 59 (gaps: cost, liquidity-execution) |
+| `on-ramps/ramp-sixty-five` | Rated on 65 of 100                                                                                | not fully rated yet, no overall      |
+| `brokers/broker-full`      | Every criterion rated                                                                             | 67                                   |
+| `brokers/broker-gap`       | Cost not rated: 80 % with crypto access                                                           | 60 (gap: cost)                       |
+| `brokers/broker-no-crypto` | 85 % rated, crypto access not rated (rule 25)                                                     | not fully rated yet, no overall      |
+
 ## `committee/`
 
 Fictional committee documents (P2-M3) for the platform's fixture bundles: `minutes/2026-10-01.md` (minutes of a fixture session) and `disputes/D-2026-FX0001.md` (an upheld dispute decision on `hardware-wallets/hardware-a`). The platform's `regenerate.sh` puts the minutes into every fixture bundle and the decision into the next release (`ratings-2026-11-15`), whose change entry it explains. The front matter format is the one of `committee/minutes/*.md` and `committee/disputes/*.md` (schema `committee-front-matter`).

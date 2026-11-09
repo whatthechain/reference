@@ -1,9 +1,11 @@
 import { z } from 'zod';
+import { compareSemver } from './semver.ts';
 import {
   categoryIdSchema,
   checkUniqueIds,
   criterionIdSchema,
   kebabIdSchema,
+  SEMVER,
   semverSchema,
   textSchema,
   weightSchema,
@@ -207,14 +209,82 @@ export const categorySchema = z
  * the default weighting. Default weights name every criterion (zero allowed) and sum to 100, so
  * the published default is already in canonical form.
  */
+/**
+ * The publication threshold of a category (method 1.5.0; on-ramps, and brokers under rule 25): a
+ * product is ranked only when its scored criteria carry at least `min_rated_share` percent of the
+ * weight of the criteria that apply under the weighting in use, and every `required_criteria` has
+ * a score whatever its weight. The others are listed below the ranking as not fully rated.
+ */
+export const publicationSchema = z
+  .strictObject({
+    min_rated_share: z.int().min(1).max(100),
+    required_criteria: z.array(criterionIdSchema).min(1).optional(),
+  })
+  .meta({
+    title: 'Publication threshold',
+    description:
+      'Ranked only when the scored criteria carry at least min_rated_share % of the applicable weight in use, and every required criterion has a score.',
+  });
+
+/** The method version from which a catalogue may carry `publication` and `partial_low_scores_count_up_to`. */
+export const PUBLICATION_SINCE = '1.5.0';
+
 export const catalogueSchema = z
   .strictObject({
     criteria: z.array(criterionSchema).min(1),
     default_weights: weightsSchema,
+    /** Absent: every product with a score is ranked (`null_policy` alone decides). */
+    publication: publicationSchema.optional(),
+    /**
+     * Weak partial criteria count (method 1.5.0, on-ramps): a criterion whose rated sub-criteria
+     * carry less than `min_rated_weight` is still scored, at confidence low and marked `partial`,
+     * when every rated sub-score is at most this value (on the sub-criterion scale). Absent: such a
+     * criterion is not rated.
+     */
+    partial_low_scores_count_up_to: z.int().min(0).max(1_000_000).optional().meta({
+      description:
+        'A criterion below its minimum rated share is still scored (confidence low, partial) when every rated sub-score is at most this value.',
+    }),
   })
   .superRefine((catalogue, ctx) => {
     checkUniqueIds(catalogue.criteria, ctx, ['criteria']);
     const ids = new Set(catalogue.criteria.map((criterion) => criterion.id));
+    const required = catalogue.publication?.required_criteria ?? [];
+    required.forEach((criterion, i) => {
+      const path = ['publication', 'required_criteria', i];
+      if (!ids.has(criterion)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `unknown criterion ${JSON.stringify(criterion)}`,
+          path,
+        });
+      } else if (required.indexOf(criterion) !== i) {
+        ctx.addIssue({ code: 'custom', message: 'listed twice', path });
+      }
+    });
+    const cap = catalogue.partial_low_scores_count_up_to;
+    if (cap !== undefined) {
+      const aggregated = catalogue.criteria.filter(
+        (criterion) => criterion.sub_criteria?.aggregation === 'weighted_mean',
+      );
+      if (aggregated.length === 0) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'only for a catalogue with aggregated sub-criteria (aggregation: weighted_mean)',
+          path: ['partial_low_scores_count_up_to'],
+        });
+      }
+      for (const criterion of aggregated) {
+        const scale = criterion.sub_criteria?.scale ?? 0;
+        if (cap >= scale) {
+          ctx.addIssue({
+            code: 'custom',
+            message: `must be below the sub-criterion scale of ${criterion.id} (${String(scale)})`,
+            path: ['partial_low_scores_count_up_to'],
+          });
+        }
+      }
+    }
     let sum = 0;
     for (const [criterion, weight] of Object.entries(catalogue.default_weights)) {
       sum += weight;
@@ -268,6 +338,21 @@ export const methodVersionSchema = z
         error: 'must define at least one category catalogue',
       }),
   })
+  .superRefine((method, ctx) => {
+    if (!SEMVER.test(method.version) || compareSemver(method.version, PUBLICATION_SINCE) >= 0)
+      return;
+    for (const [category, catalogue] of Object.entries(method.catalogues)) {
+      for (const key of ['publication', 'partial_low_scores_count_up_to'] as const) {
+        if (catalogue[key] !== undefined) {
+          ctx.addIssue({
+            code: 'custom',
+            message: `needs method ${PUBLICATION_SINCE} or later (this is ${method.version})`,
+            path: ['catalogues', category, key],
+          });
+        }
+      }
+    }
+  })
   .meta({
     title: 'Method version',
     description: 'Scoring rules and the criteria catalogue per category of one method version.',
@@ -280,5 +365,6 @@ export type Criterion = z.infer<typeof criterionSchema>;
 export type WeightsFile = z.infer<typeof weightsSchema>;
 export type Category = z.infer<typeof categorySchema>;
 export type Catalogue = z.infer<typeof catalogueSchema>;
+export type Publication = z.infer<typeof publicationSchema>;
 export type MethodRules = z.infer<typeof methodRulesSchema>;
 export type MethodVersion = z.infer<typeof methodVersionSchema>;

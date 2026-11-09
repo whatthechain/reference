@@ -1,0 +1,128 @@
+# Fixture method version 1.5.0+fixture: the on-ramp fixture catalogue with the publication threshold of
+# 2026-11-07 (70 %) and weak partial criteria of 2026-11-08 (sub-scores up to 50). Control and fiat access
+# carry the sub-criteria of method 1.5.0. Test data, never part of a release.
+version: 1.5.0+fixture
+rules:
+  rounding: half_even
+  tie_break: product_id_ascii
+  null_policy: ranked_with_gap
+  overall_confidence: lowest_weighted
+catalogues:
+  on-ramps:
+    criteria:
+      - id: security
+        name: Security
+        description: Fictional criterion.
+      - id: control
+        name: Control
+        description: Fictional criterion.
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: on-chain-withdrawal
+              name: On chain withdrawal
+              description: Fictional sub-criterion.
+              weight: 35
+              anchors:
+                - { score: 0, description: Fictional anchor 0. }
+                - { score: 25, description: Fictional anchor 25. }
+                - { score: 50, description: Fictional anchor 50. }
+                - { score: 75, description: Fictional anchor 75. }
+                - { score: 100, description: Fictional anchor 100. }
+            - id: limits
+              name: Limits
+              description: Fictional sub-criterion.
+              weight: 20
+              anchors:
+                - { score: 0, description: Fictional anchor 0. }
+                - { score: 25, description: Fictional anchor 25. }
+                - { score: 50, description: Fictional anchor 50. }
+                - { score: 75, description: Fictional anchor 75. }
+                - { score: 100, description: Fictional anchor 100. }
+            - id: waiting-times
+              name: Waiting times
+              description: Fictional sub-criterion.
+              weight: 20
+              anchors:
+                - { score: 0, description: Fictional anchor 0. }
+                - { score: 25, description: Fictional anchor 25. }
+                - { score: 50, description: Fictional anchor 50. }
+                - { score: 75, description: Fictional anchor 75. }
+                - { score: 100, description: Fictional anchor 100. }
+            - id: freeze-policy
+              name: Freeze policy
+              description: Fictional sub-criterion.
+              weight: 25
+              anchors:
+                - { score: 0, description: Fictional anchor 0. }
+                - { score: 25, description: Fictional anchor 25. }
+                - { score: 50, description: Fictional anchor 50. }
+                - { score: 75, description: Fictional anchor 75. }
+                - { score: 100, description: Fictional anchor 100. }
+      - id: cost
+        name: Cost
+        description: Fictional criterion.
+      - id: regulatory
+        name: Regulatory
+        description: Fictional criterion.
+      - id: privacy
+        name: Privacy
+        description: Fictional criterion.
+      - id: usability
+        name: Usability
+        description: Fictional criterion.
+      - id: liquidity-execution
+        name: Liquidity execution
+        description: Fictional criterion.
+      - id: fiat-access
+        name: Fiat access
+        description: Fictional criterion.
+        sub_criteria:
+          scale: 100
+          aggregation: weighted_mean
+          min_rated_weight: 60
+          items:
+            - id: sepa
+              name: Sepa
+              description: Fictional sub-criterion.
+              weight: 40
+              anchors:
+                - { score: 0, description: Fictional anchor 0. }
+                - { score: 25, description: Fictional anchor 25. }
+                - { score: 50, description: Fictional anchor 50. }
+                - { score: 75, description: Fictional anchor 75. }
+                - { score: 100, description: Fictional anchor 100. }
+            - id: cards
+              name: Cards
+              description: Fictional sub-criterion.
+              weight: 20
+              anchors:
+                - { score: 0, description: Fictional anchor 0. }
+                - { score: 25, description: Fictional anchor 25. }
+                - { score: 50, description: Fictional anchor 50. }
+                - { score: 75, description: Fictional anchor 75. }
+                - { score: 100, description: Fictional anchor 100. }
+            - id: local-rails
+              name: Local rails
+              description: Fictional sub-criterion.
+              weight: 40
+              anchors:
+                - { score: 0, description: Fictional anchor 0. }
+                - { score: 25, description: Fictional anchor 25. }
+                - { score: 50, description: Fictional anchor 50. }
+                - { score: 75, description: Fictional anchor 75. }
+                - { score: 100, description: Fictional anchor 100. }
+    default_weights:
+      security: 20
+      control: 15
+      cost: 20
+      regulatory: 15
+      privacy: 10
+      usability: 5
+      liquidity-execution: 5
+      fiat-access: 10
+    publication:
+      min_rated_share: 70
+    partial_low_scores_count_up_to: 50

@@ -101,6 +101,14 @@ const ratedCriterionSchema = z.strictObject({
   rationale: textSchema,
   evidence: evidenceRefsSchema.optional(),
   sub_scores: subScoresSchema.optional(),
+  /**
+   * Scored on part of its sub-criteria (method 1.5.0, `partial_low_scores_count_up_to`): the rated
+   * sub-criteria carry less than the minimum share, and every rated sub-score is at most the cap.
+   * Required exactly then, with confidence low; absent otherwise.
+   */
+  partial: z
+    .literal(true, { error: 'only true (leave it out when the criterion is fully scored)' })
+    .optional(),
 });
 
 /**

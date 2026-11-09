@@ -49,12 +49,58 @@ export function weightedMean(product: CheckedProduct, weights: CheckedWeights): 
   return denominator === 0 ? null : roundHalfEven(numerator, denominator);
 }
 
+/**
+ * Where a product stands against the category's publication threshold under a weighting (method
+ * 1.5.0). `scoredWeight` and `applicableWeight` are the raw weights in use of the weighted criteria
+ * with a score and of the weighted criteria that apply (not-applicable criteria leave the weight,
+ * rule 8). `missingRequired` are the required criteria without a score, whatever their weight.
+ * The threshold is met when nothing required is missing and scoredWeight × 100 ≥ minRatedShare ×
+ * applicableWeight: integers throughout, both sums at most MAX_WEIGHT_SUM, so every product stays a
+ * safe integer. Null when the category has no threshold.
+ */
+export interface PublicationStanding {
+  readonly scoredWeight: number;
+  readonly applicableWeight: number;
+  readonly minRatedShare: number;
+  readonly missingRequired: readonly CriterionId[];
+  readonly meets: boolean;
+}
+
+export function publicationOf(
+  product: CheckedProduct,
+  weights: CheckedWeights,
+  rules: ScoringRules,
+): PublicationStanding | null {
+  const publication = rules.publication;
+  if (publication === undefined) return null;
+  const missingRequired = rules.criteria.filter(
+    (criterion) =>
+      publication.requiredCriteria.includes(criterion) && product.scores.get(criterion) === null,
+  );
+  let scoredWeight = 0;
+  let applicableWeight = 0;
+  for (const [criterion, weight] of weights.byCriterion) {
+    if (weight === 0 || product.notApplicable.has(criterion)) continue;
+    applicableWeight += weight;
+    if (product.scores.get(criterion) !== null) scoredWeight += weight;
+  }
+  const { minRatedShare } = publication;
+  return {
+    scoredWeight,
+    applicableWeight,
+    minRatedShare,
+    missingRequired,
+    meets: missingRequired.length === 0 && scoredWeight * 100 >= minRatedShare * applicableWeight,
+  };
+}
+
 export function policyOf(
   product: CheckedProduct,
   weights: CheckedWeights,
   rules: ScoringRules,
 ): NullPolicyResult {
   if (weightedMean(product, weights) === null) return 'not_fully_rated';
+  if (publicationOf(product, weights, rules)?.meets === false) return 'not_fully_rated';
   if (gapsOf(product, weights).length === 0) return 'complete';
   return rules.nullPolicy;
 }
@@ -75,7 +121,8 @@ export function overallOf(
  * - `ranked_with_gap`: some weighted criteria are null, the method ranks such products, and at
  *   least one weighted criterion has a score;
  * - `not_fully_rated`: some weighted criteria are null and the method does not rank such
- *   products, or no weighted criterion has a score at all (under either policy).
+ *   products, no weighted criterion has a score at all (under either policy), or the category's
+ *   publication threshold is missed (see `publication`).
  */
 export function nullPolicy(
   product: ProductInput,
@@ -88,7 +135,8 @@ export function nullPolicy(
 /**
  * The overall score, round_half_even(Σ wᵢ·sᵢ / Σ wᵢ) over the criteria with a score.
  * Null criteria are left out of both sums (never counted as 0). Returns null when no weighted
- * criterion has a score, and under `not_fully_rated` when any weighted criterion is null.
+ * criterion has a score, under `not_fully_rated` when any weighted criterion is null, and when the
+ * category's publication threshold is missed.
  */
 export function overall(
   product: ProductInput,
@@ -148,4 +196,16 @@ export function overallConfidence(
     if (index > lowest) lowest = index;
   }
   return CONFIDENCE_LEVELS[lowest] as Confidence;
+}
+
+/**
+ * Where a product stands against its category's publication threshold under a weighting, for the
+ * explanation next to a comparison with the reader's own weights; null without a threshold.
+ */
+export function publication(
+  product: ProductInput,
+  weights: Weights,
+  rules: ScoringRules,
+): PublicationStanding | null {
+  return publicationOf(checkProduct(product, rules), checkWeights(weights, rules), rules);
 }

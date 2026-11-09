@@ -26,7 +26,12 @@ def overall(p, w, rules):  # round half even of sum(w*s)/sum(w); a null is skipp
     rated = [c for c in rules["criteria"] if w.get(c, 0) > 0 and p["scores"].get(c) is not None]
     na = set(p.get("not_applicable", []))  # does not apply (rule 8): left out, not a gap
     gaps = [c for c in rules["criteria"] if w.get(c, 0) > 0 and p["scores"].get(c) is None and c not in na]
-    if not rated or (gaps and rules["null_policy"] == "not_fully_rated"):
+    pub = rules.get("publication")  # method 1.5.0: ranked only at min_rated_share % of the applicable weight
+    if pub:
+        app = sum(w[c] for c in rules["criteria"] if w.get(c, 0) > 0 and c not in na)
+        held = sum(w[c] for c in rated) * 100 >= pub["min_rated_share"] * app
+        held = held and all(p["scores"].get(c) is not None for c in pub.get("required_criteria", []))
+    if not rated or (gaps and rules["null_policy"] == "not_fully_rated") or (pub and not held):
         return None, gaps, None, "not_fully_rated"
     d = sum(w[c] for c in rated)
     q, r = divmod(sum(w[c] * p["scores"][c] for c in rated), d)
@@ -68,7 +73,8 @@ def check_bundle(b, root):
     errors = []
     for cid, cat in b["categories"].items():
         w = cat["default_weights"]
-        rules = {**b["rules"], "criteria": list(w)}
+        pub = b["library"]["method"]["catalogues"].get(cid, {}).get("publication")
+        rules = {**b["rules"], "criteria": list(w), **({"publication": pub} if pub else {})}
         live = [p for p in cat["products"].values() if not p.get("retired")]
         front = {c: max((p["scores"][c] for p in live if p["scores"].get(c) is not None), default=None) for c in w}
         errors += [] if front == cat["frontier"] else [f"{cid}.frontier: {front} != {cat['frontier']}"]

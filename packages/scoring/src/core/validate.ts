@@ -9,6 +9,7 @@ import {
   type Confidence,
   type CriterionId,
   type ProductInput,
+  type PublicationRule,
   type ScoringRules,
   type Weights,
 } from './types.ts';
@@ -59,7 +60,39 @@ export function checkRules(rules: ScoringRules): readonly CriterionId[] {
       'unsupported rounding, tie-break, null or confidence rule',
     );
   }
+  if (rules.publication !== undefined) checkPublication(rules.publication, seen);
   return rules.criteria;
+}
+
+function checkPublication(publication: PublicationRule, known: ReadonlySet<CriterionId>): void {
+  if (!isObject(publication)) {
+    throw new ScoringError('invalid_rules', 'publication must be an object');
+  }
+  const share = publication.minRatedShare;
+  if (typeof share !== 'number' || !Number.isSafeInteger(share) || share < 0 || share > 100) {
+    throw new ScoringError('invalid_rules', 'publication.minRatedShare must be an integer 0..100');
+  }
+  if (!Array.isArray(publication.requiredCriteria)) {
+    throw new ScoringError('invalid_rules', 'publication.requiredCriteria must be an array');
+  }
+  const required = new Set<CriterionId>();
+  for (const criterion of publication.requiredCriteria as readonly unknown[]) {
+    if (typeof criterion !== 'string' || !known.has(criterion)) {
+      throw new ScoringError(
+        'unknown_criterion',
+        `publication.requiredCriteria names an unknown criterion: ${String(criterion)}`,
+        typeof criterion === 'string' ? criterion : undefined,
+      );
+    }
+    if (required.has(criterion)) {
+      throw new ScoringError(
+        'invalid_rules',
+        `publication.requiredCriteria lists ${criterion} twice`,
+        criterion,
+      );
+    }
+    required.add(criterion);
+  }
 }
 
 function rejectUnknownKeys(record: object, known: ReadonlySet<CriterionId>, what: string): void {

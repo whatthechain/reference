@@ -1,0 +1,47 @@
+# Fixture method version 1.5.0+fixture: a broker catalogue with the publication threshold of rule 25 (70 %,
+# and crypto access must have a score). Test data, never part of a release.
+version: 1.5.0+fixture
+rules:
+  rounding: half_even
+  tie_break: product_id_ascii
+  null_policy: ranked_with_gap
+  overall_confidence: lowest_weighted
+catalogues:
+  brokers:
+    criteria:
+      - id: security
+        name: Security
+        description: Fictional criterion.
+      - id: control
+        name: Control
+        description: Fictional criterion.
+      - id: cost
+        name: Cost
+        description: Fictional criterion.
+      - id: regulatory
+        name: Regulatory
+        description: Fictional criterion.
+      - id: privacy
+        name: Privacy
+        description: Fictional criterion.
+      - id: usability
+        name: Usability
+        description: Fictional criterion.
+      - id: execution
+        name: Execution
+        description: Fictional criterion.
+      - id: crypto-access
+        name: Crypto access
+        description: Fictional criterion.
+    default_weights:
+      security: 20
+      control: 10
+      cost: 20
+      regulatory: 15
+      privacy: 10
+      usability: 10
+      execution: 0
+      crypto-access: 15
+    publication:
+      min_rated_share: 70
+      required_criteria: [crypto-access]
