@@ -297,22 +297,109 @@ export function basisIssues(
 // ---------------------------------------------------------------------------------------------
 // products/<category>/<name>/events.yaml
 
-export const EVENT_KINDS = ['theft', 'data', 'suspension', 'restriction'] as const;
-export const AMOUNT_BASES = ['provider', 'authority', 'on-chain', 'press'] as const;
+/** Theft includes loss. Supervisor warnings are not events (they arrive with the register stream). */
+export const EVENT_KINDS = [
+  'theft',
+  'data',
+  'suspension',
+  'restriction',
+  'outage',
+  'insolvency',
+  'enforcement',
+  'vulnerability',
+  'interface-compromise',
+] as const;
+/** Who stated an amount. A tracker must be a source with a stated licence (`trackerIssues`). */
+export const AMOUNT_BASES = ['provider', 'authority', 'court', 'on-chain', 'tracker', 'press'] as const;
+export const COMPENSATIONS = ['full', 'partial', 'pledged', 'none', 'unknown'] as const;
+/** What the event hit. `single-account` never identifies the account holder. */
+export const EVENT_SUBJECTS = [
+  'platform',
+  'users',
+  'single-account',
+  'group',
+  'protocol',
+  'interface',
+  'device',
+  'app',
+  'partner',
+] as const;
+/** What an authority did, against the legal entity only (never a natural person). */
+export const ENFORCEMENT_ACTIONS = [
+  'conviction',
+  'guilty-plea',
+  'fine',
+  'settlement',
+  'licence-withdrawal',
+  'order',
+  'deferred-prosecution',
+  'prosecution',
+  'reprimand',
+] as const;
+/** As the advisory states it. */
+export const SEVERITIES = ['critical', 'high', 'medium', 'low'] as const;
+export const CURRENCY = /^[A-Z]{3}$/;
+
+/** The fields only one kind may carry. */
+const KIND_ONLY = {
+  compensation: 'theft',
+  action: 'enforcement',
+  authority: 'enforcement',
+  reported: 'vulnerability',
+  disclosed: 'vulnerability',
+  fixed: 'vulnerability',
+  unfixed: 'vulnerability',
+  severity: 'vulnerability',
+} as const;
+
+const wholeAmount = z
+  .int({ error: 'must be an integer (whole units)' })
+  .min(0, { error: 'must not be negative' });
+
+export const authoritySchema = z.strictObject({
+  name: textSchema,
+  /** ISO 3166-1 alpha-2, or EU for a Union body. */
+  country: jurisdictionSchema,
+});
 
 export const eventSchema = z
   .strictObject({
     id: z.string().regex(EVENT_ID, { error: 'must be evt-<slug>' }),
     kind: z.enum(EVENT_KINDS),
     start: dateSchema,
+    /** Neither end nor ongoing: the end is not known. */
     end: dateSchema.optional(),
-    /** Theft only: the amount lost, in whole US dollars. */
-    amount_usd: z
-      .int({ error: 'must be an integer' })
-      .min(0, { error: 'must not be negative' })
-      .optional(),
-    /** Required with amount_usd: who stated the amount. */
+    ongoing: z.literal(true, { error: 'only true (leave it out otherwise)' }).optional(),
+    /** In whole units of `currency`, as reported. */
+    amount: wholeAmount.optional(),
+    /** ISO 4217, with `amount`. */
+    currency: z.string().regex(CURRENCY, { error: 'must be an ISO 4217 code' }).optional(),
+    /** In whole US dollars, as reported (never converted); allowed without `amount`. */
+    amount_usd: wholeAmount.optional(),
+    /** Required with any amount: who stated it. */
     amount_basis: z.enum(AMOUNT_BASES).optional(),
+    /** Theft only: whether the customers were made whole. */
+    compensation: z.enum(COMPENSATIONS).optional(),
+    subject: z.enum(EVENT_SUBJECTS).optional(),
+    /** Enforcement only: one authority or a list, lead authority first; parsed as a list. */
+    authority: z
+      .union([
+        authoritySchema,
+        z.array(authoritySchema).min(1, { error: 'must name at least one authority' }),
+      ])
+      .transform((value) => (Array.isArray(value) ? value : [value]))
+      .optional(),
+    /** Enforcement only. */
+    action: z.enum(ENFORCEMENT_ACTIONS).optional(),
+    /** Vulnerability only: when the maker learned of it. */
+    reported: dateSchema.optional(),
+    /** Vulnerability only: the public advisory. A fix may come before it (coordinated disclosure). */
+    disclosed: dateSchema.optional(),
+    /** Vulnerability only; not before `reported`. */
+    fixed: dateSchema.optional(),
+    /** Vulnerability only: no fix shipped. */
+    unfixed: z.literal(true, { error: 'only true (leave it out otherwise)' }).optional(),
+    severity: z.enum(SEVERITIES).optional(),
     summary: textSchema,
     evidence: someEvidence,
   })
@@ -320,25 +407,87 @@ export const eventSchema = z
     if (event.end !== undefined && event.end < event.start) {
       ctx.addIssue({ code: 'custom', message: 'must not be before start', path: ['end'] });
     }
-    if (event.amount_usd !== undefined && event.kind !== 'theft') {
-      ctx.addIssue({ code: 'custom', message: 'only for kind theft', path: ['amount_usd'] });
+    if (event.end !== undefined && event.ongoing !== undefined) {
+      ctx.addIssue({ code: 'custom', message: 'not with an end', path: ['ongoing'] });
     }
-    if ((event.amount_usd === undefined) !== (event.amount_basis === undefined)) {
+    if (event.fixed !== undefined && event.unfixed !== undefined) {
+      ctx.addIssue({ code: 'custom', message: 'not with a fixed date', path: ['unfixed'] });
+    }
+    if (event.fixed !== undefined && event.reported !== undefined && event.fixed < event.reported) {
+      ctx.addIssue({ code: 'custom', message: 'must not be before reported', path: ['fixed'] });
+    }
+    if ((event.amount === undefined) !== (event.currency === undefined)) {
       ctx.addIssue({
         code: 'custom',
-        message: 'amount_usd and amount_basis go together',
-        path: [event.amount_usd === undefined ? 'amount_basis' : 'amount_usd'],
+        message: 'amount and currency go together',
+        path: [event.amount === undefined ? 'amount' : 'currency'],
       });
+    }
+    const anyAmount = event.amount !== undefined || event.amount_usd !== undefined;
+    if (anyAmount && event.amount_basis === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'required with an amount',
+        path: ['amount_basis'],
+      });
+    }
+    if (!anyAmount && event.amount_basis !== undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'only with amount or amount_usd',
+        path: ['amount_basis'],
+      });
+    }
+    for (const [key, kind] of Object.entries(KIND_ONLY)) {
+      if (event[key as keyof typeof KIND_ONLY] !== undefined && event.kind !== kind) {
+        ctx.addIssue({ code: 'custom', message: `only for kind ${kind}`, path: [key] });
+      }
+    }
+  });
+
+/** The kinds searched over one period. A kind not listed in any entry was never searched. */
+export const eventCoverageSchema = z
+  .strictObject({
+    kinds: uniqueList(z.enum(EVENT_KINDS)).min(1, { error: 'must name at least one kind' }),
+    from: dateSchema,
+    to: dateSchema,
+  })
+  .superRefine((entry, ctx) => {
+    if (entry.to < entry.from) {
+      ctx.addIssue({ code: 'custom', message: 'must not be before from', path: ['to'] });
     }
   });
 
 export const eventsFileSchema = z
   .strictObject({
     product_id: productIdSchema,
+    /**
+     * Per kind, the period searched. Absent: a file from before coverage existed, which makes no
+     * claim about what was searched (every kind is allowed, a missing event says nothing). Present:
+     * every event's kind must be covered and its start must lie in the covered period; an empty
+     * event list then means "searched, nothing found".
+     */
+    coverage: z.array(eventCoverageSchema).min(1, { error: 'leave it out instead' }).optional(),
     events: z.array(eventSchema),
   })
   .superRefine((file, ctx) => {
     checkUniqueIds(file.events, ctx, ['events']);
+    const covered = new Map<string, { from: string; to: string }>();
+    (file.coverage ?? []).forEach((entry, index) => {
+      entry.kinds.forEach((kind, k) => {
+        const earlier = covered.get(kind);
+        if (earlier === entry) return; // a repeat inside one entry is reported by uniqueList
+        if (earlier !== undefined) {
+          ctx.addIssue({
+            code: 'custom',
+            message: `kind ${kind} is covered twice`,
+            path: ['coverage', index, 'kinds', k],
+          });
+        } else {
+          covered.set(kind, entry);
+        }
+      });
+    });
     file.events.forEach((event, index) => {
       const previous = file.events[index - 1];
       if (
@@ -351,12 +500,61 @@ export const eventsFileSchema = z
           path: ['events', index],
         });
       }
+      if (file.coverage === undefined) return;
+      const period = covered.get(event.kind);
+      if (period === undefined) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `kind ${event.kind} is not in coverage`,
+          path: ['events', index, 'kind'],
+        });
+      } else if (event.start < period.from || event.start > period.to) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `outside the coverage of ${event.kind} (${period.from} to ${period.to})`,
+          path: ['events', index, 'start'],
+        });
+      }
     });
   })
   .meta({
     title: 'Events',
-    description: 'Dated incidents of one product (theft, data, suspension, restriction).',
+    description:
+      'Dated incidents of one product and the periods searched per kind (no supervisor warnings, no natural persons).',
   });
+
+/** True unless a licence is still a TODO marker. */
+export const hasStatedLicence = (licence: string) => !licence.trim().startsWith('TODO(');
+
+/**
+ * A tracker amount (DefiLlama and the like) needs its tracker in the source register with its
+ * licence: at least one source that the event's evidence cites must state a licence (not a TODO
+ * marker). `sourcesOf` gives the sources of an evidence id of the product; `licenceOf` the licence
+ * of a registered source, undefined when it is not registered.
+ */
+export function trackerIssues(
+  file: EventsFile,
+  sourcesOf: (evidenceId: string) => readonly string[] | undefined,
+  licenceOf: (sourceId: string) => string | undefined,
+): { readonly path: readonly PropertyKey[]; readonly message: string }[] {
+  return file.events.flatMap((event, index) => {
+    if (event.amount_basis !== 'tracker') return [];
+    const licensed = event.evidence.some((id) =>
+      (sourcesOf(id) ?? []).some((source) => {
+        const licence = licenceOf(source);
+        return licence !== undefined && hasStatedLicence(licence);
+      }),
+    );
+    return licensed
+      ? []
+      : [
+          {
+            path: ['events', index, 'amount_basis'],
+            message: 'tracker: the evidence must cite a registered source with a stated licence',
+          },
+        ];
+  });
+}
 
 // ---------------------------------------------------------------------------------------------
 // measurements/<protocol>/protocol.yaml and measurements/<protocol>/<category>/<name>.yaml
@@ -594,10 +792,14 @@ export function fileEvidence(
 export const DESK_ONLY_KEYS = ['tier', 'reach', 'desk_ceiling', 'gaps'] as const;
 const isDeskOnly = (key: string) =>
   (DESK_ONLY_KEYS as readonly string[]).includes(key) || key.startsWith('reach_');
+/** Keys that would name a natural person (an event's executive, an account holder). */
+export const PERSON_KEYS = ['person', 'persons', 'individual', 'individuals'] as const;
+const NO_PERSONS = 'no natural persons: an entity is a legal person';
 
 /**
  * Desk-only fields and natural persons anywhere in a decoded file: each desk-only key (`tier`,
- * `reach`, `reach_*`, `desk_ceiling`, `gaps`) and each `type: person`. Runs before the schema, so
+ * `reach`, `reach_*`, `desk_ceiling`, `gaps`), each `type: person` and each person key (`person`,
+ * `persons`, `individual`, `individuals`). Runs before the schema, so
  * a desk export that leaks them fails with a clear message, not as an unknown key.
  */
 export function deskOnlyIssues(input: unknown): SchemaIssue[] {
@@ -615,11 +817,8 @@ export function deskOnlyIssues(input: unknown): SchemaIssue[] {
           path: formatPath(at),
           message: 'desk-only field (ADR-155): never in the reference repository',
         });
-      } else if (key === 'type' && item === 'person') {
-        issues.push({
-          path: formatPath(at),
-          message: 'no natural persons: an entity is a legal person',
-        });
+      } else if ((key === 'type' && item === 'person') || (PERSON_KEYS as readonly string[]).includes(key)) {
+        issues.push({ path: formatPath(at), message: NO_PERSONS });
       }
       walk(item, at);
     }
@@ -636,6 +835,8 @@ export type LinkedParty = z.infer<typeof linkedPartySchema>;
 export type Entities = z.infer<typeof entitiesSchema>;
 export type FactBasis = z.infer<typeof factBasisSchema>;
 export type ProductEvent = z.infer<typeof eventSchema>;
+export type EventAuthority = z.infer<typeof authoritySchema>;
+export type EventCoverage = z.infer<typeof eventCoverageSchema>;
 export type EventsFile = z.infer<typeof eventsFileSchema>;
 export type MeasurementProtocol = z.infer<typeof measurementProtocolSchema>;
 export type MeasurementPeriod = z.infer<typeof measurementPeriodSchema>;

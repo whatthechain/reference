@@ -9,7 +9,7 @@ kebab-case and is never renamed.
 | `product.yaml`       | `id`, `category`, `name`, `retired` (default `false`), `availability` (ISO 3166-1 alpha-2 jurisdictions) and optional `links` (see below)                 |
 | `evidence.yaml`      | `product_id` and `items`: numbered facts (`ev-001`, …) with their `sources` (ids from `sources/`), `retrieved_on` date and optional `url`                 |
 | `assessment.yaml`    | `product_id`, `method_version` and one entry per criterion: `score` (0–100), `confidence`, `rationale`, `evidence` ids, optional `sub_scores` and `basis` |
-| `events.yaml`        | Optional: `product_id` and dated `events` (theft, data, suspension, restriction), each with evidence ids (see below)                                      |
+| `events.yaml`        | Optional: `product_id`, optional per-kind `coverage` and dated `events`, each with evidence ids (see below)                                               |
 | `tests/traffic.yaml` | Optional: `product_id`, the app, the capture date and per test phase the hosts contacted, by kind (see below)                                             |
 
 A criterion that has not been assessed has `score: null` and `confidence: null`: it is shown as "not
@@ -44,15 +44,45 @@ Changes under `products/**` need two approvals from the rating committee (four-e
 Optional facts for the platform's research data views (RD-M1 of the platform). None of them is a score input: the
 scoring core never reads them, and a product without them shows each view's empty state. Every fact cites evidence
 ids from the product's `evidence.yaml`. Desk-only fields (`tier`, `reach`, `reach_*`, `desk_ceiling`, `gaps`) and
-natural persons (`type: person`) are refused by name (ADR-155 of the platform). The JSON Schemas are in `schemas/`.
+natural persons (`type: person`, a `person` or `individual` key) are refused by name (ADR-155 of the platform). The JSON Schemas are in `schemas/`.
 
 | Where                       | Holds                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `product.yaml` → `access`   | Per jurisdiction (ISO 3166-1 alpha-2): `status` (`available`, `excluded`, `unknown`), `basis` (`provider-terms`, `provider-help`, `provider-country-list`; there is no store basis), `evidence` (required unless `unknown`), `checked_on`, optional `side` (`buy`, `sell`; only with `available`) and `store_disagrees: true` (only with `excluded`). An absent jurisdiction is unknown. With `access`, `availability` must be exactly its `available` jurisdictions.           |
 | `product.yaml` → `entities` | `contracting`: entries with `jurisdictions` (`[all]` or codes; a code overrides `all`), `role` (`terms` by default, `fiat-funds`, `app-publisher`), `name`, `country`, optional `lei` (check digits verified) and `register` (`source` from `sources/`, `entry`), and `evidence`. Optional `infrastructure_provider` and `custodian`: a `product` id (an assessed product) or an `entity` (`name`, `country`, optional `lei`, `register`), with `evidence`. Legal persons only. |
 | `assessment.yaml` → `basis` | Per criterion, keyed by sub-criterion id (the criterion id for a criterion without sub-criteria): `status` (`found`, `not_found`, `needs_test`, `provider_states_none`, `not_applicable`; `not_applicable` exactly where the sub-score is `na`), `independent_sources` (sources independent of the provider), `checked_on`.                                                                                                                                                     |
-| `events.yaml`               | `events`: `id` (`evt-<slug>`), `kind`, `start`, optional `end`, `amount_usd` with `amount_basis` (`provider`, `authority`, `on-chain`, `press`; theft only), `summary`, `evidence`; sorted by `start`, then `id`. Supervisor warnings are not events.                                                                                                                                                                                                                           |
+| `events.yaml`               | See "Events" below.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `tests/traffic.yaml`        | `app` (`platform`, `version`), `captured_on`, `phases` (`id`, `name`, optional `analytics`: `on`, `off`, `not-offered`, `evidence`, `hosts`). A host has `host` (a host name, never an IP address), `kind` (`maker`, `address_recipient`, `vendor`, `other`), `requests`, `bytes`, `vendor` (with `vendor` only) and `receives` (`address`, `xpub`; required for `address_recipient`). An empty `hosts` list means no connection was observed. Summaries only, never captures.  |
+
+### Events
+
+`events.yaml` holds the dated incidents of one product. Supervisor warnings are not events; they arrive with the
+register release stream.
+
+- `coverage` (optional, at least one entry): `{ kinds, from, to }`, the event kinds searched over a period, `from` not
+  after `to`, each kind in one entry only. With `coverage`, every event's kind must be covered and its `start` must lie
+  in that kind's period (`from` ≤ `start` ≤ `to`), and a kind left out was never searched (shown as unknown); an empty
+  `events` list then means "searched, nothing found". Without `coverage` (files written before it existed) any kind is
+  allowed and the file makes no claim about what was searched.
+- `events`, sorted by `start`, then `id`; ids `evt-<slug>`, unique, never changed once released. Each has `kind`
+  (`theft`, which includes loss; `data`, `suspension`, `restriction`, `outage`, `insolvency`, `enforcement`,
+  `vulnerability`, `interface-compromise`), `start`, `summary`, `evidence` (at least one), and optionally:
+  - `end` (not before `start`) or `ongoing: true`, never both; neither means the end is not known;
+  - `amount` (integer ≥ 0, whole units) with `currency` (ISO 4217), always together; `amount_usd` (integer ≥ 0, as
+    reported, allowed alone); `amount_basis` (`provider`, `authority`, `court`, `on-chain`, `tracker`, `press`),
+    required as soon as either amount is given and only then. A `tracker` amount must cite evidence whose sources
+    include a registered source with a stated licence (not a `TODO` marker). Nothing is ever converted;
+  - `subject`: `platform`, `users`, `single-account` (never identifying the holder), `group`, `protocol`,
+    `interface`, `device`, `app`, `partner` (a named custody, card or payments partner);
+  - theft only: `compensation` (`full`, `partial`, `pledged`, `none`, `unknown`);
+  - enforcement only: `action` (`conviction`, `guilty-plea`, `fine`, `settlement`, `licence-withdrawal`, `order`,
+    `deferred-prosecution`, `prosecution`, `reprimand`) and `authority`, one `{ name, country }` (ISO 3166-1 alpha-2
+    or `EU`) or a non-empty list of them, lead authority first; a bundle always carries the list;
+  - vulnerability only: `reported` (when the maker learned of it), `disclosed` (the public advisory), `fixed` (not
+    before `reported`; it may precede `disclosed`) or `unfixed: true` (never both), `severity` (`critical`, `high`,
+    `medium`, `low`, as the advisory states it).
+- No natural persons: there is no person field, and the keys `person`, `persons`, `individual`, `individuals` and
+  `type: person` are refused by name. Only actions against the legal entity are recorded.
 
 Measurement series live outside the product directories, under `measurements/<protocol>/`: a `protocol.yaml` (`id`,
 `version`, `name`, `description`, optional `url`, `published_after_days`: the publication lag) and one

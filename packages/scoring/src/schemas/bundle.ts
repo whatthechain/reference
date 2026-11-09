@@ -36,6 +36,7 @@ import {
   measurementProtocolSchema,
   openPeriods,
   productFactEvidence,
+  trackerIssues,
   trafficFileSchema,
 } from './research.ts';
 import { bundleMethodTranslationSchema } from './translations.ts';
@@ -113,6 +114,8 @@ function checkSortedKeys(
 
 type ResearchLibrary = {
   readonly products: readonly z.infer<typeof productSchema>[];
+  readonly evidence: readonly z.infer<typeof evidenceFileSchema>[];
+  readonly sources: readonly z.infer<typeof sourceSchema>[];
   readonly events?: readonly z.infer<typeof eventsFileSchema>[] | undefined;
   readonly measurement_protocols?: readonly z.infer<typeof measurementProtocolSchema>[] | undefined;
   readonly measurements?: readonly z.infer<typeof measurementFileSchema>[] | undefined;
@@ -180,6 +183,23 @@ function checkResearchData(
     });
   };
   files('events', library.events ?? []);
+  const evidenceSources = new Map(
+    library.evidence.map((file) => [
+      file.product_id,
+      new Map(file.items.map((item) => [item.id, item.sources])),
+    ]),
+  );
+  const licences = new Map(library.sources.map((source) => [source.id, source.licence]));
+  (library.events ?? []).forEach((file, index) => {
+    const items = evidenceSources.get(file.product_id);
+    for (const issue of trackerIssues(
+      file,
+      (id) => items?.get(id),
+      (id) => licences.get(id),
+    )) {
+      ctx.addIssue({ code: 'custom', message: issue.message, path: ['events', index, ...issue.path] });
+    }
+  });
   files('traffic', library.traffic ?? []);
   const protocols = library.measurement_protocols ?? [];
   checkSortedKeys(
@@ -287,7 +307,8 @@ export const bundleLibrarySchema = z
      */
     method_translations: z.array(bundleMethodTranslationSchema).optional(),
     /**
-     * Research data beyond the ranking (RD-M1): dated events per product (sorted by product_id),
+     * Research data beyond the ranking (RD-M1): dated events per product (sorted by product_id;
+     * an event's authority is always a list here),
      * the measurement protocols (by id) and series (by protocol, then product_id), and the traffic
      * test summaries (by product_id). Each is optional and absent when the release has none.
      */

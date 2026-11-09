@@ -1,9 +1,11 @@
 // Research data beyond the ranking (RD-M1): the release check and the bundle for fixtures/research-data,
 // and one refusal per broken copy of it.
+import { spawnSync } from 'node:child_process';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { buildBundle } from './bundle.ts';
+import { buildBundle, renderBundle } from './bundle.ts';
+import { REPO_ROOT } from './cli.ts';
 import { checkTree, formatIssue, inputFiles } from './content.ts';
 import { cleanTemps, FIXTURE, put, researchTree } from './test-support.ts';
 
@@ -29,7 +31,14 @@ describe('research data: release check', () => {
     const root = researchTree();
     const { content, issues } = checkTree(root);
     expect(issues).toEqual([]);
-    expect(content.products.get('exchanges/exchange-full')?.events?.data.events).toHaveLength(2);
+    expect(content.products.get('exchanges/exchange-full')?.events?.data.events).toHaveLength(13);
+    expect(content.products.get('exchanges/exchange-partial')?.events?.data).toMatchObject({
+      coverage: [{ kinds: ['theft', 'suspension'] }],
+      events: [],
+    });
+    expect(
+      content.products.get('hardware-wallets/wallet-traffic')?.events?.data.coverage,
+    ).toBeUndefined();
     expect(
       content.products.get('hardware-wallets/wallet-traffic')?.traffic?.data.phases,
     ).toHaveLength(3);
@@ -50,7 +59,7 @@ describe('research data: release check', () => {
     edit(root, `${WALLET}/tests/traffic.yaml`, 'evidence: [ev-traffic-on]', 'evidence: [ev-407]');
     const not = (dir: string) => `(not in ${dir}/evidence.yaml)`;
     expect(issuesOf(root)).toEqual([
-      `${FULL}/events.yaml: events[0].evidence[0]: unknown evidence id "ev-406" ${not(FULL)}`,
+      `${FULL}/events.yaml: events[4].evidence[0]: unknown evidence id "ev-406" ${not(FULL)}`,
       `${FULL}/product.yaml: access.AT.evidence[0]: unknown evidence id "ev-404" ${not(FULL)}`,
       `${FULL}/product.yaml: entities.infrastructure_provider.evidence[0]: unknown evidence id "ev-405" ${not(FULL)}`,
       `${WALLET}/tests/traffic.yaml: phases[2].evidence[0]: unknown evidence id "ev-407" ${not(WALLET)}`,
@@ -72,6 +81,12 @@ describe('research data: release check', () => {
       '      type: person\n      name: Exchange Partial AG',
     );
     edit(root, `${FULL}/events.yaml`, 'events:', 'gaps: []\nevents:');
+    edit(
+      root,
+      `${WALLET}/events.yaml`,
+      '    severity: high\n',
+      '    severity: high\n    person: A. Person\n',
+    );
     edit(root, SERIES, 'series:', 'reach_score: 4\nseries:');
     edit(
       root,
@@ -85,6 +100,44 @@ describe('research data: release check', () => {
       `${FULL}/product.yaml: access.CH.tier: desk-only field (ADR-155): never in the reference repository`,
       `${PARTIAL}/product.yaml: entities.contracting[0].type: no natural persons: an entity is a legal person`,
       `${WALLET}/assessment.yaml: criteria.security.basis.security.desk_ceiling: desk-only field (ADR-155): never in the reference repository`,
+      `${WALLET}/events.yaml: events[0].person: no natural persons: an entity is a legal person`,
+    ]);
+  });
+
+  it('refuses events outside their coverage, an uncovered kind and an unlicensed tracker', () => {
+    const root = researchTree();
+    edit(root, `${FULL}/events.yaml`, "start: '2020-02-11'", "start: '2018-02-11'");
+    edit(root, `${FULL}/events.yaml`, 'kind: outage', 'kind: vulnerability');
+    edit(
+      root,
+      `${PARTIAL}/events.yaml`,
+      'events: []',
+      'events: [{ id: evt-x, kind: theft, start: 2019-01-01, summary: Fictional., evidence: [ev-terms] }]',
+    );
+    edit(
+      root,
+      `${WALLET}/events.yaml`,
+      '    unfixed: true\n',
+      "    unfixed: true\n    fixed: '2025-03-01'\n",
+    );
+    expect(issuesOf(root)).toEqual([
+      `${FULL}/events.yaml: events[0].start: outside the coverage of enforcement (2019-01-01 to 2026-10-31)`,
+      `${FULL}/events.yaml: events[1].kind: kind vulnerability is not in coverage`,
+      `${PARTIAL}/events.yaml: events[0].start: outside the coverage of theft (2020-01-01 to 2026-10-31)`,
+      `${WALLET}/events.yaml: events[1].unfixed: not with a fixed date`,
+    ]);
+  });
+
+  it('refuses a tracker amount whose sources state no licence', () => {
+    const root = researchTree();
+    edit(
+      root,
+      `${FULL}/evidence.yaml`,
+      'sources: [src-example-tracker]',
+      'sources: [src-example-provider]',
+    );
+    expect(issuesOf(root)).toEqual([
+      `${FULL}/events.yaml: events[5].amount_basis: tracker: the evidence must cite a registered source with a stated licence`,
     ]);
   });
 
@@ -215,7 +268,15 @@ describe('research data: bundle', () => {
       tag: 'ratings-2026-11-30',
       generatedAt: AT,
     });
-    expect(library.events?.map((file) => file.product_id)).toEqual(['exchanges/exchange-full']);
+    expect(library.events?.map((file) => file.product_id)).toEqual([
+      'exchanges/exchange-full',
+      'exchanges/exchange-partial',
+      'hardware-wallets/wallet-traffic',
+    ]);
+    const settlement = library.events?.[0]?.events.find((e) => e.id === 'evt-2023-settlement');
+    expect(settlement?.authority).toHaveLength(2);
+    const fine = library.events?.[0]?.events.find((e) => e.id === 'evt-2025-fine');
+    expect(fine?.authority).toEqual([{ name: 'Example Union Authority', country: 'EU' }]);
     expect(library.traffic?.map((file) => file.product_id)).toEqual([
       'hardware-wallets/wallet-traffic',
     ]);
@@ -246,6 +307,8 @@ describe('research data: bundle', () => {
     );
     rmSync(join(root, SERIES));
     rmSync(join(root, `${FULL}/events.yaml`));
+    rmSync(join(root, `${PARTIAL}/events.yaml`));
+    rmSync(join(root, `${WALLET}/events.yaml`));
     const { library } = buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT });
     expect(library.measurements).toBeUndefined();
     expect(library.measurement_protocols).toBeUndefined();
@@ -269,6 +332,56 @@ describe('research data: bundle', () => {
     const { library } = buildBundle({ root: FIXTURE, tag: 'ratings-2026-10-15', generatedAt: AT });
     for (const key of ['events', 'measurement_protocols', 'measurements', 'traffic']) {
       expect(Object.hasOwn(library, key)).toBe(false);
+    }
+  });
+});
+
+describe('research data: py-check', () => {
+  const python = spawnSync('python3', ['--version']).status === 0;
+
+  it.runIf(python)('agrees with the research bundle and names each planted event problem', () => {
+    const root = researchTree();
+    const bundle = renderBundle(buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT }));
+    const run = (text: string) => {
+      const file = join(root, '..', `${String(text.length)}-bundle.json`);
+      writeFileSync(file, text);
+      return spawnSync(
+        'python3',
+        [join(REPO_ROOT, 'tools/py-check/check.py'), '--root', root, file],
+        {
+          encoding: 'utf8',
+        },
+      );
+    };
+    expect(run(bundle.bundle).stdout).toMatch(/^ok {3}/);
+    type Planted = { library: { events: { events: Record<string, unknown>[] }[] } };
+    const raw = JSON.parse(bundle.bundle) as Planted;
+    const [full, , wallet] = raw.library.events;
+    const at = (id: string) => full?.events.find((e) => e['id'] === id) ?? {};
+    Object.assign(at('evt-2020-reprimand'), { start: '2018-01-01' });
+    Object.assign(at('evt-2021-outage'), { ongoing: true, compensation: 'full' });
+    Object.assign(at('evt-2024-hot-wallet'), { amount: 5 });
+    Object.assign(at('evt-2025-account-data'), { amount_basis: 'press' });
+    Object.assign(at('evt-2024-partner-loss'), { evidence: ['ev-incident-2024'] });
+    Object.assign(at('evt-2025-fine'), { authority: [], individual: 'A. Person' });
+    Object.assign(wallet?.events[0] ?? {}, { fixed: '2024-01-01', unfixed: true });
+    const result = run(JSON.stringify(raw));
+    expect(result.status).toBe(1);
+    const lines = result.stdout.split('\n').map((line) => line.trim());
+    const full_ = 'events.exchanges/exchange-full.events';
+    for (const expected of [
+      `${full_}[0]: start 2018-01-01 outside the coverage of enforcement`,
+      `${full_}[1]: ongoing with an end`,
+      `${full_}[1].compensation: only for kind theft`,
+      `${full_}[4]: amount without currency or currency without amount`,
+      `${full_}[10]: amount_basis must go with an amount`,
+      `${full_}[5]: tracker amount without a cited source with a stated licence`,
+      `${full_}[7].authority: must be a non-empty list`,
+      `${full_}[7].individual: natural person`,
+      'events.hardware-wallets/wallet-traffic.events[0]: fixed with unfixed',
+      'events.hardware-wallets/wallet-traffic.events[0]: fixed before reported',
+    ]) {
+      expect(lines).toContain(expected);
     }
   });
 });
