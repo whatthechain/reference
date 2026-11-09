@@ -36,6 +36,7 @@ import {
   productFactEvidence,
   SchemaError,
   toProductInput,
+  trackerIssues,
   type Assessment,
   type Category,
   type ChangeEntry,
@@ -588,6 +589,17 @@ function checkReferences(content: Content, out: Collector): void {
       if (file.data.product_id !== entry.id)
         out.add(file.file, 'product_id', `must be ${entry.id}`);
       unknownEvidence(file.file, fileEvidence(file.data));
+    }
+    if (entry.events !== undefined) {
+      // LEGAL_REVIEW(source-licences): a tracker's figures are used only under its stated licence.
+      const items = new Map(evidence?.data.items.map((item) => [item.id, item.sources]) ?? []);
+      for (const issue of trackerIssues(
+        entry.events.data,
+        (id) => items.get(id),
+        (id) => sources.get(id)?.data.licence,
+      )) {
+        out.add(entry.events.file, formatPath(issue.path), issue.message);
+      }
     }
     if (assessment === undefined) continue;
     if (active !== null && Object.hasOwn(active.data.catalogues, category)) {

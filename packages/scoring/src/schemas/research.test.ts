@@ -6,9 +6,12 @@ import {
   bundleSchema,
   deskOnlyIssues,
   entitiesSchema,
+  ENFORCEMENT_ACTIONS,
   entityProductRefs,
+  EVENT_KINDS,
   eventsFileSchema,
   fileEvidence,
+  hasStatedLicence,
   isValidLei,
   leiSchema,
   measurementFileSchema,
@@ -22,6 +25,7 @@ import {
   parseProduct,
   parseTraffic,
   productFactEvidence,
+  trackerIssues,
   trafficFileSchema,
   validate,
 } from './index.ts';
@@ -246,57 +250,233 @@ describe('events', () => {
     evidence: ['ev-001'],
     ...extra,
   });
+  const file = (events: unknown[], extra: Record<string, unknown> = {}) => ({
+    product_id: 'exchanges/a',
+    ...extra,
+    events,
+  });
 
   it('parses dated events and lists their evidence', () => {
-    const file = parseEvents({
-      product_id: 'exchanges/a',
-      events: [
+    const parsed = parseEvents(
+      file([
         event({ amount_usd: 100, amount_basis: 'on-chain' }),
         event({ id: 'evt-2025-pause', kind: 'suspension', start: '2025-01-01', end: '2025-01-02' }),
-      ],
-    });
-    expect(fileEvidence(file)).toEqual([
+      ]),
+    );
+    expect(parsed.coverage).toBeUndefined();
+    expect(fileEvidence(parsed)).toEqual([
       { id: 'ev-001', path: ['events', 0, 'evidence', 0] },
       { id: 'ev-001', path: ['events', 1, 'evidence', 0] },
     ]);
   });
 
-  it('refuses an end before start, an amount outside theft or without its basis, and disorder', () => {
+  it('accepts every kind, amounts with a currency or in US dollars alone, and the kind-only fields', () => {
+    const kinds = EVENT_KINDS.map((kind, i) =>
+      event({ id: `evt-${String(i)}-${kind}`, kind, start: `2024-01-${String(10 + i)}` }),
+    );
+    expect(parseEvents(file(kinds)).events).toHaveLength(9);
+    const parsed = parseEvents(
+      file([
+        event({
+          amount: 5,
+          currency: 'EUR',
+          amount_basis: 'tracker',
+          compensation: 'pledged',
+          subject: 'partner',
+          ongoing: true,
+        }),
+        ...ENFORCEMENT_ACTIONS.map((action, i) =>
+          event({
+            id: `evt-act-${String(i)}`,
+            kind: 'enforcement',
+            start: '2024-04-01',
+            action,
+            authority: { name: 'Example Authority', country: 'EU' },
+          }),
+        ),
+        event({
+          id: 'evt-many',
+          kind: 'enforcement',
+          start: '2024-05-01',
+          authority: [
+            { name: 'Lead', country: 'US' },
+            { name: 'Second', country: 'US' },
+          ],
+          amount_usd: 7,
+          amount_basis: 'court',
+        }),
+        event({
+          id: 'evt-vuln',
+          kind: 'vulnerability',
+          start: '2024-06-01',
+          reported: '2024-05-01',
+          fixed: '2024-05-20',
+          disclosed: '2024-06-01',
+          severity: 'critical',
+        }),
+        event({ id: 'evt-vuln-open', kind: 'vulnerability', start: '2024-07-01', unfixed: true }),
+      ]),
+    );
+    expect(parsed.events[1]?.authority).toEqual([{ name: 'Example Authority', country: 'EU' }]);
+    expect(parsed.events.find((e) => e.id === 'evt-many')?.authority).toHaveLength(2);
+    expect(parsed.events.map((e) => e.action).filter(Boolean)).toEqual([...ENFORCEMENT_ACTIONS]);
+  });
+
+  it('refuses contradicting dates, unpaired amounts and fields on the wrong kind', () => {
     expect(
-      messages(eventsFileSchema, {
-        product_id: 'exchanges/a',
-        events: [
+      messages(
+        eventsFileSchema,
+        file([
+          event({ id: 'evt-a', end: '2024-03-03', ongoing: true }),
+          event({ id: 'evt-b', amount: 5 }),
+          event({ id: 'evt-c', currency: 'eur', amount_usd: 1.5 }),
+          event({ id: 'evt-d', amount_usd: 3 }),
+          event({ id: 'evt-e', amount_basis: 'press' }),
+          event({
+            id: 'evt-f',
+            kind: 'data',
+            compensation: 'full',
+            action: 'fine',
+            authority: { name: 'A', country: 'US' },
+            reported: '2024-01-01',
+            disclosed: '2024-01-01',
+            fixed: '2024-01-01',
+            unfixed: true,
+            severity: 'low',
+          }),
+          event({ id: 'evt-g', kind: 'vulnerability', reported: '2024-02-01', fixed: '2024-01-01' }),
+          event({ id: 'evt-h', kind: 'vulnerability', fixed: '2024-01-01', unfixed: true }),
+          event({ id: 'evt-i', kind: 'enforcement', authority: [], ongoing: false }),
+          event({ id: 'evt-j', kind: 'enforcement', action: 'other', person: 'x' }),
+          event({ id: 'evt-k', subject: 'account-holder', amount: -1, currency: 'USD' }),
+        ]),
+      ),
+    ).toEqual([
+      'events[0].ongoing: not with an end',
+      'events[1].currency: amount and currency go together',
+      'events[1].amount_basis: required with an amount',
+      'events[2].currency: must be an ISO 4217 code',
+      'events[2].amount_usd: must be an integer (whole units)',
+      'events[3].amount_basis: required with an amount',
+      'events[4].amount_basis: only with amount or amount_usd',
+      'events[5].unfixed: not with a fixed date',
+      'events[5].compensation: only for kind theft',
+      'events[5].action: only for kind enforcement',
+      'events[5].authority: only for kind enforcement',
+      'events[5].reported: only for kind vulnerability',
+      'events[5].disclosed: only for kind vulnerability',
+      'events[5].fixed: only for kind vulnerability',
+      'events[5].unfixed: only for kind vulnerability',
+      'events[5].severity: only for kind vulnerability',
+      'events[6].fixed: must not be before reported',
+      'events[7].unfixed: not with a fixed date',
+      'events[8].ongoing: only true (leave it out otherwise)',
+      'events[8].authority: must name at least one authority',
+      'events[9].action: Invalid option: expected one of "conviction"|"guilty-plea"|"fine"|"settlement"|"licence-withdrawal"|"order"|"deferred-prosecution"|"prosecution"|"reprimand"',
+      'events[9]: unknown key "person"',
+      'events[10].amount: must not be negative',
+      'events[10].subject: Invalid option: expected one of "platform"|"users"|"single-account"|"group"|"protocol"|"interface"|"device"|"app"|"partner"',
+    ]);
+  });
+
+  it('refuses ids out of order, duplicates and missing evidence', () => {
+    expect(
+      messages(
+        eventsFileSchema,
+        file([
           event({ id: 'evt-b', start: '2025-01-02', end: '2025-01-01' }),
-          event({ id: 'evt-a', kind: 'data', amount_usd: 5 }),
-          event({ id: 'evt-a', amount_basis: 'press' }),
+          event({ id: 'evt-a', kind: 'data' }),
+          event({ id: 'evt-a' }),
           event({ id: 'bad' }),
           event({ id: 'evt-c', evidence: [] }),
-        ],
-      }),
+        ]),
+      ),
     ).toEqual([
       'events[0].end: must not be before start',
-      'events[1].amount_usd: only for kind theft',
-      'events[1].amount_usd: amount_usd and amount_basis go together',
-      'events[2].amount_basis: amount_usd and amount_basis go together',
       'events[3].id: must be evt-<slug>',
       'events[4].evidence: must cite at least one evidence item',
       'events[2].id: duplicate id "evt-a"',
       'events[1]: events must be sorted by start, then id',
       'events[3]: events must be sorted by start, then id',
     ]);
+  });
+
+  it('checks events against the coverage of their kind', () => {
+    const coverage = [
+      { kinds: ['theft', 'data'], from: '2020-01-01', to: '2026-10-31' },
+      { kinds: ['enforcement'], from: '2023-01-01', to: '2026-10-31' },
+    ];
+    expect(parseEvents(file([], { coverage })).events).toEqual([]);
     expect(
-      messages(eventsFileSchema, {
-        product_id: 'exchanges/a',
-        events: [
-          event({ id: 'evt-b' }),
-          event({ id: 'evt-a' }),
-          event({ id: 'evt-a', start: '2025-01-01' }),
-        ],
-      }),
+      parseEvents(file([event(), event({ id: 'evt-x', kind: 'enforcement', start: '2024-05-01' })], { coverage }))
+        .coverage,
+    ).toHaveLength(2);
+    expect(
+      messages(
+        eventsFileSchema,
+        file(
+          [
+            event({ id: 'evt-a', start: '2019-12-31' }),
+            event({ id: 'evt-b', kind: 'enforcement', start: '2022-06-01' }),
+            event({ id: 'evt-c', kind: 'outage', start: '2024-01-01' }),
+            event({ id: 'evt-d', start: '2026-11-01' }),
+          ],
+          {
+            coverage: [
+              ...coverage,
+              { kinds: ['data', 'outage', 'outage'], from: '2024-02-01', to: '2024-01-01' },
+              { kinds: [], from: '2024-01-01', to: '2024-01-01' },
+            ],
+          },
+        ),
+      ),
     ).toEqual([
-      'events[2].id: duplicate id "evt-a"',
-      'events[1]: events must be sorted by start, then id',
+      'coverage[2].kinds[2]: duplicate "outage"',
+      'coverage[2].to: must not be before from',
+      'coverage[3].kinds: must name at least one kind',
+      'coverage[2].kinds[0]: kind data is covered twice',
+      'events[0].start: outside the coverage of theft (2020-01-01 to 2026-10-31)',
+      'events[1].start: outside the coverage of enforcement (2023-01-01 to 2026-10-31)',
+      'events[2].start: outside the coverage of outage (2024-02-01 to 2024-01-01)',
+      'events[3].start: outside the coverage of theft (2020-01-01 to 2026-10-31)',
     ]);
+    expect(
+      messages(
+        eventsFileSchema,
+        file([event({ kind: 'outage' })], { coverage: [coverage[0]] }),
+      ),
+    ).toEqual(['events[0].kind: kind outage is not in coverage']);
+    expect(messages(eventsFileSchema, file([], { coverage: [] }))).toEqual([
+      'coverage: leave it out instead',
+    ]);
+  });
+
+  it('requires a tracker amount to cite a registered source with a stated licence', () => {
+    const parsed = parseEvents(
+      file([
+        event({ id: 'evt-a', amount_usd: 1, amount_basis: 'tracker', evidence: ['ev-001'] }),
+        event({ id: 'evt-b', amount_usd: 1, amount_basis: 'tracker', evidence: ['ev-002'] }),
+        event({ id: 'evt-c', amount_usd: 1, amount_basis: 'tracker', evidence: ['ev-003', 'ev-404'] }),
+        event({ id: 'evt-d', amount_usd: 1, amount_basis: 'press', evidence: ['ev-404'] }),
+      ]),
+    );
+    const sources: Record<string, string[]> = {
+      'ev-001': ['src-open'],
+      'ev-002': ['src-todo', 'src-gone'],
+      'ev-003': ['src-todo'],
+    };
+    const licences: Record<string, string> = {
+      'src-open': 'CC-BY-4.0',
+      'src-todo': ' TODO(to be provided by the client)',
+    };
+    expect(
+      trackerIssues(
+        parsed,
+        (id) => sources[id],
+        (id) => licences[id],
+      ).map((issue) => issue.path.join('.')),
+    ).toEqual(['events.1.amount_basis', 'events.2.amount_basis']);
+    expect(hasStatedLicence('proprietary')).toBe(true);
   });
 });
 
@@ -451,6 +631,7 @@ describe('desk-only fields', () => {
         desk_ceiling: 75,
         reach: 1,
         note: 'tier',
+        events: [{ individual: 'A. Person' }],
       }),
     ).toEqual([
       { path: 'tier', message: 'desk-only field (ADR-155): never in the reference repository' },
@@ -468,6 +649,7 @@ describe('desk-only fields', () => {
         message: 'desk-only field (ADR-155): never in the reference repository',
       },
       { path: 'reach', message: 'desk-only field (ADR-155): never in the reference repository' },
+      { path: 'events[0].individual', message: 'no natural persons: an entity is a legal person' },
     ]);
     expect(deskOnlyIssues('text')).toEqual([]);
   });
@@ -557,6 +739,16 @@ describe('bundle research data', () => {
       checked_on: DATE,
     };
     lib['events'][0].events[0].evidence = ['ev-404'];
+    lib['events'][0].events.push({
+      id: 'evt-b',
+      kind: 'theft',
+      start: '2025-02-01',
+      amount_usd: 1,
+      amount_basis: 'tracker',
+      summary: 'Fictional.',
+      evidence: ['ev-007'],
+    });
+    for (const source of lib['sources']) source.licence = 'TODO(to be provided by the client)';
     lib['traffic'][0].product_id = 'hardware-wallets/gone';
     lib['measurements'][0].protocol_version = '2.0.0';
     lib['measurements'][0].series[0].periods[0].end = '2026-10-06';
@@ -573,6 +765,7 @@ describe('bundle research data', () => {
       'library.products[0].access.DE.evidence[0]: unknown evidence id "ev-404"',
       'library.products[0].entities.infrastructure_provider.product: product "hardware-wallets/gone" is not in this release',
       'library.events[0].events[0].evidence[0]: unknown evidence id "ev-404"',
+      'library.events[0].events[1].amount_basis: tracker: the evidence must cite a registered source with a stated licence',
       'library.traffic[0].product_id: traffic for unknown product "hardware-wallets/gone"',
       'library.traffic[0].phases[0].evidence[0]: unknown evidence id "ev-011"',
       'library.measurement_protocols[1].id: duplicate id "p"',

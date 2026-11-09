@@ -1532,6 +1532,50 @@
                 "type": "string",
                 "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
               },
+              "coverage": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kinds": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "theft",
+                          "data",
+                          "suspension",
+                          "restriction",
+                          "outage",
+                          "insolvency",
+                          "enforcement",
+                          "vulnerability",
+                          "interface-compromise"
+                        ]
+                      },
+                      "uniqueItems": true
+                    },
+                    "from": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    }
+                  },
+                  "required": [
+                    "kinds",
+                    "from",
+                    "to"
+                  ],
+                  "additionalProperties": false
+                }
+              },
               "events": {
                 "type": "array",
                 "items": {
@@ -1547,7 +1591,12 @@
                         "theft",
                         "data",
                         "suspension",
-                        "restriction"
+                        "restriction",
+                        "outage",
+                        "insolvency",
+                        "enforcement",
+                        "vulnerability",
+                        "interface-compromise"
                       ]
                     },
                     "start": {
@@ -1560,6 +1609,19 @@
                       "format": "date",
                       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
                     },
+                    "ongoing": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "amount": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "currency": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{3}$"
+                    },
                     "amount_usd": {
                       "type": "integer",
                       "minimum": 0,
@@ -1570,8 +1632,120 @@
                       "enum": [
                         "provider",
                         "authority",
+                        "court",
                         "on-chain",
+                        "tracker",
                         "press"
+                      ]
+                    },
+                    "compensation": {
+                      "type": "string",
+                      "enum": [
+                        "full",
+                        "partial",
+                        "pledged",
+                        "none",
+                        "unknown"
+                      ]
+                    },
+                    "subject": {
+                      "type": "string",
+                      "enum": [
+                        "platform",
+                        "users",
+                        "single-account",
+                        "group",
+                        "protocol",
+                        "interface",
+                        "device",
+                        "app",
+                        "partner"
+                      ]
+                    },
+                    "authority": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "country": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "country"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "country": {
+                                "type": "string",
+                                "pattern": "^[A-Z]{2}$"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "country"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      ]
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "conviction",
+                        "guilty-plea",
+                        "fine",
+                        "settlement",
+                        "licence-withdrawal",
+                        "order",
+                        "deferred-prosecution",
+                        "prosecution",
+                        "reprimand"
+                      ]
+                    },
+                    "reported": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "disclosed": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "fixed": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "unfixed": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "severity": {
+                      "type": "string",
+                      "enum": [
+                        "critical",
+                        "high",
+                        "medium",
+                        "low"
                       ]
                     },
                     "summary": {
@@ -1605,7 +1779,7 @@
             ],
             "additionalProperties": false,
             "title": "Events",
-            "description": "Dated incidents of one product (theft, data, suspension, restriction)."
+            "description": "Dated incidents of one product and the periods searched per kind (no supervisor warnings, no natural persons)."
           }
         },
         "measurement_protocols": {

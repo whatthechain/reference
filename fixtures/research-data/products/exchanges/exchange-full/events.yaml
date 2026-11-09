@@ -1,16 +1,116 @@
 # Fixture events. Test data only: never part of a release.
 product_id: exchanges/exchange-full
+coverage:
+  - {
+      kinds: [theft, data, suspension, restriction, outage, insolvency, interface-compromise],
+      from: '2014-01-01',
+      to: '2026-10-31',
+    }
+  - { kinds: [enforcement], from: '2019-01-01', to: '2026-10-31' }
 events:
+  - id: evt-2020-reprimand
+    kind: enforcement
+    start: '2020-02-11'
+    authority: { name: Example Conduct Regulator, country: GB }
+    action: reprimand
+    summary: Fictional. The regulator reprimanded the provider for late reporting, without a fine.
+    evidence: [ev-enforcement]
+  - id: evt-2021-outage
+    kind: outage
+    start: '2021-05-19'
+    end: '2021-05-20'
+    subject: platform
+    summary: Fictional. Trading was unavailable for a day during a database failure.
+    evidence: [ev-outage-2021]
+  - id: evt-2022-deferred-prosecution
+    kind: enforcement
+    start: '2022-08-03'
+    authority: { name: Example Prosecutor, country: US }
+    action: deferred-prosecution
+    summary: Fictional. The provider entered a deferred prosecution agreement over its sanctions controls.
+    evidence: [ev-enforcement]
+  - id: evt-2023-settlement
+    kind: enforcement
+    start: '2023-01-04'
+    authority:
+      - { name: Example State Regulator, country: US }
+      - { name: Example Treasury Office, country: US }
+    action: settlement
+    amount: 100000000
+    currency: USD
+    amount_usd: 100000000
+    amount_basis: authority
+    summary: Fictional. The provider settled with two authorities over its compliance programme.
+    evidence: [ev-enforcement]
   - id: evt-2024-hot-wallet
     kind: theft
     start: '2024-03-02'
+    end: '2024-03-04'
     amount_usd: 4200000
     amount_basis: provider
+    compensation: full
+    subject: platform
     summary: Fictional. A hot wallet was drained; customers were reimbursed.
     evidence: [ev-incident-2024]
+  - id: evt-2024-partner-loss
+    kind: theft
+    start: '2024-09-12'
+    amount: 1500000
+    currency: EUR
+    amount_basis: tracker
+    compensation: partial
+    subject: partner
+    summary: Fictional. Funds held at a payments partner were stolen; customers were partly reimbursed.
+    evidence: [ev-tracker-2024]
+  - id: evt-2025-dns
+    kind: interface-compromise
+    start: '2025-02-14'
+    end: '2025-02-14'
+    subject: interface
+    summary: Fictional. The web interface's domain was redirected for some hours.
+    evidence: [ev-dns-2025]
+  - id: evt-2025-fine
+    kind: enforcement
+    start: '2025-04-30'
+    authority: { name: Example Union Authority, country: EU }
+    action: fine
+    amount: 250000
+    currency: EUR
+    amount_basis: authority
+    summary: Fictional. A fine for incomplete transaction records.
+    evidence: [ev-enforcement]
+  - id: evt-2025-prosecution
+    kind: enforcement
+    start: '2025-05-20'
+    authority: { name: Example Public Prosecutor, country: DE }
+    action: prosecution
+    ongoing: true
+    summary: Fictional. A prosecutor brought charges against a former subsidiary; the case is open.
+    evidence: [ev-enforcement]
   - id: evt-2025-withdrawals
     kind: suspension
     start: '2025-06-01'
     end: '2025-06-09'
+    subject: users
     summary: Fictional. Withdrawals were suspended during a migration.
     evidence: [ev-suspension-2025]
+  - id: evt-2025-account-data
+    kind: data
+    start: '2025-07-07'
+    subject: single-account
+    summary: Fictional. One customer's account data was exposed through a support tool.
+    evidence: [ev-data-2025]
+  - id: evt-2026-partner-insolvency
+    kind: insolvency
+    start: '2026-01-15'
+    ongoing: true
+    subject: partner
+    summary: Fictional. The card partner entered insolvency proceedings; card payouts are paused.
+    evidence: [ev-insolvency-2026]
+  - id: evt-2026-restriction
+    kind: restriction
+    start: '2026-03-01'
+    ongoing: true
+    subject: group
+    summary: Fictional. Accounts opened through one introducer may not withdraw until they are verified again.
+    evidence: [ev-restriction-2026]

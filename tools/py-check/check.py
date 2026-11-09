@@ -68,16 +68,46 @@ def check(path):
 
 CONTENT = ["categories", "changes", "committee", "measurements", "method", "products", "registers", "sources", "translations", "wording"]
 DESK_ONLY = {"tier", "reach", "desk_ceiling", "gaps"}  # ADR-155: never in a release, nor natural persons
+PERSON_KEYS = {"person", "persons", "individual", "individuals"}
 
 
-def leaks(v, at):  # desk-only keys and `type: person` anywhere below v
+def leaks(v, at):  # desk-only keys, person keys and `type: person` anywhere below v
     if isinstance(v, list):
         return [e for i, x in enumerate(v) for e in leaks(x, f"{at}[{i}]")]
     if not isinstance(v, dict):
         return []
     return [f"{at}.{k}: " + ("desk-only field" if k in DESK_ONLY or k.startswith("reach_") else "natural person")
-            for k, x in v.items() if k in DESK_ONLY or k.startswith("reach_") or (k == "type" and x == "person")] + \
+            for k, x in v.items() if k in DESK_ONLY or k.startswith("reach_") or k in PERSON_KEYS or (k == "type" and x == "person")] + \
         [e for k, x in v.items() for e in leaks(x, f"{at}.{k}")]
+
+
+KIND_ONLY = {"compensation": "theft", "action": "enforcement", "authority": "enforcement", "reported": "vulnerability",
+             "disclosed": "vulnerability", "fixed": "vulnerability", "unfixed": "vulnerability", "severity": "vulnerability"}
+
+
+def check_events(f, srcs, lic, at):  # the events amendment: coverage per kind and the cross-field rules
+    errors, cov = [], {}
+    for c in f.get("coverage", []):
+        errors += [f"{at}.coverage: {c['from']} after {c['to']}"] if c["from"] > c["to"] else []
+        errors += [f"{at}.coverage: kind {k} covered twice" for k in c["kinds"] if k in cov]
+        cov.update({k: c for k in c["kinds"] if k not in cov})
+    for i, e in enumerate(f["events"]):
+        a = f"{at}.events[{i}]"
+        c = cov.get(e["kind"])
+        if "coverage" in f and (c is None or not c["from"] <= e["start"] <= c["to"]):
+            errors.append(f"{a}: start {e['start']} outside the coverage of {e['kind']}")
+        errors += [f"{a}: ongoing with an end"] if "end" in e and e.get("ongoing") else []
+        errors += [f"{a}: end before start"] if e.get("end", e["start"]) < e["start"] else []
+        errors += [f"{a}: fixed with unfixed"] if "fixed" in e and e.get("unfixed") else []
+        errors += [f"{a}: fixed before reported"] if "fixed" in e and e.get("reported", e["fixed"]) > e["fixed"] else []
+        errors += [f"{a}: amount without currency or currency without amount"] if ("amount" in e) != ("currency" in e) else []
+        errors += [f"{a}: amount_basis must go with an amount"] if ("amount" in e or "amount_usd" in e) != ("amount_basis" in e) else []
+        errors += [f"{a}.{k}: only for kind {kind}" for k, kind in KIND_ONLY.items() if k in e and e["kind"] != kind]
+        errors += [f"{a}.authority: must be a non-empty list"] if "authority" in e and (not isinstance(e["authority"], list) or not e["authority"]) else []
+        if e.get("amount_basis") == "tracker" and not any(
+                not lic.get(s, "TODO(").strip().startswith("TODO(") for r in e["evidence"] for s in srcs.get(r, [])):
+            errors.append(f"{a}: tracker amount without a cited source with a stated licence")
+    return errors
 
 
 def check_research(lib, generated_at):  # RD-M1: research data beyond the ranking
@@ -101,6 +131,10 @@ def check_research(lib, generated_at):  # RD-M1: research data beyond the rankin
                 errors += [f"{at}.entities.{k}: product {ent[k]['product']} not in the release"] if ent[k].get("product", at) not in ids else []
     for a in lib["assessments"]:
         errors += leaks({c: v.get("basis") for c, v in a["criteria"].items() if "basis" in v}, a["product_id"] + ".basis")
+    lic = {x["id"]: x["licence"] for x in lib["sources"]}
+    srcs = {f["product_id"]: {i["id"]: i["sources"] for i in f["items"]} for f in lib["evidence"]}
+    for f in lib.get("events", []):
+        errors += check_events(f, srcs.get(f["product_id"], {}), lic, f"events.{f['product_id']}")
     for key, items in (("events", "events"), ("traffic", "phases")):
         for f in lib.get(key, []):
             errors += leaks(f, f"{key}.{f['product_id']}")
