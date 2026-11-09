@@ -316,4 +316,60 @@ describe('properties', () => {
       }),
     );
   });
+
+  it('a threshold of 0 with nothing required ranks byte-identically to no threshold', () => {
+    fc.assert(
+      fc.property(scenarioArb, ({ rules, weights, products }) => {
+        const zero: ScoringRules = {
+          ...rules,
+          publication: { minRatedShare: 0, requiredCriteria: [] },
+        };
+        expect(JSON.stringify(rank(products, weights, zero))).toBe(
+          JSON.stringify(rank(products, weights, rules)),
+        );
+        for (const product of products) {
+          expect(nullPolicy(product, weights, zero)).toBe(nullPolicy(product, weights, rules));
+        }
+      }),
+    );
+  });
+
+  it('the publication threshold matches an independent exact reference', () => {
+    const thresholdArb = scenarioArb.chain((scenario) =>
+      fc.record({
+        scenario: fc.constant(scenario),
+        share: fc.integer({ min: 0, max: 100 }),
+        required: fc.subarray([...scenario.rules.criteria], {
+          maxLength: Math.min(2, scenario.rules.criteria.length),
+        }),
+      }),
+    );
+    fc.assert(
+      fc.property(thresholdArb, ({ scenario: { rules, weights, products }, share, required }) => {
+        const withThreshold: ScoringRules = {
+          ...rules,
+          publication: { minRatedShare: share, requiredCriteria: required },
+        };
+        const ranking = rank(products, weights, withThreshold);
+        for (const product of products) {
+          let scored = 0n;
+          let applicable = 0n;
+          for (const c of rules.criteria) {
+            const w = BigInt(weights[c] ?? 0);
+            if (w === 0n) continue;
+            applicable += w;
+            if ((product.scores[c] ?? null) !== null) scored += w;
+          }
+          const meets =
+            required.every((c) => (product.scores[c] ?? null) !== null) &&
+            scored * 100n >= BigInt(share) * applicable;
+          const expected = meets ? referenceOverall(product, weights, rules) : null;
+          expect(overall(product, weights, withThreshold)).toBe(expected);
+          if (product.retired === true) continue;
+          const listed = ranking.ranked.some((entry) => entry.id === product.id);
+          expect(listed).toBe(expected !== null);
+        }
+      }),
+    );
+  });
 });

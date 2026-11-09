@@ -226,6 +226,8 @@ describe('loadSensitivityProducts', () => {
       'not-applicable',
       'on-ramps',
       'privacy-assets',
+      'publication',
+      'publication-brokers',
     ]);
     expect(products.find((p) => p.id === 'exchanges/exchange-c')?.scores).toMatchObject({
       'liquidity-execution': null,
@@ -283,7 +285,7 @@ describe('cli sensitivity', () => {
     // Each catalogue of the newest version gets its section (changed, unchanged or new).
     for (const catalogue of catalogues) expect(result.out).toContain(`### \`${catalogue}\` (`);
     expect(result.out).toContain(
-      'Not compared (no catalogue in either version): `privacy-assets`.',
+      'Not compared (no catalogue in either version): `brokers`, `privacy-assets`.',
     );
     // Deterministic: a second run is identical.
     expect(run(['sensitivity', '--root', REFERENCE_ROOT]).out).toBe(result.out);

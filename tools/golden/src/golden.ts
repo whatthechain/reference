@@ -184,6 +184,15 @@ const snakeRules = (rules: ScoringRules) => ({
   tie_break: rules.tieBreak,
   null_policy: rules.nullPolicy,
   overall_confidence: rules.overallConfidence,
+  // Method 1.5.0: only where the catalogue sets a threshold, so older golden files stay as they are.
+  ...(rules.publication === undefined
+    ? {}
+    : {
+        publication: {
+          min_rated_share: rules.publication.minRatedShare,
+          required_criteria: [...rules.publication.requiredCriteria],
+        },
+      }),
 });
 
 const byProduct = <T>(products: readonly ProductInput[], pick: (p: ProductInput) => T) =>

@@ -34,6 +34,19 @@ export function notApplicableTree(): string {
   return root;
 }
 
+/**
+ * A copy of fixtures/<name> (method 1.5.0+fixture), plus a source register entry: `publication`
+ * (on-ramps: 70 % and weak partial criteria) or `publication-brokers` (rule 25).
+ */
+export function publicationTree(
+  name: 'publication' | 'publication-brokers' = 'publication',
+): string {
+  const root = tempDir('tree-pub-');
+  cpSync(join(REPO_ROOT, 'fixtures', name), root, { recursive: true });
+  put(root, 'sources/src-example-vendor.yaml', SOURCE);
+  return root;
+}
+
 export function put(root: string, path: string, text: string): void {
   mkdirSync(dirname(join(root, path)), { recursive: true });
   writeFileSync(join(root, path), text);

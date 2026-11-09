@@ -13,6 +13,7 @@ export {
   type OverallConfidenceRule,
   type ProductId,
   type ProductInput,
+  type PublicationRule,
   type RankedEntry,
   type Ranking,
   type Rounding,
@@ -24,6 +25,13 @@ export {
 export { SCORING_ERROR_CODES, ScoringError, type ScoringErrorCode } from './core/errors.ts';
 export { MAX_WEIGHT_SUM, roundHalfEven } from './core/arithmetic.ts';
 export { normaliseWeights } from './core/weights.ts';
-export { frontier, nullPolicy, overall, overallConfidence } from './core/score.ts';
+export {
+  frontier,
+  nullPolicy,
+  overall,
+  overallConfidence,
+  publication,
+  type PublicationStanding,
+} from './core/score.ts';
 export { compareProductIds, rank } from './core/rank.ts';
 export { VERSION } from './core/version.ts';

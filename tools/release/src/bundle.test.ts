@@ -15,6 +15,7 @@ import {
   FIXTURE,
   fixtureTree,
   notApplicableTree,
+  publicationTree,
   put,
   tempDir,
   TRANSLATIONS_DE,
@@ -536,5 +537,56 @@ describe('not applicable (method 1.5.0, rule 8)', () => {
     expect(() => parseBundle(raw)).toThrow(
       'must list the criteria the assessment marks applicable: false (cost)',
     );
+  });
+});
+
+describe('publication threshold (method 1.5.0)', () => {
+  it('lists an on-ramp below 70 % as not fully rated, without an overall, and py-check agrees', () => {
+    const root = publicationTree();
+    const bundle = buildBundle({ root, tag: 'ratings-2026-11-15', generatedAt: AT });
+    expect(parseBundle(JSON.parse(renderBundle(bundle).bundle))).toBeDefined();
+    const report = scoreContent(loadValidTree(root)).categories['on-ramps'];
+    expect(report?.ranking.map((entry) => entry.id)).toEqual([
+      'on-ramps/ramp-strong',
+      'on-ramps/ramp-weak',
+      'on-ramps/ramp-at-seventy',
+      'on-ramps/ramp-euro',
+    ]);
+    expect(report?.not_fully_rated).toEqual(['on-ramps/ramp-sixty-five']);
+    expect(report?.products['on-ramps/ramp-sixty-five']?.null_policy).toBe('not_fully_rated');
+    const category = bundle.categories['on-ramps'];
+    expect(category?.products['on-ramps/ramp-sixty-five']).toMatchObject({
+      overall_default: null,
+      overall_confidence: null,
+    });
+    expect(category?.products['on-ramps/ramp-weak']).toMatchObject({
+      overall_default: 64,
+      overall_confidence: 'low',
+      scores: { control: 25 },
+      confidence: { control: 'low' },
+    });
+    const file = join(root, 'bundle.json');
+    writeFileSync(file, renderBundle(bundle).bundle);
+    const py = spawnSync(
+      'python3',
+      [join(REPO_ROOT, 'tools/py-check/check.py'), '--root', root, file],
+      { encoding: 'utf8' },
+    );
+    expect(py.stdout).toContain('ok ');
+    expect(py.status).toBe(0);
+  });
+
+  it('keeps a broker without crypto access out of the ranking (rule 25)', () => {
+    const root = publicationTree('publication-brokers');
+    const bundle = buildBundle({ root, tag: 'ratings-2026-11-15', generatedAt: AT });
+    expect(
+      bundle.categories['brokers']?.products['brokers/broker-no-crypto']?.overall_default,
+    ).toBe(null);
+    const report = scoreContent(loadValidTree(root)).categories['brokers'];
+    expect(report?.not_fully_rated).toEqual(['brokers/broker-no-crypto']);
+    expect(report?.ranking.map((entry) => entry.id)).toEqual([
+      'brokers/broker-full',
+      'brokers/broker-gap',
+    ]);
   });
 });

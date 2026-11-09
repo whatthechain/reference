@@ -24,6 +24,20 @@ export type TieBreak = (typeof TIE_BREAKS)[number];
 export type NullPolicyRule = (typeof NULL_POLICIES)[number];
 export type OverallConfidenceRule = (typeof OVERALL_CONFIDENCE_RULES)[number];
 
+/**
+ * The publication threshold of a category (method 1.5.0: on-ramps, and brokers under rule 25). A
+ * product is ranked only when its scored criteria carry at least `minRatedShare` percent of the
+ * weight of the criteria that apply under the weighting in use, and every required criterion has a
+ * score whatever its weight; otherwise it is `not_fully_rated`. Above the threshold the method's
+ * null policy applies as before.
+ */
+export interface PublicationRule {
+  /** Percent of the applicable weight, an integer 0..100. */
+  readonly minRatedShare: number;
+  /** Criteria that must have a score for the product to be ranked, in method order. */
+  readonly requiredCriteria: readonly CriterionId[];
+}
+
 /** Scoring rules, taken from the method version. */
 export interface ScoringRules {
   /** Every criterion of the category, in method order. */
@@ -33,6 +47,8 @@ export interface ScoringRules {
   readonly nullPolicy: NullPolicyRule;
   /** The lowest label among criteria with weight > 0 and a score. */
   readonly overallConfidence: OverallConfidenceRule;
+  /** The category's publication threshold; absent: every category ranks as in 1.4.0. */
+  readonly publication?: PublicationRule;
 }
 
 /** One product's assessment. A criterion absent from `scores` is not rated (`null`). */

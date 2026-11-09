@@ -2,6 +2,7 @@ import type {
   Confidence,
   CriterionId,
   ProductInput,
+  PublicationRule,
   Score,
   ScoringRules,
   Weights,
@@ -9,7 +10,14 @@ import type {
 import { roundHalfEven } from '../core/arithmetic.ts';
 import { SchemaError, type SchemaIssue } from './errors.ts';
 import { compareSemver } from './semver.ts';
-import type { Anchor, Catalogue, Criterion, MethodVersion, SubCriteria } from './method.ts';
+import type {
+  Anchor,
+  Catalogue,
+  Criterion,
+  MethodVersion,
+  Publication,
+  SubCriteria,
+} from './method.ts';
 import {
   NOT_APPLICABLE,
   type Assessment,
@@ -49,6 +57,20 @@ export function toScoringRules(method: MethodVersion, category: string): Scoring
     tieBreak: method.rules.tie_break,
     nullPolicy: method.rules.null_policy,
     overallConfidence: method.rules.overall_confidence,
+    ...(catalogue.publication === undefined
+      ? {}
+      : { publication: toPublicationRule(catalogue, catalogue.publication) }),
+  };
+}
+
+/** The core's publication rule from a catalogue's `publication` block, required criteria in method order. */
+export function toPublicationRule(catalogue: Catalogue, publication: Publication): PublicationRule {
+  const required = new Set(publication.required_criteria ?? []);
+  return {
+    minRatedShare: publication.min_rated_share,
+    requiredCriteria: catalogue.criteria
+      .map((criterion) => criterion.id)
+      .filter((id) => required.has(id)),
   };
 }
 
@@ -64,8 +86,19 @@ export function defaultWeights(method: MethodVersion, category: string): Weights
 
 /** The criterion score that `weighted_mean` derives from sub-scores, and the weights behind it. */
 export interface Aggregate {
-  /** `null` when the rated weight is below the minimum share of the weight that applies. */
+  /**
+   * `null` when the rated weight is below the minimum share of the weight that applies, unless
+   * the weak partial rule scores it (`partial`).
+   */
   readonly score: number | null;
+  /**
+   * The rated weight is below the minimum share, but every rated sub-score is at most the
+   * catalogue's `partial_low_scores_count_up_to`, so the criterion is scored anyway (method 1.5.0):
+   * confidence low, marked `partial` in the assessment.
+   */
+  readonly partial: boolean;
+  /** The highest rated sub-score (null when none is rated), for the messages. */
+  readonly highest: number | null;
   /** Sum of the weights of the sub-criteria with a sub-score (0..100). */
   readonly ratedWeight: number;
   /** Sum of the weights of the sub-criteria that are not `na` (0..100; 100 without `na`). */
@@ -87,14 +120,21 @@ export const allowsNotApplicable = (version: string): boolean =>
  * leaves the mean and the applicable weight; without `na` the applicable weight is 100 and the
  * rule is that of 1.2.0. Integer arithmetic throughout, so the value is reproducible with a
  * calculator. Sub-criteria without a weight count as 0 (a catalogue without aggregation).
+ *
+ * With `partialCap` (the catalogue's `partial_low_scores_count_up_to`, method 1.5.0), a criterion
+ * below the minimum share still gets the same weighted mean when at least one sub-criterion is
+ * rated and every rated sub-score is at most the cap (`partial: true`): a shown weakness counts as
+ * soon as it is found, while a strong partial result waits for the minimum share.
  */
 export function aggregateSubScores(
   sub: SubCriteria,
   subScores: Readonly<Record<string, SubScore>>,
+  partialCap?: number,
 ): Aggregate {
   let numerator = 0;
   let ratedWeight = 0;
   let applicableWeight = 0;
+  let highest: number | null = null;
   for (const item of sub.items) {
     const value = Object.hasOwn(subScores, item.id) ? subScores[item.id] : null;
     if (item.weight === undefined || value === NOT_APPLICABLE) continue;
@@ -102,16 +142,17 @@ export function aggregateSubScores(
     if (value === null || value === undefined) continue;
     numerator += item.weight * value;
     ratedWeight += item.weight;
+    if (highest === null || value > highest) highest = value;
   }
+  const facts = { ratedWeight, applicableWeight, highest };
+  if (ratedWeight === 0) return { score: null, partial: false, ...facts };
+  const score = roundHalfEven(numerator * 100, ratedWeight * sub.scale);
   const minimum = sub.min_rated_weight ?? 1;
-  if (ratedWeight === 0 || ratedWeight * 100 < minimum * applicableWeight) {
-    return { score: null, ratedWeight, applicableWeight };
+  if (ratedWeight * 100 >= minimum * applicableWeight) return { score, partial: false, ...facts };
+  if (partialCap !== undefined && highest !== null && highest <= partialCap) {
+    return { score, partial: true, ...facts };
   }
-  return {
-    score: roundHalfEven(numerator * 100, ratedWeight * sub.scale),
-    ratedWeight,
-    applicableWeight,
-  };
+  return { score: null, partial: false, ...facts };
 }
 
 const anchorScores = (anchors: readonly Anchor[]) =>
@@ -130,8 +171,19 @@ function checkAnchored(
   definition: Criterion,
   entry: AssessmentCriterion,
   issues: SchemaIssue[],
+  partialCap?: number,
 ): void {
   const path = `criteria.${criterion}`;
+  const markedPartial = entry.confidence !== null && entry.partial === true;
+  const rejectMarker = () => {
+    if (markedPartial) {
+      issues.push({
+        path: `${path}.partial`,
+        message:
+          'only for a criterion scored below the minimum share (partial_low_scores_count_up_to)',
+      });
+    }
+  };
   const notApplicable = entry.confidence === null && entry.applicable === false;
   if (definition.anchors !== undefined && entry.score !== null) {
     if (!definition.anchors.some((anchor) => anchor.score === entry.score)) {
@@ -143,6 +195,7 @@ function checkAnchored(
   }
   const sub = definition.sub_criteria;
   if (sub === undefined) {
+    rejectMarker();
     if (notApplicable) {
       issues.push({
         path: `${path}.applicable`,
@@ -163,6 +216,7 @@ function checkAnchored(
     }
   }
   if (sub.aggregation !== 'weighted_mean') {
+    rejectMarker();
     if (notApplicable) {
       issues.push({
         path: `${path}.applicable`,
@@ -172,6 +226,7 @@ function checkAnchored(
     return;
   }
   if (entry.sub_scores === undefined) {
+    rejectMarker();
     if (entry.score !== null) {
       issues.push({
         path: `${path}.sub_scores`,
@@ -193,8 +248,10 @@ function checkAnchored(
     });
     return;
   }
-  const aggregate = aggregateSubScores(sub, entry.sub_scores);
+  const aggregate = aggregateSubScores(sub, entry.sub_scores, partialCap);
   const { score, ratedWeight, applicableWeight } = aggregate;
+  const weak = (cap: number) =>
+    `scored below the minimum share: every rated sub-score is at most ${String(cap)}`;
   const withNa = applicableWeight < 100;
   if (applicableWeight === 0) {
     if (!notApplicable) {
@@ -217,17 +274,40 @@ function checkAnchored(
     if (score !== null) {
       issues.push({
         path: `${path}.score`,
-        message: `is null, but the rated sub-criteria carry ${carried(aggregate, withNa)} (at least ${share}): the score is ${String(score)}`,
+        message:
+          partialCap !== undefined && aggregate.partial
+            ? `is null, but the criterion is ${weak(partialCap)} (the rated sub-criteria carry ${carried(aggregate, withNa)}, less than ${share}): the score is ${String(score)}, confidence low, partial: true`
+            : `is null, but the rated sub-criteria carry ${carried(aggregate, withNa)} (at least ${share}): the score is ${String(score)}`,
       });
     }
     return;
   }
   if (score === null) {
+    const strong =
+      partialCap !== undefined && aggregate.highest !== null
+        ? ` and the rated sub-score ${String(aggregate.highest)} is above ${String(partialCap)}`
+        : '';
     issues.push({
       path: `${path}.score`,
-      message: `must be null: the rated sub-criteria carry ${carried(aggregate, withNa)}, less than ${share}`,
+      message: `must be null: the rated sub-criteria carry ${carried(aggregate, withNa)}, less than ${share}${strong}`,
     });
     return;
+  }
+  if (partialCap !== undefined && aggregate.partial) {
+    if (!markedPartial) {
+      issues.push({
+        path: `${path}.partial`,
+        message: `required: the criterion is ${weak(partialCap)}`,
+      });
+    }
+    if (entry.confidence !== 'low') {
+      issues.push({
+        path: `${path}.confidence`,
+        message: `must be low: the criterion is ${weak(partialCap)}`,
+      });
+    }
+  } else {
+    rejectMarker();
   }
   if (entry.score !== score) {
     issues.push({
@@ -313,7 +393,7 @@ export function toProductInput(
         });
         continue;
       }
-      checkAnchored(criterion, definition, entry, issues);
+      checkAnchored(criterion, definition, entry, issues, catalogue.partial_low_scores_count_up_to);
       if (entry.sub_scores === undefined) continue;
       const sub = definition.sub_criteria;
       if (sub === undefined) {

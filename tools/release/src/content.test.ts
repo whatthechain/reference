@@ -19,6 +19,7 @@ import {
   fixtureTree,
   put,
   notApplicableTree,
+  publicationTree,
   TRANSLATIONS_DE,
 } from './test-support.ts';
 
@@ -418,6 +419,51 @@ describe('not applicable (method 1.5.0, rule 8)', () => {
       'products/exchanges/exchange-euro/assessment.yaml: criteria.fiat-access.sub_scores.local-rails: "na" needs method 1.5.0 or later (assessment is 1.4.0)',
     );
     expect(issues.some((issue) => issue.startsWith('products/exchanges/exchange-rated/'))).toBe(
+      true,
+    );
+  });
+});
+
+describe('publication threshold and weak partial criteria (method 1.5.0)', () => {
+  const WEAK = 'products/on-ramps/ramp-weak/assessment.yaml';
+
+  it('accepts the on-ramp and broker fixture trees', () => {
+    expect(issuesOf(publicationTree())).toEqual([]);
+    expect(issuesOf(publicationTree('publication-brokers'))).toEqual([]);
+  });
+
+  it('refuses a weak partial criterion left null, and names the case', () => {
+    const root = publicationTree();
+    edit(
+      root,
+      WEAK,
+      'score: 25\n    confidence: low\n    rationale: Fictional placeholder value.\n    partial: true',
+      'score: null\n    confidence: null',
+    );
+    expect(issuesOf(root)).toEqual([
+      `${WEAK}: criteria.control.score: is null, but the criterion is scored below the minimum share: every rated sub-score is at most 50 (the rated sub-criteria carry weight 55, less than 60): the score is 25, confidence low, partial: true`,
+    ]);
+  });
+
+  it('refuses a weak partial criterion without the marker or above confidence low', () => {
+    const root = publicationTree();
+    edit(
+      root,
+      WEAK,
+      'confidence: low\n    rationale: Fictional placeholder value.\n    partial: true',
+      'confidence: medium\n    rationale: Fictional placeholder value.',
+    );
+    expect(issuesOf(root)).toEqual([
+      `${WEAK}: criteria.control.confidence: must be low: the criterion is scored below the minimum share: every rated sub-score is at most 50`,
+      `${WEAK}: criteria.control.partial: required: the criterion is scored below the minimum share: every rated sub-score is at most 50`,
+    ]);
+  });
+
+  it('refuses the catalogue keys in a method before 1.5.0', () => {
+    const root = publicationTree();
+    edit(root, 'method/1.5.0+fixture.yaml', 'version: 1.5.0+fixture', 'version: 1.4.0');
+    const issues = issuesOf(root);
+    expect(issues.some((issue) => issue.includes('publication: needs method 1.5.0 or later'))).toBe(
       true,
     );
   });

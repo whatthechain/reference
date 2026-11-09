@@ -28,6 +28,7 @@ const rules: ScoringRules = {
   tieBreak: 'product_id_ascii',
   nullPolicy: 'ranked_with_gap', // or 'not_fully_rated'
   overallConfidence: 'lowest_weighted',
+  // publication: { minRatedShare: 70, requiredCriteria: [] }, // method 1.5.0, see below
 };
 
 const product: ProductInput = {
@@ -109,11 +110,23 @@ comparator is exported as `compareProductIds`.
 
 How a product is treated under a weighting:
 
-| Result            | When                                                                                                                                         |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `complete`        | every criterion with weight > 0 has a score                                                                                                  |
-| `ranked_with_gap` | some weighted criteria are `null`, the method's rule is `ranked_with_gap`, and at least one weighted criterion has a score                   |
-| `not_fully_rated` | some weighted criteria are `null` and the method's rule is `not_fully_rated`; or no weighted criterion has a score at all, under either rule |
+| Result            | When                                                                                                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `complete`        | every criterion with weight > 0 has a score                                                                                                                                          |
+| `ranked_with_gap` | some weighted criteria are `null`, the method's rule is `ranked_with_gap`, and at least one weighted criterion has a score                                                           |
+| `not_fully_rated` | some weighted criteria are `null` and the method's rule is `not_fully_rated`; or no weighted criterion has a score at all, under either rule; or the publication threshold is missed |
+
+**Publication threshold (method 1.5.0).** With `rules.publication` (a catalogue's `publication`
+block: on-ramps, and brokers under rule 25), a product is ranked only when every
+`requiredCriteria` entry has a score, whatever its weight, and the weighted criteria with a score
+carry at least `minRatedShare` percent of the weight of the weighted criteria that apply:
+`scoredWeight × 100 ≥ minRatedShare × applicableWeight`, in integers, on the weights in use. A
+criterion that does not apply (rule 8) leaves both sums. Otherwise the product is
+`not_fully_rated`, its `overall` is `null`, and `rank` lists it in `notFullyRated`. Above the
+threshold the method's null policy applies unchanged. `publication(product, weights, rules)`
+returns `{ scoredWeight, applicableWeight, minRatedShare, missingRequired, meets }`, or `null`
+without a threshold, so a page can say why a product left the ranking under a reader's weights.
+Without the block every result is exactly that of 1.4.0.
 
 A `null` on a criterion with weight 0 does not matter: the reader has chosen to ignore that
 criterion. So the same product can be `complete` under one weighting and have a gap under another.

@@ -201,16 +201,22 @@ describe('anchors and weighted_mean (method 1.2.0)', () => {
     if (sub === undefined) throw new Error('no sub-criteria');
     expect(aggregateSubScores(sub, { 'secure-element': 1000, audits: 500 })).toEqual({
       score: 80,
+      partial: false,
+      highest: 1000,
       ratedWeight: 100,
       applicableWeight: 100,
     });
     expect(aggregateSubScores(sub, { 'secure-element': 500, audits: null })).toEqual({
       score: 50,
+      partial: false,
+      highest: 500,
       ratedWeight: 60,
       applicableWeight: 100,
     });
     expect(aggregateSubScores(sub, { 'secure-element': null, audits: 1000 })).toEqual({
       score: null,
+      partial: false,
+      highest: 1000,
       ratedWeight: 40,
       applicableWeight: 100,
     });
@@ -368,32 +374,73 @@ describe('not applicable (method 1.5.0, rule 8)', () => {
     parseAssessment({ product_id: 'exchanges/x', method_version: version, criteria });
   const issuesOf = (criteria: object, m = v15) =>
     schemaError(() => toProductInput(exchange, assess(criteria, m.version), m)).issues;
-  const ofSub = (id: keyof typeof SUBS) => SUBS[id] as unknown as Parameters<typeof aggregateSubScores>[0];
+  const ofSub = (id: keyof typeof SUBS) =>
+    SUBS[id] as unknown as Parameters<typeof aggregateSubScores>[0];
 
   it.each([
-    ['fiat access in the euro area', 'fiat-access', { sepa: 75, cards: null, 'local-rails': 'na' }, 75, 40, 60],
-    ['nothing on cards and SEPA', 'fiat-access', { sepa: null, cards: null, 'local-rails': 'na' }, null, 0, 60],
+    [
+      'fiat access in the euro area',
+      'fiat-access',
+      { sepa: 75, cards: null, 'local-rails': 'na' },
+      75,
+      40,
+      60,
+    ],
+    [
+      'nothing on cards and SEPA',
+      'fiat-access',
+      { sepa: null, cards: null, 'local-rails': 'na' },
+      null,
+      0,
+      60,
+    ],
     [
       'security without crypto withdrawals',
       'security',
-      { 'custody-model': 25, 'proof-of-reserves': 0, incidents: null, 'protection-mechanisms': 'na' },
+      {
+        'custody-model': 25,
+        'proof-of-reserves': 0,
+        incidents: null,
+        'protection-mechanisms': 'na',
+      },
       14,
       55,
       85,
     ],
-    ['cost, closed to new customers', 'cost', { 'trading-fees': 'na', 'deposit-withdrawal-fees': 'na', spread: 'na' }, null, 0, 0],
-    ['usability below 50 %', 'usability', { onboarding: 'na', interface: null, support: null, transparency: 25 }, null, 20, 75],
+    [
+      'cost, closed to new customers',
+      'cost',
+      { 'trading-fees': 'na', 'deposit-withdrawal-fees': 'na', spread: 'na' },
+      null,
+      0,
+      0,
+    ],
+    [
+      'usability below 50 %',
+      'usability',
+      { onboarding: 'na', interface: null, support: null, transparency: 25 },
+      null,
+      20,
+      75,
+    ],
   ] as const)('%s', (_, criterion, subScores, score, ratedWeight, applicableWeight) => {
+    const rated = Object.values(subScores).filter((value) => typeof value === 'number');
     expect(aggregateSubScores(ofSub(criterion), subScores)).toEqual({
       score,
+      partial: false,
+      highest: rated.length === 0 ? null : Math.max(...rated),
       ratedWeight,
       applicableWeight,
     });
   });
 
   it('keeps the 1.4.0 arithmetic without na', () => {
-    expect(aggregateSubScores(ofSub('fiat-access'), { sepa: 75, cards: null, 'local-rails': 50 })).toEqual({
+    expect(
+      aggregateSubScores(ofSub('fiat-access'), { sepa: 75, cards: null, 'local-rails': 50 }),
+    ).toEqual({
       score: 62, // 5000 / 80 = 62.5, half even
+      partial: false,
+      highest: 75,
       ratedWeight: 80,
       applicableWeight: 100,
     });
@@ -421,7 +468,12 @@ describe('not applicable (method 1.5.0, rule 8)', () => {
           score: 14,
           confidence: 'medium',
           rationale: 'R.',
-          sub_scores: { 'custody-model': 25, 'proof-of-reserves': 0, incidents: null, 'protection-mechanisms': 'na' },
+          sub_scores: {
+            'custody-model': 25,
+            'proof-of-reserves': 0,
+            incidents: null,
+            'protection-mechanisms': 'na',
+          },
         },
         cost: closed,
         usability: {
@@ -461,7 +513,8 @@ describe('not applicable (method 1.5.0, rule 8)', () => {
     ).toEqual([
       {
         path: 'criteria.usability.score',
-        message: 'must be null: the rated sub-criteria carry 20 of the 75 that apply, less than 50 %',
+        message:
+          'must be null: the rated sub-criteria carry 20 of the 75 that apply, less than 50 %',
       },
     ]);
     expect(
@@ -475,7 +528,8 @@ describe('not applicable (method 1.5.0, rule 8)', () => {
     ).toEqual([
       {
         path: 'criteria.fiat-access.score',
-        message: 'is null, but the rated sub-criteria carry 40 of the 60 that apply (at least 60 %): the score is 75',
+        message:
+          'is null, but the rated sub-criteria carry 40 of the 60 that apply (at least 60 %): the score is 75',
       },
     ]);
   });
@@ -499,18 +553,24 @@ describe('not applicable (method 1.5.0, rule 8)', () => {
   });
 
   it('requires applicable: false exactly when no sub-criterion applies', () => {
-    expect(
-      issuesOf({ cost: { ...closed, applicable: undefined, rationale: 'R.' } }),
-    ).toEqual([
+    expect(issuesOf({ cost: { ...closed, applicable: undefined, rationale: 'R.' } })).toEqual([
       {
         path: 'criteria.cost.applicable',
         message: 'no sub-criterion applies: the criterion must be applicable: false',
       },
     ]);
     expect(
-      issuesOf({ cost: { ...closed, sub_scores: { 'trading-fees': 'na', 'deposit-withdrawal-fees': null, spread: 'na' } } }),
+      issuesOf({
+        cost: {
+          ...closed,
+          sub_scores: { 'trading-fees': 'na', 'deposit-withdrawal-fees': null, spread: 'na' },
+        },
+      }),
     ).toEqual([
-      { path: 'criteria.cost.applicable', message: 'applicable: false needs every sub-criterion to be na' },
+      {
+        path: 'criteria.cost.applicable',
+        message: 'applicable: false needs every sub-criterion to be na',
+      },
     ]);
     expect(issuesOf({ cost: { ...closed, sub_scores: undefined } })).toEqual([
       {
@@ -557,7 +617,10 @@ describe('not applicable (method 1.5.0, rule 8)', () => {
         path: 'criteria.fiat-access.sub_scores.local-rails',
         message: '"na" needs method 1.5.0 or later (assessment is 1.4.0)',
       },
-      { path: 'criteria.cost.applicable', message: 'needs method 1.5.0 or later (assessment is 1.4.0)' },
+      {
+        path: 'criteria.cost.applicable',
+        message: 'needs method 1.5.0 or later (assessment is 1.4.0)',
+      },
       {
         path: 'criteria.cost.sub_scores.trading-fees',
         message: '"na" needs method 1.5.0 or later (assessment is 1.4.0)',
@@ -566,7 +629,10 @@ describe('not applicable (method 1.5.0, rule 8)', () => {
         path: 'criteria.cost.sub_scores.deposit-withdrawal-fees',
         message: '"na" needs method 1.5.0 or later (assessment is 1.4.0)',
       },
-      { path: 'criteria.cost.sub_scores.spread', message: '"na" needs method 1.5.0 or later (assessment is 1.4.0)' },
+      {
+        path: 'criteria.cost.sub_scores.spread',
+        message: '"na" needs method 1.5.0 or later (assessment is 1.4.0)',
+      },
     ]);
     expect(() => toProductInput(exchange, assess({ cost: closed }, '1.4.0'))).toThrow(
       'needs method 1.5.0 or later',
@@ -577,6 +643,8 @@ describe('not applicable (method 1.5.0, rule 8)', () => {
     expect(() => toProductInput(exchange, assess({ cost: closed }, '1.5.0-rc.1'))).toThrow(
       'needs method 1.5.0 or later (assessment is 1.5.0-rc.1)',
     );
-    expect(toProductInput(exchange, assess({ cost: closed }, '1.5.0+fixture')).notApplicable).toEqual(['cost']);
+    expect(
+      toProductInput(exchange, assess({ cost: closed }, '1.5.0+fixture')).notApplicable,
+    ).toEqual(['cost']);
   });
 });
