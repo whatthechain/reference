@@ -17,6 +17,7 @@ import {
   uniqueList,
 } from './ids.ts';
 import { productLinksSchema } from './links.ts';
+import { accessSchema, availableJurisdictions, basisSchema, entitiesSchema } from './research.ts';
 
 /** products/<category>/<name>/product.yaml */
 export const productSchema = z
@@ -30,6 +31,13 @@ export const productSchema = z
     availability: uniqueList(jurisdictionSchema).default([]),
     /** Neutral vendor links; absent until the research desk has checked them. */
     links: productLinksSchema.optional(),
+    /**
+     * Whether the provider serves residents, per jurisdiction, by its own pages (RD-M1). Absent
+     * jurisdictions are unknown. When present, `availability` is exactly its available ones.
+     */
+    access: accessSchema.optional(),
+    /** Who a customer contracts with, per jurisdiction, and who runs or holds the product. */
+    entities: entitiesSchema.optional(),
   })
   .superRefine((product, ctx) => {
     const category = PRODUCT_ID.exec(product.id)?.[1];
@@ -39,6 +47,22 @@ export const productSchema = z
         message: `product id must start with its category "${product.category}/"`,
         path: ['id'],
       });
+    }
+    if (product.access !== undefined) {
+      const derived = availableJurisdictions(product.access);
+      const listed = [...product.availability].sort();
+      const missing = derived.filter((code) => !listed.includes(code));
+      const extra = listed.filter((code) => !derived.includes(code));
+      if (missing.length > 0 || extra.length > 0) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `must be the jurisdictions access records as available (${[
+            ...missing.map((code) => `missing ${code}`),
+            ...extra.map((code) => `not available in access: ${code}`),
+          ].join(', ')})`,
+          path: ['availability'],
+        });
+      }
     }
     // A country page only where the product is recorded as available (when that is recorded).
     const available = new Set(product.availability);
@@ -101,6 +125,8 @@ const ratedCriterionSchema = z.strictObject({
   rationale: textSchema,
   evidence: evidenceRefsSchema.optional(),
   sub_scores: subScoresSchema.optional(),
+  /** The basis of each sub-criterion fact (RD-M1); not a score input. */
+  basis: basisSchema.optional(),
   /**
    * Scored on part of its sub-criteria (method 1.5.0, `partial_low_scores_count_up_to`): the rated
    * sub-criteria carry less than the minimum share, and every rated sub-score is at most the cap.
@@ -126,6 +152,7 @@ const unratedCriterionSchema = z
     rationale: textSchema.optional(),
     evidence: evidenceRefsSchema.optional(),
     sub_scores: subScoresSchema.optional(),
+    basis: basisSchema.optional(),
   })
   .superRefine((entry, ctx) => {
     if (entry.applicable === false && entry.rationale === undefined) {

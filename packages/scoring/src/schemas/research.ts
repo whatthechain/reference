@@ -1,0 +1,646 @@
+import { z } from 'zod';
+import type { SchemaIssue } from './errors.ts';
+import { formatPath } from './errors.ts';
+import {
+  checkUniqueIds,
+  dateSchema,
+  evidenceIdSchema,
+  EVENT_ID,
+  httpUrlSchema,
+  jurisdictionSchema,
+  kebabIdSchema,
+  productIdSchema,
+  semverSchema,
+  sourceIdSchema,
+  textSchema,
+  uniqueList,
+} from './ids.ts';
+
+/*
+ * Research data beyond the ranking (RD-M1 of the platform, research data views): access per
+ * jurisdiction, the entities behind a product, the basis of each sub-criterion fact, dated events,
+ * measurement series and traffic test summaries. Every block and file is optional, none of it is a
+ * score input, and desk-only fields (research tiers, reach, desk ceilings, gaps) never enter it
+ * (ADR-155 of the platform): `deskOnlyIssues` refuses them by name.
+ */
+
+const evidenceRefs = uniqueList(evidenceIdSchema);
+const someEvidence = evidenceRefs.min(1, { error: 'must cite at least one evidence item' });
+
+// ---------------------------------------------------------------------------------------------
+// product.yaml → access
+
+export const ACCESS_STATUSES = ['available', 'excluded', 'unknown'] as const;
+/** Where an access fact comes from: the provider's own pages. There is no store basis. */
+export const ACCESS_BASES = ['provider-terms', 'provider-help', 'provider-country-list'] as const;
+export const ACCESS_SIDES = ['buy', 'sell'] as const;
+
+export const accessCellSchema = z
+  .strictObject({
+    status: z.enum(ACCESS_STATUSES),
+    /** Only with `available`: the terms serve residents on this side only. */
+    side: z.enum(ACCESS_SIDES).optional(),
+    basis: z.enum(ACCESS_BASES),
+    /** At least one for `available` and `excluded`; optional for `unknown` (terms silent). */
+    evidence: evidenceRefs.optional(),
+    checked_on: dateSchema,
+    /** Only with `excluded`: an app store lists the product in the market anyway (a signal, never a fact). */
+    store_disagrees: z
+      .literal(true, { error: 'only true (leave it out when the stores agree)' })
+      .optional(),
+  })
+  .superRefine((cell, ctx) => {
+    if (cell.side !== undefined && cell.status !== 'available') {
+      ctx.addIssue({ code: 'custom', message: 'only with status available', path: ['side'] });
+    }
+    if (cell.store_disagrees !== undefined && cell.status !== 'excluded') {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'only with status excluded',
+        path: ['store_disagrees'],
+      });
+    }
+    if (cell.status !== 'unknown' && (cell.evidence ?? []).length === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `must cite at least one evidence item when ${cell.status}`,
+        path: ['evidence'],
+      });
+    }
+  })
+  .meta({
+    description: 'Whether the provider serves residents of one jurisdiction, by its own pages.',
+  });
+
+/** Keyed by jurisdiction; an absent jurisdiction is unknown (not read). */
+export const accessSchema = z.record(jurisdictionSchema, accessCellSchema);
+
+/** The jurisdictions `access` records as available, sorted. */
+export const availableJurisdictions = (access: Readonly<Record<string, AccessCell>>) =>
+  Object.entries(access)
+    .filter(([, cell]) => cell.status === 'available')
+    .map(([code]) => code)
+    .sort();
+
+// ---------------------------------------------------------------------------------------------
+// product.yaml → entities
+
+/** ISO 17442: 18 alphanumerics and two check digits (ISO 7064 MOD 97-10). */
+export const LEI = /^[A-Z0-9]{18}[0-9]{2}$/;
+
+/** True when the LEI's check digits are right (the number, letters A=10..Z=35, mod 97 is 1). */
+export function isValidLei(lei: string): boolean {
+  if (!LEI.test(lei)) return false;
+  let rest = 0;
+  for (const char of lei) {
+    const digits = String(Number.parseInt(char, 36));
+    for (const digit of digits) rest = (rest * 10 + Number(digit)) % 97;
+  }
+  return rest === 1;
+}
+
+export const leiSchema = z
+  .string()
+  .regex(LEI, { error: 'must be an LEI (18 letters or digits and 2 check digits)' })
+  .refine(isValidLei, { error: 'LEI check digits do not match (ISO 7064 MOD 97-10)' });
+
+const registerKeySchema = z.strictObject({
+  /** The register in the source register (`sources/`). */
+  source: sourceIdSchema,
+  /** The register's own key for the entity, as text. */
+  entry: textSchema,
+});
+
+const legalEntityShape = {
+  name: textSchema,
+  /** Where the entity is registered (ISO 3166-1 alpha-2). */
+  country: jurisdictionSchema,
+  lei: leiSchema.optional(),
+  register: registerKeySchema.optional(),
+};
+
+/** A legal person (never a natural person): a name, a country and optionally its register keys. */
+export const legalEntitySchema = z.strictObject(legalEntityShape);
+
+export const CONTRACTING_ROLES = ['terms', 'fiat-funds', 'app-publisher'] as const;
+export const ALL_JURISDICTIONS = 'all';
+
+export const contractingEntitySchema = z
+  .strictObject({
+    /** `[all]`, or ISO codes; an entry for a code overrides `all` there (same role). */
+    jurisdictions: uniqueList(z.union([z.literal(ALL_JURISDICTIONS), jurisdictionSchema])).min(1, {
+      error: 'must name at least one jurisdiction (or all)',
+    }),
+    role: z.enum(CONTRACTING_ROLES).default('terms'),
+    ...legalEntityShape,
+    evidence: someEvidence,
+  })
+  .superRefine((entry, ctx) => {
+    if (entry.jurisdictions.includes(ALL_JURISDICTIONS) && entry.jurisdictions.length > 1) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'all stands alone',
+        path: ['jurisdictions'],
+      });
+    }
+  });
+
+/** An infrastructure provider or custodian: a product of the tree, or a named legal entity. */
+export const linkedPartySchema = z
+  .strictObject({
+    product: productIdSchema.optional(),
+    entity: legalEntitySchema.optional(),
+    evidence: someEvidence,
+  })
+  .superRefine((party, ctx) => {
+    if ((party.product === undefined) === (party.entity === undefined)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'needs exactly one of product or entity',
+        path: [],
+      });
+    }
+  });
+
+export const entitiesSchema = z
+  .strictObject({
+    contracting: z.array(contractingEntitySchema).min(1, {
+      error: 'must name at least one contracting entity',
+    }),
+    infrastructure_provider: linkedPartySchema.optional(),
+    custodian: linkedPartySchema.optional(),
+  })
+  .superRefine((entities, ctx) => {
+    const seen = new Set<string>();
+    entities.contracting.forEach((entry, index) => {
+      entry.jurisdictions.forEach((code, j) => {
+        const key = `${entry.role}\u0000${code}`;
+        if (seen.has(key)) {
+          ctx.addIssue({
+            code: 'custom',
+            message: `a second ${entry.role} entity for ${code}`,
+            path: ['contracting', index, 'jurisdictions', j],
+          });
+        }
+        seen.add(key);
+      });
+    });
+  })
+  .meta({
+    description: 'Who a customer contracts with, per jurisdiction, and who runs or holds it.',
+  });
+
+/** The products an `entities` block refers to (infrastructure provider, custodian), with their path. */
+export function entityProductRefs(
+  entities: Entities | undefined,
+): { readonly product: string; readonly path: readonly string[] }[] {
+  if (entities === undefined) return [];
+  return (['infrastructure_provider', 'custodian'] as const).flatMap((key) => {
+    const product = entities[key]?.product;
+    return product === undefined ? [] : [{ product, path: ['entities', key, 'product'] }];
+  });
+}
+
+/** Every evidence id an access or entities block cites, with its path. */
+export function productFactEvidence(product: {
+  readonly access?: Readonly<Record<string, AccessCell>> | undefined;
+  readonly entities?: Entities | undefined;
+}): { readonly id: string; readonly path: readonly PropertyKey[] }[] {
+  const out: { id: string; path: PropertyKey[] }[] = [];
+  for (const [code, cell] of Object.entries(product.access ?? {})) {
+    (cell.evidence ?? []).forEach((id, i) =>
+      out.push({ id, path: ['access', code, 'evidence', i] }),
+    );
+  }
+  const entities = product.entities;
+  if (entities !== undefined) {
+    entities.contracting.forEach((entry, index) =>
+      entry.evidence.forEach((id, i) =>
+        out.push({ id, path: ['entities', 'contracting', index, 'evidence', i] }),
+      ),
+    );
+    for (const key of ['infrastructure_provider', 'custodian'] as const) {
+      entities[key]?.evidence.forEach((id, i) =>
+        out.push({ id, path: ['entities', key, 'evidence', i] }),
+      );
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------
+// assessment.yaml → basis
+
+export const BASIS_STATUSES = [
+  'found',
+  'not_found',
+  'needs_test',
+  'provider_states_none',
+  'not_applicable',
+] as const;
+
+/** What the desk knows about one sub-criterion fact, and how. Not a score input. */
+export const factBasisSchema = z.strictObject({
+  status: z.enum(BASIS_STATUSES),
+  /** Sources independent of the provider. */
+  independent_sources: z
+    .int({ error: 'must be an integer' })
+    .min(0, { error: 'must not be negative' }),
+  checked_on: dateSchema,
+});
+
+/** Keyed by sub-criterion id; the criterion id itself for a criterion without sub-criteria. */
+export const basisSchema = z.record(kebabIdSchema, factBasisSchema);
+
+/**
+ * The basis keys a criterion allows: its sub-criterion ids, or its own id when it has none. Returns
+ * an issue per key outside them and per disagreement with `sub_scores` (`not_applicable` ⇔ `na`).
+ */
+export function basisIssues(
+  criterion: {
+    readonly id: string;
+    readonly sub_criteria?: { readonly items: readonly { readonly id: string }[] } | undefined;
+  },
+  entry: {
+    readonly basis?: Readonly<Record<string, FactBasis>> | undefined;
+    readonly sub_scores?: Readonly<Record<string, number | string | null>> | undefined;
+  },
+  path: readonly PropertyKey[],
+): { readonly path: readonly PropertyKey[]; readonly message: string }[] {
+  const allowed = criterion.sub_criteria?.items.map((item) => item.id) ?? [criterion.id];
+  const issues: { path: readonly PropertyKey[]; message: string }[] = [];
+  for (const [key, fact] of Object.entries(entry.basis ?? {})) {
+    const at = [...path, 'basis', key];
+    if (!allowed.includes(key)) {
+      issues.push({
+        path: at,
+        message: `not a sub-criterion of ${criterion.id} (has: ${allowed.join(', ')})`,
+      });
+      continue;
+    }
+    const sub = entry.sub_scores;
+    if (sub !== undefined && Object.hasOwn(sub, key)) {
+      if ((sub[key] === 'na') !== (fact.status === 'not_applicable')) {
+        issues.push({
+          path: [...at, 'status'],
+          message:
+            sub[key] === 'na'
+              ? 'must be not_applicable: the sub-score is na'
+              : 'not_applicable needs the sub-score na',
+        });
+      }
+    }
+  }
+  return issues;
+}
+
+// ---------------------------------------------------------------------------------------------
+// products/<category>/<name>/events.yaml
+
+export const EVENT_KINDS = ['theft', 'data', 'suspension', 'restriction'] as const;
+export const AMOUNT_BASES = ['provider', 'authority', 'on-chain', 'press'] as const;
+
+export const eventSchema = z
+  .strictObject({
+    id: z.string().regex(EVENT_ID, { error: 'must be evt-<slug>' }),
+    kind: z.enum(EVENT_KINDS),
+    start: dateSchema,
+    end: dateSchema.optional(),
+    /** Theft only: the amount lost, in whole US dollars. */
+    amount_usd: z
+      .int({ error: 'must be an integer' })
+      .min(0, { error: 'must not be negative' })
+      .optional(),
+    /** Required with amount_usd: who stated the amount. */
+    amount_basis: z.enum(AMOUNT_BASES).optional(),
+    summary: textSchema,
+    evidence: someEvidence,
+  })
+  .superRefine((event, ctx) => {
+    if (event.end !== undefined && event.end < event.start) {
+      ctx.addIssue({ code: 'custom', message: 'must not be before start', path: ['end'] });
+    }
+    if (event.amount_usd !== undefined && event.kind !== 'theft') {
+      ctx.addIssue({ code: 'custom', message: 'only for kind theft', path: ['amount_usd'] });
+    }
+    if ((event.amount_usd === undefined) !== (event.amount_basis === undefined)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'amount_usd and amount_basis go together',
+        path: [event.amount_usd === undefined ? 'amount_basis' : 'amount_usd'],
+      });
+    }
+  });
+
+export const eventsFileSchema = z
+  .strictObject({
+    product_id: productIdSchema,
+    events: z.array(eventSchema),
+  })
+  .superRefine((file, ctx) => {
+    checkUniqueIds(file.events, ctx, ['events']);
+    file.events.forEach((event, index) => {
+      const previous = file.events[index - 1];
+      if (
+        previous !== undefined &&
+        (previous.start > event.start || (previous.start === event.start && previous.id > event.id))
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'events must be sorted by start, then id',
+          path: ['events', index],
+        });
+      }
+    });
+  })
+  .meta({
+    title: 'Events',
+    description: 'Dated incidents of one product (theft, data, suspension, restriction).',
+  });
+
+// ---------------------------------------------------------------------------------------------
+// measurements/<protocol>/protocol.yaml and measurements/<protocol>/<category>/<name>.yaml
+
+export const measurementProtocolSchema = z
+  .strictObject({
+    id: kebabIdSchema,
+    version: semverSchema,
+    name: textSchema,
+    description: textSchema,
+    /** The published protocol text. */
+    url: httpUrlSchema.optional(),
+    /** The lag: a period is published only this many days after it closed. */
+    published_after_days: z.int({ error: 'must be an integer' }).min(1).max(3650),
+  })
+  .meta({
+    title: 'Measurement protocol',
+    description: 'How a measurement series is taken, and its publication lag.',
+  });
+
+export const MEASUREMENT_METRICS = ['slippage', 'half_spread', 'depth_1pct', 'quote_cost'] as const;
+export const MEASUREMENT_UNITS = ['bp', 'EUR', 'USD', 'percent'] as const;
+export const PAIR = /^[A-Z0-9]{2,10}\/[A-Z0-9]{2,10}$/;
+
+const measuredValue = z
+  .number({ error: 'must be a number' })
+  .min(0, { error: 'must not be negative' });
+
+export const measurementPeriodSchema = z
+  .strictObject({
+    start: dateSchema,
+    end: dateSchema,
+    /** Null exactly when no snapshot of the period filled (not_filled = n). */
+    median: measuredValue.nullable(),
+    p90: measuredValue.nullable(),
+    /** Snapshots taken in the period. */
+    n: z.int({ error: 'must be an integer' }).min(1),
+    /** Snapshots in which the order could not be filled. */
+    not_filled: z.int({ error: 'must be an integer' }).min(0),
+  })
+  .superRefine((period, ctx) => {
+    if (period.end < period.start) {
+      ctx.addIssue({ code: 'custom', message: 'must not be before start', path: ['end'] });
+    }
+    if (period.not_filled > period.n) {
+      ctx.addIssue({ code: 'custom', message: 'must be at most n', path: ['not_filled'] });
+    }
+    const none = period.not_filled === period.n;
+    for (const key of ['median', 'p90'] as const) {
+      if ((period[key] === null) !== none) {
+        ctx.addIssue({
+          code: 'custom',
+          message: none ? 'must be null: no snapshot filled' : 'must be set: some snapshots filled',
+          path: [key],
+        });
+      }
+    }
+    if (period.median !== null && period.p90 !== null && period.p90 < period.median) {
+      ctx.addIssue({ code: 'custom', message: 'must be at least the median', path: ['p90'] });
+    }
+  });
+
+export const measurementSeriesSchema = z
+  .strictObject({
+    metric: z.enum(MEASUREMENT_METRICS),
+    unit: z.enum(MEASUREMENT_UNITS),
+    pair: z.string().regex(PAIR, { error: 'must be <BASE>/<QUOTE> in upper case' }),
+    order: z
+      .strictObject({
+        amount: z.number({ error: 'must be a number' }).positive({ error: 'must be positive' }),
+        currency: z.string().regex(/^[A-Z]{3}$/, { error: 'must be an ISO 4217 code' }),
+      })
+      .optional(),
+    periods: z.array(measurementPeriodSchema).min(1),
+  })
+  .superRefine((series, ctx) => {
+    series.periods.forEach((period, index) => {
+      const previous = series.periods[index - 1];
+      if (previous !== undefined && previous.end >= period.start) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'periods must be sorted and must not overlap',
+          path: ['periods', index, 'start'],
+        });
+      }
+    });
+  });
+
+/** The identity of a series inside its file: metric, pair and order. */
+export const seriesKey = (series: MeasurementSeries) =>
+  [series.metric, series.pair, series.order?.amount ?? '', series.order?.currency ?? ''].join(' ');
+
+export const measurementFileSchema = z
+  .strictObject({
+    product_id: productIdSchema,
+    protocol: kebabIdSchema,
+    protocol_version: semverSchema,
+    series: z.array(measurementSeriesSchema).min(1),
+  })
+  .superRefine((file, ctx) => {
+    const seen = new Set<string>();
+    file.series.forEach((series, index) => {
+      const key = seriesKey(series);
+      if (seen.has(key)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `duplicate series (${key.trim()})`,
+          path: ['series', index],
+        });
+      }
+      seen.add(key);
+    });
+  })
+  .meta({
+    title: 'Measurement',
+    description: 'Closed measurement periods of one product under one protocol.',
+  });
+
+/** UTC date `days` after `date` (YYYY-MM-DD). */
+export function addDays(date: string, days: number): string {
+  const at = new Date(`${date}T00:00:00Z`);
+  at.setUTCDate(at.getUTCDate() + days);
+  return at.toISOString().slice(0, 10);
+}
+
+/**
+ * Periods that are not closed for publication on `onDate` (YYYY-MM-DD): their end plus the
+ * protocol's lag is after it. No live value enters a release.
+ */
+export function openPeriods(
+  file: MeasurementFile,
+  lagDays: number,
+  onDate: string,
+): { readonly path: readonly PropertyKey[]; readonly publishableOn: string }[] {
+  return file.series.flatMap((series, s) =>
+    series.periods.flatMap((period, p) => {
+      const publishableOn = addDays(period.end, lagDays);
+      return publishableOn > onDate
+        ? [{ path: ['series', s, 'periods', p, 'end'], publishableOn }]
+        : [];
+    }),
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// products/<category>/<name>/tests/traffic.yaml
+
+export const HOST_KINDS = ['maker', 'address_recipient', 'vendor', 'other'] as const;
+export const RECEIVED_DATA = ['address', 'xpub'] as const;
+export const APP_PLATFORMS = ['desktop', 'ios', 'android', 'web', 'extension'] as const;
+export const ANALYTICS_STATES = ['on', 'off', 'not-offered'] as const;
+/** A lower-case host name with at least one dot whose last label has a letter (no IP addresses). */
+export const HOST_NAME =
+  /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?=[a-z0-9-]*[a-z])[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+
+export const trafficHostSchema = z
+  .strictObject({
+    host: z.string().regex(HOST_NAME, { error: 'must be a lower-case host name (no IP address)' }),
+    kind: z.enum(HOST_KINDS),
+    /** The vendor's name; required with kind vendor. */
+    vendor: textSchema.optional(),
+    requests: z.int({ error: 'must be an integer' }).min(0),
+    bytes: z.int({ error: 'must be an integer' }).min(0),
+    /** What the host received of the test wallet: its addresses, its extended public key. */
+    receives: uniqueList(z.enum(RECEIVED_DATA)).min(1).optional(),
+  })
+  .superRefine((host, ctx) => {
+    if ((host.kind === 'vendor') !== (host.vendor !== undefined)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: host.kind === 'vendor' ? 'required with kind vendor' : 'only with kind vendor',
+        path: ['vendor'],
+      });
+    }
+    if (host.kind === 'address_recipient' && host.receives === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'required with kind address_recipient',
+        path: ['receives'],
+      });
+    }
+  });
+
+export const trafficPhaseSchema = z
+  .strictObject({
+    id: kebabIdSchema,
+    name: textSchema,
+    analytics: z.enum(ANALYTICS_STATES).optional(),
+    evidence: someEvidence,
+    /** Empty: no connection observed in the phase. */
+    hosts: z.array(trafficHostSchema),
+  })
+  .superRefine((phase, ctx) => {
+    const seen = new Set<string>();
+    phase.hosts.forEach((host, index) => {
+      if (seen.has(host.host)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `duplicate host ${JSON.stringify(host.host)}`,
+          path: ['hosts', index, 'host'],
+        });
+      }
+      seen.add(host.host);
+    });
+  });
+
+export const trafficFileSchema = z
+  .strictObject({
+    product_id: productIdSchema,
+    app: z.strictObject({ platform: z.enum(APP_PLATFORMS), version: textSchema }),
+    captured_on: dateSchema,
+    phases: z.array(trafficPhaseSchema).min(1),
+  })
+  .superRefine((file, ctx) => checkUniqueIds(file.phases, ctx, ['phases']))
+  .meta({
+    title: 'Traffic test',
+    description: 'Who an app talks to, per test phase (a summary, never a capture).',
+  });
+
+/** Every evidence id an events or traffic file cites, with its path. */
+export function fileEvidence(
+  file: EventsFile | TrafficFile,
+): { readonly id: string; readonly path: readonly PropertyKey[] }[] {
+  const items = 'events' in file ? file.events : file.phases;
+  const key = 'events' in file ? 'events' : 'phases';
+  return items.flatMap((item, index) =>
+    item.evidence.map((id, i) => ({ id, path: [key, index, 'evidence', i] })),
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Desk-only fields
+
+/** Keys that belong to the research desk only (ADR-155 of the platform) and never to a release. */
+export const DESK_ONLY_KEYS = ['tier', 'reach', 'desk_ceiling', 'gaps'] as const;
+const isDeskOnly = (key: string) =>
+  (DESK_ONLY_KEYS as readonly string[]).includes(key) || key.startsWith('reach_');
+
+/**
+ * Desk-only fields and natural persons anywhere in a decoded file: each desk-only key (`tier`,
+ * `reach`, `reach_*`, `desk_ceiling`, `gaps`) and each `type: person`. Runs before the schema, so
+ * a desk export that leaks them fails with a clear message, not as an unknown key.
+ */
+export function deskOnlyIssues(input: unknown): SchemaIssue[] {
+  const issues: SchemaIssue[] = [];
+  const walk = (value: unknown, path: PropertyKey[]) => {
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => walk(item, [...path, index]));
+      return;
+    }
+    if (value === null || typeof value !== 'object') return;
+    for (const [key, item] of Object.entries(value)) {
+      const at = [...path, key];
+      if (isDeskOnly(key)) {
+        issues.push({
+          path: formatPath(at),
+          message: 'desk-only field (ADR-155): never in the reference repository',
+        });
+      } else if (key === 'type' && item === 'person') {
+        issues.push({
+          path: formatPath(at),
+          message: 'no natural persons: an entity is a legal person',
+        });
+      }
+      walk(item, at);
+    }
+  };
+  walk(input, []);
+  return issues;
+}
+
+export type AccessCell = z.infer<typeof accessCellSchema>;
+export type Access = z.infer<typeof accessSchema>;
+export type LegalEntity = z.infer<typeof legalEntitySchema>;
+export type ContractingEntity = z.infer<typeof contractingEntitySchema>;
+export type LinkedParty = z.infer<typeof linkedPartySchema>;
+export type Entities = z.infer<typeof entitiesSchema>;
+export type FactBasis = z.infer<typeof factBasisSchema>;
+export type ProductEvent = z.infer<typeof eventSchema>;
+export type EventsFile = z.infer<typeof eventsFileSchema>;
+export type MeasurementProtocol = z.infer<typeof measurementProtocolSchema>;
+export type MeasurementPeriod = z.infer<typeof measurementPeriodSchema>;
+export type MeasurementSeries = z.infer<typeof measurementSeriesSchema>;
+export type MeasurementFile = z.infer<typeof measurementFileSchema>;
+export type TrafficHost = z.infer<typeof trafficHostSchema>;
+export type TrafficPhase = z.infer<typeof trafficPhaseSchema>;
+export type TrafficFile = z.infer<typeof trafficFileSchema>;

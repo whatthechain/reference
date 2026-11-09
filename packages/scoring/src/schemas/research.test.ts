@@ -1,0 +1,596 @@
+import { describe, expect, it } from 'vitest';
+import {
+  accessCellSchema,
+  addDays,
+  basisIssues,
+  bundleSchema,
+  deskOnlyIssues,
+  entitiesSchema,
+  entityProductRefs,
+  eventsFileSchema,
+  fileEvidence,
+  isValidLei,
+  leiSchema,
+  measurementFileSchema,
+  measurementProtocolSchema,
+  openPeriods,
+  parseAssessment,
+  parseBundle,
+  parseEvents,
+  parseMeasurement,
+  parseMeasurementProtocol,
+  parseProduct,
+  parseTraffic,
+  productFactEvidence,
+  trafficFileSchema,
+  validate,
+} from './index.ts';
+import type { FactBasis } from './research.ts';
+import { APPENDIX_A_BUNDLE } from './samples.test-data.ts';
+
+/** A valid LEI with fictional digits (check digits computed). */
+const LEI = '5299000FIXTURE000189';
+const DATE = '2026-10-20';
+const messages = (schema: Parameters<typeof validate>[0], input: unknown) =>
+  validate(schema, input).map((issue) => `${issue.path}: ${issue.message}`);
+
+const cell = (extra: Record<string, unknown> = {}) => ({
+  status: 'available',
+  basis: 'provider-terms',
+  evidence: ['ev-001'],
+  checked_on: DATE,
+  ...extra,
+});
+
+describe('access', () => {
+  it('accepts the three statuses, a side and a store disagreement', () => {
+    const product = parseProduct({
+      id: 'hardware-wallets/example-a',
+      category: 'hardware-wallets',
+      name: 'Hardware A',
+      availability: ['DE', 'AT'],
+      access: {
+        AT: cell({ side: 'buy' }),
+        DE: cell(),
+        US: cell({ status: 'excluded', store_disagrees: true }),
+        FR: { status: 'unknown', basis: 'provider-help', checked_on: DATE },
+      },
+    });
+    expect(product.access?.['FR']?.evidence).toBeUndefined();
+  });
+
+  it('refuses a side or store flag on the wrong status, missing evidence and a store basis', () => {
+    expect(messages(accessCellSchema, cell({ status: 'excluded', side: 'sell' }))).toEqual([
+      'side: only with status available',
+    ]);
+    expect(messages(accessCellSchema, cell({ store_disagrees: true }))).toEqual([
+      'store_disagrees: only with status excluded',
+    ]);
+    expect(messages(accessCellSchema, cell({ evidence: [] }))).toEqual([
+      'evidence: must cite at least one evidence item when available',
+    ]);
+    expect(messages(accessCellSchema, cell({ basis: 'store' }))[0]).toMatch(/^basis: /);
+    expect(messages(accessCellSchema, cell({ store_disagrees: false }))[0]).toMatch(
+      /^store_disagrees: only true/,
+    );
+  });
+
+  it('requires availability to be exactly the available jurisdictions', () => {
+    expect(() =>
+      parseProduct({
+        id: 'hardware-wallets/example-a',
+        category: 'hardware-wallets',
+        name: 'Hardware A',
+        availability: ['DE', 'GB'],
+        access: { AT: cell(), DE: cell() },
+      }),
+    ).toThrow(
+      'availability: must be the jurisdictions access records as available (missing AT, not available in access: GB)',
+    );
+  });
+});
+
+describe('entities', () => {
+  const contracting = (extra: Record<string, unknown> = {}) => ({
+    jurisdictions: ['all'],
+    name: 'Example Ltd',
+    country: 'MT',
+    evidence: ['ev-001'],
+    ...extra,
+  });
+
+  it('accepts contracting entities, a provider by product and a custodian by entity', () => {
+    const parsed = entitiesSchema.parse({
+      contracting: [
+        contracting({ lei: LEI, register: { source: 'src-example-register', entry: 'MT-1' } }),
+        contracting({ jurisdictions: ['DE', 'AT'], country: 'DE' }),
+        contracting({ role: 'fiat-funds', country: 'FR' }),
+      ],
+      infrastructure_provider: { product: 'exchanges/other', evidence: ['ev-002'] },
+      custodian: { entity: { name: 'Custody GmbH', country: 'DE' }, evidence: ['ev-003'] },
+    });
+    expect(parsed.contracting[0]?.role).toBe('terms');
+    expect(entityProductRefs(parsed)).toEqual([
+      { product: 'exchanges/other', path: ['entities', 'infrastructure_provider', 'product'] },
+    ]);
+    expect(entityProductRefs(undefined)).toEqual([]);
+    expect(
+      productFactEvidence({ entities: parsed, access: { DE: accessCellSchema.parse(cell()) } }).map(
+        (ref) => `${ref.path.join('.')}=${ref.id}`,
+      ),
+    ).toEqual([
+      'access.DE.evidence.0=ev-001',
+      'entities.contracting.0.evidence.0=ev-001',
+      'entities.contracting.1.evidence.0=ev-001',
+      'entities.contracting.2.evidence.0=ev-001',
+      'entities.infrastructure_provider.evidence.0=ev-002',
+      'entities.custodian.evidence.0=ev-003',
+    ]);
+    expect(productFactEvidence({})).toEqual([]);
+  });
+
+  it('refuses all with codes, a repeated jurisdiction and role, and a party with both or neither', () => {
+    expect(
+      messages(entitiesSchema, {
+        contracting: [
+          contracting({ jurisdictions: ['all', 'DE'] }),
+          contracting({ jurisdictions: ['DE'] }),
+          contracting({ jurisdictions: ['DE'] }),
+        ],
+        infrastructure_provider: {
+          product: 'exchanges/other',
+          entity: { name: 'X', country: 'DE' },
+          evidence: ['ev-001'],
+        },
+        custodian: { evidence: ['ev-001'] },
+      }),
+    ).toEqual([
+      'contracting[0].jurisdictions: all stands alone',
+      'infrastructure_provider: needs exactly one of product or entity',
+      'custodian: needs exactly one of product or entity',
+      'contracting[1].jurisdictions[0]: a second terms entity for DE',
+      'contracting[2].jurisdictions[0]: a second terms entity for DE',
+    ]);
+    expect(messages(entitiesSchema, { contracting: [] })).toEqual([
+      'contracting: must name at least one contracting entity',
+    ]);
+    expect(messages(entitiesSchema, { contracting: [contracting({ type: 'person' })] })).toEqual([
+      'contracting[0]: unknown key "type"',
+    ]);
+  });
+
+  it('checks LEI check digits (ISO 7064 MOD 97-10)', () => {
+    expect(isValidLei(LEI)).toBe(true);
+    expect(isValidLei('5299000FIXTURE000188')).toBe(false);
+    expect(isValidLei('lowercase')).toBe(false);
+    expect(validate(leiSchema, '5299000FIXTURE000188')[0]?.message).toBe(
+      'LEI check digits do not match (ISO 7064 MOD 97-10)',
+    );
+  });
+});
+
+describe('basis', () => {
+  const criterion = {
+    id: 'security',
+    sub_criteria: { items: [{ id: 'secure-element' }, { id: 'audits' }] },
+  };
+  const fact = (status: FactBasis['status']) => ({
+    status,
+    independent_sources: 1,
+    checked_on: DATE,
+  });
+
+  it('parses on rated and unrated criteria', () => {
+    const parsed = parseAssessment({
+      product_id: 'hardware-wallets/example-a',
+      method_version: '1.5.0',
+      criteria: {
+        security: {
+          score: 80,
+          confidence: 'high',
+          rationale: 'Documented.',
+          basis: { audits: fact('found') },
+        },
+        privacy: { score: null, confidence: null, basis: { privacy: fact('needs_test') } },
+      },
+    });
+    expect(parsed.criteria['privacy']?.basis?.['privacy']?.status).toBe('needs_test');
+  });
+
+  it('allows the sub-criterion ids, or the criterion id on a flat criterion', () => {
+    expect(
+      basisIssues(criterion, { basis: { audits: fact('found'), security: fact('found') } }, [
+        'criteria',
+        'security',
+      ]),
+    ).toEqual([
+      {
+        path: ['criteria', 'security', 'basis', 'security'],
+        message: 'not a sub-criterion of security (has: secure-element, audits)',
+      },
+    ]);
+    expect(basisIssues({ id: 'privacy' }, { basis: { privacy: fact('found') } }, [])).toEqual([]);
+    expect(basisIssues({ id: 'privacy' }, {}, [])).toEqual([]);
+  });
+
+  it('ties not_applicable to the sub-score na', () => {
+    expect(
+      basisIssues(
+        criterion,
+        {
+          sub_scores: { audits: 'na', 'secure-element': 50 },
+          basis: { audits: fact('found'), 'secure-element': fact('not_applicable') },
+        },
+        [],
+      ).map((issue) => issue.message),
+    ).toEqual([
+      'must be not_applicable: the sub-score is na',
+      'not_applicable needs the sub-score na',
+    ]);
+    expect(
+      basisIssues(
+        criterion,
+        { sub_scores: { audits: 'na' }, basis: { audits: fact('not_applicable') } },
+        [],
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe('events', () => {
+  const event = (extra: Record<string, unknown> = {}) => ({
+    id: 'evt-2024-theft',
+    kind: 'theft',
+    start: '2024-03-02',
+    summary: 'Fictional.',
+    evidence: ['ev-001'],
+    ...extra,
+  });
+
+  it('parses dated events and lists their evidence', () => {
+    const file = parseEvents({
+      product_id: 'exchanges/a',
+      events: [
+        event({ amount_usd: 100, amount_basis: 'on-chain' }),
+        event({ id: 'evt-2025-pause', kind: 'suspension', start: '2025-01-01', end: '2025-01-02' }),
+      ],
+    });
+    expect(fileEvidence(file)).toEqual([
+      { id: 'ev-001', path: ['events', 0, 'evidence', 0] },
+      { id: 'ev-001', path: ['events', 1, 'evidence', 0] },
+    ]);
+  });
+
+  it('refuses an end before start, an amount outside theft or without its basis, and disorder', () => {
+    expect(
+      messages(eventsFileSchema, {
+        product_id: 'exchanges/a',
+        events: [
+          event({ id: 'evt-b', start: '2025-01-02', end: '2025-01-01' }),
+          event({ id: 'evt-a', kind: 'data', amount_usd: 5 }),
+          event({ id: 'evt-a', amount_basis: 'press' }),
+          event({ id: 'bad' }),
+          event({ id: 'evt-c', evidence: [] }),
+        ],
+      }),
+    ).toEqual([
+      'events[0].end: must not be before start',
+      'events[1].amount_usd: only for kind theft',
+      'events[1].amount_usd: amount_usd and amount_basis go together',
+      'events[2].amount_basis: amount_usd and amount_basis go together',
+      'events[3].id: must be evt-<slug>',
+      'events[4].evidence: must cite at least one evidence item',
+      'events[2].id: duplicate id "evt-a"',
+      'events[1]: events must be sorted by start, then id',
+      'events[3]: events must be sorted by start, then id',
+    ]);
+    expect(
+      messages(eventsFileSchema, {
+        product_id: 'exchanges/a',
+        events: [
+          event({ id: 'evt-b' }),
+          event({ id: 'evt-a' }),
+          event({ id: 'evt-a', start: '2025-01-01' }),
+        ],
+      }),
+    ).toEqual([
+      'events[2].id: duplicate id "evt-a"',
+      'events[1]: events must be sorted by start, then id',
+    ]);
+  });
+});
+
+describe('measurements', () => {
+  const protocol = {
+    id: 'order-book-depth',
+    version: '1.0.0',
+    name: 'Order-book depth',
+    description: 'Fictional.',
+    published_after_days: 30,
+  };
+  const period = (extra: Record<string, unknown> = {}) => ({
+    start: '2026-09-01',
+    end: '2026-09-30',
+    median: 1.25,
+    p90: 3.4,
+    n: 180,
+    not_filled: 0,
+    ...extra,
+  });
+  const file = (periods: unknown[], extra: Record<string, unknown> = {}) => ({
+    product_id: 'exchanges/a',
+    protocol: 'order-book-depth',
+    protocol_version: '1.0.0',
+    series: [
+      {
+        metric: 'slippage',
+        unit: 'bp',
+        pair: 'BTC/EUR',
+        order: { amount: 10000, currency: 'EUR' },
+        periods,
+        ...extra,
+      },
+    ],
+  });
+
+  it('parses a protocol and closed periods, and finds the open ones', () => {
+    expect(parseMeasurementProtocol(protocol).published_after_days).toBe(30);
+    const parsed = parseMeasurement(
+      file([
+        period({ start: '2026-08-01', end: '2026-08-31' }),
+        period({ median: null, p90: null, not_filled: 180 }),
+      ]),
+    );
+    expect(addDays('2026-09-30', 30)).toBe('2026-10-30');
+    expect(openPeriods(parsed, 30, '2026-10-30')).toEqual([]);
+    expect(openPeriods(parsed, 30, '2026-10-29')).toEqual([
+      { path: ['series', 0, 'periods', 1, 'end'], publishableOn: '2026-10-30' },
+    ]);
+    expect(
+      messages(measurementProtocolSchema, { ...protocol, published_after_days: 0 }),
+    ).toHaveLength(1);
+  });
+
+  it('refuses inconsistent periods, overlaps and duplicate series', () => {
+    expect(
+      messages(
+        measurementFileSchema,
+        file([
+          period({ end: '2026-08-01' }),
+          period({ not_filled: 181 }),
+          period({ start: '2026-10-01', end: '2026-10-31', median: null }),
+          period({ start: '2026-11-01', end: '2026-11-30', not_filled: 180 }),
+          period({ start: '2026-12-01', end: '2026-12-31', p90: 1 }),
+        ]),
+      ),
+    ).toEqual([
+      'series[0].periods[0].end: must not be before start',
+      'series[0].periods[1].not_filled: must be at most n',
+      'series[0].periods[2].median: must be set: some snapshots filled',
+      'series[0].periods[3].median: must be null: no snapshot filled',
+      'series[0].periods[3].p90: must be null: no snapshot filled',
+      'series[0].periods[4].p90: must be at least the median',
+    ]);
+    expect(
+      messages(
+        measurementFileSchema,
+        file([period(), period({ start: '2026-09-30', end: '2026-10-31' })]),
+      ),
+    ).toEqual(['series[0].periods[1].start: periods must be sorted and must not overlap']);
+    const twice = file([period()]);
+    twice.series.push(twice.series[0]!);
+    expect(messages(measurementFileSchema, twice)).toEqual([
+      'series[1]: duplicate series (slippage BTC/EUR 10000 EUR)',
+    ]);
+    const depth = file([period()], { metric: 'depth_1pct', unit: 'EUR', order: undefined });
+    expect(messages(measurementFileSchema, depth)).toEqual([]);
+    expect(messages(measurementFileSchema, file([period()], { pair: 'btc-eur' }))).toEqual([
+      'series[0].pair: must be <BASE>/<QUOTE> in upper case',
+    ]);
+  });
+});
+
+describe('traffic', () => {
+  const host = (extra: Record<string, unknown> = {}) => ({
+    host: 'api.wallet.example',
+    kind: 'maker',
+    requests: 4,
+    bytes: 100,
+    ...extra,
+  });
+  const file = (hosts: unknown[]) => ({
+    product_id: 'hardware-wallets/a',
+    app: { platform: 'desktop', version: '2.3.1' },
+    captured_on: DATE,
+    phases: [{ id: 'sync', name: 'Sync', analytics: 'off', evidence: ['ev-001'], hosts }],
+  });
+
+  it('parses phases, an empty phase and the evidence', () => {
+    const parsed = parseTraffic({
+      ...file([
+        host({ receives: ['xpub'] }),
+        host({ host: 'cdn.example', kind: 'vendor', vendor: 'CDN' }),
+      ]),
+      phases: [...file([]).phases, { id: 'idle', name: 'Idle', evidence: ['ev-002'], hosts: [] }],
+    });
+    expect(fileEvidence(parsed).map((ref) => ref.id)).toEqual(['ev-001', 'ev-002']);
+  });
+
+  it('refuses IP addresses, vendor mismatches, recipients without data and duplicates', () => {
+    expect(
+      messages(
+        trafficFileSchema,
+        file([
+          host({ host: '10.0.0.1' }),
+          host({ kind: 'vendor' }),
+          host({ host: 'b.example', vendor: 'X' }),
+          host({ host: 'c.example', kind: 'address_recipient' }),
+          host({ host: 'b.example' }),
+        ]),
+      ),
+    ).toEqual([
+      'phases[0].hosts[0].host: must be a lower-case host name (no IP address)',
+      'phases[0].hosts[1].vendor: required with kind vendor',
+      'phases[0].hosts[2].vendor: only with kind vendor',
+      'phases[0].hosts[3].receives: required with kind address_recipient',
+      'phases[0].hosts[4].host: duplicate host "b.example"',
+    ]);
+    const twice = file([]);
+    twice.phases.push(twice.phases[0]!);
+    expect(messages(trafficFileSchema, twice)).toEqual(['phases[1].id: duplicate id "sync"']);
+  });
+});
+
+describe('desk-only fields', () => {
+  it('names each leaked key and natural persons', () => {
+    expect(
+      deskOnlyIssues({
+        tier: 'T1',
+        access: { DE: { reach_score: 3 } },
+        entities: [{ type: 'person' }, { type: 'company', gaps: [] }],
+        desk_ceiling: 75,
+        reach: 1,
+        note: 'tier',
+      }),
+    ).toEqual([
+      { path: 'tier', message: 'desk-only field (ADR-155): never in the reference repository' },
+      {
+        path: 'access.DE.reach_score',
+        message: 'desk-only field (ADR-155): never in the reference repository',
+      },
+      { path: 'entities[0].type', message: 'no natural persons: an entity is a legal person' },
+      {
+        path: 'entities[1].gaps',
+        message: 'desk-only field (ADR-155): never in the reference repository',
+      },
+      {
+        path: 'desk_ceiling',
+        message: 'desk-only field (ADR-155): never in the reference repository',
+      },
+      { path: 'reach', message: 'desk-only field (ADR-155): never in the reference repository' },
+    ]);
+    expect(deskOnlyIssues('text')).toEqual([]);
+  });
+});
+
+/** The Appendix A bundle with every research block, consistent; tests break one thing each. */
+function researchBundle() {
+  const bundle = JSON.parse(APPENDIX_A_BUNDLE) as {
+    generated_at: string;
+    library: Record<string, unknown> & {
+      products: Record<string, unknown>[];
+      assessments: { criteria: Record<string, Record<string, unknown>> }[];
+    };
+  };
+  const lib = bundle.library;
+  lib.products[0] = {
+    ...lib.products[0],
+    access: { AT: cell(), DE: cell({ evidence: ['ev-002'] }) },
+    entities: {
+      contracting: [{ jurisdictions: ['all'], name: 'A Ltd', country: 'MT', evidence: ['ev-001'] }],
+      infrastructure_provider: { product: 'hardware-wallets/example-a', evidence: ['ev-001'] },
+    },
+  };
+  lib.assessments[0]!.criteria['security']!['basis'] = {
+    audits: { status: 'found', independent_sources: 2, checked_on: DATE },
+  };
+  lib['events'] = [
+    {
+      product_id: 'hardware-wallets/example-a',
+      events: [
+        {
+          id: 'evt-a',
+          kind: 'data',
+          start: '2025-01-01',
+          summary: 'Fictional.',
+          evidence: ['ev-007'],
+        },
+      ],
+    },
+  ];
+  lib['measurement_protocols'] = [
+    { id: 'p', version: '1.0.0', name: 'P', description: 'Fictional.', published_after_days: 10 },
+  ];
+  lib['measurements'] = [
+    {
+      product_id: 'hardware-wallets/example-a',
+      protocol: 'p',
+      protocol_version: '1.0.0',
+      series: [
+        {
+          metric: 'quote_cost',
+          unit: 'percent',
+          pair: 'BTC/EUR',
+          periods: [
+            { start: '2026-09-01', end: '2026-10-05', median: 1, p90: 2, n: 3, not_filled: 0 },
+          ],
+        },
+      ],
+    },
+  ];
+  lib['traffic'] = [
+    {
+      product_id: 'hardware-wallets/example-a',
+      app: { platform: 'ios', version: '1' },
+      captured_on: DATE,
+      phases: [{ id: 'idle', name: 'Idle', evidence: ['ev-011'], hosts: [] }],
+    },
+  ];
+  return bundle;
+}
+
+describe('bundle research data', () => {
+  it('accepts consistent research data', () => {
+    const parsed = parseBundle(researchBundle());
+    expect(parsed.library.traffic).toHaveLength(1);
+    expect(parsed.library.products[0]?.access?.['AT']?.status).toBe('available');
+  });
+
+  it('refuses unknown evidence, products, protocols, versions, basis keys and open periods', () => {
+    const bundle = researchBundle();
+    const lib = bundle.library as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+    lib['products'][0].access.DE.evidence = ['ev-404'];
+    lib['products'][0].entities.infrastructure_provider.product = 'hardware-wallets/gone';
+    lib['assessments'][0].criteria.security.basis.security = {
+      status: 'found',
+      independent_sources: 0,
+      checked_on: DATE,
+    };
+    lib['events'][0].events[0].evidence = ['ev-404'];
+    lib['traffic'][0].product_id = 'hardware-wallets/gone';
+    lib['measurements'][0].protocol_version = '2.0.0';
+    lib['measurements'][0].series[0].periods[0].end = '2026-10-06';
+    lib['measurements'].push({
+      ...lib['measurements'][0],
+      protocol: 'q',
+      product_id: 'hardware-wallets/gone',
+    });
+    lib['measurement_protocols'].push(
+      { ...lib['measurement_protocols'][0] },
+      { ...lib['measurement_protocols'][0], id: 'a' },
+    );
+    expect(messages(bundleSchema, bundle)).toEqual([
+      'library.products[0].access.DE.evidence[0]: unknown evidence id "ev-404"',
+      'library.products[0].entities.infrastructure_provider.product: product "hardware-wallets/gone" is not in this release',
+      'library.events[0].events[0].evidence[0]: unknown evidence id "ev-404"',
+      'library.traffic[0].product_id: traffic for unknown product "hardware-wallets/gone"',
+      'library.traffic[0].phases[0].evidence[0]: unknown evidence id "ev-011"',
+      'library.measurement_protocols[1].id: duplicate id "p"',
+      'library.measurement_protocols[2].id: must be sorted by id ("a" after "p")',
+      "library.measurements[0].protocol_version: must be the protocol's version (1.0.0)",
+      'library.measurements[1].product_id: measurement for unknown product "hardware-wallets/gone"',
+      'library.measurements[1].protocol: protocol "q" is not in measurement_protocols',
+      'library.assessments[0].criteria.security.basis.security: not a sub-criterion of security (has: secure-element, audits)',
+      'library.measurements[0].series[0].periods[0].end: period not closed for publication: publishable on 2026-10-16, the release is of 2026-10-15',
+    ]);
+  });
+
+  it('refuses a research file out of order', () => {
+    const bundle = researchBundle();
+    const lib = bundle.library as Record<string, unknown[]>;
+    lib['events'] = [lib['events']![0], lib['events']![0]];
+    expect(messages(bundleSchema, bundle)).toEqual([
+      'library.events[1].product_id: duplicate product_id "hardware-wallets/example-a"',
+    ]);
+  });
+});

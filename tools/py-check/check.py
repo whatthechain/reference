@@ -8,7 +8,7 @@ default weights, checks that the scores are those of the bundled assessments (li
 sha256 of every input file below --root (default: the current directory).
 Usage: check.py [--root DIR] <golden file or directory | bundle.json>...
 """
-import hashlib, json, pathlib, sys
+import datetime, hashlib, json, pathlib, sys
 
 LEVELS = ["high", "medium", "low", "estimate"]  # strongest first
 
@@ -66,7 +66,60 @@ def check(path):
     return errors
 
 
-CONTENT = ["categories", "changes", "committee", "method", "products", "registers", "sources", "wording"]
+CONTENT = ["categories", "changes", "committee", "measurements", "method", "products", "registers", "sources", "translations", "wording"]
+DESK_ONLY = {"tier", "reach", "desk_ceiling", "gaps"}  # ADR-155: never in a release, nor natural persons
+
+
+def leaks(v, at):  # desk-only keys and `type: person` anywhere below v
+    if isinstance(v, list):
+        return [e for i, x in enumerate(v) for e in leaks(x, f"{at}[{i}]")]
+    if not isinstance(v, dict):
+        return []
+    return [f"{at}.{k}: " + ("desk-only field" if k in DESK_ONLY or k.startswith("reach_") else "natural person")
+            for k, x in v.items() if k in DESK_ONLY or k.startswith("reach_") or (k == "type" and x == "person")] + \
+        [e for k, x in v.items() for e in leaks(x, f"{at}.{k}")]
+
+
+def check_research(lib, generated_at):  # RD-M1: research data beyond the ranking
+    errors, ev = [], {f["product_id"]: {i["id"] for i in f["items"]} for f in lib["evidence"]}
+    ids = {p["id"] for p in lib["products"]}
+    cite = lambda pid, refs, at: [f"{at}: unknown evidence id {r}" for r in refs if r not in ev.get(pid, set())]
+    for p in lib["products"]:
+        at = p["id"]
+        errors += leaks({k: p[k] for k in ("access", "entities") if k in p}, at)
+        acc = p.get("access")
+        if acc is not None and sorted(c for c, x in acc.items() if x["status"] == "available") != sorted(p["availability"]):
+            errors.append(f"{at}: availability {p['availability']} != available access codes")
+        for c, x in (acc or {}).items():
+            errors += cite(at, x.get("evidence", []), f"{at}.access.{c}")
+        ent = p.get("entities", {})
+        for i, x in enumerate(ent.get("contracting", [])):
+            errors += cite(at, x["evidence"], f"{at}.entities.contracting[{i}]")
+        for k in ("infrastructure_provider", "custodian"):
+            if k in ent:
+                errors += cite(at, ent[k]["evidence"], f"{at}.entities.{k}")
+                errors += [f"{at}.entities.{k}: product {ent[k]['product']} not in the release"] if ent[k].get("product", at) not in ids else []
+    for a in lib["assessments"]:
+        errors += leaks({c: v.get("basis") for c, v in a["criteria"].items() if "basis" in v}, a["product_id"] + ".basis")
+    for key, items in (("events", "events"), ("traffic", "phases")):
+        for f in lib.get(key, []):
+            errors += leaks(f, f"{key}.{f['product_id']}")
+            errors += [f"{key}: unknown product {f['product_id']}"] if f["product_id"] not in ids else []
+            for i, x in enumerate(f[items]):
+                errors += cite(f["product_id"], x["evidence"], f"{key}.{f['product_id']}.{items}[{i}]")
+    proto = {x["id"]: x for x in lib.get("measurement_protocols", [])}
+    for f in lib.get("measurements", []):
+        at, pr = f"measurements.{f['protocol']}.{f['product_id']}", proto.get(f["protocol"])
+        errors += leaks(f, at) + ([f"{at}: unknown product"] if f["product_id"] not in ids else [])
+        if pr is None or pr["version"] != f["protocol_version"]:
+            errors.append(f"{at}: protocol {f['protocol']} {f['protocol_version']} not in measurement_protocols")
+            continue
+        for s in f["series"]:
+            for q in s["periods"]:
+                y, m, d = map(int, q["end"].split("-"))
+                due = (datetime.date(y, m, d) + datetime.timedelta(days=pr["published_after_days"])).isoformat()
+                errors += [f"{at}: period ending {q['end']} not closed for publication on {generated_at[:10]}"] if due > generated_at[:10] else []
+    return errors
 
 
 def check_bundle(b, root):
@@ -82,6 +135,7 @@ def check_bundle(b, root):
             o, _, conf, _ = overall(p, w, rules)
             if (o, conf) != (p["overall_default"], p.get("overall_confidence")):
                 errors.append(f"{pid}: overall {o} ({conf}) != {p['overall_default']} ({p.get('overall_confidence')})")
+    errors += check_research(b["library"], b["generated_at"])
     assessed = {a["product_id"]: a["criteria"] for a in b["library"]["assessments"]}
     for cat in b["categories"].values():
         for pid, p in cat["products"].items():

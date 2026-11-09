@@ -1,0 +1,24 @@
+# Fixture measurement series (RD-M1). Test data only: never part of a release.
+product_id: exchanges/exchange-full
+protocol: order-book-depth
+protocol_version: 1.0.0
+series:
+  - metric: slippage
+    unit: bp
+    pair: BTC/EUR
+    order: { amount: 10000, currency: EUR }
+    periods:
+      - { start: '2026-08-01', end: '2026-08-31', median: 1.25, p90: 3.4, n: 180, not_filled: 0 }
+      - { start: '2026-09-01', end: '2026-09-30', median: 1.5, p90: 4, n: 180, not_filled: 2 }
+  - metric: depth_1pct
+    unit: EUR
+    pair: BTC/EUR
+    periods:
+      - {
+          start: '2026-09-01',
+          end: '2026-09-30',
+          median: 850000,
+          p90: 1200000,
+          n: 180,
+          not_filled: 0,
+        }

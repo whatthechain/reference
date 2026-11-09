@@ -228,6 +228,7 @@ describe('loadSensitivityProducts', () => {
       'privacy-assets',
       'publication',
       'publication-brokers',
+      'research-data',
     ]);
     expect(products.find((p) => p.id === 'exchanges/exchange-c')?.scores).toMatchObject({
       'liquidity-execution': null,

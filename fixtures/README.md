@@ -73,3 +73,22 @@ Fictional on-ramps and brokers for the method 1.5.0 catalogue keys `publication`
 ## `committee/`
 
 Fictional committee documents (P2-M3) for the platform's fixture bundles: `minutes/2026-10-01.md` (minutes of a fixture session) and `disputes/D-2026-FX0001.md` (an upheld dispute decision on `hardware-wallets/hardware-a`). The platform's `regenerate.sh` puts the minutes into every fixture bundle and the decision into the next release (`ratings-2026-11-15`), whose change entry it explains. The front matter format is the one of `committee/minutes/*.md` and `committee/disputes/*.md` (schema `committee-front-matter`).
+
+## `research-data/`
+
+Fictional products for the research data beyond the ranking (RD-M1 of the platform): access per jurisdiction,
+entities, the basis of each fact, events, measurement series and a traffic test (`products/README.md`). Method
+version `1.5.0+fixture`: the exchanges catalogue of `not-applicable/` and a hardware-wallets catalogue with two flat
+criteria (security 50, privacy 50). It carries its own fixture sources (`src-example-provider`,
+`src-example-register`). The platform's `regenerate.sh` builds a separate bundle from it; it is not merged into the
+`0.0.0-fixture` bundle.
+
+| Product id                        | Case                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `exchanges/exchange-full`         | Every block: access in six markets (available, `side: buy`, excluded with `store_disagrees`, unknown), contracting entities for `all` with an LEI and register key, a DE/AT override and a fiat-funds role, Exchange Partial as infrastructure provider, a custodian entity, basis on every sub-criterion (and on flat criteria), a theft with an amount and a suspension, slippage and depth series |
+| `exchanges/exchange-partial`      | Access in two markets, one contracting entity, basis on two sub-criteria, a series whose order never filled (`median: null`)                                                                                                                                                                                                                                                                         |
+| `exchanges/exchange-bare`         | None of the new files: the empty state                                                                                                                                                                                                                                                                                                                                                               |
+| `hardware-wallets/wallet-traffic` | A traffic test with an empty phase and analytics off and on; basis on flat criteria                                                                                                                                                                                                                                                                                                                  |
+
+The scores are those of `not-applicable/exchange-closed` (exchanges) and fictional values (the wallet). The release
+tests (`tools/release/src/research.test.ts`) break copies of this tree and expect each refusal by message.

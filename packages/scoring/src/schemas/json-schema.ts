@@ -11,6 +11,12 @@ import {
   evidenceItemSchema,
   productSchema,
 } from './product.ts';
+import {
+  eventsFileSchema,
+  measurementFileSchema,
+  measurementProtocolSchema,
+  trafficFileSchema,
+} from './research.ts';
 import { methodTranslationsSchema } from './translations.ts';
 import { wordingListSchema } from './wording.ts';
 
@@ -23,12 +29,16 @@ export const FILE_SCHEMAS = {
   'committee-front-matter': committeeFrontMatterSchema,
   'conflict-entry': conflictEntrySchema,
   criterion: criterionSchema,
+  events: eventsFileSchema,
   evidence: evidenceFileSchema,
   'evidence-item': evidenceItemSchema,
+  measurement: measurementFileSchema,
+  'measurement-protocol': measurementProtocolSchema,
   'method-translations': methodTranslationsSchema,
   'method-version': methodVersionSchema,
   product: productSchema,
   source: sourceSchema,
+  traffic: trafficFileSchema,
   weights: weightsSchema,
   'wording-list': wordingListSchema,
 } as const satisfies Record<string, z.ZodType>;
