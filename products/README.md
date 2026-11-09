@@ -60,14 +60,22 @@ natural persons (`type: person`, a `person` or `individual` key) are refused by 
 register release stream.
 
 - `coverage` (optional, at least one entry): `{ kinds, from, to }`, the event kinds searched over a period, `from` not
-  after `to`, each kind in one entry only. With `coverage`, every event's kind must be covered and its `start` must lie
-  in that kind's period (`from` ≤ `start` ≤ `to`), and a kind left out was never searched (shown as unknown); an empty
+  after `to`, each kind in one entry only. With `coverage`, every event's kind must be covered and the whole period of
+  its `start` must lie in that kind's period (`from` ≤ first possible day, last possible day ≤ `to`: `'2019'` is
+  inside `2019-01-01` to `2026-10-31`, `'2026-11'` is not), and a kind left out was never searched (shown as unknown); an empty
   `events` list then means "searched, nothing found". Without `coverage` (files written before it existed) any kind is
   allowed and the file makes no claim about what was searched.
-- `events`, sorted by `start`, then `id`; ids `evt-<slug>`, unique, never changed once released. Each has `kind`
+- `start` and `end` are dates at the precision the source gives (ISO 8601 reduced precision): `'YYYY'`,
+  `'YYYY-MM'` or `'YYYY-MM-DD'`. There is no precision field and no day is ever invented: a source that names only the
+  month gives `'2021-05'`. Quote a bare year (`'2021'`), which YAML would otherwise read as a number. All other dates
+  (`reported`, `disclosed`, `fixed`, coverage `from` and `to`) are full dates.
+- `events`, sorted by `start`, then `id`, by plain string comparison, so a coarser date sorts first:
+  `'2021'` < `'2021-05'` < `'2021-05-14'`; ids `evt-<slug>`, unique, never changed once released. Each has `kind`
   (`theft`, which includes loss; `data`, `suspension`, `restriction`, `outage`, `insolvency`, `enforcement`,
   `vulnerability`, `interface-compromise`), `start`, `summary`, `evidence` (at least one), and optionally:
-  - `end` (not before `start`) or `ongoing: true`, never both; neither means the end is not known;
+  - `end` or `ongoing: true`, never both; neither means the end is not known. The last possible day of `end` must not
+    be before the first possible day of `start` (`start: '2021-05-14'` with `end: '2021-05'` is valid,
+    `end: '2021-04'` is not);
   - `amount` (integer ≥ 0, whole units) with `currency` (ISO 4217), always together; `amount_usd` (integer ≥ 0, as
     reported, allowed alone); `amount_basis` (`provider`, `authority`, `court`, `on-chain`, `tracker`, `press`),
     required as soon as either amount is given and only then. A `tracker` amount must cite evidence whose sources

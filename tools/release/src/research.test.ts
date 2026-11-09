@@ -31,7 +31,7 @@ describe('research data: release check', () => {
     const root = researchTree();
     const { content, issues } = checkTree(root);
     expect(issues).toEqual([]);
-    expect(content.products.get('exchanges/exchange-full')?.events?.data.events).toHaveLength(13);
+    expect(content.products.get('exchanges/exchange-full')?.events?.data.events).toHaveLength(17);
     expect(content.products.get('exchanges/exchange-partial')?.events?.data).toMatchObject({
       coverage: [{ kinds: ['theft', 'suspension'] }],
       events: [],
@@ -59,7 +59,7 @@ describe('research data: release check', () => {
     edit(root, `${WALLET}/tests/traffic.yaml`, 'evidence: [ev-traffic-on]', 'evidence: [ev-407]');
     const not = (dir: string) => `(not in ${dir}/evidence.yaml)`;
     expect(issuesOf(root)).toEqual([
-      `${FULL}/events.yaml: events[4].evidence[0]: unknown evidence id "ev-406" ${not(FULL)}`,
+      `${FULL}/events.yaml: events[0].evidence[0]: unknown evidence id "ev-406" ${not(FULL)}`,
       `${FULL}/product.yaml: access.AT.evidence[0]: unknown evidence id "ev-404" ${not(FULL)}`,
       `${FULL}/product.yaml: entities.infrastructure_provider.evidence[0]: unknown evidence id "ev-405" ${not(FULL)}`,
       `${WALLET}/tests/traffic.yaml: phases[2].evidence[0]: unknown evidence id "ev-407" ${not(WALLET)}`,
@@ -106,8 +106,9 @@ describe('research data: release check', () => {
 
   it('refuses events outside their coverage, an uncovered kind and an unlicensed tracker', () => {
     const root = researchTree();
-    edit(root, `${FULL}/events.yaml`, "start: '2020-02-11'", "start: '2018-02-11'");
+    edit(root, `${FULL}/events.yaml`, "start: '2019'", "start: '2018'");
     edit(root, `${FULL}/events.yaml`, 'kind: outage', 'kind: vulnerability');
+    edit(root, `${FULL}/events.yaml`, "start: '2026-10'", "start: '2026-11'");
     edit(
       root,
       `${PARTIAL}/events.yaml`,
@@ -121,8 +122,9 @@ describe('research data: release check', () => {
       "    unfixed: true\n    fixed: '2025-03-01'\n",
     );
     expect(issuesOf(root)).toEqual([
-      `${FULL}/events.yaml: events[0].start: outside the coverage of enforcement (2019-01-01 to 2026-10-31)`,
-      `${FULL}/events.yaml: events[1].kind: kind vulnerability is not in coverage`,
+      `${FULL}/events.yaml: events[16].start: outside the coverage of suspension (2014-01-01 to 2026-10-31)`,
+      `${FULL}/events.yaml: events[1].start: outside the coverage of enforcement (2019-01-01 to 2026-10-31)`,
+      `${FULL}/events.yaml: events[3].kind: kind vulnerability is not in coverage`,
       `${PARTIAL}/events.yaml: events[0].start: outside the coverage of theft (2020-01-01 to 2026-10-31)`,
       `${WALLET}/events.yaml: events[1].unfixed: not with a fixed date`,
     ]);
@@ -137,7 +139,7 @@ describe('research data: release check', () => {
       'sources: [src-example-provider]',
     );
     expect(issuesOf(root)).toEqual([
-      `${FULL}/events.yaml: events[5].amount_basis: tracker: the evidence must cite a registered source with a stated licence`,
+      `${FULL}/events.yaml: events[8].amount_basis: tracker: the evidence must cite a registered source with a stated licence`,
     ]);
   });
 
@@ -365,19 +367,29 @@ describe('research data: py-check', () => {
     Object.assign(at('evt-2024-partner-loss'), { evidence: ['ev-incident-2024'] });
     Object.assign(at('evt-2025-fine'), { authority: [], individual: 'A. Person' });
     Object.assign(wallet?.events[0] ?? {}, { fixed: '2024-01-01', unfixed: true });
+    Object.assign(at('evt-2016-cold-storage'), { end: '2015-12' });
+    Object.assign(at('evt-2019-order'), { start: '2019-5' });
+    Object.assign(at('evt-2021-degraded'), { end: '2021-13' });
+    Object.assign(at('evt-2026-delays'), { start: '2026-11' });
+    Object.assign(wallet?.events[1] ?? {}, { unfixed: undefined, fixed: '2025-03' });
     const result = run(JSON.stringify(raw));
     expect(result.status).toBe(1);
     const lines = result.stdout.split('\n').map((line) => line.trim());
     const full_ = 'events.exchanges/exchange-full.events';
     for (const expected of [
-      `${full_}[0]: start 2018-01-01 outside the coverage of enforcement`,
-      `${full_}[1]: ongoing with an end`,
-      `${full_}[1].compensation: only for kind theft`,
-      `${full_}[4]: amount without currency or currency without amount`,
-      `${full_}[10]: amount_basis must go with an amount`,
-      `${full_}[5]: tracker amount without a cited source with a stated licence`,
-      `${full_}[7].authority: must be a non-empty list`,
-      `${full_}[7].individual: natural person`,
+      `${full_}[2]: start 2018-01-01 outside the coverage of enforcement`,
+      `${full_}[4]: ongoing with an end`,
+      `${full_}[4].compensation: only for kind theft`,
+      `${full_}[7]: amount without currency or currency without amount`,
+      `${full_}[13]: amount_basis must go with an amount`,
+      `${full_}[8]: tracker amount without a cited source with a stated licence`,
+      `${full_}[10].authority: must be a non-empty list`,
+      `${full_}[10].individual: natural person`,
+      `${full_}[0]: end before start`,
+      `${full_}[1].start: 2019-5 not YYYY, YYYY-MM or YYYY-MM-DD`,
+      `${full_}[3].end: 2021-13 not YYYY, YYYY-MM or YYYY-MM-DD`,
+      `${full_}[16]: start 2026-11 outside the coverage of suspension`,
+      'events.hardware-wallets/wallet-traffic.events[1].fixed: 2025-03 not YYYY-MM-DD',
       'events.hardware-wallets/wallet-traffic.events[0]: fixed with unfixed',
       'events.hardware-wallets/wallet-traffic.events[0]: fixed before reported',
     ]) {

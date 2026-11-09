@@ -4,6 +4,8 @@ import {
   addDays,
   basisIssues,
   bundleSchema,
+  DATE_PRECISIONS,
+  datePrecision,
   deskOnlyIssues,
   entitiesSchema,
   ENFORCEMENT_ACTIONS,
@@ -24,6 +26,8 @@ import {
   parseMeasurementProtocol,
   parseProduct,
   parseTraffic,
+  periodFirstDay,
+  periodLastDay,
   productFactEvidence,
   trackerIssues,
   trafficFileSchema,
@@ -449,6 +453,152 @@ describe('events', () => {
     expect(messages(eventsFileSchema, file([], { coverage: [] }))).toEqual([
       'coverage: leave it out instead',
     ]);
+  });
+
+  it('accepts a start and an end at the precision the source gives (year, month, day)', () => {
+    const coverage = [{ kinds: ['theft', 'outage'], from: '2020-01-01', to: '2024-02-29' }];
+    const parsed = parseEvents(
+      file(
+        [
+          event({ id: 'evt-y', start: '2020', end: '2021-03' }),
+          event({ id: 'evt-a', kind: 'outage', start: '2021-05' }),
+          event({ id: 'evt-b', kind: 'outage', start: '2021-05', end: '2021-05' }),
+          event({ id: 'evt-c', start: '2021-05-14', end: '2021' }),
+          event({ id: 'evt-d', start: '2021-05-14', end: '2021-05-14' }),
+          event({ id: 'evt-e', start: '2024-02', ongoing: true }),
+        ],
+        { coverage },
+      ),
+    );
+    expect(parsed.events.map((e) => [e.start, e.end])).toEqual([
+      ['2020', '2021-03'],
+      ['2021-05', undefined],
+      ['2021-05', '2021-05'],
+      ['2021-05-14', '2021'],
+      ['2021-05-14', '2021-05-14'],
+      ['2024-02', undefined],
+    ]);
+    expect(DATE_PRECISIONS.map((p) => p)).toEqual(['year', 'month', 'day']);
+    expect(['2021', '2021-05', '2021-05-14'].map(datePrecision)).toEqual(['year', 'month', 'day']);
+    expect(['2021', '2024-02', '2023-02', '2021-04', '2021-05-14'].map(periodLastDay)).toEqual([
+      '2021-12-31',
+      '2024-02-29',
+      '2023-02-28',
+      '2021-04-30',
+      '2021-05-14',
+    ]);
+    expect(['2021', '2021-05', '2021-05-14'].map(periodFirstDay)).toEqual([
+      '2021-01-01',
+      '2021-05-01',
+      '2021-05-14',
+    ]);
+  });
+
+  it('sorts mixed precisions by plain string order: 2021 before 2021-05 before 2021-05-14', () => {
+    expect(
+      messages(
+        eventsFileSchema,
+        file([
+          event({ id: 'evt-a', start: '2021-05' }),
+          event({ id: 'evt-b', start: '2021' }),
+          event({ id: 'evt-c', start: '2021-05-14' }),
+          event({ id: 'evt-d', start: '2021-05' }),
+          event({ id: 'evt-e', start: '2021-06' }),
+          event({ id: 'evt-f', start: '2021-05-31' }),
+        ]),
+      ),
+    ).toEqual([
+      'events[1]: events must be sorted by start, then id',
+      'events[3]: events must be sorted by start, then id',
+      'events[5]: events must be sorted by start, then id',
+    ]);
+  });
+
+  it('refuses a malformed partial date, a partial reported, disclosed or fixed, and an end before start', () => {
+    const bad = 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)';
+    expect(
+      messages(
+        eventsFileSchema,
+        file([
+          event({ id: 'evt-a', start: '2021-5' }),
+          event({ id: 'evt-b', start: '2021-13' }),
+          event({ id: 'evt-c', start: '2021-02-30' }),
+          event({ id: 'evt-d', start: 2021 }),
+          event({ id: 'evt-e', start: '21' }),
+          event({ id: 'evt-f', end: '2021-00' }),
+          event({ id: 'evt-g', kind: 'vulnerability', fixed: '2024-06', reported: '2024' }),
+          event({ id: 'evt-h', kind: 'vulnerability', disclosed: '2024-06' }),
+        ]),
+      ),
+    ).toEqual([
+      `events[0].start: ${bad}`,
+      `events[1].start: ${bad}`,
+      `events[2].start: ${bad}`,
+      `events[3].start: ${bad}`,
+      `events[4].start: ${bad}`,
+      `events[5].end: ${bad}`,
+      'events[6].reported: must be a date (YYYY-MM-DD)',
+      'events[6].fixed: must be a date (YYYY-MM-DD)',
+      'events[7].disclosed: must be a date (YYYY-MM-DD)',
+    ]);
+    expect(
+      messages(
+        eventsFileSchema,
+        file([
+          event({ id: 'evt-a', start: '2021', end: '2020-12-31' }),
+          event({ id: 'evt-b', start: '2021-05', end: '2021-04' }),
+          event({ id: 'evt-c', start: '2021-05-14', end: '2021-04' }),
+          event({ id: 'evt-d', start: '2021-05-14', end: '2020' }),
+          event({ id: 'evt-e', start: '2021-06', end: '2021-05-31' }),
+        ]),
+      ),
+    ).toEqual([
+      'events[0].end: must not be before start',
+      'events[1].end: must not be before start',
+      'events[2].end: must not be before start',
+      'events[3].end: must not be before start',
+      'events[4].end: must not be before start',
+    ]);
+    expect(
+      messages(
+        eventsFileSchema,
+        file([event({ id: 'evt-a', start: '2021-05-14', end: '2021-05' })]),
+      ),
+    ).toEqual([]);
+  });
+
+  it('requires the whole period of a partial start inside its kind\'s coverage', () => {
+    const coverage = [
+      { kinds: ['theft'], from: '2020-01-02', to: '2026-10-31' },
+      { kinds: ['outage'], from: '2020-01-01', to: '2026-10-30' },
+    ];
+    expect(
+      messages(
+        eventsFileSchema,
+        file(
+          [
+            event({ id: 'evt-a', start: '2020' }),
+            event({ id: 'evt-b', kind: 'outage', start: '2020' }),
+            event({ id: 'evt-e', start: '2026' }),
+            event({ id: 'evt-c', start: '2026-10' }),
+            event({ id: 'evt-d', kind: 'outage', start: '2026-10' }),
+          ],
+          { coverage },
+        ),
+      ),
+    ).toEqual([
+      'events[0].start: outside the coverage of theft (2020-01-02 to 2026-10-31)',
+      'events[2].start: outside the coverage of theft (2020-01-02 to 2026-10-31)',
+      'events[4].start: outside the coverage of outage (2020-01-01 to 2026-10-30)',
+    ]);
+    expect(
+      messages(
+        eventsFileSchema,
+        file([event({ start: '2020-01', end: '2020-02' })], {
+          coverage: [{ kinds: ['theft'], from: '2020-01-01', to: '2020-01-31' }],
+        }),
+      ),
+    ).toEqual([]);
   });
 
   it('requires a tracker amount to cite a registered source with a stated licence', () => {

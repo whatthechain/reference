@@ -356,6 +356,45 @@ const wholeAmount = z
   .int({ error: 'must be an integer (whole units)' })
   .min(0, { error: 'must not be negative' });
 
+/**
+ * An event's `start` or `end` at the precision the source gives (ISO 8601 reduced precision):
+ * `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. No day is ever invented; quote a bare year in YAML (`'2021'`),
+ * which would otherwise be a number.
+ */
+const PARTIAL_DATE = /^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/;
+
+export const DATE_PRECISIONS = ['year', 'month', 'day'] as const;
+export type DatePrecision = (typeof DATE_PRECISIONS)[number];
+
+/** The precision of a partial date (`2021` year, `2021-05` month, `2021-05-14` day). */
+export function datePrecision(date: string): DatePrecision {
+  return date.length === 4 ? 'year' : date.length === 7 ? 'month' : 'day';
+}
+
+/** The first day of the period a partial date names (`2021-05` is `2021-05-01`). */
+export function periodFirstDay(date: string): string {
+  return date.length === 4 ? `${date}-01-01` : date.length === 7 ? `${date}-01` : date;
+}
+
+/** The last day of the period a partial date names (`2021` is `2021-12-31`, `2024-02` is `2024-02-29`). */
+export function periodLastDay(date: string): string {
+  if (date.length === 4) return `${date}-12-31`;
+  if (date.length !== 7) return date;
+  const [year, month] = date.split('-').map(Number) as [number, number];
+  const last = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return `${date}-${String(last).padStart(2, '0')}`;
+}
+
+export const partialDateSchema = z
+  .string({ error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)' })
+  .regex(PARTIAL_DATE, { error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)' })
+  .refine((date) => date.length !== 10 || dateSchema.safeParse(date).success, {
+    error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)',
+  })
+  .meta({ description: 'ISO 8601 reduced precision: YYYY, YYYY-MM or YYYY-MM-DD (a calendar date).' });
+
+const isPartialDate = (date: unknown) => partialDateSchema.safeParse(date).success;
+
 export const authoritySchema = z.strictObject({
   name: textSchema,
   /** ISO 3166-1 alpha-2, or EU for a Union body. */
@@ -366,9 +405,13 @@ export const eventSchema = z
   .strictObject({
     id: z.string().regex(EVENT_ID, { error: 'must be evt-<slug>' }),
     kind: z.enum(EVENT_KINDS),
-    start: dateSchema,
-    /** Neither end nor ongoing: the end is not known. */
-    end: dateSchema.optional(),
+    /** At the precision the source gives: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. */
+    start: partialDateSchema,
+    /**
+     * Same precisions as `start`; its last possible day is not before the first possible day of
+     * `start`. Neither end nor ongoing: the end is not known.
+     */
+    end: partialDateSchema.optional(),
     ongoing: z.literal(true, { error: 'only true (leave it out otherwise)' }).optional(),
     /** In whole units of `currency`, as reported. */
     amount: wholeAmount.optional(),
@@ -404,7 +447,12 @@ export const eventSchema = z
     evidence: someEvidence,
   })
   .superRefine((event, ctx) => {
-    if (event.end !== undefined && event.end < event.start) {
+    if (
+      event.end !== undefined &&
+      isPartialDate(event.start) &&
+      isPartialDate(event.end) &&
+      periodLastDay(event.end) < periodFirstDay(event.start)
+    ) {
       ctx.addIssue({ code: 'custom', message: 'must not be before start', path: ['end'] });
     }
     if (event.end !== undefined && event.ongoing !== undefined) {
@@ -464,8 +512,8 @@ export const eventsFileSchema = z
     /**
      * Per kind, the period searched. Absent: a file from before coverage existed, which makes no
      * claim about what was searched (every kind is allowed, a missing event says nothing). Present:
-     * every event's kind must be covered and its start must lie in the covered period; an empty
-     * event list then means "searched, nothing found".
+     * every event's kind must be covered and the whole period of its start (first to last possible
+     * day) must lie in the covered period; an empty event list then means "searched, nothing found".
      */
     coverage: z.array(eventCoverageSchema).min(1, { error: 'leave it out instead' }).optional(),
     events: z.array(eventSchema),
@@ -496,6 +544,7 @@ export const eventsFileSchema = z
       ) {
         ctx.addIssue({
           code: 'custom',
+          // Plain string order, which also orders the precisions: '2021' < '2021-05' < '2021-05-14'.
           message: 'events must be sorted by start, then id',
           path: ['events', index],
         });
@@ -508,7 +557,7 @@ export const eventsFileSchema = z
           message: `kind ${event.kind} is not in coverage`,
           path: ['events', index, 'kind'],
         });
-      } else if (event.start < period.from || event.start > period.to) {
+      } else if (periodFirstDay(event.start) < period.from || periodLastDay(event.start) > period.to) {
         ctx.addIssue({
           code: 'custom',
           message: `outside the coverage of ${event.kind} (${period.from} to ${period.to})`,

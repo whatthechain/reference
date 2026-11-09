@@ -1,4 +1,7 @@
-# Fixture events. Test data only: never part of a release.
+# Fixture events. Test data only: never part of a release. Four events carry a partial date (a year
+# or a month, as the source gives it): evt-2016-cold-storage, evt-2019-order (a year at the start of
+# the enforcement coverage), evt-2021-degraded (a month start, a month end) and evt-2026-delays (a
+# month at the end of the coverage).
 product_id: exchanges/exchange-full
 coverage:
   - {
@@ -8,6 +11,21 @@ coverage:
     }
   - { kinds: [enforcement], from: '2019-01-01', to: '2026-10-31' }
 events:
+  - id: evt-2016-cold-storage
+    kind: theft
+    start: '2016'
+    end: '2017'
+    compensation: unknown
+    subject: platform
+    summary: Fictional. Funds were lost from cold storage; the source dates the loss to the year only.
+    evidence: [ev-incident-2024]
+  - id: evt-2019-order
+    kind: enforcement
+    start: '2019'
+    authority: { name: Example Conduct Regulator, country: GB }
+    action: order
+    summary: Fictional. The regulator ordered a review of the provider's onboarding; the order is dated to the year.
+    evidence: [ev-enforcement]
   - id: evt-2020-reprimand
     kind: enforcement
     start: '2020-02-11'
@@ -15,6 +33,13 @@ events:
     action: reprimand
     summary: Fictional. The regulator reprimanded the provider for late reporting, without a fine.
     evidence: [ev-enforcement]
+  - id: evt-2021-degraded
+    kind: outage
+    start: '2021-05'
+    end: '2021-06'
+    subject: platform
+    summary: Fictional. Order placement was slow for some weeks; the source names the months only.
+    evidence: [ev-outage-2021]
   - id: evt-2021-outage
     kind: outage
     start: '2021-05-19'
@@ -114,3 +139,10 @@ events:
     subject: group
     summary: Fictional. Accounts opened through one introducer may not withdraw until they are verified again.
     evidence: [ev-restriction-2026]
+  - id: evt-2026-delays
+    kind: suspension
+    start: '2026-10'
+    ongoing: true
+    subject: users
+    summary: Fictional. Withdrawals to bank accounts are delayed; the source names the month only.
+    evidence: [ev-suspension-2025]

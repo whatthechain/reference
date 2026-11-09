@@ -8,7 +8,7 @@ default weights, checks that the scores are those of the bundled assessments (li
 sha256 of every input file below --root (default: the current directory).
 Usage: check.py [--root DIR] <golden file or directory | bundle.json>...
 """
-import datetime, hashlib, json, pathlib, sys
+import calendar, datetime, hashlib, json, pathlib, re, sys
 
 LEVELS = ["high", "medium", "low", "estimate"]  # strongest first
 
@@ -85,19 +85,56 @@ KIND_ONLY = {"compensation": "theft", "action": "enforcement", "authority": "enf
              "disclosed": "vulnerability", "fixed": "vulnerability", "unfixed": "vulnerability", "severity": "vulnerability"}
 
 
+PARTIAL = re.compile(r"\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?")  # start, end: YYYY, YYYY-MM or YYYY-MM-DD
+
+
+def is_day(d):
+    try:
+        return isinstance(d, str) and len(d) == 10 and datetime.date.fromisoformat(d).isoformat() == d
+    except ValueError:
+        return False
+
+
+def is_partial(d):
+    return isinstance(d, str) and PARTIAL.fullmatch(d) is not None and (len(d) < 10 or is_day(d))
+
+
+def first_day(d):  # of the period a partial date names
+    return d + "-01-01" if len(d) == 4 else d + "-01" if len(d) == 7 else d
+
+
+def last_day(d):
+    if len(d) == 4:
+        return d + "-12-31"
+    return f"{d}-{calendar.monthrange(int(d[:4]), int(d[5:7]))[1]:02d}" if len(d) == 7 else d
+
+
 def check_events(f, srcs, lic, at):  # the events amendment: coverage per kind and the cross-field rules
-    errors, cov = [], {}
+    errors, cov, ev = [], {}, f["events"]
+    errors += [f"{at}.coverage.{k}: {c[k]} not YYYY-MM-DD" for c in f.get("coverage", []) for k in ("from", "to") if not is_day(c[k])]
+    if errors:
+        return errors
+    dates = {i: [f"{at}.events[{i}].{k}: {e[k]} not YYYY, YYYY-MM or YYYY-MM-DD" for k in ("start", "end") if k in e and not is_partial(e[k])] +
+             [f"{at}.events[{i}].{k}: {e[k]} not YYYY-MM-DD" for k in ("reported", "disclosed", "fixed") if k in e and not is_day(e[k])]
+             for i, e in enumerate(ev)}
+    errors += [x for i in dates for x in dates[i]]
+    ok = [i for i in dates if not dates[i]]  # the date rules below need well-formed dates
+    for i in ok:  # plain string order, which also orders the precisions: '2021' < '2021-05' < '2021-05-14'
+        if i > 0 and i - 1 in ok and (ev[i - 1]["start"], ev[i - 1]["id"]) > (ev[i]["start"], ev[i]["id"]):
+            errors.append(f"{at}.events[{i}]: not sorted by start, then id")
     for c in f.get("coverage", []):
         errors += [f"{at}.coverage: {c['from']} after {c['to']}"] if c["from"] > c["to"] else []
         errors += [f"{at}.coverage: kind {k} covered twice" for k in c["kinds"] if k in cov]
         cov.update({k: c for k in c["kinds"] if k not in cov})
-    for i, e in enumerate(f["events"]):
+    for i, e in enumerate(ev):
         a = f"{at}.events[{i}]"
+        if i not in ok:
+            continue
         c = cov.get(e["kind"])
-        if "coverage" in f and (c is None or not c["from"] <= e["start"] <= c["to"]):
+        if "coverage" in f and (c is None or not c["from"] <= first_day(e["start"]) <= last_day(e["start"]) <= c["to"]):
             errors.append(f"{a}: start {e['start']} outside the coverage of {e['kind']}")
         errors += [f"{a}: ongoing with an end"] if "end" in e and e.get("ongoing") else []
-        errors += [f"{a}: end before start"] if e.get("end", e["start"]) < e["start"] else []
+        errors += [f"{a}: end before start"] if last_day(e.get("end", e["start"])) < first_day(e["start"]) else []
         errors += [f"{a}: fixed with unfixed"] if "fixed" in e and e.get("unfixed") else []
         errors += [f"{a}: fixed before reported"] if "fixed" in e and e.get("reported", e["fixed"]) > e["fixed"] else []
         errors += [f"{a}: amount without currency or currency without amount"] if ("amount" in e) != ("currency" in e) else []
