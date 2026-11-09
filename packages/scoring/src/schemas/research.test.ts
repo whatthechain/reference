@@ -28,6 +28,7 @@ import {
   parseTraffic,
   periodFirstDay,
   periodLastDay,
+  QUOTED_DATE_MESSAGE,
   productFactEvidence,
   trackerIssues,
   trafficFileSchema,
@@ -524,6 +525,7 @@ describe('events', () => {
           event({ id: 'evt-b', start: '2021-13' }),
           event({ id: 'evt-c', start: '2021-02-30' }),
           event({ id: 'evt-d', start: 2021 }),
+          event({ id: 'evt-d2', start: new Date('2021-05-14') }),
           event({ id: 'evt-e', start: '21' }),
           event({ id: 'evt-f', end: '2021-00' }),
           event({ id: 'evt-g', kind: 'vulnerability', fixed: '2024-06', reported: '2024' }),
@@ -534,12 +536,13 @@ describe('events', () => {
       `events[0].start: ${bad}`,
       `events[1].start: ${bad}`,
       `events[2].start: ${bad}`,
-      `events[3].start: ${bad}`,
-      `events[4].start: ${bad}`,
-      `events[5].end: ${bad}`,
-      'events[6].reported: must be a date (YYYY-MM-DD)',
-      'events[6].fixed: must be a date (YYYY-MM-DD)',
-      'events[7].disclosed: must be a date (YYYY-MM-DD)',
+      `events[3].start: ${QUOTED_DATE_MESSAGE}`,
+      `events[4].start: ${QUOTED_DATE_MESSAGE}`,
+      `events[5].start: ${bad}`,
+      `events[6].end: ${bad}`,
+      'events[7].reported: must be a date (YYYY-MM-DD)',
+      'events[7].fixed: must be a date (YYYY-MM-DD)',
+      'events[8].disclosed: must be a date (YYYY-MM-DD)',
     ]);
     expect(
       messages(
@@ -567,7 +570,7 @@ describe('events', () => {
     ).toEqual([]);
   });
 
-  it('requires the whole period of a partial start inside its kind\'s coverage', () => {
+  it('checks the first day of a partial start against its kind\'s coverage', () => {
     const coverage = [
       { kinds: ['theft'], from: '2020-01-02', to: '2026-10-31' },
       { kinds: ['outage'], from: '2020-01-01', to: '2026-10-30' },
@@ -586,10 +589,25 @@ describe('events', () => {
           { coverage },
         ),
       ),
+    ).toEqual(['events[0].start: outside the coverage of theft (2020-01-02 to 2026-10-31)']);
+    // Coverage ends on the search date: a month-only event of the month searched is inside.
+    expect(
+      messages(
+        eventsFileSchema,
+        file(
+          [
+            event({ id: 'evt-a', start: '2019' }),
+            event({ id: 'evt-b', start: '2026-11' }),
+            event({ id: 'evt-c', start: '2026-11-10' }),
+            event({ id: 'evt-d', start: '2026-12' }),
+          ],
+          { coverage: [{ kinds: ['theft'], from: '2020-01-01', to: '2026-11-09' }] },
+        ),
+      ),
     ).toEqual([
-      'events[0].start: outside the coverage of theft (2020-01-02 to 2026-10-31)',
-      'events[2].start: outside the coverage of theft (2020-01-02 to 2026-10-31)',
-      'events[4].start: outside the coverage of outage (2020-01-01 to 2026-10-30)',
+      'events[0].start: outside the coverage of theft (2020-01-01 to 2026-11-09)',
+      'events[2].start: outside the coverage of theft (2020-01-01 to 2026-11-09)',
+      'events[3].start: outside the coverage of theft (2020-01-01 to 2026-11-09)',
     ]);
     expect(
       messages(

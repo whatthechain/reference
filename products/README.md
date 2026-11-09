@@ -60,14 +60,17 @@ natural persons (`type: person`, a `person` or `individual` key) are refused by 
 register release stream.
 
 - `coverage` (optional, at least one entry): `{ kinds, from, to }`, the event kinds searched over a period, `from` not
-  after `to`, each kind in one entry only. With `coverage`, every event's kind must be covered and the whole period of
-  its `start` must lie in that kind's period (`from` ≤ first possible day, last possible day ≤ `to`: `'2019'` is
-  inside `2019-01-01` to `2026-10-31`, `'2026-11'` is not), and a kind left out was never searched (shown as unknown); an empty
+  after `to`, each kind in one entry only. With `coverage`, every event's kind must be covered and the first day of
+  its `start`'s period must lie in that kind's period (`from` ≤ first possible day ≤ `to`). The last possible day is
+  not tested against `to`: coverage ends on the search date, so `'2026-11'` searched to `2026-11-09` is inside, while
+  `'2018'` is before `from: 2019-01-01` and `'2026-12'` is after `to: 2026-11-09`. A kind left out was never searched (shown as unknown); an empty
   `events` list then means "searched, nothing found". Without `coverage` (files written before it existed) any kind is
   allowed and the file makes no claim about what was searched.
 - `start` and `end` are dates at the precision the source gives (ISO 8601 reduced precision): `'YYYY'`,
   `'YYYY-MM'` or `'YYYY-MM-DD'`. There is no precision field and no day is ever invented: a source that names only the
-  month gives `'2021-05'`. Quote a bare year (`'2021'`), which YAML would otherwise read as a number. All other dates
+  month gives `'2021-05'`. Always quote `start` and `end` in YAML: an unquoted `2021` is a number and an unquoted
+  `2021-05-14` is refused as well, both with "must be a quoted date ('2021', '2021-05' or '2021-05-14')". All other
+  dates
   (`reported`, `disclosed`, `fixed`, coverage `from` and `to`) are full dates.
 - `events`, sorted by `start`, then `id`, by plain string comparison, so a coarser date sorts first:
   `'2021'` < `'2021-05'` < `'2021-05-14'`; ids `evt-<slug>`, unique, never changed once released. Each has `kind`

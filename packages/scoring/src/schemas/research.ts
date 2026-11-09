@@ -358,8 +358,9 @@ const wholeAmount = z
 
 /**
  * An event's `start` or `end` at the precision the source gives (ISO 8601 reduced precision):
- * `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. No day is ever invented; quote a bare year in YAML (`'2021'`),
- * which would otherwise be a number.
+ * `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. No day is ever invented. Always a quoted string in YAML: an
+ * unquoted `2021` is a number (refused here), and the release check refuses any unquoted `start` or
+ * `end` (`QUOTED_DATE_MESSAGE`).
  */
 const PARTIAL_DATE = /^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/;
 
@@ -385,8 +386,10 @@ export function periodLastDay(date: string): string {
   return `${date}-${String(last).padStart(2, '0')}`;
 }
 
+export const QUOTED_DATE_MESSAGE = "must be a quoted date ('2021', '2021-05' or '2021-05-14')";
+
 export const partialDateSchema = z
-  .string({ error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)' })
+  .string({ error: QUOTED_DATE_MESSAGE })
   .regex(PARTIAL_DATE, { error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)' })
   .refine((date) => date.length !== 10 || dateSchema.safeParse(date).success, {
     error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)',
@@ -512,8 +515,9 @@ export const eventsFileSchema = z
     /**
      * Per kind, the period searched. Absent: a file from before coverage existed, which makes no
      * claim about what was searched (every kind is allowed, a missing event says nothing). Present:
-     * every event's kind must be covered and the whole period of its start (first to last possible
-     * day) must lie in the covered period; an empty event list then means "searched, nothing found".
+     * every event's kind must be covered and the first day of its start's period must lie in the
+     * covered period (not the last day: coverage ends on the search date, so a month-only event of
+     * the month searched is inside); an empty event list then means "searched, nothing found".
      */
     coverage: z.array(eventCoverageSchema).min(1, { error: 'leave it out instead' }).optional(),
     events: z.array(eventSchema),
@@ -557,7 +561,7 @@ export const eventsFileSchema = z
           message: `kind ${event.kind} is not in coverage`,
           path: ['events', index, 'kind'],
         });
-      } else if (periodFirstDay(event.start) < period.from || periodLastDay(event.start) > period.to) {
+      } else if (periodFirstDay(event.start) < period.from || periodFirstDay(event.start) > period.to) {
         ctx.addIssue({
           code: 'custom',
           message: `outside the coverage of ${event.kind} (${period.from} to ${period.to})`,

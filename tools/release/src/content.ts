@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { parse } from 'yaml';
+import { isMap, isScalar, isSeq, parse, parseDocument, Scalar } from 'yaml';
 import { compareProductIds, type ProductInput } from '@whatthechain/scoring';
 import {
   CHANGES_FILE,
@@ -35,6 +35,7 @@ import {
   parseWordingList,
   productFactEvidence,
   SchemaError,
+  type SchemaIssue,
   toProductInput,
   trackerIssues,
   type Assessment,
@@ -43,6 +44,7 @@ import {
   type CommitteeDocument,
   type EvidenceFile,
   type EventsFile,
+  QUOTED_DATE_MESSAGE,
   type ConflictEntry,
   type MeasurementFile,
   type MeasurementProtocol,
@@ -234,10 +236,13 @@ class Collector {
     file: string,
     parser: (input: unknown, source?: string) => T,
     research = false,
+    raw?: (text: string) => SchemaIssue[],
   ): T | null {
     let data: unknown;
+    let text = '';
     try {
-      data = parse(readFileSync(join(this.root, file), 'utf8'));
+      text = readFileSync(join(this.root, file), 'utf8');
+      data = parse(text);
     } catch (error) {
       const message = error instanceof Error ? error.message.split('\n')[0] : String(error);
       this.add(file, '(file)', `invalid YAML: ${message ?? ''}`);
@@ -248,14 +253,38 @@ class Collector {
       for (const issue of leaked) this.add(file, issue.path, issue.message);
       if (leaked.length > 0) return null;
     }
+    // Checks on the YAML text itself (quoting); the schema still runs and reports its own issues.
+    const plain = raw?.(text) ?? [];
+    for (const issue of plain) this.add(file, issue.path, issue.message);
     try {
-      return parser(data, file);
+      const parsed = parser(data, file);
+      return plain.length > 0 ? null : parsed;
     } catch (error) {
       if (!(error instanceof SchemaError)) throw error;
       for (const issue of error.issues) this.add(file, issue.path, issue.message);
       return null;
     }
   }
+}
+
+/**
+ * An event's `start` and `end` must be quoted in events.yaml: unquoted, `2021` is a number and
+ * `2021-05-14` only stays a string by the YAML version's grace, so neither is accepted. A number is
+ * left to the schema (same message); this catches the plain scalars that parse as strings.
+ */
+export function unquotedEventDates(text: string): SchemaIssue[] {
+  const events = parseDocument(text).get('events', true);
+  if (!isSeq(events)) return [];
+  return events.items.flatMap((item, index) =>
+    isMap(item)
+      ? (['start', 'end'] as const).flatMap((key) => {
+          const node = item.get(key, true);
+          return isScalar(node) && node.type === Scalar.PLAIN && typeof node.value === 'string'
+            ? [{ path: formatPath(['events', index, key]), message: QUOTED_DATE_MESSAGE }]
+            : [];
+        })
+      : [],
+  );
 }
 
 /** Parses every file of the tree; the issues are schema, layout and file-name problems. */
@@ -395,7 +424,9 @@ function load(root: string, out: Collector) {
     const evidence = files.includes(evidencePath)
       ? out.read(evidencePath, parseEvidence)
       : undefined;
-    const events = files.includes(eventsPath) ? out.read(eventsPath, parseEvents, true) : undefined;
+    const events = files.includes(eventsPath)
+      ? out.read(eventsPath, parseEvents, true, unquotedEventDates)
+      : undefined;
     const traffic = files.includes(trafficPath)
       ? out.read(trafficPath, parseTraffic, true)
       : undefined;

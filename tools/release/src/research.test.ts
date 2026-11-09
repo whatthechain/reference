@@ -113,7 +113,7 @@ describe('research data: release check', () => {
       root,
       `${PARTIAL}/events.yaml`,
       'events: []',
-      'events: [{ id: evt-x, kind: theft, start: 2019-01-01, summary: Fictional., evidence: [ev-terms] }]',
+      "events: [{ id: evt-x, kind: theft, start: '2019-01-01', summary: Fictional., evidence: [ev-terms] }]",
     );
     edit(
       root,
@@ -127,6 +127,21 @@ describe('research data: release check', () => {
       `${FULL}/events.yaml: events[3].kind: kind vulnerability is not in coverage`,
       `${PARTIAL}/events.yaml: events[0].start: outside the coverage of theft (2020-01-01 to 2026-10-31)`,
       `${WALLET}/events.yaml: events[1].unfixed: not with a fixed date`,
+    ]);
+  });
+
+  it('refuses an unquoted start or end, never reading it as a number or a timestamp', () => {
+    const root = researchTree();
+    edit(root, `${FULL}/events.yaml`, "start: '2016'", 'start: 2016');
+    edit(root, `${FULL}/events.yaml`, "end: '2021-06'", 'end: 2021-06');
+    edit(root, `${FULL}/events.yaml`, "start: '2021-05-19'", 'start: 2021-05-19');
+    edit(root, `${FULL}/events.yaml`, "end: '2021-05-20'", 'end: 2021-05-20');
+    const quoted = "must be a quoted date ('2021', '2021-05' or '2021-05-14')";
+    expect(issuesOf(root)).toEqual([
+      `${FULL}/events.yaml: events[0].start: ${quoted}`,
+      `${FULL}/events.yaml: events[3].end: ${quoted}`,
+      `${FULL}/events.yaml: events[4].end: ${quoted}`,
+      `${FULL}/events.yaml: events[4].start: ${quoted}`,
     ]);
   });
 
@@ -371,6 +386,7 @@ describe('research data: py-check', () => {
     Object.assign(at('evt-2019-order'), { start: '2019-5' });
     Object.assign(at('evt-2021-degraded'), { end: '2021-13' });
     Object.assign(at('evt-2026-delays'), { start: '2026-11' });
+    Object.assign(at('evt-2025-dns'), { start: 2025, end: '2025-02-14' });
     Object.assign(wallet?.events[1] ?? {}, { unfixed: undefined, fixed: '2025-03' });
     const result = run(JSON.stringify(raw));
     expect(result.status).toBe(1);
@@ -390,6 +406,7 @@ describe('research data: py-check', () => {
       `${full_}[3].end: 2021-13 not YYYY, YYYY-MM or YYYY-MM-DD`,
       `${full_}[16]: start 2026-11 outside the coverage of suspension`,
       'events.hardware-wallets/wallet-traffic.events[1].fixed: 2025-03 not YYYY-MM-DD',
+      `${full_}[9].start: 2025 must be a quoted date ('2021', '2021-05' or '2021-05-14')`,
       'events.hardware-wallets/wallet-traffic.events[0]: fixed with unfixed',
       'events.hardware-wallets/wallet-traffic.events[0]: fixed before reported',
     ]) {

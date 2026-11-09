@@ -114,7 +114,9 @@ def check_events(f, srcs, lic, at):  # the events amendment: coverage per kind a
     errors += [f"{at}.coverage.{k}: {c[k]} not YYYY-MM-DD" for c in f.get("coverage", []) for k in ("from", "to") if not is_day(c[k])]
     if errors:
         return errors
-    dates = {i: [f"{at}.events[{i}].{k}: {e[k]} not YYYY, YYYY-MM or YYYY-MM-DD" for k in ("start", "end") if k in e and not is_partial(e[k])] +
+    quoted = "must be a quoted date ('2021', '2021-05' or '2021-05-14')"  # a bundle is JSON: a string
+    dates = {i: [f"{at}.events[{i}].{k}: {e[k]} " + ("not YYYY, YYYY-MM or YYYY-MM-DD" if isinstance(e[k], str) else quoted)
+                 for k in ("start", "end") if k in e and not is_partial(e[k])] +
              [f"{at}.events[{i}].{k}: {e[k]} not YYYY-MM-DD" for k in ("reported", "disclosed", "fixed") if k in e and not is_day(e[k])]
              for i, e in enumerate(ev)}
     errors += [x for i in dates for x in dates[i]]
@@ -131,7 +133,8 @@ def check_events(f, srcs, lic, at):  # the events amendment: coverage per kind a
         if i not in ok:
             continue
         c = cov.get(e["kind"])
-        if "coverage" in f and (c is None or not c["from"] <= first_day(e["start"]) <= last_day(e["start"]) <= c["to"]):
+        # the first day of the start's period: coverage ends on the search date, so '2026-11' searched on 2026-11-09 is inside
+        if "coverage" in f and (c is None or not c["from"] <= first_day(e["start"]) <= c["to"]):
             errors.append(f"{a}: start {e['start']} outside the coverage of {e['kind']}")
         errors += [f"{a}: ongoing with an end"] if "end" in e and e.get("ongoing") else []
         errors += [f"{a}: end before start"] if last_day(e.get("end", e["start"])) < first_day(e["start"]) else []
