@@ -25,7 +25,19 @@ import {
   weightsSchema,
   type MethodVersion,
 } from './method.ts';
+import { catalogueOf } from './adapters.ts';
 import { assessmentSchema, evidenceFileSchema, productSchema } from './product.ts';
+import {
+  basisIssues,
+  entityProductRefs,
+  eventsFileSchema,
+  fileEvidence,
+  measurementFileSchema,
+  measurementProtocolSchema,
+  openPeriods,
+  productFactEvidence,
+  trafficFileSchema,
+} from './research.ts';
 import { bundleMethodTranslationSchema } from './translations.ts';
 
 const bundleProductSchema = z.strictObject({
@@ -99,6 +111,138 @@ function checkSortedKeys(
   });
 }
 
+type ResearchLibrary = {
+  readonly products: readonly z.infer<typeof productSchema>[];
+  readonly events?: readonly z.infer<typeof eventsFileSchema>[] | undefined;
+  readonly measurement_protocols?: readonly z.infer<typeof measurementProtocolSchema>[] | undefined;
+  readonly measurements?: readonly z.infer<typeof measurementFileSchema>[] | undefined;
+  readonly traffic?: readonly z.infer<typeof trafficFileSchema>[] | undefined;
+};
+
+/**
+ * The research data agrees with the rest of the library (RD-M1): every cited evidence id is the
+ * product's, every product reference and file is for a bundled product, every measurement names a
+ * bundled protocol at its version. Each list is sorted.
+ */
+function checkResearchData(
+  library: ResearchLibrary,
+  products: ReadonlySet<string>,
+  evidenceIds: ReadonlyMap<string, ReadonlySet<string>>,
+  ctx: z.core.$RefinementCtx,
+): void {
+  const cite = (
+    product: string,
+    refs: { id: string; path: readonly PropertyKey[] }[],
+    at: readonly PropertyKey[],
+  ) => {
+    const known = evidenceIds.get(product) ?? new Set<string>();
+    for (const ref of refs) {
+      if (!known.has(ref.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `unknown evidence id ${JSON.stringify(ref.id)}`,
+          path: [...at, ...ref.path],
+        });
+      }
+    }
+  };
+  library.products.forEach((product, index) => {
+    cite(product.id, productFactEvidence(product), ['products', index]);
+    for (const ref of entityProductRefs(product.entities)) {
+      if (!products.has(ref.product)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `product ${JSON.stringify(ref.product)} is not in this release`,
+          path: ['products', index, ...ref.path],
+        });
+      }
+    }
+  });
+  const files = (
+    key: 'events' | 'traffic',
+    list: readonly (z.infer<typeof eventsFileSchema> | z.infer<typeof trafficFileSchema>)[],
+  ) => {
+    checkSortedKeys(
+      list.map((file) => file.product_id),
+      ctx,
+      [key],
+      'product_id',
+    );
+    list.forEach((file, index) => {
+      if (!products.has(file.product_id)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `${key} for unknown product ${JSON.stringify(file.product_id)}`,
+          path: [key, index, 'product_id'],
+        });
+      }
+      cite(file.product_id, fileEvidence(file), [key, index]);
+    });
+  };
+  files('events', library.events ?? []);
+  files('traffic', library.traffic ?? []);
+  const protocols = library.measurement_protocols ?? [];
+  checkSortedKeys(
+    protocols.map((entry) => entry.id),
+    ctx,
+    ['measurement_protocols'],
+    'id',
+  );
+  const versions = new Map(protocols.map((entry) => [entry.id, entry.version]));
+  const measurements = library.measurements ?? [];
+  checkSortedKeys(
+    measurements.map((file) => `${file.protocol}\u0000${file.product_id}`),
+    ctx,
+    ['measurements'],
+    'protocol and product_id',
+  );
+  measurements.forEach((file, index) => {
+    if (!products.has(file.product_id)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `measurement for unknown product ${JSON.stringify(file.product_id)}`,
+        path: ['measurements', index, 'product_id'],
+      });
+    }
+    const version = versions.get(file.protocol);
+    if (version === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `protocol ${JSON.stringify(file.protocol)} is not in measurement_protocols`,
+        path: ['measurements', index, 'protocol'],
+      });
+    } else if (version !== file.protocol_version) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `must be the protocol's version (${version})`,
+        path: ['measurements', index, 'protocol_version'],
+      });
+    }
+  });
+}
+
+/** Measurement periods that were not closed for publication when the bundle was generated. */
+function checkClosedPeriods(bundle: BundleShape, ctx: z.core.$RefinementCtx): void {
+  const lags = new Map(
+    (bundle.library.measurement_protocols ?? []).map((entry) => [
+      entry.id,
+      entry.published_after_days,
+    ]),
+  );
+  const on = bundle.generated_at.slice(0, 10);
+  (bundle.library.measurements ?? []).forEach((file, index) => {
+    const lag = lags.get(file.protocol);
+    if (lag === undefined) return;
+    for (const open of openPeriods(file, lag, on)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `period not closed for publication: publishable on ${open.publishableOn}, the release is of ${on}`,
+        path: ['library', 'measurements', index, ...open.path],
+      });
+    }
+  });
+}
+
 /**
  * The parsed reference files behind the numbers, so that a consumer can load a release without the
  * repository: the active method version and every category, product, assessment (with rationale,
@@ -142,6 +286,15 @@ export const bundleLibrarySchema = z
      * Optional: bundles built before translations existed have none.
      */
     method_translations: z.array(bundleMethodTranslationSchema).optional(),
+    /**
+     * Research data beyond the ranking (RD-M1): dated events per product (sorted by product_id),
+     * the measurement protocols (by id) and series (by protocol, then product_id), and the traffic
+     * test summaries (by product_id). Each is optional and absent when the release has none.
+     */
+    events: z.array(eventsFileSchema).optional(),
+    measurement_protocols: z.array(measurementProtocolSchema).optional(),
+    measurements: z.array(measurementFileSchema).optional(),
+    traffic: z.array(trafficFileSchema).optional(),
   })
   .superRefine((library, ctx) => {
     const byId = (list: readonly { id: string }[]) => list.map((entry) => entry.id);
@@ -189,6 +342,7 @@ export const bundleLibrarySchema = z
     const evidenceIds = new Map(
       library.evidence.map((file) => [file.product_id, new Set(byId(file.items))]),
     );
+    checkResearchData(library, products, evidenceIds, ctx);
     library.evidence.forEach((file, index) => {
       if (!products.has(file.product_id)) {
         ctx.addIssue({
@@ -214,6 +368,21 @@ export const bundleLibrarySchema = z
         });
       }
       const known = evidenceIds.get(assessment.product_id) ?? new Set<string>();
+      const product = library.products.find((entry) => entry.id === assessment.product_id);
+      if (product !== undefined && Object.hasOwn(library.method.catalogues, product.category)) {
+        const catalogue = catalogueOf(library.method, product.category);
+        for (const criterion of catalogue.criteria) {
+          if (!Object.hasOwn(assessment.criteria, criterion.id)) continue;
+          for (const issue of basisIssues(criterion, assessment.criteria[criterion.id] ?? {}, [
+            'assessments',
+            index,
+            'criteria',
+            criterion.id,
+          ])) {
+            ctx.addIssue({ code: 'custom', message: issue.message, path: [...issue.path] });
+          }
+        }
+      }
       for (const [criterion, value] of Object.entries(assessment.criteria)) {
         (value.evidence ?? []).forEach((id, i) => {
           if (!known.has(id)) {
@@ -392,6 +561,7 @@ export const bundleSchema = bundleShape
       }
     }
     checkLibrary(bundle, ctx);
+    checkClosedPeriods(bundle, ctx);
   })
   .meta({ title: 'Release bundle', description: 'bundle.json of a signed reference release.' });
 

@@ -23,6 +23,8 @@ export const INCIDENT_ID = new RegExp(`^inc-(\\d{4})-([a-z]{2})-${SEGMENT}(?:-${
 export const DISPUTE_ID = /^D-\d{4}-[0-9A-HJKMNP-TV-Z]{6}$/;
 /** Evidence items are numbered per product: `ev-001`, `ev-fee-schedule`. */
 export const EVIDENCE_ID = new RegExp(`^ev-${SEGMENT}(?:-${SEGMENT})*$`);
+/** Events are named per product: `evt-2024-hot-wallet`. */
+export const EVENT_ID = new RegExp(`^evt-${SEGMENT}(?:-${SEGMENT})*$`);
 /** `<publisher>-<dataset>-<variant>`, e.g. `ecb-hicp-ea-yoy`. */
 export const SERIES_ID = new RegExp(`^${SEGMENT}-${SEGMENT}-${SEGMENT}(?:-${SEGMENT})*$`);
 /** `<kind>/<kebab-name>`, e.g. `explainer/seed-phrase`; kinds may use `_` (`learning_path`). */

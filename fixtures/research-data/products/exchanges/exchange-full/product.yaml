@@ -1,0 +1,61 @@
+# Fixture product (RD-M1): every research data block. Test data only: never part of a release.
+id: exchanges/exchange-full
+category: exchanges
+name: Exchange Full
+availability: [AT, DE, GB]
+access:
+  AT:
+    status: available
+    side: buy
+    basis: provider-help
+    evidence: [ev-help-at]
+    checked_on: '2026-10-20'
+  CH:
+    status: excluded
+    basis: provider-terms
+    evidence: [ev-terms]
+    checked_on: '2026-10-20'
+  DE:
+    status: available
+    basis: provider-terms
+    evidence: [ev-terms]
+    checked_on: '2026-10-20'
+  ES:
+    status: unknown
+    basis: provider-terms
+    checked_on: '2026-10-20'
+  GB:
+    status: available
+    basis: provider-country-list
+    evidence: [ev-countries]
+    checked_on: '2026-10-20'
+  US:
+    status: excluded
+    basis: provider-country-list
+    evidence: [ev-countries]
+    checked_on: '2026-10-20'
+    store_disagrees: true
+entities:
+  contracting:
+    - jurisdictions: [all]
+      name: Exchange Full Global Ltd
+      country: MT
+      lei: 5299000FIXTURE000189
+      register: { source: src-example-register, entry: MT-CASP-0042 }
+      evidence: [ev-terms]
+    - jurisdictions: [DE, AT]
+      name: Exchange Full Europe GmbH
+      country: DE
+      register: { source: src-example-register, entry: DE-CASP-0007 }
+      evidence: [ev-terms]
+    - jurisdictions: [all]
+      role: fiat-funds
+      name: Example Payments SAS
+      country: FR
+      evidence: [ev-terms]
+  infrastructure_provider:
+    product: exchanges/exchange-partial
+    evidence: [ev-white-label]
+  custodian:
+    entity: { name: Example Custody GmbH, country: DE }
+    evidence: [ev-terms]

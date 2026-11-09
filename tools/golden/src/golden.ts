@@ -250,10 +250,17 @@ export function serialise(document: unknown): string {
   return `${JSON.stringify(document, null, 2)}\n`;
 }
 
+/**
+ * Fixtures with a method that are not scoring fixtures: `research-data` (RD-M1 of the platform)
+ * pins the research data blocks, not the scoring, and spans two categories. It has no golden file.
+ */
+const NOT_SCORING_FIXTURES = new Set(['research-data']);
+
 /** The scoring fixtures: directories of fixtures/ with a method (fixtures/committee has none). */
 export function fixtureNames(): string[] {
   return readdirSync(FIXTURES_DIR, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && existsSync(join(FIXTURES_DIR, entry.name, 'method')))
+    .filter((entry) => !NOT_SCORING_FIXTURES.has(entry.name))
     .map((entry) => entry.name)
     .sort();
 }

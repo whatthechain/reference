@@ -19,6 +19,12 @@ import {
   evidenceItemSchema,
   productSchema,
 } from './product.ts';
+import {
+  eventsFileSchema,
+  measurementFileSchema,
+  measurementProtocolSchema,
+  trafficFileSchema,
+} from './research.ts';
 import { methodTranslationsSchema } from './translations.ts';
 import { wordingListSchema } from './wording.ts';
 
@@ -34,6 +40,7 @@ export * from './library.ts';
 export * from './links.ts';
 export * from './method.ts';
 export * from './product.ts';
+export * from './research.ts';
 export * from './semver.ts';
 export * from './translations.ts';
 export * from './wording.ts';
@@ -70,3 +77,11 @@ export const parseCommitteeFrontMatter = (input: unknown, source?: string) =>
   parseWith(committeeFrontMatterSchema, input, source);
 export const parseCommitteeDocument = (input: unknown, source?: string) =>
   parseWith(committeeDocumentSchema, input, source);
+export const parseEvents = (input: unknown, source?: string) =>
+  parseWith(eventsFileSchema, input, source);
+export const parseMeasurementProtocol = (input: unknown, source?: string) =>
+  parseWith(measurementProtocolSchema, input, source);
+export const parseMeasurement = (input: unknown, source?: string) =>
+  parseWith(measurementFileSchema, input, source);
+export const parseTraffic = (input: unknown, source?: string) =>
+  parseWith(trafficFileSchema, input, source);

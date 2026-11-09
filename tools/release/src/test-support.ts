@@ -47,6 +47,13 @@ export function publicationTree(
   return root;
 }
 
+/** A copy of fixtures/research-data (RD-M1: every research data block), with its own sources. */
+export function researchTree(): string {
+  const root = tempDir('tree-rd-');
+  cpSync(join(REPO_ROOT, 'fixtures', 'research-data'), root, { recursive: true });
+  return root;
+}
+
 export function put(root: string, path: string, text: string): void {
   mkdirSync(dirname(join(root, path)), { recursive: true });
   writeFileSync(join(root, path), text);

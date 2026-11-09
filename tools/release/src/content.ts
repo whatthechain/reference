@@ -8,8 +8,12 @@ import { parse } from 'yaml';
 import { compareProductIds, type ProductInput } from '@whatthechain/scoring';
 import {
   CHANGES_FILE,
+  basisIssues,
   catalogueOf,
+  deskOnlyIssues,
   DISPUTE_DECISION_FILE,
+  entityProductRefs,
+  fileEvidence,
   MINUTES_FILE,
   compareSemver,
   formatPath,
@@ -19,12 +23,17 @@ import {
   parseCommitteeDocument,
   parseCommitteeFrontMatter,
   parseEvidence,
+  parseEvents,
   parseConflictEntry,
+  parseMeasurement,
+  parseMeasurementProtocol,
+  parseTraffic,
   parseMethodTranslations,
   parseMethodVersion,
   parseProduct,
   parseSource,
   parseWordingList,
+  productFactEvidence,
   SchemaError,
   toProductInput,
   type Assessment,
@@ -32,11 +41,15 @@ import {
   type ChangeEntry,
   type CommitteeDocument,
   type EvidenceFile,
+  type EventsFile,
   type ConflictEntry,
+  type MeasurementFile,
+  type MeasurementProtocol,
   type MethodTranslations,
   type MethodVersion,
   type Product,
   type Source,
+  type TrafficFile,
   type WordingList,
   wordingListFile,
 } from '@whatthechain/scoring/schemas';
@@ -63,6 +76,7 @@ export const CONTENT_DIRS = [
   'categories',
   'changes',
   'committee',
+  'measurements',
   'method',
   'products',
   'registers',
@@ -95,6 +109,10 @@ export interface ProductEntry {
   /** Missing while the product is not assessed yet: it is then neither scored nor bundled. */
   readonly assessment: Loaded<Assessment> | undefined;
   readonly evidence: Loaded<EvidenceFile> | undefined;
+  /** Dated events (events.yaml), optional. */
+  readonly events: Loaded<EventsFile> | undefined;
+  /** The traffic test summary (tests/traffic.yaml), optional. */
+  readonly traffic: Loaded<TrafficFile> | undefined;
 }
 
 export interface Content {
@@ -117,6 +135,10 @@ export interface Content {
   readonly committee: readonly Loaded<CommitteeDocument>[];
   /** The criterion translations (translations/<language>.yaml), by language. */
   readonly translations: ReadonlyMap<string, Loaded<MethodTranslations>>;
+  /** Measurement protocols (measurements/<protocol>/protocol.yaml), by id. */
+  readonly measurementProtocols: ReadonlyMap<string, Loaded<MeasurementProtocol>>;
+  /** Measurement series (measurements/<protocol>/<category>/<name>.yaml), in path order. */
+  readonly measurements: readonly Loaded<MeasurementFile>[];
 }
 
 const isDir = (path: string) => existsSync(path) && statSync(path).isDirectory();
@@ -203,8 +225,15 @@ class Collector {
     }
   }
 
-  /** Reads and parses a YAML file; null (with issues recorded) when it is not valid. */
-  read<T>(file: string, parser: (input: unknown, source?: string) => T): T | null {
+  /**
+   * Reads and parses a YAML file; null (with issues recorded) when it is not valid. With
+   * `research`, desk-only fields and natural persons are refused by name before the schema runs.
+   */
+  read<T>(
+    file: string,
+    parser: (input: unknown, source?: string) => T,
+    research = false,
+  ): T | null {
     let data: unknown;
     try {
       data = parse(readFileSync(join(this.root, file), 'utf8'));
@@ -212,6 +241,11 @@ class Collector {
       const message = error instanceof Error ? error.message.split('\n')[0] : String(error);
       this.add(file, '(file)', `invalid YAML: ${message ?? ''}`);
       return null;
+    }
+    if (research) {
+      const leaked = deskOnlyIssues(data);
+      for (const issue of leaked) this.add(file, issue.path, issue.message);
+      if (leaked.length > 0) return null;
     }
     try {
       return parser(data, file);
@@ -332,7 +366,8 @@ function load(root: string, out: Collector) {
   }
 
   const products = new Map<string, ProductEntry>();
-  const productFile = /^products\/([^/]+)\/([^/]+)\/(product|assessment|evidence)\.yaml$/;
+  const productFile =
+    /^products\/([^/]+)\/([^/]+)\/(?:product|assessment|evidence|events|tests\/traffic)\.yaml$/;
   const dirs = new Set<string>();
   for (const file of files.filter((f) => f.startsWith('products/'))) {
     const match = productFile.exec(file);
@@ -348,14 +383,20 @@ function load(root: string, out: Collector) {
       out.add(productPath, '(file)', 'missing: every product directory needs a product.yaml');
       continue;
     }
-    const product = out.read(productPath, parseProduct);
+    const product = out.read(productPath, parseProduct, true);
     const assessmentPath = `${dir}/assessment.yaml`;
     const evidencePath = `${dir}/evidence.yaml`;
+    const eventsPath = `${dir}/events.yaml`;
+    const trafficPath = `${dir}/tests/traffic.yaml`;
     const assessment = files.includes(assessmentPath)
-      ? out.read(assessmentPath, parseAssessment)
+      ? out.read(assessmentPath, parseAssessment, true)
       : undefined;
     const evidence = files.includes(evidencePath)
       ? out.read(evidencePath, parseEvidence)
+      : undefined;
+    const events = files.includes(eventsPath) ? out.read(eventsPath, parseEvents, true) : undefined;
+    const traffic = files.includes(trafficPath)
+      ? out.read(trafficPath, parseTraffic, true)
       : undefined;
     if (product === null) continue;
     if (product.id !== id) {
@@ -368,7 +409,44 @@ function load(root: string, out: Collector) {
       product: { file: productPath, data: product },
       assessment: assessment ? { file: assessmentPath, data: assessment } : undefined,
       evidence: evidence ? { file: evidencePath, data: evidence } : undefined,
+      events: events ? { file: eventsPath, data: events } : undefined,
+      traffic: traffic ? { file: trafficPath, data: traffic } : undefined,
     });
+  }
+
+  // Measurements (RD-M1): measurements/<protocol>/protocol.yaml and one series file per product,
+  // measurements/<protocol>/<category>/<name>.yaml.
+  const measurementProtocols = new Map<string, Loaded<MeasurementProtocol>>();
+  const measurements: Loaded<MeasurementFile>[] = [];
+  const protocolFile = /^measurements\/([^/]+)\/protocol\.yaml$/;
+  const seriesFile = /^measurements\/([^/]+)\/([^/]+)\/([^/]+)\.yaml$/;
+  for (const file of files.filter((f) => f.startsWith('measurements/'))) {
+    const protocol = protocolFile.exec(file);
+    const series = seriesFile.exec(file);
+    if (protocol) {
+      expect(file);
+      const data = out.read(file, parseMeasurementProtocol, true);
+      if (data === null) continue;
+      if (data.id !== protocol[1]) {
+        out.add(file, 'id', `must match the directory (${protocol[1] ?? ''})`);
+        continue;
+      }
+      measurementProtocols.set(data.id, { file, data });
+    } else if (series) {
+      expect(file);
+      const data = out.read(file, parseMeasurement, true);
+      if (data === null) continue;
+      const productId = `${series[2] ?? ''}/${series[3] ?? ''}`;
+      if (data.protocol !== series[1]) {
+        out.add(file, 'protocol', `must match the directory (${series[1] ?? ''})`);
+        continue;
+      }
+      if (data.product_id !== productId) {
+        out.add(file, 'product_id', `must match the path (${productId})`);
+        continue;
+      }
+      measurements.push({ file, data });
+    }
   }
 
   const moved = (file: string) => MOVED_DIRS.some((dir) => file.startsWith(`${dir}/`));
@@ -395,6 +473,8 @@ function load(root: string, out: Collector) {
     wording,
     committee,
     translations,
+    measurementProtocols,
+    measurements,
   } satisfies Content;
 }
 
@@ -469,7 +549,56 @@ function checkReferences(content: Content, out: Collector): void {
         ),
       );
     }
+    const unknownEvidence = (
+      file: string,
+      refs: { id: string; path: readonly PropertyKey[] }[],
+    ) => {
+      for (const ref of refs) {
+        if (!evidenceIds.has(ref.id)) {
+          out.add(
+            file,
+            formatPath(ref.path),
+            `unknown evidence id ${JSON.stringify(ref.id)} (not in ${entry.dir}/evidence.yaml)`,
+          );
+        }
+      }
+    };
+    unknownEvidence(product.file, productFactEvidence(product.data));
+    for (const ref of entityProductRefs(product.data.entities)) {
+      const target = products.get(ref.product);
+      if (target === undefined && content.files.includes(`products/${ref.product}/product.yaml`)) {
+        continue; // its own product.yaml failed and is reported there
+      }
+      if (target === undefined) {
+        out.add(
+          product.file,
+          formatPath(ref.path),
+          `unknown product ${JSON.stringify(ref.product)}`,
+        );
+      } else if (target.assessment === undefined) {
+        out.add(
+          product.file,
+          formatPath(ref.path),
+          `product ${JSON.stringify(ref.product)} is not assessed, so no release carries it`,
+        );
+      }
+    }
+    for (const file of [entry.events, entry.traffic]) {
+      if (file === undefined) continue;
+      if (file.data.product_id !== entry.id)
+        out.add(file.file, 'product_id', `must be ${entry.id}`);
+      unknownEvidence(file.file, fileEvidence(file.data));
+    }
     if (assessment === undefined) continue;
+    if (active !== null && Object.hasOwn(active.data.catalogues, category)) {
+      for (const criterion of catalogueOf(active.data, category).criteria) {
+        if (!Object.hasOwn(assessment.data.criteria, criterion.id)) continue;
+        const value = assessment.data.criteria[criterion.id] ?? {};
+        for (const issue of basisIssues(criterion, value, ['criteria', criterion.id])) {
+          out.add(assessment.file, formatPath(issue.path), issue.message);
+        }
+      }
+    }
     for (const [criterion, value] of Object.entries(assessment.data.criteria)) {
       (value.evidence ?? []).forEach((id, i) => {
         if (!evidenceIds.has(id)) {
@@ -494,6 +623,24 @@ function checkReferences(content: Content, out: Collector): void {
             : issue.message;
         out.add(assessment.file, issue.path, message);
       }
+    }
+  }
+
+  for (const { file, data } of content.measurements) {
+    const protocol = content.measurementProtocols.get(data.protocol);
+    if (protocol === undefined) {
+      out.add(file, 'protocol', `no measurements/${data.protocol}/protocol.yaml`);
+    } else if (protocol.data.version !== data.protocol_version) {
+      out.add(
+        file,
+        'protocol_version',
+        `must be the protocol's version (${protocol.data.version})`,
+      );
+    }
+    // A product whose own product.yaml failed is reported there, not again here.
+    const productFile = `products/${data.product_id}/product.yaml`;
+    if (!products.has(data.product_id) && !content.files.includes(productFile)) {
+      out.add(file, 'product_id', `unknown product ${JSON.stringify(data.product_id)}`);
     }
   }
 

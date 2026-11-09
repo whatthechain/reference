@@ -78,6 +78,280 @@
       "additionalProperties": false,
       "title": "Product links",
       "description": "Neutral vendor links of a product."
+    },
+    "access": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "excluded",
+              "unknown"
+            ]
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "provider-terms",
+              "provider-help",
+              "provider-country-list"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "uniqueItems": true
+          },
+          "checked_on": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "store_disagrees": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "status",
+          "basis",
+          "checked_on"
+        ],
+        "additionalProperties": false,
+        "description": "Whether the provider serves residents of one jurisdiction, by its own pages."
+      }
+    },
+    "entities": {
+      "type": "object",
+      "properties": {
+        "contracting": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "jurisdictions": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "all"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}$"
+                    }
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "role": {
+                "default": "terms",
+                "type": "string",
+                "enum": [
+                  "terms",
+                  "fiat-funds",
+                  "app-publisher"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "country": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
+              "lei": {
+                "type": "string",
+                "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+              },
+              "register": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                  },
+                  "entry": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "source",
+                  "entry"
+                ],
+                "additionalProperties": false
+              },
+              "evidence": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "jurisdictions",
+              "name",
+              "country",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "infrastructure_provider": {
+          "type": "object",
+          "properties": {
+            "product": {
+              "type": "string",
+              "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
+            },
+            "entity": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "country": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "lei": {
+                  "type": "string",
+                  "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+                },
+                "register": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                    },
+                    "entry": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "entry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            "evidence": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "custodian": {
+          "type": "object",
+          "properties": {
+            "product": {
+              "type": "string",
+              "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
+            },
+            "entity": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "country": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "lei": {
+                  "type": "string",
+                  "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+                },
+                "register": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                    },
+                    "entry": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "entry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            "evidence": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contracting"
+      ],
+      "additionalProperties": false,
+      "description": "Who a customer contracts with, per jurisdiction, and who runs or holds it."
     }
   },
   "required": [

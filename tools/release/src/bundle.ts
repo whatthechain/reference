@@ -14,7 +14,9 @@ import {
   type Bundle,
   type BundleLibrary,
   type BundleMethodTranslation,
+  type EventsFile,
   type MethodTranslations,
+  type TrafficFile,
 } from '@whatthechain/scoring/schemas';
 import { compareText, loadValidTree, type Content, type Loaded } from './content.ts';
 import { commitOf, git, isRepositoryRoot } from './git.ts';
@@ -160,6 +162,37 @@ function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibr
       .map((entry) => entry.data)
       .sort((a, b) => compareText(a.path, b.path)),
     ...(translations.length > 0 ? { method_translations: translations } : {}),
+    ...researchData(content, products),
+  };
+}
+
+/**
+ * The research data of the scored products (RD-M1): events, measurement protocols and series,
+ * traffic summaries. Each key only when it has entries, so a tree without them bundles
+ * byte-identically to before. Protocols only when a bundled series uses them.
+ */
+function researchData(
+  content: Content,
+  products: readonly {
+    readonly id: string;
+    readonly events: Loaded<EventsFile> | undefined;
+    readonly traffic: Loaded<TrafficFile> | undefined;
+  }[],
+): Partial<BundleLibrary> {
+  const scored = new Set(products.map((entry) => entry.id));
+  const events = products.flatMap((entry) => (entry.events ? [entry.events.data] : []));
+  const traffic = products.flatMap((entry) => (entry.traffic ? [entry.traffic.data] : []));
+  const measurements = content.measurements
+    .map((entry) => entry.data)
+    .filter((file) => scored.has(file.product_id))
+    .sort((a, b) => compareText(a.protocol, b.protocol) || compareText(a.product_id, b.product_id));
+  const used = new Set(measurements.map((file) => file.protocol));
+  const protocols = sortedById(content.measurementProtocols).filter((entry) => used.has(entry.id));
+  return {
+    ...(events.length > 0 ? { events } : {}),
+    ...(protocols.length > 0 ? { measurement_protocols: protocols } : {}),
+    ...(measurements.length > 0 ? { measurements } : {}),
+    ...(traffic.length > 0 ? { traffic } : {}),
   };
 }
 

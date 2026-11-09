@@ -1,0 +1,44 @@
+# Fixture traffic test summary (RD-M1). Test data only: never part of a release.
+product_id: hardware-wallets/wallet-traffic
+app: { platform: desktop, version: 2.3.1 }
+captured_on: '2026-10-12'
+phases:
+  - id: idle-analytics-off
+    name: Idle, analytics off
+    analytics: off
+    evidence: [ev-traffic-off]
+    hosts: []
+  - id: sync-analytics-off
+    name: First sync, analytics off
+    analytics: off
+    evidence: [ev-traffic-off]
+    hosts:
+      - host: api.wallet-traffic.example
+        kind: maker
+        requests: 42
+        bytes: 18230
+        receives: [xpub]
+      - host: explorer.example
+        kind: address_recipient
+        requests: 12
+        bytes: 5400
+        receives: [address]
+  - id: sync-analytics-on
+    name: First sync, analytics on
+    analytics: on
+    evidence: [ev-traffic-on]
+    hosts:
+      - host: api.wallet-traffic.example
+        kind: maker
+        requests: 44
+        bytes: 18900
+        receives: [xpub]
+      - host: collect.analytics.example
+        kind: vendor
+        vendor: Example Analytics
+        requests: 310
+        bytes: 260000
+      - host: cdn.example
+        kind: other
+        requests: 4
+        bytes: 91000
