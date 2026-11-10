@@ -17,7 +17,12 @@ import {
   uniqueList,
 } from './ids.ts';
 import { productLinksSchema } from './links.ts';
-import { RATED_FOR_PREAMBLE, reasonsSchema } from './reasons.ts';
+import {
+  RATED_FOR_PREAMBLE,
+  RATED_OFFER_MAX,
+  RATED_OFFER_PREAMBLE,
+  reasonsSchema,
+} from './reasons.ts';
 import { accessSchema, availableJurisdictions, basisSchema, entitiesSchema } from './research.ts';
 
 /** products/<category>/<name>/product.yaml */
@@ -203,6 +208,13 @@ export const assessmentSchema = z
      * codes. Absent for categories not rated per market (hardware wallets).
      */
     rated_for: jurisdictionSchema.optional(),
+    /**
+     * The offer the assessment rates where a product has several (an on-ramp's checkout and payment
+     * method, a broker's crypto product), and why that one. Absent where there is no choice.
+     */
+    rated_offer: textSchema
+      .max(RATED_OFFER_MAX, { error: `must be at most ${String(RATED_OFFER_MAX)} characters` })
+      .optional(),
     criteria: z
       .record(criterionIdSchema, assessmentCriterionSchema)
       .refine((criteria) => Object.keys(criteria).length > 0, {
@@ -210,8 +222,14 @@ export const assessmentSchema = z
       }),
   })
   .superRefine((assessment, ctx) => {
-    // rated_for replaces the "Rated for <J> (rule 5)." preamble.
-    if (assessment.rated_for === undefined) return;
+    // rated_for and rated_offer replace the "Rated for <J> (rule 5)." and "Rated offer: …" preambles.
+    const preambles: { readonly field: string; readonly text: RegExp }[] = [
+      ...(assessment.rated_for === undefined ? [] : [{ field: 'rated_for', text: RATED_FOR_PREAMBLE }]),
+      ...(assessment.rated_offer === undefined
+        ? []
+        : [{ field: 'rated_offer', text: RATED_OFFER_PREAMBLE }]),
+    ];
+    if (preambles.length === 0) return;
     for (const [criterion, entry] of Object.entries(assessment.criteria)) {
       const texts: [string | undefined, PropertyKey[]][] = [
         [entry.rationale, ['criteria', criterion, 'rationale']],
@@ -223,12 +241,15 @@ export const assessmentSchema = z
         ),
       ];
       for (const [text, path] of texts) {
-        if (text !== undefined && RATED_FOR_PREAMBLE.test(text)) {
-          ctx.addIssue({
-            code: 'custom',
-            message: 'must not start with "Rated for": rated_for says it',
-            path,
-          });
+        for (const preamble of preambles) {
+          if (text !== undefined && preamble.text.test(text)) {
+            const words = preamble.field === 'rated_for' ? 'Rated for' : 'Rated offer';
+            ctx.addIssue({
+              code: 'custom',
+              message: `must not start with "${words}": ${preamble.field} says it`,
+              path,
+            });
+          }
         }
       }
     }

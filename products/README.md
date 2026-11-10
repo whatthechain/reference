@@ -4,13 +4,13 @@ Rated products, one directory per product: `products/<category>/<name>/`. The ca
 in `categories/` and in the active method version; the product id is `<category>/<name>` in
 kebab-case and is never renamed.
 
-| File                 | Holds                                                                                                                                                                                                      |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `product.yaml`       | `id`, `category`, `name`, `retired` (default `false`), `availability` (ISO 3166-1 alpha-2 jurisdictions) and optional `links` (see below)                                                                  |
-| `evidence.yaml`      | `product_id` and `items`: numbered facts (`ev-001`, …) with their `sources` (ids from `sources/`), `retrieved_on` date and optional `url`                                                                  |
-| `assessment.yaml`    | `product_id`, `method_version`, optional `rated_for` and one entry per criterion: `score` (0–100), `confidence`, `reasons` or a `rationale` (see below), `evidence` ids, optional `sub_scores` and `basis` |
-| `events.yaml`        | Optional: `product_id`, optional per-kind `coverage` and dated `events`, each with evidence ids (see below)                                                                                                |
-| `tests/traffic.yaml` | Optional: `product_id`, the app, the capture date and per test phase the hosts contacted, by kind (see below)                                                                                              |
+| File                 | Holds                                                                                                                                                                                                                         |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `product.yaml`       | `id`, `category`, `name`, `retired` (default `false`), `availability` (ISO 3166-1 alpha-2 jurisdictions) and optional `links` (see below)                                                                                     |
+| `evidence.yaml`      | `product_id` and `items`: numbered facts (`ev-001`, …) with their `sources` (ids from `sources/`), `retrieved_on` date and optional `url`                                                                                     |
+| `assessment.yaml`    | `product_id`, `method_version`, optional `rated_for` and `rated_offer`, and one entry per criterion: `score` (0–100), `confidence`, `reasons` or a `rationale` (see below), `evidence` ids, optional `sub_scores` and `basis` |
+| `events.yaml`        | Optional: `product_id`, optional per-kind `coverage` and dated `events`, each with evidence ids (see below)                                                                                                                   |
+| `tests/traffic.yaml` | Optional: `product_id`, the app, the capture date and per test phase the hosts contacted, by kind (see below)                                                                                                                 |
 
 A criterion that has not been assessed has `score: null` and `confidence: null`: it is shown as "not
 rated", never as 0. The history of a product is the Git history of its directory; every changed
@@ -35,6 +35,9 @@ whole. Neither names an assessor ("B applied 25"): they state the reconciled dec
 `rated_for` is the jurisdiction the assessment is rated for (rule 5), one of the product's
 `availability` codes; it is absent for categories not rated per market (hardware wallets), and
 when it is set no text starts with the "Rated for …" preamble it replaces.
+`rated_offer` names the offer the assessment rates where a product has several (an on-ramp's
+checkout and payment method, a broker's crypto product) and why that one, in at most 400
+characters; when it is set no text starts with the "Rated offer: …" preamble it replaces.
 
 ## Vendor links
 

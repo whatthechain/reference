@@ -21,6 +21,10 @@ export const ASSESSOR_REFERENCE =
 /** The preamble `rated_for` replaces ("Rated for DE (rule 5)."). */
 export const RATED_FOR_PREAMBLE = /^\s*Rated for\b/;
 
+/** The preamble `rated_offer` replaces ("Rated offer: own checkout …"). */
+export const RATED_OFFER_PREAMBLE = /^\s*Rated offer\b/;
+export const RATED_OFFER_MAX = 400;
+
 const assessorFree = () =>
   textSchema.refine((text) => !ASSESSOR_REFERENCE.test(text), {
     error: 'must not refer to an assessor (it states the reconciled decision)',

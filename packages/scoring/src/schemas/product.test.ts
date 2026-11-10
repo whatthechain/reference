@@ -280,3 +280,29 @@ describe('reasons and rated_for in the assessment schema', () => {
     expect(one(rated({ rationale: 'Rated for DE (rule 5). Documented.' }))).toEqual([]);
   });
 });
+
+describe('rated_offer in the assessment schema', () => {
+  const one = (extra: Record<string, unknown>, rationale = 'Documented.') =>
+    validate(assessmentSchema, {
+      ...assessment({ cost: rated({ rationale }) }),
+      ...extra,
+    }).map((issue) => [issue.path, issue.message]);
+
+  it('takes the offer as text up to 400 characters', () => {
+    expect(one({ rated_offer: 'Own checkout; card, as no bank method is listed (rule 15).' })).toEqual([]);
+    expect(one({ rated_offer: 'x'.repeat(401) })).toEqual([
+      ['rated_offer', 'must be at most 400 characters'],
+    ]);
+    expect(one({ rated_offer: ' ' })).toEqual([['rated_offer', 'must not be empty']]);
+  });
+
+  it('refuses the "Rated offer" preamble it replaces, and keeps it without the field', () => {
+    expect(one({ rated_offer: 'Own checkout.' }, 'Rated offer: own checkout. Fees.')).toEqual([
+      ['criteria.cost.rationale', 'must not start with "Rated offer": rated_offer says it'],
+    ]);
+    expect(
+      one({ rated_for: 'DE', rated_offer: 'Own checkout.' }, 'Rated for DE (rule 5). Fees.'),
+    ).toEqual([['criteria.cost.rationale', 'must not start with "Rated for": rated_for says it']]);
+    expect(one({}, 'Rated offer: own checkout. Fees.')).toEqual([]);
+  });
+});

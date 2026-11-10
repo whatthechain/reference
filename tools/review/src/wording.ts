@@ -67,6 +67,7 @@ export const FIELD_RULES: readonly FieldRule[] = [
   {
     file: /^products\/[^/]+\/[^/]+\/assessment\.yaml$/,
     fields: [
+      p('rated_offer'),
       p('criteria.*.rationale'),
       p('criteria.*.reasons.*.reason'),
       p('criteria.*.reasons.*.not_higher'),
