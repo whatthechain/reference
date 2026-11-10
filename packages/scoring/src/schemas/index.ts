@@ -40,6 +40,7 @@ export * from './library.ts';
 export * from './links.ts';
 export * from './method.ts';
 export * from './product.ts';
+export * from './reasons.ts';
 export * from './research.ts';
 export * from './semver.ts';
 export * from './translations.ts';

@@ -1094,6 +1094,10 @@
                 "type": "string",
                 "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
               },
+              "rated_for": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
               "criteria": {
                 "type": "object",
                 "propertyNames": {
@@ -1197,6 +1201,40 @@
                             "additionalProperties": false
                           }
                         },
+                        "reasons": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                          },
+                          "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                              "reason": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 900
+                              },
+                              "not_higher": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 600
+                              },
+                              "evidence": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                },
+                                "uniqueItems": true
+                              }
+                            },
+                            "required": [
+                              "reason"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
                         "partial": {
                           "type": "boolean",
                           "const": true
@@ -1204,8 +1242,7 @@
                       },
                       "required": [
                         "confidence",
-                        "score",
-                        "rationale"
+                        "score"
                       ],
                       "additionalProperties": false
                     },
@@ -1298,6 +1335,40 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "reasons": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                          },
+                          "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                              "reason": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 900
+                              },
+                              "not_higher": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 600
+                              },
+                              "evidence": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                },
+                                "uniqueItems": true
+                              }
+                            },
+                            "required": [
+                              "reason"
+                            ],
+                            "additionalProperties": false
+                          }
                         }
                       },
                       "required": [
@@ -1317,7 +1388,7 @@
             ],
             "additionalProperties": false,
             "title": "Assessment",
-            "description": "Criterion scores (integers 0..100 or null) with confidence, rationale and evidence ids."
+            "description": "Criterion scores (integers 0..100 or null) with confidence, reasons or a rationale, and evidence ids."
           }
         },
         "evidence": {

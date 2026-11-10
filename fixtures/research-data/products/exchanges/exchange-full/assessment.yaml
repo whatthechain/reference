@@ -1,12 +1,13 @@
-# Fixture assessment (RD-M1): the scores of Exchange Closed, with the basis of every fact.
-# Test data only: never part of a release.
+# Fixture assessment (RD-M1): the scores of Exchange Closed, with the basis of every fact and the
+# reasons per sub-criterion for security, control and cost. Test data only: never part of a release.
 product_id: exchanges/exchange-full
 method_version: 1.5.0+fixture
+rated_for: DE
 criteria:
   security:
     score: 75
     confidence: medium
-    rationale: Fictional placeholder value.
+    evidence: [ev-terms, ev-incident-2024, ev-data-2025]
     sub_scores:
       { custody-model: 75, proof-of-reserves: 75, incidents: 75, protection-mechanisms: 75 }
     basis:
@@ -16,18 +17,42 @@ criteria:
       incidents: { status: found, independent_sources: 1, checked_on: '2026-10-20' }
       protection-mechanisms:
         { status: needs_test, independent_sources: 0, checked_on: '2026-10-20' }
+    reasons:
+      custody-model:
+        reason: Fictional. The terms keep customer assets apart from the provider's own.
+        not_higher: Fictional. No cold-storage share is published as a number.
+        evidence: [ev-terms]
+      proof-of-reserves:
+        reason: Fictional. A proof including liabilities, attested within six months.
+        not_higher: Fictional. Published twice a year, not quarterly.
+      incidents:
+        reason: Fictional. The March 2024 hot-wallet theft was made good within a week.
+        not_higher: Fictional. No status page history was read.
+        evidence: [ev-incident-2024, ev-data-2025]
+      protection-mechanisms:
+        reason: Fictional. An authenticator is required by default for withdrawals.
+        not_higher: Fictional. No passkey or security key is offered.
   control:
     score: 80
     confidence: high
-    rationale: Fictional placeholder value.
     basis:
       control: { status: found, independent_sources: 0, checked_on: '2026-10-20' }
+    reasons:
+      control:
+        reason: Fictional. Withdrawals to any address, no lock-up.
+        not_higher: Fictional. Accounts can be frozen without notice under the terms.
   cost:
     applicable: false
     score: null
     confidence: null
-    rationale: Fictional. Closed to new retail customers, so there is no default buy flow (rule 8).
     sub_scores: { trading-fees: na, deposit-withdrawal-fees: na, spread: na }
+    reasons:
+      trading-fees:
+        reason: Fictional. Closed to new retail customers, so there is no default buy flow (rule 8).
+      deposit-withdrawal-fees:
+        reason: Fictional. Closed to new retail customers (rule 8).
+      spread:
+        reason: Fictional. Closed to new retail customers (rule 8).
     basis:
       trading-fees: { status: not_applicable, independent_sources: 0, checked_on: '2026-10-20' }
       deposit-withdrawal-fees:

@@ -72,7 +72,8 @@ strings, assistant output, licence and embed texts have no context, so every rul
 the reference content: the criterion, sub-criterion and anchor names and descriptions of
 `method/versions/*.yaml`, the criterion translations (`translations/de.yaml`, `translations/es.yaml`,
 each under its own language's list), `method/**/*.md`, the `name` and `description` of
-`categories/*.yaml`, `criteria.*.rationale` of `products/*/*/assessment.yaml`,
+`categories/*.yaml`, `criteria.*.rationale` and `criteria.*.reasons.*.{reason,not_higher}` of
+`products/*/*/assessment.yaml`,
 `items.*.statement` of `products/*/*/evidence.yaml`, `changes.*.reason` of `changes/*.yaml` and the
 whole of `committee/**/*.md`. Ids, source titles, URLs and `fixtures/` are not linted.
 

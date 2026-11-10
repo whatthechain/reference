@@ -95,14 +95,20 @@ interface Io {
 
 function validateCommand(argv: string[], io: Io): number {
   const { values } = args(argv, { root: { type: 'string' } });
-  const { content, issues } = checkTree(rootOf(values));
+  const { content, issues, warnings } = checkTree(rootOf(values));
+  for (const warning of warnings) io.err(`warning: ${formatIssue(warning)}`);
   for (const issue of issues) io.err(formatIssue(issue));
+  const warned = warnings.length > 0 ? `, ${String(warnings.length)} warning(s)` : '';
   if (issues.length > 0) {
-    io.err(`validate: ${String(issues.length)} issue(s) in ${String(content.files.length)} files`);
+    io.err(
+      `validate: ${String(issues.length)} issue(s)${warned} in ${String(content.files.length)} files`,
+    );
     return 1;
   }
   const version = content.active?.data.version ?? '-';
-  io.out(`validate: ${String(content.files.length)} files ok (active method version ${version})`);
+  io.out(
+    `validate: ${String(content.files.length)} files ok${warned} (active method version ${version})`,
+  );
   return 0;
 }
 

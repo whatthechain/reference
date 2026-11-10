@@ -65,6 +65,17 @@ describe('wording', () => {
     );
   });
 
+  it('lints the reasons of a criterion, reason and not_higher', () => {
+    const r = repo();
+    r.set(ASSESSMENT, ['criteria', 'privacy', 'reasons'], {
+      privacy: { reason: 'We recommend it.', not_higher: 'The best choice otherwise.' },
+    });
+    expect(hits(r).map(([, field]) => field)).toEqual([
+      'criteria.privacy.reasons.privacy.reason',
+      'criteria.privacy.reasons.privacy.not_higher',
+    ]);
+  });
+
   it('lints every human-readable field kind and nothing else', () => {
     const r = repo();
     // The glossary, matrix and incidents moved to the editorial repository (ADR-162 of the

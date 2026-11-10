@@ -64,7 +64,14 @@ export const FIELD_RULES: readonly FieldRule[] = [
   },
   { file: /^method\/.+\.md$/, fields: [] },
   { file: /^categories\/[^/]+\.yaml$/, fields: [p('name'), p('description')] },
-  { file: /^products\/[^/]+\/[^/]+\/assessment\.yaml$/, fields: [p('criteria.*.rationale')] },
+  {
+    file: /^products\/[^/]+\/[^/]+\/assessment\.yaml$/,
+    fields: [
+      p('criteria.*.rationale'),
+      p('criteria.*.reasons.*.reason'),
+      p('criteria.*.reasons.*.not_higher'),
+    ],
+  },
   {
     file: /^products\/[^/]+\/[^/]+\/evidence\.yaml$/,
     fields: [p('items.*.statement')],

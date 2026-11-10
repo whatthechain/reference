@@ -150,6 +150,27 @@ def check_events(f, srcs, lic, at):  # the events amendment: coverage per kind a
     return errors
 
 
+def check_reasons(a, lib):  # criteria.*.reasons and rated_for, the error-level rules only (warnings stay in validate)
+    errors, pid = [], a["product_id"]
+    p = next((x for x in lib["products"] if x["id"] == pid), None)
+    if a.get("rated_for") is not None and (p is None or a["rated_for"] not in p["availability"]):
+        errors.append(f"{pid}.rated_for: {a['rated_for']} not in availability")
+    defs = {c["id"]: c for c in lib["method"]["catalogues"].get(p["category"] if p else "", {}).get("criteria", [])}
+    for cid, v in a["criteria"].items():
+        rs, d = v.get("reasons"), defs.get(cid)
+        if rs is None or d is None:
+            continue
+        sub, at = d.get("sub_criteria"), f"{pid}.criteria.{cid}.reasons"
+        keys, top = ([i["id"] for i in sub["items"]], sub["scale"]) if sub else ([cid], 100)
+        errors += [] if sorted(rs) == sorted(keys) else [f"{at}: keys {sorted(rs)} != {sorted(keys)}"]
+        for k, r in rs.items():
+            val = (v.get("sub_scores") or {}).get(k) if sub else v.get("score")
+            below = isinstance(val, int) and val < top
+            errors += [f"{at}.{k}.not_higher: only below {top} (is {val})"] if "not_higher" in r and not below else []
+            errors += [f"{at}.{k}.evidence: {e} not in the criterion's evidence" for e in r.get("evidence", []) if e not in v.get("evidence", [])]
+    return errors
+
+
 def check_research(lib, generated_at):  # RD-M1: research data beyond the ranking
     errors, ev = [], {f["product_id"]: {i["id"] for i in f["items"]} for f in lib["evidence"]}
     ids = {p["id"] for p in lib["products"]}
@@ -174,6 +195,7 @@ def check_research(lib, generated_at):  # RD-M1: research data beyond the rankin
                 errors += [f"{where}: product {x['product']} not in the release"] if x.get("product", at) not in ids else []
     for a in lib["assessments"]:
         errors += leaks({c: v.get("basis") for c, v in a["criteria"].items() if "basis" in v}, a["product_id"] + ".basis")
+        errors += check_reasons(a, lib)
     lic = {x["id"]: x["licence"] for x in lib["sources"]}
     srcs = {f["product_id"]: {i["id"]: i["sources"] for i in f["items"]} for f in lib["evidence"]}
     for f in lib.get("events", []):

@@ -9,6 +9,7 @@ import { compareProductIds, type ProductInput } from '@whatthechain/scoring';
 import {
   CHANGES_FILE,
   basisIssues,
+  reasonsIssues,
   catalogueOf,
   deskOnlyIssues,
   DISPUTE_DECISION_FILE,
@@ -181,6 +182,8 @@ const stem = (file: string) => file.slice(file.lastIndexOf('/') + 1).replace(/\.
 
 class Collector {
   readonly issues: Issue[] = [];
+  /** Reported by `validate` but never failing it (a rule the desk's backfill has not reached). */
+  readonly warnings: Issue[] = [];
   readonly root: string;
 
   constructor(root: string) {
@@ -189,6 +192,10 @@ class Collector {
 
   add(file: string, path: string, message: string): void {
     this.issues.push({ file, path, message });
+  }
+
+  warn(file: string, path: string, message: string): void {
+    this.warnings.push({ file, path, message });
   }
 
   /**
@@ -633,12 +640,27 @@ function checkReferences(content: Content, out: Collector): void {
       }
     }
     if (assessment === undefined) continue;
+    const ratedFor = assessment.data.rated_for;
+    if (ratedFor !== undefined && !product.data.availability.includes(ratedFor)) {
+      out.add(
+        assessment.file,
+        'rated_for',
+        product.data.availability.length === 0
+          ? `the product has no availability, so it cannot be rated for ${ratedFor}`
+          : `must be one of the product's availability codes (${product.data.availability.join(', ')})`,
+      );
+    }
     if (active !== null && Object.hasOwn(active.data.catalogues, category)) {
       for (const criterion of catalogueOf(active.data, category).criteria) {
         if (!Object.hasOwn(assessment.data.criteria, criterion.id)) continue;
-        const value = assessment.data.criteria[criterion.id] ?? {};
+        const value = assessment.data.criteria[criterion.id];
+        if (value === undefined) continue;
         for (const issue of basisIssues(criterion, value, ['criteria', criterion.id])) {
           out.add(assessment.file, formatPath(issue.path), issue.message);
+        }
+        for (const issue of reasonsIssues(criterion, value, ['criteria', criterion.id])) {
+          const report = issue.level === 'warning' ? out.warn : out.add;
+          report.call(out, assessment.file, formatPath(issue.path), issue.message);
         }
       }
     }
@@ -714,6 +736,7 @@ function checkReferences(content: Content, out: Collector): void {
 export interface Checked {
   readonly content: Content;
   readonly issues: readonly Issue[];
+  readonly warnings: readonly Issue[];
 }
 
 /** Loads and checks the tree under `root`. */
@@ -721,13 +744,13 @@ export function checkTree(root: string): Checked {
   const out = new Collector(root);
   const content = load(root, out);
   checkReferences(content, out);
-  const issues = [...out.issues].sort(
-    (a, b) =>
-      compareText(a.file, b.file) ||
-      compareText(a.path, b.path) ||
-      compareText(a.message, b.message),
-  );
-  return { content, issues };
+  const byPlace = (a: Issue, b: Issue) =>
+    compareText(a.file, b.file) || compareText(a.path, b.path) || compareText(a.message, b.message);
+  return {
+    content,
+    issues: [...out.issues].sort(byPlace),
+    warnings: [...out.warnings].sort(byPlace),
+  };
 }
 
 /** Loads the tree and throws when it has any issue (score and bundle only run on valid trees). */

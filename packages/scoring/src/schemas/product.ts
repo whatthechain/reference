@@ -17,6 +17,7 @@ import {
   uniqueList,
 } from './ids.ts';
 import { productLinksSchema } from './links.ts';
+import { RATED_FOR_PREAMBLE, reasonsSchema } from './reasons.ts';
 import { accessSchema, availableJurisdictions, basisSchema, entitiesSchema } from './research.ts';
 
 /** products/<category>/<name>/product.yaml */
@@ -110,8 +111,13 @@ const subScoresSchema = z.record(
 );
 const evidenceRefsSchema = uniqueList(evidenceIdSchema);
 
-/** A scored criterion: an integer score, a confidence label and the rationale behind it. */
-const ratedCriterionSchema = z.strictObject({
+/**
+ * A scored criterion: an integer score, a confidence label and the reasons behind it, per
+ * sub-criterion (`reasons`) or as one text (`rationale`). With `reasons`, the rationale is optional
+ * and holds only what applies to the criterion as a whole.
+ */
+const ratedCriterionSchema = z
+  .strictObject({
   confidence: confidenceSchema,
   score: z
     .int({
@@ -122,11 +128,13 @@ const ratedCriterionSchema = z.strictObject({
     })
     .min(0, { error: 'must be at least 0' })
     .max(100, { error: 'must be at most 100' }),
-  rationale: textSchema,
+  rationale: textSchema.optional(),
   evidence: evidenceRefsSchema.optional(),
   sub_scores: subScoresSchema.optional(),
   /** The basis of each sub-criterion fact (RD-M1); not a score input. */
   basis: basisSchema.optional(),
+  /** Why each sub-criterion sits at its step; checked against the method by `reasonsIssues`. */
+  reasons: reasonsSchema.optional(),
   /**
    * Scored on part of its sub-criteria (method 1.5.0, `partial_low_scores_count_up_to`): the rated
    * sub-criteria carry less than the minimum share, and every rated sub-score is at most the cap.
@@ -135,7 +143,16 @@ const ratedCriterionSchema = z.strictObject({
   partial: z
     .literal(true, { error: 'only true (leave it out when the criterion is fully scored)' })
     .optional(),
-});
+  })
+  .superRefine((entry, ctx) => {
+    if (entry.rationale === undefined && entry.reasons === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'required when the criterion has no reasons',
+        path: ['rationale'],
+      });
+    }
+  });
 
 /**
  * Not assessed: score and confidence are both `null` (shown as "not tested", never as 0). With
@@ -153,12 +170,17 @@ const unratedCriterionSchema = z
     evidence: evidenceRefsSchema.optional(),
     sub_scores: subScoresSchema.optional(),
     basis: basisSchema.optional(),
+    reasons: reasonsSchema.optional(),
   })
   .superRefine((entry, ctx) => {
-    if (entry.applicable === false && entry.rationale === undefined) {
+    if (
+      entry.applicable === false &&
+      entry.rationale === undefined &&
+      entry.reasons === undefined
+    ) {
       ctx.addIssue({
         code: 'custom',
-        message: 'required when the criterion is not applicable',
+        message: 'required when the criterion is not applicable and has no reasons',
         path: ['rationale'],
       });
     }
@@ -176,16 +198,45 @@ export const assessmentSchema = z
   .strictObject({
     product_id: productIdSchema,
     method_version: semverSchema,
+    /**
+     * The jurisdiction the assessment is rated for (rule 5); one of the product's availability
+     * codes. Absent for categories not rated per market (hardware wallets).
+     */
+    rated_for: jurisdictionSchema.optional(),
     criteria: z
       .record(criterionIdSchema, assessmentCriterionSchema)
       .refine((criteria) => Object.keys(criteria).length > 0, {
         error: 'must assess at least one criterion',
       }),
   })
+  .superRefine((assessment, ctx) => {
+    // rated_for replaces the "Rated for <J> (rule 5)." preamble.
+    if (assessment.rated_for === undefined) return;
+    for (const [criterion, entry] of Object.entries(assessment.criteria)) {
+      const texts: [string | undefined, PropertyKey[]][] = [
+        [entry.rationale, ['criteria', criterion, 'rationale']],
+        ...Object.entries(entry.reasons ?? {}).flatMap(
+          ([key, reason]): [string | undefined, PropertyKey[]][] => [
+            [reason.reason, ['criteria', criterion, 'reasons', key, 'reason']],
+            [reason.not_higher, ['criteria', criterion, 'reasons', key, 'not_higher']],
+          ],
+        ),
+      ];
+      for (const [text, path] of texts) {
+        if (text !== undefined && RATED_FOR_PREAMBLE.test(text)) {
+          ctx.addIssue({
+            code: 'custom',
+            message: 'must not start with "Rated for": rated_for says it',
+            path,
+          });
+        }
+      }
+    }
+  })
   .meta({
     title: 'Assessment',
     description:
-      'Criterion scores (integers 0..100 or null) with confidence, rationale and evidence ids.',
+      'Criterion scores (integers 0..100 or null) with confidence, reasons or a rationale, and evidence ids.',
   });
 
 export type Product = z.infer<typeof productSchema>;

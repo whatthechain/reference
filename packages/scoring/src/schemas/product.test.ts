@@ -213,3 +213,70 @@ describe('not applicable in the assessment schema (method 1.5.0)', () => {
     expect(() => at(cost)).toThrow(path);
   });
 });
+
+describe('reasons and rated_for in the assessment schema', () => {
+  const reasons = { audits: { reason: 'Fictional.', not_higher: 'No report.', evidence: ['ev-1'] } };
+  const one = (entry: unknown, extra: Record<string, unknown> = {}) =>
+    validate(assessmentSchema, { ...assessment({ security: entry }), ...extra });
+
+  it('makes the rationale optional once there are reasons', () => {
+    expect(one({ score: 80, confidence: 'medium', reasons })).toEqual([]);
+    expect(one({ score: 80, confidence: 'medium' })).toEqual([
+      { path: 'criteria.security.rationale', message: 'required when the criterion has no reasons' },
+    ]);
+    const closed = { applicable: false, score: null, confidence: null };
+    expect(one({ ...closed, reasons })).toEqual([]);
+    expect(one(closed)).toEqual([
+      {
+        path: 'criteria.security.rationale',
+        message: 'required when the criterion is not applicable and has no reasons',
+      },
+    ]);
+  });
+
+  it('refuses an empty or overlong reason, assessor references and unknown keys', () => {
+    const at = (reason: Record<string, unknown>) =>
+      one(rated({ reasons: { audits: reason } })).map((issue) => [issue.path, issue.message]);
+    expect(at({ reason: ' ' })).toEqual([
+      ['criteria.security.reasons.audits.reason', 'must not be empty'],
+    ]);
+    expect(at({ reason: 'x'.repeat(901) })).toEqual([
+      ['criteria.security.reasons.audits.reason', 'must be at most 900 characters'],
+    ]);
+    expect(at({ reason: 'x'.repeat(900), not_higher: 'y'.repeat(601) })).toEqual([
+      ['criteria.security.reasons.audits.not_higher', 'must be at most 600 characters'],
+    ]);
+    expect(at({ reason: 'Fictional.', not_higher: 'B applied 25.' })).toEqual([
+      [
+        'criteria.security.reasons.audits.not_higher',
+        'must not refer to an assessor (it states the reconciled decision)',
+      ],
+    ]);
+    expect(at({ reason: 'Fictional.', score: 25 })).toEqual([
+      ['criteria.security.reasons.audits', 'unknown key "score"'],
+    ]);
+    expect(one(rated({ reasons: { Audits: { reason: 'x' } } }))[0]?.path).toBe(
+      'criteria.security.reasons.Audits',
+    );
+  });
+
+  it('takes rated_for as a jurisdiction and refuses the preamble it replaces', () => {
+    expect(one(rated(), { rated_for: 'DE' })).toEqual([]);
+    expect(one(rated(), { rated_for: 'de' })[0]?.path).toBe('rated_for');
+    expect(
+      one(
+        rated({
+          rationale: 'Rated for DE (rule 5). Documented.',
+          reasons: { audits: { reason: 'Rated for DE.', not_higher: 'Rated for DE.' } },
+        }),
+        { rated_for: 'DE' },
+      ).map((issue) => issue.path),
+    ).toEqual([
+      'criteria.security.rationale',
+      'criteria.security.reasons.audits.reason',
+      'criteria.security.reasons.audits.not_higher',
+    ]);
+    // Without rated_for the preamble stays, as in every assessment before the switch.
+    expect(one(rated({ rationale: 'Rated for DE (rule 5). Documented.' }))).toEqual([]);
+  });
+});

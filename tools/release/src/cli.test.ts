@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { main, REPO_ROOT } from './cli.ts';
 import { formatSecretKey, generateKeyPair } from './minisign.ts';
-import { cleanTemps, FIXTURE, fixtureTree, put, tempDir } from './test-support.ts';
+import { cleanTemps, FIXTURE, fixtureTree, put, researchTree, tempDir } from './test-support.ts';
 
 afterAll(cleanTemps);
 
@@ -40,6 +40,22 @@ describe('cli', () => {
     expect(result.code).toBe(1);
     expect(result.err).toContain('categories/broken.yaml: description: ');
     expect(result.err).toContain('validate: 1 issue(s) in 19 files');
+  });
+
+  it('validate: lists warnings without failing', async () => {
+    const root = researchTree();
+    const file = join(root, 'products/exchanges/exchange-full/assessment.yaml');
+    const text = readFileSync(file, 'utf8');
+    writeFileSync(
+      file,
+      text.replace('        not_higher: Fictional. No passkey or security key is offered.\n', ''),
+    );
+    const result = await run(['validate', '--root', root]);
+    expect(result.code).toBe(0);
+    expect(result.err).toBe(
+      'warning: products/exchanges/exchange-full/assessment.yaml: criteria.security.reasons.protection-mechanisms.not_higher: missing: say what the next anchor needs (the sub-score is 75)',
+    );
+    expect(result.out).toMatch(/^validate: \d+ files ok, 1 warning\(s\) \(active method version /);
   });
 
   it('score: deterministic JSON to stdout or a file; refuses an invalid tree', async () => {

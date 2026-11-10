@@ -356,8 +356,103 @@ describe('research data: bundle', () => {
   });
 });
 
+describe('criterion reasons: release check', () => {
+  const ASSESSMENT = `${FULL}/assessment.yaml`;
+  const at = (path: string) => `${ASSESSMENT}: ${path}`;
+
+  it('accepts the fixture reasons without warnings, and bundles them', () => {
+    const root = researchTree();
+    expect(checkTree(root)).toMatchObject({ issues: [], warnings: [] });
+    const { library } = buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT });
+    const full = library.assessments.find((a) => a.product_id === 'exchanges/exchange-full');
+    expect(full?.rated_for).toBe('DE');
+    expect(full?.criteria['security']?.reasons?.['incidents']).toEqual({
+      reason: 'Fictional. The March 2024 hot-wallet theft was made good within a week.',
+      not_higher: 'Fictional. No status page history was read.',
+      evidence: ['ev-incident-2024', 'ev-data-2025'],
+    });
+  });
+
+  it('refuses rated_for outside availability, a missing key and evidence the criterion lacks', () => {
+    const root = researchTree();
+    edit(root, ASSESSMENT, 'rated_for: DE', 'rated_for: US');
+    edit(
+      root,
+      ASSESSMENT,
+      'evidence: [ev-terms]\n      proof',
+      'evidence: [ev-white-label]\n      proof',
+    );
+    edit(
+      root,
+      ASSESSMENT,
+      '      spread:\n        reason: Fictional. Closed to new retail customers (rule 8).\n',
+      '',
+    );
+    expect(issuesOf(root)).toEqual([
+      at(`criteria.cost.reasons: give a reason for every key (missing: spread)`),
+      at(
+        `criteria.security.reasons.custody-model.evidence[0]: "ev-white-label" is not in the criterion's evidence`,
+      ),
+      at(`rated_for: must be one of the product's availability codes (AT, DE, GB)`),
+    ]);
+  });
+
+  it('refuses rated_for on a product without availability', () => {
+    const root = researchTree();
+    const bare = 'products/exchanges/exchange-bare';
+    edit(
+      root,
+      `${bare}/assessment.yaml`,
+      'method_version: 1.5.0+fixture',
+      'method_version: 1.5.0+fixture\nrated_for: DE',
+    );
+    expect(issuesOf(root)).toContain(
+      `${bare}/assessment.yaml: rated_for: the product has no availability, so it cannot be rated for DE`,
+    );
+  });
+});
+
 describe('research data: py-check', () => {
   const python = spawnSync('python3', ['--version']).status === 0;
+
+  it.runIf(python)('names each planted reasons problem', () => {
+    const root = researchTree();
+    const bundle = renderBundle(buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT }));
+    type Planted = {
+      library: {
+        assessments: {
+          product_id: string;
+          rated_for?: string;
+          criteria: Record<string, { reasons?: Record<string, Record<string, unknown>> }>;
+        }[];
+      };
+    };
+    const raw = JSON.parse(bundle.bundle) as Planted;
+    const full = raw.library.assessments.find((a) => a.product_id === 'exchanges/exchange-full');
+    if (full === undefined) throw new Error('no exchange-full');
+    full.rated_for = 'US';
+    Object.assign(full.criteria['cost']?.reasons?.['spread'] ?? {}, { not_higher: 'More.' });
+    Object.assign(full.criteria['security']?.reasons?.['incidents'] ?? {}, { evidence: ['ev-x'] });
+    delete full.criteria['control']?.reasons?.['control'];
+    const file = join(root, '..', 'reasons-bundle.json');
+    writeFileSync(file, JSON.stringify(raw));
+    const result = spawnSync(
+      'python3',
+      [join(REPO_ROOT, 'tools/py-check/check.py'), '--root', root, file],
+      { encoding: 'utf8' },
+    );
+    expect(result.status).toBe(1);
+    const lines = result.stdout.split('\n').map((line) => line.trim());
+    const at = 'exchanges/exchange-full';
+    for (const expected of [
+      `${at}.rated_for: US not in availability`,
+      `${at}.criteria.cost.reasons.spread.not_higher: only below 100 (is na)`,
+      `${at}.criteria.security.reasons.incidents.evidence: ev-x not in the criterion's evidence`,
+      `${at}.criteria.control.reasons: keys [] != ['control']`,
+    ]) {
+      expect(lines).toContain(expected);
+    }
+  });
 
   it.runIf(python)('agrees with the research bundle and names each planted event problem', () => {
     const root = researchTree();
