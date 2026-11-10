@@ -10,6 +10,7 @@ import {
   entitiesSchema,
   ENFORCEMENT_ACTIONS,
   entityProductRefs,
+  partiesOf,
   EVENT_KINDS,
   eventsFileSchema,
   fileEvidence,
@@ -138,6 +139,56 @@ describe('entities', () => {
     expect(productFactEvidence({})).toEqual([]);
   });
 
+  it('accepts joint counterparties and several providers, with a path per party', () => {
+    const parsed = entitiesSchema.parse({
+      contracting: [
+        contracting({ jurisdictions: ['DE'], name: 'Joint One Ltd' }),
+        contracting({ jurisdictions: ['DE'], name: 'Joint Two Ltd' }),
+      ],
+      infrastructure_provider: [
+        { product: 'exchanges/other', evidence: ['ev-002'] },
+        { entity: { name: 'Infra AG', country: 'CH' }, evidence: ['ev-003'] },
+      ],
+    });
+    expect(partiesOf(parsed, 'infrastructure_provider').map((p) => p.path)).toEqual([
+      ['entities', 'infrastructure_provider', 0],
+      ['entities', 'infrastructure_provider', 1],
+    ]);
+    expect(partiesOf(parsed, 'custodian')).toEqual([]);
+    expect(entityProductRefs(parsed)).toEqual([
+      { product: 'exchanges/other', path: ['entities', 'infrastructure_provider', 0, 'product'] },
+    ]);
+    expect(productFactEvidence({ entities: parsed }).map((ref) => ref.path.join('.'))).toEqual([
+      'entities.contracting.0.evidence.0',
+      'entities.contracting.1.evidence.0',
+      'entities.infrastructure_provider.0.evidence.0',
+      'entities.infrastructure_provider.1.evidence.0',
+    ]);
+  });
+
+  it('refuses the same entity twice for a role and jurisdiction, and the same party twice', () => {
+    expect(
+      messages(entitiesSchema, {
+        contracting: [
+          contracting({ jurisdictions: ['DE'], name: 'Same Ltd' }),
+          contracting({ jurisdictions: ['AT', 'DE'], name: ' same  LTD ' }),
+          // Another role: not a repeat.
+          contracting({ jurisdictions: ['DE'], name: 'Same Ltd', role: 'fiat-funds' }),
+        ],
+        infrastructure_provider: [
+          { entity: { name: 'Infra AG', country: 'CH' }, evidence: ['ev-001'] },
+          { entity: { name: 'infra ag', country: 'CH' }, evidence: ['ev-001'] },
+          { entity: { name: 'Infra AG', country: 'DE' }, evidence: ['ev-001'] },
+        ],
+        custodian: [],
+      }),
+    ).toEqual([
+      'infrastructure_provider[1]: the same party twice',
+      'custodian: must name at least one party',
+      'contracting[1].jurisdictions[1]: the same terms entity twice for DE',
+    ]);
+  });
+
   it('refuses all with codes, a repeated jurisdiction and role, and a party with both or neither', () => {
     expect(
       messages(entitiesSchema, {
@@ -157,8 +208,8 @@ describe('entities', () => {
       'contracting[0].jurisdictions: all stands alone',
       'infrastructure_provider: needs exactly one of product or entity',
       'custodian: needs exactly one of product or entity',
-      'contracting[1].jurisdictions[0]: a second terms entity for DE',
-      'contracting[2].jurisdictions[0]: a second terms entity for DE',
+      'contracting[1].jurisdictions[0]: the same terms entity twice for DE',
+      'contracting[2].jurisdictions[0]: the same terms entity twice for DE',
     ]);
     expect(messages(entitiesSchema, { contracting: [] })).toEqual([
       'contracting: must name at least one contracting entity',

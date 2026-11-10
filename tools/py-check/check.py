@@ -166,9 +166,12 @@ def check_research(lib, generated_at):  # RD-M1: research data beyond the rankin
         for i, x in enumerate(ent.get("contracting", [])):
             errors += cite(at, x["evidence"], f"{at}.entities.contracting[{i}]")
         for k in ("infrastructure_provider", "custodian"):
-            if k in ent:
-                errors += cite(at, ent[k]["evidence"], f"{at}.entities.{k}")
-                errors += [f"{at}.entities.{k}: product {ent[k]['product']} not in the release"] if ent[k].get("product", at) not in ids else []
+            parties = ent.get(k, [])
+            # One party, or a list of them.
+            for j, x in (enumerate(parties) if isinstance(parties, list) else [(None, parties)]):
+                where = f"{at}.entities.{k}" + ("" if j is None else f"[{j}]")
+                errors += cite(at, x["evidence"], where)
+                errors += [f"{where}: product {x['product']} not in the release"] if x.get("product", at) not in ids else []
     for a in lib["assessments"]:
         errors += leaks({c: v.get("basis") for c, v in a["criteria"].items() if "basis" in v}, a["product_id"] + ".basis")
     lic = {x["id"]: x["licence"] for x in lib["sources"]}

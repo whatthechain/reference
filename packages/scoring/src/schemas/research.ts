@@ -162,23 +162,54 @@ export const linkedPartySchema = z
     }
   });
 
+/** The same legal person, whatever the case and spacing of its name. */
+const entityKey = (entity: { readonly name: string; readonly country: string }): string =>
+  `${entity.name.trim().replace(/\s+/g, ' ').toLowerCase()}\u0000${entity.country}`;
+
+const partyKey = (party: LinkedParty): string =>
+  party.product !== undefined ? `product\u0000${party.product}` : `entity\u0000${entityKey(party.entity ?? { name: '', country: '' })}`;
+
+/**
+ * One party, or several (a brand run on two providers' infrastructure, or held by two custodians),
+ * in file order; the same party twice is refused.
+ */
+export const linkedPartiesSchema = z
+  .union([
+    linkedPartySchema,
+    z.array(linkedPartySchema).min(1, { error: 'must name at least one party' }),
+  ])
+  .superRefine((parties, ctx) => {
+    if (!Array.isArray(parties)) return;
+    const seen = new Set<string>();
+    parties.forEach((party, index) => {
+      if (party.product === undefined && party.entity === undefined) return;
+      const key = partyKey(party);
+      if (seen.has(key)) {
+        ctx.addIssue({ code: 'custom', message: 'the same party twice', path: [index] });
+      }
+      seen.add(key);
+    });
+  });
+
 export const entitiesSchema = z
   .strictObject({
     contracting: z.array(contractingEntitySchema).min(1, {
       error: 'must name at least one contracting entity',
     }),
-    infrastructure_provider: linkedPartySchema.optional(),
-    custodian: linkedPartySchema.optional(),
+    infrastructure_provider: linkedPartiesSchema.optional(),
+    custodian: linkedPartiesSchema.optional(),
   })
   .superRefine((entities, ctx) => {
+    // Several entities may share a role and a jurisdiction (joint counterparties); the same
+    // entity twice for one role and jurisdiction is refused.
     const seen = new Set<string>();
     entities.contracting.forEach((entry, index) => {
       entry.jurisdictions.forEach((code, j) => {
-        const key = `${entry.role}\u0000${code}`;
+        const key = `${entry.role}\u0000${code}\u0000${entityKey(entry)}`;
         if (seen.has(key)) {
           ctx.addIssue({
             code: 'custom',
-            message: `a second ${entry.role} entity for ${code}`,
+            message: `the same ${entry.role} entity twice for ${code}`,
             path: ['contracting', index, 'jurisdictions', j],
           });
         }
@@ -190,15 +221,33 @@ export const entitiesSchema = z
     description: 'Who a customer contracts with, per jurisdiction, and who runs or holds it.',
   });
 
+export const PARTY_ROLES = ['infrastructure_provider', 'custodian'] as const;
+export type PartyRole = (typeof PARTY_ROLES)[number];
+
+/**
+ * The parties of a role with the path of each: one party at `entities.<role>`, several at
+ * `entities.<role>[i]`; empty when the role is absent.
+ */
+export function partiesOf(
+  entities: Entities | undefined,
+  role: PartyRole,
+): { readonly party: LinkedParty; readonly path: readonly PropertyKey[] }[] {
+  const value = entities?.[role];
+  if (value === undefined) return [];
+  return Array.isArray(value)
+    ? value.map((party, i) => ({ party, path: ['entities', role, i] }))
+    : [{ party: value, path: ['entities', role] }];
+}
+
 /** The products an `entities` block refers to (infrastructure provider, custodian), with their path. */
 export function entityProductRefs(
   entities: Entities | undefined,
-): { readonly product: string; readonly path: readonly string[] }[] {
-  if (entities === undefined) return [];
-  return (['infrastructure_provider', 'custodian'] as const).flatMap((key) => {
-    const product = entities[key]?.product;
-    return product === undefined ? [] : [{ product, path: ['entities', key, 'product'] }];
-  });
+): { readonly product: string; readonly path: readonly PropertyKey[] }[] {
+  return PARTY_ROLES.flatMap((role) =>
+    partiesOf(entities, role).flatMap(({ party, path }) =>
+      party.product === undefined ? [] : [{ product: party.product, path: [...path, 'product'] }],
+    ),
+  );
 }
 
 /** Every evidence id an access or entities block cites, with its path. */
@@ -219,10 +268,10 @@ export function productFactEvidence(product: {
         out.push({ id, path: ['entities', 'contracting', index, 'evidence', i] }),
       ),
     );
-    for (const key of ['infrastructure_provider', 'custodian'] as const) {
-      entities[key]?.evidence.forEach((id, i) =>
-        out.push({ id, path: ['entities', key, 'evidence', i] }),
-      );
+    for (const role of PARTY_ROLES) {
+      for (const { party, path } of partiesOf(entities, role)) {
+        party.evidence.forEach((id, i) => out.push({ id, path: [...path, 'evidence', i] }));
+      }
     }
   }
   return out;

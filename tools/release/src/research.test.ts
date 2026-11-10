@@ -61,7 +61,7 @@ describe('research data: release check', () => {
     expect(issuesOf(root)).toEqual([
       `${FULL}/events.yaml: events[0].evidence[0]: unknown evidence id "ev-406" ${not(FULL)}`,
       `${FULL}/product.yaml: access.AT.evidence[0]: unknown evidence id "ev-404" ${not(FULL)}`,
-      `${FULL}/product.yaml: entities.infrastructure_provider.evidence[0]: unknown evidence id "ev-405" ${not(FULL)}`,
+      `${FULL}/product.yaml: entities.infrastructure_provider[0].evidence[0]: unknown evidence id "ev-405" ${not(FULL)}`,
       `${WALLET}/tests/traffic.yaml: phases[2].evidence[0]: unknown evidence id "ev-407" ${not(WALLET)}`,
     ]);
   });
@@ -215,7 +215,7 @@ describe('research data: release check', () => {
       "product_id: exchanges/exchange-new\nitems:\n  - { id: ev-1, statement: Fictional., sources: [src-example-provider], retrieved_on: '2026-10-20' }\n",
     );
     expect(issuesOf(root)).toEqual([
-      'products/exchanges/exchange-full/product.yaml: entities.infrastructure_provider.product: unknown product "exchanges/nowhere"',
+      'products/exchanges/exchange-full/product.yaml: entities.infrastructure_provider[0].product: unknown product "exchanges/nowhere"',
       'products/exchanges/exchange-new/product.yaml: entities.custodian.product: product "exchanges/exchange-partial" is not assessed, so no release carries it',
     ]);
   });
@@ -303,11 +303,14 @@ describe('research data: bundle', () => {
       'exchanges/exchange-partial',
     ]);
     const full = library.products.find((product) => product.id === 'exchanges/exchange-full');
+    // A joint counterparty last, and two providers.
     expect(full?.entities?.contracting.map((entry) => entry.role)).toEqual([
       'terms',
       'terms',
       'fiat-funds',
+      'terms',
     ]);
+    expect(full?.entities?.infrastructure_provider).toHaveLength(2);
     expect(full?.access?.['US']).toMatchObject({ status: 'excluded', store_disagrees: true });
     expect(library.assessments[0]?.criteria['security']?.basis).toBeUndefined();
     expect(Object.keys(checksums)).toContain(SERIES);
@@ -319,8 +322,8 @@ describe('research data: bundle', () => {
     edit(
       root,
       `${FULL}/product.yaml`,
-      '    product: exchanges/exchange-partial\n',
-      '    entity: { name: Partial AG, country: AT }\n',
+      '    - product: exchanges/exchange-partial\n',
+      '    - entity: { name: Partial AG, country: AT }\n',
     );
     rmSync(join(root, SERIES));
     rmSync(join(root, `${FULL}/events.yaml`));
@@ -388,6 +391,13 @@ describe('research data: py-check', () => {
     Object.assign(at('evt-2026-delays'), { start: '2026-11' });
     Object.assign(at('evt-2025-dns'), { start: 2025, end: '2025-02-14' });
     Object.assign(wallet?.events[1] ?? {}, { unfixed: undefined, fixed: '2025-03' });
+    // A list of providers: each party is checked at its index.
+    type Parties = { library: { products: { id: string; entities?: Record<string, unknown> }[] } };
+    const product = (raw as unknown as Parties).library.products.find(
+      (p) => p.id === 'exchanges/exchange-full',
+    );
+    const providers = product?.entities?.['infrastructure_provider'] as Record<string, unknown>[];
+    Object.assign(providers[1] ?? {}, { evidence: ['ev-planted'] });
     const result = run(JSON.stringify(raw));
     expect(result.status).toBe(1);
     const lines = result.stdout.split('\n').map((line) => line.trim());
@@ -409,6 +419,7 @@ describe('research data: py-check', () => {
       `${full_}[9].start: 2025 must be a quoted date ('2021', '2021-05' or '2021-05-14')`,
       'events.hardware-wallets/wallet-traffic.events[0]: fixed with unfixed',
       'events.hardware-wallets/wallet-traffic.events[0]: fixed before reported',
+      'exchanges/exchange-full.entities.infrastructure_provider[1]: unknown evidence id ev-planted',
     ]) {
       expect(lines).toContain(expected);
     }

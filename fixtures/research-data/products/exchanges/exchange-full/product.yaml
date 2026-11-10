@@ -53,9 +53,17 @@ entities:
       name: Example Payments SAS
       country: FR
       evidence: [ev-terms]
+    # A joint counterparty: the terms name it beside Exchange Full Europe GmbH.
+    - jurisdictions: [DE, AT]
+      name: Exchange Full Clearing GmbH
+      country: DE
+      evidence: [ev-terms]
+  # Two providers: another product of the tree, and a named entity.
   infrastructure_provider:
-    product: exchanges/exchange-partial
-    evidence: [ev-white-label]
+    - product: exchanges/exchange-partial
+      evidence: [ev-white-label]
+    - entity: { name: Example Infra AG, country: CH }
+      evidence: [ev-white-label]
   custodian:
     entity: { name: Example Custody GmbH, country: DE }
     evidence: [ev-terms]

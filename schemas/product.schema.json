@@ -223,128 +223,268 @@
           }
         },
         "infrastructure_provider": {
-          "type": "object",
-          "properties": {
-            "product": {
-              "type": "string",
-              "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
-            },
-            "entity": {
+          "anyOf": [
+            {
               "type": "object",
               "properties": {
-                "name": {
+                "product": {
                   "type": "string",
-                  "minLength": 1
+                  "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
                 },
-                "country": {
-                  "type": "string",
-                  "pattern": "^[A-Z]{2}$"
-                },
-                "lei": {
-                  "type": "string",
-                  "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
-                },
-                "register": {
+                "entity": {
                   "type": "object",
                   "properties": {
-                    "source": {
-                      "type": "string",
-                      "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
-                    },
-                    "entry": {
+                    "name": {
                       "type": "string",
                       "minLength": 1
+                    },
+                    "country": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}$"
+                    },
+                    "lei": {
+                      "type": "string",
+                      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+                    },
+                    "register": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "string",
+                          "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                        },
+                        "entry": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "entry"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
-                    "source",
-                    "entry"
+                    "name",
+                    "country"
                   ],
                   "additionalProperties": false
+                },
+                "evidence": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  },
+                  "uniqueItems": true
                 }
               },
               "required": [
-                "name",
-                "country"
+                "evidence"
               ],
               "additionalProperties": false
             },
-            "evidence": {
+            {
               "minItems": 1,
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
-              },
-              "uniqueItems": true
+                "type": "object",
+                "properties": {
+                  "product": {
+                    "type": "string",
+                    "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
+                  },
+                  "entity": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "country": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{2}$"
+                      },
+                      "lei": {
+                        "type": "string",
+                        "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+                      },
+                      "register": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                          },
+                          "entry": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "entry"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "country"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "evidence": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
             }
-          },
-          "required": [
-            "evidence"
-          ],
-          "additionalProperties": false
+          ]
         },
         "custodian": {
-          "type": "object",
-          "properties": {
-            "product": {
-              "type": "string",
-              "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
-            },
-            "entity": {
+          "anyOf": [
+            {
               "type": "object",
               "properties": {
-                "name": {
+                "product": {
                   "type": "string",
-                  "minLength": 1
+                  "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
                 },
-                "country": {
-                  "type": "string",
-                  "pattern": "^[A-Z]{2}$"
-                },
-                "lei": {
-                  "type": "string",
-                  "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
-                },
-                "register": {
+                "entity": {
                   "type": "object",
                   "properties": {
-                    "source": {
-                      "type": "string",
-                      "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
-                    },
-                    "entry": {
+                    "name": {
                       "type": "string",
                       "minLength": 1
+                    },
+                    "country": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}$"
+                    },
+                    "lei": {
+                      "type": "string",
+                      "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+                    },
+                    "register": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "string",
+                          "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                        },
+                        "entry": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "entry"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
-                    "source",
-                    "entry"
+                    "name",
+                    "country"
                   ],
                   "additionalProperties": false
+                },
+                "evidence": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  },
+                  "uniqueItems": true
                 }
               },
               "required": [
-                "name",
-                "country"
+                "evidence"
               ],
               "additionalProperties": false
             },
-            "evidence": {
+            {
               "minItems": 1,
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
-              },
-              "uniqueItems": true
+                "type": "object",
+                "properties": {
+                  "product": {
+                    "type": "string",
+                    "pattern": "^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
+                  },
+                  "entity": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "country": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{2}$"
+                      },
+                      "lei": {
+                        "type": "string",
+                        "pattern": "^[A-Z0-9]{18}[0-9]{2}$"
+                      },
+                      "register": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                          },
+                          "entry": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "entry"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "country"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "evidence": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
             }
-          },
-          "required": [
-            "evidence"
-          ],
-          "additionalProperties": false
+          ]
         }
       },
       "required": [
