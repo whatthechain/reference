@@ -1,0 +1,132 @@
+# WhatTheChain wording list: English, United States (applies in addition to en.yaml).
+#
+# LEGAL_REVIEW(wording-en-US): the US rules go here once counsel has scoped them. Until then the
+# list is empty and en.yaml alone applies to English text read in the United States, which already
+# draws the advice boundary (recommend, you should, buy now, independent advice, guaranteed returns).
+#
+# Draft for counsel (2026-11-11, platform US-first M2), not active. Two candidate rules, below:
+#   - deposit-insurance-claim: saying or implying that crypto-assets are FDIC-insured or
+#     SIPC-protected (FDIC: 12 U.S.C. 1828(a)(4), 12 CFR Part 328 Subpart B, the 2022
+#     cease-and-desist letters to crypto firms; SIPC: 15 U.S.C. 78jjj(c));
+#   - regulator-approval: implying that the SEC, FINRA, the CFTC or the government approved or
+#     endorsed a product (Securities Act 1933 s23, Exchange Act 1934 s26, Advisers Act 1940
+#     s208(a), FINRA Rule 2210(d)(1)).
+# Why they are not active: a word list cannot tell a true fact from the prohibited claim. Run over
+# the stored text on 2026-11-11, the draft flagged several hundred true statements in the research
+# desk's evidence and rationales ("cash is swept to FDIC-insured program banks up to USD 250,000",
+# "positions are protected by SIPC up to USD 500,000", "crypto is not FDIC or SIPC insured",
+# BrokerCheck's "FINRA-approved since 14 Oct 2013"), on top of the published guides' "per
+# FDIC-insured bank" and reported decisions ("the SEC approved the listing of spot bitcoin ETPs").
+# Counsel to decide which texts a US rule binds (WhatTheChain's own voice only, or also reference
+# evidence, which quotes providers and registers) and how a negation or a quoted register fact is
+# told apart; the rules may then need a scope or a new skip context (ADR-140).
+#
+# The FTC endorsement disclosure next to partner links (16 CFR Part 255) is a placement rule, not a
+# wording rule (platform backlog readers-us-privacy-disclosure).
+#
+# Format: see README.md, "Per-jurisdiction lists". The file name is <locale>-<jurisdiction>.yaml.
+
+locale: en
+jurisdiction: US
+rules: []
+#
+# Draft rules (inactive, see above):
+#
+#   - id: deposit-insurance-claim
+#     terms:
+#       - FDIC insured
+#       - FDIC protected
+#       - FDIC backed
+#       - insured by the FDIC
+#       - protected by the FDIC
+#       - SIPC insured
+#       - SIPC protected
+#       - protected by SIPC
+#       - protected by the SIPC
+#       - insured by SIPC
+#     except:
+#       - not FDIC insured
+#       - not FDIC protected
+#       - not insured by the FDIC
+#       - not protected by the FDIC
+#       - not SIPC insured
+#       - not SIPC protected
+#       - not protected by SIPC
+#       - not protected by the SIPC
+#       - is not FDIC insured
+#       - are not FDIC insured
+#       - no FDIC insured
+#       # The FDIC's own terms for the banks it covers ("per depositor, per FDIC-insured bank").
+#       - FDIC insured bank*
+#       - FDIC insured institution*
+#       - FDIC insured depository institution*
+#       - bank is FDIC insured
+#       - banks are FDIC insured
+#       # Named bank sweep programmes ("Apex FDIC-Insured Sweep Program", "FDIC-insured program banks").
+#       - FDIC insured sweep*
+#       - FDIC insured program*
+#     permitted:
+#       - not FDIC-insured
+#       - the FDIC insures deposits at member banks, not crypto-assets
+#       - SIPC covers securities and cash at member brokers, not crypto-assets held there
+#     skipIn:
+#       - blockquote
+#       - disputedNote
+#     note: >-
+#       Crypto-assets are not deposits and not securities SIPC protects, and saying or implying that
+#       they are insured is prohibited. Only the claim is flagged. The FDIC's own "FDIC-insured bank",
+#       stating that something is not insured ("not FDIC-insured") and explaining the schemes ("the
+#       FDIC insures deposits up to USD 250,000") stay clean, because "FDIC" or "insured" alone is
+#       never a term.
+#       A quotation keeps its words.
+#
+#   - id: regulator-approval
+#     terms:
+#       - SEC approved
+#       - SEC endorsed
+#       - approved by the SEC
+#       - endorsed by the SEC
+#       - FINRA approved
+#       - FINRA endorsed
+#       - approved by FINRA
+#       - endorsed by FINRA
+#       - CFTC approved
+#       - approved by the CFTC
+#       - government approved
+#       - government endorsed
+#     except:
+#       - not SEC approved
+#       - not approved by the SEC
+#       - not approved by FINRA
+#       - not approved by the CFTC
+#       # A decision reported as such ("On 10 January 2024 the SEC approved the listing of …").
+#       - SEC approved the
+#       - SEC approved a
+#       - SEC approved an
+#       - SEC approved rule*
+#       - SEC has approved
+#       - SEC had approved
+#       - SEC approved on
+#       - SEC approved in
+#       - FINRA approved the
+#       - CFTC approved the
+#       # Register facts with their date (BrokerCheck: "FINRA-approved since 14 Oct 2013").
+#       - FINRA approved since
+#       - approved by FINRA on
+#       - approved by FINRA since
+#       - approved by the SEC on
+#       - approved by the SEC since
+#     permitted:
+#       - registered with the SEC (a fact of record, with its register entry)
+#       - the SEC approved the listing rule change
+#       - FINRA member
+#     skipIn:
+#       - blockquote
+#       - disputedNote
+#     note: >-
+#       A regulator does not approve or endorse a product, an issuer or an investment, and implying
+#       that it does is prohibited (Securities Act s23, Exchange Act s26, Advisers Act s208(a),
+#       FINRA Rule 2210). Registration and membership are facts and stay clean ("registered with
+#       the SEC", "a FINRA member"), and so does a reported decision ("the SEC approved the
+#       listing of spot bitcoin ETPs"); the adjective form ("an SEC-approved ETF") and the passive
+#       claim ("approved by the SEC") are the claim.

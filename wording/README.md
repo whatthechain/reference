@@ -16,6 +16,9 @@ per jurisdiction before launch and after each change.
   gate approves the locale
 - `en-GB.yaml`: United Kingdom, in addition to `en.yaml` (see "Per-jurisdiction lists"); empty until
   the UK legal research fills it with the FCA financial-promotion rules, `LEGAL_REVIEW(locale-uk)`
+- `en-US.yaml`: United States, in addition to `en.yaml`; empty until counsel scopes the US rules
+  (deposit-insurance claims, implied regulator approval: a commented draft in the file),
+  `LEGAL_REVIEW(wording-en-US)`
 
 ## Format
 
