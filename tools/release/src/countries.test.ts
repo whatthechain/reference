@@ -15,7 +15,7 @@ afterAll(cleanTemps);
 const AT = '2026-11-30T09:00:00Z';
 const XA = 'countries/xa';
 
-/** fixtures/appendix-a with the country fixtures (catalogue, two rows, their sources) added. */
+/** fixtures/appendix-a with the country fixtures (catalogue, three rows, their sources) added. */
 function countriesTree(): string {
   const root = fixtureTree();
   cpSync(join(REPO_ROOT, 'fixtures', 'countries'), root, { recursive: true });
@@ -36,8 +36,8 @@ describe('countries: release check', () => {
     const root = countriesTree();
     const { content, issues } = checkTree(root);
     expect(issues).toEqual([]);
-    expect(content.countryCatalogue?.data.criteria).toHaveLength(2);
-    expect([...content.countries.keys()]).toEqual(['countries/xa', 'countries/xb']);
+    expect(content.countryCatalogue?.data.criteria).toHaveLength(5);
+    expect([...content.countries.keys()]).toEqual(['countries/xa', 'countries/xb', 'countries/xc']);
     expect(content.countries.get(XA)?.events?.data.events).toHaveLength(2);
     expect(content.countries.get('countries/xb')?.events).toBeUndefined();
     expect(inputFiles(root)).toEqual(
@@ -47,7 +47,7 @@ describe('countries: release check', () => {
 
   it('refuses a row whose id is not its directory, and a directory without row.yaml', () => {
     const root = countriesTree();
-    edit(root, `${XA}/row.yaml`, 'id: countries/xa', 'id: countries/xc');
+    edit(root, `${XA}/row.yaml`, 'id: countries/xa', 'id: countries/xz');
     rmSync(join(root, 'countries/xb/row.yaml'));
     expect(issuesOf(root)).toEqual(
       expect.arrayContaining([
@@ -114,6 +114,33 @@ describe('countries: release check', () => {
       ]),
     );
   });
+
+  it('requires the catalogue-declared fields, typed, on found facts', () => {
+    const root = countriesTree();
+    edit(
+      root,
+      `${XA}/facts.yaml`,
+      'compulsory_service_in_force: true',
+      'compulsory_service_in_force: yes please',
+    );
+    edit(root, 'countries/xc/facts.yaml', 'code: en', 'code: eng-GB');
+    expect(issuesOf(root)).toEqual(
+      expect.arrayContaining([
+        `${XA}/facts.yaml: criteria.state-society.conscription.details.compulsory_service_in_force: Invalid input: expected boolean, received string`,
+        'countries/xc/facts.yaml: criteria.living.languages.details.authority_languages: 0.code: must be an ISO 639 code (two or three lower-case letters)',
+      ]),
+    );
+    const missing = countriesTree();
+    edit(
+      missing,
+      `${XA}/facts.yaml`,
+      '        compulsory_service_in_force: true\n',
+      '        none: true\n',
+    );
+    expect(issuesOf(missing)).toContain(
+      `${XA}/facts.yaml: criteria.state-society.conscription.details.compulsory_service_in_force: required: the catalogue declares the boolean field compulsory_service_in_force`,
+    );
+  });
 });
 
 describe('countries: bundle', () => {
@@ -121,10 +148,15 @@ describe('countries: bundle', () => {
     const root = countriesTree();
     const bundle = buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT });
     const countries = bundle.library.countries;
-    expect(countries?.rows.map((row) => row.id)).toEqual(['countries/xa', 'countries/xb']);
+    expect(countries?.rows.map((row) => row.id)).toEqual([
+      'countries/xa',
+      'countries/xb',
+      'countries/xc',
+    ]);
     expect(countries?.facts.map((file) => file.product_id)).toEqual([
       'countries/xa',
       'countries/xb',
+      'countries/xc',
     ]);
     expect(countries?.events?.map((file) => file.product_id)).toEqual(['countries/xa']);
     expect(bundle.library.products.some((product) => product.id.startsWith('countries/'))).toBe(
@@ -185,6 +217,13 @@ describe('countries: py-check', () => {
     Object.assign(xb!.criteria['tax']!['income-tax']!, { value: 'x' });
     delete xb!.criteria['residency']!['schools']!.parts!['language'];
     raw.library.countries.events[0]!.events[0]!['kind'] = 'theft';
+    const society = xa!.criteria['state-society']!;
+    (society['conscription']!['details'] as Record<string, unknown>)[
+      'compulsory_service_in_force'
+    ] = 'yes';
+    delete (xa!.criteria['living']!['languages']!['details'] as Record<string, unknown>)[
+      'authority_languages'
+    ];
     const result = run(JSON.stringify(raw), 'planted');
     expect(result.status).toBe(1);
     const lines = result.stdout.split('\n').map((line) => line.trim());
@@ -196,6 +235,8 @@ describe('countries: py-check', () => {
       "countries/xb.criteria.residency.schools: parts ['compulsory-years'] != ['compulsory-years', 'language']",
       'countries.events.countries/xa.events[0]: kind theft',
       'countries.events.countries/xa.events[0]: kind theft not in coverage',
+      'countries/xa.criteria.state-society.conscription.details.compulsory_service_in_force: not true or false',
+      'countries/xa.criteria.living.languages.details.authority_languages: required languages field missing',
     ]) {
       expect(lines).toContain(expected);
     }

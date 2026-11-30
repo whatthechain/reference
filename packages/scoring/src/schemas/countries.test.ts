@@ -10,6 +10,8 @@ import {
   countryRowIssues,
   countrySubCriterionSchema,
   EVENT_KINDS,
+  FIELD_TYPES,
+  fieldValueIssues,
   factEvidence,
   isFactParts,
   parseBundle,
@@ -463,6 +465,86 @@ describe('country row and facts', () => {
         'unknown route key "investor"',
       ]),
     );
+  });
+});
+
+describe('catalogue-declared fields (filters decide without prose)', () => {
+  const withFields = () => {
+    const catalogue = catalogueSample();
+    catalogue.criteria.push({
+      id: 'state-society',
+      name: 'State and society',
+      description: 'Duties of residents.',
+      sub_criteria: [
+        {
+          id: 'conscription',
+          name: 'Conscription',
+          description: 'Compulsory service.',
+          kind: 'orientation',
+          speed: 'full',
+          fields: { compulsory_service_in_force: { type: 'boolean', description: 'Call-up in peacetime.' } },
+        } as never,
+        {
+          id: 'languages',
+          name: 'Languages',
+          description: 'Languages with authorities.',
+          kind: 'scored-candidate',
+          speed: 'full',
+          fields: { authority_languages: { type: 'languages', description: 'Languages used with authorities.' } },
+        } as never,
+      ],
+    });
+    return parseCountryCatalogue(catalogue);
+  };
+  const facts = (conscription: CountryFact, languages: CountryFact) => {
+    const base = factsSample();
+    base.criteria['state-society'] = { conscription, languages };
+    return base;
+  };
+  const issues = (file: CountryFactsFile) => messages(countryRowIssues(withFields(), file, sourceOf));
+  const plain = { in_force_from: undefined };
+
+  it('accepts typed values in details, and none on a not-found fact', () => {
+    expect(FIELD_TYPES).toEqual(['boolean', 'languages']);
+    expect(
+      issues(
+        facts(
+          fact({ ...plain, details: { compulsory_service_in_force: false } }),
+          fact({ ...plain, details: { authority_languages: [{ code: 'de' }, { code: 'hsb', regional: true }] } }),
+        ),
+      ),
+    ).toEqual([]);
+    const notFound = fact({ ...plain, status: 'not_found', summary: 'Nothing found.', value: null, evidence: undefined, independent_sources: 0 });
+    expect(issues(facts(notFound, notFound))).toEqual([]);
+    expect(issues(facts(fact({ ...plain, status: 'none_in_law', value: null, details: { compulsory_service_in_force: false } }), notFound))).toEqual([]);
+  });
+
+  it('requires the field on found and none-in-law facts, typed', () => {
+    expect(issues(facts(fact(plain), fact({ ...plain, status: 'none_in_law', value: null })))).toEqual([
+      'required: the catalogue declares the boolean field compulsory_service_in_force',
+      'required: the catalogue declares the languages field authority_languages',
+    ]);
+    expect(
+      issues(
+        facts(
+          fact({ ...plain, details: { compulsory_service_in_force: 'yes' } }),
+          fact({ ...plain, details: { authority_languages: [{ code: 'de' }, { code: 'en' }, { code: 'de-AT' }, { code: 'xx', regional: false }] } }),
+        ),
+      ),
+    ).toEqual(expect.arrayContaining([expect.stringContaining('boolean'), expect.stringContaining('2.code: must be an ISO 639 code'), expect.stringContaining('3.regional')]));
+    expect(fieldValueIssues('languages', [{ code: 'de' }, { code: 'de', regional: true }])).toEqual(['each code once']);
+    expect(fieldValueIssues('languages', [])).not.toEqual([]);
+    expect(fieldValueIssues('languages', [{ code: 'en' }])).toEqual([]);
+  });
+
+  it('declares fields only on a sub-criterion without parts, and at least one', () => {
+    const base = { id: 'x', name: 'X', description: 'X.', kind: 'fact-only', speed: 'full' };
+    const field = { type: 'boolean', description: 'X.' };
+    expect(validate(countrySubCriterionSchema, { ...base, fields: { a_b: field } })).toEqual([]);
+    expect(validate(countrySubCriterionSchema, { ...base, parts: ['a', 'b'], fields: { a_b: field } }).length).toBeGreaterThan(0);
+    expect(validate(countrySubCriterionSchema, { ...base, fields: {} }).length).toBeGreaterThan(0);
+    expect(validate(countrySubCriterionSchema, { ...base, fields: { 'Bad-Key': field } }).length).toBeGreaterThan(0);
+    expect(validate(countrySubCriterionSchema, { ...base, fields: { a: { type: 'number', description: 'X.' } } }).length).toBeGreaterThan(0);
   });
 });
 

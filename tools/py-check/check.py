@@ -234,6 +234,22 @@ def country_cites(f):  # every evidence id a country fact cites: the fact, its p
     return ids
 
 
+MISSING = object()
+
+
+def field_issues(kind, v):  # catalogue-declared fields (countries.ts fieldValueIssues)
+    if v is MISSING:
+        return [f"required {kind} field missing"]
+    if kind == "boolean":
+        return [] if isinstance(v, bool) else ["not true or false"]
+    if not isinstance(v, list) or not v:
+        return ["not a non-empty list of languages"]
+    errs = [f"[{i}]: not {{code, regional?}}" for i, x in enumerate(v) if not isinstance(x, dict) or set(x) - {"code", "regional"} or x.get("regional", True) is not True]
+    codes = [x.get("code") for x in v if isinstance(x, dict)]
+    errs += [f"[{i}]: code {c!r}" for i, c in enumerate(codes) if not (isinstance(c, str) and re.fullmatch(r"[a-z]{2,3}", c))]
+    return errs + ([] if len(set(map(str, codes))) == len(codes) else ["each code once"])
+
+
 def check_countries(lib):  # ADR-193 of the platform: the country comparison's facts (no scores)
     c = lib.get("countries")
     if c is None:
@@ -289,6 +305,9 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
                         errors.append(f"{w}: law or tax fact without an in-force date")
                     if x["status"] == "found" and sub["speed"] == "bulk" and "data_year" not in x:
                         errors.append(f"{w}: bulk value without data_year")
+                    if x["status"] in ("found", "none_in_law"):
+                        for fname, field in (sub.get("fields") or {}).items():
+                            errors += [f"{w}.details.{fname}: {e}" for e in field_issues(field["type"], (x.get("details") or {}).get(fname, MISSING))]
                     if x["independent_sources"] > len(distinct):
                         errors.append(f"{w}: independent_sources {x['independent_sources']} > {len(distinct)} source entries cited")
                     scope = x.get("scope", [])

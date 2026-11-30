@@ -1,0 +1,175 @@
+# Fictional fixture (ADR-193 of the platform): an invented jurisdiction, never a real country.
+product_id: countries/xc
+profile:
+  official_name: Kingdom of Cordania
+  official_name_en: Kingdom of Cordania
+  iso_alpha2: XC
+  tax_jurisdiction: Cordania (national law)
+  parent: null
+  currency: GBP
+  official_languages:
+    - en
+  authorities:
+    tax_authority: Cordania Revenue
+  subnational: null
+  evidence:
+    - ev-001
+criteria:
+  tax:
+    income-tax:
+      status: found
+      summary: Cordania taxes income at up to 45 %.
+      value:
+        employed: 45 %
+        self-employed: 45 %
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      scope:
+        - livelihood
+      in_force_from: '2020-01-01'
+    wealth-tax:
+      status: none_in_law
+      summary: Cordania levies no wealth tax.
+      value: null
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      in_force_not_later_than: '2026-11-19'
+    tax-level:
+      status: found
+      summary: Cordania collects 38.1 % of GDP in taxes.
+      value: 38.1
+      evidence:
+        - ev-002
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      data_year: 2024
+  residency:
+    permanent-residence:
+      status: found
+      summary: Cordania grants permanent residence after five years.
+      value:
+        EU-EEA-CH:
+          all: 5 years
+        US:
+          general: 5 years
+          skilled-worker: 3 years
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      scope:
+        - passport
+        - route
+    schools:
+      parts:
+        compulsory-years:
+          status: found
+          summary: Cordania has nine years of compulsory schooling.
+          value: 9
+          evidence:
+            - ev-001
+          independent_sources: 1
+          checked_on: '2026-11-19'
+        language:
+          status: not_found
+          summary: No rule on the language of instruction was found for Cordania.
+          value: null
+          independent_sources: 0
+          checked_on: '2026-11-19'
+      independent_sources: 1
+      checked_on: '2026-11-19'
+    partner-residence:
+      status: found
+      summary: Cordania admits married and registered partners; unmarried partners have no route.
+      value:
+        all:
+          married: residence permit
+          registered: residence permit
+          unmarried: no route
+          same-sex: as for any couple
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      scope:
+        - passport
+        - partnership
+    passport-reach:
+      status: found
+      summary: The Cordanian passport travels visa-free to the Schengen area and needs an authorisation for the United States.
+      value:
+        schengen: visa-free, 90 days in 180
+        US: electronic travel authorisation
+        all: visa-free to 150 destinations
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      scope:
+        - destination
+  general-tax:
+    citizenship-taxation:
+      status: found
+      summary: Cordania taxes its citizens wherever they live.
+      value: citizenship-based
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      in_force_from: '1995-01-01'
+  living:
+    languages:
+      status: found
+      summary: Cordania's authorities use English, and Welsh in the northern province.
+      value:
+        accepted_by_authorities:
+          - English
+          - Welsh in province XC-02
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      details:
+        authority_languages:
+          - code: en
+          - code: cy
+            regional: true
+    childcare:
+      status: found
+      summary: Cordania offers public childcare from age one at a capped fee.
+      value:
+        from_age: 1
+        fee: capped at EUR 200 a month
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+  state-society:
+    conscription:
+      status: found
+      summary: Cordania has called no one up since 2005; men register at 18.
+      value:
+        compulsory_service: suspended since 2005
+        registration: men at 18
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      in_force_from: '2005-07-01'
+      details:
+        compulsory_service_in_force: false
+    partnership-recognition:
+      status: found
+      summary: Cordania recognises marriage between a man and a woman and a registered partnership for any couple.
+      value:
+        married: different-sex couples
+        registered: any couple
+        same-sex: registered partnership
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'

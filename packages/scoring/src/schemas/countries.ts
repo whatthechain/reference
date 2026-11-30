@@ -83,6 +83,16 @@ export const COUNTRY_EVENT_SUBJECTS = [
 const SHARED_REF = /^eu\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** BCP 47 language tag, as far as the files need it (`en`, `de`, `pt-BR`). */
 export const LANGUAGE_TAG = /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
+/** An ISO 639 language code (two letters where ISO 639-1 has one, else three): no region or script. */
+export const LANGUAGE_CODE = /^[a-z]{2,3}$/;
+
+/**
+ * The types of a catalogue-declared field: a value the platform decides on (a filter) without
+ * reading prose. `boolean`: true or false. `languages`: a non-empty list of `{ code, regional? }`,
+ * each code once.
+ */
+export const FIELD_TYPES = ['boolean', 'languages'] as const;
+export type FieldType = (typeof FIELD_TYPES)[number];
 const snakeKey = z.string().regex(/^[a-z]+(?:_[a-z]+)*$/, { error: 'must be snake_case' });
 
 /** Plain JSON data (string, number, boolean, null, list, map): a fact's recorded value. */
@@ -99,6 +109,31 @@ const jsonValueSchema = z
   .unknown()
   .refine(isJson, { error: 'must be plain data (text, number, true/false, list or map)' })
   .meta({ description: 'Plain data: text, number, boolean, null, list or map.' });
+
+/** One language of a `languages` field. `regional`: only in part of the country. */
+export const fieldLanguageSchema = z.strictObject({
+  code: z.string().regex(LANGUAGE_CODE, { error: 'must be an ISO 639 code (two or three lower-case letters)' }),
+  regional: z.literal(true).optional(),
+});
+const fieldValueSchemas = {
+  boolean: z.boolean(),
+  languages: z
+    .array(fieldLanguageSchema)
+    .min(1)
+    .refine((list) => new Set(list.map((entry) => entry.code)).size === list.length, { error: 'each code once' }),
+} as const satisfies Record<FieldType, z.ZodType>;
+
+/** The problems of a field's value (empty: valid), as messages. */
+export function fieldValueIssues(type: FieldType, value: unknown): string[] {
+  const result = fieldValueSchemas[type].safeParse(value);
+  return result.success ? [] : result.error.issues.map((issue) => (issue.path.length > 0 ? `${issue.path.join('.')}: ${issue.message}` : issue.message));
+}
+
+export const countryFieldSchema = z.strictObject({
+  type: z.enum(FIELD_TYPES),
+  /** What the field records, and what decides it. */
+  description: textSchema,
+});
 
 // ---------------------------------------------------------------------------------------------
 // countries/catalogue.yaml
@@ -119,8 +154,19 @@ export const countrySubCriterionSchema = z
     route_keys: uniqueList(kebabIdSchema).min(1).optional(),
     /** The separate questions the sub-criterion holds; each is recorded as its own fact. */
     parts: uniqueList(kebabIdSchema).min(2).optional(),
+    /**
+     * Fields every found or none-in-law fact of the sub-criterion carries in `details`, typed, so
+     * the platform decides on them without reading the summary or the value's prose.
+     */
+    fields: z.record(snakeKey, countryFieldSchema).optional(),
   })
   .superRefine((sub, ctx) => {
+    if (sub.fields !== undefined && sub.parts !== undefined) {
+      ctx.addIssue({ code: 'custom', message: 'fields are declared on a sub-criterion without parts', path: ['fields'] });
+    }
+    if (sub.fields !== undefined && Object.keys(sub.fields).length === 0) {
+      ctx.addIssue({ code: 'custom', message: 'declare at least one field, or leave fields out', path: ['fields'] });
+    }
     const hasRoute = sub.scope?.includes('route') ?? false;
     if (hasRoute && sub.route_keys === undefined) {
       ctx.addIssue({ code: 'custom', message: 'required with scope route', path: ['route_keys'] });
@@ -528,6 +574,16 @@ export function countryRowIssues(
     }
     if (fact.status === 'found' && sub.speed === 'bulk' && fact.data_year === undefined) {
       issues.push({ path: [...path, 'data_year'], message: 'a bulk value needs data_year' });
+    }
+    if (sub.fields !== undefined && (fact.status === 'found' || fact.status === 'none_in_law')) {
+      for (const [name, field] of Object.entries(sub.fields)) {
+        const at = [...path, 'details', name];
+        if (fact.details === undefined || !(name in fact.details)) {
+          issues.push({ path: at, message: `required: the catalogue declares the ${field.type} field ${name}` });
+          continue;
+        }
+        for (const message of fieldValueIssues(field.type, fact.details[name])) issues.push({ path: at, message });
+      }
     }
     const distinct = sourcesBehind(cited).size;
     if (fact.independent_sources > distinct) {

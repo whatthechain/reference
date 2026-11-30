@@ -47,3 +47,67 @@ criteria:
         parts:
           - compulsory-years
           - language
+      - id: partner-residence
+        name: Partner residence
+        description: Residence for a partner, per passport and partnership.
+        kind: scored-candidate
+        speed: full
+        scope:
+          - passport
+          - partnership
+      - id: passport-reach
+        name: Passport reach
+        description: Where the country's own passport travels without a visa.
+        kind: scored-candidate
+        speed: full
+        scope:
+          - destination
+  - id: general-tax
+    name: General tax
+    description: Who is taxed, and on what.
+    sub_criteria:
+      - id: citizenship-taxation
+        name: Citizenship taxation
+        description: Whether citizens abroad are taxed.
+        kind: scored-candidate
+        speed: full
+        dated: true
+  - id: living
+    name: Living
+    description: Daily life and family.
+    sub_criteria:
+      - id: languages
+        name: Languages
+        description: The languages authorities use and accept.
+        kind: scored-candidate
+        speed: full
+        fields:
+          authority_languages:
+            type: languages
+            description:
+              The spoken and written languages a person may use with authorities; regional where only in part of the
+              country.
+      - id: childcare
+        name: Childcare
+        description: Public childcare and its cost.
+        kind: scored-candidate
+        speed: full
+  - id: state-society
+    name: State and society
+    description: Duties and recognition.
+    sub_criteria:
+      - id: conscription
+        name: Conscription
+        description: Compulsory military or substitute service.
+        kind: orientation
+        speed: full
+        dated: true
+        fields:
+          compulsory_service_in_force:
+            type: boolean
+            description: True when a statute in force calls people up to serve in peacetime; a duty to register only is false.
+      - id: partnership-recognition
+        name: Partnership recognition
+        description: Which partnerships the law recognises.
+        kind: orientation
+        speed: full
