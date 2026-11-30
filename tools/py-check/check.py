@@ -66,7 +66,7 @@ def check(path):
     return errors
 
 
-CONTENT = ["categories", "changes", "committee", "measurements", "method", "products", "registers", "sources", "translations", "wording"]
+CONTENT = ["categories", "changes", "committee", "countries", "measurements", "method", "products", "registers", "sources", "translations", "wording"]
 DESK_ONLY = {"tier", "reach", "desk_ceiling", "gaps"}  # ADR-155: never in a release, nor natural persons
 PERSON_KEYS = {"person", "persons", "individual", "individuals"}
 
@@ -221,6 +221,90 @@ def check_research(lib, generated_at):  # RD-M1: research data beyond the rankin
     return errors
 
 
+COUNTRY_DESK_ONLY = {"searched", "LEGAL_REVIEW"}  # ADR-193 of the platform: search logs and desk markers stay on the desk
+COUNTRY_KINDS = {"rule-change", "restriction", "capital-control", "freeze", "currency", "bank-failure", "expropriation",
+                 "default", "listing", "state-control", "state-rescue"}
+
+
+def country_cites(f):  # every evidence id a country fact cites: the fact, its pending items and sub-national notes
+    ids = list(f.get("evidence", [])) + [e for p in f.get("pending", []) for e in p["evidence"]]
+    sn = f.get("subnational") or {}
+    for n in ([sn] if "units" in sn else list(sn.values())):
+        ids += n.get("evidence", []) + [e for x in [n.get("low"), n.get("high")] + n.get("values", []) if x for e in x.get("evidence", [])]
+    return ids
+
+
+def check_countries(lib):  # ADR-193 of the platform: the country comparison's facts (no scores)
+    c = lib.get("countries")
+    if c is None:
+        return []
+    errors, srcs = [], {x["id"] for x in lib["sources"]}
+    def desk(v, at):
+        if isinstance(v, list):
+            return [e for i, x in enumerate(v) for e in desk(x, f"{at}[{i}]")]
+        if not isinstance(v, dict):
+            return []
+        return [f"{at}.{k}: desk-only field" for k in v if k in COUNTRY_DESK_ONLY] + [e for k, x in v.items() for e in desk(x, f"{at}.{k}")]
+    errors += desk(c, "countries")
+    errors += leaks(c, "countries")
+    rows = [r["id"] for r in c["rows"]]
+    for key in ("rows", "facts", "evidence", "events"):
+        ids = [x["id"] if key == "rows" else x["product_id"] for x in c.get(key, [])]
+        errors += [] if ids == sorted(set(ids)) else [f"countries.{key}: not sorted or duplicated"]
+        errors += [f"countries.{key}.{i}: no such row" for i in ids if key != "rows" and i not in rows]
+    ev = {f["product_id"]: {i["id"]: i["sources"] for i in f["items"]} for f in c["evidence"]}
+    for f in c["evidence"]:
+        errors += [f"countries.evidence.{f['product_id']}.{i['id']}: unknown source {s}" for i in f["items"] for s in i["sources"] if s not in srcs]
+    subs = {(cr["id"], s["id"]): s for cr in c["catalogue"]["criteria"] for s in cr["sub_criteria"]}
+    for f in c["facts"]:
+        pid, known = f["product_id"], ev.get(f["product_id"], {})
+        errors += [f"{pid}.profile: unknown evidence id {e}" for e in f["profile"]["evidence"] if e not in known]
+        seen = set()
+        for cid, entries in f["criteria"].items():
+            for sid, entry in entries.items():
+                at, sub = f"{pid}.criteria.{cid}.{sid}", subs.get((cid, sid))
+                if sub is None:
+                    errors.append(f"{at}: not in the catalogue")
+                    continue
+                seen.add((cid, sid))
+                facts = entry["parts"] if "parts" in entry else {None: entry}
+                if sub.get("parts") and set(facts) != set(sub["parts"]):
+                    errors.append(f"{at}: parts {sorted(k for k in facts if k)} != {sub['parts']}")
+                cited_all = set()
+                for name, x in facts.items():
+                    w = at + (f".parts.{name}" if name else "")
+                    cited = country_cites(x)
+                    errors += [f"{w}: unknown evidence id {e}" for e in cited if e not in known]
+                    distinct = {s for e in cited for s in known.get(e, [])}
+                    if x["status"] != "not_found":
+                        cited_all |= distinct
+                    if x["status"] == "not_found" and (x.get("value") is not None or x["independent_sources"] != 0):
+                        errors.append(f"{w}: not_found with a value or a source count")
+                    if x["status"] in ("found", "none_in_law") and not x.get("evidence"):
+                        errors.append(f"{w}: {x['status']} without evidence")
+                    if x["status"] == "found" and sub.get("dated") and not (x.get("in_force_from") or x.get("in_force_not_later_than")):
+                        errors.append(f"{w}: law or tax fact without an in-force date")
+                    if x["status"] == "found" and sub["speed"] == "bulk" and "data_year" not in x:
+                        errors.append(f"{w}: bulk value without data_year")
+                    if x["independent_sources"] > len(distinct):
+                        errors.append(f"{w}: independent_sources {x['independent_sources']} > {len(distinct)} source entries cited")
+                    scope = x.get("scope", [])
+                    if scope and scope != sub.get("scope", [])[:len(scope)]:
+                        errors.append(f"{w}: scope {scope} not a leading part of {sub.get('scope', [])}")
+                if "parts" in entry and entry.get("independent_sources", 0) > len(cited_all):
+                    errors.append(f"{at}: independent_sources {entry['independent_sources']} > {len(cited_all)} across the parts")
+        errors += [f"{pid}.criteria.{cid}.{sid}: missing" for (cid, sid) in subs if (cid, sid) not in seen]
+    for f in c.get("events", []):
+        known = ev.get(f["product_id"], {})
+        kinds = {k for x in f["coverage"] for k in x["kinds"]}
+        for i, e in enumerate(f["events"]):
+            at = f"countries.events.{f['product_id']}.events[{i}]"
+            errors += [f"{at}: kind {e['kind']}"] if e["kind"] not in COUNTRY_KINDS else []
+            errors += [f"{at}: kind {e['kind']} not in coverage"] if e["kind"] not in kinds else []
+            errors += [f"{at}: unknown evidence id {x}" for x in e["evidence"] if x not in known]
+    return errors
+
+
 def check_bundle(b, root):
     errors = []
     for cid, cat in b["categories"].items():
@@ -235,6 +319,7 @@ def check_bundle(b, root):
             if (o, conf) != (p["overall_default"], p.get("overall_confidence")):
                 errors.append(f"{pid}: overall {o} ({conf}) != {p['overall_default']} ({p.get('overall_confidence')})")
     errors += check_research(b["library"], b["generated_at"])
+    errors += check_countries(b["library"])
     assessed = {a["product_id"]: a["criteria"] for a in b["library"]["assessments"]}
     for cat in b["categories"].values():
         for pid, p in cat["products"].items():

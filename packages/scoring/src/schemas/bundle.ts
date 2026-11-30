@@ -16,6 +16,7 @@ import {
 } from './ids.ts';
 import { CHANGE_EVENT_TYPES } from './changes.ts';
 import { committeeDocumentSchema } from './committee.ts';
+import { countriesIssues, countriesLibrarySchema } from './countries.ts';
 import { conflictEntrySchema } from './conflicts.ts';
 import { sourceSchema } from './library.ts';
 import {
@@ -316,6 +317,12 @@ export const bundleLibrarySchema = z
     measurement_protocols: z.array(measurementProtocolSchema).optional(),
     measurements: z.array(measurementFileSchema).optional(),
     traffic: z.array(trafficFileSchema).optional(),
+    /**
+     * The country comparison (ADR-187, ADR-193 of the platform): the facts catalogue, the rows and
+     * their facts, evidence and events. Facts only: no row is scored, ranked or in `products`.
+     * Optional and absent when the release carries no country.
+     */
+    countries: countriesLibrarySchema.optional(),
   })
   .superRefine((library, ctx) => {
     const byId = (list: readonly { id: string }[]) => list.map((entry) => entry.id);
@@ -364,6 +371,12 @@ export const bundleLibrarySchema = z
       library.evidence.map((file) => [file.product_id, new Set(byId(file.items))]),
     );
     checkResearchData(library, products, evidenceIds, ctx);
+    if (library.countries !== undefined) {
+      const sourceIds = new Set(byId(library.sources));
+      for (const issue of countriesIssues(library.countries, sourceIds)) {
+        ctx.addIssue({ code: 'custom', message: issue.message, path: ['countries', ...issue.path] });
+      }
+    }
     library.evidence.forEach((file, index) => {
       if (!products.has(file.product_id)) {
         ctx.addIssue({

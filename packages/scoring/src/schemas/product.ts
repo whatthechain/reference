@@ -85,6 +85,9 @@ export const productSchema = z
   .meta({ title: 'Product', description: 'A rated product (products/<category>/<name>/).' });
 
 /** One sourced fact about a product. */
+/** Whose wording an evidence statement is (ADR-193 of the platform). */
+export const EVIDENCE_TRANSLATIONS = ['desk', 'official', 'none'] as const;
+
 export const evidenceItemSchema = z
   .strictObject({
     id: evidenceIdSchema,
@@ -94,6 +97,20 @@ export const evidenceItemSchema = z
     retrieved_on: dateSchema,
     /** Optional deep link into the source (page, section, release note). */
     url: httpUrlSchema.optional(),
+    /** Where in the source: the article, section or paragraph (`§ 27a Abs. 1 Z 2 EStG`). */
+    article: textSchema.optional(),
+    /** The source's title in its original language. */
+    original_title: textSchema.optional(),
+    /** The language the source was read in (BCP 47: `de`, `es`, `en`). */
+    language: z
+      .string()
+      .regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/, { error: 'must be a language tag (en, de, pt-BR)' })
+      .optional(),
+    /**
+     * Whose wording the statement is when the source is in another language: `desk` (the desk's
+     * own translation, labelled as such), `official` (an official translation), `none` (same language).
+     */
+    translation: z.enum(EVIDENCE_TRANSLATIONS).optional(),
   })
   .meta({ title: 'Evidence item', description: 'A sourced fact with its retrieval date.' });
 

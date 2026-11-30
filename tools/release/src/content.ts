@@ -8,6 +8,15 @@ import { isMap, isScalar, isSeq, parse, parseDocument, Scalar } from 'yaml';
 import { compareProductIds, type ProductInput } from '@whatthechain/scoring';
 import {
   CHANGES_FILE,
+  countryRowIssues,
+  parseCountryCatalogue,
+  parseCountryEvents,
+  parseCountryFacts,
+  parseCountryRow,
+  type CountryCatalogue,
+  type CountryEventsFile,
+  type CountryFactsFile,
+  type CountryRow,
   basisIssues,
   reasonsIssues,
   catalogueOf,
@@ -80,6 +89,7 @@ export const CONTENT_DIRS = [
   'categories',
   'changes',
   'committee',
+  'countries',
   'measurements',
   'method',
   'products',
@@ -119,6 +129,16 @@ export interface ProductEntry {
   readonly traffic: Loaded<TrafficFile> | undefined;
 }
 
+/** One jurisdiction of the country comparison (countries/<cc>/, ADR-193 of the platform). */
+export interface CountryEntry {
+  readonly id: string;
+  readonly dir: string;
+  readonly row: Loaded<CountryRow>;
+  readonly facts: Loaded<CountryFactsFile> | undefined;
+  readonly evidence: Loaded<EvidenceFile> | undefined;
+  readonly events: Loaded<CountryEventsFile> | undefined;
+}
+
 export interface Content {
   readonly root: string;
   /** Every input file of a release, relative to the root, in code-unit order. */
@@ -143,6 +163,10 @@ export interface Content {
   readonly measurementProtocols: ReadonlyMap<string, Loaded<MeasurementProtocol>>;
   /** Measurement series (measurements/<protocol>/<category>/<name>.yaml), in path order. */
   readonly measurements: readonly Loaded<MeasurementFile>[];
+  /** The country comparison's catalogue (countries/catalogue.yaml); null when the tree has none. */
+  readonly countryCatalogue: Loaded<CountryCatalogue> | null;
+  /** The country rows (countries/<cc>/), by id. */
+  readonly countries: ReadonlyMap<string, CountryEntry>;
 }
 
 const isDir = (path: string) => existsSync(path) && statSync(path).isDirectory();
@@ -488,6 +512,66 @@ function load(root: string, out: Collector) {
     }
   }
 
+  // The country comparison (ADR-193 of the platform): countries/catalogue.yaml and one directory
+  // per row, countries/<cc>/{row,facts,evidence,events}.yaml.
+  let countryCatalogue: Loaded<CountryCatalogue> | null = null;
+  if (files.includes('countries/catalogue.yaml')) {
+    expect('countries/catalogue.yaml');
+    const data = out.read('countries/catalogue.yaml', parseCountryCatalogue);
+    if (data !== null) countryCatalogue = { file: 'countries/catalogue.yaml', data };
+  }
+  const countries = new Map<string, CountryEntry>();
+  const countryFile = /^countries\/([^/]+)\/(?:row|facts|evidence|events)\.yaml$/;
+  const countryDirs = new Set<string>();
+  for (const file of files.filter((f) => f.startsWith('countries/'))) {
+    const match = countryFile.exec(file);
+    if (match) {
+      expect(file);
+      countryDirs.add(`countries/${match[1] ?? ''}`);
+    }
+  }
+  for (const dir of [...countryDirs].sort(compareText)) {
+    const rowPath = `${dir}/row.yaml`;
+    if (!files.includes(rowPath)) {
+      out.add(rowPath, '(file)', 'missing: every country directory needs a row.yaml');
+      continue;
+    }
+    const row = out.read(rowPath, parseCountryRow, true);
+    const optional = <T>(
+      name: string,
+      parser: (input: unknown, source?: string) => T,
+      quoted = false,
+    ) => {
+      const path = `${dir}/${name}.yaml`;
+      if (!files.includes(path)) return undefined;
+      const data = out.read(path, parser, true, quoted ? unquotedEventDates : undefined);
+      return data === null ? undefined : { file: path, data };
+    };
+    const facts = optional('facts', parseCountryFacts);
+    const evidence = optional('evidence', parseEvidence);
+    const events = optional('events', parseCountryEvents, true);
+    if (row === null) continue;
+    if (row.id !== dir) {
+      out.add(rowPath, 'id', `must match the directory (${dir})`);
+      continue;
+    }
+    countries.set(row.id, {
+      id: row.id,
+      dir,
+      row: { file: rowPath, data: row },
+      facts,
+      evidence,
+      events,
+    });
+  }
+  if (
+    countries.size > 0 &&
+    countryCatalogue === null &&
+    !files.includes('countries/catalogue.yaml')
+  ) {
+    out.add('countries/catalogue.yaml', '(file)', 'missing: country rows need the catalogue');
+  }
+
   const moved = (file: string) => MOVED_DIRS.some((dir) => file.startsWith(`${dir}/`));
   for (const file of files) {
     if (known.has(file) || file.endsWith('.md') || moved(file)) continue;
@@ -514,6 +598,8 @@ function load(root: string, out: Collector) {
     translations,
     measurementProtocols,
     measurements,
+    countryCatalogue,
+    countries,
   } satisfies Content;
 }
 
@@ -691,6 +777,8 @@ function checkReferences(content: Content, out: Collector): void {
     }
   }
 
+  checkCountries(content, out);
+
   for (const { file, data } of content.measurements) {
     const protocol = content.measurementProtocols.get(data.protocol);
     if (protocol === undefined) {
@@ -730,6 +818,48 @@ function checkReferences(content: Content, out: Collector): void {
         );
       }
     });
+  }
+}
+
+/** The country rows against the catalogue, their own files and the source register. */
+function checkCountries(content: Content, out: Collector): void {
+  for (const entry of content.countries.values()) {
+    const { facts, evidence, events } = entry;
+    for (const name of ['facts', 'evidence'] as const) {
+      const path = `${entry.dir}/${name}.yaml`;
+      // A file that is present but invalid is reported by its own schema issues.
+      if (!content.files.includes(path))
+        out.add(path, '(file)', `missing: every country row needs ${name}.yaml`);
+    }
+    for (const file of [facts, evidence, events]) {
+      if (file !== undefined && file.data.product_id !== entry.id)
+        out.add(file.file, 'product_id', `must be ${entry.id}`);
+    }
+    for (const item of evidence?.data.items ?? []) {
+      item.sources.forEach((id, i) => {
+        if (!content.sources.has(id)) {
+          out.add(
+            evidence!.file,
+            formatPath(['items', evidence!.data.items.indexOf(item), 'sources', i]),
+            `unknown source ${JSON.stringify(id)}`,
+          );
+        }
+      });
+    }
+    if (facts === undefined || evidence === undefined || content.countryCatalogue === null)
+      continue;
+    const items = new Map(evidence.data.items.map((item) => [item.id, item.sources]));
+    for (const issue of countryRowIssues(
+      content.countryCatalogue.data,
+      facts.data,
+      (id) => items.get(id),
+      events?.data,
+    )) {
+      const [head, ...rest] = issue.path;
+      if (head === 'events' && events !== undefined)
+        out.add(events.file, formatPath(issue.path), issue.message);
+      else out.add(facts.file, formatPath([head ?? '', ...rest]), issue.message);
+    }
   }
 }
 

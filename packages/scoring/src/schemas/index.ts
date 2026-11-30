@@ -10,6 +10,12 @@ import { bundleSchema } from './bundle.ts';
 import { changesFileSchema } from './changes.ts';
 import { committeeDocumentSchema, committeeFrontMatterSchema } from './committee.ts';
 import { conflictEntrySchema } from './conflicts.ts';
+import {
+  countryCatalogueSchema,
+  countryEventsFileSchema,
+  countryFactsFileSchema,
+  countryRowSchema,
+} from './countries.ts';
 import { parseWith } from './errors.ts';
 import { sourceSchema } from './library.ts';
 import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
@@ -33,6 +39,7 @@ export * from './bundle.ts';
 export * from './changes.ts';
 export * from './committee.ts';
 export * from './conflicts.ts';
+export * from './countries.ts';
 export * from './errors.ts';
 export * from './ids.ts';
 export * from './json-schema.ts';
@@ -86,3 +93,11 @@ export const parseMeasurement = (input: unknown, source?: string) =>
   parseWith(measurementFileSchema, input, source);
 export const parseTraffic = (input: unknown, source?: string) =>
   parseWith(trafficFileSchema, input, source);
+export const parseCountryCatalogue = (input: unknown, source?: string) =>
+  parseWith(countryCatalogueSchema, input, source);
+export const parseCountryRow = (input: unknown, source?: string) =>
+  parseWith(countryRowSchema, input, source);
+export const parseCountryFacts = (input: unknown, source?: string) =>
+  parseWith(countryFactsFileSchema, input, source);
+export const parseCountryEvents = (input: unknown, source?: string) =>
+  parseWith(countryEventsFileSchema, input, source);

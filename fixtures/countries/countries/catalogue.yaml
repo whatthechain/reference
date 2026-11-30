@@ -1,0 +1,49 @@
+# Fictional facts catalogue for the country fixtures (ADR-193 of the platform).
+version: 1.0.0
+criteria:
+  - id: tax
+    name: Tax
+    description: Tax rules for individuals.
+    sub_criteria:
+      - id: income-tax
+        name: Income tax
+        description: Top rate per livelihood.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - livelihood
+      - id: wealth-tax
+        name: Wealth tax
+        description: Any tax on net wealth.
+        kind: orientation
+        speed: full
+        dated: true
+      - id: tax-level
+        name: Tax level
+        description: Tax revenue as a share of GDP.
+        kind: scored-candidate
+        speed: bulk
+  - id: residency
+    name: Residency
+    description: Residence, citizenship and passports.
+    sub_criteria:
+      - id: permanent-residence
+        name: Permanent residence
+        description: Years to permanent residence per route.
+        kind: scored-candidate
+        speed: full
+        scope:
+          - passport
+          - route
+        route_keys:
+          - general
+          - skilled-worker
+      - id: schools
+        name: Schools
+        description: Compulsory schooling and language of instruction.
+        kind: fact-only
+        speed: full
+        parts:
+          - compulsory-years
+          - language

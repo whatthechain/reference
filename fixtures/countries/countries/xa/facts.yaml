@@ -1,0 +1,109 @@
+# Fictional fixture (ADR-193 of the platform): an invented jurisdiction, never a real country.
+product_id: countries/xa
+profile:
+  official_name: Republik Examplia
+  official_name_en: Republic of Examplia
+  iso_alpha2: XA
+  tax_jurisdiction: Examplia (national law)
+  parent: null
+  currency: EUR
+  official_languages:
+    - de
+  authorities:
+    tax_authority: Examplia Tax Office
+  subnational: null
+  evidence:
+    - ev-001
+criteria:
+  tax:
+    income-tax:
+      status: found
+      summary: Examplia taxes income at up to 45 %.
+      value:
+        employed: 45 %
+        self-employed: 45 %
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      scope:
+        - livelihood
+      in_force_from: '2020-01-01'
+      pending:
+        - stage: enacted
+          effective: '2027-01-01'
+          summary: Examplia lowers the top rate to 42 % from 2027.
+          evidence:
+            - ev-001
+      subnational:
+        units: provinces
+        units_total: 5
+        units_read:
+          - XA-01
+          - XA-02
+        year: 2026
+        basis: read
+        measure: surcharge
+        low:
+          unit: XA-01
+          value: 0 %
+          evidence:
+            - ev-001
+        high:
+          unit: XA-02
+          value: 2 %
+          evidence:
+            - ev-001
+    wealth-tax:
+      status: none_in_law
+      summary: Examplia levies no wealth tax.
+      value: null
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      in_force_not_later_than: '2026-11-19'
+    tax-level:
+      status: found
+      summary: Examplia collects 38.1 % of GDP in taxes.
+      value: 38.1
+      evidence:
+        - ev-002
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      data_year: 2024
+  residency:
+    permanent-residence:
+      status: found
+      summary: Examplia grants permanent residence after five years.
+      value:
+        EU-EEA-CH:
+          all: 5 years
+        US:
+          general: 5 years
+          skilled-worker: 3 years
+      evidence:
+        - ev-001
+      independent_sources: 1
+      checked_on: '2026-11-19'
+      scope:
+        - passport
+        - route
+    schools:
+      parts:
+        compulsory-years:
+          status: found
+          summary: Examplia has nine years of compulsory schooling.
+          value: 9
+          evidence:
+            - ev-001
+          independent_sources: 1
+          checked_on: '2026-11-19'
+        language:
+          status: not_found
+          summary: No rule on the language of instruction was found for Examplia.
+          value: null
+          independent_sources: 0
+          checked_on: '2026-11-19'
+      independent_sources: 1
+      checked_on: '2026-11-19'

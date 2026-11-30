@@ -49,6 +49,11 @@ export const sourceSchema = z
     adapter: kebabIdSchema.optional(),
     /** Editorial note: open licence questions, series scope, retrieval caveats. */
     note: textSchema.optional(),
+    /**
+     * The publisher's stance, for an index or a ranking (ADR-187 of the platform): who publishes
+     * it, how it is built, what it leans towards. Shown beside the value.
+     */
+    stance: textSchema.optional(),
   })
   .meta({ title: 'Source', description: 'A source register entry.' });
 

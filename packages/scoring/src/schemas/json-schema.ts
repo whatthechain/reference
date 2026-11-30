@@ -3,6 +3,12 @@ import { bundleSchema } from './bundle.ts';
 import { changesFileSchema } from './changes.ts';
 import { committeeFrontMatterSchema } from './committee.ts';
 import { conflictEntrySchema } from './conflicts.ts';
+import {
+  countryCatalogueSchema,
+  countryEventsFileSchema,
+  countryFactsFileSchema,
+  countryRowSchema,
+} from './countries.ts';
 import { sourceSchema } from './library.ts';
 import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
 import {
@@ -28,6 +34,10 @@ export const FILE_SCHEMAS = {
   changes: changesFileSchema,
   'committee-front-matter': committeeFrontMatterSchema,
   'conflict-entry': conflictEntrySchema,
+  'country-catalogue': countryCatalogueSchema,
+  'country-events': countryEventsFileSchema,
+  'country-facts': countryFactsFileSchema,
+  'country-row': countryRowSchema,
   criterion: criterionSchema,
   events: eventsFileSchema,
   evidence: evidenceFileSchema,
