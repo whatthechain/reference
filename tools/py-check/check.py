@@ -271,6 +271,9 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
                 if sub.get("parts") and set(facts) != set(sub["parts"]):
                     errors.append(f"{at}: parts {sorted(k for k in facts if k)} != {sub['parts']}")
                 cited_all = set()
+                if "parts" in entry:
+                    errors += [f"{at}: unknown evidence id {e}" for e in entry.get("evidence", []) if e not in known]
+                    cited_all |= {s for e in entry.get("evidence", []) for s in known.get(e, [])}
                 for name, x in facts.items():
                     w = at + (f".parts.{name}" if name else "")
                     cited = country_cites(x)

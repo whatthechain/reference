@@ -170,7 +170,13 @@ export const countryRowSchema = z
 
 const evidenceRefs = uniqueList(evidenceIdSchema);
 const someEvidence = evidenceRefs.min(1, { error: 'must cite at least one evidence item' });
-const dateOrMap = z.union([dateSchema, z.record(kebabIdSchema, dateSchema.nullable())]);
+/** A component key of a fact: kebab or snake case, or a code (`AT`, `bna_s6`, `cash-access`). */
+const componentKey = z
+  .string()
+  .regex(/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/, { error: 'must be a component key (letters, digits, - or _)' });
+/** A date, or a year or month where the day is not known (`'2016-06'`, `'1977'`; quoted in YAML). */
+const factDate = partialDateSchema;
+const dateOrMap = z.union([factDate, z.record(componentKey, factDate.nullable())]);
 
 const subnationalEndSchema = z.strictObject({
   unit: textSchema,
@@ -229,14 +235,21 @@ export const countryFactSchema = z
     /** not_applicable only: why it does not apply. */
     reason: textSchema.optional(),
     value: jsonValueSchema.optional(),
+    /**
+     * Further recorded components that are not keyed by the fact's scope (fees, processing times,
+     * contributions, a note on how to read the value): component key → plain data.
+     */
+    details: z.record(componentKey, jsonValueSchema).optional(),
     /** The axes `value` is keyed by, in nesting order: a leading subset of the catalogue's scope. */
     scope: uniqueList(z.enum(SCOPE_AXES)).min(1).optional(),
     in_force_from: dateOrMap.optional(),
     /** The day of the version read, when the first day in force is not known. */
     in_force_not_later_than: dateSchema.optional(),
     applies_from: dateOrMap.optional(),
-    /** Bulk values: the dataset's year. */
-    data_year: z.int().min(1900).max(2100).optional(),
+    /** Bulk values: the dataset's year, or one per component (one per index). */
+    data_year: z
+      .union([z.int().min(1900).max(2100), z.record(componentKey, z.int().min(1900).max(2100))])
+      .optional(),
     pending: z.array(pendingChangeSchema).optional(),
     subnational: subnationalSchema.nullable().optional(),
     evidence: evidenceRefs.optional(),
@@ -259,6 +272,7 @@ export const countryFactSchema = z
       if (fact.value !== undefined && fact.value !== null) issue('a not_found fact has no value', 'value');
       if (fact.independent_sources !== 0) issue('0 for a not_found fact', 'independent_sources');
       if (fact.scope !== undefined) issue('a not_found fact has no value to scope', 'scope');
+      if (fact.details !== undefined) issue('a not_found fact has no details', 'details');
     }
     if (fact.scope !== undefined && (typeof fact.value !== 'object' || fact.value === null || Array.isArray(fact.value))) {
       issue('scope needs a value keyed by its axes', 'value');
@@ -266,7 +280,7 @@ export const countryFactSchema = z
     if (
       typeof fact.in_force_from === 'string' &&
       fact.in_force_not_later_than !== undefined &&
-      fact.in_force_not_later_than < fact.in_force_from
+      fact.in_force_not_later_than < periodFirstDay(fact.in_force_from)
     ) {
       issue('must not be before in_force_from', 'in_force_not_later_than');
     }
@@ -288,6 +302,9 @@ export const countryFactPartsSchema = z.strictObject({
   parts: z
     .record(kebabIdSchema, countryFactSchema)
     .refine((parts) => Object.keys(parts).length > 0, { error: 'must hold at least one part' }),
+  /** What splits the sub-criterion into these parts (an acquisition date, a transition rule). */
+  summary: textSchema.optional(),
+  evidence: evidenceRefs.optional(),
   /** Distinct source entries cited across the parts. */
   independent_sources: z.int().min(0).optional(),
   checked_on: dateSchema.optional(),
@@ -566,7 +583,8 @@ export function countryRowIssues(
         for (const name of sub.parts) if (!names.includes(name)) issues.push({ path: [...path, 'parts'], message: `part ${name} missing` });
         for (const name of names) if (!sub.parts.includes(name)) issues.push({ path: [...path, 'parts', name], message: `unknown part ${JSON.stringify(name)}` });
       }
-      const all: string[] = [];
+      const all: string[] = [...(entry.evidence ?? [])];
+      cite(entry.evidence ?? [], [...path, 'evidence']);
       for (const [name, fact] of Object.entries(entry.parts)) {
         checkFact(fact, sub, [...path, 'parts', name]);
         if (fact.status !== 'not_found') all.push(...factEvidence(fact));

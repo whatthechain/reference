@@ -13,7 +13,7 @@ presets are the rating committee's and come with the second release.
 | `<cc>/events.yaml`   | Optional: dated events with the country kinds and the `coverage` searched per kind                                                                                                                                                                                           |
 
 A fact has `status` (`found`, `none_in_law`, `not_found`, `not_applicable`), `summary`, `value` (plain data, keyed by
-its `scope` axes where it has one), dates (`in_force_from`, `in_force_not_later_than`, `applies_from`, `data_year`),
+its `scope` axes where it has one), `details` (further components not keyed by the scope: fees, processing times, a note on reading the value), dates (`in_force_from` and `applies_from`, each a date, a year or month where the day is not known, or a map per component; `in_force_not_later_than`, a full date; `data_year`, one year or one per component),
 `pending` changes with their stage, an optional `subnational` note, `evidence`, `shared_from` (shared-record facts
 inlined at export), `independent_sources` and `checked_on`.
 

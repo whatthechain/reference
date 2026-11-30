@@ -188,6 +188,8 @@ export function factsSample(): CountryFactsFile {
               in_force_from: undefined,
             }),
           },
+          summary: 'Examplia splits its school rules in two.',
+          evidence: ['ev-001'],
           independent_sources: 1,
           checked_on: '2026-11-19',
         },
@@ -326,6 +328,27 @@ describe('country row and facts', () => {
       [],
     );
     expect(check({ value: { a: [1, 'x', true, null] } })).toEqual([]);
+    expect(check({ in_force_from: '2016-06', applies_from: { rate: '1977' }, data_year: { pisa_mathematics: 2022 } })).toEqual([]);
+    expect(check({ in_force_from: '2016-06', in_force_not_later_than: '2016-05-31' })).toContain('must not be before in_force_from');
+    expect(check({ data_year: { index: 1800 } }).length).toBeGreaterThan(0);
+    expect(
+      check({ details: { fees: 'EUR 113', processing_time: null, note: 'read with x' } }),
+    ).toEqual([]);
+    expect(check({ details: { 'bad key': 1 } }).length).toBeGreaterThan(0);
+    expect(
+      check({
+        in_force_from: { AT: '2020-01-01', bna_s6: '1983-01-01', 'cash-access': '2024-01-01' },
+      }),
+    ).toEqual([]);
+    expect(
+      check({
+        status: 'not_found',
+        value: null,
+        independent_sources: 0,
+        evidence: undefined,
+        details: { fees: 'x' },
+      }),
+    ).toContain('a not_found fact has no details');
     expect(check({ value: { a: Number.NaN } })).toContain(
       'must be plain data (text, number, true/false, list or map)',
     );
