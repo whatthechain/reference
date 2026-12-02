@@ -30,6 +30,8 @@ export const sourceSchema = z
   .strictObject({
     id: sourceIdSchema,
     publisher: textSchema,
+    /** The publisher's shorthand a chart shows as its credit (ADR-203 of the platform). */
+    short_name: z.string().regex(/^[A-Z][A-Z0-9]{1,11}$/).optional(),
     title: textSchema,
     url: httpUrlSchema,
     /** The publisher's dataset code, when the source is a data series. */

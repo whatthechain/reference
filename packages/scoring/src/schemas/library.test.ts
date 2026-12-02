@@ -36,4 +36,15 @@ describe('source', () => {
       'must be src-<publisher>-<slug>',
     );
   });
+
+  it('accepts an upper-case shorthand and its absence', () => {
+    expect(parseSource({ ...source, short_name: 'ECB' }).short_name).toBe('ECB');
+    expect(parseSource({ ...source, short_name: 'WORLDBANK' }).short_name).toBe('WORLDBANK');
+    expect(parseSource({ ...source, short_name: 'A1' }).short_name).toBe('A1');
+    expect(parseSource(source).short_name).toBeUndefined();
+  });
+
+  it.each(['ecb', 'E CB', '1ECB', 'E', 'ABCDEFGHIJKLM', ''])('refuses the shorthand %j', (value) => {
+    expect(validate(sourceSchema, { ...source, short_name: value })[0]?.path).toBe('short_name');
+  });
 });
