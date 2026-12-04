@@ -11,6 +11,7 @@ import {
   countrySubCriterionSchema,
   EVENT_KINDS,
   FIELD_TYPES,
+  FILTER_FIELD_TYPES,
   fieldValueIssues,
   factEvidence,
   isFactParts,
@@ -505,7 +506,8 @@ describe('catalogue-declared fields (filters decide without prose)', () => {
   const plain = { in_force_from: undefined };
 
   it('accepts typed values in details, and none on a not-found fact', () => {
-    expect(FIELD_TYPES).toEqual(['boolean', 'languages']);
+    expect(FILTER_FIELD_TYPES).toEqual(['boolean', 'languages']);
+    expect(FIELD_TYPES).toHaveLength(7);
     expect(
       issues(
         facts(
@@ -545,6 +547,89 @@ describe('catalogue-declared fields (filters decide without prose)', () => {
     expect(validate(countrySubCriterionSchema, { ...base, fields: {} }).length).toBeGreaterThan(0);
     expect(validate(countrySubCriterionSchema, { ...base, fields: { 'Bad-Key': field } }).length).toBeGreaterThan(0);
     expect(validate(countrySubCriterionSchema, { ...base, fields: { a: { type: 'number', description: 'X.' } } }).length).toBeGreaterThan(0);
+  });
+});
+
+describe('chart declarations and typed chart values (desk prompt of 2026-12-02)', () => {
+  const base = { id: 'x', name: 'X', description: 'X.', kind: 'fact-only', speed: 'full' };
+  const rate = { type: 'number', unit: 'percent', unit_words: '% of income', decimals: 1 };
+  const answer = { type: 'category', answers: [{ code: 'levied', label: 'Levied' }, { code: 'not-levied', label: 'Not levied' }], none_in_law: 'not-levied' };
+
+  it('declares a chart that names declared fields of a fitting type', () => {
+    expect(validate(countrySubCriterionSchema, { ...base, chart: { form: 'strip', field: 'top_rate', question: 'How high?' }, fields: { top_rate: rate } })).toEqual([]);
+    expect(validate(countrySubCriterionSchema, { ...base, chart: { form: 'none' } })).toEqual([]);
+    expect(validate(countrySubCriterionSchema, { ...base, chart: { form: 'strip', field: 'top_rate', question: 'How high?' } }).length).toBeGreaterThan(0);
+    expect(validate(countrySubCriterionSchema, { ...base, chart: { form: 'count', field: 'top_rate', question: 'How high?' }, fields: { top_rate: rate } }).length).toBeGreaterThan(0);
+    expect(validate(countrySubCriterionSchema, { ...base, chart: { form: 'strip', field: 'top_rate', question: 'How high' }, fields: { top_rate: rate } }).length).toBeGreaterThan(0);
+    expect(validate(countrySubCriterionSchema, { ...base, chart: { form: 'none', field: 'top_rate' }, fields: { top_rate: rate } }).length).toBeGreaterThan(0);
+    expect(validate(countrySubCriterionSchema, { ...base, parts: ['a', 'b'], chart: { form: 'strip', field: 'top_rate', question: 'How high?', part: 'a' }, fields: { top_rate: rate } })).toEqual([]);
+    expect(validate(countrySubCriterionSchema, { ...base, parts: ['a', 'b'], chart: { form: 'strip', field: 'top_rate', question: 'How high?' }, fields: { top_rate: rate } }).length).toBeGreaterThan(0);
+    expect(validate(countrySubCriterionSchema, { ...base, fields: { top_rate: { ...rate, unit_words: '% of GDP' } } }).length).toBeGreaterThan(0);
+    expect(validate(countrySubCriterionSchema, { ...base, fields: { answer: { ...answer, none_in_law: 'nil' } } }).length).toBeGreaterThan(0);
+  });
+
+  it('checks typed values against their declaration', () => {
+    expect(fieldValueIssues('number', { value: 45, period: 2026, coverage: 'national' })).toEqual([]);
+    expect(fieldValueIssues('number', { low: 45, high: 54, period: '2025', coverage: 'range' })).toEqual([]);
+    expect(fieldValueIssues('number', { value: '45 %', period: 2026, coverage: 'national' }).length).toBeGreaterThan(0);
+    expect(fieldValueIssues('number', { value: 45, low: 1, high: 2, period: 2026, coverage: 'range' }).length).toBeGreaterThan(0);
+    expect(fieldValueIssues('amount', { amount: 100000, currency: 'EUR', per: 'per depositor and bank' })).toEqual([]);
+    expect(fieldValueIssues('amount', { amount: 1, currency: 'euro' }).length).toBeGreaterThan(0);
+    expect(fieldValueIssues('series', { series: { '2016': 0.5, '2025': null } })).toEqual([]);
+    expect(fieldValueIssues('series', { series: {} }).length).toBeGreaterThan(0);
+    expect(fieldValueIssues('steps', { steps: [{ from: 0, label: 'taxed' }, { from: 12, label: 'tax-free' }] })).toEqual([]);
+  });
+
+  const catalogue = () => {
+    const c = catalogueSample();
+    c.criteria.push({
+      id: 'general-tax', name: 'General tax', description: 'Tax.',
+      sub_criteria: [
+        { ...base, id: 'income-tax', chart: { form: 'strip', field: 'top_rate', question: 'How high?' }, fields: { top_rate: rate, bands: { type: 'steps', unit: 'currency', unit_words: 'income a year' } } } as never,
+        { ...base, id: 'wealth-tax', chart: { form: 'count', field: 'answer', question: 'Is there one?' }, fields: { answer } } as never,
+      ],
+    });
+    c.criteria.push({ id: 'economy', name: 'Economy', description: 'Fetched.', values: 'platform', sub_criteria: [{ ...base, id: 'gdp-growth', speed: 'bulk' } as never] } as never);
+    return parseCountryCatalogue(c);
+  };
+  const plain = { in_force_from: undefined };
+  const facts = (income: CountryFact, wealth: CountryFact) => {
+    const f = factsSample();
+    f.criteria['general-tax'] = { 'income-tax': income, 'wealth-tax': wealth };
+    return f;
+  };
+  const issues = (file: CountryFactsFile) => messages(countryRowIssues(catalogue(), file, sourceOf));
+
+  it('accepts typed values and proposed values, and needs none', () => {
+    const income = fact({ ...plain, fields: { top_rate: { value: 45, period: 2026, coverage: 'national' }, bands: { steps: [{ from: 0, rate: 0 }, { from: 12348, rate_from: 14, rate_to: 42 }], currency: 'EUR' } },
+      pending: [{ stage: 'in-parliament', effective: '2027-01-01', summary: 'A bill.', evidence: ['ev-001'], fields: { top_rate: 47 } }] });
+    expect(issues(facts(income, fact({ ...plain, status: 'none_in_law', value: null, fields: { answer: 'not-levied' } })))).toEqual([]);
+    expect(issues(facts(fact(plain), fact(plain)))).toEqual([]);
+  });
+
+  it('refuses undeclared, mistyped and misplaced typed values', () => {
+    const wrong = issues(
+      facts(
+        fact({ ...plain, fields: { top_rate: { value: '45', period: 2026, coverage: 'national' }, other: 1, bands: { steps: [{ from: 10 }, { from: 5 }] } } }),
+        fact({ ...plain, status: 'none_in_law', value: null, fields: { answer: 'levied' } }),
+      ),
+    );
+    expect(wrong).toEqual(expect.arrayContaining([
+      expect.stringContaining('field other is not declared'),
+      'a none-in-law fact takes not-levied',
+      'steps must rise',
+      'currency steps need a currency',
+    ]));
+    expect(issues(facts(fact(plain), fact({ ...plain, fields: { answer: 'maybe' } })))).toEqual([expect.stringContaining('is not one of levied, not-levied')]);
+    const nf = fact({ ...plain, status: 'not_found', summary: 'Nothing found.', value: null, evidence: undefined, independent_sources: 0, fields: { answer: 'levied' } });
+    expect(messages(validate(countryFactSchema, nf))).toEqual(['a not_found fact has no typed value']);
+  });
+
+  it('records nothing for a criterion whose values the platform fetches', () => {
+    const f = facts(fact(plain), fact(plain));
+    expect(issues(f)).toEqual([]);
+    f.criteria['economy'] = { 'gdp-growth': fact({ ...plain, data_year: 2025 }) };
+    expect(issues(f)).toEqual(['the platform fetches this criterion: a release records no fact for it']);
   });
 });
 

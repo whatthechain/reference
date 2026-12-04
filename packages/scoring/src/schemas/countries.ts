@@ -87,12 +87,45 @@ export const LANGUAGE_TAG = /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
 export const LANGUAGE_CODE = /^[a-z]{2,3}$/;
 
 /**
- * The types of a catalogue-declared field: a value the platform decides on (a filter) without
- * reading prose. `boolean`: true or false. `languages`: a non-empty list of `{ code, regional? }`,
- * each code once.
+ * The types of a catalogue-declared field.
+ *
+ * Filter fields: values the platform's filters decide on, carried in a fact's `details` and required
+ * on every found or none-in-law fact. `boolean`: true or false. `languages`: a non-empty list of
+ * `{ code, regional? }`, each code once.
+ *
+ * Chart fields (desk prompt of 2026-12-02): the typed value a chart draws, carried in a fact's
+ * `fields`, never required (a value the summary does not state stays untyped). `number`: one number
+ * with a period and what it covers. `category`: one code of the catalogue's ordered answer list.
+ * `amount`: an amount in the source's currency, never converted. `series`: year to number, at most
+ * ten years. `steps`: rising thresholds with a label or rate each (a rule bar).
  */
-export const FIELD_TYPES = ['boolean', 'languages'] as const;
+export const FILTER_FIELD_TYPES = ['boolean', 'languages'] as const;
+export const CHART_FIELD_TYPES = ['number', 'category', 'amount', 'series', 'steps'] as const;
+export const FIELD_TYPES = [...FILTER_FIELD_TYPES, ...CHART_FIELD_TYPES] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
+export type FilterFieldType = (typeof FILTER_FIELD_TYPES)[number];
+export type ChartFieldType = (typeof CHART_FIELD_TYPES)[number];
+/** The unit tokens of number, series and steps fields; the reader sees `unit_words`, never the token. */
+export const FIELD_UNITS = ['percent', 'years', 'months', 'index', 'points', 'per-100k', 'per-1000', 'per-100', 'ug-m3', 'usd', 'count', 'entries'] as const;
+export const STEP_UNITS = ['months', 'years', 'currency', 'date'] as const;
+/** What a number covers when strips compare it: the whole country, the federal part only, or a range inside it. */
+export const COVERAGES = ['national', 'federal-only', 'range'] as const;
+/**
+ * The chart forms (desk prompt of 2026-12-02; mock-ups wave 10): `strip` (position strip), `count`
+ * (count row), `history` (history line), `recorded` (amounts as recorded), `rule` (rule bar), `stage`
+ * (stage track), `tally` (a register's count, shown and never compared), `none` (the fact stays text).
+ */
+export const CHART_FORMS = ['strip', 'count', 'history', 'recorded', 'rule', 'stage', 'tally', 'none'] as const;
+/** Which field types each form draws. */
+export const FORM_FIELD_TYPES: Readonly<Record<Exclude<(typeof CHART_FORMS)[number], 'none'>, readonly FieldType[]>> = {
+  strip: ['number'],
+  count: ['category', 'boolean'],
+  history: ['series'],
+  recorded: ['amount'],
+  rule: ['steps'],
+  stage: ['category'],
+  tally: ['number'],
+};
 const snakeKey = z.string().regex(/^[a-z]+(?:_[a-z]+)*$/, { error: 'must be snake_case' });
 
 /** Plain JSON data (string, number, boolean, null, list, map): a fact's recorded value. */
@@ -115,24 +148,151 @@ export const fieldLanguageSchema = z.strictObject({
   code: z.string().regex(LANGUAGE_CODE, { error: 'must be an ISO 639 code (two or three lower-case letters)' }),
   regional: z.literal(true).optional(),
 });
+
+const finite = z.number().refine(Number.isFinite, { error: 'must be a finite number' });
+/** The year or date a typed value holds for (`2026`, `'2025'`, `'2026-11-26'`). */
+const periodSchema = z.union([z.int().min(1900).max(2100), partialDateSchema]);
+const scopeKeyRef = z.string().regex(/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/, { error: 'must be a scope key' });
+const currencyCode = z.string().regex(/^[A-Z]{3}$/, { error: 'must be an ISO 4217 code' });
+
+export const numberValueSchema = z
+  .strictObject({
+    value: finite.optional(),
+    period: periodSchema,
+    coverage: z.enum(COVERAGES),
+    /** coverage range only: the lowest and highest value inside the country. */
+    low: finite.optional(),
+    high: finite.optional(),
+    /** For a scoped fact: the key whose value this is (`all`, `employed`). */
+    scope_key: scopeKeyRef.optional(),
+    note: textSchema.optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.coverage === 'range') {
+      if (v.value !== undefined) ctx.addIssue({ code: 'custom', message: 'coverage range has low and high, no value', path: ['value'] });
+      if (v.low === undefined || v.high === undefined) ctx.addIssue({ code: 'custom', message: 'coverage range needs low and high', path: ['low'] });
+      else if (v.low > v.high) ctx.addIssue({ code: 'custom', message: 'low above high', path: ['low'] });
+    } else {
+      if (v.value === undefined) ctx.addIssue({ code: 'custom', message: 'required (or coverage range with low and high)', path: ['value'] });
+      if (v.low !== undefined || v.high !== undefined) ctx.addIssue({ code: 'custom', message: 'low and high only with coverage range', path: ['low'] });
+    }
+  });
+export const amountValueSchema = z.strictObject({
+  amount: finite,
+  currency: currencyCode,
+  per: textSchema.optional(),
+  period: periodSchema.optional(),
+  scope_key: scopeKeyRef.optional(),
+  note: textSchema.optional(),
+});
+export const seriesValueSchema = z.strictObject({
+  series: z
+    .record(z.string().regex(/^\d{4}$/, { error: 'must be a year' }), finite.nullable())
+    .refine((s) => Object.keys(s).length >= 1 && Object.keys(s).length <= 10, { error: 'one to ten years' }),
+  note: textSchema.optional(),
+});
+const stepSchema = z.strictObject({
+  from: z.union([finite, partialDateSchema]),
+  to: z.union([finite, partialDateSchema]).optional(),
+  rate: finite.optional(),
+  rate_from: finite.optional(),
+  rate_to: finite.optional(),
+  label: textSchema.optional(),
+  note: textSchema.optional(),
+});
+export const stepsValueSchema = z.strictObject({
+  steps: z.array(stepSchema).min(1),
+  currency: currencyCode.optional(),
+  period: periodSchema.optional(),
+  scope_key: scopeKeyRef.optional(),
+  note: textSchema.optional(),
+});
+
 const fieldValueSchemas = {
   boolean: z.boolean(),
   languages: z
     .array(fieldLanguageSchema)
     .min(1)
     .refine((list) => new Set(list.map((entry) => entry.code)).size === list.length, { error: 'each code once' }),
+  number: numberValueSchema,
+  category: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { error: 'must be an answer code' }),
+  amount: amountValueSchema,
+  series: seriesValueSchema,
+  steps: stepsValueSchema,
 } as const satisfies Record<FieldType, z.ZodType>;
 
-/** The problems of a field's value (empty: valid), as messages. */
+const issueText = (issue: { path: readonly PropertyKey[]; message: string }) =>
+  issue.path.length > 0 ? `${issue.path.map(String).join('.')}: ${issue.message}` : issue.message;
+
+/** The problems of a field's value (empty: valid), as messages. A category's code is checked against its list by the caller. */
 export function fieldValueIssues(type: FieldType, value: unknown): string[] {
   const result = fieldValueSchemas[type].safeParse(value);
-  return result.success ? [] : result.error.issues.map((issue) => (issue.path.length > 0 ? `${issue.path.join('.')}: ${issue.message}` : issue.message));
+  return result.success ? [] : result.error.issues.map(issueText);
 }
 
-export const countryFieldSchema = z.strictObject({
-  type: z.enum(FIELD_TYPES),
-  /** What the field records, and what decides it. */
-  description: textSchema,
+const unitWords = textSchema.refine((text) => !/\b(?:GDP|PPP|CPI)\b/.test(text), {
+  error: 'say the unit as a reader does: no bare GDP, PPP or CPI',
+});
+const answerSchema = z.strictObject({ code: kebabIdSchema, label: textSchema });
+
+export const countryFieldSchema = z
+  .discriminatedUnion('type', [
+    z.strictObject({
+      type: z.literal('boolean'),
+      /** What the field records, and what decides it. */
+      description: textSchema,
+      /** The words a count row shows for each value. */
+      labels: z.strictObject({ true: textSchema, false: textSchema }).optional(),
+    }),
+    z.strictObject({ type: z.literal('languages'), description: textSchema }),
+    z.strictObject({
+      type: z.literal('number'),
+      description: textSchema.optional(),
+      unit: z.enum(FIELD_UNITS),
+      unit_words: unitWords,
+      decimals: z.int().min(0).max(4).optional(),
+      /** A none-in-law fact: no value and the reason printed (`omit`), or a real 0 (`zero`). */
+      none_in_law: z.enum(['omit', 'zero']).optional(),
+    }),
+    z.strictObject({
+      type: z.literal('category'),
+      description: textSchema.optional(),
+      /** In the order the reader sees them: never ordered by size or by preference. */
+      answers: z
+        .array(answerSchema)
+        .min(2)
+        .refine((list) => new Set(list.map((a) => a.code)).size === list.length, { error: 'each code once' }),
+      /** The code a none-in-law fact takes. */
+      none_in_law: kebabIdSchema.optional(),
+    }),
+    z.strictObject({ type: z.literal('amount'), description: textSchema.optional(), per: textSchema.optional() }),
+    z.strictObject({
+      type: z.literal('series'),
+      description: textSchema.optional(),
+      unit: z.enum(FIELD_UNITS),
+      unit_words: unitWords,
+      decimals: z.int().min(0).max(4).optional(),
+    }),
+    z.strictObject({ type: z.literal('steps'), description: textSchema.optional(), unit: z.enum(STEP_UNITS), unit_words: unitWords }),
+  ])
+  .superRefine((field, ctx) => {
+    if (field.type === 'category' && field.none_in_law !== undefined && !field.answers.some((a) => a.code === field.none_in_law)) {
+      ctx.addIssue({ code: 'custom', message: `${field.none_in_law} is not one of the answers`, path: ['none_in_law'] });
+    }
+  });
+export type CountryField = z.infer<typeof countryFieldSchema>;
+
+/** Which chart a sub-criterion gets, and the field it draws first. */
+export const countryChartSchema = z.strictObject({
+  form: z.enum(CHART_FORMS),
+  /** The field the card draws first; required unless the form is none. */
+  field: snakeKey.optional(),
+  /** The chart's title: the question a newcomer would ask, in plain words. */
+  question: textSchema.optional(),
+  /** The further fields the card shows under it. */
+  more: uniqueList(snakeKey).min(1).optional(),
+  /** For a sub-criterion in parts: the part whose fields the chart shows. */
+  part: kebabIdSchema.optional(),
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -159,13 +319,48 @@ export const countrySubCriterionSchema = z
      * the platform decides on them without reading the summary or the value's prose.
      */
     fields: z.record(snakeKey, countryFieldSchema).optional(),
+    /** Which chart the sub-criterion gets (desk prompt of 2026-12-02). */
+    chart: countryChartSchema.optional(),
   })
   .superRefine((sub, ctx) => {
-    if (sub.fields !== undefined && sub.parts !== undefined) {
-      ctx.addIssue({ code: 'custom', message: 'fields are declared on a sub-criterion without parts', path: ['fields'] });
-    }
+    const fields = sub.fields ?? {};
     if (sub.fields !== undefined && Object.keys(sub.fields).length === 0) {
       ctx.addIssue({ code: 'custom', message: 'declare at least one field, or leave fields out', path: ['fields'] });
+    }
+    if (sub.parts !== undefined) {
+      for (const [name, field] of Object.entries(fields)) {
+        if ((FILTER_FIELD_TYPES as readonly string[]).includes(field.type)) {
+          ctx.addIssue({ code: 'custom', message: 'a filter field is declared on a sub-criterion without parts', path: ['fields', name] });
+        }
+      }
+      if (sub.fields !== undefined && sub.chart?.part === undefined) {
+        ctx.addIssue({ code: 'custom', message: 'chart fields of a sub-criterion in parts need chart.part', path: ['chart', 'part'] });
+      }
+    }
+    const chart = sub.chart;
+    if (chart !== undefined) {
+      if (chart.form === 'none') {
+        for (const key of ['field', 'question', 'more', 'part'] as const) {
+          if (chart[key] !== undefined) ctx.addIssue({ code: 'custom', message: 'only with a form other than none', path: ['chart', key] });
+        }
+      } else {
+        if (chart.field === undefined) ctx.addIssue({ code: 'custom', message: 'required with a form other than none', path: ['chart', 'field'] });
+        if (chart.question === undefined) ctx.addIssue({ code: 'custom', message: 'required with a form other than none', path: ['chart', 'question'] });
+        else if (!chart.question.trim().endsWith('?')) ctx.addIssue({ code: 'custom', message: 'must be a question', path: ['chart', 'question'] });
+        for (const name of [chart.field, ...(chart.more ?? [])]) {
+          if (name !== undefined && !(name in fields)) ctx.addIssue({ code: 'custom', message: `field ${name} is not declared`, path: ['chart'] });
+        }
+        const drawn = chart.field === undefined ? undefined : fields[chart.field];
+        if (drawn !== undefined && !FORM_FIELD_TYPES[chart.form].includes(drawn.type)) {
+          ctx.addIssue({ code: 'custom', message: `form ${chart.form} draws ${FORM_FIELD_TYPES[chart.form].join(' or ')}, not ${drawn.type}`, path: ['chart', 'field'] });
+        }
+        if (chart.part !== undefined && !(sub.parts ?? []).includes(chart.part)) {
+          ctx.addIssue({ code: 'custom', message: `${chart.part} is not a part of the sub-criterion`, path: ['chart', 'part'] });
+        }
+        if (sub.parts !== undefined && chart.part === undefined) {
+          ctx.addIssue({ code: 'custom', message: 'a sub-criterion in parts names the part its chart shows', path: ['chart', 'part'] });
+        }
+      }
     }
     const hasRoute = sub.scope?.includes('route') ?? false;
     if (hasRoute && sub.route_keys === undefined) {
@@ -184,6 +379,11 @@ export const countryCriterionSchema = z
     id: criterionIdSchema,
     name: textSchema,
     description: textSchema,
+    /**
+     * `platform`: the platform fetches this criterion's values; they never travel in a release and
+     * rows record no fact for it (the criterion economy, founder decision of 2026-12-02).
+     */
+    values: z.literal('platform').optional(),
     sub_criteria: z.array(countrySubCriterionSchema).min(1),
   })
   .superRefine((criterion, ctx) => checkUniqueIds(criterion.sub_criteria, ctx, ['sub_criteria']));
@@ -271,6 +471,8 @@ export const pendingChangeSchema = z.strictObject({
   effective: dateSchema.nullable(),
   summary: textSchema,
   evidence: someEvidence,
+  /** The proposed typed values, with the fact's field names (a bare number for a proposed number). */
+  fields: z.record(snakeKey, jsonValueSchema).optional(),
 });
 
 export const countryFactSchema = z
@@ -286,6 +488,8 @@ export const countryFactSchema = z
      * contributions, a note on how to read the value): component key → plain data.
      */
     details: z.record(componentKey, jsonValueSchema).optional(),
+    /** The typed chart values the catalogue declares (desk prompt of 2026-12-02): field name → value. */
+    fields: z.record(snakeKey, jsonValueSchema).optional(),
     /** The axes `value` is keyed by, in nesting order: a leading subset of the catalogue's scope. */
     scope: uniqueList(z.enum(SCOPE_AXES)).min(1).optional(),
     in_force_from: dateOrMap.optional(),
@@ -319,6 +523,9 @@ export const countryFactSchema = z
       if (fact.independent_sources !== 0) issue('0 for a not_found fact', 'independent_sources');
       if (fact.scope !== undefined) issue('a not_found fact has no value to scope', 'scope');
       if (fact.details !== undefined) issue('a not_found fact has no details', 'details');
+    }
+    if ((fact.status === 'not_found' || fact.status === 'not_applicable') && fact.fields !== undefined) {
+      issue(`a ${fact.status} fact has no typed value`, 'fields');
     }
     if (fact.scope !== undefined && (typeof fact.value !== 'object' || fact.value === null || Array.isArray(fact.value))) {
       issue('scope needs a value keyed by its axes', 'value');
@@ -575,8 +782,43 @@ export function countryRowIssues(
     if (fact.status === 'found' && sub.speed === 'bulk' && fact.data_year === undefined) {
       issues.push({ path: [...path, 'data_year'], message: 'a bulk value needs data_year' });
     }
-    if (sub.fields !== undefined && (fact.status === 'found' || fact.status === 'none_in_law')) {
-      for (const [name, field] of Object.entries(sub.fields)) {
+    const declared = sub.fields ?? {};
+    const chartValue = (name: string, value: unknown, at: readonly PropertyKey[], proposed: boolean) => {
+      const field = declared[name];
+      if (field === undefined || (FILTER_FIELD_TYPES as readonly string[]).includes(field.type)) {
+        issues.push({ path: at, message: field === undefined ? `field ${name} is not declared for this sub-criterion` : `${name} is a filter field: it belongs in details` });
+        return;
+      }
+      if (proposed && field.type === 'number' && typeof value === 'number') return;
+      for (const message of fieldValueIssues(field.type, value)) issues.push({ path: at, message });
+      if (field.type === 'category' && typeof value === 'string' && !field.answers.some((a) => a.code === value)) {
+        issues.push({ path: at, message: `${JSON.stringify(value)} is not one of ${field.answers.map((a) => a.code).join(', ')}` });
+      }
+      if (field.type === 'category' && !proposed && fact.status === 'none_in_law' && field.none_in_law !== undefined && value !== field.none_in_law) {
+        issues.push({ path: at, message: `a none-in-law fact takes ${field.none_in_law}` });
+      }
+      if (field.type === 'steps' && typeof value === 'object' && value !== null && Array.isArray((value as { steps?: unknown }).steps)) {
+        const froms = ((value as { steps: { from?: unknown }[] }).steps).map((step) => step.from);
+        const numeric = field.unit !== 'date';
+        froms.forEach((from, i) => {
+          if (numeric !== (typeof from === 'number')) issues.push({ path: [...at, 'steps', i, 'from'], message: numeric ? 'a number' : 'a date' });
+          const prev = froms[i - 1];
+          if (i > 0 && typeof from === typeof prev && (from as number | string) < (prev as number | string)) {
+            issues.push({ path: [...at, 'steps', i, 'from'], message: 'steps must rise' });
+          }
+        });
+        if (field.unit === 'currency' && (value as { currency?: unknown }).currency === undefined) {
+          issues.push({ path: [...at, 'currency'], message: 'currency steps need a currency' });
+        }
+      }
+    };
+    for (const [name, value] of Object.entries(fact.fields ?? {})) chartValue(name, value, [...path, 'fields', name], false);
+    (fact.pending ?? []).forEach((item, i) => {
+      for (const [name, value] of Object.entries(item.fields ?? {})) chartValue(name, value, [...path, 'pending', i, 'fields', name], true);
+    });
+    const filters = Object.entries(declared).filter(([, field]) => (FILTER_FIELD_TYPES as readonly string[]).includes(field.type));
+    if (filters.length > 0 && (fact.status === 'found' || fact.status === 'none_in_law')) {
+      for (const [name, field] of filters) {
         const at = [...path, 'details', name];
         if (fact.details === undefined || !(name in fact.details)) {
           issues.push({ path: at, message: `required: the catalogue declares the ${field.type} field ${name}` });
@@ -621,6 +863,10 @@ export function countryRowIssues(
       issues.push({ path: ['criteria', criterionId], message: `criterion ${JSON.stringify(criterionId)} is not in the catalogue` });
       continue;
     }
+    if (criterion.values === 'platform') {
+      issues.push({ path: ['criteria', criterionId], message: 'the platform fetches this criterion: a release records no fact for it' });
+      continue;
+    }
     for (const [subId, entry] of Object.entries(subs)) {
       const path = ['criteria', criterionId, subId] as const;
       const sub = criterion.sub_criteria.find((s) => s.id === subId);
@@ -654,6 +900,7 @@ export function countryRowIssues(
     }
   }
   for (const criterion of catalogue.criteria) {
+    if (criterion.values === 'platform') continue;
     for (const sub of criterion.sub_criteria) {
       if (!recorded.has(`${criterion.id}.${sub.id}`)) {
         issues.push({ path: ['criteria', criterion.id, sub.id], message: 'missing: every sub-criterion of the catalogue is recorded' });

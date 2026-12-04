@@ -29,6 +29,25 @@ criteria:
       scope:
         - livelihood
       in_force_from: '2020-01-01'
+      fields:
+        top_rate:
+          low: 40
+          high: 48
+          period: 2026
+          coverage: range
+          scope_key: employed
+        bands:
+          steps:
+            - from: 0
+              rate: 0
+              label: basic allowance
+            - from: 12000
+              rate_from: 14
+              rate_to: 42
+            - from: 280000
+              rate: 45
+          currency: EUR
+          period: 2026
     wealth-tax:
       status: none_in_law
       summary: Cordania levies no wealth tax.
@@ -38,6 +57,8 @@ criteria:
       independent_sources: 1
       checked_on: '2026-11-19'
       in_force_not_later_than: '2026-11-19'
+      fields:
+        answer: not-levied
     tax-level:
       status: found
       summary: Cordania collects 38.1 % of GDP in taxes.
@@ -47,6 +68,11 @@ criteria:
       independent_sources: 1
       checked_on: '2026-11-19'
       data_year: 2024
+      fields:
+        figure:
+          value: 38.1
+          period: 2024
+          coverage: national
   residency:
     permanent-residence:
       status: found
@@ -74,6 +100,11 @@ criteria:
             - ev-001
           independent_sources: 1
           checked_on: '2026-11-19'
+          fields:
+            years:
+              value: 11
+              period: 2026
+              coverage: national
         language:
           status: not_found
           summary: No rule on the language of instruction was found for Cordania.
@@ -121,6 +152,8 @@ criteria:
       independent_sources: 1
       checked_on: '2026-11-19'
       in_force_from: '1995-01-01'
+      fields:
+        answer: by-citizenship
   living:
     languages:
       status: found

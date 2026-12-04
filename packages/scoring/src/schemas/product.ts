@@ -111,6 +111,8 @@ export const evidenceItemSchema = z
      * own translation, labelled as such), `official` (an official translation), `none` (same language).
      */
     translation: z.enum(EVIDENCE_TRANSLATIONS).optional(),
+    /** For a value read from a dataset: the publisher's series code (`RL.EST`, `v2x_polyarchy`), for the chart's source line. */
+    series: textSchema.optional(),
   })
   .meta({ title: 'Evidence item', description: 'A sourced fact with its retrieval date.' });
 

@@ -332,6 +332,60 @@ def field_issues(kind, v):  # catalogue-declared fields (countries.ts fieldValue
     return errs + ([] if len(set(map(str, codes))) == len(codes) else ["each code once"])
 
 
+CHART_FORM_TYPES = {"strip": {"number"}, "count": {"category", "boolean"}, "history": {"series"}, "recorded": {"amount"},
+                    "rule": {"steps"}, "stage": {"category"}, "tally": {"number"}}
+FILTER_TYPES = {"boolean", "languages"}
+
+
+def chart_value_issues(field, v, proposed=False):  # countries.ts fieldValueIssues for chart fields
+    t, num = field["type"], (lambda x: isinstance(x, (int, float)) and not isinstance(x, bool))
+    if t == "number":
+        if proposed and num(v):
+            return []
+        if not isinstance(v, dict) or set(v) - {"value", "period", "coverage", "low", "high", "scope_key", "note"}:
+            return ["not a number value"]
+        if v.get("coverage") not in ("national", "federal-only", "range") or "period" not in v:
+            return ["coverage or period"]
+        if v["coverage"] == "range":
+            return [] if num(v.get("low")) and num(v.get("high")) and "value" not in v and v["low"] <= v["high"] else ["range needs low <= high and no value"]
+        return [] if num(v.get("value")) and "low" not in v and "high" not in v else ["value must be a number"]
+    if t == "category":
+        return [] if v in [a["code"] for a in field["answers"]] else [f"{v!r} is not an answer"]
+    if t == "amount":
+        return [] if isinstance(v, dict) and num(v.get("amount")) and re.fullmatch(r"[A-Z]{3}", str(v.get("currency"))) else ["not an amount"]
+    if t == "series":
+        s = v.get("series") if isinstance(v, dict) else None
+        return [] if isinstance(s, dict) and 1 <= len(s) <= 10 and all(re.fullmatch(r"\d{4}", k) and (x is None or num(x)) for k, x in s.items()) else ["not a series"]
+    if t == "steps":
+        st = v.get("steps") if isinstance(v, dict) else None
+        if not isinstance(st, list) or not st or not all(isinstance(x, dict) and "from" in x for x in st):
+            return ["not steps"]
+        fr = [x["from"] for x in st]
+        if field["unit"] != "date" and not all(num(x) for x in fr):
+            return ["steps from must be numbers"]
+        if any(type(a) is type(b) and b < a for a, b in zip(fr, fr[1:])):
+            return ["steps must rise"]
+        return ["currency steps need a currency"] if field["unit"] == "currency" and "currency" not in v else []
+    return [f"type {t}"]
+
+
+def chart_issues(sub, at):  # countries.ts countrySubCriterionSchema chart rules
+    ch, fields, errs = sub.get("chart"), sub.get("fields") or {}, []
+    if ch is None:
+        return errs
+    if ch["form"] == "none":
+        return [f"{at}.chart: {k} only with a form other than none" for k in ("field", "question", "more", "part") if k in ch]
+    for name in [ch.get("field"), *ch.get("more", [])]:
+        if name not in fields:
+            errs.append(f"{at}.chart: field {name} is not declared")
+    t = fields.get(ch.get("field"), {}).get("type")
+    if t is not None and t not in CHART_FORM_TYPES[ch["form"]]:
+        errs.append(f"{at}.chart: form {ch['form']} does not draw {t}")
+    if sub.get("parts") and ch.get("part") not in sub["parts"]:
+        errs.append(f"{at}.chart: names no part of the sub-criterion")
+    return errs
+
+
 def check_countries(lib):  # ADR-193 of the platform: the country comparison's facts (no scores)
     c = lib.get("countries")
     if c is None:
@@ -353,12 +407,19 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
     ev = {f["product_id"]: {i["id"]: i["sources"] for i in f["items"]} for f in c["evidence"]}
     for f in c["evidence"]:
         errors += [f"countries.evidence.{f['product_id']}.{i['id']}: unknown source {s}" for i in f["items"] for s in i["sources"] if s not in srcs]
-    subs = {(cr["id"], s["id"]): s for cr in c["catalogue"]["criteria"] for s in cr["sub_criteria"]}
+    subs = {(cr["id"], s["id"]): s for cr in c["catalogue"]["criteria"] for s in cr["sub_criteria"] if cr.get("values") != "platform"}
+    platform = {cr["id"] for cr in c["catalogue"]["criteria"] if cr.get("values") == "platform"}
+    for cr in c["catalogue"]["criteria"]:
+        for sub in cr["sub_criteria"]:
+            errors += chart_issues(sub, f"countries.catalogue.{cr['id']}.{sub['id']}")
     for f in c["facts"]:
         pid, known = f["product_id"], ev.get(f["product_id"], {})
         errors += [f"{pid}.profile: unknown evidence id {e}" for e in f["profile"]["evidence"] if e not in known]
         seen = set()
         for cid, entries in f["criteria"].items():
+            if cid in platform:
+                errors.append(f"{pid}.criteria.{cid}: the platform fetches this criterion")
+                continue
             for sid, entry in entries.items():
                 at, sub = f"{pid}.criteria.{cid}.{sid}", subs.get((cid, sid))
                 if sub is None:
@@ -387,8 +448,20 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
                         errors.append(f"{w}: law or tax fact without an in-force date")
                     if x["status"] == "found" and sub["speed"] == "bulk" and "data_year" not in x:
                         errors.append(f"{w}: bulk value without data_year")
+                    declared = sub.get("fields") or {}
+                    if x.get("fields") and x["status"] in ("not_found", "not_applicable"):
+                        errors.append(f"{w}: a {x['status']} fact has no typed value")
+                    typed = [(f"{w}.fields.{k}", k, v, False) for k, v in (x.get("fields") or {}).items()]
+                    typed += [(f"{w}.pending[{i}].fields.{k}", k, v, True) for i, p in enumerate(x.get("pending") or []) for k, v in (p.get("fields") or {}).items()]
+                    for loc, k, v, proposed in typed:
+                        if k not in declared or declared[k]["type"] in FILTER_TYPES:
+                            errors.append(f"{loc}: not a declared chart field")
+                        else:
+                            errors += [f"{loc}: {e}" for e in chart_value_issues(declared[k], v, proposed)]
                     if x["status"] in ("found", "none_in_law"):
-                        for fname, field in (sub.get("fields") or {}).items():
+                        for fname, field in declared.items():
+                            if field["type"] not in FILTER_TYPES:
+                                continue
                             errors += [f"{w}.details.{fname}: {e}" for e in field_issues(field["type"], (x.get("details") or {}).get(fname, MISSING))]
                     if x["independent_sources"] > len(distinct):
                         errors.append(f"{w}: independent_sources {x['independent_sources']} > {len(distinct)} source entries cited")

@@ -13,17 +13,56 @@ criteria:
         dated: true
         scope:
           - livelihood
+        chart:
+          form: strip
+          field: top_rate
+          question: What is the highest income tax rate?
+          more:
+            - bands
+        fields:
+          top_rate:
+            type: number
+            unit: percent
+            unit_words: '% on the highest slice of income'
+            decimals: 1
+          bands:
+            type: steps
+            unit: currency
+            unit_words: taxable income a year
       - id: wealth-tax
         name: Wealth tax
         description: Any tax on net wealth.
         kind: orientation
         speed: full
         dated: true
+        chart:
+          form: count
+          field: answer
+          question: Is there a tax on what you own?
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: levied
+                label: Levied
+              - code: not-levied
+                label: Not levied
+            none_in_law: not-levied
       - id: tax-level
         name: Tax level
         description: Tax revenue as a share of GDP.
         kind: scored-candidate
         speed: bulk
+        chart:
+          form: strip
+          field: figure
+          question: How much of what the country earns goes to tax?
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: "% of a year's economic output"
+            decimals: 1
   - id: residency
     name: Residency
     description: Residence, citizenship and passports.
@@ -47,6 +86,17 @@ criteria:
         parts:
           - compulsory-years
           - language
+        chart:
+          form: strip
+          field: years
+          question: How many years must children go to school?
+          part: compulsory-years
+        fields:
+          years:
+            type: number
+            unit: years
+            unit_words: years of full-time school
+            decimals: 0
       - id: partner-residence
         name: Partner residence
         description: Residence for a partner, per passport and partnership.
@@ -72,6 +122,18 @@ criteria:
         kind: scored-candidate
         speed: full
         dated: true
+        chart:
+          form: count
+          field: answer
+          question: Are citizens taxed wherever they live?
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: by-citizenship
+                label: Yes, by citizenship
+              - code: by-residence
+                label: No, by residence
   - id: living
     name: Living
     description: Daily life and family.
@@ -87,6 +149,8 @@ criteria:
             description:
               The spoken and written languages a person may use with authorities; regional where only in part of the
               country.
+        chart:
+          form: none
       - id: childcare
         name: Childcare
         description: Public childcare and its cost.
@@ -106,8 +170,42 @@ criteria:
           compulsory_service_in_force:
             type: boolean
             description: True when a statute in force calls people up to serve in peacetime; a duty to register only is false.
+            labels:
+              'true': Compulsory service in force
+              'false': No compulsory service in force
+        chart:
+          form: count
+          field: compulsory_service_in_force
+          question: Is there compulsory military service?
       - id: partnership-recognition
         name: Partnership recognition
         description: Which partnerships the law recognises.
         kind: orientation
         speed: full
+  - id: economy
+    name: Economy
+    description: Figures the platform fetches; no fact travels in a release.
+    values: platform
+    sub_criteria:
+      - id: gdp-growth
+        name: Growth
+        description: The economy against a year before.
+        kind: fact-only
+        speed: bulk
+        chart:
+          form: strip
+          field: figure
+          question: Is the economy growing?
+          more:
+            - history
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: '% more goods and services than a year before'
+            decimals: 1
+          history:
+            type: series
+            unit: percent
+            unit_words: '% more goods and services than a year before'
+            decimals: 1

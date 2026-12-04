@@ -24,6 +24,26 @@ comparison's filters). Each found or none-in-law fact of it carries them in `det
 to register only is false) and `living.languages` `authority_languages` (spoken and written languages a person may use
 with authorities; sign languages stay in the value).
 
+**Charts.** A sub-criterion may declare `chart`: the form its chart takes (`strip`, `count`, `history`, `recorded`,
+`rule`, `stage`, `tally` or `none`), the `field` it draws first, its `question` (the chart's title, in plain words),
+further fields (`more`) and, for a sub-criterion in parts, the `part` whose fields it shows. Chart fields are typed:
+
+- `number`: `{ value, period, coverage }`, where `coverage` is `national`, `federal-only` or `range` (`low` and `high`,
+  no `value`). It declares a `unit` token and `unit_words`, the unit as a reader says it.
+- `category`: one code of the declared ordered `answers`. `none_in_law` names the code a none-in-law fact takes.
+- `amount`: `{ amount, currency, per }`, in the source's currency, never converted.
+- `series`: `{ series: { year: number } }`, at most ten years.
+- `steps`: rising `{ from, rate | rate_from/rate_to | label }`, in `months`, `years`, a `currency` or a `date`.
+
+A fact carries its chart values in `fields`, never required: a value its summary does not state stays untyped. A
+pending item may carry proposed values in `fields`, a bare number for a proposed number. A boolean filter field can
+also draw a count row, with `labels` for its two values.
+
+A criterion with `values: platform` holds figures the platform fetches itself. They never travel in a release, and
+rows record no fact for it (the criterion `economy`).
+
+Evidence items may name the dataset `series` a value was read from, for the chart's source line.
+
 Rules (release check, the bundle schema and `tools/py-check/check.py`): every sub-criterion of the catalogue is
 recorded, with its declared parts; scope keys belong to their axis; a found fact of a `dated` sub-criterion has an
 in-force date, and a found bulk value has `data_year`; `found` and `none_in_law` cite evidence; `not_found` has no value

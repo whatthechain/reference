@@ -36,7 +36,7 @@ describe('countries: release check', () => {
     const root = countriesTree();
     const { content, issues } = checkTree(root);
     expect(issues).toEqual([]);
-    expect(content.countryCatalogue?.data.criteria).toHaveLength(5);
+    expect(content.countryCatalogue?.data.criteria).toHaveLength(6);
     expect([...content.countries.keys()]).toEqual(['countries/xa', 'countries/xb', 'countries/xc']);
     expect(content.countries.get(XA)?.events?.data.events).toHaveLength(2);
     expect(content.countries.get('countries/xb')?.events).toBeUndefined();
@@ -111,6 +111,20 @@ describe('countries: release check', () => {
         `${XA}/facts.yaml: criteria.tax.income-tax.in_force_from: a law or tax fact needs in_force_from or in_force_not_later_than`,
         `${XA}/facts.yaml: criteria.tax.tax-level.data_year: a bulk value needs data_year`,
         `${XA}/events.yaml: events[0].evidence: unknown evidence id "ev-999"`,
+      ]),
+    );
+  });
+
+  it('checks typed chart values and keeps platform criteria out of the rows', () => {
+    const root = countriesTree();
+    edit(root, `${XA}/facts.yaml`, 'top_rate: 47', "top_rate: '47 %'");
+    edit(root, `${XA}/facts.yaml`, 'answer: by-residence', 'answer: abroad');
+    expect(issuesOf(root)).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining(
+          `${XA}/facts.yaml: criteria.tax.income-tax.pending[0].fields.top_rate:`,
+        ),
+        `${XA}/facts.yaml: criteria.general-tax.citizenship-taxation.fields.answer: "abroad" is not one of by-citizenship, by-residence`,
       ]),
     );
   });
@@ -224,6 +238,15 @@ describe('countries: py-check', () => {
     delete (xa!.criteria['living']!['languages']!['details'] as Record<string, unknown>)[
       'authority_languages'
     ];
+    (tax['tax-level']!['fields'] as Record<string, unknown>)['figure'] = {
+      value: '38',
+      period: 2024,
+      coverage: 'national',
+    };
+    (xa!.criteria['general-tax']!['citizenship-taxation']!['fields'] as Record<string, unknown>)[
+      'answer'
+    ] = 'maybe';
+    xa!.criteria['economy'] = { 'gdp-growth': tax['tax-level']! };
     const result = run(JSON.stringify(raw), 'planted');
     expect(result.status).toBe(1);
     const lines = result.stdout.split('\n').map((line) => line.trim());
@@ -237,6 +260,9 @@ describe('countries: py-check', () => {
       'countries.events.countries/xa.events[0]: kind theft not in coverage',
       'countries/xa.criteria.state-society.conscription.details.compulsory_service_in_force: not true or false',
       'countries/xa.criteria.living.languages.details.authority_languages: required languages field missing',
+      'countries/xa.criteria.tax.tax-level.fields.figure: value must be a number',
+      "countries/xa.criteria.general-tax.citizenship-taxation.fields.answer: 'maybe' is not an answer",
+      'countries/xa.criteria.economy: the platform fetches this criterion',
     ]) {
       expect(lines).toContain(expected);
     }
