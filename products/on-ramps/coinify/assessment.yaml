@@ -1,0 +1,501 @@
+product_id: on-ramps/coinify
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 78
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Coinify Trade account and widget, coinify.com), SEPA bank transfer (rate set on
+      processing); cards rated under fiat-access; contracting entity Coinify ApS (DK).'
+    evidence:
+      - ev-007
+      - ev-040
+      - ev-042
+      - ev-044
+      - ev-045
+      - ev-052
+      - ev-061
+      - ev-064
+      - ev-074
+      - ev-075
+      - ev-079
+      - ev-080
+    sub_scores:
+      custody-model: 100
+      proof-of-reserves: na
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          Coinify states it does not store crypto on behalf of users and delivers to the address the customer enters;
+          its CASP authorisation has no custody; the account keeps no balance.
+        evidence:
+          - ev-061
+          - ev-007
+          - ev-075
+      proof-of-reserves:
+        reason: No customer crypto held beyond execution (custody-model 100).
+        evidence:
+          - ev-061
+          - ev-007
+      incidents:
+        reason:
+          Dated DefiLlama search (no entry) and a dated web search for hack, breach, outage and fine (no incident) meet
+          75. The 2020 Danish FSA AML instructions are not an incident.
+        not_higher: The Pingdom status report shows 7 days only.
+        evidence:
+          - ev-079
+          - ev-080
+          - ev-074
+      protection-mechanisms:
+        reason: Refund where Coinify cannot deliver is stated; 3-D Secure on cards and BTC address-type validation are documented.
+        not_higher:
+          Payment only from own-name card or account, but no check of the customer's control of the destination
+          address (Travel Rule questions concern purpose and source of funds).
+        evidence:
+          - ev-045
+          - ev-040
+          - ev-064
+          - ev-042
+          - ev-044
+          - ev-052
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      proof-of-reserves:
+        status: not_applicable
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      incidents:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  control:
+    score: 54
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Coinify Trade account and widget, coinify.com), SEPA bank transfer (rate set on
+      processing); cards rated under fiat-access; contracting entity Coinify ApS (DK).'
+    evidence:
+      - ev-005
+      - ev-007
+      - ev-008
+      - ev-010
+      - ev-023
+      - ev-024
+      - ev-027
+      - ev-029
+      - ev-031
+      - ev-038
+      - ev-039
+      - ev-046
+      - ev-062
+      - ev-063
+      - ev-070
+      - ev-072
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 100
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'Delivery to an external address is the only mode; 12 of the 20 list assets in the EEA (13 globally, USDT
+          not offered in the EEA since 31 Jan 2025): at least 10, fewer than 14.'
+        evidence:
+          - ev-027
+          - ev-062
+          - ev-063
+      limits:
+        reason:
+          "Limits are published per method and level: after KYC EUR 50,000 per bank purchase from the start (card EUR
+          1,000, widget data 5,000), resetting one hour after a trade, raised on activity or proof of source of funds up to
+          EUR 500,000; the limits pages read state no annual cap, and purchases are delivered to the customer's address without
+          a holding period."
+        evidence:
+          - ev-005
+          - ev-023
+          - ev-024
+          - ev-029
+          - ev-070
+      waiting-times:
+        reason:
+          'Bank-transfer purchases: delivery within 1-2 business days after processing, trades processed three times
+          a working day and not at weekends, so no maximum of 24 hours is stated for the rated method.'
+        evidence:
+          - ev-007
+          - ev-038
+          - ev-039
+      freeze-policy:
+        reason:
+          Terms allow blocking or terminating 'at any time and for any reason in accordance with our corporate policy
+          or risk appetite'; refused trades are refunded (less administrative fees), so not 0.
+        evidence:
+          - ev-008
+          - ev-046
+          - ev-072
+          - ev-010
+          - ev-031
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: 56
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Coinify Trade account and widget, coinify.com), SEPA bank transfer (rate set on
+      processing); cards rated under fiat-access; contracting entity Coinify ApS (DK).'
+    evidence:
+      - ev-023
+      - ev-024
+      - ev-028
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-046
+      - ev-053
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: 0
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          'Bank transfer fee 1 % (minimum EUR 4.45, below 1 % of EUR 1,000): more than 0.50 %, at most 1.00 %. A per-partner
+          fee may be added (no range published), not counted.'
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-028
+      deposit-withdrawal-fees:
+        reason:
+          'Administrative fees on refunds of refused trades go up to EUR 250 after a refused proof of source of funds:
+          a refused order refunded less more than EUR 50.'
+        evidence:
+          - ev-031
+          - ev-046
+          - ev-034
+          - ev-053
+      spread:
+        reason: Variable spread and risk margin in the rate disclosed without a figure; no measurement yet.
+        evidence:
+          - ev-033
+          - ev-032
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 55
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Coinify Trade account and widget, coinify.com), SEPA bank transfer (rate set on
+      processing); cards rated under fiat-access; contracting entity Coinify ApS (DK).'
+    evidence:
+      - ev-015
+      - ev-061
+      - ev-075
+      - ev-076
+      - ev-077
+      - ev-080
+      - ev-081
+    sub_scores:
+      licence: 75
+      warnings: 25
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Coinify ApS holds a MiCA CASP authorisation (Finanstilsynet, 29 May 2026; exchange, execution, transfer; no
+          custody needed) passported EEA-wide.
+        not_higher: No PI/EMI licence and no named payment institution for the fiat side.
+        evidence:
+          - ev-075
+          - ev-076
+          - ev-061
+      warnings:
+        reason:
+          Four Danish FSA orders (paabud) on Coinify ApS, the contracting entity, to remedy AML failings found in its
+          September 2023 inspection (statement of 21 Oct 2024) is an order by a supervisor for AML failings within 60 months,
+          which the 25 anchor counts as a penalty even without a fine; no conviction, bar or unauthorised-activity warning
+          appears in the dated web search of 7 Nov 2026, census ch4 (BaFin) or ESMA's NCASP list, so 0 is excluded.
+        evidence:
+          - ev-077
+          - ev-080
+          - ev-081
+      jurisdiction:
+        reason:
+          "Coinify ApS (Copenhagen) is identified; Danish law and the exclusive Court of Copenhagen apply without a
+          stated preservation of the consumer's mandatory home law, although an external route (Center for Klageloesning)
+          is named: the 50 condition 'law of another state without preserving the consumer's mandatory home law' is shown."
+        evidence:
+          - ev-015
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  privacy:
+    score: 41
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Coinify Trade account and widget, coinify.com), SEPA bank transfer (rate set on
+      processing); cards rated under fiat-access; contracting entity Coinify ApS (DK).'
+    evidence:
+      - ev-013
+      - ev-050
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-066
+    sub_scores:
+      kyc-scope: 25
+      data-use: 50
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'Every customer gives residency, citizenship, expected trading behaviour, ID, selfie, proof of address (AML
+          policy) and a declaration of source of funds before the first trade: a source-of-funds declaration from all is data
+          beyond identity verification.'
+        evidence:
+          - ev-050
+          - ev-060
+          - ev-053
+          - ev-066
+      data-use:
+        reason:
+          No sale of personal data, marketing by consent, statistical website cookies; the policy says data the customer
+          enters on a partner's site go to that partner, but not what Coinify passes to the integrating app, so 75 is not
+          met.
+        evidence:
+          - ev-057
+          - ev-055
+          - ev-013
+          - ev-054
+          - ev-059
+      data-jurisdiction:
+        reason:
+          Controller Coinify ApS (DK); data stored wherever Coinify or its providers are located with no named transfer
+          safeguards.
+        evidence:
+          - ev-056
+          - ev-058
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  usability:
+    score: 25
+    confidence: estimate
+    rationale:
+      'Rated offer: own checkout (Coinify Trade account and widget, coinify.com), SEPA bank transfer (rate set on
+      processing); cards rated under fiat-access; contracting entity Coinify ApS (DK).'
+    evidence:
+      - ev-001
+      - ev-007
+      - ev-023
+      - ev-028
+      - ev-040
+      - ev-041
+      - ev-050
+      - ev-051
+      - ev-053
+      - ev-072
+      - ev-073
+      - ev-074
+    sub_scores:
+      onboarding: 25
+      interface: null
+      support-quality: 25
+      transparency: null
+    reasons:
+      onboarding:
+        reason:
+          'Estimate from the stated verification time: KYC usually about two minutes but manual review up to three business
+          days (counted as more than 72 hours), and no test.'
+        evidence:
+          - ev-050
+          - ev-051
+          - ev-007
+          - ev-053
+      interface:
+        reason: No interface test.
+        evidence:
+          - ev-040
+          - ev-041
+      support-quality:
+        reason:
+          Only e-mail and a request form, no chat or phone, no published support response target (complaint targets
+          exist).
+        evidence:
+          - ev-073
+          - ev-072
+      transparency:
+        reason:
+          Fees per method are published as figures and dated help articles exist, but no date of the Trade Terms is
+          recorded, so neither the 50 condition (dated customer terms) nor the 25 fault (undated terms) is established; the
+          status report covers 7 days.
+        evidence:
+          - ev-001
+          - ev-023
+          - ev-074
+          - ev-028
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  liquidity-execution:
+    score: 75
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Coinify Trade account and widget, coinify.com), SEPA bank transfer (rate set on
+      processing); cards rated under fiat-access; contracting entity Coinify ApS (DK).'
+    evidence:
+      - ev-005
+      - ev-024
+      - ev-036
+      - ev-037
+    sub_scores:
+      quote-reliability: 75
+      order-size: null
+    reasons:
+      quote-reliability:
+        reason:
+          'Card purchases: the rate is guaranteed for 15 minutes and an unpaid card trade gets a new rate on resumption;
+          bank transfers execute at the rate on processing (named, not counted).'
+        evidence:
+          - ev-036
+          - ev-037
+      order-size:
+        reason: Bank limit EUR 50,000 per purchase (no 0 case); premium needs quotes.
+        evidence:
+          - ev-005
+          - ev-024
+    basis:
+      quote-reliability:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-size:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  fiat-access:
+    score: 75
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (Coinify Trade account and widget, coinify.com), SEPA bank transfer (rate set on
+      processing); cards rated under fiat-access; contracting entity Coinify ApS (DK).'
+    evidence:
+      - ev-024
+      - ev-025
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-068
+      - ev-069
+    sub_scores:
+      sepa: 75
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA payment for purchases with SEPA Instant supported (ev-049 area, help 23 Oct 2026) and SEPA payout of
+          sales to an own-name account; the administrative-fees page read in full lists no fee for an ordinary payout (only
+          re-issue of a returned payout), so no payout fee (r3).
+        not_higher: Payouts up to 5 business days and not instant.
+        evidence:
+          - ev-048
+          - ev-049
+          - ev-068
+      cards:
+        reason:
+          'Card fee 3.5 % published (at most 4 %), and card payouts of sales are described in two dated help articles
+          (sell processing and sell rate, up to 5 hours): card payouts are offered; the widget data does not list them (sources
+          differ, confidence low).'
+        evidence:
+          - ev-024
+          - ev-047
+          - ev-069
+          - ev-025
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'

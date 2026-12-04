@@ -1,0 +1,449 @@
+product_id: on-ramps/revolut-ramp
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 68
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Revolut Ramp on the Revolut website, terms v1.0.6 of 18 Dec 2025 with Revolut Ltd,
+      UK), debit or credit card (no bank transfer in the flow), so card is the rated payment method; payment from a Revolut
+      account balance named only in the rationale.'
+    evidence:
+      - ev-007
+      - ev-009
+      - ev-014
+      - ev-018
+      - ev-019
+      - ev-023
+      - ev-027
+      - ev-028
+    sub_scores:
+      custody-model: 100
+      proof-of-reserves: na
+      incidents: 50
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          Delivery to the customer's designated external wallet is the only purchase route and the terms page states
+          crypto is sent to the external wallet and not held by Revolut; contracting entity named (Revolut Ltd).
+        evidence:
+          - ev-007
+          - ev-009
+          - ev-023
+      proof-of-reserves:
+        reason:
+          Purchases are delivered directly and no crypto balance is kept in the rated flow (custody-model 100), so proof
+          of reserves does not apply (rule 17).
+        evidence:
+          - ev-009
+          - ev-023
+      incidents:
+        reason:
+          A customer-data incident of the group (Revolut Bank, Sep 2022, about 50 months ago) falls in the 37-60 month
+          band, which caps at 50; DefiLlama shows no asset loss; no fault of 0 or 25 shown.
+        evidence:
+          - ev-027
+          - ev-028
+      protection-mechanisms:
+        reason:
+          Refund of money received on rejection or cancellation is stated and wallet addresses are screened in financial
+          crime and sanctions checks.
+        not_higher: No check of control of the self-hosted address and no own-name payment rule documented.
+        evidence:
+          - ev-009
+          - ev-014
+          - ev-018
+          - ev-019
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  control:
+    score: 31
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (Revolut Ramp on the Revolut website, terms v1.0.6 of 18 Dec 2025 with Revolut Ltd,
+      UK), debit or credit card (no bank transfer in the flow), so card is the rated payment method; payment from a Revolut
+      account balance named only in the rationale.'
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-005
+      - ev-009
+      - ev-010
+      - ev-012
+      - ev-014
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 25
+      waiting-times: 25
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          On-chain delivery to an external wallet exists, but the token list page could not be read, so the number of
+          list assets is not established and 25 is the floor.
+        evidence:
+          - ev-002
+          - ev-003
+          - ev-009
+      limits:
+        reason:
+          Terms and the developer limits page (both read) give no limit figures; limits are shown only in the transaction,
+          so 25; nothing shows a cap below EUR 500.
+        evidence:
+          - ev-005
+          - ev-012
+      waiting-times:
+        reason:
+          The terms give no delivery time (recorded search of terms and docs); the developer claim of purchases in seconds
+          is marketing, not a stated typical time.
+        evidence:
+          - ev-003
+          - ev-009
+          - ev-010
+      freeze-policy:
+        reason: Rejection and freeze grounds are listed.
+        not_higher:
+          Refunds may carry service and conversion costs, no refund time is stated and only Revolut's own complaint
+          form is named.
+        evidence:
+          - ev-014
+          - ev-018
+          - ev-019
+          - ev-020
+          - ev-021
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: 25
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (Revolut Ramp on the Revolut website, terms v1.0.6 of 18 Dec 2025 with Revolut Ltd,
+      UK), debit or credit card (no bank transfer in the flow), so card is the rated payment method; payment from a Revolut
+      account balance named only in the rationale.'
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-015
+      - ev-017
+    partial: true
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: 25
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          A percentage transaction fee is shown only in the quote; no figure is published and no pre-login quote was
+          read.
+        evidence:
+          - ev-004
+          - ev-005
+          - ev-015
+          - ev-017
+      deposit-withdrawal-fees:
+        reason: The network fee is an estimate of which Revolut keeps any excess over the fee it incurs, which is the 25 fault.
+        evidence:
+          - ev-017
+      spread:
+        reason: Variable spread disclosed without a figure; no route 1 quote or test purchase exists.
+        evidence:
+          - ev-015
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 25
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Revolut Ramp on the Revolut website, terms v1.0.6 of 18 Dec 2025 with Revolut Ltd,
+      UK), debit or credit card (no bank transfer in the flow), so card is the rated payment method; payment from a Revolut
+      account balance named only in the rationale.'
+    evidence:
+      - ev-001
+      - ev-006
+      - ev-020
+      - ev-021
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-029
+      - ev-030
+      - ev-031
+    sub_scores:
+      licence: 0
+      warnings: 50
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          The Ramp terms name Revolut Ltd (UK, FCA MLR registration 900562 only) as the contracting party for all users,
+          including DE residents (DE in the region list), and the dated ESMA MiCA register search (5 Nov 2026) has no authorisation
+          for Revolut Ltd; the group's CySEC CASP (Revolut Digital Assets (Europe) Ltd) is not named in the terms or checkout,
+          so DE is served without the authorisation MiCA requires since 30 Dec 2025 (lead ruling).
+        evidence:
+          - ev-001
+          - ev-006
+          - ev-023
+          - ev-024
+      warnings:
+        reason:
+          The Bank of Lithuania's AML fine on Revolut Bank UAB (Apr 2025, another group company, within 36 months) caps
+          at 50. The AGCM decision of Apr 2026 imposes three fines on the parent Revolut Group Holdings Ltd with subsidiaries
+          (EUR 5 m, 5 m, 1.5 m; consumer law; under appeal); counted per fine (client ruling of 2026-11-07) none exceeds EUR
+          10 m and none is for AML, so they give 50, not 25. ESMA's NCASP list and the dated web search of 7 Nov 2026 show
+          no conviction, bar or unauthorised-activity warning, so 0 is excluded.
+        evidence:
+          - ev-025
+          - ev-029
+          - ev-030
+          - ev-031
+      jurisdiction:
+        reason:
+          Revolut Ltd is established in GB (covered); England and Wales law with mandatory consumer law of residence
+          preserved, but no external complaint route is named (FOS stated unlikely), so 50.
+        evidence:
+          - ev-006
+          - ev-020
+          - ev-021
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  privacy:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: own checkout (Revolut Ramp on the Revolut website, terms v1.0.6 of 18 Dec 2025 with Revolut Ltd,
+      UK), debit or credit card (no bank transfer in the flow), so card is the rated payment method; payment from a Revolut
+      account balance named only in the rationale.'
+    evidence:
+      - ev-013
+      - ev-014
+      - ev-022
+    sub_scores:
+      kyc-scope: null
+      data-use: null
+      data-jurisdiction: null
+    reasons:
+      kyc-scope:
+        reason:
+          Identity and AML data, possibly a video selfie, are required, but the privacy notice was not read and no tiers
+          or proof-of-address rule is stated, so neither the fault anchors nor 75 can be decided.
+        evidence:
+          - ev-013
+          - ev-014
+      data-use:
+        reason:
+          The Ramp Customer Privacy Notice could not be read (bot check); the terms only name intra-group and travel-rule
+          sharing.
+        evidence:
+          - ev-022
+      data-jurisdiction:
+        reason: Controller and transfers are in the privacy notice, which was not read (rule 6).
+        evidence:
+          - ev-022
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  usability:
+    score: 25
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (Revolut Ramp on the Revolut website, terms v1.0.6 of 18 Dec 2025 with Revolut Ltd,
+      UK), debit or credit card (no bank transfer in the flow), so card is the rated payment method; payment from a Revolut
+      account balance named only in the rationale.'
+    evidence:
+      - ev-003
+      - ev-005
+      - ev-006
+      - ev-008
+      - ev-014
+      - ev-017
+      - ev-020
+    partial: true
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 25
+      transparency: null
+    reasons:
+      onboarding:
+        reason: No test and no stated verification time ('minutes' without a maximum).
+        evidence:
+          - ev-003
+          - ev-014
+      interface:
+        reason: Interface not tested.
+        evidence:
+          - ev-008
+      support-quality:
+        reason:
+          The terms name only written channels (online complaint form answered by e-mail, support@revolut.com) without
+          a response target, and a complaint procedure exists (so not 0); Revolut's chat or phone channels for Ramp users
+          were not read, so 25 is the floor (rule 9, confidence low). Documentary anchors need no test (lead ruling).
+        evidence:
+          - ev-020
+      transparency:
+        reason:
+          Dated terms (v1.0.6, 18 Dec 2025) are published, but the fee pages they refer to were behind a bot check and
+          not read and no public quote was read; the anchor note makes the sub-criterion not rated when the research could
+          not read the page.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-017
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  liquidity-execution:
+    score: 50
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Revolut Ramp on the Revolut website, terms v1.0.6 of 18 Dec 2025 with Revolut Ltd,
+      UK), debit or credit card (no bank transfer in the flow), so card is the rated payment method; payment from a Revolut
+      account balance named only in the rationale.'
+    evidence:
+      - ev-005
+      - ev-012
+      - ev-016
+      - ev-018
+    sub_scores:
+      quote-reliability: 50
+      order-size: null
+    reasons:
+      quote-reliability:
+        reason: A card purchase is executed at the rate shown when the order is submitted (firm).
+        not_higher: No quote validity is stated.
+        evidence:
+          - ev-016
+          - ev-018
+      order-size:
+        reason: No limit figures and no quotes at two sizes.
+        evidence:
+          - ev-005
+          - ev-012
+    basis:
+      quote-reliability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-size:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  fiat-access:
+    score: 10
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Revolut Ramp on the Revolut website, terms v1.0.6 of 18 Dec 2025 with Revolut Ltd,
+      UK), debit or credit card (no bank transfer in the flow), so card is the rated payment method; payment from a Revolut
+      account balance named only in the rationale.'
+    evidence:
+      - ev-008
+      - ev-011
+      - ev-017
+      - ev-023
+    sub_scores:
+      sepa: 0
+      cards: 25
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          DE is in the SEPA area; purchases are paid by card or Revolut account balance only and sale proceeds go to
+          the Revolut account, so no SEPA payment or payout in the rated flow.
+        evidence:
+          - ev-008
+          - ev-011
+      cards:
+        reason: Debit and credit cards are accepted, but the card fee is not published.
+        evidence:
+          - ev-008
+          - ev-017
+          - ev-023
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'

@@ -1,0 +1,424 @@
+product_id: on-ramps/sardine
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 63
+    confidence: low
+    rationale:
+      'Rated offer: checkout embedded in an integrating app (no own consumer checkout; Sardine as Merchant of Record,
+      e.g. in MetaMask), bank transfer (SEPA, listed for EU on-ramp and off-ramp) as the rated payment method; cards rated
+      under fiat-access. The consumer terms, crypto privacy notice and licence pages at crypto.sardine.ai were JavaScript-only
+      and not read.'
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-007
+      - ev-011
+      - ev-012
+      - ev-014
+      - ev-021
+      - ev-022
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: na
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The documented Merchant of Record flow delivers purchased crypto to the user's wallet in the partner app;
+          the consumer terms were not read and the selling entity for DE is not named, so at most 75.
+        evidence:
+          - ev-004
+          - ev-007
+          - ev-014
+      proof-of-reserves:
+        reason:
+          "No crypto balance is documented in the rated flow: the docs describe delivery to the user's wallet in the
+          partner app as the only route (custody-model 75 without a crypto balance option), so not applicable (rule 17, lead
+          ruling)."
+        evidence:
+          - ev-004
+          - ev-007
+      incidents:
+        reason:
+          DefiLlama shows no asset loss and the dated web search (9 Nov 2026) finds no customer-data incident; status
+          incidents are short API and dashboard issues.
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-021
+      protection-mechanisms:
+        reason:
+          The consumer terms state no refund for a paid order that is not delivered (a refund appears only for compliance
+          refusals); none of the 50 protections is documented for the rated flow.
+        evidence:
+          - ev-003
+          - ev-004
+          - ev-022
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      incidents:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  control:
+    score: 25
+    confidence: low
+    rationale:
+      'Rated offer: checkout embedded in an integrating app (no own consumer checkout; Sardine as Merchant of Record,
+      e.g. in MetaMask), bank transfer (SEPA, listed for EU on-ramp and off-ramp) as the rated payment method; cards rated
+      under fiat-access. The consumer terms, crypto privacy notice and licence pages at crypto.sardine.ai were JavaScript-only
+      and not read.'
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-014
+    partial: true
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: null
+      waiting-times: null
+      freeze-policy: null
+    reasons:
+      on-chain-withdrawal:
+        reason: Delivery exists for 4 of the 20 list assets (BTC, ETH, USDC, USDT), fewer than 10.
+        evidence:
+          - ev-007
+          - ev-014
+      limits:
+        reason:
+          Limits are described only as dynamic and progressive in the docs (including the Pricing page); the consumer
+          terms, which could state figures, were not read, so the 'no figures published' anchor rests on an unread page (rule
+          6).
+        evidence:
+          - ev-003
+          - ev-004
+      waiting-times:
+        reason:
+          No on-ramp delivery time is stated in the docs read, and the consumer terms were not read; 'instant settlement'
+          on the asset page is a partner settlement label, not a delivery time.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-007
+      freeze-policy:
+        reason: Consumer terms (refusal, refund, complaints) not read.
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      limits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: checkout embedded in an integrating app (no own consumer checkout; Sardine as Merchant of Record,
+      e.g. in MetaMask), bank transfer (SEPA, listed for EU on-ramp and off-ramp) as the rated payment method; cards rated
+      under fiat-access. The consumer terms, crypto privacy notice and licence pages at crypto.sardine.ai were JavaScript-only
+      and not read.'
+    evidence:
+      - ev-006
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason: No consumer fee published; fees are set per partner.
+        evidence:
+          - ev-006
+      deposit-withdrawal-fees:
+        reason: Network-fee basis not stated and the terms that might state it were not read.
+        evidence:
+          - ev-006
+      spread:
+        reason: No spread figure; no route 1 quote.
+    basis:
+      trading-fees:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      deposit-withdrawal-fees:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 25
+    confidence: medium
+    rationale:
+      'Rated offer: checkout embedded in an integrating app (no own consumer checkout; Sardine as Merchant of Record,
+      e.g. in MetaMask), bank transfer (SEPA, listed for EU on-ramp and off-ramp) as the rated payment method; cards rated
+      under fiat-access. The consumer terms, crypto privacy notice and licence pages at crypto.sardine.ai were JavaScript-only
+      and not read.'
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-008
+      - ev-010
+      - ev-011
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+    sub_scores:
+      licence: 0
+      warnings: 50
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          The consumer terms (Aug 2025) contract with SardineAI Corp. (US) and name Bridge Ventures LLC and Fortress
+          Trust for the crypto purchases; the dated ESMA register search (9 Nov 2026) finds no authorisation for any of them,
+          while Germany is listed as served and its MiCA transitional period has ended.
+        evidence:
+          - ev-001
+          - ev-004
+          - ev-008
+          - ev-010
+          - ev-018
+          - ev-019
+      warnings:
+        reason:
+          "BaFin, ESMA's NCASP list, I-SCAN and the dated web search show nothing against SardineAI Corp.; no supervisor
+          authorised or registered it (the terms name partners as the licensed parties). Fortress Trust, a delivering entity
+          named in the terms, was ordered to cease and placed in receivership by the Nevada FID (Oct-Nov 2025), an action
+          within 36 months for the same kind of service: capped at 50."
+        evidence:
+          - ev-011
+          - ev-016
+          - ev-017
+          - ev-020
+      jurisdiction:
+        reason:
+          SardineAI Corp. is established in the US (covered); California law applies without preserving the consumer's
+          mandatory home law and disputes go only to AAA arbitration (with a small-claims option and a class-action waiver);
+          no external complaint route.
+        evidence:
+          - ev-018
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  privacy:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: checkout embedded in an integrating app (no own consumer checkout; Sardine as Merchant of Record,
+      e.g. in MetaMask), bank transfer (SEPA, listed for EU on-ramp and off-ramp) as the rated payment method; cards rated
+      under fiat-access. The consumer terms, crypto privacy notice and licence pages at crypto.sardine.ai were JavaScript-only
+      and not read.'
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-008
+      - ev-009
+    partial: true
+    sub_scores:
+      kyc-scope: null
+      data-use: null
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Risk-based KYC with document checks via the widget; thresholds and the crypto privacy notice were not read,
+          so the KYC scope is not decided.
+        evidence:
+          - ev-003
+          - ev-004
+      data-use:
+        reason:
+          'The corporate policy allows sharing for cross-context behavioural advertising (at most 25), but no refusal
+          route Sardine offers is recorded (0 or 25), and the crypto privacy notice was not read (rule 9: the lower fault
+          depends on an unread page).'
+        evidence:
+          - ev-008
+          - ev-009
+      data-jurisdiction:
+        reason:
+          Controller SardineAI Corp. (Florida, covered jurisdiction without GDPR-equivalent law); transfers under the
+          DPF, but storage may be anywhere, so the location is not stated.
+        evidence:
+          - ev-008
+          - ev-009
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  usability:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: checkout embedded in an integrating app (no own consumer checkout; Sardine as Merchant of Record,
+      e.g. in MetaMask), bank transfer (SEPA, listed for EU on-ramp and off-ramp) as the rated payment method; cards rated
+      under fiat-access. The consumer terms, crypto privacy notice and licence pages at crypto.sardine.ai were JavaScript-only
+      and not read.'
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-006
+      - ev-007
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: null
+    reasons:
+      onboarding:
+        reason: No test and no stated verification time.
+        evidence:
+          - ev-003
+      interface:
+        reason: Not tested.
+        evidence:
+          - ev-003
+      support-quality:
+        reason: Consumer support pages (crypto.sardine.ai) were not readable.
+      transparency:
+        reason: The consumer terms and legal pages could not be read by the research, so not rated (anchor note).
+        evidence:
+          - ev-001
+          - ev-006
+          - ev-007
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  liquidity-execution:
+    score: 0
+    confidence: medium
+    rationale:
+      'Rated offer: checkout embedded in an integrating app (no own consumer checkout; Sardine as Merchant of Record,
+      e.g. in MetaMask), bank transfer (SEPA, listed for EU on-ramp and off-ramp) as the rated payment method; cards rated
+      under fiat-access. The consumer terms, crypto privacy notice and licence pages at crypto.sardine.ai were JavaScript-only
+      and not read.'
+    evidence:
+      - ev-003
+      - ev-022
+    sub_scores:
+      quote-reliability: 0
+      order-size: null
+    reasons:
+      quote-reliability:
+        reason: The terms call quotes indicative and set the price at execution after confirmation, with no bound and no re-confirmation.
+        evidence:
+          - ev-022
+      order-size:
+        reason: No limit figures, no quotes.
+        evidence:
+          - ev-003
+    basis:
+      quote-reliability:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-size:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  fiat-access:
+    score: 25
+    confidence: low
+    rationale:
+      'Rated offer: checkout embedded in an integrating app (no own consumer checkout; Sardine as Merchant of Record,
+      e.g. in MetaMask), bank transfer (SEPA, listed for EU on-ramp and off-ramp) as the rated payment method; cards rated
+      under fiat-access. The consumer terms, crypto privacy notice and licence pages at crypto.sardine.ai were JavaScript-only
+      and not read.'
+    evidence:
+      - ev-002
+      - ev-006
+    sub_scores:
+      sepa: 25
+      cards: 25
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA is listed for EU on-ramp and off-ramp (payment for purchases and payout for sales), but no payout fee
+          or route is stated; under r3 SEPA payment and payout with the payout fee not established is the 25 floor (confidence
+          low).
+        evidence:
+          - ev-002
+          - ev-006
+      cards:
+        reason:
+          Cards, Apple Pay and Google Pay are offered, but the card fee is not published ('varies by market and card
+          type').
+        evidence:
+          - ev-006
+      local-rails:
+        reason: DE uses EUR.
+        evidence:
+          - ev-006
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-05'

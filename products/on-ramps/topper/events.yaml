@@ -1,0 +1,85 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: on-ramps/topper
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-12-02'
+events:
+  - id: evt-2020-theft
+    kind: theft
+    start: '2020-11'
+    amount: 34000000
+    currency: USD
+    amount_usd: 34000000
+    amount_basis: press
+    compensation: partial
+    subject: partner
+    summary:
+      Cred LLC went bankrupt; over 6,000 Uphold customers lost more than USD 34 m placed in CredEarn via Uphold; Uphold
+      pays over USD 5 m under the 2026 NY AG settlement.
+    evidence:
+      - ev-053
+      - ev-050
+  - id: evt-2022-data
+    kind: data
+    start: '2022-06-11'
+    subject: partner
+    summary:
+      External breach exposed card or account numbers with security codes of 150 persons (Maine AG notice filed by Uphold
+      HQ Inc).
+    evidence:
+      - ev-054
+  - id: evt-2022-data-2
+    kind: data
+    start: '2022-07'
+    subject: partner
+    summary: An insider at Uphold's e-mail provider passed customer names and e-mail addresses to an attacker; no funds stolen.
+    evidence:
+      - ev-055
+  - id: evt-2025-outage
+    kind: outage
+    start: '2025-11-18'
+    end: '2025-11-18'
+    subject: group
+    summary: About 3.5 h of disruption to login and transactions across Uphold platforms, including Topper, caused by Cloudflare.
+    evidence:
+      - ev-056
+  - id: evt-2026-outage
+    kind: outage
+    start: '2026-02-03'
+    end: '2026-02-03'
+    subject: group
+    summary: Critical service issue of about 1.2 h affecting Uphold wallets and Topper.
+    evidence:
+      - ev-057
+  - id: evt-2026-enforcement
+    kind: enforcement
+    start: '2026-04-29'
+    amount: 5000000
+    currency: USD
+    amount_usd: 5000000
+    amount_basis: press
+    action: settlement
+    authority:
+      name: New York Attorney General
+      country: US
+    subject: group
+    summary:
+      'Assurance under the Martin Act over promoting CredEarn (2019-2020): more than USD 5 m paid to customers who lost
+      money; Uphold disputes the characterisation.'
+    evidence:
+      - ev-050
+      - ev-053

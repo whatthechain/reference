@@ -1,0 +1,477 @@
+product_id: on-ramps/paybis
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (paybis.com, Paybis Account), SIA "Paybis Europe" (LV); SEPA bank transfer; cards
+      rated under fiat-access.'
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-010
+      - ev-011
+      - ev-022
+      - ev-026
+      - ev-037
+      - ev-038
+      - ev-041
+      - ev-042
+    partial: true
+    sub_scores:
+      custody-model: 50
+      proof-of-reserves: null
+      incidents: null
+      protection-mechanisms: null
+    reasons:
+      custody-model:
+        reason:
+          At checkout the buyer chooses an external wallet or the custodial Paybis wallet; the custody policy states
+          customer ownership and per-customer segregation, and SIA "Paybis Europe" is MiCA-authorised for custody, so 50 is
+          met for the custodial option; which option is preselected is not recorded, so delivery as the default (75) is not
+          established and 50 is the floor (rule 9, confidence low).
+        evidence:
+          - ev-026
+          - ev-006
+          - ev-007
+          - ev-038
+      proof-of-reserves:
+        reason:
+          'Applicable: a crypto balance can be kept in the custodial Paybis wallet (lead ruling, rule 17). No reserve
+          report or attestation in the policies read (terms, pricing, privacy, refunds, complaints), but the help centre was
+          not read (Cloudflare 403), so the 0 fault rests partly on an unread page (rules 6 and 9); per-customer on-chain
+          addresses are not a published reserve disclosure.'
+        evidence:
+          - ev-007
+      incidents:
+        reason:
+          A dated DefiLlama search exists, but no dated search of Paybis's disclosures and news for customer-data incidents
+          is recorded, so 75 is not rated; status history shows an outgoing-transactions outage (23 Feb 2026) without duration.
+        evidence:
+          - ev-042
+          - ev-037
+          - ev-041
+      protection-mechanisms:
+        reason:
+          A refund where crypto is not delivered is stated (undated policy of Paybis Poland and Paybis USA), MFA is
+          used; none of 3-D Secure, address checks or screening is in the pages read and the help centre was not read.
+        evidence:
+          - ev-022
+          - ev-011
+          - ev-010
+          - ev-008
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  control:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (paybis.com, Paybis Account), SIA "Paybis Europe" (LV); SEPA bank transfer; cards
+      rated under fiat-access.'
+    evidence:
+      - ev-004
+      - ev-006
+      - ev-008
+      - ev-009
+      - ev-012
+      - ev-022
+      - ev-025
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-035
+      - ev-036
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          '13 of the 20 list assets on the developer list (USDT still offered in the EEA until 15 Nov 2026): at least
+          10, fewer than 14.'
+        evidence:
+          - ev-034
+          - ev-035
+          - ev-006
+          - ev-030
+      limits:
+        reason:
+          'Per-transaction ranges published by method (SEPA up to USD 1,000,000, cards 20,000) but daily, monthly and
+          KYC-level limits only on the platform: published for some levels only (help centre unread).'
+        evidence:
+          - ev-031
+          - ev-025
+          - ev-004
+      waiting-times:
+        reason:
+          Typical times only (cards 5-10 minutes on first purchases, SEPA up to 2 working days); no maximum from payment
+          received to broadcast.
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-036
+          - ev-009
+      freeze-policy:
+        reason:
+          Holds and suspensions tied to listed reasons (fraud, AML, failed verification, legal orders) and external
+          complaint routes named (Latvijas Banka, PTAC, consumer dispute commission), but refunds carry unspecified 'charges'
+          and no refund time is stated.
+        evidence:
+          - ev-009
+          - ev-022
+          - ev-012
+          - ev-008
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (paybis.com, Paybis Account), SIA "Paybis Europe" (LV); SEPA bank transfer; cards
+      rated under fiat-access.'
+    evidence:
+      - ev-005
+      - ev-016
+      - ev-024
+    partial: true
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: 50
+      spread: null
+    reasons:
+      trading-fees:
+        reason: Fee structure published without a percentage or amount; no disclosed fee.
+        evidence:
+          - ev-016
+          - ev-024
+      deposit-withdrawal-fees:
+        reason:
+          Network fee shown as a crypto amount without mark-up (at cost); payment-method costs 'vary' without figures
+          and no fault is shown; no per-method table, so 75 is not confirmed.
+        evidence:
+          - ev-016
+          - ev-024
+      spread:
+        reason: No spread figure; no measurement yet.
+        evidence:
+          - ev-005
+          - ev-016
+    basis:
+      trading-fees:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 88
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (paybis.com, Paybis Account), SIA "Paybis Europe" (LV); SEPA bank transfer; cards
+      rated under fiat-access.'
+    evidence:
+      - ev-001
+      - ev-012
+      - ev-013
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-048
+      - ev-049
+    sub_scores:
+      licence: 100
+      warnings: 75
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Contracting entity SIA "Paybis Europe" holds a MiCA CASP authorisation (Latvijas Banka; custody, exchange,
+          execution, advice, transfer) passported to DE and is itself a payment institution in the EBA register.
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-040
+          - ev-001
+      warnings:
+        reason:
+          Latvijas Banka's list of unlicensed providers (authorising supervisor; read 7 Nov 2026), census ch4 (BaFin)
+          and ESMA's NCASP list have no Paybis entry, and the dated web search of 7 Nov 2026 found no action against SIA Paybis
+          Europe or its parent.
+        not_higher: Latvijas Banka's enforcement records were not read.
+        evidence:
+          - ev-041
+          - ev-048
+          - ev-049
+      jurisdiction:
+        reason:
+          Paybis Europe (LV) identified, Latvian courts with mandatory consumer law reserved, external routes named
+          (Latvijas Banka, PTAC, consumer dispute commission).
+        not_higher: Exclusive Latvian courts do not preserve home courts.
+        evidence:
+          - ev-013
+          - ev-012
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  privacy:
+    score: 63
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (paybis.com, Paybis Account), SIA "Paybis Europe" (LV); SEPA bank transfer; cards
+      rated under fiat-access.'
+    evidence:
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-025
+      - ev-027
+    sub_scores:
+      kyc-scope: 75
+      data-use: null
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Full KYC is government photo ID and selfie or video liveness, proof of address 'possibly' and source of funds
+          on checks.
+        not_higher: The simplified tier (USD 1,000 per year) is for cards only, not the rated SEPA method.
+        evidence:
+          - ev-025
+          - ev-027
+          - ev-021
+          - ev-020
+      data-use:
+        reason:
+          No sale of data is stated, data go to group entities and processors, device and navigation analytics are used;
+          whether the analytics providers act as processors and whether advertising use exists are not recorded, so neither
+          50 nor the 25 fault is established.
+        evidence:
+          - ev-019
+          - ev-021
+      data-jurisdiction:
+        reason: Controller SIA "Paybis Europe" (LV), transfers under adequacy, SCCs or BCRs, but no storage region stated.
+        evidence:
+          - ev-018
+          - ev-020
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  usability:
+    score: 40
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (paybis.com, Paybis Account), SIA "Paybis Europe" (LV); SEPA bank transfer; cards
+      rated under fiat-access.'
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-012
+      - ev-016
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-026
+      - ev-036
+      - ev-037
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 25
+    reasons:
+      onboarding:
+        reason:
+          No test; the identity check 'usually under two minutes' is a typical time without a stated maximum, and SEPA
+          processing within 24 to 48 hours is not a verification time.
+        evidence:
+          - ev-025
+          - ev-004
+          - ev-036
+      interface:
+        reason: No interface test.
+        evidence:
+          - ev-016
+      support-quality:
+        reason:
+          Live chat and e-mail stated as 24/7 (a chat with human support); complaints answered within 15 business days
+          with external routes named, but the languages of chat support are not stated (only complaint languages) and the
+          help centre was not read, so German support for 75 is not established and 50 is the floor (rule 9, confidence low).
+        evidence:
+          - ev-026
+          - ev-022
+          - ev-023
+          - ev-012
+      transparency:
+        reason:
+          'Dated terms and pricing policy and a public status page, but no fee figures per payment method: fees only
+          partly published.'
+        evidence:
+          - ev-001
+          - ev-016
+          - ev-037
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  liquidity-execution:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (paybis.com, Paybis Account), SIA "Paybis Europe" (LV); SEPA bank transfer; cards
+      rated under fiat-access.'
+    evidence:
+      - ev-005
+      - ev-031
+    sub_scores:
+      quote-reliability: 50
+      order-size: null
+    reasons:
+      quote-reliability:
+        reason:
+          'Terms clause 4.1.3: a firm price is shown before confirmation and executed at the confirmed price or better,
+          and an expired quote needs a new confirmation (firm once confirmed); the length of the validity is not stated in
+          the documents read and the quote screen was not observed, so the stated validity in seconds or minutes that 75 needs
+          is not established (rule 9, confidence low).'
+        evidence:
+          - ev-005
+      order-size:
+        reason: SEPA up to USD 1,000,000 per order (no 0 case); premium needs quotes.
+        evidence:
+          - ev-031
+    basis:
+      quote-reliability:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-size:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  fiat-access:
+    score: 40
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (paybis.com, Paybis Account), SIA "Paybis Europe" (LV); SEPA bank transfer; cards
+      rated under fiat-access.'
+    evidence:
+      - ev-024
+      - ev-027
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-036
+    sub_scores:
+      sepa: 50
+      cards: 25
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA payment for purchases and SEPA payout of sales (EU, from USD 250, 1 to 2 working days); the Pricing Policy
+          (1 Jul 2026), read in full, lists the commission as only the Paybis service fee and the network fee (third-party
+          bank costs named), so no payout fee (r3).
+        not_higher: SEPA Instant is not stated.
+        evidence:
+          - ev-031
+          - ev-033
+          - ev-032
+          - ev-036
+      cards:
+        reason:
+          Cards, Apple Pay and Google Pay with card payouts, but the card fee is not published (only 'no commission
+          on the first card purchase').
+        evidence:
+          - ev-024
+          - ev-027
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-05'

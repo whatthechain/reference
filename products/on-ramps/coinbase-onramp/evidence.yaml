@@ -1,0 +1,513 @@
+# Research draft (WhatTheChain on-ramp research, Phase B, 2026-11-04 run, batch b3). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: on-ramps/coinbase-onramp
+items:
+  - id: ev-001
+    statement: >-
+      The Onramp FAQ (read 5 Nov 2026) states that Coinbase Onramp is available in all countries in which Coinbase operates except Japan, and points to the Config endpoint
+      for a current list.
+    sources:
+      - src-coinbase-cdp-onramp-faq
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/additional-resources/faq.md
+  - id: ev-002
+    statement: >-
+      The payment-methods page (read 5 Nov 2026) lists for Buy and Sell: crypto and fiat balances in the Coinbase account (all Coinbase countries except Japan), debit
+      and credit cards (US and 90+ additional countries including EU, UK, CA), ACH (US); and PayPal for Sell only in Canada, the UK and a few more countries including
+      GI, GG, IM, JE, AD, MC, SM and CH.
+    sources:
+      - src-coinbase-cdp-onramp-payment-methods
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/additional-resources/payment-methods.md
+  - id: ev-003
+    statement: >-
+      The payment-methods page states that Coinbase does not support credit cards in the US and that credit cards have a lower acceptance rate depending on the issuing
+      bank.
+    sources:
+      - src-coinbase-cdp-onramp-payment-methods
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/additional-resources/payment-methods.md
+  - id: ev-004
+    statement: >-
+      The Onramp FAQ (read 5 Nov 2026) states that a Coinbase account is not needed in the US, UK and Canada, where non-account holders can use guest checkout, and
+      warns that guest checkout (debit card, Apple Pay) via the Coinbase-hosted widget will be deprecated on 30 June 2026 in favour of the Headless Onramp API.
+    sources:
+      - src-coinbase-cdp-onramp-faq
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/additional-resources/faq.md
+  - id: ev-005
+    statement: >-
+      The Onramp overview (read 5 Nov 2026) describes the flow: the integrating app creates a single-use session token (5 minutes) with the wallet address, the user
+      completes the purchase with Coinbase by card or bank, and Coinbase sends the crypto to the destination wallet.
+    sources:
+      - src-coinbase-cdp-onramp-overview
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/onramp-overview.md
+  - id: ev-006
+    statement: >-
+      The Onramp overview lists three integration options: Coinbase-hosted Onramp (Coinbase account payment methods, global for Coinbase users), Headless Onramp (card
+      payment methods only, up to USD 2.5K weekly, US-only) and App2App (hand-off to the Coinbase app, iOS only).
+    sources:
+      - src-coinbase-cdp-onramp-overview
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/onramp-overview.md
+  - id: ev-007
+    statement: >-
+      The Coinbase-hosted Onramp page (read 5 Nov 2026) states that Coinbase users log in and can use any of their fiat or crypto balances, or the bank accounts and
+      debit cards linked to their Coinbase account, to onramp.
+    sources:
+      - src-coinbase-cdp-hosted-onramp
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/coinbase-hosted-onramp/overview.md
+  - id: ev-008
+    statement: >-
+      The Coinbase-hosted Onramp page states that a US resident without a Coinbase account can onramp with a debit card or a debit card in Apple Pay or Google Pay up
+      to USD 500 per week (higher in some applications), with a minimum transaction of USD 5; the page carries the 30 June 2026 deprecation warning for this hosted
+      guest checkout.
+    sources:
+      - src-coinbase-cdp-hosted-onramp
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/coinbase-hosted-onramp/overview.md
+  - id: ev-009
+    statement: >-
+      The Headless Onramp page (read 5 Nov 2026) states that the API is available for US users with valid US cell phone numbers (not VoIP), and that the user's email
+      address and phone number must be verified before an order, with the phone re-verified at least every 60 days.
+    sources:
+      - src-coinbase-cdp-headless-onramp
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/headless-onramp/overview.md
+  - id: ev-010
+    statement: >-
+      The Headless Onramp page states that users must accept Coinbase's Guest Checkout Terms of Service, User Agreement and Privacy Policy before using Coinbase Onramp,
+      and that the integrating app must inform users of this.
+    sources:
+      - src-coinbase-cdp-headless-onramp
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/headless-onramp/overview.md
+  - id: ev-011
+    statement: >-
+      The Headless Onramp error list includes risk-rule declines, blocked users, unsupported regions, prepaid cards declined, a weekly limit, a lifetime limit of 15
+      transactions and a daily limit of 10 successful transactions; if the send to the destination address fails the card is refunded, and a failed buy or address check
+      is not charged.
+    sources:
+      - src-coinbase-cdp-headless-onramp
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/headless-onramp/overview.md
+  - id: ev-012
+    statement: >-
+      The Limits Upgrade page (read 5 Nov 2026) gives guest checkout defaults of USD 500 weekly spending (rolling 7 days) and 15 lifetime purchases; after at least
+      one transaction, submitting the last 4 SSN digits and date of birth removes the lifetime cap, and weekly limits rise dynamically up to USD 2,500. Coinbase account
+      users have separate limits in their account.
+    sources:
+      - src-coinbase-cdp-limits-upgrade
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/headless-onramp/limits-upgrade.md
+  - id: ev-013
+    statement: >-
+      The Onramp FAQ (read 5 Nov 2026) lists the end-user fees: a spread included in the price, Coinbase fees that depend on payment method, order size and market conditions
+      and are shown in the order preview, a 2.5 % fee for credit card transactions and 0.5 % for ACH, and a network fee based on Coinbase's estimate, of which Coinbase
+      states it receives no portion.
+    sources:
+      - src-coinbase-cdp-onramp-faq
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/additional-resources/faq.md
+  - id: ev-014
+    statement: >-
+      The Onramp FAQ states that Coinbase charges no Coinbase fees when a user moves an existing crypto balance from the Coinbase account to a self-custody wallet through
+      Coinbase Pay, and that Onramp is free for developers.
+    sources:
+      - src-coinbase-cdp-onramp-faq
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/additional-resources/faq.md
+  - id: ev-015
+    statement: The Onramp FAQ states a minimum of about USD 5 for Apple Pay and Google Pay transactions.
+    sources:
+      - src-coinbase-cdp-onramp-faq
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/additional-resources/faq.md
+  - id: ev-016
+    statement: >-
+      The Onramp FAQ states that Coinbase Onramp supports all assets and networks available for trade, send and receive on Coinbase.com, with the Options API (key required)
+      or an asset availability checker for the full list.
+    sources:
+      - src-coinbase-cdp-onramp-faq
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/additional-resources/faq.md
+  - id: ev-017
+    statement: >-
+      The Onramp and Offramp overview (read 5 Nov 2026) lists Onramp payment methods (debit cards, credit cards outside the US, Apple Pay, Google Pay, ACH in the US,
+      Coinbase balances) and Offramp payout methods (ACH in the US, PayPal in select countries, Coinbase balances), and names 200+ assets across Bitcoin, Ethereum,
+      Solana, Base, Optimism and Arbitrum.
+    sources:
+      - src-coinbase-cdp-onramp-welcome
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/introduction/welcome.md
+  - id: ev-018
+    statement: >-
+      The public Coinbase currencies endpoint (read 5 Nov 2026) lists 16 of the 20 run-list assets as online (BTC, ETH, USDT, BNB, XRP, USDC, SOL, ZEC, HYPE, DOGE,
+      USDS, LINK, ADA, NEAR, XLM, BCH) and not TRX, XMR, RAIN or USDE; it is the Coinbase.com asset set, not an Onramp-specific list.
+    sources:
+      - src-coinbase-exchange-currencies-api
+    retrieved_on: '2026-11-05'
+    url: https://api.exchange.coinbase.com/currencies
+  - id: ev-019
+    statement: >-
+      The help article Using Coinbase Onramp (capture of 5 Oct 2025) states that Onramp lets customers buy or transfer supported crypto on Coinbase.com directly from
+      self-custody wallets and dapps, that not all Coinbase assets or payment methods may be available through a third-party app, and that it is used in the Coinbase
+      Wallet, Coinbase NFT and third-party apps.
+    sources:
+      - src-coinbase-help-using-onramp-wb20251005
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20251005215850/https://help.coinbase.com/en/coinbase/trading-and-funding/coinbase-pay/using-onramp
+  - id: ev-020
+    statement: >-
+      The help article lists the steps: choose Buy and Coinbase Onramp in the wallet, sign in to Coinbase.com with 2-step verification (or create an account), allow
+      the wallet access, choose asset, amount and a payment method of the Coinbase account, Preview Buy and Confirm; the crypto then arrives in the self-custody wallet.
+    sources:
+      - src-coinbase-help-using-onramp-wb20251005
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20251005215850/https://help.coinbase.com/en/coinbase/trading-and-funding/coinbase-pay/using-onramp
+  - id: ev-021
+    statement: >-
+      The help article states that linking the Coinbase.com account grants the third-party app permission to send crypto from the account, buy crypto with the customer's
+      payment details and access account information, and that the app cannot move funds without the customer's permission.
+    sources:
+      - src-coinbase-help-using-onramp-wb20251005
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20251005215850/https://help.coinbase.com/en/coinbase/trading-and-funding/coinbase-pay/using-onramp
+  - id: ev-022
+    statement: >-
+      The help article states that daily buy or transfer limits apply, that Onramp may have different limits depending on the third-party app, and that a send fails
+      if network fees change during confirmation, after which the transaction must be restarted with the updated fee.
+    sources:
+      - src-coinbase-help-using-onramp-wb20251005
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20251005215850/https://help.coinbase.com/en/coinbase/trading-and-funding/coinbase-pay/using-onramp
+  - id: ev-023
+    statement: >-
+      The US Guest Checkout Terms of Service (capture of 11 Jul 2025) are an agreement with Coinbase, Inc. governing the Coinbase Pay guest checkout services, including
+      use through third-party applications.
+    sources:
+      - src-coinbase-guest-checkout-terms-us-wb20250711
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20250711114038/https://www.coinbase.com/legal/guest-checkout/us
+  - id: ev-024
+    statement: >-
+      The Guest Checkout Terms (clause 2.1) state that the customer does not buy from Coinbase; Coinbase acts as agent to facilitate the purchase between the customer
+      and other Coinbase customers, may use a third-party payment processor for USD payments, and initiates the transfer to the designated third-party wallet, which
+      completes the transaction.
+    sources:
+      - src-coinbase-guest-checkout-terms-us-wb20250711
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20250711114038/https://www.coinbase.com/legal/guest-checkout/us
+  - id: ev-025
+    statement: >-
+      The Guest Checkout Terms (clause 2.1) state that Coinbase may cancel any transaction not confirmed within 5 seconds of the quoted price, and that a transaction
+      Coinbase cannot complete (price movement, market latency, order size) is rejected without charge.
+    sources:
+      - src-coinbase-guest-checkout-terms-us-wb20250711
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20250711114038/https://www.coinbase.com/legal/guest-checkout/us
+  - id: ev-026
+    statement: The Guest Checkout Terms (clause 2.1) require the customer to warrant that they are the sole owner and in complete control of the designated wallet.
+    sources:
+      - src-coinbase-guest-checkout-terms-us-wb20250711
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20250711114038/https://www.coinbase.com/legal/guest-checkout/us
+  - id: ev-027
+    statement: >-
+      The Guest Checkout Terms (clause 2.5) state that completed or pending transactions cannot be cancelled or reversed, and that Coinbase may refuse, cancel, correct,
+      claw back or reverse a transaction at its discretion in response to legal orders or suspected money laundering, fraud, error or prohibited use, without reinstating
+      it at the same price.
+    sources:
+      - src-coinbase-guest-checkout-terms-us-wb20250711
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20250711114038/https://www.coinbase.com/legal/guest-checkout/us
+  - id: ev-028
+    statement: >-
+      The Guest Checkout Terms (clause 4.4) allow Coinbase to suspend or terminate access to the services for any reason at its sole discretion without disclosing the
+      details.
+    sources:
+      - src-coinbase-guest-checkout-terms-us-wb20250711
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20250711114038/https://www.coinbase.com/legal/guest-checkout/us
+  - id: ev-029
+    statement: >-
+      The Guest Checkout Terms (clause 2.3) state that the services are subject to limits on the number and amount of transactions per period (e.g. weekly) that Coinbase
+      may change at its discretion.
+    sources:
+      - src-coinbase-guest-checkout-terms-us-wb20250711
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20250711114038/https://www.coinbase.com/legal/guest-checkout/us
+  - id: ev-030
+    statement: >-
+      The Guest Checkout Terms (clause 1.3) state that Coinbase may request name, address, telephone number and e-mail address for AML and anti-fraud purposes, and
+      that the customer authorises the wireless carrier to share device information with Coinbase or its service provider for identification and fraud prevention.
+    sources:
+      - src-coinbase-guest-checkout-terms-us-wb20250711
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20250711114038/https://www.coinbase.com/legal/guest-checkout/us
+  - id: ev-031
+    statement: >-
+      The Guest Checkout Terms state that California law governs (clause 7.5), that disputes go first to support and a Formal Complaint Process (complete on response
+      or after 45 business days), then to binding individual AAA arbitration with class action and jury trial waivers (Appendix 4), and list state regulator complaint
+      routes.
+    sources:
+      - src-coinbase-guest-checkout-terms-us-wb20250711
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20250711114038/https://www.coinbase.com/legal/guest-checkout/us
+  - id: ev-032
+    statement: >-
+      The US User Agreement (last updated 21 Oct 2026, clause 2.7) states that supported digital assets in the customer's Digital Asset Wallet are custodial assets
+      held by Coinbase for the customer's benefit, and (2.7.4) that Coinbase may hold them in omnibus blockchain addresses while keeping separate ledgers; USD balances
+      sit in pooled custodial accounts at FDIC- or NCUSIF-insured institutions (2.8).
+    sources:
+      - src-coinbase-user-agreement-us-wb20261027
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20261027235631/https://www.coinbase.com/legal/user_agreement/united_states
+  - id: ev-033
+    statement: >-
+      The German version of the Global Privacy Policy (capture of 3 Aug 2026, section 12) names Coinbase Ireland Limited, Coinbase Europe Limited and Coinbase Germany
+      GmbH as joint controllers for EEA residents, with Coinbase Ireland Limited primarily responsible, and states that with MiCA authorisation Coinbase Luxembourg
+      S.A. will provide crypto services to EEA customers and then be joint controller with Coinbase Ireland Limited.
+    sources:
+      - src-coinbase-privacy-de-wb20260803
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20260803200125/https://www.coinbase.com/de/legal/privacy
+  - id: ev-034
+    statement: >-
+      The privacy policy lists Coinbase Ireland Limited (company 630350, CBI register C188493), Coinbase Germany GmbH (HRB 213709 B, BaFin-ID 10158674) and Coinbase
+      Luxembourg S.A. (company B292147, CSSF register N00000004).
+    sources:
+      - src-coinbase-privacy-de-wb20260803
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20260803200125/https://www.coinbase.com/de/legal/privacy
+  - id: ev-035
+    statement: >-
+      The privacy policy states that European personal data are transferred to third countries mainly under the European Commission's Standard Contractual Clauses,
+      including from the EU operating companies, and that EEA, Swiss and UK residents may complain to their supervisory authority.
+    sources:
+      - src-coinbase-privacy-de-wb20260803
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20260803200125/https://www.coinbase.com/de/legal/privacy
+  - id: ev-036
+    statement: >-
+      The privacy policy names Coinbase Pay, described as a payment feature to buy or transfer supported crypto on Coinbase to the customer's wallet, as a purpose of
+      processing, and states that data are shared with third-party vendors and service providers and with third parties the customer authorises.
+    sources:
+      - src-coinbase-privacy-de-wb20260803
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20260803200125/https://www.coinbase.com/de/legal/privacy
+  - id: ev-037
+    statement: >-
+      The Coinbase pricing and fees disclosure (capture of 25 Oct 2026) states that simple buy and sell orders include a spread in the quoted price, shown in a tooltip
+      on the order preview, that Coinbase may retain any excess spread, and that the spread may vary; fees depend on payment method, order size, market conditions,
+      jurisdiction and asset, and not all disclosed fees apply in every region.
+    sources:
+      - src-coinbase-help-fees-wb20261025
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20261025041326/https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees
+  - id: ev-038
+    statement: >-
+      The pricing disclosure states that for sends off the platform Coinbase charges a fee based on its estimate of the prevailing network fee, which may differ from
+      the fee it pays because of batching, and that USDT withdrawals carry a 0.01 % processing fee (maximum 20 USDT).
+    sources:
+      - src-coinbase-help-fees-wb20261025
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20261025041326/https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees
+  - id: ev-039
+    statement: >-
+      The Onramp quote documentation (read 5 Nov 2026) states that the quote API returns payment total, subtotal, Coinbase fee and network fee, and that the quote is
+      an estimate only; fees can differ with network fees, exchange rates and whether the user takes the logged-in or guest checkout path.
+    sources:
+      - src-coinbase-cdp-onramp-quotes
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/coinbase-hosted-onramp/generating-quotes.md
+  - id: ev-040
+    statement: >-
+      The Offramp integration guide (read 5 Nov 2026) states that the user sends crypto from the wallet to a Coinbase-managed address within 30 minutes; payouts go
+      to a bank account by ACH or to the Coinbase account; if the price falls below the Receive at least amount after the send, Coinbase cancels and deposits the crypto
+      into the user's Coinbase account; status notices go by SMS, e-mail and the Coinbase app.
+    sources:
+      - src-coinbase-cdp-offramp-guide
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/offramp/offramp-integration-guide.md
+  - id: ev-041
+    statement: >-
+      The Offramp FAQ states that a Coinbase account with linked bank details is required for Offramp and ACH withdrawals, that guest checkout is not supported for
+      fiat withdrawals, and that crypto sent after the 30-minute window arrives as a crypto balance in the Coinbase account while the sale fails.
+    sources:
+      - src-coinbase-cdp-onramp-faq
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/additional-resources/faq.md
+  - id: ev-042
+    statement: >-
+      The ESMA interim MiCA register (CASPS.csv, live 5 Nov 2026) lists Coinbase Luxembourg S.A. (LEI 984500F14CA4571AAC11), authorised by the CSSF on 20 Jun 2025 for
+      services a, c, d, e, f, g and j, passported to all other EEA states (last update 22 Jan 2026).
+    sources:
+      - src-esma-interim-mica-casps-csv
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-043
+    statement: >-
+      The EBA payment and e-money register (golden copy of 4 Nov 2026, census extract) lists Coinbase Ireland Limited as e-money institution (CBI C188493, authorised
+      9 Oct 2019, 30 host-state service entries) and Coinbase Luxembourg S.A. as e-money institution (CSSF W00000022, authorised 5 Mar 2026, 1 host-state entry).
+    sources:
+      - src-eba-payment-institutions-register
+    retrieved_on: '2026-11-05'
+    url: https://euclid.eba.europa.eu/register/pir/search
+  - id: ev-044
+    statement: >-
+      The Coinbase licenses page (capture of 11 Sep 2026) lists US state money transmitter licences of Coinbase, Inc. (NMLS 1163082), with state notes that some licences
+      do not cover virtual currency, and Coinbase Custody Trust Company, LLC (NMLS 2455008).
+    sources:
+      - src-coinbase-licenses-wb20260911
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20260911152254/https://www.coinbase.com/legal/licenses
+  - id: ev-045
+    statement: >-
+      The Central Bank of Ireland fined Coinbase Europe Limited EUR 21,464,734 (press release 6 Nov 2025) for breaching AML/CFT transaction-monitoring obligations under
+      the Criminal Justice Act 2010 between 23 Apr 2021 and 19 Mar 2025.
+    sources:
+      - src-cbi-coinbase-europe-aml-2025-11-06
+    retrieved_on: '2026-11-05'
+    url: https://www.centralbank.ie/news/article/press-release-enforcement-action-against-coinbase-europe-limited-6-November-2025
+  - id: ev-046
+    statement: >-
+      The Central Bank of Ireland's Settlement Notice of 21 Oct 2026 imposes a reprimand and EUR 3,252,618 (EUR 4,646,597 before discount) on Coinbase Ireland Limited,
+      an e-money institution, for contraventions of the Electronic Money Regulations 2011 (safeguarding and outsourcing) between 1 Nov 2020 and 19 Aug 2025; the sanctions
+      take effect only once confirmed by the High Court.
+    sources:
+      - src-cbi-coinbase-ireland-settlement-2026-10-21
+    retrieved_on: '2026-11-05'
+    url: >-
+      https://www.centralbank.ie/docs/default-source/news-and-media/legal-notices/settlement-agreements/the-central-bank-takes-enforcement-action-against-coinbase-ireland-(pending-high-court-approval).pdf
+  - id: ev-047
+    statement: >-
+      Coinbase Global's Form 8-K (filed 15 May 2025) reports that a threat actor obtained customer account data (including balance snapshots and transaction history)
+      by paying support contractors outside the US, demanded money on 11 May 2025, that no passwords, private keys or funds were accessed, and estimates USD 180 million
+      to 400 million in remediation and voluntary customer reimbursement.
+    sources:
+      - src-sec-edgar-coinbase-8k-2025-05-14
+    retrieved_on: '2026-11-05'
+    url: https://www.sec.gov/Archives/edgar/data/1679788/000167978825000094/coin-20250514.htm
+  - id: ev-048
+    statement: >-
+      The DefiLlama hacks list (read 5 Nov 2026) has two Coinbase entries: an SMS account-recovery flaw used to bypass 2FA on 6,000+ customer accounts (October 2021,
+      customers reimbursed) and a USD 300,000 loss from a corporate DEX wallet through misconfigured token approvals (13 Aug 2025); none concerns Onramp.
+    sources:
+      - src-defillama-hacks-api
+    retrieved_on: '2026-11-05'
+    url: https://api.llama.fi/hacks
+  - id: ev-049
+    statement: >-
+      The Coinbase status page API (read 5 Nov 2026) returns its 50 latest incidents from 21 Sep to 4 Nov 2026 (1 major, 15 minor, 34 none); it has no Onramp or Coinbase
+      Pay component, so Onramp outages cannot be separated.
+    sources:
+      - src-coinbase-status-incidents-api
+    retrieved_on: '2026-11-05'
+    url: https://status.coinbase.com/api/v2/incidents.json
+  - id: ev-050
+    statement: DefiLlama's CEX entry for Coinbase (read 5 Nov 2026) carries no tracked wallet balances (no TVL series).
+    sources:
+      - src-defillama-coinbase-protocol
+    retrieved_on: '2026-11-05'
+    url: https://api.llama.fi/protocol/coinbase
+  - id: ev-051
+    statement: >-
+      The Countries & Currencies page (read 5 Nov 2026) states that the Config and Options APIs return the supported countries, payment methods per country and per-currency
+      min and max transaction limits; the example response shows USD card limits of 10 to 7,500 and ACH 10 to 25,000 (an example, not a published table). Both APIs
+      need a CDP key and were not called.
+    sources:
+      - src-coinbase-cdp-onramp-countries
+    retrieved_on: '2026-11-05'
+    url: https://docs.cdp.coinbase.com/onramp/coinbase-hosted-onramp/countries-&-currencies.md
+  - id: ev-052
+    statement: The help article states that sending on-chain incurs a network fee paid to miners or validators, not to Coinbase, which fluctuates with network use.
+    sources:
+      - src-coinbase-help-using-onramp-wb20251005
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20251005215850/https://help.coinbase.com/en/coinbase/trading-and-funding/coinbase-pay/using-onramp
+  - id: ev-053
+    statement: >-
+      Dated web search of 7 Nov 2026 for fines, penalties, enforcement actions and settlements against Coinbase Luxembourg S.A. and the Coinbase group: CBI EUR 21.46 m on Coinbase Europe Limited (Nov 2025, AML); FCA GBP 3,503,546 on CB Payments Limited (25 Jul 2024, breach of a voluntary requirement on high-risk customers); DNB EUR 3,325,000 on Coinbase Europe Limited (18 Jan 2023, crypto services without registration); NYDFS consent order of 4 Jan 2023 with Coinbase, Inc. (USD 50 m penalty, AML).
+    sources:
+      - src-lead-websearch-2026-11-07
+    retrieved_on: '2026-11-07'
+  - id: ev-054
+    statement: >-
+      Coinbase Global, Inc. Form 10-K for FY2025, Exhibit 21.1 (subsidiaries of Coinbase Global, Inc.): Coinbase, Inc. (Delaware), Coinbase Europe Limited and Coinbase
+      Ireland Limited (Ireland), CB Payments, Ltd (UK) and Coinbase Luxembourg S.A. (Luxembourg) are listed side by side as subsidiaries of Coinbase Global, Inc.; the
+      exhibit does not show Coinbase, Inc. as a holding company of Coinbase Luxembourg S.A.
+    sources:
+      - src-sec-coinbase-10k-2025-ex21
+    retrieved_on: '2026-11-07'
+    url: https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/exhibit21110kq42025.htm
+  - id: ev-055
+    statement:
+      "Coinbase EEA User Agreement (effective 23 Oct 2025 for Germany; read 9 Nov 2026): crypto-asset services by Coinbase Luxembourg S.A. (CSSF CASP N00000004),
+      e-money by Coinbase Ireland Limited (CBI); Luxembourg law and the non-exclusive jurisdiction of the Luxembourg courts subject to local mandatory law and consumer
+      rights, including proceedings before the courts of the consumer's domicile; free complaints procedure, then the CSSF official complaints procedure (an amicable-settlement
+      intermediary) for crypto-asset services and the FSPO for e-money."
+    sources:
+      - src-coinbase-user-agreement-eea
+    retrieved_on: '2026-11-09'
+    url: https://www.coinbase.com/legal/eea/user_agreement_irlux
+  - id: ev-056
+    statement:
+      'CFTC release 8369-21 (19 Mar 2021): Coinbase Inc. ordered to pay a USD 6.5 m civil monetary penalty for reckless false, misleading or inaccurate reporting
+      of digital-asset transactions (2015-2018) and for wash trading by a former employee (2016).'
+    sources:
+      - src-cftc-coinbase-8369-21
+    retrieved_on: '2026-11-09'
+    url: https://cftc.gov/PressRoom/PressReleases/8369-21
+  - id: ev-057
+    statement:
+      'Coinbase customer notification filed with the California Attorney General (24 Sep 2021): between March and 20 May 2021 intruders accessed at least 6,000
+      customer accounts and moved funds to outside wallets, exploiting a flaw in SMS account recovery; Coinbase states it will credit affected customers with the full
+      value lost.'
+    sources:
+      - src-ca-oag-coinbase-notification-2021-09
+    retrieved_on: '2026-11-09'
+    url: https://oag.ca.gov/system/files/09-24-2021%20Customer%20Notification.pdf
+  - id: ev-058
+    statement:
+      'BakerHostetler alert (Jan 2023): NYDFS consent order of 4 Jan 2023 with Coinbase, Inc.: USD 50 m civil penalty and USD 50 m of compliance investment
+      over two years for failings in customer due diligence, transaction monitoring, suspicious-activity reporting, sanctions screening and late cybersecurity reporting.'
+    sources:
+      - src-bakerlaw-coinbase-nydfs-2023
+    retrieved_on: '2026-11-09'
+    url: https://www.bakerlaw.com/insights/us-crypto-exchange-consents-to-100m-dfs-settlement-for-aml-compliance-failures/
+  - id: ev-059
+    statement:
+      'DNB enforcement publication (26 Jan 2023): administrative fine of EUR 3,325,000 on Coinbase Europe Limited, decided on 18 Jan 2023, for offering crypto
+      services in the Netherlands without the required registration from 15 Nov 2020; final after no objection was filed (update of 21 Mar 2023).'
+    sources:
+      - src-dnb-coinbase-europe-fine-2023
+    retrieved_on: '2026-11-09'
+    url: https://www.dnb.nl/algemeen-nieuws/handhavingsmaatregel-2023/boete-voor-coinbase-europe-limited-vanwege-het-tot-22-september-2022-zonder-de-wettelijk-vereiste-registratie-aanbieden-van-cryptodiensten-in-nederland/
+  - id: ev-060
+    statement:
+      'FCA press release (25 Jul 2024): CB Payments Limited, part of the Coinbase group, fined GBP 3,503,546 for repeatedly breaching a voluntary requirement
+      not to take on new high-risk customers (13,416 such customers onboarded or served).'
+    sources:
+      - src-fca-cb-payments-2024-07
+    retrieved_on: '2026-11-09'
+    url: https://www.fca.org.uk/news/press-releases/fca-takes-first-enforcement-action-against-firm-enabling-cryptoasset-trading
+  - id: ev-061
+    statement:
+      'SlowMist Hacked (search of 9 Nov 2026): entry of 1 Oct 2021 for Coinbase on the SMS multi-factor bypass affecting at least 6,000 users between March
+      and May 2021, with funds of equal value to be credited to the affected accounts.'
+    sources:
+      - src-slowmist-hacked
+    retrieved_on: '2026-11-09'
+    url: https://hacked.slowmist.io/
+  - id: ev-062
+    statement:
+      "Coinbase EEA User Agreement (effective 23 Oct 2025 for Germany), section 7.1: Coinbase may refuse to complete, hold, block, cancel or reverse an authorised
+      transaction, even after funds were debited, 'for any reason, including but not limited to' legal orders and suspected financial crime, and will give notice,
+      reasons where appropriate and whether reimbursement is possible; section 7.3 allows termination for any reason with two months' notice; section 7.5 leaves 90
+      days to move crypto out after termination; complaints may go to the CSSF."
+    sources:
+      - src-coinbase-user-agreement-eea
+    retrieved_on: '2026-11-09'
+    url: https://www.coinbase.com/legal/eea/user_agreement_irlux

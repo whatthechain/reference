@@ -1,0 +1,502 @@
+product_id: on-ramps/dfx
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 78
+    confidence: medium
+    rationale:
+      "Rated offer: DFX's own web app (app.dfx.swiss, purchase route with payment reference; also launched from
+      Cake Wallet), DFX AG (CH, Zug); SEPA bank transfer in EUR as the rated method (no cards; SEPA Instant only after KYC);
+      quote-reliability rated on the bank route because no instant card method exists. Boundary case: DE is reachable (country
+      endpoint allows DE for IP, KYC and bank) while DFX AG holds no MiCA authorisation and its T&Cs say the services are
+      approved for sale only in Switzerland; rated as an on-ramp, the boundary point is scored under regulatory.licence."
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-016
+      - ev-021
+      - ev-037
+      - ev-038
+    sub_scores:
+      custody-model: 100
+      proof-of-reserves: na
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          'T&Cs: DFX delivers from its own inventory directly to the wallet address specified; FAQ: access to customer
+          money only during the buy or sell process and no customer funds managed after payout. No crypto balance can be kept.'
+        evidence:
+          - ev-011
+          - ev-016
+          - ev-012
+      proof-of-reserves:
+        reason: 'No customer crypto held beyond execution (custody-model 100): not applicable (rule 17).'
+        evidence:
+          - ev-016
+          - ev-011
+      incidents:
+        reason:
+          Dated DefiLlama search (the DFX V2 entry is the unrelated DFX Finance protocol) and a dated web search for
+          DFX AG, DFX.swiss and DFX Services AG with hack, fine and enforcement terms (no record) meet 75.
+        not_higher: No status page.
+        evidence:
+          - ev-038
+          - ev-037
+      protection-mechanisms:
+        reason:
+          Money is returned to the sending bank account where an address is linked to sanctioned entities (Scorechain
+          screening before sending) and over-limit transactions are returned; the first payment must come from an account
+          in the customer's name. 75 needs a documented check of the customer's control of the self-hosted address before
+          first delivery, which is not in the evidence.
+        evidence:
+          - ev-021
+          - ev-009
+          - ev-013
+          - ev-008
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      proof-of-reserves:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  control:
+    score: 39
+    confidence: medium
+    rationale:
+      "Rated offer: DFX's own web app (app.dfx.swiss, purchase route with payment reference; also launched from
+      Cake Wallet), DFX AG (CH, Zug); SEPA bank transfer in EUR as the rated method (no cards; SEPA Instant only after KYC);
+      quote-reliability rated on the bank route because no instant card method exists. Boundary case: DE is reachable (country
+      endpoint allows DE for IP, KYC and bank) while DFX AG holds no MiCA authorisation and its T&Cs say the services are
+      approved for sale only in Switzerland; rated as an on-ramp, the boundary point is scored under regulatory.licence."
+    evidence:
+      - ev-002
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-024
+      - ev-030
+      - ev-031
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 25
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          "10 of the 20 list assets buyable with delivery to the customer's wallet (BTC, ETH, USDT, BNB, USDC, SOL,
+          TRX, XMR, LINK, ADA; XRP, DOGE, BCH, XLM, NEAR and others not listed): at least 10, short of 14."
+        evidence:
+          - ev-031
+          - ev-011
+      limits:
+        reason:
+          "Only a minimum (EUR 10.93) and a KYC threshold (CHF 1,000) are published; purchase limits are set per user,
+          and the API's technical maximum is not a published customer limit: no limit figures in the anchor's sense."
+        evidence:
+          - ev-030
+          - ev-024
+          - ev-009
+          - ev-018
+      waiting-times:
+        reason:
+          'T&Cs: delivery usually within minutes, in any case within seven business days after crediting: a stated maximum
+          above 24 hours.'
+        evidence:
+          - ev-011
+          - ev-019
+      freeze-policy:
+        reason:
+          'DFX may reject any registration without reasons and refuse transactions and end the relationship: the 25
+          fault; refunds of returned transactions to the bank account are stated, and support tickets and the Zug court exist,
+          so not 0.'
+        evidence:
+          - ev-010
+          - ev-018
+          - ev-021
+          - ev-002
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  cost:
+    score: 44
+    confidence: medium
+    rationale:
+      "Rated offer: DFX's own web app (app.dfx.swiss, purchase route with payment reference; also launched from
+      Cake Wallet), DFX AG (CH, Zug); SEPA bank transfer in EUR as the rated method (no cards; SEPA Instant only after KYC);
+      quote-reliability rated on the bank route because no instant card method exists. Boundary case: DE is reachable (country
+      endpoint allows DE for IP, KYC and bank) while DFX AG holds no MiCA authorisation and its T&Cs say the services are
+      approved for sale only in Switzerland; rated as an on-ramp, the boundary point is scored under regulatory.licence."
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-011
+      - ev-013
+      - ev-019
+      - ev-020
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 25
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          'Standard fee for private persons buying by bank transfer 1.49 % (dated T&Cs; the fee displayed per transaction
+          prevails): more than 1.00 %, at most 2.00 %.'
+        evidence:
+          - ev-004
+      deposit-withdrawal-fees:
+        reason:
+          'Network costs are included in the base price but DFX may charge the network fee, shown at purchase, without
+          stating it is the actual fee: the 25 condition. A refund routed through the bank costs CHF 500 + 0.10 %, but that
+          is the bank recall route, not a deduction on a refused order (refund via DFX support), so the 0 fault is not read.'
+        evidence:
+          - ev-011
+          - ev-019
+          - ev-005
+          - ev-013
+      spread:
+        reason:
+          DFX states it passes on the rate it obtains one to one; a statement of no spread is not a figure. Needs the
+          route 1 measurement.
+        evidence:
+          - ev-020
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  regulatory:
+    score: 32
+    confidence: low
+    rationale:
+      "Rated offer: DFX's own web app (app.dfx.swiss, purchase route with payment reference; also launched from
+      Cake Wallet), DFX AG (CH, Zug); SEPA bank transfer in EUR as the rated method (no cards; SEPA Instant only after KYC);
+      quote-reliability rated on the bank route because no instant card method exists. Boundary case: DE is reachable (country
+      endpoint allows DE for IP, KYC and bank) while DFX AG holds no MiCA authorisation and its T&Cs say the services are
+      approved for sale only in Switzerland; rated as an on-ramp, the boundary point is scored under regulatory.licence."
+    evidence:
+      - ev-002
+      - ev-006
+      - ev-014
+      - ev-024
+      - ev-029
+      - ev-033
+      - ev-035
+      - ev-036
+      - ev-037
+    sub_scores:
+      licence: 0
+      warnings: 75
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          The service serves DE (country endpoint allows IP, KYC and bank for DE) and the dated ESMA search finds no
+          authorisation for DFX AG or DFX Services AG; the T&Cs themselves say approval is for Switzerland only; VQF membership
+          is a Swiss AML registration. Lead ruling licence 0, LEGAL_REVIEW(onramp-licence).
+        evidence:
+          - ev-035
+          - ev-036
+          - ev-006
+          - ev-024
+          - ev-029
+      warnings:
+        reason:
+          Dated searches of the BaFin notices, the FINMA warning list (Swiss supervisor of the VQF member), ESMA's NCASP
+          list and a dated web search for fines and enforcement found nothing against DFX AG or DFX Services AG; I-SCAN hits
+          concern unrelated firms. 100 needs the records at any time.
+        evidence:
+          - ev-035
+          - ev-037
+      jurisdiction:
+        reason:
+          DFX AG (Zug) identified; Swiss law and exclusive jurisdiction of the Zug court without preserving German consumer
+          law; no ombudsman or complaint body.
+        evidence:
+          - ev-002
+          - ev-014
+          - ev-033
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+  privacy:
+    score: 50
+    confidence: low
+    rationale:
+      "Rated offer: DFX's own web app (app.dfx.swiss, purchase route with payment reference; also launched from
+      Cake Wallet), DFX AG (CH, Zug); SEPA bank transfer in EUR as the rated method (no cards; SEPA Instant only after KYC);
+      quote-reliability rated on the bank route because no instant card method exists. Boundary case: DE is reachable (country
+      endpoint allows DE for IP, KYC and bank) while DFX AG holds no MiCA authorisation and its T&Cs say the services are
+      approved for sale only in Switzerland; rated as an on-ramp, the boundary point is scored under regulatory.licence."
+    evidence:
+      - ev-007
+      - ev-009
+      - ev-018
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+    sub_scores:
+      kyc-scope: 50
+      data-use: 50
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          "The dated T&Cs require from every customer before any service: ID with MRZ, current photo (biometrics via
+          Sumsub), proof of address by letter, the VQF and beneficial-owner forms (Swiss AMLA legal basis) and a first payment
+          from an own account; source-of-funds checks are risk-based. Proof of address from every customer is the 50 condition.
+          The support page's CHF 1,000 threshold conflicts with the T&Cs, which decide."
+        evidence:
+          - ev-009
+          - ev-018
+          - ev-024
+          - ev-026
+      data-use:
+        reason:
+          The policy states no website analytics, no tracking pixels and no advertising cookies, with identity and screening
+          vendors named as processors; transaction data (addresses, amounts) are published without identities. What an integrating
+          wallet such as Cake Wallet receives about the customer is not stated, so 75 is not met in full.
+        evidence:
+          - ev-028
+          - ev-026
+          - ev-027
+          - ev-007
+      data-jurisdiction:
+        reason:
+          Controller DFX AG (Zug, CH), data processed on DFX's own servers in Switzerland; transfers to Cloudflare (US)
+          and banks without a named safeguard (Sumsub UK on adequacy), so 75 is not met.
+        evidence:
+          - ev-025
+          - ev-027
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+  usability:
+    score: 20
+    confidence: low
+    rationale:
+      "Rated offer: DFX's own web app (app.dfx.swiss, purchase route with payment reference; also launched from
+      Cake Wallet), DFX AG (CH, Zug); SEPA bank transfer in EUR as the rated method (no cards; SEPA Instant only after KYC);
+      quote-reliability rated on the bank route because no instant card method exists. Boundary case: DE is reachable (country
+      endpoint allows DE for IP, KYC and bank) while DFX AG holds no MiCA authorisation and its T&Cs say the services are
+      approved for sale only in Switzerland; rated as an on-ramp, the boundary point is scored under regulatory.licence."
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-009
+      - ev-014
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-024
+      - ev-025
+      - ev-029
+      - ev-031
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 0
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated verification time (address proof by letter suggests days).
+        evidence:
+          - ev-018
+          - ev-009
+      interface:
+        reason: No interface test.
+        evidence:
+          - ev-019
+          - ev-020
+      support-quality:
+        reason:
+          'Support only by the ticket form at app.dfx.swiss/support and no complaint procedure published: the 0 fault
+          (as for onramp-money).'
+        evidence:
+          - ev-014
+          - ev-025
+          - ev-024
+      transparency:
+        reason: Dated T&Cs (4 Sep 2026) with standard fee rates for the bank method, public asset, fiat and country endpoints.
+        not_higher: No status page or incident log.
+        evidence:
+          - ev-001
+          - ev-004
+          - ev-031
+          - ev-029
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  liquidity-execution:
+    score: 0
+    confidence: low
+    rationale:
+      "Rated offer: DFX's own web app (app.dfx.swiss, purchase route with payment reference; also launched from
+      Cake Wallet), DFX AG (CH, Zug); SEPA bank transfer in EUR as the rated method (no cards; SEPA Instant only after KYC);
+      quote-reliability rated on the bank route because no instant card method exists. Boundary case: DE is reachable (country
+      endpoint allows DE for IP, KYC and bank) while DFX AG holds no MiCA authorisation and its T&Cs say the services are
+      approved for sale only in Switzerland; rated as an on-ramp, the boundary point is scored under regulatory.licence."
+    evidence:
+      - ev-004
+      - ev-011
+      - ev-020
+      - ev-030
+    sub_scores:
+      quote-reliability: 0
+      order-size: null
+    reasons:
+      quote-reliability:
+        reason:
+          DFX guarantees only the rate valid when it executes, within one business day after receipt; there is no fixed
+          quote and no bound, and the customer bears rate changes without re-confirmation. No card route exists, so the bank
+          route is the only one rated.
+        evidence:
+          - ev-020
+          - ev-011
+      order-size:
+        reason:
+          Fee 1.49 % at both sizes, but the price component has no stated figure (no spread disclosure, only a 'one
+          to one' statement); no quotes at both sizes.
+        evidence:
+          - ev-004
+          - ev-030
+    basis:
+      quote-reliability:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      order-size:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  fiat-access:
+    score: 46
+    confidence: low
+    rationale:
+      "Rated offer: DFX's own web app (app.dfx.swiss, purchase route with payment reference; also launched from
+      Cake Wallet), DFX AG (CH, Zug); SEPA bank transfer in EUR as the rated method (no cards; SEPA Instant only after KYC);
+      quote-reliability rated on the bank route because no instant card method exists. Boundary case: DE is reachable (country
+      endpoint allows DE for IP, KYC and bank) while DFX AG holds no MiCA authorisation and its T&Cs say the services are
+      approved for sale only in Switzerland; rated as an on-ramp, the boundary point is scored under regulatory.licence."
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-012
+      - ev-017
+      - ev-022
+      - ev-030
+    sub_scores:
+      sepa: 75
+      cards: 0
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA payment for purchases and bank payout for sales; the API marks SEPA Instant for EUR sales; the T&Cs read
+          in full list no payout fee beyond the sell fee (rated under cost).
+        not_higher: SEPA Instant for purchases conflicts (FAQ yes with KYC via Olkypay, API instantBuyable false).
+        evidence:
+          - ev-017
+          - ev-030
+          - ev-012
+          - ev-022
+          - ev-004
+      cards:
+        reason: 'No card payment offered (T&Cs list bank transfer, SEPA Instant and crypto deposits; API: not card-buyable).'
+        evidence:
+          - ev-003
+          - ev-030
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      cards:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-07'

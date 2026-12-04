@@ -1,0 +1,522 @@
+product_id: on-ramps/blockchain-com-pay
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 54
+    confidence: low
+    rationale:
+      "Rated offer: Blockchain.com Pay checkout as embedded in integrating apps (Phantom, Exodus; no own consumer
+      checkout recorded), Blockchain.com Operations (Malta) Limited (MT) for EEA residents; card (incl. Apple Pay, Google
+      Pay) as the rated method, because SEPA is listed as coming soon for Pay (rule 15), also for quote-reliability. Boundary
+      case: Pay users get Blockchain.com Wallet and Exchange accounts (Unified Accounts, custodial in the EEA) while the User
+      Agreement calls the Pay Account non-custodial with delivery to the user's address; rated as an on-ramp on delivery
+      (rule 17), the account balance named as an option. Whether the EEA fee disclosure applies to Pay is not stated."
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-013
+      - ev-014
+      - ev-020
+      - ev-021
+      - ev-023
+      - ev-033
+      - ev-035
+      - ev-036
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          'User Agreement: the Pay Account is non-custodial and the purchase is delivered to the address the user indicates,
+          so delivery is the default.'
+        not_higher:
+          No statement that no crypto is held beyond execution, and Pay users also open custodial Wallet and Exchange
+          accounts that can hold crypto (Malta terms, Schedule 2).
+        evidence:
+          - ev-013
+          - ev-009
+          - ev-008
+          - ev-020
+      proof-of-reserves:
+        reason:
+          'Applicable because the custodial Unified Account gives the Pay customer a crypto balance option; the recorded
+          search (blockchain.com/proof-of-reserves HTTP 404, DefiLlama protocol slugs, the EU regulatory documents page with
+          only a safeguarding summary) found no proof or attestation: the 0 anchor.'
+        evidence:
+          - ev-008
+          - ev-020
+          - ev-023
+      incidents:
+        reason:
+          Dated DefiLlama search (no entry) and dated web search for breach, hack and outage (only a 2021 outage, older
+          than 36 months, no loss) meet 75; the BaFin notice concerns an impostor domain and the Texas order is regulatory.
+        not_higher: Status page JavaScript-only and not read.
+        evidence:
+          - ev-036
+          - ev-033
+          - ev-035
+      protection-mechanisms:
+        reason:
+          'The User Agreement and Malta terms, read for the flow, state no refund for a paid order that is not delivered
+          (the user is responsible for the address; Blockchain.com may reverse or cancel any transaction); address screening
+          against blacklists is documented, but 50 needs the refund statement as well. No 0 fault: no clause excludes refunds
+          in every case.'
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-021
+          - ev-010
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      incidents:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-07'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  control:
+    score: 53
+    confidence: low
+    rationale:
+      "Rated offer: Blockchain.com Pay checkout as embedded in integrating apps (Phantom, Exodus; no own consumer
+      checkout recorded), Blockchain.com Operations (Malta) Limited (MT) for EEA residents; card (incl. Apple Pay, Google
+      Pay) as the rated method, because SEPA is listed as coming soon for Pay (rule 15), also for quote-reliability. Boundary
+      case: Pay users get Blockchain.com Wallet and Exchange accounts (Unified Accounts, custodial in the EEA) while the User
+      Agreement calls the Pay Account non-custodial with delivery to the user's address; rated as an on-ramp on delivery
+      (rule 17), the account balance named as an option. Whether the EEA fee disclosure applies to Pay is not stated."
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-014
+      - ev-019
+      - ev-026
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: null
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          14 of the 20 list assets in the Pay list with delivery to the user's address (BTC, ETH, USDT, BNB, XRP, USDC,
+          SOL, TRX, DOGE, LINK, ADA, NEAR, XLM, BCH; ZEC, HYPE, XMR, USDS, RAIN, USDE absent); global list without a DE scope.
+          Short of 18.
+        evidence:
+          - ev-006
+          - ev-009
+      limits:
+        reason:
+          Per-method limits published (cards USD 20 to 1,200 per transaction); the bank-transfer limit (USD 25,000)
+          belongs to a method not yet offered in Pay, so the rated card flow's highest limit is below EUR 5,000; verification
+          levels not published.
+        evidence:
+          - ev-007
+          - ev-005
+          - ev-014
+      waiting-times:
+        reason:
+          No delivery time in the Pay documentation (all pages) or the User Agreement, but the help centre (support.blockchain.com,
+          HTTP 403) was not read, so the 25 'no time stated after a recorded search' is not shown (rule 6). The holding periods
+          of up to 7 days apply to purchases in the Blockchain.com Account, not to Pay deliveries.
+        evidence:
+          - ev-008
+          - ev-014
+      freeze-policy:
+        reason:
+          "User Agreement 4.4, which covers Pay: Blockchain.com may suspend, delay, redirect, reverse or cancel any
+          transaction at any time and for any reason: the 25 fault; the Malta terms add closure without reason on five days'
+          notice. A complaint route with the Maltese Arbiter exists, so not 0."
+        evidence:
+          - ev-014
+          - ev-019
+          - ev-026
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  cost:
+    score: 14
+    confidence: low
+    rationale:
+      "Rated offer: Blockchain.com Pay checkout as embedded in integrating apps (Phantom, Exodus; no own consumer
+      checkout recorded), Blockchain.com Operations (Malta) Limited (MT) for EEA residents; card (incl. Apple Pay, Google
+      Pay) as the rated method, because SEPA is listed as coming soon for Pay (rule 15), also for quote-reliability. Boundary
+      case: Pay users get Blockchain.com Wallet and Exchange accounts (Unified Accounts, custodial in the EEA) while the User
+      Agreement calls the Pay Account non-custodial with delivery to the user's address; rated as an on-ramp on delivery
+      (rule 17), the account balance named as an option. Whether the EEA fee disclosure applies to Pay is not stated."
+    evidence:
+      - ev-009
+      - ev-024
+      - ev-025
+    sub_scores:
+      trading-fees: 0
+      deposit-withdrawal-fees: 25
+      spread: 25
+    reasons:
+      trading-fees:
+        reason:
+          "Rated method card. The contracting entity's EEA fee disclosure (13 Nov 2025): platform processing fee 1.49
+          % at EUR 1,000 plus a card processing fee of 2.00 %, a per-method service fee counted as the service fee (lead ruling),
+          together 3.49 %: above 3.00 %. The 1.50 % spread is rated under spread. Whether Pay uses this schedule is not stated
+          (confidence low). No partner fee recorded."
+        evidence:
+          - ev-024
+          - ev-009
+      deposit-withdrawal-fees:
+        reason:
+          'The fee disclosure was read: the network fee for Pay deliveries is not stated, and account withdrawals carry
+          an estimated network fee plus a margin of USD 0.50 to 10.00, so the 25 condition holds either way. The card processing
+          fee is counted under trading-fees.'
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-009
+      spread:
+        reason:
+          'Published spread 1.50 % on buys of non-EMT assets (included in the quote): more than 1.00 % and at most 2.50
+          %. Applicability to Pay not stated; route 1 measurement pending.'
+        evidence:
+          - ev-024
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  regulatory:
+    score: 70
+    confidence: medium
+    rationale:
+      "Rated offer: Blockchain.com Pay checkout as embedded in integrating apps (Phantom, Exodus; no own consumer
+      checkout recorded), Blockchain.com Operations (Malta) Limited (MT) for EEA residents; card (incl. Apple Pay, Google
+      Pay) as the rated method, because SEPA is listed as coming soon for Pay (rule 15), also for quote-reliability. Boundary
+      case: Pay users get Blockchain.com Wallet and Exchange accounts (Unified Accounts, custodial in the EEA) while the User
+      Agreement calls the Pay Account non-custodial with delivery to the user's address; rated as an on-ramp on delivery
+      (rule 17), the account balance named as an option. Whether the EEA fee disclosure applies to Pay is not stated."
+    evidence:
+      - ev-017
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-026
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-039
+    sub_scores:
+      licence: 75
+      warnings: 75
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Blockchain.com Operations (Malta) Limited holds a MiCA CASP authorisation (MFSA, 22 Oct 2025; custody, exchange,
+          execution, transfer) passported to DE.
+        not_higher:
+          Card processing is by unnamed third parties, and the EBA payment institution entry under Blue Cube (Malta)
+          Limited is not confirmed as the same company (as for osl-pay).
+        evidence:
+          - ev-030
+          - ev-017
+          - ev-023
+          - ev-032
+          - ev-024
+      warnings:
+        reason:
+          "BaFin's notices (rated jurisdiction, all 2,716 read: only an impostor e-mail domain), the MFSA's warnings
+          (authorising supervisor) as carried by IOSCO I-SCAN, read in the browser on 7 Nov 2026 (only a clone of the former
+          Blockchain Luxembourg S.A. and an impostor domain), ESMA's NCASP list and the dated web search of 7 Nov 2026 show
+          no action against Blockchain.com Operations (Malta) Limited. The Texas consent order (USD 17,775, unlicensed money
+          transmission, 4 Oct 2023) is on Blockchain.com, Inc., the US operating entity listed beside the Malta entity in
+          the User Agreement (another group company, as for coinbase-onramp), and older than 36 months, so it does not count;
+          the UK press reports concern officers and late company filings, not a supervisory action. 75."
+        not_higher: The supervisors' records at any time were not read.
+        evidence:
+          - ev-031
+          - ev-033
+          - ev-034
+          - ev-035
+          - ev-039
+      jurisdiction:
+        reason:
+          Contracting entity identified in Malta (covered); Maltese law without a stated preservation of German consumer
+          law, which is the 50 condition (as for coinify, ramp-network), although the Arbiter for Financial Services is named
+          as external route.
+        evidence:
+          - ev-022
+          - ev-026
+          - ev-017
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      warnings:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+  privacy:
+    score: 75
+    confidence: low
+    rationale:
+      "Rated offer: Blockchain.com Pay checkout as embedded in integrating apps (Phantom, Exodus; no own consumer
+      checkout recorded), Blockchain.com Operations (Malta) Limited (MT) for EEA residents; card (incl. Apple Pay, Google
+      Pay) as the rated method, because SEPA is listed as coming soon for Pay (rule 15), also for quote-reliability. Boundary
+      case: Pay users get Blockchain.com Wallet and Exchange accounts (Unified Accounts, custodial in the EEA) while the User
+      Agreement calls the Pay Account non-custodial with delivery to the user's address; rated as an on-ramp on delivery
+      (rule 17), the account balance named as an option. Whether the EEA fee disclosure applies to Pay is not stated."
+    evidence:
+      - ev-008
+      - ev-018
+      - ev-027
+      - ev-028
+      - ev-029
+    sub_scores:
+      kyc-scope: 75
+      data-use: null
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          Identity verification before service with ID and facial biometrics (Veriff, Sumsub), liveness thus stated;
+          tax residence and taxpayer ID (CRS) and source of funds on request. No proof of address from every customer documented.
+        not_higher: No retention or no-marketing statement and no lighter tier.
+        evidence:
+          - ev-018
+          - ev-028
+          - ev-008
+      data-use:
+        reason:
+          Data shared with marketing providers, affiliates and business partners with consent; whether advertising tracking
+          is used, whether analytics run as processors and what the integrating app receives are not recorded; widget not
+          measured. Neither a fault nor 50 shown (as for paybis).
+        evidence:
+          - ev-028
+      data-jurisdiction:
+        reason:
+          Controller Blockchain.com Operations (Malta) Ltd. (EEA); processing locations named (UK, France, Argentina,
+          Singapore, Nigeria, Ghana, US, Philippines) under adequacy decisions or SCCs, which states where data are processed
+          (as for simplex).
+        not_higher: Processing outside the EEA in countries without adequacy.
+        evidence:
+          - ev-027
+          - ev-029
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+  usability:
+    score: 35
+    confidence: low
+    rationale:
+      "Rated offer: Blockchain.com Pay checkout as embedded in integrating apps (Phantom, Exodus; no own consumer
+      checkout recorded), Blockchain.com Operations (Malta) Limited (MT) for EEA residents; card (incl. Apple Pay, Google
+      Pay) as the rated method, because SEPA is listed as coming soon for Pay (rule 15), also for quote-reliability. Boundary
+      case: Pay users get Blockchain.com Wallet and Exchange accounts (Unified Accounts, custodial in the EEA) while the User
+      Agreement calls the Pay Account non-custodial with delivery to the user's address; rated as an on-ramp on delivery
+      (rule 17), the account balance named as an option. Whether the EEA fee disclosure applies to Pay is not stated."
+    evidence:
+      - ev-004
+      - ev-008
+      - ev-010
+      - ev-011
+      - ev-017
+      - ev-024
+      - ev-026
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 25
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "No test; verification 'usually up to 5 minutes' is a typical time with manual review without a maximum
+          (lead ruling: null)."
+        evidence:
+          - ev-008
+      interface:
+        reason: Widget JavaScript-only and not observed; no test.
+        evidence:
+          - ev-011
+          - ev-024
+      support-quality:
+        reason:
+          'Request form and support@blockchain.com, complaints answered within 15 business days and the Arbiter named;
+          no chat or phone documented and support.blockchain.com not read (HTTP 403): floor 25 (as for revolut-ramp).'
+        evidence:
+          - ev-010
+          - ev-026
+      transparency:
+        reason:
+          Dated Malta terms and User Agreement, dated EEA fee disclosure with card fee and spread figures; the status
+          page exists but was not read, so 75 is open (rule 9 floor).
+        evidence:
+          - ev-017
+          - ev-024
+          - ev-026
+          - ev-004
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  liquidity-execution:
+    score: 30
+    confidence: low
+    rationale:
+      "Rated offer: Blockchain.com Pay checkout as embedded in integrating apps (Phantom, Exodus; no own consumer
+      checkout recorded), Blockchain.com Operations (Malta) Limited (MT) for EEA residents; card (incl. Apple Pay, Google
+      Pay) as the rated method, because SEPA is listed as coming soon for Pay (rule 15), also for quote-reliability. Boundary
+      case: Pay users get Blockchain.com Wallet and Exchange accounts (Unified Accounts, custodial in the EEA) while the User
+      Agreement calls the Pay Account non-custodial with delivery to the user's address; rated as an on-ramp on delivery
+      (rule 17), the account balance named as an option. Whether the EEA fee disclosure applies to Pay is not stated."
+    evidence:
+      - ev-005
+      - ev-007
+      - ev-011
+      - ev-013
+    sub_scores:
+      quote-reliability: 50
+      order-size: 0
+    reasons:
+      quote-reliability:
+        reason:
+          "Prices are confirmed at the order (User Agreement 4.2): firm once confirmed, no validity stated; the integrator's
+          pre-redirect quote may differ, but the Pay screen's confirmed price applies."
+        evidence:
+          - ev-013
+          - ev-011
+      order-size:
+        reason:
+          'Card limit USD 1,200 per transaction and no bank transfer in Pay: EUR 10,000 cannot be bought in one order
+          by any payment method of the rated flow.'
+        evidence:
+          - ev-007
+          - ev-005
+    basis:
+      quote-reliability:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      order-size:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  fiat-access:
+    score: 19
+    confidence: low
+    rationale:
+      "Rated offer: Blockchain.com Pay checkout as embedded in integrating apps (Phantom, Exodus; no own consumer
+      checkout recorded), Blockchain.com Operations (Malta) Limited (MT) for EEA residents; card (incl. Apple Pay, Google
+      Pay) as the rated method, because SEPA is listed as coming soon for Pay (rule 15), also for quote-reliability. Boundary
+      case: Pay users get Blockchain.com Wallet and Exchange accounts (Unified Accounts, custodial in the EEA) while the User
+      Agreement calls the Pay Account non-custodial with delivery to the user's address; rated as an on-ramp on delivery
+      (rule 17), the account balance named as an option. Whether the EEA fee disclosure applies to Pay is not stated."
+    evidence:
+      - ev-003
+      - ev-005
+      - ev-007
+      - ev-024
+    sub_scores:
+      sepa: 0
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          The Pay payment-methods page lists SEPA as coming soon, so the rated flow accepts no SEPA payment, and the
+          off-ramp is in build phase (no SEPA payout for sales). The FAQ limit table naming SEPA transfers is generic.
+        evidence:
+          - ev-005
+          - ev-003
+          - ev-007
+      cards:
+        reason:
+          'Card total for EUR 1,000: platform fee 1.49 % plus card processing 2.00 % = 3.49 %, published: at most 4.00
+          %.'
+        not_higher: No card payouts (off-ramp in build).
+        evidence:
+          - ev-024
+          - ev-005
+          - ev-007
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-07'

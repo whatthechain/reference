@@ -1,0 +1,456 @@
+product_id: on-ramps/stripe-crypto-onramp
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 69
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Stripe-hosted standalone onramp at crypto.link.com with a Link account; EU terms
+      of 1 Apr 2024 with Stripe Payments Europe Limited and Stripe Technology Europe Limited, IE), debit or credit card in
+      EUR (the only payment method; no bank transfer, buy only), so card is the rated payment method.'
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-016
+      - ev-033
+      - ev-041
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: na
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          Delivery to the customer's own non-custodial wallet is the only route and Stripe states it never holds the
+          crypto, but the exchange provider that sells and delivers is not named, which caps at 75.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-011
+          - ev-014
+      proof-of-reserves:
+        reason: No crypto balance exists (custody-model 75 without a crypto balance), so not applicable (rule 17).
+        evidence:
+          - ev-011
+      incidents:
+        reason:
+          DefiLlama is clean and the dated web searches (9 Nov 2026) for Stripe, Link and Bitstamp find no incident
+          of the service within 36 months (the 2026 merchant dataset stems from merchants' leaked keys; Bitstamp's 2015 theft
+          is older than 60 months).
+        evidence:
+          - ev-033
+          - ev-041
+      protection-mechanisms:
+        reason:
+          A full refund to the payment method is stated if the exchange provider cannot deliver within 48 hours (ev-016),
+          and the EU terms accept only a debit or credit card in the customer's name (ev-013), which r3 lists as a protection
+          for 50.
+        not_higher: No check of the customer's control of the self-hosted address is documented.
+        evidence:
+          - ev-001
+          - ev-004
+          - ev-013
+          - ev-014
+          - ev-016
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      proof-of-reserves:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  control:
+    score: 36
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Stripe-hosted standalone onramp at crypto.link.com with a Link account; EU terms
+      of 1 Apr 2024 with Stripe Payments Europe Limited and Stripe Technology Europe Limited, IE), debit or credit card in
+      EUR (the only payment method; no bank transfer, buy only), so card is the rated payment method.'
+    evidence:
+      - ev-007
+      - ev-014
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-020
+      - ev-021
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 25
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason: 5 of the 20 list assets in the EU offer (BTC, ETH, USDC, SOL, XLM), fewer than 10.
+        evidence:
+          - ev-007
+          - ev-014
+      limits:
+        reason:
+          Limits are at the discretion of Stripe or the exchange provider and no amounts are published (recorded search
+          of docs and EU/US terms).
+        evidence:
+          - ev-020
+      waiting-times:
+        reason:
+          No typical time; the terms bound delivery at 48 hours (deliver or refund in full), which r3 names as a stated
+          maximum above 24 hours; not 75.
+        evidence:
+          - ev-016
+      freeze-policy:
+        reason:
+          Cancellation and suspension are tied to listed reasons (downtime, breach, unlawful, suspected fraud, likely
+          loss to Stripe; AML, unverifiable identity, legal orders) and termination needs two months' notice.
+        not_higher:
+          But no refund or refund time is stated for an order Stripe or the exchange provider cancels (only the
+          48-hour refund for non-delivery), and the Irish FSPO is named only for STEL's remittance services, not for the crypto
+          purchase.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-018
+          - ev-021
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: own checkout (Stripe-hosted standalone onramp at crypto.link.com with a Link account; EU terms
+      of 1 Apr 2024 with Stripe Payments Europe Limited and Stripe Technology Europe Limited, IE), debit or credit card in
+      EUR (the only payment method; no bank transfer, buy only), so card is the rated payment method.'
+    evidence:
+      - ev-006
+      - ev-015
+      - ev-019
+      - ev-024
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The fee is built into the spread and shown only in the session; the support fee article was not read and the
+          docs example (USD 3.03 on USD 100) is not a disclosed fee for the rated purchase.
+        evidence:
+          - ev-006
+          - ev-015
+          - ev-019
+      deposit-withdrawal-fees:
+        reason:
+          A network fee is added on top of the source amount in quotes (docs example USD 1.41), but whether it is the
+          actual network fee is not stated in the terms, and the fee article the terms refer to (support.link.com, JavaScript
+          page) was not read, so the 25 anchor ('not stated after a recorded search') rests on an unread page (rule 6).
+        evidence:
+          - ev-006
+          - ev-019
+      spread:
+        reason: No figure; no pre-login quote.
+        evidence:
+          - ev-015
+          - ev-024
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 35
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Stripe-hosted standalone onramp at crypto.link.com with a Link account; EU terms
+      of 1 Apr 2024 with Stripe Payments Europe Limited and Stripe Technology Europe Limited, IE), debit or credit card in
+      EUR (the only payment method; no bank transfer, buy only), so card is the rated payment method.'
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-021
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-039
+      - ev-040
+    sub_scores:
+      licence: 25
+      warnings: 75
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          Stripe is merchant of record for onramp transactions (ev-001) and the EU onramp is offered in the EU including
+          DE; the contracting entity Stripe Payments Europe Limited describes its order transmission as unregulated technology
+          services, and the dated ESMA MiCA register search (5 Nov 2026) has no entry for it or for Stripe Technology Europe
+          Limited (an EMI for the fiat side only); the exchange provider that sells and delivers is not named in the terms.
+          Under the lead ruling (MiCA authorisation required in DE since 30 Dec 2025; no authorisation for the contracting
+          entity or any entity the terms name) the 0 fault is shown.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-030
+          - ev-032
+          - ev-039
+      warnings:
+        reason:
+          The Central Bank of Ireland's warning list (supervisor of Stripe Technology Europe Limited; read 7 Nov 2026),
+          census ch4 (BaFin, by entity name) and ESMA's NCASP list have no entry for Stripe, and the dated web search of 7
+          Nov 2026 found no action against Stripe Technology Europe Limited or Stripe, Inc.
+        not_higher: The supervisors' enforcement records at any time were not read.
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-034
+          - ev-035
+      jurisdiction:
+        reason:
+          'Neither the EU onramp terms (1 Apr 2024), the checkout (client walk-through 9 Nov 2026) nor Link support
+          on request identifies the entity that sells the crypto or provides its terms; Bitstamp is named only in a help article.
+          The terms do not identify the contracting entity for the crypto service: 0 (client ruling of 9 Nov 2026).'
+        evidence:
+          - ev-010
+          - ev-021
+          - ev-036
+          - ev-037
+          - ev-039
+          - ev-040
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  privacy:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (Stripe-hosted standalone onramp at crypto.link.com with a Link account; EU terms
+      of 1 Apr 2024 with Stripe Payments Europe Limited and Stripe Technology Europe Limited, IE), debit or credit card in
+      EUR (the only payment method; no bank transfer, buy only), so card is the rated payment method.'
+    evidence:
+      - ev-005
+      - ev-012
+      - ev-022
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-029
+    partial: true
+    sub_scores:
+      kyc-scope: null
+      data-use: 50
+      data-jurisdiction: null
+    reasons:
+      kyc-scope:
+        reason:
+          The EU terms ask for full legal name, date of birth, phone, address and other identifying information, with
+          more as spending rises; Stripe's general privacy policy describes an ID-and-selfie verification service, but neither
+          the terms nor the onramp docs state that an identity document and a selfie are required at entry in the onramp,
+          and no tier amounts are published, so 75 is not established and the faults are not shown.
+        evidence:
+          - ev-005
+          - ev-012
+          - ev-027
+      data-use:
+        reason:
+          Data may be used to promote other Stripe services and for co-marketing with business users subject to consent,
+          which is more than own direct marketing (not 75); no advertising sale or tracking is recorded.
+        evidence:
+          - ev-022
+          - ev-026
+          - ev-028
+      data-jurisdiction:
+        reason: The controller per service is named only in the Privacy Centre, which was not read.
+        evidence:
+          - ev-026
+          - ev-029
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  usability:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: own checkout (Stripe-hosted standalone onramp at crypto.link.com with a Link account; EU terms
+      of 1 Apr 2024 with Stripe Payments Europe Limited and Stripe Technology Europe Limited, IE), debit or credit card in
+      EUR (the only payment method; no bank transfer, buy only), so card is the rated payment method.'
+    evidence:
+      - ev-009
+      - ev-012
+      - ev-015
+      - ev-019
+      - ev-021
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: null
+    reasons:
+      onboarding:
+        reason: No test and no stated verification time.
+        evidence:
+          - ev-012
+      interface:
+        reason: Not tested.
+        evidence:
+          - ev-015
+      support-quality:
+        reason: Support.link.com was not readable.
+        evidence:
+          - ev-021
+      transparency:
+        reason:
+          'Dated EU terms (1 Apr 2024) are published, but the fee article on support.link.com that the terms refer to
+          could not be read, so whether fees are published cannot be decided (anchor note: a page the research could not read
+          leaves it not rated).'
+        evidence:
+          - ev-009
+          - ev-019
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  liquidity-execution:
+    score: 50
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Stripe-hosted standalone onramp at crypto.link.com with a Link account; EU terms
+      of 1 Apr 2024 with Stripe Payments Europe Limited and Stripe Technology Europe Limited, IE), debit or credit card in
+      EUR (the only payment method; no bank transfer, buy only), so card is the rated payment method.'
+    evidence:
+      - ev-015
+      - ev-020
+    sub_scores:
+      quote-reliability: 50
+      order-size: null
+    reasons:
+      quote-reliability:
+        reason: The price shown is valid for a limited time and re-quoted on expiry, with only the receipt amount charged.
+        not_higher: The validity period is not stated.
+        evidence:
+          - ev-015
+      order-size:
+        reason: No amounts; no quotes.
+        evidence:
+          - ev-020
+    basis:
+      quote-reliability:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-size:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  fiat-access:
+    score: 10
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Stripe-hosted standalone onramp at crypto.link.com with a Link account; EU terms
+      of 1 Apr 2024 with Stripe Payments Europe Limited and Stripe Technology Europe Limited, IE), debit or credit card in
+      EUR (the only payment method; no bank transfer, buy only), so card is the rated payment method.'
+    evidence:
+      - ev-013
+      - ev-019
+    sub_scores:
+      sepa: 0
+      cards: 25
+      local-rails: na
+    reasons:
+      sepa:
+        reason: DE is in the SEPA area and the EU terms list only debit and credit cards; there is no sale side.
+        evidence:
+          - ev-013
+      cards:
+        reason: Cards are accepted, but the card fee is not published (inside the spread and transaction fee).
+        evidence:
+          - ev-013
+          - ev-019
+      local-rails:
+        reason: DE uses EUR.
+    basis:
+      sepa:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-05'

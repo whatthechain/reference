@@ -1,0 +1,491 @@
+product_id: on-ramps/mercuryo
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 69
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Mercuryo widget on mercuryo.io), platform terms with Moneychurros S.L. (ES), regulated
+      exchange by Criptan Trade, S.L. (ES, CNMV MiCA CASP) named in the checkout; SEPA bank transfer (Regular Bank Transfer);
+      cards rated under fiat-access.'
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-016
+      - ev-018
+      - ev-024
+      - ev-051
+      - ev-054
+      - ev-055
+      - ev-074
+      - ev-081
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: na
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason: The widget delivers to the address the customer enters (default) and Moneychurros states it provides no custody.
+        not_higher:
+          Criptan may send from its own wallet or custody infrastructure and its terms were not read, so no statement
+          that no crypto is held beyond execution.
+        evidence:
+          - ev-008
+          - ev-007
+          - ev-055
+          - ev-018
+      proof-of-reserves:
+        reason:
+          'In the rated EEA widget flow no crypto balance is kept (new EEA Mercuryo Wallet registrations paused): custody-model
+          75 without a crypto balance.'
+        evidence:
+          - ev-008
+          - ev-018
+      incidents:
+        reason:
+          Dated DefiLlama search (no Mercuryo, Moneymaple, Monetley or Criptan entry) and dated web search for hack,
+          breach, outage and fine (nothing) meet 75.
+        not_higher: No status page.
+        evidence:
+          - ev-074
+      protection-mechanisms:
+        reason:
+          A purchase awaiting KYC is reversed without charge (refund stated), 3-D Secure on cards and risk-scoring of
+          destination addresses documented.
+        not_higher:
+          No check of the customer's control of the address (Travel Rule data are only collected) and no own-name
+          payment rule recorded.
+        evidence:
+          - ev-055
+          - ev-081
+          - ev-024
+          - ev-054
+          - ev-051
+          - ev-016
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      incidents:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  control:
+    score: 50
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Mercuryo widget on mercuryo.io), platform terms with Moneychurros S.L. (ES), regulated
+      exchange by Criptan Trade, S.L. (ES, CNMV MiCA CASP) named in the checkout; SEPA bank transfer (Regular Bank Transfer);
+      cards rated under fiat-access.'
+    evidence:
+      - ev-009
+      - ev-011
+      - ev-013
+      - ev-028
+      - ev-047
+      - ev-049
+      - ev-051
+      - ev-053
+      - ev-056
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'Delivery to an external address by default; 12 of the 20 list assets in the EEA (USDT and LINK restricted;
+          14 globally): at least 10, fewer than 14.'
+        evidence:
+          - ev-061
+          - ev-062
+      limits:
+        reason:
+          'Buy limits are published generally (EUR 15,000 per transaction, 30,000 per day, 50,000 per month) and for
+          Apple Pay and Google Pay, but not for the rated SEPA method, and EEA customers have an annual limit of EUR 10,000:
+          limits for some methods only, so 75 (per method of the rated flow, at least EUR 10,000 by bank transfer) is not
+          met.'
+        evidence:
+          - ev-047
+          - ev-049
+          - ev-063
+      waiting-times:
+        reason:
+          Card purchases 'usually' 30 to 60 minutes, SEPA delivered when the payment arrives; typical times only, no
+          maximum.
+        evidence:
+          - ev-053
+          - ev-051
+      freeze-policy:
+        reason:
+          EEA terms tie refusal, delay, reversal and freezing to the provider's legal obligations and risk controls
+          (listed reasons).
+        not_higher: No external complaint route (only the closed EU ODR platform) and no refund time for the EEA.
+        evidence:
+          - ev-009
+          - ev-013
+          - ev-028
+          - ev-011
+          - ev-056
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: 25
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Mercuryo widget on mercuryo.io), platform terms with Moneychurros S.L. (ES), regulated
+      exchange by Criptan Trade, S.L. (ES, CNMV MiCA CASP) named in the checkout; SEPA bank transfer (Regular Bank Transfer);
+      cards rated under fiat-access.'
+    evidence:
+      - ev-020
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: 25
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          "Bank transfer service fee 'up to 3 %' (minimum EUR 2), counted at the maximum: more than 2 %, at most 3
+          %. The integrator Infrastructure Fee (typically 0-2 %, at most 5 %) is named, not counted; Fast Track adds up to
+          5 %."
+        evidence:
+          - ev-042
+          - ev-043
+          - ev-044
+      deposit-withdrawal-fees:
+        reason:
+          The network fee is charged as Mercuryo's estimate that may differ from the fee it pays (global terms); the
+          EEA basis is not stated after the recorded search.
+        evidence:
+          - ev-044
+          - ev-020
+      spread:
+        reason: An additional spread may be embedded in the rate; no figure; no measurement yet.
+        evidence:
+          - ev-045
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 75
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Mercuryo widget on mercuryo.io), platform terms with Moneychurros S.L. (ES), regulated
+      exchange by Criptan Trade, S.L. (ES, CNMV MiCA CASP) named in the checkout; SEPA bank transfer (Regular Bank Transfer);
+      cards rated under fiat-access.'
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-005
+      - ev-013
+      - ev-014
+      - ev-056
+      - ev-070
+      - ev-071
+      - ev-072
+      - ev-083
+      - ev-084
+      - ev-085
+      - ev-086
+    sub_scores:
+      licence: 75
+      warnings: 75
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          The checkout names Criptan Trade, S.L., a CNMV MiCA CASP (custody, exchange, transfer) passported to DE, for
+          the regulated service.
+        not_higher:
+          Moneychurros holds no CASP authorisation and the EEA fiat side is not named for the flow (Criptan's PI
+          licence is not stated to handle it).
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-005
+          - ev-070
+          - ev-071
+      warnings:
+        reason:
+          Census ch4 (BaFin and the CNMV; no hit), ESMA's NCASP list and an I-SCAN keyword search are clean, and the
+          dated web search of 7 Nov 2026 found no action against Moneychurros S.L., Criptan or their parent.
+        not_higher: The supervisors' records at any time were not read.
+        evidence:
+          - ev-072
+          - ev-083
+      jurisdiction:
+        reason:
+          "The seller Criptan Trade, S.L. (ES, covered), whose terms the widget links as its Terms of Service: Spanish
+          law with the consumer's home courts; external route: the CNMV."
+        evidence:
+          - ev-014
+          - ev-013
+          - ev-056
+          - ev-084
+          - ev-085
+          - ev-086
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  privacy:
+    score: 59
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Mercuryo widget on mercuryo.io), platform terms with Moneychurros S.L. (ES), regulated
+      exchange by Criptan Trade, S.L. (ES, CNMV MiCA CASP) named in the checkout; SEPA bank transfer (Regular Bank Transfer);
+      cards rated under fiat-access.'
+    evidence:
+      - ev-029
+      - ev-048
+      - ev-052
+      - ev-055
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-067
+      - ev-068
+    sub_scores:
+      kyc-scope: 75
+      data-use: 50
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'EEA widget: e-mail code, then government ID and selfie before buying; proof of address and phone only for
+          accounts outside the EEA, bank statements or proof of income only for limit increases.'
+        not_higher: No published lighter tier or retention statement.
+        evidence:
+          - ev-055
+          - ev-052
+          - ev-048
+      data-use:
+        reason:
+          Marketing by consent with opt-out, website analytics and session-replay cookies; what the integrating app
+          receives is not stated, so not 75; ad networks supplying de-identified data is not stated as targeted advertising.
+        evidence:
+          - ev-066
+          - ev-065
+          - ev-068
+      data-jurisdiction:
+        reason:
+          Controller is the contracting Mercuryo company (Moneychurros, ES, for the EEA platform), transfers under adequacy,
+          SCCs or BCRs, but data are stored 'in the EU, UK, US and elsewhere', so no storage region is stated.
+        evidence:
+          - ev-064
+          - ev-067
+          - ev-029
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  usability:
+    score: 50
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (Mercuryo widget on mercuryo.io), platform terms with Moneychurros S.L. (ES), regulated
+      exchange by Criptan Trade, S.L. (ES, CNMV MiCA CASP) named in the checkout; SEPA bank transfer (Regular Bank Transfer);
+      cards rated under fiat-access.'
+    evidence:
+      - ev-005
+      - ev-013
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-051
+      - ev-052
+      - ev-055
+      - ev-056
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          No test; KYC 'usually 5 to 15 minutes' is a typical time without a stated maximum, and SEPA delivery times
+          (instant or 3 to 10 days) are bank settlement, rated under fiat-access.
+        evidence:
+          - ev-055
+          - ev-052
+          - ev-051
+      interface:
+        reason: No interface test.
+        evidence:
+          - ev-055
+          - ev-044
+      support-quality:
+        reason:
+          Live chat on website and app plus e-mail; complaint final response aimed in 15 but up to 35 working days and
+          no external route.
+        not_higher: Hours and languages not published.
+        evidence:
+          - ev-056
+          - ev-013
+      transparency:
+        reason: Dated EEA terms (v1.0.5 from 1 Jul 2026) and dated fee pages with per-method fees.
+        not_higher: No status page.
+        evidence:
+          - ev-042
+          - ev-043
+          - ev-005
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  liquidity-execution:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: own checkout (Mercuryo widget on mercuryo.io), platform terms with Moneychurros S.L. (ES), regulated
+      exchange by Criptan Trade, S.L. (ES, CNMV MiCA CASP) named in the checkout; SEPA bank transfer (Regular Bank Transfer);
+      cards rated under fiat-access.'
+    evidence:
+      - ev-021
+      - ev-047
+      - ev-051
+      - ev-063
+    sub_scores:
+      quote-reliability: null
+      order-size: null
+    reasons:
+      quote-reliability:
+        reason:
+          The 0 fault (execution at the price available at execution) is in the global terms, which do not govern the
+          EEA flow; Criptan's terms were not read and no validity is published.
+        evidence:
+          - ev-021
+          - ev-051
+      order-size:
+        reason:
+          EUR 15,000 per transaction and the EUR 10,000 EEA annual limit still allow one EUR 10,000 order (no 0 case);
+          premium needs quotes.
+        evidence:
+          - ev-047
+          - ev-063
+    basis:
+      quote-reliability:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-size:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  fiat-access:
+    score: 25
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (Mercuryo widget on mercuryo.io), platform terms with Moneychurros S.L. (ES), regulated
+      exchange by Criptan Trade, S.L. (ES, CNMV MiCA CASP) named in the checkout; SEPA bank transfer (Regular Bank Transfer);
+      cards rated under fiat-access.'
+    evidence:
+      - ev-043
+      - ev-050
+      - ev-051
+    sub_scores:
+      sepa: 25
+      cards: 25
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA bank transfer (Regular Bank Transfer, per-order IBAN) is accepted for EUR purchases; no SEPA payout is
+          documented and whether sales are offered in DE is unknown (card payouts, the only documented payout, are unavailable
+          in the EEA). SEPA payment alone meets 25 in either case; 50 needs either a SEPA payout or that no sales are offered
+          in DE, which is not established (rule 9, confidence low).
+        evidence:
+          - ev-051
+          - ev-043
+      cards:
+        reason: "Card, Apple Pay and Google Pay fee 'up to 5.5 %' counted at the maximum: more than 4 %."
+        evidence:
+          - ev-050
+          - ev-043
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-05'

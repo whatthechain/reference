@@ -1,0 +1,391 @@
+# Research draft (WhatTheChain on-ramp research, Phase B, 2026-11-04 run, batch b1). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: on-ramps/transak
+items:
+  - id: ev-001
+    statement:
+      'The KYC countries endpoint (read 5 Nov 2026) lists 25 countries: AD, AG, AU, BM, CV, CA, GE, GU, HK, IL, KW, MY, MU, MX, MD, ME, NZ, PE, PH, PR, RS,
+      CH, TJ, GB and US; no EU or EEA country is listed; light KYC is flagged for AU, CA, HK, IL, MY, MX, PE, PH and GB.'
+    sources:
+      - src-transak-api-countries
+    retrieved_on: '2026-11-05'
+    url: https://api.transak.com/api/v2/countries
+  - id: ev-002
+    statement:
+      The Supported Countries page (read 5 Nov 2026) states coverage of 136+ cryptocurrencies across 45+ blockchains in over 25 countries and lists the KYC
+      countries by region (United Kingdom, North America, USA by state, Asia, Oceania); it shows no European Union section.
+    sources:
+      - src-transak-global-coverage
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/global-coverage
+  - id: ev-003
+    statement:
+      'The Terms of Service (last updated 29 Oct 2026, clause 5.1) name the contracting entities: Transak Technology India Private Limited (India), Transak
+      USA LLC (US), Transak Australia PTY Ltd (Australia), Transak Canada Ltd. (Canada) and, for users residing in all other countries, Transak Limited (UK company
+      11539646, FCA-registered cryptoasset firm, FRN 928910).'
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-004
+    statement:
+      The same clause states that a resident of a jurisdiction not named in the terms who uses Transak of their own accord is serviced by Transak Limited,
+      and lists Transak Sp. z o.o. among the entities operating under the Transak brand, without assigning it any customers; the terms name no entity for EEA residents.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-005
+    statement:
+      The fiat currencies endpoint (5 Nov 2026) lists EUR with supporting countries including DE, FR, NL and other EEA states, with card, Apple Pay and Google
+      Pay as payment options and no SEPA option, while the KYC countries endpoint lists no EEA country.
+    sources:
+      - src-transak-api-fiat-currencies
+      - src-transak-api-countries
+    retrieved_on: '2026-11-05'
+    url: https://api.transak.com/api/v2/currencies/fiat-currencies
+  - id: ev-006
+    statement:
+      The crypto currencies endpoint (5 Nov 2026) still carries per-asset KYC-country exclusions naming all EEA states (for example USDT and USDE not supported
+      for AT, BE, BG and the other EEA countries).
+    sources:
+      - src-transak-api-crypto-currencies
+    retrieved_on: '2026-11-05'
+    url: https://api.transak.com/api/v2/currencies/crypto-currencies
+  - id: ev-007
+    statement:
+      The help article on prices and fees (updated 22 Oct 2026) states that services are available to clients resident in a supported jurisdiction and that
+      where a service or payment method is unavailable in the jurisdiction this is indicated at the time of the transaction; no notice about EEA customers was found
+      on the website or help centre.
+    sources:
+      - src-transak-help-calculate-prices-fees
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees
+  - id: ev-008
+    statement:
+      The ESMA interim register of authorised CASPs (CASPS.csv, 5 Nov 2026) contains no entry for any Transak entity, and the EBA payment and e-money register
+      (golden copy 4 Nov 2026) contains no Transak entity.
+    sources:
+      - src-esma-interim-mica-casps-csv
+      - src-eba-payment-institutions-register
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-009
+    statement:
+      'The Compliance page (read 5 Nov 2026) states registered entities in the USA, UK, Canada, Australia and Hong Kong: Transak Limited registered with the
+      FCA; Transak Limited and Transak USA LLC registered as MSBs with FinCEN (Transak USA LLC 31000300682483); money transmitter licences of Transak USA LLC in 26 US jurisdictions; Transak Canada Limited registered with FINTRAC (C100000155); Transak Australia Pty Limited registered with AUSTRAC (100865469); it lists no EU or EEA
+      authorisation.'
+    sources:
+      - src-transak-compliance
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/compliance
+  - id: ev-010
+    statement:
+      The Terms of Service (clause 7) state that the Transak Account is not a financial account and not a blockchain wallet, that customers cannot hold official
+      currency or digital assets with Transak, and that purchased assets are sent to the customer's Designated Wallet held with a third party.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-011
+    statement:
+      Transak's incident statement of 21 Oct 2024 (Wayback capture) states that Transak operates as a fully non-custodial platform and that user funds, fiat
+      or crypto, are never held by it.
+    sources:
+      - src-transak-blog-security-incident-oct-2024-wayback
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20260713150604/https://transak.com/blog/transak-security-incident-oct-2024
+  - id: ev-012
+    statement:
+      The same statement (21 Oct 2024) states that an attacker phished an employee laptop, used the credentials to log in to a third-party KYC vendor dashboard
+      and accessed data of 92,554 users (1.14 % of the user base), including names, dates of birth, selfies and ID documents; Transak states no financial data, passwords
+      or card details were compromised and that it informed the UK ICO and regulators in the EU and US.
+    sources:
+      - src-transak-blog-security-incident-oct-2024-wayback
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20260713150604/https://transak.com/blog/transak-security-incident-oct-2024
+  - id: ev-013
+    statement:
+      Infosecurity Magazine reported on 22 Oct 2024 (secondary source) the same incident affecting 92,554 users through a phishing attack and a third-party
+      KYC vendor.
+    sources:
+      - src-infosecurity-transak-phishing-2024-10-22
+    retrieved_on: '2026-11-05'
+    url: https://www.infosecurity-magazine.com/news/phishing-attack-impacts-over-92000/
+  - id: ev-014
+    statement:
+      The DefiLlama hacks dataset (1,337 entries, read 5 Nov 2026) contains no entry naming Transak; the live blog post on the 2024 incident returned HTTP
+      404 and no status page was reachable (status.transak.com did not resolve).
+    sources:
+      - src-defillama-hacks-api
+    retrieved_on: '2026-11-05'
+    url: https://api.llama.fi/hacks
+  - id: ev-015
+    statement:
+      The Travel Rule page (last updated 3 Aug 2026) states that Transak only allows first-party transactions, that for non-custodial wallets it collects the
+      required information but sends none to the wallet provider, and that it uses Notabene for travel-rule compliance.
+    sources:
+      - src-transak-travel-rule
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/compliance/travel-rule
+  - id: ev-016
+    statement:
+      The Terms of Service (clause 11) require the customer to own and control the Designated Wallet (unless it belongs to a merchant) and to attest sole ownership
+      of the wallet address.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-017
+    statement:
+      The Terms of Service (clause 11) state that customers must review the quantity and offered price before submitting, that an order cannot be cancelled
+      once the fiat transfer has been executed or the crypto has been sent, and that digital-asset transactions may be irreversible.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-018
+    statement:
+      The Terms of Service state that Transak may suspend, delay, redirect or cancel any transaction, including an accepted order, at any time and for any
+      reason, for example on suspected fraud, crime or breach, and that accounts may be restricted, suspended or terminated at any time at its sole discretion.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-019
+    statement:
+      The Terms of Service state that where Transak cannot complete an order it informs the customer, with the reasons where lawful, and refunds the fiat payment
+      to the account it came from.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-020
+    statement:
+      The refund article states that Transak or Transak USA LLC issue a refund within 10 days of a request, that refunds are typically processed within 24
+      hours with bank settlement in 5 to 7 working days, only to the source account, and that failed card payments are not debited.
+    sources:
+      - src-transak-help-refund
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/8420503-i-have-a-refund-query
+  - id: ev-021
+    statement:
+      The account-suspended article states that suspended accounts currently cannot be reinstated, in line with internal risk, compliance and security policies,
+      and that a suspension does not affect the customer's wallet.
+    sources:
+      - src-transak-help-account-suspended
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/8238806-what-to-do-if-my-account-has-been-suspended
+  - id: ev-022
+    statement:
+      The security FAQ states that completed transactions are irreversible and not refunded, including scams and use of a compromised card, and that account
+      data are retained for six years after deletion.
+    sources:
+      - src-transak-help-security-faq
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/12265193-security-and-safety-frequently-asked-questions
+  - id: ev-023
+    statement:
+      'The crypto currencies endpoint (5 Nov 2026) lists 143 allowed asset-network entries (89 symbols); for GB, 14 of the 20-asset list are allowed: BTC,
+      ETH (Ethereum, Base, Arbitrum, Optimism and others), USDT, BNB, XRP, USDC, SOL, TRX, DOGE, LINK, ADA, NEAR, XLM and USDE; HYPE is listed but not supported for
+      GB, US and CA; ZEC, XMR, USDS, RAIN and BCH are not listed.'
+    sources:
+      - src-transak-api-crypto-currencies
+    retrieved_on: '2026-11-05'
+    url: https://api.transak.com/api/v2/currencies/crypto-currencies
+  - id: ev-024
+    statement:
+      'The fiat currencies endpoint (5 Nov 2026) gives for GBP: bank transfer (Faster Payments) and open banking 15 to 55,746, card and Apple Pay 4 to 4,460,
+      Google Pay 22 to 4,460, payout by bank transfer or card up to 18,582; for USD: card 5 to 6,000, wire 1,000 to 10,000; for CHF card 4 to 4,908; for EUR card 4
+      to 5,348 (amounts in the currency of the entry; limitCurrency field USD).'
+    sources:
+      - src-transak-api-fiat-currencies
+    retrieved_on: '2026-11-05'
+    url: https://api.transak.com/api/v2/currencies/fiat-currencies
+  - id: ev-025
+    statement:
+      The Terms of Service (clause 7) state that services may be subject to volume limits in USD or EUR per transaction, day or month, set to manage fraud
+      and compliance risk.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-026
+    statement:
+      'The KYC help centre article lists three KYC levels: Lite KYC (name, mobile number, date of birth, billing address, no documents, automated, about 30
+      seconds, for smaller transactions), Standard KYC (ID and address proof, liveness check, about 10 minutes and up to 4 hours, for transactions up to USD 20,000)
+      and Enhanced KYC (financial documents and source of funds, manual review, about 1 day and up to 48 hours, for USD 75,000 or more); accepted IDs follow Entrust
+      supported documents.'
+    sources:
+      - src-transak-help-kyc
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/12265077-transak-kyc-help-center
+  - id: ev-027
+    statement:
+      The Terms of Service state that registration collects name, address, telephone number, e-mail, date of birth, taxpayer identification number and government
+      identification numbers.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-028
+    statement:
+      The processing-time article lists for GBP Faster Payments, open banking, cards, Apple Pay and Google Pay as instant; for EUR SEPA up to 3 to 5 working
+      days, SEPA Instant, open banking, cards, Apple Pay and Google Pay as instant; for USD cards, Apple Pay and Google Pay instant and wire 1 to 2 days.
+    sources:
+      - src-transak-help-processing-time
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/7846059-payment-methods-processing-time
+  - id: ev-029
+    statement:
+      The Terms of Service state that purchased assets are transferred as soon as funds are settled, which for a bank account or card may take up to five business
+      days.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-030
+    statement:
+      'The prices and fees article (22 Oct 2026) gives typical times to settlement of the payment: card 79 seconds, Apple Pay 79 seconds, Google Pay 80 seconds,
+      SEPA 4 minutes 12 seconds; for sales the payout starts after the blockchain confirmation threshold.'
+    sources:
+      - src-transak-help-calculate-prices-fees
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees
+  - id: ev-031
+    statement:
+      The prices and fees article (22 Oct 2026) states that the quoted rate is the CoinGecko rate plus a spread of 0 % to 2.5 % depending on volatility, that
+      the exchange rate is valid for generally 5 to 10 seconds and may refresh, and that the final rate is the one valid when the payment is received and settled.
+    sources:
+      - src-transak-help-calculate-prices-fees
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees
+  - id: ev-032
+    statement:
+      'The same article lists buy fees: Apple Pay and Google Pay 3.5 % (EUR) or 5.5 % (non-EUR), minimum EUR 1; cards 3.5 % plus EUR 1 (EUR) or 5.5 % plus
+      EUR 1 (non-EUR); SEPA 0.99 %, minimum EUR 1; and sell fees: cards 0.99 %, minimum EUR 3.49 (EUR) or 4.99 %, minimum EUR 5.99 (non-EUR); SEPA 0.6 %, minimum EUR
+      3; plus third-party fees such as network fees.'
+    sources:
+      - src-transak-help-calculate-prices-fees
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees
+  - id: ev-033
+    statement:
+      The website fee page (read 5 Nov 2026) states the same spread range of 0 % to 2.5 % and rate validity of 5 to 10 seconds, with buy fees of 3.99 % plus
+      USD 1 (cards, Apple Pay), 3.99 % (Google Pay), 0.75 % plus USD 9 (wire), 2 % plus USD 1 (bank transfer), and a sell fee of 0.99 % (cards).
+    sources:
+      - src-transak-fees-pricing-calculation
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/fees-pricing-calculation
+  - id: ev-034
+    statement:
+      The high-fees article states that the cost consists of the Transak fee, the network fee (an estimate, not kept by Transak), a possible partner fee if
+      the integrating app adds one, and an exchange rate with a slippage buffer, and that a See Calculation link shows the breakdown before purchase.
+    sources:
+      - src-transak-help-high-fees
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/11176542-why-was-i-charged-high-fees
+  - id: ev-035
+    statement:
+      The prices and fees article states that before confirmation Transak shows the final exchange rate, the Transak fee, estimated third-party fees, the crypto
+      and fiat amounts and the total, and that a transaction executes only after the customer accepts them.
+    sources:
+      - src-transak-help-calculate-prices-fees
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees
+  - id: ev-036
+    statement:
+      The article on more or less crypto than estimated explains, with a EUR SEPA example, that for bank transfers the crypto amount is set at the market price
+      when the transfer settles, so it can differ from the estimate.
+    sources:
+      - src-transak-help-more-less-crypto
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/7846046-i-received-more-less-cryptocurrency-than-the-estimated-amount-in-my-order
+  - id: ev-037
+    statement:
+      The buying article lists the steps (wallet, amount, See Calculation, payment method, wallet address, KYC, payment) and states that for GBP and EUR bank
+      transfers the customer must send the payment, and that delivery is instant for some methods and up to 2 working days for others.
+    sources:
+      - src-transak-help-buying
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/7846055-buying-crypto-at-transak
+  - id: ev-038
+    statement:
+      The off-ramp article (9 Dec 2024) describes selling via global.transak.com with e-mail OTP login, KYC for first-time users, payout to a bank account
+      in the customer's name or to a card, and states that money once transferred cannot be refunded.
+    sources:
+      - src-transak-help-offramp
+    retrieved_on: '2026-11-05'
+    url: https://support.transak.com/en/articles/7846035-what-is-offramp-and-how-does-it-work-on-transak
+  - id: ev-039
+    statement:
+      'The Terms of Service (clause 25.6) state that for residents of the UK and any country not otherwise named the agreement is governed by the laws of England
+      and Wales with disputes in its courts; Canada: Alberta law; Australia: Victoria law.'
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-040
+    statement: The US Terms of Service (last updated 30 Apr 2026) are with Transak USA LLC and are governed by the laws of the State of Delaware.
+    sources:
+      - src-transak-terms-of-service-us
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service-us
+  - id: ev-041
+    statement: The Terms of Service (clause 5.2) give chat and social media through the support page as contact channels; a short complaints paragraph exists, but no response time or ombudsman is named.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-042
+    statement: The Risk Warnings page states that crypto-asset customers do not have the protection of the Financial Ombudsman Service or the FSCS.
+    sources:
+      - src-transak-risk-warnings
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/risk-warnings
+  - id: ev-043
+    statement:
+      The Privacy Policy (last updated 1 Jul 2026) states that data may be shared with affiliates, business partners, suppliers, IT and KYC service providers
+      and with advertisers and advertising networks to serve relevant adverts, that partners may provide name, address and card information, and that ACH payments in
+      the US are provided through Aeropay.
+    sources:
+      - src-transak-privacy-policy
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/privacy-policy
+  - id: ev-044
+    statement:
+      The Privacy Policy states that data may be transferred to and stored outside the EEA and processed by staff and suppliers outside the EEA; it names no
+      controller entity, no transfer mechanism and no data protection officer.
+    sources:
+      - src-transak-privacy-policy
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/privacy-policy
+  - id: ev-045
+    statement: The Terms of Service state that a third-party payment processor processes payments between the customer and Transak, without naming it.
+    sources:
+      - src-transak-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://transak.com/terms-of-service
+  - id: ev-046
+    statement: >-
+      Dated web search of 7 Nov 2026 for fines, penalties, enforcement actions and settlements against Transak Limited and its group: no action found (licence news only).
+    sources:
+      - src-lead-websearch-2026-11-07
+    retrieved_on: '2026-11-07'
+  - id: ev-047
+    statement:
+      'Transak update on the security incident (Oct 2024, undated page): up to 92,554 users (1.14 % of the user base) affected; names, dates of birth, ID documents
+      and selfies accessed through compromised employee credentials on a third-party KYC vendor dashboard; no internal Transak systems compromised; users notified,
+      credit and dark-web monitoring offered, data protection authorities and police informed.'
+    sources:
+      - src-transak-blog-security-incident-update-2024
+    retrieved_on: '2026-11-09'
+    url: https://transak.com/blog/transak-security-incident-update-oct-2024
+  - id: ev-048
+    statement:
+      'Inc42 (20 Jun 2026), reporting an Enforcement Directorate statement: on 17 Jun 2026 the ED searched six premises of five Bengaluru platforms (Transak,
+      Carret, Xpat, BuyHatke, which runs Onramp.money, and Onmeta of Abhibha Technologies) for using virtual digital assets for cross-border payments without RBI authorisation
+      under FEMA, and placed restraint orders on bank accounts with about INR 6 crore; no arrests or charges reported.'
+    sources:
+      - src-inc42-ed-bengaluru-crypto-2026-06
+    retrieved_on: '2026-11-09'
+    url: https://inc42.com/buzz/ed-searches-5-crypto-platforms-over-alleged-illegal-cross-border-transfers/

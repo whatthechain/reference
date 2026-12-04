@@ -1,0 +1,465 @@
+product_id: on-ramps/osl-pay
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 78
+    confidence: medium
+    rationale:
+      'Rated offer: OSL Pay checkout embedded in an integrating app (WebSDK; no own consumer checkout), EU Internet
+      Ventures B.V. (NL); card, because the widget lists card, Apple Pay, Google Pay and ZEN and no bank method (rule 15);
+      the EUR bank top-up to a Heuro (OuiTrust) virtual IBAN, from which a balance can pay, is rated under fiat-access.sepa;
+      cards also rated under fiat-access.cards.'
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-011
+      - ev-012
+      - ev-025
+      - ev-028
+      - ev-034
+      - ev-040
+      - ev-041
+    sub_scores:
+      custody-model: 100
+      proof-of-reserves: na
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          'Terms: OSL Pay does not provide or host wallets or custody fiat or crypto-assets and delivers to the nominated
+          address; the optional EUR balance is held and safeguarded by the EMI Heuro, which does not count as holding crypto.'
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-007
+      proof-of-reserves:
+        reason: Custody-model 100; the safeguarded e-money balance does not make it applicable.
+        evidence:
+          - ev-005
+      incidents:
+        reason:
+          Dated DefiLlama search and dated web search for incident, outage and warning (hits concern only the OSL Singapore
+          exchange) meet 75.
+        not_higher: No status page.
+        evidence:
+          - ev-041
+          - ev-040
+      protection-mechanisms:
+        reason:
+          A refund if delivery fails after payment is stated, and a passed address is validated against asset and network
+          (format and network check).
+        not_higher: Bank payments only from own-name accounts, but no check of control of the address.
+        evidence:
+          - ev-034
+          - ev-028
+          - ev-011
+          - ev-025
+          - ev-012
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      proof-of-reserves:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      incidents:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  control:
+    score: 39
+    confidence: medium
+    rationale:
+      'Rated offer: OSL Pay checkout embedded in an integrating app (WebSDK; no own consumer checkout), EU Internet
+      Ventures B.V. (NL); card, because the widget lists card, Apple Pay, Google Pay and ZEN and no bank method (rule 15);
+      the EUR bank top-up to a Heuro (OuiTrust) virtual IBAN, from which a balance can pay, is rated under fiat-access.sepa;
+      cards also rated under fiat-access.cards.'
+    evidence:
+      - ev-006
+      - ev-009
+      - ev-010
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-027
+      - ev-033
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 25
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'Delivery to the nominated address is the only mode; 11 of the 20 list assets appear in the white-paper table:
+          at least 10, fewer than 14.'
+        evidence:
+          - ev-027
+          - ev-006
+      limits:
+        reason:
+          No purchase limit figures are published after a recorded search of terms, pricing and developer docs (limits
+          only via a signed integrator API).
+        evidence:
+          - ev-009
+          - ev-033
+      waiting-times:
+        reason: "Crypto transfers 'have historically completed within one day': a typical statement, not a stated maximum."
+        evidence:
+          - ev-010
+      freeze-policy:
+        reason:
+          OSL Pay may cancel or deny any order 'for any reason' and reverse or refuse top-ups at its discretion; a complaint
+          route exists, so not 0.
+        evidence:
+          - ev-009
+          - ev-012
+          - ev-013
+          - ev-014
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      limits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: 26
+    confidence: medium
+    rationale:
+      'Rated offer: OSL Pay checkout embedded in an integrating app (WebSDK; no own consumer checkout), EU Internet
+      Ventures B.V. (NL); card, because the widget lists card, Apple Pay, Google Pay and ZEN and no bank method (rule 15);
+      the EUR bank top-up to a Heuro (OuiTrust) virtual IBAN, from which a balance can pay, is rated under fiat-access.sepa;
+      cards also rated under fiat-access.cards.'
+    evidence:
+      - ev-011
+      - ev-019
+      - ev-020
+      - ev-021
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 25
+      spread: 0
+    reasons:
+      trading-fees:
+        reason:
+          'Rated payment method card (the widget offers no bank method, rule 15): published ramp fee 1.8 % for card,
+          Apple Pay and Google Pay, more than 1 %, at most 2 %; integrator partner fees are named and not counted. The bank
+          top-up carries a fiat deposit fee of 0 to 4 % (all currencies), named.'
+        evidence:
+          - ev-019
+      deposit-withdrawal-fees:
+        reason:
+          The network fee is charged on the basis of fees paid on recent transactions of the chain (an estimate, not
+          the actual fee); fiat deposit fees of 0-4 % (all currencies) could reach the 0 fault for EUR, not shown for EUR.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-011
+      spread:
+        reason:
+          Published channel spread typical 0.5-5 % alone has a midpoint of 2.75 %, above 2.50 %, before liquidity, FX
+          and buffer spreads; worked EUR 1,000 card example about 4.5 %.
+        evidence:
+          - ev-021
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 70
+    confidence: medium
+    rationale:
+      'Rated offer: OSL Pay checkout embedded in an integrating app (WebSDK; no own consumer checkout), EU Internet
+      Ventures B.V. (NL); card, because the widget lists card, Apple Pay, Google Pay and ZEN and no bank method (rule 15);
+      the EUR bank top-up to a Heuro (OuiTrust) virtual IBAN, from which a balance can pay, is rated under fiat-access.sepa;
+      cards also rated under fiat-access.cards.'
+    evidence:
+      - ev-002
+      - ev-007
+      - ev-014
+      - ev-018
+      - ev-037
+      - ev-038
+      - ev-040
+    sub_scores:
+      licence: 75
+      warnings: 75
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          EU Internet Ventures B.V., the contracting entity, holds the MiCA CASP authorisation (AFM; services c, d,
+          j; OSL Pay as commercial name) passported to DE, covering exchange and transfer (no custody offered).
+        not_higher:
+          The card payment partner of the rated card flow is not named (the EUR top-up runs through the named EMI
+          Heuro).
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-007
+          - ev-002
+      warnings:
+        reason:
+          Census ch4 covers BaFin's and the AFM's (authorising) warning lists with no hit for EU Internet Ventures B.V.
+          or OSL Pay, ESMA's NCASP list has no entry, and the dated web search (5 Nov 2026) found no supervisory action.
+        not_higher: The supervisors' records at any time were not read.
+        evidence:
+          - ev-040
+      jurisdiction:
+        reason:
+          EUIV (Amsterdam) identified, Dutch law and Amsterdam venue, possible arbitration at OSL Pay's choice, only
+          an internal complaint route; no ombudsman.
+        evidence:
+          - ev-002
+          - ev-014
+          - ev-018
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      warnings:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  privacy:
+    score: 50
+    confidence: medium
+    rationale:
+      'Rated offer: OSL Pay checkout embedded in an integrating app (WebSDK; no own consumer checkout), EU Internet
+      Ventures B.V. (NL); card, because the widget lists card, Apple Pay, Google Pay and ZEN and no bank method (rule 15);
+      the EUR bank top-up to a Heuro (OuiTrust) virtual IBAN, from which a balance can pay, is rated under fiat-access.sepa;
+      cards also rated under fiat-access.cards.'
+    evidence:
+      - ev-002
+      - ev-015
+      - ev-023
+      - ev-024
+      - ev-031
+      - ev-033
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'All users complete KYC; the clause lists ID, liveness and, depending on the risk assessment, address, tax
+          ID, purpose and source of funds: read as ID and liveness at entry with the rest on risk.'
+        not_higher: No lighter tier or retention statement.
+        evidence:
+          - ev-015
+          - ev-031
+          - ev-033
+      data-use:
+        reason:
+          'Interest-based advertising including cross-device tracking, shared with advertising partners on consent:
+          targeted advertising with a way to refuse.'
+        evidence:
+          - ev-024
+      data-jurisdiction:
+        reason:
+          Controller EUIV (NL) for the EEA; data may be stored anywhere in the world under SCCs or the UK IDTA, so no
+          storage region is stated.
+        evidence:
+          - ev-023
+          - ev-002
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  usability:
+    score: 35
+    confidence: medium
+    rationale:
+      'Rated offer: OSL Pay checkout embedded in an integrating app (WebSDK; no own consumer checkout), EU Internet
+      Ventures B.V. (NL); card, because the widget lists card, Apple Pay, Google Pay and ZEN and no bank method (rule 15);
+      the EUR bank top-up to a Heuro (OuiTrust) virtual IBAN, from which a balance can pay, is rated under fiat-access.sepa;
+      cards also rated under fiat-access.cards.'
+    evidence:
+      - ev-002
+      - ev-004
+      - ev-008
+      - ev-014
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-033
+      - ev-034
+      - ev-036
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 25
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No stated verification time and no test.
+        evidence:
+          - ev-033
+          - ev-034
+      interface:
+        reason: No interface test.
+        evidence:
+          - ev-022
+          - ev-008
+      support-quality:
+        reason:
+          Support and complaints by e-mail only, no published support response target; whether the integrator supports
+          the user is not stated.
+        evidence:
+          - ev-018
+          - ev-036
+          - ev-014
+      transparency:
+        reason: Dated terms (20 Oct 2026) and dated pricing information with fees per method.
+        not_higher: No status page.
+        evidence:
+          - ev-021
+          - ev-004
+          - ev-019
+          - ev-002
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  liquidity-execution:
+    score: 50
+    confidence: medium
+    rationale:
+      'Rated offer: OSL Pay checkout embedded in an integrating app (WebSDK; no own consumer checkout), EU Internet
+      Ventures B.V. (NL); card, because the widget lists card, Apple Pay, Google Pay and ZEN and no bank method (rule 15);
+      the EUR bank top-up to a Heuro (OuiTrust) virtual IBAN, from which a balance can pay, is rated under fiat-access.sepa;
+      cards also rated under fiat-access.cards.'
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-022
+      - ev-035
+    sub_scores:
+      quote-reliability: 50
+      order-size: null
+    reasons:
+      quote-reliability:
+        reason:
+          'Card route: the final crypto amount is shown before payment; if the price moves significantly the quote is
+          refreshed and must be reconfirmed or the order is cancelled.'
+        not_higher: The window is 'given' but not stated as a validity, and unconfirmed orders may be repriced.
+        evidence:
+          - ev-008
+          - ev-022
+          - ev-035
+      order-size:
+        reason: No maximum published; premium needs quotes.
+        evidence:
+          - ev-009
+    basis:
+      quote-reliability:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-size:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  fiat-access:
+    score: 44
+    confidence: low
+    rationale:
+      'Rated offer: OSL Pay checkout embedded in an integrating app (WebSDK; no own consumer checkout), EU Internet
+      Ventures B.V. (NL); card, because the widget lists card, Apple Pay, Google Pay and ZEN and no bank method (rule 15);
+      the EUR bank top-up to a Heuro (OuiTrust) virtual IBAN, from which a balance can pay, is rated under fiat-access.sepa;
+      cards also rated under fiat-access.cards.'
+    evidence:
+      - ev-007
+      - ev-011
+      - ev-019
+      - ev-020
+      - ev-034
+    sub_scores:
+      sepa: 25
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          'EUR bank transfers run only as a top-up of an e-money balance at the third-party EMI Heuro (OuiTrust) via
+          a virtual IBAN, with withdrawal to the own account (0 to 0.5 %); SEPA and SEPA Instant are not named and no settlement
+          times are stated: SEPA only through a third-party payment service, the 25 anchor.'
+        evidence:
+          - ev-007
+          - ev-020
+          - ev-011
+      cards:
+        reason: Card, Apple Pay and Google Pay ramp fee 1.8 % published (at most 2.50 %) and card payouts offered.
+        not_higher: Above 1.50 %.
+        evidence:
+          - ev-019
+          - ev-034
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'

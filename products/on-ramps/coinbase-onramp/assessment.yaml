@@ -1,0 +1,478 @@
+product_id: on-ramps/coinbase-onramp
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 48
+    confidence: low
+    rationale:
+      'Rated offer: Coinbase Onramp as embedded in an integrating app (no own consumer checkout; pay.coinbase.com
+      needs an integrator session), Coinbase account with Coinbase Luxembourg S.A. required in the EEA since 30 Jun 2026;
+      card (no SEPA rail named in the Onramp payment methods), cards also rated under fiat-access.'
+    evidence:
+      - ev-005
+      - ev-007
+      - ev-009
+      - ev-011
+      - ev-020
+      - ev-021
+      - ev-026
+      - ev-032
+      - ev-042
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: null
+      incidents: 25
+      protection-mechanisms: null
+    reasons:
+      custody-model:
+        reason:
+          The flow sends the purchase to the wallet address the integrating app passes (default), while the required
+          Coinbase account can hold crypto and fiat balances (optional).
+        not_higher: Coinbase does hold customer crypto balances.
+        evidence:
+          - ev-005
+          - ev-007
+          - ev-042
+          - ev-020
+      proof-of-reserves:
+        reason:
+          "Applicable: the required Coinbase account can hold crypto balances (lead ruling, rule 17). No reserve proof
+          was found in the Onramp docs, DefiLlama or Wayback captures of the legal pages, but coinbase.com's legal and help
+          pages were behind a bot check, so the 0 fault rests partly on unread pages (rules 6 and 9); audited statements reporting
+          customer crypto (25) are not in the evidence."
+        evidence:
+          - ev-032
+          - ev-050
+      incidents:
+        reason:
+          'May 2025 customer-data incident (account data incl. balances and transaction history obtained via bribed
+          support contractors) at the group platform the account runs on: the 25 fault; no documented uncompensated loss of
+          customer assets (8-K: no funds accessed), so not 0.'
+        evidence:
+          - ev-047
+          - ev-048
+          - ev-049
+      protection-mechanisms:
+        reason:
+          2-step sign-in and app permissions documented; the refund for undelivered orders is stated only in the US
+          guest terms; the EEA user agreement was not readable, so 50 cannot be confirmed for DE.
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-026
+          - ev-009
+          - ev-011
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  control:
+    score: 54
+    confidence: medium
+    rationale:
+      'Rated offer: Coinbase Onramp as embedded in an integrating app (no own consumer checkout; pay.coinbase.com
+      needs an integrator session), Coinbase account with Coinbase Luxembourg S.A. required in the EEA since 30 Jun 2026;
+      card (no SEPA rail named in the Onramp payment methods), cards also rated under fiat-access.'
+    evidence:
+      - ev-005
+      - ev-012
+      - ev-016
+      - ev-018
+      - ev-020
+      - ev-022
+      - ev-027
+      - ev-028
+      - ev-031
+      - ev-040
+      - ev-051
+      - ev-062
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: null
+      waiting-times: null
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'Delivery to the integrator-passed address is the purpose of the flow; the public currencies endpoint (global
+          list, no DE scope; the rationale must say so) lists 16 of the 20 list assets (not TRX, XMR, RAIN, USDE): 14 to 17.'
+        evidence:
+          - ev-005
+          - ev-016
+          - ev-018
+      limits:
+        reason:
+          EEA account limits not published in the Onramp docs, but the help centre (HTTP 403) was not read, so the 25
+          fault cannot be shown.
+        evidence:
+          - ev-022
+          - ev-051
+          - ev-012
+      waiting-times:
+        reason: No delivery time in the docs ('arrives shortly'); help centre not read, so the 25 fault cannot be shown.
+        evidence:
+          - ev-020
+          - ev-040
+      freeze-policy:
+        reason:
+          The EEA agreement lets Coinbase refuse, cancel or reverse an authorised transaction for any reason (section
+          7.1), with notice and a statement on reimbursement; refusal is not tied to listed reasons only.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-031
+          - ev-062
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: Coinbase Onramp as embedded in an integrating app (no own consumer checkout; pay.coinbase.com
+      needs an integrator session), Coinbase account with Coinbase Luxembourg S.A. required in the EEA since 30 Jun 2026;
+      card (no SEPA rail named in the Onramp payment methods), cards also rated under fiat-access.'
+    evidence:
+      - ev-013
+      - ev-014
+      - ev-037
+      - ev-038
+    partial: true
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: 50
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          'The rated payment method is not established: the Onramp payment-method list names no SEPA rail, but linked
+          bank accounts and the Coinbase fiat balance can pay (rail not named, help pages unreadable), so whether bank transfer
+          is offered in the rated flow (rule 15) is open; no EUR fee is published for the bank or balance route, and the 2.5
+          % credit-card fee is rated under fiat-access.cards.'
+        evidence:
+          - ev-013
+          - ev-037
+          - ev-014
+      deposit-withdrawal-fees:
+        reason:
+          "The network fee is Coinbase's estimate of the prevailing fee, and Coinbase states it receives no portion
+          of it (passed on without a margin: not the 25 fault, which needs the service to be able to keep a difference); no
+          separate payment fee beyond the Coinbase fee; no SEPA payout of sales is shown (sales pay to the Coinbase balance),
+          so 75 is not met."
+        evidence:
+          - ev-013
+          - ev-038
+      spread:
+        reason:
+          A spread is included and Coinbase may retain any excess, but no figure is published; no measurement possible
+          pre-login.
+        evidence:
+          - ev-037
+          - ev-013
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 80
+    confidence: low
+    rationale:
+      'Rated offer: Coinbase Onramp as embedded in an integrating app (no own consumer checkout; pay.coinbase.com
+      needs an integrator session), Coinbase account with Coinbase Luxembourg S.A. required in the EEA since 30 Jun 2026;
+      card (no SEPA rail named in the Onramp payment methods), cards also rated under fiat-access.'
+    evidence:
+      - ev-031
+      - ev-033
+      - ev-034
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-053
+      - ev-054
+      - ev-055
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Coinbase Luxembourg S.A. holds a MiCA CASP authorisation (CSSF; a, c, d, e, f, g, j) passported to DE covering
+          exchange, transfer and custody, and itself an e-money licence (CSSF W00000022); Coinbase Ireland Limited (EMI) is
+          also named. The contracting role rests on the privacy policy and register, not on the unreadable EEA agreement (confidence
+          low).
+        evidence:
+          - ev-042
+          - ev-044
+          - ev-033
+          - ev-043
+          - ev-034
+      warnings:
+        reason:
+          Coinbase Global's 10-K lists Coinbase, Inc. and Coinbase Luxembourg S.A. side by side as its subsidiaries,
+          so Coinbase, Inc. is another group company, not the parent; its NYDFS AML penalty (Jan 2023) is older than 36 months
+          and does not count. The CBI AML fine on Coinbase Europe Limited (EUR 21.46 m, Nov 2025) and the FCA fine on CB Payments
+          Ltd (Jul 2024), both other group companies within 36 months, cap at 50. No action against Coinbase Luxembourg S.A.
+          or Coinbase Global, Inc. within 60 months was found (the SEC suit of 2023 was dismissed), and ESMA's NCASP list
+          is clean, so lower faults are excluded.
+        evidence:
+          - ev-045
+          - ev-046
+          - ev-053
+          - ev-054
+      jurisdiction:
+        reason:
+          "Coinbase Luxembourg S.A. (covered); courts available, with the consumer's home courts and mandatory law
+          preserved; external route: the CSSF complaints procedure, free but not binding."
+        evidence:
+          - ev-031
+          - ev-055
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  privacy:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: Coinbase Onramp as embedded in an integrating app (no own consumer checkout; pay.coinbase.com
+      needs an integrator session), Coinbase account with Coinbase Luxembourg S.A. required in the EEA since 30 Jun 2026;
+      card (no SEPA rail named in the Onramp payment methods), cards also rated under fiat-access.'
+    evidence:
+      - ev-020
+      - ev-021
+      - ev-030
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+    partial: true
+    sub_scores:
+      kyc-scope: null
+      data-use: null
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason: EEA account identity verification details not read.
+        evidence:
+          - ev-020
+          - ev-030
+      data-use:
+        reason: Only parts of the privacy policy were read; advertising use and refusal not established.
+        evidence:
+          - ev-021
+          - ev-036
+      data-jurisdiction:
+        reason:
+          Joint controllers in IE/DE (Coinbase Ireland Limited lead, Coinbase Luxembourg joining), transfers under SCCs,
+          but the storage location is not stated.
+        evidence:
+          - ev-033
+          - ev-034
+          - ev-035
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  usability:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: Coinbase Onramp as embedded in an integrating app (no own consumer checkout; pay.coinbase.com
+      needs an integrator session), Coinbase account with Coinbase Luxembourg S.A. required in the EEA since 30 Jun 2026;
+      card (no SEPA rail named in the Onramp payment methods), cards also rated under fiat-access.'
+    evidence:
+      - ev-002
+      - ev-013
+      - ev-020
+      - ev-022
+      - ev-031
+      - ev-039
+      - ev-049
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: null
+    reasons:
+      onboarding:
+        reason: No test and no stated verification time.
+        evidence:
+          - ev-020
+      interface:
+        reason: No interface test (widget needs an integrator session).
+        evidence:
+          - ev-013
+          - ev-039
+      support-quality:
+        reason: Help and contact pages behind a bot check; the only phone number is in the US guest terms.
+        evidence:
+          - ev-031
+          - ev-022
+      transparency:
+        reason:
+          The EEA customer terms could not be read (bot check), so whether dated terms are published cannot be decided
+          (rule 6).
+        evidence:
+          - ev-002
+          - ev-013
+          - ev-049
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  liquidity-execution:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: Coinbase Onramp as embedded in an integrating app (no own consumer checkout; pay.coinbase.com
+      needs an integrator session), Coinbase account with Coinbase Luxembourg S.A. required in the EEA since 30 Jun 2026;
+      card (no SEPA rail named in the Onramp payment methods), cards also rated under fiat-access.'
+    evidence:
+      - ev-012
+      - ev-013
+      - ev-025
+      - ev-039
+      - ev-051
+    sub_scores:
+      quote-reliability: null
+      order-size: null
+    reasons:
+      quote-reliability:
+        reason:
+          Docs call the quote an estimate with a spread that locks the price during review; the 5-second rule is in
+          the US guest terms only; EEA terms not read.
+        evidence:
+          - ev-039
+          - ev-013
+          - ev-025
+      order-size:
+        reason: No published EEA order maximum; premium needs quotes.
+        evidence:
+          - ev-012
+          - ev-051
+    basis:
+      quote-reliability:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-size:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  fiat-access:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: Coinbase Onramp as embedded in an integrating app (no own consumer checkout; pay.coinbase.com
+      needs an integrator session), Coinbase account with Coinbase Luxembourg S.A. required in the EEA since 30 Jun 2026;
+      card (no SEPA rail named in the Onramp payment methods), cards also rated under fiat-access.'
+    evidence:
+      - ev-002
+      - ev-007
+      - ev-013
+    sub_scores:
+      sepa: null
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          The Onramp payment-method list names no SEPA rail, but the hosted Onramp page allows linked bank accounts
+          of the Coinbase account (method not named), so the 0 fault is not shown.
+        evidence:
+          - ev-002
+          - ev-007
+      cards:
+        reason:
+          Debit and credit cards, Apple Pay and Google Pay in the EU; published credit card fee 2.5 % (at most 2.50
+          %).
+        not_higher: Card payouts of sales not documented, above 1.50 %.
+        evidence:
+          - ev-002
+          - ev-013
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'

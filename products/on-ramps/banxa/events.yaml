@@ -1,0 +1,46 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: on-ramps/banxa
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-12-02'
+events:
+  - id: evt-2022-enforcement
+    kind: enforcement
+    start: '2022-11-03'
+    end: '2023-07-06'
+    action: order
+    authority:
+      - name: British Columbia Securities Commission
+        country: CA
+      - name: Ontario Securities Commission
+        country: CA
+    subject: group
+    summary:
+      Securities regulators issued a cease trade order on the parent listed company (trading in its shares, while its
+      audited FY2022 statements were outstanding); revoked on or before 6 Jul 2023. Not an order on the ramp business.
+    evidence:
+      - ev-033
+  - id: evt-2026-outage
+    kind: outage
+    start: '2026-11-05'
+    end: '2026-11-06'
+    subject: platform
+    summary:
+      Banxa suspended all services for about 21 hours after its screening provider Chainalysis went offline following
+      a security incident at Chainalysis.
+    evidence:
+      - ev-034

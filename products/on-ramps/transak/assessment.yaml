@@ -1,0 +1,471 @@
+product_id: on-ramps/transak
+method_version: 1.5.0
+rated_for: GB
+criteria:
+  security:
+    score: 51
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (global.transak.com, Transak Limited, GB; DE not served: no EEA country in the KYC
+      list and no EEA entity in the dated terms of 29 Oct 2026, which decide over the fiat endpoint under rule 15, so GB is
+      rated), bank transfer by Faster Payments (GBP) as the rated payment method; cards rated under fiat-access, card as the
+      instant method under quote-reliability; reference purchase the GBP equivalent of EUR 1,000.'
+    evidence:
+      - ev-003
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-019
+      - ev-020
+      - ev-022
+    sub_scores:
+      custody-model: 100
+      proof-of-reserves: na
+      incidents: 25
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          "Terms clause 7: the Transak Account is not a wallet, customers cannot hold fiat or crypto with Transak and
+          purchases go to the customer's designated wallet; the contracting entity (Transak Limited) is named."
+        evidence:
+          - ev-003
+          - ev-010
+          - ev-011
+      proof-of-reserves:
+        reason: No crypto is held beyond execution (custody-model 100), so not applicable (rule 17).
+        evidence:
+          - ev-010
+      incidents:
+        reason:
+          In October 2024 (within 36 months), ID documents, selfies and names of 92,554 users were exposed via a KYC
+          vendor dashboard, a customer-data incident exposing identity documents; no asset loss (DefiLlama).
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-014
+      protection-mechanisms:
+        reason:
+          Refunds of uncompleted orders to the source account are stated, but none of the 50 protections (3-D Secure,
+          address check, destination screening) is documented after a recorded search of the security FAQ and card articles.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-019
+          - ev-020
+          - ev-022
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      proof-of-reserves:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  control:
+    score: 58
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (global.transak.com, Transak Limited, GB; DE not served: no EEA country in the KYC
+      list and no EEA entity in the dated terms of 29 Oct 2026, which decide over the fiat endpoint under rule 15, so GB is
+      rated), bank transfer by Faster Payments (GBP) as the rated payment method; cards rated under fiat-access, card as the
+      instant method under quote-reliability; reference purchase the GBP equivalent of EUR 1,000.'
+    evidence:
+      - ev-010
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-037
+      - ev-041
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 75
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason: 14 of the 20 list assets are allowed for GB (HYPE excluded for GB), at least 14 but not 18.
+        evidence:
+          - ev-010
+          - ev-023
+      limits:
+        reason:
+          Per-method limits are published (GBP bank transfer up to 55,746 per order, above EUR 10,000) with the KYC
+          level per amount.
+        not_higher: Annual caps and holding periods are not stated.
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-026
+      waiting-times:
+        reason:
+          Only typical times are stated (card settlement 79 s, Faster Payments instant); the terms' 'up to five business
+          days' is fund settlement, and no maximum from payment received to broadcast is given.
+        evidence:
+          - ev-028
+          - ev-029
+          - ev-030
+          - ev-037
+      freeze-policy:
+        reason:
+          Transak may cancel any transaction, including an accepted order, at any time and for any reason, and close
+          accounts at its sole discretion; fiat is refunded to the source account.
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-021
+          - ev-041
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: 29
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (global.transak.com, Transak Limited, GB; DE not served: no EEA country in the KYC
+      list and no EEA entity in the dated terms of 29 Oct 2026, which decide over the fiat endpoint under rule 15, so GB is
+      rated), bank transfer by Faster Payments (GBP) as the rated payment method; cards rated under fiat-access, card as the
+      instant method under quote-reliability; reference purchase the GBP equivalent of EUR 1,000.'
+    evidence:
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: 50
+      spread: 25
+    reasons:
+      trading-fees:
+        reason:
+          The website fee page lists bank transfer at 2 % plus USD 1 (about 2.1 % on EUR 1,000), in the 2-3 % band;
+          the help article gives no GBP bank-transfer fee; a partner fee may be added (no range).
+        evidence:
+          - ev-032
+          - ev-033
+      deposit-withdrawal-fees:
+        reason:
+          The network fee is an estimate not kept by Transak and is shown before confirmation, with no separate payment
+          fee.
+        not_higher: No GBP bank-payout fee for sales is stated.
+        evidence:
+          - ev-032
+          - ev-034
+          - ev-035
+      spread:
+        reason: The published spread range is 0-2.5 %; its midpoint (1.25 %) falls in the 1.00-2.50 % band.
+        evidence:
+          - ev-031
+          - ev-033
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 58
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (global.transak.com, Transak Limited, GB; DE not served: no EEA country in the KYC
+      list and no EEA entity in the dated terms of 29 Oct 2026, which decide over the fiat endpoint under rule 15, so GB is
+      rated), bank transfer by Faster Payments (GBP) as the rated payment method; cards rated under fiat-access, card as the
+      instant method under quote-reliability; reference purchase the GBP equivalent of EUR 1,000.'
+    evidence:
+      - ev-003
+      - ev-008
+      - ev-009
+      - ev-039
+      - ev-041
+      - ev-042
+      - ev-046
+    sub_scores:
+      licence: 50
+      warnings: 75
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          The crypto side rests on Transak Limited's FCA MLR registration (FRN 928910), an AML registration only; the
+          payment processor is not named.
+        evidence:
+          - ev-003
+          - ev-008
+          - ev-009
+      warnings:
+        reason:
+          Census ch4 covers the FCA warning list (rated jurisdiction and registering supervisor) with no hit, ESMA's
+          NCASP list has no entry, and the dated web search of 7 Nov 2026 found no action against Transak Limited or its parent.
+        not_higher: The FCA's enforcement records at any time were not read.
+        evidence:
+          - ev-008
+          - ev-046
+      jurisdiction:
+        reason: Transak Limited (GB) under English law and courts, but no external complaint route is named (FOS excluded).
+        evidence:
+          - ev-039
+          - ev-041
+          - ev-042
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      warnings:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  privacy:
+    score: 26
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (global.transak.com, Transak Limited, GB; DE not served: no EEA country in the KYC
+      list and no EEA entity in the dated terms of 29 Oct 2026, which decide over the fiat endpoint under rule 15, so GB is
+      rated), bank transfer by Faster Payments (GBP) as the rated payment method; cards rated under fiat-access, card as the
+      instant method under quote-reliability; reference purchase the GBP equivalent of EUR 1,000.'
+    evidence:
+      - ev-001
+      - ev-026
+      - ev-027
+      - ev-043
+      - ev-044
+    sub_scores:
+      kyc-scope: 75
+      data-use: 0
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          Lite KYC without documents for smaller amounts (flagged for GB), and ID, address proof and liveness only at
+          Standard level.
+        not_higher: The Lite threshold is not published and retention is six years after deletion.
+        evidence:
+          - ev-001
+          - ev-026
+          - ev-027
+      data-use:
+        reason:
+          The privacy policy (1 Jul 2026) shares data with advertisers and advertising networks to serve adverts, and
+          no opt-out is described.
+        evidence:
+          - ev-043
+      data-jurisdiction:
+        reason: The privacy policy names no controller entity, no transfer mechanism and no DPO.
+        evidence:
+          - ev-044
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  usability:
+    score: 48
+    confidence: estimate
+    rationale:
+      'Rated offer: own checkout (global.transak.com, Transak Limited, GB; DE not served: no EEA country in the KYC
+      list and no EEA entity in the dated terms of 29 Oct 2026, which decide over the fiat endpoint under rule 15, so GB is
+      rated), bank transfer by Faster Payments (GBP) as the rated payment method; cards rated under fiat-access, card as the
+      instant method under quote-reliability; reference purchase the GBP equivalent of EUR 1,000.'
+    evidence:
+      - ev-003
+      - ev-026
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-037
+      - ev-041
+      - ev-042
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: 25
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate: Standard KYC is stated at about 10 minutes and up to 4 hours (Lite about 30 seconds without a maximum),
+          so within 24 hours.'
+        evidence:
+          - ev-026
+          - ev-037
+      interface:
+        reason: Not tested.
+        evidence:
+          - ev-035
+      support-quality:
+        reason:
+          The terms name chat (Intercom) and social media as contact channels and a short complaints paragraph, without
+          hours, response targets or an ombudsman; whether the chat reaches a human is not recorded, so 25 (written or bot-only
+          chat) is the floor and the fact that would give 50 is missing (rule 9, confidence low). Documentary anchors need
+          no test (lead ruling).
+        evidence:
+          - ev-041
+          - ev-042
+      transparency:
+        reason: Dated terms (29 Oct 2026) and per-method fee figures are published.
+        not_higher: No status page.
+        evidence:
+          - ev-003
+          - ev-032
+          - ev-033
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  liquidity-execution:
+    score: 0
+    confidence: low
+    rationale:
+      'Rated offer: own checkout (global.transak.com, Transak Limited, GB; DE not served: no EEA country in the KYC
+      list and no EEA entity in the dated terms of 29 Oct 2026, which decide over the fiat endpoint under rule 15, so GB is
+      rated), bank transfer by Faster Payments (GBP) as the rated payment method; cards rated under fiat-access, card as the
+      instant method under quote-reliability; reference purchase the GBP equivalent of EUR 1,000.'
+    evidence:
+      - ev-024
+      - ev-031
+      - ev-034
+      - ev-035
+      - ev-036
+    sub_scores:
+      quote-reliability: 0
+      order-size: null
+    reasons:
+      quote-reliability:
+        reason:
+          For the card (instant) route the quoted rate is valid for generally 5 to 10 seconds and may refresh, and the
+          final rate is the one valid when the payment is received and settled (ev-031), while card settlement typically takes
+          about 79 seconds (ev-030); the slippage buffer is not quantified and no re-confirmation is stated. Under r3 a validity
+          that ends before the payment can complete, with execution at the market price without re-confirmation, counts as
+          indicative. The pre-confirmation screen (ev-035) shows the rate the customer accepts, but the fee article's settlement
+          clause decides how it is executed; Faster Payments orders are priced on receipt (named, not counted).
+        evidence:
+          - ev-031
+          - ev-034
+          - ev-035
+          - ev-036
+      order-size:
+        reason: EUR 10,000 can be bought by bank transfer, so the 0 case does not apply; no quotes at two sizes.
+        evidence:
+          - ev-024
+          - ev-031
+    basis:
+      quote-reliability:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-size:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  fiat-access:
+    score: 54
+    confidence: medium
+    rationale:
+      'Rated offer: own checkout (global.transak.com, Transak Limited, GB; DE not served: no EEA country in the KYC
+      list and no EEA entity in the dated terms of 29 Oct 2026, which decide over the fiat endpoint under rule 15, so GB is
+      rated), bank transfer by Faster Payments (GBP) as the rated payment method; cards rated under fiat-access, card as the
+      instant method under quote-reliability; reference purchase the GBP equivalent of EUR 1,000.'
+    evidence:
+      - ev-024
+      - ev-028
+      - ev-032
+      - ev-033
+    sub_scores:
+      sepa: na
+      cards: 25
+      local-rails: 75
+    reasons:
+      sepa:
+        reason: GB is outside the euro area.
+        evidence:
+          - ev-024
+      cards:
+        reason:
+          'The documents differ (help: 5.5 % plus EUR 1 for non-EUR cards; website: 3.99 % plus USD 1); the higher figure
+          counts, above 4.00 %.'
+        evidence:
+          - ev-024
+          - ev-032
+          - ev-033
+      local-rails:
+        reason: GBP is paid by Faster Payments and open banking, instant, with no fee beyond the service fee rated under cost.
+        not_higher: GBP bank payouts exist but their fee and timing are not stated.
+        evidence:
+          - ev-024
+          - ev-028
+    basis:
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'

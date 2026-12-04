@@ -1,0 +1,333 @@
+# Research draft (WhatTheChain on-ramp research, Phase B, 2026-11-04 run, batch b3). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: on-ramps/stripe-crypto-onramp
+items:
+  - id: ev-001
+    statement: >-
+      The onramp overview (read 5 Nov 2026) states that Stripe is merchant of record for onramp transactions, assumes full liability for fraud and disputes, handles
+      KYC and sanctions screening, and that customers can save payment methods, KYC data and wallet information with Stripe.
+    sources:
+      - src-stripe-docs-crypto-onramp
+    retrieved_on: '2026-11-05'
+    url: https://docs.stripe.com/crypto/onramp.md
+  - id: ev-002
+    statement: >-
+      The onramp overview names three integrations, all in public preview and open to platforms only after an approved onramp application: a Stripe-hosted standalone
+      onramp at crypto.link.com, an embedded onramp, and embedded components for mobile apps.
+    sources:
+      - src-stripe-docs-crypto-onramp
+    retrieved_on: '2026-11-05'
+    url: https://docs.stripe.com/crypto/onramp.md
+  - id: ev-003
+    statement: The embedded onramp documentation (read 5 Nov 2026) states that the embedded onramp is only available in the EU and the US (excluding Hawaii).
+    sources:
+      - src-stripe-docs-onramp-embedded
+    retrieved_on: '2026-11-05'
+    url: https://docs.stripe.com/crypto/onramp/embedded.md
+  - id: ev-004
+    statement: >-
+      The embedded documentation states that session creation returns HTTP 400 (crypto_onramp_unsupported_country or crypto_onramp_unsupportable_customer) when the
+      customer is in a geography Stripe cannot support, based on the customer IP address, and that a session can be rejected for KYC failure, sanctions screening or
+      fraud checks.
+    sources:
+      - src-stripe-docs-onramp-embedded
+    retrieved_on: '2026-11-05'
+    url: https://docs.stripe.com/crypto/onramp/embedded.md
+  - id: ev-005
+    statement: >-
+      The embedded documentation states that the source fiat currency is usd or eur only, and that the integrator may suggest a wallet address (optionally locked),
+      currency, network and amount, and may pre-populate KYC data it already holds (name, e-mail, phone, date of birth, home address).
+    sources:
+      - src-stripe-docs-onramp-embedded
+    retrieved_on: '2026-11-05'
+    url: https://docs.stripe.com/crypto/onramp/embedded.md
+  - id: ev-006
+    statement: >-
+      The Onramp Quotes API section states that quotes are estimates for display before the customer enters the onramp, that transaction and network fees are added
+      on top of the source amount, and lists quotable currencies btc, eth, sol, matic, usdc, xlm on bitcoin, ethereum, solana, polygon and stellar; the example quote
+      for USD 100 of ETH shows a transaction fee of USD 3.03 and a network fee of USD 1.41.
+    sources:
+      - src-stripe-docs-onramp-embedded
+    retrieved_on: '2026-11-05'
+    url: https://docs.stripe.com/crypto/onramp/embedded.md
+  - id: ev-007
+    statement: >-
+      The Stripe-hosted onramp page (read 5 Nov 2026) lists ETH (Ethereum and Base), SOL, POL, MATIC, BTC, AVAX, XLM and USDC (Ethereum, Solana, Polygon, Avalanche,
+      Base, Stellar), and states that ETH (Base), MATIC, AVAX and USDC on Solana, Polygon, Avalanche and Base are not supported in the EU and that four items are not
+      available in New York.
+    sources:
+      - src-stripe-docs-onramp-stripe-hosted
+    retrieved_on: '2026-11-05'
+    url: https://docs.stripe.com/crypto/onramp/stripe-hosted.md
+  - id: ev-008
+    statement: >-
+      The Stripe-hosted page states that the standalone onramp is hosted at crypto.link.com and that platforms redirect users to it with prefilled currency and amount;
+      a destination wallet address can be passed only through a session minted with a Stripe account.
+    sources:
+      - src-stripe-docs-onramp-stripe-hosted
+    retrieved_on: '2026-11-05'
+    url: https://docs.stripe.com/crypto/onramp/stripe-hosted.md
+  - id: ev-009
+    statement: >-
+      The EU onramp terms (last updated 1 Apr 2024) are an agreement with Stripe Payments Europe Limited (Ireland, no. 513174), which transmits purchase orders to a
+      third-party crypto exchange provider (unregulated technology services), and Stripe Technology Europe Limited, an e-money institution authorised by the Central
+      Bank of Ireland (C187865), which collects and remits the customer's funds to the exchange provider.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-010
+    statement: >-
+      The EU terms state that the exchange provider fulfils the order and transfers the crypto under its own separate terms, which the customer is shown; the exchange
+      provider is not named in the terms.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-011
+    statement: >-
+      The EU terms state that Stripe is not a crypto exchange, never holds or possesses the crypto being purchased, even beneficially, and creates no payment accounts
+      for the customer.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-012
+    statement: >-
+      The EU terms require a Link account (an account with Stripe only, not with the exchange provider), for individuals resident in the European Union aged 18 or over,
+      personal use only; Stripe asks for full legal name, date of birth, phone number, address and other identifying information.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-013
+    statement: >-
+      The EU terms list as payment methods a debit card or a credit card in the customer's name linked to the Link account; if funds cannot be collected Stripe may
+      stop the purchase, debit another linked method or take other collection action.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-014
+    statement: >-
+      The EU terms require the customer's own non-custodial wallet (custodial wallets are not supported) and a warranty with each order that the funds are the customer's,
+      that the customer is the sole owner of the wallet and that the purchase is for personal use.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-015
+    statement: >-
+      The EU terms state that before ordering the customer sees the crypto amount for the money spent, priced from the exchange provider's market price, and a proportional
+      fee shown as the spread; a nominally higher card authorisation may be held for small price changes, and the price is valid only for a limited time, after which
+      updated pricing is shown.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-016
+    statement: >-
+      The EU terms state that delivery times vary and that if the exchange provider cannot deliver the crypto within 48 hours of the order, Stripe refunds the full
+      amount to the payment method.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-017
+    statement: >-
+      The EU terms state that a confirmed purchase order cannot be reversed or cancelled, and that Stripe or the exchange provider may cancel orders placed during downtime,
+      in breach of the terms, unlawful, suspected fraudulent or likely to cause loss to Stripe, and may remove the ability to place further orders.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-018
+    statement: >-
+      The EU terms allow termination with two months' notice and immediate suspension for listed reasons, including AML concerns, unverifiable identity, compromised
+      payment methods, legal orders and unanswered information requests.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-019
+    statement: >-
+      The EU terms (Fees) state that Stripe makes money from the onramp, that the exchange rate and fees (including service fees) are disclosed at the time of use,
+      that card issuers may add their own fees, and that fees are explained in a support article (support.link.com, JavaScript page, not read).
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-020
+    statement: >-
+      The EU terms state that Stripe or the exchange provider may limit individual or aggregate transaction values per period and change the limits at their discretion;
+      no amounts are given.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-021
+    statement: >-
+      The EU terms are governed by Irish law with mandatory consumer protections of the country of residence; complaints go to support.link.com, and unresolved complaints
+      about STEL's remittance services may go to the Irish Financial Services and Pensions Ombudsman.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-022
+    statement: >-
+      The EU terms authorise Stripe and the exchange provider to share personal data with each other and with regulators and tax authorities, and to monitor use of
+      the onramp; communications are in English by e-mail, Link account and SMS.
+    sources:
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-023
+    statement: >-
+      The US onramp terms (capture of 8 Jul 2026) are an agreement with Stripe Payments Company, which provides funds transfer services for purchases from its cryptocurrency
+      exchange provider; only users located in the United States or territories may use them, not in Hawaii, and further states may be restricted.
+    sources:
+      - src-link-crypto-onramp-terms-us-wb20260708
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20260708004834/https://link.com/terms/crypto-onramp
+  - id: ev-024
+    statement: >-
+      The US terms list a debit card in the customer's name linked to the account as a funding source, and state that the price shown includes a fee Stripe charges
+      between the exchange provider's market price and the displayed price (the spread).
+    sources:
+      - src-link-crypto-onramp-terms-us-wb20260708
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20260708004834/https://link.com/terms/crypto-onramp
+  - id: ev-025
+    statement: >-
+      The US terms contain an arbitration agreement: individual AAA arbitration under the Federal Arbitration Act after an informal meet-and-confer, with class action
+      and jury trial waivers.
+    sources:
+      - src-link-crypto-onramp-terms-us-wb20260708
+    retrieved_on: '2026-11-05'
+    url: https://web.archive.org/web/20260708004834/https://link.com/terms/crypto-onramp
+  - id: ev-026
+    statement: >-
+      The Stripe privacy policy (last updated 16 Jan 2026) states that Stripe acts as controller or processor depending on the activity, that Link can be used with
+      partner businesses such as crypto wallet services with which Stripe collects and shares additional data, and that a business user receives data from Stripe once
+      a purchase process starts, even if not completed.
+    sources:
+      - src-link-privacy-de
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/privacy
+  - id: ev-027
+    statement: >-
+      The privacy policy describes an identity verification service comparing an identity document with a selfie, with separate consent for using biometric data to
+      improve the technology, and the use of service providers for identity verification, fraud detection and cloud infrastructure.
+    sources:
+      - src-link-privacy-de
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/privacy
+  - id: ev-028
+    statement: >-
+      The privacy policy states that Stripe may use personal data including transaction data to offer or promote other end-user services, including co-marketing with
+      business users, subject to consent where the law requires.
+    sources:
+      - src-link-privacy-de
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/privacy
+  - id: ev-029
+    statement: >-
+      The privacy policy states that personal data may be transferred to other countries including the United States and India, using adequacy decisions, EU Standard
+      Contractual Clauses and the UK Addendum, with EEA, UK and Swiss details in the Privacy Centre.
+    sources:
+      - src-link-privacy-de
+    retrieved_on: '2026-11-05'
+    url: https://link.com/en-de/privacy
+  - id: ev-030
+    statement: The ESMA interim MiCA register (live 5 Nov 2026) has no entry for Stripe Payments Europe Limited or Stripe Technology Europe Limited.
+    sources:
+      - src-esma-interim-mica-casps-csv
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-031
+    statement: The ESMA non-compliant entities list (NCASP.csv, live 5 Nov 2026, 189 rows) has no entry for Stripe, Coinbase, Revolut, Robinhood or PayPal.
+    sources:
+      - src-esma-interim-mica-ncasp-csv
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/NCASP.csv
+  - id: ev-032
+    statement: >-
+      The EBA payment and e-money register (golden copy of 4 Nov 2026, census extract) lists Stripe Technology Europe, Limited as e-money institution (CBI C187865,
+      authorised 22 Mar 2019, 30 host-state service entries).
+    sources:
+      - src-eba-payment-institutions-register
+    retrieved_on: '2026-11-05'
+    url: https://euclid.eba.europa.eu/register/pir/search
+  - id: ev-033
+    statement: The DefiLlama hacks list (read 5 Nov 2026) has no entry for Stripe or Link.
+    sources:
+      - src-defillama-hacks-api
+    retrieved_on: '2026-11-05'
+    url: https://api.llama.fi/hacks
+  - id: ev-034
+    statement: >-
+      Dated web search of 7 Nov 2026 for fines, penalties, enforcement actions and settlements against Stripe Technology Europe Limited and Stripe, Inc.: none (licence and sanctions-policy news only).
+    sources:
+      - src-lead-websearch-2026-11-07
+    retrieved_on: '2026-11-07'
+  - id: ev-035
+    statement: >-
+      Central Bank of Ireland list of unauthorised firms with warning notices (read in the browser on 7 Nov 2026: 1,178 notices, newest 22 Oct 2026) has no entry naming Stripe; the only Coinbase entry is a clone.
+    sources:
+      - src-cbi-unauthorised-firms-list
+    retrieved_on: '2026-11-07'
+    url: https://www.centralbank.ie/regulation/how-we-regulate/authorisation/unauthorised-firms/search-unauthorised-firms
+  - id: ev-036
+    statement:
+      'Link support article (read 9 Nov 2026): for EU customers Stripe Technology Europe Limited provides money remittance, Stripe Payments Europe provides
+      technology services and Bitstamp provides the exchange and transfer of the crypto.'
+    sources:
+      - src-link-support-eu-services
+    retrieved_on: '2026-11-09'
+    url: https://support.link.com/questions/what-services-do-i-receive-when-i-buy-crypto-with-link-in-the-eu
+  - id: ev-037
+    statement:
+      "Bitstamp Europe S.A. Terms of Use (version 15 Oct 2026): Luxembourg law subject to the mandatory law of the customer's residence, exclusive jurisdiction
+      of the Luxembourg courts; the access channels are the Bitstamp site and the Robinhood platform, so these account terms are not shown to be the Exchange Provider
+      Terms of the Link checkout."
+    sources:
+      - src-bitstamp-europe-terms-of-use
+    retrieved_on: '2026-11-09'
+    url: https://www.bitstamp.net/legal/terms-of-use/sa/
+  - id: ev-038
+    statement:
+      'The Block (20 Sep 2020): Stripe agreed with the Massachusetts Attorney General (assurance of discontinuance, 18 Sep 2020) to pay USD 120,000, stated
+      not to be a penalty, over allegations that it processed payments for the fraudulent PlexCoin ICO, and to adopt security and risk-monitoring measures.'
+    sources:
+      - src-theblock-stripe-massachusetts-2020-09
+    retrieved_on: '2026-11-09'
+    url: https://www.theblock.co/linked/78278/
+  - id: ev-039
+    statement:
+      'Checkout walk-through by the client (crypto.link.com, Germany, Link account, 9 Nov 2026, stopped before payment): after a CRS and CARF tax self-certification,
+      the confirmation screen shows no Exchange Provider Terms and names no seller (no Bitstamp); its only links are the Link and Stripe privacy policies and the Link
+      crypto help topic. The EU onramp terms say separate Exchange Provider Terms will be provided before purchase.'
+    sources:
+      - src-wtc-regulatory-gap-reads-2026-11-09
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-09'
+    url: https://crypto.link.com/
+  - id: ev-040
+    statement:
+      Link support, asked by the client on 9 Nov 2026 for a copy of the Exchange Provider Terms for EU purchases and the provider's legal entity, governing
+      law, courts and complaint route, only pointed to link.com/en-de/terms. That index lists no Exchange Provider Terms and does not mention Bitstamp; the EU onramp
+      terms (1 Apr 2024) leave the Exchange Provider unnamed; the contracting-entity page names no onramp entity.
+    sources:
+      - src-wtc-regulatory-gap-reads-2026-11-09
+      - src-link-crypto-onramp-terms-eu
+    retrieved_on: '2026-11-09'
+    url: https://link.com/en-de/terms
+  - id: ev-041
+    statement:
+      "Dated web searches (9 Nov 2026) for Stripe, Link and Bitstamp with breach, hack, leak and outage: a 2026 forum dataset of merchant and customer records
+      is attributed by researchers to merchants' leaked API keys, not to Stripe's infrastructure, and names no Link or onramp account data; Bitstamp's only theft
+      (January 2015) is older than 60 months. No customer-data incident or asset loss of the service within 36 months found."
+    sources:
+      - src-wtc-unranked-gap-reads-2026-11-09
+      - src-cybernews-stripe-alleged-dataset-2026
+    retrieved_on: '2026-11-09'
+    url: https://cybernews.com/security/stripe-data-breach-cybercrime-forum/
