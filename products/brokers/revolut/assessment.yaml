@@ -1,0 +1,622 @@
+product_id: brokers/revolut
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 49
+    confidence: low
+    rationale:
+      'Rated offer: Revolut investment account (Revolut Securities Europe UAB, Vilnius, passported to DE) on the
+      Standard plan, consumer resident in DE with the required main Revolut account; rated route: an ETP order transmitted
+      as agent to Upvest Securities GmbH, which chooses the venue (no client choice), at the Standard commission 0.25 % (min
+      EUR 1) beyond the free monthly order, which is set aside (rule 19).'
+    evidence:
+      - ev-003
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-026
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-070
+      - ev-071
+    sub_scores:
+      custody-chain: 75
+      cash-protection: 25
+      investor-compensation: 50
+      securities-lending: 50
+      incidents: 25
+      account-protection: 50
+    reasons:
+      custody-chain:
+        reason:
+          The customer is beneficial owner; instruments are held under Lithuanian law in a segregated omnibus account
+          'Revolut Securities Europe UAB clients' at a third-party custodian (Upvest Securities GmbH, BaFin custody licence,
+          for EEA ETPs), excluded from the custodian's insolvency estate; RSEUAB is authorised for safekeeping.
+        not_higher:
+          No CSD is named and the omnibus may sit outside Lithuania with custodians the terms do not name for every
+          holding.
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-008
+          - ev-009
+          - ev-003
+          - ev-010
+          - ev-011
+      cash-protection:
+        reason:
+          Investment-account cash is client money safeguarded with a central bank, a bank or, by the consent in the
+          terms, a qualifying MMF whose units fall outside client-money safeguarding; the terms state it is not a deposit.
+          Statutory segregation without deposit cover; the less covered MMF part decides.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-014
+      investor-compensation:
+        reason:
+          Lithuanian Liabilities to Investors Insurance Scheme, RSEUAB on the scheme's member list, at most EUR 22,000
+          per investor (below EUR 50,000).
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-017
+      securities-lending:
+        reason:
+          The RSEUAB terms (v4.2.0) and the German help centre contain no lending, pledge or rehypothecation clause
+          after a recorded full-text search; no statement excludes lending.
+        evidence:
+          - ev-018
+      incidents:
+        reason:
+          'In September 2026 Revolut disclosed ID document copies, KYC selfies, statements with IBANs and transaction
+          histories of customers to an attacker posing as a government agency: a customer-data incident exposing identity
+          documents within 36 months (a group incident on the same platform). Also the September 2022 breach (50,150 customers)
+          and the 20 Oct 2026 global outage incl. stock trading (press: about 10 hours, under 24 h). Not 0: no asset loss
+          or suspension over 30 days shown.'
+        evidence:
+          - ev-068
+          - ev-064
+          - ev-065
+          - ev-020
+          - ev-069
+          - ev-070
+          - ev-066
+          - ev-019
+          - ev-067
+      account-protection:
+        reason:
+          Investment withdrawals go only to the client's own main Revolut account, and a non-SMS factor (in-app confirmation,
+          optional biometric Wealth Protection) is available.
+        not_higher:
+          The non-SMS factor is not shown to be required by default for login from a new device (an SMS code 'may
+          be sent' on unusual sign-ins) and Wealth Protection is off by default.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-026
+          - ev-071
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      cash-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      investor-compensation:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      securities-lending:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      incidents:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-07'
+      account-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  control:
+    score: 38
+    confidence: low
+    rationale:
+      'Rated offer: Revolut investment account (Revolut Securities Europe UAB, Vilnius, passported to DE) on the
+      Standard plan, consumer resident in DE with the required main Revolut account; rated route: an ETP order transmitted
+      as agent to Upvest Securities GmbH, which chooses the venue (no client choice), at the Standard commission 0.25 % (min
+      EUR 1) beyond the free monthly order, which is set aside (rule 19).'
+    evidence:
+      - ev-014
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+    sub_scores:
+      transfer-out: 25
+      cash-transfers: null
+      freeze-policy: 50
+    reasons:
+      transfer-out:
+        reason:
+          'Outgoing transfers to supported platforms cost USD 35 per position: USD 105 for the reference transfer (about
+          EUR 93.5 at 1.1224), more than EUR 50. Typically 10 business days; fractions and cash cannot be transferred.'
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-025
+      cash-transfers:
+        reason:
+          "Not rated: the brokerage account pays in and out only via the client's main Revolut account at Revolut Bank
+          UAB; the rails and settlement times of that account (SEPA, SEPA Instant) are not in the record (rule 6)."
+        evidence:
+          - ev-014
+          - ev-026
+      freeze-policy:
+        reason:
+          Suspension tied to listed reasons (reasonable belief of a breach event, system failure), sell-only limits
+          keep holdings sellable, Bank of Lithuania named as out-of-court route; inactive accounts are closed only with no
+          instruments and zero cash. But Revolut may terminate with 30 days' notice (less than two months).
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-029
+          - ev-030
+          - ev-031
+          - ev-032
+          - ev-033
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: 77
+    confidence: medium
+    rationale:
+      'Rated offer: Revolut investment account (Revolut Securities Europe UAB, Vilnius, passported to DE) on the
+      Standard plan, consumer resident in DE with the required main Revolut account; rated route: an ETP order transmitted
+      as agent to Upvest Securities GmbH, which chooses the venue (no client choice), at the Standard commission 0.25 % (min
+      EUR 1) beyond the free monthly order, which is set aside (rule 19).'
+    evidence:
+      - ev-009
+      - ev-014
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-047
+    sub_scores:
+      order-fees: 75
+      spread: null
+      account-fees: 100
+      fx-fees: 25
+      savings-plan-fees: 100
+    reasons:
+      order-fees:
+        reason:
+          'Standard plan beyond the free allowance: the greater of 0.25 % and EUR 1: EUR 2.50 on EUR 1,000 and EUR 25.00
+          on EUR 10,000, mean 0.25 % (at most 0.25 %). The one free monthly order and the selected-ETP plan exemption are
+          set aside (rule 19). No venue fee listed.'
+        evidence:
+          - ev-034
+          - ev-035
+          - ev-037
+          - ev-039
+          - ev-009
+      spread:
+        reason: 'Not rated (needs_test): no published spread; app prices are indicative; no pre-login quotes.'
+        evidence:
+          - ev-042
+          - ev-043
+          - ev-047
+      account-fees:
+        reason:
+          'Standard plan EUR 0 subscription, no custody, inactivity or closure fee, withdrawals to the main account
+          free: EUR 0. Paid plans are optional tariffs, named not counted.'
+        evidence:
+          - ev-034
+          - ev-035
+      fx-fees:
+        reason:
+          Standard plan exchanges carry 0.5 % above EUR 1,000 a month on weekdays and 1 % at weekends; a published range
+          or maximum counts at the maximum (1 %). EUR instruments need no conversion, but foreign instruments are offered,
+          so not na. See hesitations.
+        evidence:
+          - ev-041
+          - ev-014
+          - ev-035
+      savings-plan-fees:
+        reason:
+          Investment-plan buys of selected ETPs are commission-free beyond the allowance, stated as current without
+          an end date or issuer tie (the ex-ante illustration of EUR 100 monthly buys shows no commission). Crypto-ETN eligibility
+          is not stated, so the ETF row applies.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-036
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      fx-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      savings-plan-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 93
+    confidence: low
+    rationale:
+      'Rated offer: Revolut investment account (Revolut Securities Europe UAB, Vilnius, passported to DE) on the
+      Standard plan, consumer resident in DE with the required main Revolut account; rated route: an ETP order transmitted
+      as agent to Upvest Securities GmbH, which chooses the venue (no client choice), at the Standard commission 0.25 % (min
+      EUR 1) beyond the free monthly order, which is set aside (rule 19).'
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-004
+      - ev-009
+      - ev-010
+      - ev-030
+      - ev-056
+      - ev-058
+      - ev-059
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      licence: 100
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          RSEUAB is a Lithuanian investment firm authorised and supervised by the Bank of Lithuania for reception, execution
+          and safekeeping (ESMA register), passported into DE; home-state prudential supervision counts (Q12a). The lb.lt
+          licence page was behind a bot check; the ESMA register confirms.
+        evidence:
+          - ev-001
+          - ev-003
+          - ev-009
+          - ev-004
+          - ev-010
+          - ev-058
+      warnings:
+        reason:
+          "Not rated: the Bank of Lithuania fined sister company Revolut Bank UAB EUR 3.5 million for AML failings (Apr
+          2025), which caps the score at 50; but the Bank of Lithuania's own sanction pages for the contracting entity were
+          behind a bot check and not read, so a lower fault (25 or 0) depends on an unread page (rule 9). Clone entries do
+          not count."
+        evidence:
+          - ev-056
+          - ev-059
+          - ev-061
+          - ev-062
+          - ev-063
+      jurisdiction:
+        reason:
+          RSEUAB in Vilnius, Lithuanian law, consumers may sue in the courts of their country of residence, Bank of
+          Lithuania out-of-court route named.
+        not_higher: Preservation of mandatory home consumer law is not stated and the route is not shown to bind the broker.
+        evidence:
+          - ev-001
+          - ev-030
+          - ev-003
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-06'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 48
+    confidence: low
+    rationale:
+      'Rated offer: Revolut investment account (Revolut Securities Europe UAB, Vilnius, passported to DE) on the
+      Standard plan, consumer resident in DE with the required main Revolut account; rated route: an ETP order transmitted
+      as agent to Upvest Securities GmbH, which chooses the venue (no client choice), at the Standard commission 0.25 % (min
+      EUR 1) beyond the free monthly order, which is set aside (rule 19).'
+    evidence:
+      - ev-003
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-057
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          The onboarding help lists US-person status, national identifier, occupation, financial-institution affiliation
+          and TIN, identification through the main Revolut account, and the appropriateness test for complex ETPs. The privacy
+          notice names employment and salary details for wealth and trading products without the onboarding list requiring
+          them, read as triggers.
+        not_higher: No retention or no-marketing statement.
+        evidence:
+          - ev-052
+          - ev-051
+          - ev-053
+          - ev-057
+      data-use:
+        reason:
+          Hashed personal data are shared with social-media and advertising partners for ad measurement and look-alike
+          targeting, with an opt-out in the app's privacy settings. Revolut states it never sells data, so not 0.
+        evidence:
+          - ev-048
+          - ev-050
+      data-jurisdiction:
+        reason:
+          Controller RSEUAB (Revolut Bank UAB primary EEA controller), both in Lithuania; transfers outside the EEA
+          under contractual safeguards, countries and storage region not stated.
+        evidence:
+          - ev-048
+          - ev-049
+          - ev-051
+          - ev-003
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  usability:
+    score: 42
+    confidence: low
+    rationale:
+      'Rated offer: Revolut investment account (Revolut Securities Europe UAB, Vilnius, passported to DE) on the
+      Standard plan, consumer resident in DE with the required main Revolut account; rated route: an ETP order transmitted
+      as agent to Upvest Securities GmbH, which chooses the venue (no client choice), at the Standard commission 0.25 % (min
+      EUR 1) beyond the free monthly order, which is set aside (rule 19).'
+    evidence:
+      - ev-001
+      - ev-031
+      - ev-035
+      - ev-040
+      - ev-042
+      - ev-044
+      - ev-045
+      - ev-048
+      - ev-052
+      - ev-053
+      - ev-057
+      - ev-066
+    sub_scores:
+      onboarding: null
+      order-ticket: 50
+      support-quality: 25
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "Not rated: no test and no stated time to an open account ('pending over 2 business days can be raised in
+          chat' is a support threshold, not a stated time). An existing Revolut account is required."
+        evidence:
+          - ev-052
+          - ev-053
+      order-ticket:
+        reason:
+          Revolut's help pages state that fees and regulatory charges are shown in a fee breakdown before submitting,
+          with limit and stop orders available. Help pages only.
+        not_higher: The venue is not shown (Upvest chooses it).
+        evidence:
+          - ev-045
+          - ev-040
+      support-quality:
+        reason:
+          Support is the 24/7 in-app chat and e-mail; the record does not show that the chat reaches a person (L10),
+          no phone line, and the German help centre was read in English.
+        evidence:
+          - ev-057
+          - ev-031
+      transparency:
+        reason: Dated terms (12 Oct 2026), execution policy and ex-ante disclosures public.
+        not_higher: The statuspage is inactive and status.revolut.com does not resolve.
+        evidence:
+          - ev-001
+          - ev-042
+          - ev-035
+          - ev-066
+          - ev-048
+          - ev-044
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-ticket:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  execution:
+    score: 60
+    confidence: low
+    rationale:
+      'Rated offer: Revolut investment account (Revolut Securities Europe UAB, Vilnius, passported to DE) on the
+      Standard plan, consumer resident in DE with the required main Revolut account; rated route: an ETP order transmitted
+      as agent to Upvest Securities GmbH, which chooses the venue (no client choice), at the Standard commission 0.25 % (min
+      EUR 1) beyond the free monthly order, which is set aside (rule 19).'
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-039
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+    sub_scores:
+      venues-routing: 50
+      depth: null
+      order-types-hours: 75
+    reasons:
+      venues-routing:
+        reason:
+          RSEUAB transmits ETP orders as agent to Upvest, which chooses the venue and may execute OTC, under a published
+          policy that names no trading venue for EEA ETPs; fractions against Revolut's or the broker's own account. No venue
+          choice.
+        evidence:
+          - ev-042
+          - ev-043
+          - ev-009
+          - ev-039
+          - ev-044
+          - ev-010
+      depth:
+        reason: 'Not rated: venue unknown, no rule-23 source.'
+        evidence:
+          - ev-043
+      order-types-hours:
+        reason: Market, limit and stop orders, and European securities trade 9:00-22:00 CET in winter.
+        not_higher: No further conditional type and no client-chosen validity date documented.
+        evidence:
+          - ev-045
+          - ev-046
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  crypto-access:
+    score: 13
+    confidence: low
+    rationale:
+      'Rated offer: Revolut investment account (Revolut Securities Europe UAB, Vilnius, passported to DE) on the
+      Standard plan, consumer resident in DE with the required main Revolut account; rated route: an ETP order transmitted
+      as agent to Upvest Securities GmbH, which chooses the venue (no client choice), at the Standard commission 0.25 % (min
+      EUR 1) beyond the free monthly order, which is set aside (rule 19).'
+    evidence:
+      - ev-005
+      - ev-036
+      - ev-037
+      - ev-053
+      - ev-055
+    sub_scores:
+      underlying-coverage: 25
+      savings-plans: null
+      instrument-information: 0
+    reasons:
+      underlying-coverage:
+        reason:
+          '25 floor (rule 22): access to crypto ETNs is stated, but the instrument list is only in the app, so the number
+          of underlyings is not established. Access gate: appropriateness test (rule 24). Direct crypto (exchanges/revolut)
+          earns nothing here.'
+        evidence:
+          - ev-053
+          - ev-055
+          - ev-005
+      savings-plans:
+        reason:
+          "Not rated: investment plans cover 'selected ETPs' and recurring buys cover ETNs/ETCs, but no source names
+          crypto ETNs as eligible (rule 6)."
+        evidence:
+          - ev-037
+          - ev-036
+      instrument-information:
+        reason:
+          Recorded search of the German help centre and revolut.com legal and product pages; no public page identifies
+          any crypto ETP offered; instruments are browsable only in the app (counts as not public).
+        evidence:
+          - ev-055
+          - ev-053
+    basis:
+      underlying-coverage:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      savings-plans:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      instrument-information:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'

@@ -1,0 +1,57 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: brokers/freetrade
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-12-02'
+events:
+  - id: evt-2021-suspension
+    kind: suspension
+    start: '2021-01-29'
+    subject: platform
+    summary:
+      Freetrade switched off buy orders for all US stocks (sells still possible) after its FX provider and that provider's
+      bank capped trade volumes during the meme-stock surge. Duration not stated.
+    evidence:
+      - ev-071
+  - id: evt-2021-enforcement
+    kind: enforcement
+    start: '2021-12-14'
+    action: order
+    authority:
+      name: FCA
+      country: GB
+    subject: platform
+    summary:
+      FCA First Supervisory Notice with directions under s137S FSMA requiring Freetrade to withdraw non-compliant social-media
+      financial promotions; the FCA confirmed the directions in a Second Supervisory Notice of 8 Feb 2022 (COBS 4.2.1R, 4.5.2R(2)
+      breaches).
+    evidence:
+      - ev-066
+      - ev-067
+      - ev-050
+      - ev-051
+  - id: evt-2026-data
+    kind: data
+    start: '2026-09-04'
+    end: '2026-09-05'
+    subject: partner
+    summary:
+      Security incident at DriveWealth, the US broker holding Freetrade's US investments (unauthorised access to some
+      systems on 4-5 Sep 2026; no unauthorised trading or withdrawals); Freetrade says its clients are unaffected, but historic
+      data of former Stake UK customers may be.
+    evidence:
+      - ev-011
+      - ev-012

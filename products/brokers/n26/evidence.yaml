@@ -1,0 +1,415 @@
+# Research draft (WhatTheChain broker research, Phase B T2, 2026-11-07, batch t2-b2). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: brokers/n26
+items:
+  - id: ev-001
+    statement: >-
+      Impressum (read 2026-11-08): the website is a joint offer of N26 SE (HRB 271693 B, service provider) and N26 Bank SE,
+      Voltairestraße 8, 10179 Berlin, Amtsgericht Charlottenburg HRB 271697 B; competent supervisor BaFin; out-of-court dispute
+      resolution at the Schlichtungsstelle der Deutschen Bundesbank (payment and banking services) or the BaFin Schlichtungsstelle
+      (investment services).
+    sources:
+      - src-n26-impressum
+    retrieved_on: '2026-11-08'
+    url: https://n26.com/de-de/impressum
+  - id: ev-002
+    statement: >-
+      BaFin company database (data version 07.11.2026): N26 Bank SE, Voltairestraße 8, Berlin, BaFin-ID 10145827, type CRR credit
+      institution, SSM institution and crypto-asset service provider; activities include investment broking and contract broking
+      (§ 1 Abs. 1a KWG, since 18/07/2016), deposit and lending business (since 18/07/2016) and reception and transmission of
+      crypto-asset orders under MiCAR (since 14/05/2025).
+    sources:
+      - src-bafin-company-db-n26-bank
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://portal.mvp.bafin.de/database/InstInfo/institutDetails.do?cmd=loadInstitutAction&institutId=145827&locale=en_GB
+  - id: ev-003
+    statement: >-
+      BaFin company database (data version 07.11.2026): Upvest Securities GmbH, Prenzlauer Allee 242-247, 10405 Berlin, BaFin-ID
+      10159957, type Wertpapierinstitut; authorisations since 14/03/2022 for contract broking, investment broking, own-account
+      trading, commission business and custody and administration of financial instruments (§ 2 Abs. 3 Nr. 1 WpIG), FX business
+      since 25/03/2024.
+    sources:
+      - src-bafin-company-db-upvest-securities
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://portal.mvp.bafin.de/database/InstInfo/institutDetails.do?cmd=loadInstitutAction&institutId=159957&locale=en_GB
+  - id: ev-004
+    statement: >-
+      Aktien und ETFs page (read 2026-11-08): over 5,000 shares, ETFs and selected ETCs from EUR 1; order reception and
+      transmission is provided by N26 Bank SE in partnership with Upvest Securities GmbH (HRB 232445 B, execution and
+      custody); holding shares and ETFs is free. Entity note (2026-11-09): this page gives Upvest Securities GmbH's
+      address as Schlesische Straße 33/34, 10997 Berlin, while the BaFin database (ev-003) and the Upvest
+      Kundenvereinbarung (Juni 2026) give Prenzlauer Allee 242-247, 10405 Berlin.
+    sources:
+      - src-n26-aktien-und-etfs
+      - src-bafin-company-db-upvest-securities
+      - src-n26-upvest-kundenvereinbarung-2026-06
+    retrieved_on: '2026-11-09'
+    url: https://n26.com/de-de/aktien-und-etfs
+  - id: ev-005
+    statement: >-
+      Aktien und ETFs page (read 2026-11-08): buying or selling shares, ETFs and ETCs costs EUR 0.90 per transaction; N26 Go
+      clients get 3 and N26 Metal clients 10 free trades per month; product costs such as ETF management fees and third-party
+      benefits may apply.
+    sources:
+      - src-n26-aktien-und-etfs
+    retrieved_on: '2026-11-08'
+    url: https://n26.com/de-de/aktien-und-etfs
+  - id: ev-006
+    statement: >-
+      Aktien und ETFs page (read 2026-11-08): fractions of shares and ETFs cannot be transferred out, so an unintended sale
+      may be needed; incoming transfers from selected brokers in DE, AT, ES, PT, IE, NL and BE are offered.
+    sources:
+      - src-n26-aktien-und-etfs
+    retrieved_on: '2026-11-08'
+    url: https://n26.com/de-de/aktien-und-etfs
+  - id: ev-007
+    statement: >-
+      Support article (read 2026-11-08): stocks, ETFs and ETCs are currently available, if requirements are met, in DE, AT,
+      FR, ES, BE, DK, EE, FI, GR, IE, LV, LT, NO, PL, PT, SK, SI and NL ("not all services in every country"); only in the N26
+      app, not the WebApp; enrolment completes when the client accepts the N26 and Upvest terms.
+    sources:
+      - src-n26-support-aktien-etfs
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://support.n26.com/de-de/app-und-produkte/savings-und-invest/wie-aktien-und-etfs-funktionieren-n26
+  - id: ev-008
+    statement: >-
+      Support article (read 2026-11-08): ETCs are described as products to invest in commodities such as gold, silver or platinum,
+      classified as complex instruments; no crypto ETP is mentioned; clients can suggest shares, ETFs or cryptocurrencies they
+      would like to see added.
+    sources:
+      - src-n26-support-aktien-etfs
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://support.n26.com/de-de/app-und-produkte/savings-und-invest/wie-aktien-und-etfs-funktionieren-n26
+  - id: ev-009
+    statement: >-
+      Support article (read 2026-11-08): exchange hours are Monday to Friday 08:00-21:00 CET; orders outside hours execute when
+      the market reopens; an ex-ante cost report and order confirmation with ISIN are available per order in the app, in English
+      and the account language; savings plans have no trading fees.
+    sources:
+      - src-n26-support-aktien-etfs
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://support.n26.com/de-de/app-und-produkte/savings-und-invest/wie-aktien-und-etfs-funktionieren-n26
+  - id: ev-010
+    statement: >-
+      Support article (read 2026-11-08): outgoing transfers are started by sending the receiving broker's transfer form to N26;
+      incoming transfers are accepted only for ISINs N26 supports.
+    sources:
+      - src-n26-support-aktien-etfs
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://support.n26.com/de-de/app-und-produkte/savings-und-invest/wie-aktien-und-etfs-funktionieren-n26
+  - id: ev-011
+    statement: >-
+      Nutzerdokumente N26 Brokerservice (Version 2.5, 20.10.2026), A. 2.3: N26 forwards orders to Upvest, which executes them
+      under its best-execution policy at suitable venues (e.g. Tradegate Exchange or Quotrix); the service is execution-only
+      without investment advice.
+    sources:
+      - src-n26-brokerservice-nutzerdokumente-2026-10
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/01-user-documents-de.pdf
+  - id: ev-012
+    statement: >-
+      Nutzerdokumente (20.10.2026), B. Teil 2, 4.4: N26 classifies the ETCs accessible via Upvest as complex instruments and
+      runs an appropriateness test on knowledge and experience in the user interface; users with insufficient knowledge or incomplete
+      answers may be excluded from ETC trading.
+    sources:
+      - src-n26-brokerservice-nutzerdokumente-2026-10
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/01-user-documents-de.pdf
+  - id: ev-013
+    statement: >-
+      Nutzerdokumente (20.10.2026), B. Teil 2, 13.1-13.2: amounts on the N26 current account, also used to settle securities
+      trades, are protected up to EUR 100,000 by the Entschädigungseinrichtung deutscher Banken; Upvest, not N26, is a member
+      of the EdW; securities remain client property and are held as a global certificate at Clearstream Banking AG.
+    sources:
+      - src-n26-brokerservice-nutzerdokumente-2026-10
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/01-user-documents-de.pdf
+  - id: ev-014
+    statement: >-
+      Nutzerdokumente (20.10.2026), A. 12.2: N26 may receive third-party benefits, including commissions for introducing users
+      to investment firms or forwarding orders, distribution commissions from issuers and purpose-bound payments.
+    sources:
+      - src-n26-brokerservice-nutzerdokumente-2026-10
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/01-user-documents-de.pdf
+  - id: ev-015
+    statement: >-
+      Nutzerdokumente (20.10.2026), price list: N26 Brokerservice fee EUR 0.90 per order transmitted; the fees shown in the
+      user interface prevail; Portfolio Fonds ("Sofort Fonds") 0.55 % p.a. (Standard, Smart) or 0.39 % p.a. (Go) of the portfolio
+      value.
+    sources:
+      - src-n26-brokerservice-nutzerdokumente-2026-10
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/01-user-documents-de.pdf
+  - id: ev-016
+    statement: >-
+      Nutzerdokumente (20.10.2026), B. Teil 2, 5.8-5.10: market orders, limit orders (valid to the stated day, default end of
+      the month) and stop-loss orders depending on availability in the interface; fractional orders may be executed by Upvest
+      as commission or fixed-price business at prices based on the connected venue's bid/ask.
+    sources:
+      - src-n26-brokerservice-nutzerdokumente-2026-10
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/01-user-documents-de.pdf
+  - id: ev-017
+    statement: >-
+      Nutzerdokumente (20.10.2026), B. Teil 1, 11.3-11.5 and 16: N26 may suspend or block the broker service, among other reasons
+      for legal or sanctions requirements, concealed identity or origin of funds, use by another person, automated (bot) use,
+      unremedied breaches within 10 working days, insolvency or incapacity; Upvest may block the securities account; N26 may
+      terminate with at least two months' notice; the user may terminate at any time to month-end.
+    sources:
+      - src-n26-brokerservice-nutzerdokumente-2026-10
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/01-user-documents-de.pdf
+  - id: ev-018
+    statement: >-
+      Nutzerdokumente (20.10.2026), A. 4.2-4.3: orders only via the N26 app, in German or English; e-mail communication in German
+      and English Monday to Friday 09:00-18:00.
+    sources:
+      - src-n26-brokerservice-nutzerdokumente-2026-10
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/01-user-documents-de.pdf
+  - id: ev-019
+    statement: >-
+      Upvest Kundenvereinbarung (Juni 2026), A: Upvest keeps securities via a central securities depository directly or indirectly
+      ("Drittverwahrer") in a collective account with other Upvest clients, with a risk of commingling; Upvest belongs to the
+      EdW, which pays 90 % of claims from securities business, at most EUR 20,000 per investor; client-owned instruments are
+      already protected by the right of segregation.
+    sources:
+      - src-n26-upvest-kundenvereinbarung-2026-06
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/02-user-documents-de.pdf
+  - id: ev-020
+    statement: >-
+      Upvest Kundenvereinbarung (Juni 2026): German securities are held at Clearstream Banking AG; Upvest has no own Clearstream
+      account and books them with a third-party custodian holding one, currently BNP Paribas S.A., Niederlassung Deutschland,
+      Frankfurt; client securities are kept separate from own holdings, securing a segregation right in insolvency.
+    sources:
+      - src-n26-upvest-kundenvereinbarung-2026-06
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/02-user-documents-de.pdf
+  - id: ev-021
+    statement: >-
+      Upvest Kundenvereinbarung (Juni 2026), Zuwendungen: Upvest may receive payments from venue operators and counterparties
+      and from product providers and keeps them; for a one-off EUR 10,000 investment it expects benefits of up to EUR 4.50 (0.045
+      %); payments from venues are received at most until 30.06.2026.
+    sources:
+      - src-n26-upvest-kundenvereinbarung-2026-06
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/02-user-documents-de.pdf
+  - id: ev-022
+    statement: >-
+      Upvest Kundenvereinbarung (Juni 2026), E: Upvest offers a limited selection of securities, venues and routes; it sets
+      a venue order per instrument class; current venues for shares and ETPs: Tradegate Exchange and Quotrix (electronic segment
+      of the Düsseldorf exchange); execution outside a trading venue is possible with prior notice and the client's consent.
+    sources:
+      - src-n26-upvest-kundenvereinbarung-2026-06
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/02-user-documents-de.pdf
+  - id: ev-023
+    statement: >-
+      Upvest Preis- und Leistungsverzeichnis (Juni 2026): order commission and custody fee covered by the N26 service fee; securities
+      transfer out free (plus possible third-party charges); clearing account and transfers to the current account free; quarterly
+      statements and annual tax certificate free; voting online EUR 10, AGM admission cards EUR 80.
+    sources:
+      - src-n26-upvest-kundenvereinbarung-2026-06
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/02-user-documents-de.pdf
+  - id: ev-024
+    statement: >-
+      Upvest Kundenvereinbarung (Juni 2026), part A (pre-contractual information) 17 and 18, and part B (AGB) 19: no
+      minimum term; the client may terminate to month-end; Upvest may terminate with two months' notice or for good cause;
+      if N26 terminates, Upvest usually terminates too; German law applies; for consumers mandatory law of their residence
+      is preserved.
+    sources:
+      - src-n26-upvest-kundenvereinbarung-2026-06
+    retrieved_on: '2026-11-09'
+    url: https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/02-user-documents-de.pdf
+  - id: ev-025
+    statement: >-
+      Informationsbogen für den Einleger (Version 1.3, 25.05.2022): deposits with N26 Bank SE are protected by the Entschädigungseinrichtung
+      deutscher Banken GmbH up to EUR 100,000 per depositor per institution, repayment within 7 working days, in euro.
+    sources:
+      - src-n26-informationsbogen-einleger-2022-05
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/01+Account/de/02account-deposit-protection-de.pdf
+  - id: ev-026
+    statement: >-
+      EdB member list (JSON, read live 2026-11-08): N26 Bank SE is listed (EdB id 1163) as an assigned bank, url n26.com.
+    sources:
+      - src-edb-api-members
+    retrieved_on: '2026-11-08'
+    url: https://edb-banken.de/api/members
+  - id: ev-027
+    statement: >-
+      EdW-Institutsliste (Stand 19.05.2026, read live 2026-11-08): Upvest Securities GmbH, Berlin, is listed as no. 662.
+    sources:
+      - src-edw-institutsliste
+    retrieved_on: '2026-11-08'
+    url: https://www.e-d-w.de/Dokumente/Institutslisten/Institutsliste.pdf
+  - id: ev-028
+    statement: >-
+      Legal documents page (read 2026-11-08): the N26 Brokerservice documents are the user documents, the Upvest client agreement
+      and the Upvest privacy notice.
+    sources:
+      - src-n26-legal-documents-brokerservice
+    retrieved_on: '2026-11-08'
+    url: https://n26.com/de-de/legal-documents/n26brokerservice
+  - id: ev-029
+    statement: >-
+      Sparplan page (read 2026-11-08): automated share or ETF savings plans from EUR 1 in more than 1,000 shares and ETFs, adjustable,
+      pausable or deletable at any time.
+    sources:
+      - src-n26-sparplan
+    retrieved_on: '2026-11-08'
+    url: https://n26.com/de-de/sparplan
+  - id: ev-030
+    statement: >-
+      Sicherheit page (read 2026-11-08): the account can be linked only to the client's own smartphone; a real-time push message
+      is sent for every account activity; biometric authentication and 3D Secure; N26 is hosted fully in the cloud.
+    sources:
+      - src-n26-sicherheit
+    retrieved_on: '2026-11-08'
+    url: https://n26.com/de-de/sicherheit
+  - id: ev-031
+    statement: >-
+      Support article on device pairing (read 2026-11-08): only one smartphone can be linked; pairing a new phone needs e-mail,
+      password, SMS codes, an e-mail confirmation link and the confirmation PIN (or a Keyless face scan); N26 may run extra
+      checks that lengthen the wait.
+    sources:
+      - src-n26-support-smartphone-verknuepfen
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://support.n26.com/de-de/sicherheit/kontosicherheit/wie-kann-ich-mein-smartphone-mit-meinem-konto-verknupfen-oder-trennen
+  - id: ev-032
+    statement: >-
+      Support articles on 2FA and SCA (read 2026-11-08): login from the WebApp or an unlinked device must be confirmed by push
+      on the linked device or by SMS code; on the linked phone 2FA is automatic.
+    sources:
+      - src-n26-support-zwei-faktor
+      - src-n26-support-sca
+    retrieved_on: '2026-11-08'
+    url: https://support.n26.com/de-de/sicherheit/open-banking-psd2/psd2-und-starke-kundenauthentifizierung
+  - id: ev-033
+    statement: >-
+      Support article on transfers (read 2026-11-08): outgoing SEPA Instant transfers are real-time, ordinary SEPA transfers
+      up to two working days; outgoing SWIFT transfers are not supported.
+    sources:
+      - src-n26-support-ueberweisungsdauer
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://support.n26.com/de-de/zahlungen-ueberweisungen-und-abhebungen/ueberweisungen/wie-lange-dauern-uberweisungen
+  - id: ev-034
+    statement: >-
+      Datenschutzerklärung (Version 13.8, 03.09.2026): controller N26 Bank SE, DPO dpo@n26.com; opening data include name, date
+      and place of birth, nationality, e-mail, address, phone, tax ID and tax residence, occupation, gender, ID document data
+      and economic data; location access at sign-up and device pairing for fraud prevention; data go to SCHUFA.
+    sources:
+      - src-n26-datenschutzerklaerung-2026-09
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/03+Privacy+Policy/de/01privacy-policy-de.pdf
+  - id: ev-035
+    statement: >-
+      Datenschutzerklärung (03.09.2026): direct marketing for N26 and partner offers on legitimate interest with customer segmentation
+      (possibly profiling); e-mail tracking with consent, revocable in the app.
+    sources:
+      - src-n26-datenschutzerklaerung-2026-09
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/03+Privacy+Policy/de/01privacy-policy-de.pdf
+  - id: ev-036
+    statement: >-
+      Datenschutzerklärung (03.09.2026), X: transfers outside the EEA rely on adequacy decisions (incl. the EU-US Data Privacy
+      Framework), binding corporate rules, standard contractual clauses or explicit consent; for the Upvest trading offer N26
+      processes data as Upvest's processor.
+    sources:
+      - src-n26-datenschutzerklaerung-2026-09
+    retrieved_on: '2026-11-08'
+    url: https://docs.n26.com/legal/01+DE/03+Privacy+Policy/de/01privacy-policy-de.pdf
+  - id: ev-037
+    statement: >-
+      Upvest Datenschutzhinweise (April 2026): Upvest Securities GmbH is controller for executing orders; transfers to third
+      countries only where needed for orders, required by law or with consent, under adequacy decisions or safeguards.
+    sources:
+      - src-n26-upvest-datenschutzhinweise-2026-04
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://docs.n26.com/legal/01+DE/028+Securities+Trading/de/03Dataprotectiondeclaration_Germany_DE.pdf
+  - id: ev-038
+    statement: >-
+      Exodus report for de.number26.android 4.62 (created 27 Oct 2026): 7 trackers (Adjust, Bugsnag, GIPHY Analytics, Google
+      CrashLytics, Google Firebase Analytics, Segment, Snowplow) and 40 permissions.
+    sources:
+      - src-exodus-de-number26-android
+    retrieved_on: '2026-11-08'
+    url: https://reports.exodus-privacy.eu.org/en/reports/de.number26.android/latest/
+  - id: ev-039
+    statement: >-
+      N26 Krypto page (read 2026-11-08): N26 Krypto is offered by Bitpanda Asset Management GmbH (HRB 121696, BaFin-licensed
+      for own-account trading and crypto custody), which sets prices and spreads and holds coins in cold storage (scope: direct
+      crypto, not the securities account).
+    sources:
+      - src-n26-krypto
+    retrieved_on: '2026-11-08'
+    url: https://n26.com/de-de/krypto
+  - id: ev-040
+    statement: >-
+      N26 press release, 12 May 2021: BaFin published an order requiring N26 to take further anti-money-laundering measures
+      (transaction monitoring, identity verification, resources); N26 said client accounts and deposits were not affected.
+    sources:
+      - src-n26-presse-bafin-anordnung-2021-05-12
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://n26.com/de-de/presse/pressemitteilung/bafin-anordnung-n26-wird-massnahmen-zur-pravention-von-geldwasche-weiter-ausbauen
+  - id: ev-041
+    statement: >-
+      Startbase, 30 Sep 2021: BaFin imposed a EUR 4.25 million fine on N26 for late suspicious-activity reports (2019-2020),
+      paid on 14 Jun 2021; a BaFin special monitor remained in place.
+    sources:
+      - src-startbase-n26-bussgeld-2021-09-30
+    retrieved_on: '2026-11-08'
+    url: https://www.startbase.de/news/n26-zu-bussgeld-verknackt/
+  - id: ev-042
+    statement: >-
+      IT Finanzmagazin, 21 May 2024: BaFin imposed a final EUR 9.2 million fine on N26 for systematically late suspicious-activity
+      reports in 2022.
+    sources:
+      - src-itfinanzmagazin-n26-bafin-geldbusse-2024-05-21
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://www.it-finanzmagazin.de/bankenaufsicht-bafin-verhaengt-92-millionen-euro-geldbusse-gegen-n26-210524/
+  - id: ev-043
+    statement: >-
+      IT Finanzmagazin (dpa), 15 Dec 2025: BaFin ordered measures against N26 Bank SE over serious deficiencies in risk and
+      complaints management and credit organisation found in a 2024 special audit and the 2024 annual audit: a special monitor,
+      a ban on new mortgage business and securitisation in the Netherlands and additional capital requirements, final since
+      10 and 13 Dec 2025.
+    sources:
+      - src-itfinanzmagazin-n26-bafin-2025-12-15
+    retrieved_on: '2026-11-08'
+    url: >-
+      https://www.it-finanzmagazin.de/schon-wieder-bafin-ruegt-gravierende-maengel-bei-n26-und-untersagt-kreditneugeschaeft-in-den-niederlanden-237741/
+  - id: ev-044
+    statement: >-
+      mobiFlip, 24 Aug 2026: many N26 clients in DE, AT, FR, ES, IT and GR could not log in via app or web for about an hour;
+      N26 support confirmed a technical fault; later updated as resolved; users reported being unable to make transfers.
+    sources:
+      - src-mobiflip-n26-stoerung-2026-08-24
+    retrieved_on: '2026-11-08'
+    url: https://www.mobiflip.de/n26-mit-groesserer-stoerung-login-fuer-viele-kunden-nicht-moeglich/
+  - id: ev-045
+    statement: >-
+      Google News RSS searches of 2026-11-07 (de: 30 results, en: 10 results, 60 months): further leads not opened: Handelsblatt
+      10 Nov 2021 (cap of 50,000 new clients a month), Spiegel and cardscout 28-29 May 2024 (growth cap lifted), Teltarif 24
+      Aug 2026 (login problems), Anwalt.de 19 Aug 2026 (account blocks at several banks), Manager Magazin 4 Feb 2026 (BaFin
+      and a board member); one en result about a third-party breach (Metabase, 14 Aug 2026) does not name N26 data; no data-breach
+      or client-asset loss at N26 found.
+    sources:
+      - src-google-news-n26-de-incidents-2026-11-07
+      - src-google-news-n26-en-incidents-2026-11-07
+    retrieved_on: '2026-11-07'
+    url: >-
+      https://news.google.com/rss/search?q=%28N26%29+%28St%C3%B6rung+OR+Ausfall+OR+Datenleck+OR+Datenpanne+OR+Hackerangriff+OR+Cyberangriff+OR+Bu%C3%9Fgeld+OR+BaFin%29+after%3A2021-11-07&hl=de&gl=DE&ceid=DE%3Ade

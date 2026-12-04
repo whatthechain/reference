@@ -1,0 +1,608 @@
+product_id: brokers/bolero
+method_version: 1.5.0
+rated_for: BE
+criteria:
+  security:
+    score: 66
+    confidence: low
+    rationale:
+      'Rated offer: BE-domiciled consumer with a Belgian current account, Bolero account of KBC Bank NV (Algemene
+      Voorwaarden 30 Oct 2026, Tarieven 1 Jan 2026). The reference instrument (BITC, GB00BLD4ZL17) is in the public ETF playlist;
+      no preset venue is recorded (volume market per instrument, not stated), so the cheapest venue offered: playlist tariff
+      at EUR 1,000 and the Euronext row at EUR 10,000. Belgian stock-exchange tax (TOB) named, not a fee. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-063
+      - ev-065
+      - ev-066
+      - ev-068
+      - ev-069
+      - ev-070
+    sub_scores:
+      custody-chain: 75
+      cash-protection: 75
+      investor-compensation: 50
+      securities-lending: 100
+      incidents: 25
+      account-protection: 75
+    reasons:
+      custody-chain:
+        reason:
+          KBC Bank, an authorised Belgian credit institution, holds the instruments as custodian (ev-007), keeps client
+          and own holdings apart and reconciles them (ev-008), clients hold a co-ownership right in its insolvency (ev-010);
+          sub-custody at Euroclear Belgium or other supervised depositaries on omnibus accounts (ev-009, ev-011).
+        not_higher:
+          The chain below KBC is named only by example (Euroclear Belgium), not for the foreign-listed ETPs, and
+          no statute is named. ev-003 is an Open captcha row; ev-001 also states the authorisation.
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-009
+          - ev-010
+          - ev-011
+          - ev-001
+          - ev-003
+      cash-protection:
+        reason:
+          Uninvested cash is a deposit at KBC Bank NV under the Belgian Garantiefonds up to EUR 100,000 per depositor,
+          aggregated over KBC Bank's brands incl. Bolero, from the depositor information sheet (ev-014).
+        not_higher: Membership not confirmed in the scheme's list and no protection beyond the statutory scheme.
+        evidence:
+          - ev-014
+          - ev-015
+      investor-compensation:
+        reason:
+          KBC Bank names the Belgian investor protection scheme with EUR 20,000 for instruments it cannot return (ev-013);
+          the scheme's own member list was not read (L3 cap 50), and the limit is below EUR 50,000 in any case.
+        evidence:
+          - ev-013
+      securities-lending:
+        reason:
+          "The terms state that without the client's express prior consent client instruments are not used, cannot
+          be pledged for the bank and are not lent to the bank or third parties (ev-008); no lending programme exists. The
+          client's general pledge secures only his own obligations (ev-012) and sub-custodians' security interests concern
+          the custody (ev-009): neither counts. Medium: no help page repeats it."
+        evidence:
+          - ev-008
+          - ev-012
+          - ev-009
+      incidents:
+        reason:
+          "Low: in May 2025 KBC Bank NV, the contracting entity, sent the securities positions of thousands of its Belgian
+          custody clients served through asset managers (KBC Securities Services) to third parties by mistake, confirmed by
+          KBC (ev-069, ev-070): a customer-data incident exposing account data of the entity's investment clients in BE within
+          36 months, counted under L-R17 although no Bolero client is shown affected. No Bolero outage or loss found (ev-063,
+          ev-065, ev-066). Low: the affected client count rests on secondary reports."
+        evidence:
+          - ev-065
+          - ev-066
+          - ev-063
+          - ev-069
+          - ev-070
+      account-protection:
+        reason:
+          Login and every order signed with the Digipass, card reader, itsme or eID (ev-036, ev-037), a non-SMS factor
+          required by default; payouts in euro only to at most two fixed counter accounts in the holder's name at Belgian
+          banks (ev-038, ev-039).
+        not_higher:
+          No passkey or FIDO key, and the counter account is changed in the web platform with no stated delay or
+          verification payment (ev-039).
+        evidence:
+          - ev-036
+          - ev-037
+          - ev-038
+          - ev-039
+          - ev-068
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      cash-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      investor-compensation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      securities-lending:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      incidents:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      account-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  control:
+    score: 40
+    confidence: low
+    rationale:
+      'Rated offer: BE-domiciled consumer with a Belgian current account, Bolero account of KBC Bank NV (Algemene
+      Voorwaarden 30 Oct 2026, Tarieven 1 Jan 2026). The reference instrument (BITC, GB00BLD4ZL17) is in the public ETF playlist;
+      no preset venue is recorded (volume market per instrument, not stated), so the cheapest venue offered: playlist tariff
+      at EUR 1,000 and the Euronext row at EUR 10,000. Belgian stock-exchange tax (TOB) named, not a fee. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-021
+      - ev-038
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+    sub_scores:
+      transfer-out: 25
+      cash-transfers: 50
+      freeze-policy: 50
+    reasons:
+      transfer-out:
+        reason:
+          Transfer out to other institutions EUR 50 per position incl. VAT (ev-021, ev-043), EUR 150 for the three-position
+          reference transfer, above EUR 50; free only to KBC, KBC Brussels or CBC (group). No time beyond 'a reasonable period'
+          (ev-042).
+        evidence:
+          - ev-021
+          - ev-042
+          - ev-043
+      cash-transfers:
+        reason:
+          "Euro deposits by transfer or payment initiation and payouts in euro to the fixed Belgian counter accounts
+          (ev-038, ev-041), on the SEPA area's domestic transfer; available once value-dated (ev-040). Low: the rail is not
+          named as SEPA in the evidence."
+        not_higher: No SEPA Instant documented.
+        evidence:
+          - ev-038
+          - ev-040
+          - ev-041
+      freeze-policy:
+        reason:
+          Freezing and blocking tied to listed reasons (third-party objection, seizure, serious default, suspected fraud;
+          ev-047, ev-049), Ombudsfin named (ev-050), assets of dormant accounts go to the Deposito- en Consignatiekas (ev-048);
+          but the bank may end the relationship without reason on 7 days' notice (ev-044), below two months, and may end it
+          immediately after 12 months without login (ev-045).
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-046
+          - ev-047
+          - ev-048
+          - ev-049
+          - ev-050
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  cost:
+    score: 57
+    confidence: medium
+    rationale:
+      'Rated offer: BE-domiciled consumer with a Belgian current account, Bolero account of KBC Bank NV (Algemene
+      Voorwaarden 30 Oct 2026, Tarieven 1 Jan 2026). The reference instrument (BITC, GB00BLD4ZL17) is in the public ETF playlist;
+      no preset venue is recorded (volume market per instrument, not stated), so the cheapest venue offered: playlist tariff
+      at EUR 1,000 and the Euronext row at EUR 10,000. Belgian stock-exchange tax (TOB) named, not a fee. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-054
+      - ev-055
+      - ev-058
+    sub_scores:
+      order-fees: 50
+      spread: null
+      account-fees: 100
+      fx-fees: 25
+      savings-plan-fees: 0
+    reasons:
+      order-fees:
+        reason:
+          EUR 1,000 = EUR 5 (playlist and Euronext rows, 0.50 %); EUR 10,000 = EUR 15 on Euronext (0.15 %), or EUR 30
+          on a German venue (ev-016, ev-017, ev-019); mean 0.325 % (0.40 % on a German venue), within 0.25-1.00 % either way.
+          The TOB (0.12 %-1.32 %, ev-020) is a tax, named and not counted.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-018
+          - ev-019
+          - ev-020
+          - ev-028
+      spread:
+        reason: Needs_test. No published spread; no rule 23 source on the volume market or the RFQ market maker.
+        evidence:
+          - ev-054
+          - ev-055
+          - ev-058
+      account-fees:
+        reason:
+          'Account opening and closing, custody and management free (ev-021): EUR 0 a year with e-mail notices (ev-023).
+          The 10 % (max EUR 50) charge for transferring a dormant account to the Deposito- en Consignatiekas (ev-022) applies
+          after five years of dormancy, not in a year without orders; named, not counted.'
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+      fx-fees:
+        reason:
+          An exchange-rate margin applies when non-euro securities are settled in euro, shown at conversion but not
+          published as a percentage (ev-024, ev-025).
+        evidence:
+          - ev-024
+          - ev-025
+      savings-plan-fees:
+        reason:
+          Invest & Repeat costs EUR 2.50 brokerage per execution below EUR 250 (ev-026), so EUR 2.50 on EUR 100 (2.5
+          %, ev-027), above EUR 2.00. TOB on top, not counted.
+        evidence:
+          - ev-026
+          - ev-027
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      fx-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      savings-plan-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  regulatory:
+    score: 93
+    confidence: low
+    rationale:
+      'Rated offer: BE-domiciled consumer with a Belgian current account, Bolero account of KBC Bank NV (Algemene
+      Voorwaarden 30 Oct 2026, Tarieven 1 Jan 2026). The reference instrument (BITC, GB00BLD4ZL17) is in the public ETF playlist;
+      no preset venue is recorded (volume market per instrument, not stated), so the cheapest venue offered: playlist tariff
+      at EUR 1,000 and the Euronext row at EUR 10,000. Belgian stock-exchange tax (TOB) named, not a fee. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-050
+      - ev-051
+      - ev-053
+      - ev-064
+    sub_scores:
+      licence: 100
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          'The contracting entity KBC Bank NV is a Belgian credit institution under ECB/NBB prudential and FSMA conduct
+          supervision (ev-001, ev-003) and is named in the terms for execution and custody. Low: the execution policy names
+          KBC Securities NV as broker while ESMA shows its investment-firm authorisation withdrawn on 5 Oct 2023 and its current
+          authorisation is not stated (ev-053, an Open point); ev-003 is an Open captcha row.'
+        evidence:
+          - ev-001
+          - ev-003
+          - ev-053
+      warnings:
+        reason:
+          "Not rated: the FSMA list shows only a 2010 settlement with KBC Bank (outside 60 months) and nothing since
+          Nov 2021 (ev-064), and the census warning-name channel had no hit; but the NBB sanctions page, the prudential supervisor's,
+          was not reached (404), so a lower rung depends on a page not read. Parent KBC Group not searched."
+        evidence:
+          - ev-064
+      jurisdiction:
+        reason:
+          KBC Bank NV in Brussels; Belgian law and courts; Ombudsfin and the FPS Economy named (ev-050, ev-051); the
+          EU ODR reference does not count.
+        not_higher: Ombudsfin is not shown to bind the bank.
+        evidence:
+          - ev-001
+          - ev-050
+          - ev-051
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+  privacy:
+    score: 40
+    confidence: low
+    rationale:
+      'Rated offer: BE-domiciled consumer with a Belgian current account, Bolero account of KBC Bank NV (Algemene
+      Voorwaarden 30 Oct 2026, Tarieven 1 Jan 2026). The reference instrument (BITC, GB00BLD4ZL17) is in the public ETF playlist;
+      no preset venue is recorded (volume market per instrument, not stated), so the cheapest venue offered: playlist tariff
+      at EUR 1,000 and the Euronext row at EUR 10,000. Belgian stock-exchange tax (TOB) named, not a fee. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+    sub_scores:
+      kyc-scope: 50
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Every client must give an identity document, proof of address, civil status and PEP status, plus FATCA/CRS
+          status (ev-035) and the knowledge-and-experience test (ev-033, ev-034); no financial categories asked.
+        not_higher: Proof of address is required from every client, not only on triggers.
+        evidence:
+          - ev-035
+          - ev-033
+          - ev-034
+          - ev-004
+      data-use:
+        reason:
+          "The App Store label declares usage data used to track the user across other companies' apps and websites
+          (ev-062); direct marketing by the KBC joint controllers with an objection route (ev-059). Low: a broker-offered
+          refusal of the tracking itself is not shown; 0 would need a policy read in full offering none."
+        not_higher: Tracking is declared.
+        evidence:
+          - ev-059
+          - ev-062
+      data-jurisdiction:
+        reason:
+          Controller KBC Bank NV in BE (ev-001, ev-060); processing 'preferably' in the EU, with transfers to Microsoft,
+          AWS, Adobe and Google in the US on adequacy (DPF), other safeguards or GDPR derogations (ev-060, ev-061).
+        not_higher: Transfers are not limited to adequacy, SCCs or BCRs (derogations are named) and no storage region is stated.
+        evidence:
+          - ev-060
+          - ev-061
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  usability:
+    score: 50
+    confidence: medium
+    rationale:
+      'Rated offer: BE-domiciled consumer with a Belgian current account, Bolero account of KBC Bank NV (Algemene
+      Voorwaarden 30 Oct 2026, Tarieven 1 Jan 2026). The reference instrument (BITC, GB00BLD4ZL17) is in the public ETF playlist;
+      no preset venue is recorded (volume market per instrument, not stated), so the cheapest venue offered: playlist tariff
+      at EUR 1,000 and the Euronext row at EUR 10,000. Belgian stock-exchange tax (TOB) named, not a fee. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-004
+      - ev-034
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-056
+      - ev-057
+      - ev-063
+    sub_scores:
+      onboarding: null
+      order-ticket: 50
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: 'Not rated: no test and no stated time.'
+        evidence:
+          - ev-004
+          - ev-034
+      order-ticket:
+        reason:
+          'The FAQ shows the pre-order cost simulation with estimated brokerage and tax as an amount and percentage
+          (ev-057), and order type, limit and validity are chosen in the ticket (ev-056). Help pages only: medium.'
+        not_higher: The venue shown in the ticket is not documented.
+        evidence:
+          - ev-057
+          - ev-056
+      support-quality:
+        reason: Orderdesk by phone on working days 08:00-22:00 (ev-052), in Dutch and French.
+        not_higher: No complaint answer deadline is published, only an expected reply date per complaint (ev-051).
+        evidence:
+          - ev-052
+          - ev-051
+          - ev-050
+      transparency:
+        reason: Dated Tarieven (1 Jan 2026), general terms (30 Oct 2026), execution policy and venue list public.
+        not_higher: No status page.
+        evidence:
+          - ev-063
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      order-ticket:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  execution:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: BE-domiciled consumer with a Belgian current account, Bolero account of KBC Bank NV (Algemene
+      Voorwaarden 30 Oct 2026, Tarieven 1 Jan 2026). The reference instrument (BITC, GB00BLD4ZL17) is in the public ETF playlist;
+      no preset venue is recorded (volume market per instrument, not stated), so the cheapest venue offered: playlist tariff
+      at EUR 1,000 and the Euronext row at EUR 10,000. Belgian stock-exchange tax (TOB) named, not a fee. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-056
+    sub_scores:
+      venues-routing: 50
+      depth: null
+      order-types-hours: 50
+    reasons:
+      venues-routing:
+        reason:
+          Group broker KBC Securities sets a volume market per instrument and executes itself or through one broker
+          per volume market; the venue list names the venues (ev-053, ev-054); ETF/ETP orders may go to a market maker on
+          request for quote with consent to off-venue execution (ev-055); the policy does not state whether payments for order
+          flow are received, which caps at 50.
+        evidence:
+          - ev-053
+          - ev-054
+          - ev-055
+      depth:
+        reason: 'Not rated: needs_test.'
+        evidence:
+          - ev-054
+      order-types-hours:
+        reason:
+          Market, limit, stop-loss and stop-limit orders with day or good-till-date validity (ev-056) during the venues'
+          sessions.
+        not_higher:
+          Bolero gives no venue hours and no ETP venue beyond the home day session to 22:00 is shown; the Orderdesk's
+          hours are not trading hours.
+        evidence:
+          - ev-056
+          - ev-052
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  crypto-access:
+    score: 56
+    confidence: low
+    rationale:
+      'Rated offer: BE-domiciled consumer with a Belgian current account, Bolero account of KBC Bank NV (Algemene
+      Voorwaarden 30 Oct 2026, Tarieven 1 Jan 2026). The reference instrument (BITC, GB00BLD4ZL17) is in the public ETF playlist;
+      no preset venue is recorded (volume market per instrument, not stated), so the cheapest venue offered: playlist tariff
+      at EUR 1,000 and the Euronext row at EUR 10,000. Belgian stock-exchange tax (TOB) named, not a fee. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-026
+      - ev-028
+      - ev-029
+      - ev-030
+    sub_scores:
+      underlying-coverage: 50
+      savings-plans: 75
+      instrument-information: 50
+    reasons:
+      underlying-coverage:
+        reason:
+          'The public ETF playlist lists twelve crypto ETPs on BTC (8), ETH (1), SOL (1) and XRP (2) (ev-028): four
+          underlyings of the 20-asset list. Direct BTC and ETH earn nothing here. The knowledge-and-experience gate for trackers
+          is named (rule 24).'
+        evidence:
+          - ev-028
+          - ev-029
+          - ev-030
+      savings-plans:
+        reason:
+          'Invest & Repeat invests in ETFs of the Bolero ETF playlist (ev-026), whose public list includes the crypto
+          section with four underlyings (ev-028): two or more eligible and the list public before login. Low: eligibility
+          is read from the playlist, not stated for the crypto section separately.'
+        not_higher: Four underlyings, fewer than five.
+        evidence:
+          - ev-026
+          - ev-028
+      instrument-information:
+        reason:
+          ISIN and ticker for each crypto ETP in the public playlist (ev-028); no venue and no KID link, so 75 is not
+          met.
+        evidence:
+          - ev-028
+    basis:
+      underlying-coverage:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      savings-plans:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      instrument-information:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'

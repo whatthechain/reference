@@ -1,0 +1,529 @@
+product_id: brokers/investengine
+method_version: 1.5.0
+rated_for: GB
+criteria:
+  security:
+    score: 72
+    confidence: medium
+    rationale:
+      'Rated offer: UK-resident consumer, DIY General Investment Account of InvestEngine (UK) Limited (Terms V6.1
+      of 2 Sep 2026). Crypto-ETP access is not shown in any served jurisdiction (rule 18: GB, the only served one; crypto-access
+      not rated, product not fully rated). No crypto ETP, so the LSE ETF row, executed in the daily batch through Winterflood
+      Securities. Reference amounts in GBP at the ECB rate of the assessment date; holding EUR 10,000 equivalent.'
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-034
+      - ev-035
+      - ev-036
+    sub_scores:
+      custody-chain: 100
+      cash-protection: 25
+      investor-compensation: 75
+      securities-lending: 75
+      incidents: 75
+      account-protection: 50
+    reasons:
+      custody-chain:
+        reason:
+          "Investments sit in a pooled client account at CREST (Euroclear UK & International), the depository, registered
+          to InvestEngine Nominees Limited and segregated from firm and custodian assets under the FCA client-asset (CASS)
+          rules, the firm having no legal right to them (ev-005, ev-006); InvestEngine is FCA-authorised for custody (ev-001,
+          ev-002; ev-002 an Open row: at most medium). Fractions are held via the nominee's whole share (ev-008), named."
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-007
+          - ev-008
+          - ev-002
+          - ev-001
+      cash-protection:
+        reason:
+          Client money is held on trust in pooled client bank accounts at unnamed recognised banks, segregated under
+          CASS (ev-005, ev-006); no deposit cover is described for it, so it is not shown to be covered.
+        evidence:
+          - ev-006
+          - ev-005
+          - ev-009
+      investor-compensation:
+        reason:
+          The terms name the FSCS with GBP 85,000 per eligible person (ev-010), the FSCS page gives the same limit (ev-011),
+          and the FCA register entry carries the FSCS line ('FOS and FSCS may apply', ev-002, an Open row rated as recorded,
+          at most medium), the confirmation route the anchor names for the FSCS (aj-bell T1 precedent). GBP 85,000 is above
+          EUR 50,000 at any plausible rate (the ECB GBP rate is not in the record, L-R11). 100 needs EUR 250,000.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-002
+      securities-lending:
+        reason:
+          The safeguarding page states the firm has no legal right to the investments and cannot use them for its own
+          obligations (ev-005); the terms have no lending or hypothecation clause. The closure lien (ev-014) secures the client's
+          own debts.
+        not_higher: The documents do not say expressly that investments are not lent, pledged or rehypothecated.
+        evidence:
+          - ev-005
+          - ev-014
+      incidents:
+        reason:
+          "Low: dated searches cover outage and breach news for InvestEngine over 60 months (news search of 2026-11-07:
+          no reported incident) and the supervisor's notices (FCA final notices: no result, read in the client's Chrome
+          on 2026-11-09, ev-035); no loss of client assets, customer-data incident or platform-wide outage over 24 hours found.
+          A status page is not required for 75; the help centre's status information was not read (one article read, ev-036),
+          hence low."
+        not_higher: No status-page history read.
+        evidence:
+          - ev-034
+          - ev-035
+      account-protection:
+        reason:
+          2FA is mandatory for all customers on every login, with a push notification in the InvestEngine app (device-bound,
+          a factor other than SMS) offered next to an SMS code and a single-use recovery phrase (help centre, read in the
+          client's Chrome on 2026-11-09, ev-036; ev-013); payouts go only to an approved bank account in the client's own
+          name, and changes need authorisation and further checks (ev-012). Medium.
+        not_higher:
+          SMS is an equal alternative, so a non-SMS factor is not required by default (L-R1), and the factor for
+          payouts or a change of the payout account is not documented.
+        evidence:
+          - ev-013
+          - ev-012
+          - ev-034
+          - ev-036
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      cash-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      investor-compensation:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      securities-lending:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      incidents:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      account-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  control:
+    score: 65
+    confidence: low
+    rationale:
+      'Rated offer: UK-resident consumer, DIY General Investment Account of InvestEngine (UK) Limited (Terms V6.1
+      of 2 Sep 2026). Crypto-ETP access is not shown in any served jurisdiction (rule 18: GB, the only served one; crypto-access
+      not rated, product not fully rated). No crypto ETP, so the LSE ETF row, executed in the daily batch through Winterflood
+      Securities. Reference amounts in GBP at the ECB rate of the assessment date; holding EUR 10,000 equivalent.'
+    evidence:
+      - ev-004
+      - ev-006
+      - ev-008
+      - ev-012
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-027
+    sub_scores:
+      transfer-out: 75
+      cash-transfers: 75
+      freeze-policy: 50
+    reasons:
+      transfer-out:
+        reason:
+          GIA transfers to another provider at any time with no InvestEngine fee, third-party re-registration costs
+          passed on (ev-004, ev-015).
+        not_higher: No time for a GIA, and fractions cannot be transferred out (ev-008) without a stated treatment.
+        evidence:
+          - ev-004
+          - ev-015
+          - ev-008
+      cash-transfers:
+        reason:
+          Deposits by manual transfer, Open Banking instant transfers or Direct Debit (ev-016), an instant rail inbound;
+          withdrawals only to the approved own-name account, generally sent the same day (ev-004, ev-012).
+        not_higher: The payout rail is not named as instant.
+        evidence:
+          - ev-016
+          - ev-004
+          - ev-012
+      freeze-policy:
+        reason:
+          Immediate closure or freezing tied to listed reasons (suspected breach, unlawful conduct, legal risk, false
+          information, a material change; ev-014); unclaimed assets paid to charity under CASS with an undertaking to repay
+          (ev-006); FOS named (ev-027). Low.
+        not_higher: No ordinary termination notice of at least two months is stated.
+        evidence:
+          - ev-014
+          - ev-006
+          - ev-027
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  cost:
+    score: 100
+    confidence: medium
+    rationale:
+      'Rated offer: UK-resident consumer, DIY General Investment Account of InvestEngine (UK) Limited (Terms V6.1
+      of 2 Sep 2026). Crypto-ETP access is not shown in any served jurisdiction (rule 18: GB, the only served one; crypto-access
+      not rated, product not fully rated). No crypto ETP, so the LSE ETF row, executed in the daily batch through Winterflood
+      Securities. Reference amounts in GBP at the ECB rate of the assessment date; holding EUR 10,000 equivalent.'
+    evidence:
+      - ev-003
+      - ev-009
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-026
+    sub_scores:
+      order-fees: 100
+      spread: null
+      account-fees: 100
+      fx-fees: 100
+      savings-plan-fees: 100
+    reasons:
+      order-fees:
+        reason: 'DIY commission free, no InvestEngine fee (ev-019): GBP 0 at both reference sizes.'
+        evidence:
+          - ev-019
+          - ev-021
+      spread:
+        reason: 'Not rated: needs_test.'
+        evidence:
+          - ev-021
+          - ev-022
+      account-fees:
+        reason:
+          GIA account fee GBP 0, no custody, inactivity or withdrawal fee (ev-003, ev-019); retained interest on cash
+          (ev-009) named, not a fee.
+        evidence:
+          - ev-019
+          - ev-003
+          - ev-009
+      fx-fees:
+        reason: Currency conversion is free per the costs page (ev-019).
+        evidence:
+          - ev-019
+      savings-plan-fees:
+        reason: 'Savings plans at no extra cost and commission-free (ev-026): GBP 0 per execution.'
+        evidence:
+          - ev-026
+          - ev-019
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      fx-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      savings-plan-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  regulatory:
+    score: 88
+    confidence: medium
+    rationale:
+      'Rated offer: UK-resident consumer, DIY General Investment Account of InvestEngine (UK) Limited (Terms V6.1
+      of 2 Sep 2026). Crypto-ETP access is not shown in any served jurisdiction (rule 18: GB, the only served one; crypto-access
+      not rated, product not fully rated). No crypto ETP, so the LSE ETF row, executed in the daily batch through Winterflood
+      Securities. Reference amounts in GBP at the ECB rate of the assessment date; holding EUR 10,000 equivalent.'
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-017
+      - ev-027
+      - ev-035
+    sub_scores:
+      licence: 100
+      warnings: 75
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          InvestEngine (UK) Limited is FCA-authorised since 2019 for execution, management and custody (ev-001, ev-002),
+          an FCA-supervised investment firm under prudential rules. ev-002 is an Open row (rated as recorded).
+        evidence:
+          - ev-002
+          - ev-001
+      warnings:
+        reason:
+          "Dated searches of the FCA register (Authorised, FRN 801128; ev-002), the FCA publications search for final
+          notices ('No search results for investengine', read in the client's Chrome on 2026-11-09, ev-035) and the census
+          warning-list channel (no row for InvestEngine; D6) show no warning, sanction or enforcement action against InvestEngine
+          (UK) Limited within 60 months; no group company is named in the record. 100 not taken: the record does not show
+          that the searches covered the firm's whole history."
+        evidence:
+          - ev-002
+          - ev-035
+      jurisdiction:
+        reason: London entity, English law and courts (ev-017), FOS named after the final response (ev-027).
+        not_higher: The record does not state that the FOS is free and binding.
+        evidence:
+          - ev-017
+          - ev-027
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      warnings:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+  privacy:
+    score: 32
+    confidence: low
+    rationale:
+      'Rated offer: UK-resident consumer, DIY General Investment Account of InvestEngine (UK) Limited (Terms V6.1
+      of 2 Sep 2026). Crypto-ETP access is not shown in any served jurisdiction (rule 18: GB, the only served one; crypto-access
+      not rated, product not fully rated). No crypto ETP, so the LSE ETF row, executed in the daily batch through Winterflood
+      Securities. Reference amounts in GBP at the ECB rate of the assessment date; holding EUR 10,000 equivalent.'
+    evidence:
+      - ev-018
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'The privacy notice lists job, employer, earnings and employment status besides identity, proof of address
+          and biometrics (ev-030), and the terms require every client to report changes of employment status and source of
+          wealth or funds (ev-018), which shows these are taken from every client. Low: the onboarding form was not read.'
+        evidence:
+          - ev-030
+          - ev-018
+      data-use:
+        reason:
+          The Android app carries AppsFlyer, Facebook Analytics, Facebook Login and Share, Amplitude, Segment and Firebase
+          (ev-033), advertising SDKs; marketing preferences can be changed. 50 not met.
+        evidence:
+          - ev-031
+          - ev-029
+          - ev-033
+      data-jurisdiction:
+        reason:
+          Controller InvestEngine (UK) Limited (ev-029); transfers outside the UK/EEA only with an IDTA, the UK Addendum
+          or BCRs (ev-032); but storage is with 'UK and international' cloud providers (ev-031), so no storage region is stated
+          and 75 is not met.
+        evidence:
+          - ev-029
+          - ev-032
+          - ev-031
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  usability:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: UK-resident consumer, DIY General Investment Account of InvestEngine (UK) Limited (Terms V6.1
+      of 2 Sep 2026). Crypto-ETP access is not shown in any served jurisdiction (rule 18: GB, the only served one; crypto-access
+      not rated, product not fully rated). No crypto ETP, so the LSE ETF row, executed in the daily batch through Winterflood
+      Securities. Reference amounts in GBP at the ECB rate of the assessment date; holding EUR 10,000 equivalent.'
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-021
+      - ev-027
+      - ev-028
+      - ev-030
+      - ev-031
+    sub_scores:
+      onboarding: null
+      order-ticket: null
+      support-quality: 25
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: 'Not rated: steps and time are in the help centre behind a bot check (rule 6).'
+        evidence:
+          - ev-003
+          - ev-030
+      order-ticket:
+        reason: 'Not rated: no ticket description (help centre behind a bot check).'
+        evidence:
+          - ev-021
+      support-quality:
+        reason:
+          Support through the help centre, in-app chat and e-mail (ev-028, ev-031), not shown to reach a person and
+          without a published response target (L10). No phone line in the record.
+        evidence:
+          - ev-028
+          - ev-031
+          - ev-027
+      transparency:
+        reason: Dated Terms (V6.1, 2 Sep 2026), Key Features and execution policy public.
+        not_higher: No status page.
+        evidence:
+          - ev-001
+          - ev-003
+          - ev-021
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      order-ticket:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  execution:
+    score: 31
+    confidence: low
+    rationale:
+      'Rated offer: UK-resident consumer, DIY General Investment Account of InvestEngine (UK) Limited (Terms V6.1
+      of 2 Sep 2026). Crypto-ETP access is not shown in any served jurisdiction (rule 18: GB, the only served one; crypto-access
+      not rated, product not fully rated). No crypto ETP, so the LSE ETF row, executed in the daily batch through Winterflood
+      Securities. Reference amounts in GBP at the ECB rate of the assessment date; holding EUR 10,000 equivalent.'
+    evidence:
+      - ev-020
+      - ev-021
+    sub_scores:
+      venues-routing: 50
+      depth: null
+      order-types-hours: 0
+    reasons:
+      venues-routing:
+        reason:
+          A single execution venue by default, the market maker Winterflood Securities, named in the published policy
+          (ev-021); the documents do not mention payment for order flow.
+        evidence:
+          - ev-021
+          - ev-020
+      depth:
+        reason: 'Not rated: needs_test.'
+        evidence:
+          - ev-021
+      order-types-hours:
+        reason:
+          Instructions are executed in a once-daily batch at the prevailing price (ev-020, ev-021); no limit order is
+          offered.
+        evidence:
+          - ev-021
+          - ev-020
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  crypto-access:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: UK-resident consumer, DIY General Investment Account of InvestEngine (UK) Limited (Terms V6.1
+      of 2 Sep 2026). Crypto-ETP access is not shown in any served jurisdiction (rule 18: GB, the only served one; crypto-access
+      not rated, product not fully rated). No crypto ETP, so the LSE ETF row, executed in the daily batch through Winterflood
+      Securities. Reference amounts in GBP at the ECB rate of the assessment date; holding EUR 10,000 equivalent.'
+    evidence:
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+    sub_scores:
+      underlying-coverage: null
+      savings-plans: null
+      instrument-information: null
+    reasons:
+      underlying-coverage:
+        reason:
+          "Not rated (rule 18): no crypto ETP on the public ETF range (ev-023); staff statements of 2024 and July 2025
+          predate the FCA retail change (ev-024, ev-025); access unknown, not 'none'."
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-025
+      savings-plans:
+        reason: Not rated (rule 18).
+        evidence:
+          - ev-026
+      instrument-information:
+        reason: Not rated (rule 18).
+        evidence:
+          - ev-023
+    basis:
+      underlying-coverage:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      savings-plans:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      instrument-information:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'

@@ -1,0 +1,578 @@
+product_id: brokers/targobank
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 72
+    confidence: medium
+    rationale:
+      'Rated offer: DE Direkt-Depot of TARGOBANK AG with Verrechnungs-Konto (Geschäftsbedingungen 31 July 2026, price
+      list 30 September 2026). No preset venue (the client picks venue or Direkthandel partner), so the rated route is the
+      cheapest venue for the reference order: Direkthandel at EUR 4.90 with no venue fees. The Free-Trade condition for premium-partner
+      issuers is set aside. Crypto-ETP access is not shown (the public instrument search is JavaScript only and was not read),
+      so DE follows rule 5 and crypto-access is not rated (rule 18).'
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-010
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-060
+    sub_scores:
+      custody-chain: 75
+      cash-protection: 100
+      investor-compensation: 50
+      securities-lending: 50
+      incidents: 75
+      account-protection: 75
+    reasons:
+      custody-chain:
+        reason:
+          The chain is named to the CSD (GS credit at Clearstream Europe AG, WR credit at Clearstream Banking S.A.),
+          but the documents cite Art. 38 CSDR for segregation and name no statute for insolvency remoteness (the Depotgesetz
+          is not named in ev-020 to ev-024); 100 needs that statute (as bourse-direct in T1).
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-024
+          - ev-002
+      cash-protection:
+        reason:
+          Cash is a deposit at TARGOBANK, EdB EUR 100,000 named in the terms, membership and ESF participation confirmed
+          in the EdB list (ev-003), and the Einlagensicherungsfonds named with its scope (up to EUR 3 million per natural
+          person).
+        evidence:
+          - ev-025
+          - ev-026
+          - ev-003
+          - ev-010
+      investor-compensation:
+        reason:
+          EdB-assigned (list), 90 % up to EUR 20,000 for securities business (the brochure's "2,90 %" is a printing
+          conflict; the EdB's own page gives 90 %). 75 not met.
+        evidence:
+          - ev-026
+          - ev-027
+          - ev-003
+      securities-lending:
+        reason:
+          A full-text search of the terms and the MiFID brochure (Wertpapierleihe, Wertpapierdarlehen, Darlehen, Verpfändung)
+          finds no lending clause; the AGB lien is the only security interest. 75 not met.
+        evidence:
+          - ev-029
+          - ev-024
+      incidents:
+        reason:
+          "Dated searches of 2026-11-08 (outage and data-leak news de and en, BaFin Servicesuche) show no loss and no
+          platform-wide outage over 24 hours: the November 2023 precautionary block hit about 6,000 customers after repelled
+          access attempts (not platform-wide), and the 27 May 2026 disruption was marked resolved the same day. Medium: the
+          disruption's duration is not stated."
+        not_higher: No status page.
+        evidence:
+          - ev-055
+          - ev-056
+          - ev-057
+          - ev-058
+          - ev-060
+      account-protection:
+        reason:
+          Orders and transfers are released with easyTAN (app with code or biometrics) or photoTAN, SMS mTAN ended in
+          December 2025, a new phone must be approved from a registered one and a new easyTAN registration works for transfers
+          only after 24 hours, and the Verrechnungs-Konto pays only to the reference account (bank's own help pages, Q17).
+        not_higher: No passkey or FIDO factor is offered (the Online-Sicherheits-Garantie is named).
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-032
+          - ev-033
+          - ev-010
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      cash-protection:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      investor-compensation:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-08'
+      securities-lending:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-08'
+      account-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  control:
+    score: 60
+    confidence: medium
+    rationale:
+      'Rated offer: DE Direkt-Depot of TARGOBANK AG with Verrechnungs-Konto (Geschäftsbedingungen 31 July 2026, price
+      list 30 September 2026). No preset venue (the client picks venue or Direkthandel partner), so the rated route is the
+      cheapest venue for the reference order: Direkthandel at EUR 4.90 with no venue fees. The Free-Trade condition for premium-partner
+      issuers is set aside. Crypto-ETP access is not shown (the public instrument search is JavaScript only and was not read),
+      so DE follows rule 5 and crypto-access is not rated (rule 18).'
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-066
+    sub_scores:
+      transfer-out: 75
+      cash-transfers: 50
+      freeze-policy: 50
+    reasons:
+      transfer-out:
+        reason: Outgoing depot transfers are free (third-party costs at cost); ETF fractions are sold and credited (stated).
+        not_higher: No transfer time is stated.
+        evidence:
+          - ev-011
+          - ev-034
+          - ev-035
+      cash-transfers:
+        reason: Free domestic (SEPA) transfers between the Verrechnungs-Konto and the reference account in euro.
+        not_higher: No SEPA Instant documented; the urgent transfer (EUR 25) is not an instant rail.
+        evidence:
+          - ev-010
+          - ev-036
+      freeze-policy:
+        reason:
+          Online blocks are tied to listed grounds (ev-038), termination needs two months' notice and the Ombudsmann
+          der privaten Banken and BaFin are named, but no notice and reasons for a block are recorded, a 50 clause; 75 is
+          not shown (rule 9). The Direkthandel suspension at the bank's discretion concerns a venue (named).
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-039
+          - ev-040
+          - ev-066
+          - ev-041
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  cost:
+    score: 57
+    confidence: medium
+    rationale:
+      'Rated offer: DE Direkt-Depot of TARGOBANK AG with Verrechnungs-Konto (Geschäftsbedingungen 31 July 2026, price
+      list 30 September 2026). No preset venue (the client picks venue or Direkthandel partner), so the rated route is the
+      cheapest venue for the reference order: Direkthandel at EUR 4.90 with no venue fees. The Free-Trade condition for premium-partner
+      issuers is set aside. Crypto-ETP access is not shown (the public instrument search is JavaScript only and was not read),
+      so DE follows rule 5 and crypto-access is not rated (rule 18).'
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-018
+      - ev-036
+      - ev-044
+      - ev-045
+    sub_scores:
+      order-fees: 50
+      spread: null
+      account-fees: 100
+      fx-fees: 25
+      savings-plan-fees: 0
+    reasons:
+      order-fees:
+        reason:
+          'Direkthandel EUR 4.90 with no venue fees: 0.49 % at EUR 1,000 and 0.05 % at EUR 10,000, mean 0.27 %. Exchange
+          orders (Xetra EUR 10.90 / 27.00 plus third-party fees) are dearer.'
+        not_higher: Narrowly.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-007
+          - ev-008
+          - ev-015
+          - ev-018
+      spread:
+        reason: Not rated (needs_test); Direkthandel quotes only after login; no rule 23 source.
+        evidence:
+          - ev-045
+          - ev-044
+          - ev-016
+      account-fees:
+        reason:
+          'Direkt-Depot free with the mandatory online mailbox, Verrechnungs-Konto free, transfers to the reference
+          account free, no inactivity or closure fee: EUR 0.00 a year. The Klassik-Depot fee (EUR 2.50 a month) belongs to
+          another tariff.'
+        evidence:
+          - ev-004
+          - ev-009
+          - ev-010
+          - ev-014
+      fx-fees:
+        reason: Foreign-currency trades are converted at the provider's rate plus its margin, with no percentage published.
+        evidence:
+          - ev-013
+          - ev-007
+      savings-plan-fees:
+        reason:
+          'ETF savings plans cost 2.5 %, min EUR 1.50, max EUR 3.00: EUR 2.50 per EUR 100, above EUR 2.00. The Plus-Depot
+          waiver is another tariff.'
+        evidence:
+          - ev-012
+          - ev-036
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      fx-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      savings-plan-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  regulatory:
+    score: 93
+    confidence: medium
+    rationale:
+      'Rated offer: DE Direkt-Depot of TARGOBANK AG with Verrechnungs-Konto (Geschäftsbedingungen 31 July 2026, price
+      list 30 September 2026). No preset venue (the client picks venue or Direkthandel partner), so the rated route is the
+      cheapest venue for the reference order: Direkthandel at EUR 4.90 with no venue fees. The Free-Trade condition for premium-partner
+      issuers is set aside. Crypto-ETP access is not shown (the public instrument search is JavaScript only and was not read),
+      so DE follows rule 5 and crypto-access is not rated (rule 18).'
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-041
+      - ev-042
+      - ev-058
+      - ev-059
+      - ev-060
+    sub_scores:
+      licence: 100
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          TARGOBANK AG is a CRR credit institution supervised by the ECB and BaFin with deposit, commission and custody
+          permissions.
+        evidence:
+          - ev-002
+          - ev-001
+          - ev-003
+      warnings:
+        reason:
+          "Not rated: L-R7, BaFin's search and the census list show nothing against TARGOBANK AG, but the parent (Crédit
+          Mutuel group) was not searched, and a measure against it could decide the rung (rule 6)."
+        evidence:
+          - ev-059
+          - ev-060
+          - ev-058
+      jurisdiction:
+        reason: Düsseldorf entity, German law, no forum clause, Ombudsmann der privaten Banken and BaFin named.
+        not_higher: The record does not show the route is free and binding on the bank.
+        evidence:
+          - ev-001
+          - ev-041
+          - ev-042
+          - ev-002
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-08'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+  privacy:
+    score: 48
+    confidence: low
+    rationale:
+      'Rated offer: DE Direkt-Depot of TARGOBANK AG with Verrechnungs-Konto (Geschäftsbedingungen 31 July 2026, price
+      list 30 September 2026). No preset venue (the client picks venue or Direkthandel partner), so the rated route is the
+      cheapest venue for the reference order: Direkthandel at EUR 4.90 with no venue fees. The Free-Trade condition for premium-partner
+      issuers is set aside. Crypto-ETP access is not shown (the public instrument search is JavaScript only and was not read),
+      so DE follows rule 5 and crypto-access is not rated (rule 18).'
+    evidence:
+      - ev-002
+      - ev-019
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-052
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'Identification by video chat, post office or branch (recognised under the German AML act), execution-only
+          for non-complex instruments with the appropriateness test only for complex products; the privacy notice lists no
+          financial categories asked of every client. 100 not met. Low: the onboarding form is not public.'
+        evidence:
+          - ev-019
+          - ev-048
+          - ev-049
+      data-use:
+        reason:
+          Analysis tools for advertising and profiling for direct marketing, both refusable, and sales and marketing
+          service providers. Google Play declares no collection or sharing.
+        not_higher: Own profiling for advertising (D1).
+        evidence:
+          - ev-050
+          - ev-052
+      data-jurisdiction:
+        reason: Controller TARGOBANK AG, Düsseldorf.
+        not_higher: No storage location or transfer safeguards are named.
+        evidence:
+          - ev-049
+          - ev-051
+          - ev-002
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+  usability:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: DE Direkt-Depot of TARGOBANK AG with Verrechnungs-Konto (Geschäftsbedingungen 31 July 2026, price
+      list 30 September 2026). No preset venue (the client picks venue or Direkthandel partner), so the rated route is the
+      cheapest venue for the reference order: Direkthandel at EUR 4.90 with no venue fees. The Free-Trade condition for premium-partner
+      issuers is set aside. Crypto-ETP access is not shown (the public instrument search is JavaScript only and was not read),
+      so DE follows rule 5 and crypto-access is not rated (rule 18).'
+    evidence:
+      - ev-004
+      - ev-019
+      - ev-039
+      - ev-041
+      - ev-045
+      - ev-053
+      - ev-054
+      - ev-065
+    sub_scores:
+      onboarding: null
+      order-ticket: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: 'Not rated: no test and no stated time to an open account (only identification "a few minutes").'
+        evidence:
+          - ev-019
+          - ev-004
+      order-ticket:
+        reason: 'Not rated: no help page or screenshot of the ticket.'
+        evidence:
+          - ev-039
+          - ev-045
+      support-quality:
+        reason: Phone banking Mon-Sat 08:00-20:00 and depot service on business days, in German.
+        not_higher: No complaint deadline published.
+        evidence:
+          - ev-053
+          - ev-054
+          - ev-041
+      transparency:
+        reason: Dated price list and terms and the MiFID brochure are public.
+        not_higher: No status page.
+        evidence:
+          - ev-065
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      order-ticket:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  execution:
+    score: 60
+    confidence: medium
+    rationale:
+      'Rated offer: DE Direkt-Depot of TARGOBANK AG with Verrechnungs-Konto (Geschäftsbedingungen 31 July 2026, price
+      list 30 September 2026). No preset venue (the client picks venue or Direkthandel partner), so the rated route is the
+      cheapest venue for the reference order: Direkthandel at EUR 4.90 with no venue fees. The Free-Trade condition for premium-partner
+      issuers is set aside. Crypto-ETP access is not shown (the public instrument search is JavaScript only and was not read),
+      so DE follows rule 5 and crypto-access is not rated (rule 18).'
+    evidence:
+      - ev-016
+      - ev-017
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+    sub_scores:
+      venues-routing: 50
+      depth: null
+      order-types-hours: 75
+    reasons:
+      venues-routing:
+        reason:
+          A published execution policy names the venues (gettex, LS Exchange, Quotrix, Tradegate, TradeREBEL, Xetra,
+          floor exchanges, cats-Direct) and Direkthandel partners chosen by the client; inducements from issuers are disclosed.
+        not_higher: No statement whether payment for order flow is received.
+        evidence:
+          - ev-043
+          - ev-044
+          - ev-045
+          - ev-046
+          - ev-016
+      depth:
+        reason: Not rated (needs_test); no rule 23 source.
+        evidence:
+          - ev-045
+      order-types-hours:
+        reason:
+          Limit, stop, stop-limit, trailing stop and OCO on gettex and Tradegate, with hours stated per venue (gettex
+          to 23:00).
+        not_higher: Limits run to month-end; a client-chosen validity date is not documented.
+        evidence:
+          - ev-017
+          - ev-047
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  crypto-access:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: DE Direkt-Depot of TARGOBANK AG with Verrechnungs-Konto (Geschäftsbedingungen 31 July 2026, price
+      list 30 September 2026). No preset venue (the client picks venue or Direkthandel partner), so the rated route is the
+      cheapest venue for the reference order: Direkthandel at EUR 4.90 with no venue fees. The Free-Trade condition for premium-partner
+      issuers is set aside. Crypto-ETP access is not shown (the public instrument search is JavaScript only and was not read),
+      so DE follows rule 5 and crypto-access is not rated (rule 18).'
+    evidence:
+      - ev-012
+      - ev-036
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      underlying-coverage: null
+      savings-plans: null
+      instrument-information: null
+    reasons:
+      underlying-coverage:
+        reason:
+          'Not rated (rule 18 and rule 6): no public TARGOBANK page names a crypto ETP and the JavaScript instrument
+          search was not read; issuer lists naming Targobank are discovery only.'
+        evidence:
+          - ev-061
+          - ev-062
+          - ev-063
+      savings-plans:
+        reason: Not rated (rule 18).
+        evidence:
+          - ev-036
+          - ev-012
+      instrument-information:
+        reason: Not rated (rule 18).
+        evidence:
+          - ev-061
+    basis:
+      underlying-coverage:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      savings-plans:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      instrument-information:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-08'

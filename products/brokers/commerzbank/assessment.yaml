@@ -1,0 +1,550 @@
+product_id: brokers/commerzbank
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 62
+    confidence: low
+    rationale:
+      'Rated offer: DE consumer, Commerzbank AG DirektDepot (online, execution-only) with its settlement account;
+      PLV of 1 Oct 2026, AGB of 1 Oct 2025. Crypto-ETP access is not shown (rule 18: DE, crypto-access not rated, product
+      not fully rated). No crypto ETP, so the row for the same product type (securities incl. ETCs/ETNs, 0.25 % + EUR 4.90,
+      minimum EUR 9.90) on the default ComBest routing; holding EUR 10,000 without orders; cash EUR 10,000 on the settlement
+      account.'
+    evidence:
+      - ev-002
+      - ev-005
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-024
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+    sub_scores:
+      custody-chain: 75
+      cash-protection: 100
+      investor-compensation: 50
+      securities-lending: 50
+      incidents: 50
+      account-protection: 25
+    reasons:
+      custody-chain:
+        reason:
+          Commerzbank AG (Depotgeschäft permission) holds the accounts; German collective custody at Clearstream Banking
+          AG with client co-ownership (GS credit), foreign securities in trust (WR credit) with named or own foreign custodians
+          (ev-010). AGB lien secures the bank's claims (not counted).
+        not_higher: No statute (DepotG) is named in the terms as recorded, and foreign custodians are not all named.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-002
+          - ev-012
+      cash-protection:
+        reason:
+          Cash is a deposit at Commerzbank AG under the EdB up to EUR 100,000 (ev-013, ev-015), assignment confirmed
+          in the EdB list (ev-014), and the voluntary BdB Einlagensicherungsfonds is named with its scope (up to EUR 5 million
+          per natural person, capped at 15 % of own funds; ev-013).
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-015
+      investor-compensation:
+        reason:
+          Assignment to the EdB for investor compensation confirmed in the EdB list (ev-014) and the EdB page describes
+          the compensation case (ev-015). Low.
+        not_higher:
+          No limit of at least EUR 50,000 without coinsurance from the scheme's pages is in the record (the statutory
+          limit is not restated).
+        evidence:
+          - ev-014
+          - ev-015
+      securities-lending:
+        reason:
+          "Full-text search of AGB, Sonderbedingungen and PLV finds no lending clause: silence. The AGB lien secures
+          the bank's own claims (ev-012), not counted."
+        evidence:
+          - ev-012
+      incidents:
+        reason:
+          "Customer data of clients of the same legal entity (comdirect brand) were exposed at the account-switching
+          provider through MOVEit in July 2023 (ev-031), about 40 months ago: a customer-data incident 37 to 60 months ago
+          (comdirect T1 precedent). The November 2023 unauthorised direct debits through a payment provider's flaw (about
+          EUR 30 million) are confirmed by the bank as causing no financial loss to customers (ev-029): read under L-R6 as
+          an incident without client loss, not a loss. The 26 May 2026 balance-display fault was fixed the same afternoon
+          (ev-030); the outage leads of 2023 to 2025 (ev-032) are titles not shown to exceed 24 hours (ing T1 precedent).
+          No status page (ev-033). Low."
+        evidence:
+          - ev-033
+          - ev-030
+          - ev-029
+          - ev-031
+          - ev-032
+      account-protection:
+        reason:
+          Authentication elements (photoTAN for new clients) and an extra element for sensitive changes are documented
+          (ev-024), but the second factor per transfer and any reference-account rule for the current account are not documented
+          on the bank's pages read (Q17; PSD2 not assumed).
+        evidence:
+          - ev-024
+          - ev-005
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      cash-protection:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-09'
+      investor-compensation:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-09'
+      securities-lending:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      account-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  control:
+    score: 60
+    confidence: low
+    rationale:
+      'Rated offer: DE consumer, Commerzbank AG DirektDepot (online, execution-only) with its settlement account;
+      PLV of 1 Oct 2026, AGB of 1 Oct 2025. Crypto-ETP access is not shown (rule 18: DE, crypto-access not rated, product
+      not fully rated). No crypto ETP, so the row for the same product type (securities incl. ETCs/ETNs, 0.25 % + EUR 4.90,
+      minimum EUR 9.90) on the default ComBest routing; holding EUR 10,000 without orders; cash EUR 10,000 on the settlement
+      account.'
+    evidence:
+      - ev-005
+      - ev-009
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-038
+    sub_scores:
+      transfer-out: 75
+      cash-transfers: 50
+      freeze-policy: 50
+    reasons:
+      transfer-out:
+        reason: The PLV read lists no fee for an outgoing DirektDepot transfer (ev-021), which the anchor reads as none.
+        not_higher: No outgoing time, minimum size or fraction rule stated.
+        evidence:
+          - ev-021
+      cash-transfers:
+        reason:
+          Purchases and proceeds settle on the Commerzbank settlement/current account, with SEPA payments under the
+          bank's payment-services terms. Low.
+        not_higher: SEPA Instant is not documented in the record.
+        evidence:
+          - ev-005
+          - ev-009
+      freeze-policy:
+        reason:
+          Termination with reasonable notice, at least two months stated only for payment-services contracts, or without
+          notice for good cause (ev-022); access blocking (ev-024); Ombudsmann der privaten Banken named (ev-023, ev-038).
+          Low.
+        not_higher:
+          A notice period of at least two months is not stated for the depot, and notice before a freeze is not
+          shown.
+        evidence:
+          - ev-022
+          - ev-024
+          - ev-023
+          - ev-038
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  cost:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: DE consumer, Commerzbank AG DirektDepot (online, execution-only) with its settlement account;
+      PLV of 1 Oct 2026, AGB of 1 Oct 2025. Crypto-ETP access is not shown (rule 18: DE, crypto-access not rated, product
+      not fully rated). No crypto ETP, so the row for the same product type (securities incl. ETCs/ETNs, 0.25 % + EUR 4.90,
+      minimum EUR 9.90) on the default ComBest routing; holding EUR 10,000 without orders; cash EUR 10,000 on the settlement
+      account.'
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-020
+    sub_scores:
+      order-fees: null
+      spread: null
+      account-fees: 50
+      fx-fees: 25
+      savings-plan-fees: 0
+    reasons:
+      order-fees:
+        reason:
+          'Not rated: DirektDepot commission 0.25 % + EUR 4.90, minimum EUR 9.90 (ev-006): EUR 9.90 (0.99 %) and EUR
+          29.90 (0.299 %), mean 0.645 % on the commission alone; but exchange and third-party fees are passed on at cost without
+          a figure (ev-008) and no venue price list or stated maximum is in the record, and no fee-free route is shown for
+          the ComBest default (ev-016) (L-R13).'
+        evidence:
+          - ev-006
+          - ev-008
+          - ev-016
+      spread:
+        reason: 'Not rated: needs_test; no rule-23 source.'
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-018
+      account-fees:
+        reason:
+          "Low: in a year without orders the DirektDepot custody fee is 0.175 % p.a., minimum EUR 4.95 per quarter:
+          EUR 19.80 on EUR 10,000; no closure fee listed. If the reference ETP is held outside German collective custody the
+          volume counts double (EUR 35, 25); the settlement account's own price is not in the record."
+        evidence:
+          - ev-007
+      fx-fees:
+        reason:
+          Conversion at the bank's published bid/ask rates without a published markup to mid (ev-009), while foreign
+          venues are offered.
+        evidence:
+          - ev-009
+      savings-plan-fees:
+        reason:
+          ETF savings plan 0.25 % + EUR 2.50 per execution (ev-006), EUR 2.75 on EUR 100. The campaign of ev-020 (until
+          19.11.2026, selected ETFs) is set aside.
+        evidence:
+          - ev-006
+          - ev-020
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      fx-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      savings-plan-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  regulatory:
+    score: 72
+    confidence: medium
+    rationale:
+      'Rated offer: DE consumer, Commerzbank AG DirektDepot (online, execution-only) with its settlement account;
+      PLV of 1 Oct 2026, AGB of 1 Oct 2025. Crypto-ETP access is not shown (rule 18: DE, crypto-access not rated, product
+      not fully rated). No crypto ETP, so the row for the same product type (securities incl. ETCs/ETNs, 0.25 % + EUR 4.90,
+      minimum EUR 9.90) on the default ComBest routing; holding EUR 10,000 without orders; cash EUR 10,000 on the settlement
+      account.'
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-023
+      - ev-027
+      - ev-028
+      - ev-034
+      - ev-038
+    sub_scores:
+      licence: 100
+      warnings: 25
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Commerzbank AG is a CRR credit institution under ECB and BaFin supervision with deposit and custody permissions
+          (BaFin database read live, ev-002). ev-003 is the ESMA entry of the Milan branch (host member state Italy), not
+          a head-office entry (read in the client's Chrome on 2026-11-09); it is not needed for the DE offer.
+        evidence:
+          - ev-002
+          - ev-001
+          - ev-003
+      warnings:
+        reason:
+          'BaFin fines of EUR 1,450,000 on Commerzbank AG for anti-money-laundering failings, published 22 Apr 2024,
+          final (ev-027): a fine for AML failings within 60 months. 0 not shown in the BaFin search (ev-028). The census hit
+          is a clone (ev-034, an Open row), which never counts.'
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-034
+      jurisdiction:
+        reason:
+          Frankfurt entity, German law (ev-023), Ombudsmann der privaten Banken and the BdB complaints office named
+          (ev-038).
+        not_higher: The record does not state that the ombudsman route is free and binding.
+        evidence:
+          - ev-001
+          - ev-023
+          - ev-038
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-09'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+  privacy:
+    score: 48
+    confidence: low
+    rationale:
+      'Rated offer: DE consumer, Commerzbank AG DirektDepot (online, execution-only) with its settlement account;
+      PLV of 1 Oct 2026, AGB of 1 Oct 2025. Crypto-ETP access is not shown (rule 18: DE, crypto-access not rated, product
+      not fully rated). No crypto ETP, so the row for the same product type (securities incl. ETCs/ETNs, 0.25 % + EUR 4.90,
+      minimum EUR 9.90) on the default ComBest routing; holding EUR 10,000 without orders; cash EUR 10,000 on the settlement
+      account.'
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-025
+      - ev-026
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'IDnow identification (ev-005), a legally recognised method; the privacy notice lists personal, identification
+          and order data (ev-025), no financial categories required of all; WpHG appropriateness data are required by law.
+          Low: the questionnaire is not public.'
+        not_higher: Profiling for marketing is stated.
+        evidence:
+          - ev-005
+          - ev-025
+      data-use:
+        reason:
+          'Needs analysis for direct marketing, advertising and market research on legitimate interest unless the client
+          objects, and profiling for marketing (ev-025): own profiling for advertising with an objection route. 50 not shown.'
+        evidence:
+          - ev-025
+      data-jurisdiction:
+        reason:
+          Controller Commerzbank AG (DE); transfers to IT providers in the USA or other third countries 'in compliance
+          with the European level of data protection' without a named mechanism, and no storage location (ev-026).
+        evidence:
+          - ev-026
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  usability:
+    score: 41
+    confidence: estimate
+    rationale:
+      'Rated offer: DE consumer, Commerzbank AG DirektDepot (online, execution-only) with its settlement account;
+      PLV of 1 Oct 2026, AGB of 1 Oct 2025. Crypto-ETP access is not shown (rule 18: DE, crypto-access not rated, product
+      not fully rated). No crypto ETP, so the row for the same product type (securities incl. ETCs/ETNs, 0.25 % + EUR 4.90,
+      minimum EUR 9.90) on the default ComBest routing; holding EUR 10,000 without orders; cash EUR 10,000 on the settlement
+      account.'
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-016
+      - ev-018
+      - ev-033
+      - ev-037
+      - ev-038
+    sub_scores:
+      onboarding: 25
+      order-ticket: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate: the bank states about eight minutes to apply online, but a new client can trade only after the
+          photoTAN activation letter, sent within two working days (ev-005); two working days count up to 96 hours with a
+          weekend, above 72 hours. No test.'
+        evidence:
+          - ev-005
+      order-ticket:
+        reason: 'Not rated: no help page or screenshot of the ticket.'
+        evidence:
+          - ev-004
+      support-quality:
+        reason: Phone and branches, the site states '24 Stunden fuer Sie da' (ev-037), in German.
+        not_higher: No deadline for the final complaint answer published.
+        evidence:
+          - ev-037
+          - ev-038
+      transparency:
+        reason:
+          Dated PLV, AGB, special terms, execution policy and venue list public; the bank states it has no public status
+          page (ev-033).
+        evidence:
+          - ev-006
+          - ev-016
+          - ev-018
+          - ev-033
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      order-ticket:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  execution:
+    score: 56
+    confidence: low
+    rationale:
+      'Rated offer: DE consumer, Commerzbank AG DirektDepot (online, execution-only) with its settlement account;
+      PLV of 1 Oct 2026, AGB of 1 Oct 2025. Crypto-ETP access is not shown (rule 18: DE, crypto-access not rated, product
+      not fully rated). No crypto ETP, so the row for the same product type (securities incl. ETCs/ETNs, 0.25 % + EUR 4.90,
+      minimum EUR 9.90) on the default ComBest routing; holding EUR 10,000 without orders; cash EUR 10,000 on the settlement
+      account.'
+    evidence:
+      - ev-006
+      - ev-008
+      - ev-016
+      - ev-017
+      - ev-018
+    sub_scores:
+      venues-routing: 75
+      depth: null
+      order-types-hours: 25
+    reasons:
+      venues-routing:
+        reason:
+          "The execution policy routes via ComBest to the best total consideration among named venues (Xetra, Tradegate,
+          gettex, Quotrix and others, incl. the bank's own fixed-price trading; ev-016, ev-018); the bank states that it
+          receives distribution payments from individual venues for executed client orders (ev-008). Low: the bank may also
+          be the counterparty as systematic internaliser (ev-017) and the payment amounts are not published."
+        not_higher: Payments are received.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-018
+          - ev-008
+      depth:
+        reason: 'Not rated: needs_test.'
+        evidence:
+          - ev-018
+      order-types-hours:
+        reason:
+          Limit orders (with a venue instruction, no fee for limits; ev-006, ev-016); stop and other order types are
+          not documented on the public pages read.
+        evidence:
+          - ev-016
+          - ev-006
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  crypto-access:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: DE consumer, Commerzbank AG DirektDepot (online, execution-only) with its settlement account;
+      PLV of 1 Oct 2026, AGB of 1 Oct 2025. Crypto-ETP access is not shown (rule 18: DE, crypto-access not rated, product
+      not fully rated). No crypto ETP, so the row for the same product type (securities incl. ETCs/ETNs, 0.25 % + EUR 4.90,
+      minimum EUR 9.90) on the default ComBest routing; holding EUR 10,000 without orders; cash EUR 10,000 on the settlement
+      account.'
+    evidence:
+      - ev-016
+      - ev-019
+      - ev-035
+    sub_scores:
+      underlying-coverage: null
+      savings-plans: null
+      instrument-information: null
+    reasons:
+      underlying-coverage:
+        reason:
+          'Not rated (rule 18): no crypto ETP shown on public pages; whether crypto ETNs can be ordered needs the order
+          screen; the bank places its retail crypto offer at comdirect (ev-035).'
+        evidence:
+          - ev-019
+          - ev-035
+          - ev-016
+      savings-plans:
+        reason: Not rated (rule 18); ETC plans cover gold and silver only (ev-019).
+        evidence:
+          - ev-019
+      instrument-information:
+        reason: Not rated (rule 18).
+        evidence:
+          - ev-019
+    basis:
+      underlying-coverage:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      savings-plans:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      instrument-information:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-09'

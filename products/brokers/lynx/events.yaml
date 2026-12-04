@@ -1,0 +1,62 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: brokers/lynx
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-11-09'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-11-09'
+events:
+  - id: evt-2023-enforcement
+    kind: enforcement
+    start: '2023-09-29'
+    amount: 55000000
+    currency: USD
+    amount_basis: authority
+    action: order
+    authority:
+      - name: SEC
+        country: US
+      - name: CFTC
+        country: US
+    subject: partner
+    summary:
+      SEC (USD 35 million) and CFTC (USD 20 million) recordkeeping orders against Interactive Brokers LLC (US sister
+      of the custodian).
+    evidence:
+      - ev-074
+  - id: evt-2024-data
+    kind: data
+    start: '2024-01'
+    subject: partner
+    summary:
+      Interactive Brokers identified a business-email compromise with unauthorised access to limited personal data (name
+      and one other item) of clients; notified May 2024; no misuse or account access reported.
+    evidence:
+      - ev-071
+  - id: evt-2025-enforcement
+    kind: enforcement
+    start: '2025-07-15'
+    amount: 11832136
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: OFAC
+      country: US
+    subject: partner
+    summary:
+      'OFAC settlement: Interactive Brokers LLC (US sister of the custodian) paid USD 11,832,136 for apparent sanctions
+      violations (2016-2024), non-egregious and voluntarily self-disclosed.'
+    evidence:
+      - ev-073

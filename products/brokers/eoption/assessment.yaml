@@ -1,0 +1,518 @@
+product_id: brokers/eoption
+method_version: 1.5.0
+rated_for: US
+criteria:
+  security:
+    score: 45
+    confidence: low
+    rationale:
+      'Rated offer: US-resident retail client, eOption self-directed cash account of Regal Securities, Inc. (introducing
+      broker), cleared and held at Hilltop Securities Inc. (customer brochure 7/27/2026); fees effective 7/31/2025. The reference
+      instrument is not offered; the online US-listed ETF row on the default non-directed routing. Reference amounts in USD
+      at the ECB rate of the assessment date; cash as a credit balance at Hilltop (no sweep by default).'
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-018
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+    sub_scores:
+      custody-chain: null
+      cash-protection: 25
+      investor-compensation: 100
+      securities-lending: 50
+      incidents: 50
+      account-protection: 0
+    reasons:
+      custody-chain:
+        reason:
+          "Not rated: the named clearing firm Hilltop Securities Inc., a SIPC-member broker-dealer, opens the accounts
+          and holds the assets (ev-003, ev-004), in street name or at a depository on its behalf (ev-005), but the record
+          holds no statement of the client's ownership and segregation (Rule 15c3-3) and no recorded search for one; 50 and
+          75 need that statement, and the 25 fault needs a recorded search (rule 3). Margin rehypothecation (ev-006) concerns
+          margin accounts only."
+        evidence:
+          - ev-003
+          - ev-004
+          - ev-005
+          - ev-006
+      cash-protection:
+        reason:
+          By default uninvested cash is a credit balance at Hilltop covered only by SIPC cash cover (and Excess SIPC);
+          the FDIC Bank Insured Deposit sweep needs the client's written opt-in (ev-007).
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-010
+      investor-compensation:
+        reason:
+          'Regal Securities and Hilltop Securities are on the SIPC member list; SIPC limit USD 500,000 per customer
+          (about EUR 430,000). Excess SIPC aggregate stated as USD 150 million (eOption) or USD 200 million (Hilltop): a recorded
+          conflict that does not affect the rung. L-R11: USD 500,000 = EUR 445,474 at USD 1.1224 per EUR, the ECB euro reference
+          rate of 2026-11-05 in the record (nordnet ev-049; L-R11).'
+        evidence:
+          - ev-008
+          - ev-009
+          - ev-010
+      securities-lending:
+        reason:
+          "The Fully Paid Lending Program is opt-in by application for accounts from USD 50,000, with cash collateral
+          of at least 100 % and termination on written request, but the page states no income split (ev-011), so the client's
+          share of the revenue is not stated: the 50 opt-in clause. Margin-account lending (ev-006) is outside the rated cash
+          account, named."
+        evidence:
+          - ev-011
+          - ev-006
+      incidents:
+        reason:
+          A customer-data incident at Regal Securities with breach dates of 31 Jan and 3 Feb 2023 (ev-028), 37 to 60
+          months before the assessment date, a 50 fault; the dated news search (ev-030) and BrokerCheck (ev-031) show no outage
+          over 24 hours or asset loss in 36 months. The data categories exposed are not stated.
+        evidence:
+          - ev-028
+          - ev-029
+          - ev-030
+          - ev-031
+      account-protection:
+        reason:
+          'The Security Center, FAQ and disclosures searched name no second factor for login, orders or payouts (ev-027).
+          Low: rests on the absence on public pages; the ACH 60-day hold (ev-018) is a fraud control, not a factor.'
+        evidence:
+          - ev-027
+          - ev-018
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      cash-protection:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      investor-compensation:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-09'
+      securities-lending:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      account-protection:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  control:
+    score: 40
+    confidence: low
+    rationale:
+      'Rated offer: US-resident retail client, eOption self-directed cash account of Regal Securities, Inc. (introducing
+      broker), cleared and held at Hilltop Securities Inc. (customer brochure 7/27/2026); fees effective 7/31/2025. The reference
+      instrument is not offered; the online US-listed ETF row on the default non-directed routing. Reference amounts in USD
+      at the ECB rate of the assessment date; cash as a credit balance at Hilltop (no sweep by default).'
+    evidence:
+      - ev-005
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-039
+    sub_scores:
+      transfer-out: 50
+      cash-transfers: 50
+      freeze-policy: 25
+    reasons:
+      transfer-out:
+        reason:
+          'Partial ACATS transfer out USD 50.00 (ev-015), about EUR 43 for the three-position reference transfer, at
+          most EUR 50 (full transfer USD 60). 75 needs no fee. L-R11: USD 50 = EUR 44.55 (full transfer USD 60 = EUR 53.46)
+          at USD 1.1224 per EUR, the ECB euro reference rate of 2026-11-05 in the record (nordnet ev-049; L-R11).'
+        evidence:
+          - ev-015
+          - ev-016
+      cash-transfers:
+        reason:
+          Deposits and payouts by ACH and wire (ev-017), the domestic rails; the 60-day hold applies to ACH deposits
+          (ev-018), tied to a recent deposit, so not a normal-operation hold (D10), named.
+        not_higher: No RTP or FedNow.
+        evidence:
+          - ev-017
+          - ev-018
+          - ev-015
+      freeze-policy:
+        reason:
+          Hilltop may close or restrict an account or reject a transaction at any time (ev-005), without listed reasons
+          or notice. FINRA-forum arbitration (ev-039) is the external route, so not 0.
+        evidence:
+          - ev-005
+          - ev-039
+          - ev-014
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  cost:
+    score: 75
+    confidence: medium
+    rationale:
+      'Rated offer: US-resident retail client, eOption self-directed cash account of Regal Securities, Inc. (introducing
+      broker), cleared and held at Hilltop Securities Inc. (customer brochure 7/27/2026); fees effective 7/31/2025. The reference
+      instrument is not offered; the online US-listed ETF row on the default non-directed routing. Reference amounts in USD
+      at the ECB rate of the assessment date; cash as a credit balance at Hilltop (no sweep by default).'
+    evidence:
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-019
+    sub_scores:
+      order-fees: 100
+      spread: null
+      account-fees: 25
+      fx-fees: na
+      savings-plan-fees: na
+    reasons:
+      order-fees:
+        reason:
+          Stocks and ETFs online USD 0 (ev-012); regulatory pass-through fees apply to sales and CAT fees are fractions
+          of a cent (ev-013).
+        evidence:
+          - ev-012
+          - ev-013
+      spread:
+        reason: 'Not rated: needs_test; no rule-23 source.'
+        evidence:
+          - ev-019
+      account-fees:
+        reason:
+          'In a year without trades a USD 11,600 holding (below USD 25,000) pays the USD 50 Holding and Reporting fee
+          (about EUR 43); the first-year waiver is a new-client condition, set aside. ACH payouts carry no listed fee. L-R11:
+          EUR 10,000 = USD 11,224 and USD 50 = EUR 44.55 at USD 1.1224 per EUR, the ECB euro reference rate of 2026-11-05
+          in the record (nordnet ev-049; L-R11).'
+        evidence:
+          - ev-014
+          - ev-015
+      fx-fees:
+        reason:
+          'Na: USD account trading US-listed instruments; no conversion is documented. Low: foreign stocks are offered
+          at USD 39 per trade and whether they settle in another currency is not recorded.'
+        evidence:
+          - ev-012
+      savings-plan-fees:
+        reason: 'Na: no ETF savings plan, only periodic mutual-fund purchases and recurring ACH deposits (ev-012, ev-017).'
+        evidence:
+          - ev-012
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      fx-fees:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      savings-plan-fees:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  regulatory:
+    score: 80
+    confidence: medium
+    rationale:
+      'Rated offer: US-resident retail client, eOption self-directed cash account of Regal Securities, Inc. (introducing
+      broker), cleared and held at Hilltop Securities Inc. (customer brochure 7/27/2026); fees effective 7/31/2025. The reference
+      instrument is not offered; the online US-listed ETF row on the default non-directed routing. Reference amounts in USD
+      at the ECB rate of the assessment date; cash as a credit balance at Hilltop (no sweep by default).'
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-005
+      - ev-009
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-039
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Regal Securities, Inc. is an SEC-registered broker-dealer, FINRA member and SIPC member (ev-002, ev-003, ev-009),
+          introducing to the named clearing firm Hilltop.
+        evidence:
+          - ev-003
+          - ev-002
+          - ev-009
+      warnings:
+        reason:
+          FINRA and Nasdaq each fined Regal Securities USD 50,000 on 17 Apr 2023 for surveillance failings (ev-031),
+          smaller fines under financial-services rules within 60 months. Census hits are generic 'option' name matches (ev-033,
+          an Open row). Actions against the custodian Hilltop would cap at 50 in any case.
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-033
+      jurisdiction:
+        reason:
+          'Regal Securities (Illinois) identified; Texas law under the clearing agreement; FINRA-forum arbitration (ev-039):
+          at most 75 (Q19).'
+        evidence:
+          - ev-003
+          - ev-005
+          - ev-039
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-09'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-09'
+  privacy:
+    score: 38
+    confidence: low
+    rationale:
+      'Rated offer: US-resident retail client, eOption self-directed cash account of Regal Securities, Inc. (introducing
+      broker), cleared and held at Hilltop Securities Inc. (customer brochure 7/27/2026); fees effective 7/31/2025. The reference
+      instrument is not offered; the online US-listed ETF row on the default non-directed routing. Reference amounts in USD
+      at the ECB rate of the assessment date; cash as a credit balance at Hilltop (no sweep by default).'
+    evidence:
+      - ev-024
+      - ev-025
+      - ev-026
+    sub_scores:
+      kyc-scope: 25
+      data-use: null
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'Besides CIP data, the broker requires net worth, annual income, occupation, investment experience, objectives
+          and risk tolerance (ev-024), though no recommendations are made: financial categories from every client of a self-directed
+          account.'
+        evidence:
+          - ev-024
+      data-use:
+        reason:
+          'Not rated: eOption does not sell data and shares with the clearing firm, product providers and Plaid (ev-025);
+          Hilltop shares within its group (ev-026); but no store declaration or tracker report was read, so a lower rung (ad
+          tracking) depends on sources not read.'
+        evidence:
+          - ev-025
+          - ev-026
+      data-jurisdiction:
+        reason:
+          The notices name Regal Securities and Hilltop Securities, US entities (covered jurisdiction); no storage location
+          or foreign transfers named.
+        evidence:
+          - ev-025
+          - ev-026
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  usability:
+    score: 50
+    confidence: estimate
+    rationale:
+      'Rated offer: US-resident retail client, eOption self-directed cash account of Regal Securities, Inc. (introducing
+      broker), cleared and held at Hilltop Securities Inc. (customer brochure 7/27/2026); fees effective 7/31/2025. The reference
+      instrument is not offered; the online US-listed ETF row on the default non-directed routing. Reference amounts in USD
+      at the ECB rate of the assessment date; cash as a credit balance at Hilltop (no sweep by default).'
+    evidence:
+      - ev-002
+      - ev-005
+      - ev-012
+      - ev-017
+      - ev-021
+      - ev-023
+      - ev-034
+      - ev-035
+    sub_scores:
+      onboarding: 50
+      order-ticket: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: 'Estimate: accounts typically opened within 24-48 hours of complete paperwork (ev-023). No test.'
+        not_higher: No instant deposit rail (ACH activation up to 10 business days, wire; ev-017).
+        evidence:
+          - ev-023
+          - ev-017
+      order-ticket:
+        reason: 'Not rated: no help page or screenshot of the ticket.'
+        evidence:
+          - ev-035
+      support-quality:
+        reason: Phone Mon-Fri 08:00-18:30 EST (ev-034).
+        not_higher: No complaint deadline published.
+        evidence:
+          - ev-034
+      transparency:
+        reason: Dated fee schedule (7/31/2025) and customer brochure (7/27/2026), Rule 606 reports; no status page.
+        evidence:
+          - ev-012
+          - ev-021
+          - ev-002
+          - ev-005
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      order-ticket:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  execution:
+    score: 56
+    confidence: medium
+    rationale:
+      'Rated offer: US-resident retail client, eOption self-directed cash account of Regal Securities, Inc. (introducing
+      broker), cleared and held at Hilltop Securities Inc. (customer brochure 7/27/2026); fees effective 7/31/2025. The reference
+      instrument is not offered; the online US-listed ETF row on the default non-directed routing. Reference amounts in USD
+      at the ECB rate of the assessment date; cash as a credit balance at Hilltop (no sweep by default).'
+    evidence:
+      - ev-012
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-023
+      - ev-035
+    sub_scores:
+      venues-routing: 75
+      depth: null
+      order-types-hours: 25
+    reasons:
+      venues-routing:
+        reason:
+          "Q21: the Rule 606 report for Q3 2026 names the market centre for non-directed stock and ETF orders, Citadel
+          Securities (100 %), and for options Global Execution Brokers and Citadel, and states the payment for order flow
+          received (up to USD 0.0009 per share; ev-019, ev-020); the disclosures page publishes the reports quarterly (ev-021).
+          For a US offer the market centres of the 606 report count as named venues and routing to them as agency execution;
+          75 reads 'one or more'. Low: a single market centre."
+        not_higher: Payment for order flow is received and there is no venue choice.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-021
+      depth:
+        reason: 'Not rated: needs_test.'
+        evidence:
+          - ev-019
+      order-types-hours:
+        reason:
+          Market and limit orders and GTC (ev-012, ev-023); stop orders are not documented publicly. Extended hours
+          to 18:00 EST.
+        evidence:
+          - ev-012
+          - ev-023
+          - ev-035
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+  crypto-access:
+    score: 19
+    confidence: medium
+    rationale:
+      'Rated offer: US-resident retail client, eOption self-directed cash account of Regal Securities, Inc. (introducing
+      broker), cleared and held at Hilltop Securities Inc. (customer brochure 7/27/2026); fees effective 7/31/2025. The reference
+      instrument is not offered; the online US-listed ETF row on the default non-directed routing. Reference amounts in USD
+      at the ECB rate of the assessment date; cash as a credit balance at Hilltop (no sweep by default).'
+    evidence:
+      - ev-012
+      - ev-022
+    sub_scores:
+      underlying-coverage: 25
+      savings-plans: 0
+      instrument-information: 25
+    reasons:
+      underlying-coverage:
+        reason: "The broker's page names eleven US spot bitcoin ETFs (ev-022): one underlying (BTC)."
+        evidence:
+          - ev-022
+      savings-plans:
+        reason: No ETF savings plans; the periodic plans accept only mutual funds (ev-012).
+        evidence:
+          - ev-012
+      instrument-information:
+        reason:
+          The page names the bitcoin ETFs with tickers and listing venues (ev-022) but no CUSIP and no prospectus link;
+          for a US offer a ticker counts only with the prospectus (L6).
+        evidence:
+          - ev-022
+    basis:
+      underlying-coverage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      instrument-information:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'

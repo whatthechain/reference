@@ -1,0 +1,61 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: brokers/nordnet
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-11-09'
+  - kinds:
+      - outage
+    from: '2025-02-11'
+    to: '2026-11-09'
+events:
+  - id: evt-2022-enforcement
+    kind: enforcement
+    start: '2022-05-24'
+    amount: 100000000
+    currency: SEK
+    amount_basis: authority
+    action: fine
+    authority:
+      name: Finansinspektionen
+      country: SE
+    subject: platform
+    summary:
+      FI issued a remark and a SEK 100 million sanction fee against Nordnet Bank AB for short-selling control failures
+      in its intraday short-selling service (Oct 2018 to Mar 2021); upheld by the administrative court (13 Jun 2025) and reported
+      upheld on appeal (4 Dec 2025, appealable).
+    evidence:
+      - ev-045
+      - ev-046
+      - ev-047
+  - id: evt-2025-data
+    kind: data
+    start: '2025-02-11'
+    end: '2025-02-11'
+    subject: platform
+    summary:
+      A faulty login component let some customers see other customers' accounts; in one documented case an unauthorised
+      share order was placed in another's account and reversed; withdrawals from others' accounts were not possible; no direct
+      financial impact reported.
+    evidence:
+      - ev-057
+      - ev-058
+      - ev-059
+  - id: evt-2025-outage
+    kind: outage
+    start: '2025-02-11'
+    end: '2025-02-11'
+    subject: platform
+    summary:
+      Nordnet switched off its website and app from 11:20 to about 15:30 CET (about 4 h 10 min, platform-wide) to contain
+      the login fault; orders could be placed by phone.
+    evidence:
+      - ev-057

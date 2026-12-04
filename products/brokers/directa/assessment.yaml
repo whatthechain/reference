@@ -1,0 +1,591 @@
+product_id: brokers/directa
+method_version: 1.5.0
+rated_for: IT
+criteria:
+  security:
+    score: 55
+    confidence: low
+    rationale:
+      'Rated offer: IT consumer (Italian tax code), direct account at Directa SIM S.p.A. (contract PF 0626, pre-contractual
+      information January 2026, fee annex from 1 Feb 2025). Default venue for the listed crypto ETPs: Euronext Milan (ETFplus)
+      via Best of Book. The commission profile a new client gets without choosing is not recorded; the ETFplus rows of the
+      profiles are compared. The zero-commission table (issuer-tied, buy-only, minimum sizes) is set aside. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-029
+      - ev-045
+      - ev-046
+      - ev-049
+      - ev-060
+    sub_scores:
+      custody-chain: 75
+      cash-protection: 25
+      investor-compensation: 50
+      securities-lending: 25
+      incidents: 75
+      account-protection: 50
+    reasons:
+      custody-chain:
+        reason:
+          "Securities booked to an account in the client's name at Directa under a custody mandate (ev-007), a segregated
+          estate under the TUF that creditors of Directa or depositaries cannot attach (ev-005, ev-010), sub-deposited in
+          third-party accounts at CSDs, Italian securities at Monte Titoli account 76326 (ev-008). 100 not met in full: other
+          depositaries 'chosen case by case' (ev-006) are not named, so the chain below Directa is named only for Italian
+          securities. ev-002 (ESMA) is an Open captcha row."
+        evidence:
+          - ev-007
+          - ev-005
+          - ev-006
+          - ev-008
+          - ev-010
+          - ev-002
+      cash-protection:
+        reason:
+          By default (direct account) client money sits in third-party (conto terzi) bank accounts at a bank the documents
+          do not name, protected from Directa's creditors (art. 22 TUF) but with no deposit guarantee stated, only the FNG
+          (ev-007, ev-009, ev-010). The optional indirect account at a partner bank with FITD cover (ev-009) is named, not
+          rated.
+        evidence:
+          - ev-007
+          - ev-010
+          - ev-009
+          - ev-011
+      investor-compensation:
+        reason:
+          "FNG membership in the FNG member search (ev-003, an Open captcha row: rated as recorded, at most medium)
+          and the broker's statement (ev-001); limit EUR 20,000 per investor (ev-004), below EUR 50,000."
+        evidence:
+          - ev-003
+          - ev-004
+          - ev-001
+      securities-lending:
+        reason:
+          'Art. 28 authorises Directa, unless the client chooses otherwise in the system, to borrow and use client securities
+          for lending and secured financing at its discretion (ev-013): lending on by default with a way to opt out. No collateral
+          for the client is stated (ev-014).'
+        evidence:
+          - ev-013
+          - ev-014
+      incidents:
+        reason:
+          'Low: the DDoS attack of Friday 9 Oct 2026 made the platforms unreachable for all clients from the morning
+          (ev-045, ev-046), but clients were logging in again from about 19:00 the same day (ev-060, forum timestamps), so
+          order placement was unavailable platform-wide for about 12 to 13 hours, not over 24 hours; full restoration on Saturday
+          10 Oct. The broker and CSIRT Italia found no access to systems or client data (ev-045). The dated news search (ev-049)
+          and the CONSOB sanctions page show no other outage, data incident or loss within 60 months. Low: the timing rests
+          on user posts.'
+        not_higher: No status page.
+        evidence:
+          - ev-045
+          - ev-046
+          - ev-049
+          - ev-060
+      account-protection:
+        reason:
+          A non-SMS factor (push in the Directa app) is available and payouts go only to up to three certified IBANs
+          in the client's name (ev-012, ev-029).
+        not_higher: The mandatory OTP goes by e-mail by default and registered devices log in without it.
+        evidence:
+          - ev-029
+          - ev-012
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      cash-protection:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      investor-compensation:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-08'
+      securities-lending:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-08'
+      account-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  control:
+    score: 65
+    confidence: low
+    rationale:
+      'Rated offer: IT consumer (Italian tax code), direct account at Directa SIM S.p.A. (contract PF 0626, pre-contractual
+      information January 2026, fee annex from 1 Feb 2025). Default venue for the listed crypto ETPs: Euronext Milan (ETFplus)
+      via Best of Book. The commission profile a new client gets without choosing is not recorded; the ETFplus rows of the
+      profiles are compared. The zero-commission table (issuer-tied, buy-only, minimum sizes) is set aside. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-008
+      - ev-011
+      - ev-012
+      - ev-019
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+    sub_scores:
+      transfer-out: 75
+      cash-transfers: 75
+      freeze-policy: 50
+    reasons:
+      transfer-out:
+        reason: Outgoing securities transfers EUR 0 (ev-019).
+        not_higher: No transfer time or fraction treatment stated; Directa cannot use TDT transfers (ev-008).
+        evidence:
+          - ev-019
+          - ev-008
+      cash-transfers:
+        reason:
+          SEPA deposits and payouts in euro, with SEPA Instant deposits credited within 60 minutes from a registered
+          IBAN (ev-011); transfers free (ev-019).
+        not_higher: Instant payouts and payout times are not stated.
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-019
+      freeze-policy:
+        reason:
+          Withdrawal by Directa on at least 15 days' notice (ev-030), below two months; immediate withdrawal for listed
+          just causes incl. accounts inactive for over three years, after which Directa asks where to transfer the assets
+          (ev-030); dormant deposits go to the statutory MEF fund (ev-032); ACF named (ev-033).
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-032
+          - ev-033
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  cost:
+    score: 73
+    confidence: low
+    rationale:
+      'Rated offer: IT consumer (Italian tax code), direct account at Directa SIM S.p.A. (contract PF 0626, pre-contractual
+      information January 2026, fee annex from 1 Feb 2025). Default venue for the listed crypto ETPs: Euronext Milan (ETFplus)
+      via Best of Book. The commission profile a new client gets without choosing is not recorded; the ETFplus rows of the
+      profiles are compared. The zero-commission table (issuer-tied, buy-only, minimum sizes) is set aside. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-010
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-044
+    sub_scores:
+      order-fees: 50
+      spread: null
+      account-fees: 100
+      fx-fees: 100
+      savings-plan-fees: 100
+    reasons:
+      order-fees:
+        reason:
+          'The client chooses the commission profile (ev-017) and the profile a new client gets without choosing is
+          not recorded (D13). On ETFplus: Semplice EUR 5 per order gives 0.50 % and 0.05 %, mean 0.275 %; Dinamica EUR 8 for
+          the first order of the day gives a mean of 0.44 %; Variabile 1.9 per mille, maximum EUR 18, gives 0.19 % and 0.18
+          %, mean 0.185 % (75) (ev-015, ev-016). 50 stands on the profiles read; 75 depends on the default being Variabile,
+          not read (rule 9). The zero-commission issuer condition (ev-018) is set aside. Low.'
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-017
+          - ev-018
+      spread:
+        reason: 'Not rated: needs_test; Euronext Milan is not a venue-quote venue.'
+        evidence:
+          - ev-023
+          - ev-025
+          - ev-010
+      account-fees:
+        reason:
+          'Account opening, keeping, closing, custody and cash transfers EUR 0 (ev-019): EUR 0 a year; the 2 per mille
+          stamp duty is a tax (ev-020, ev-021), named and not counted.'
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-021
+      fx-fees:
+        reason:
+          Directa states it charges no commission and applies no spread on currency conversions, at the LMAX EUR/USD
+          value at 22:00 (ev-022).
+        evidence:
+          - ev-022
+      savings-plan-fees:
+        reason:
+          'PAC in ETFs carry no trading commission (ev-044): EUR 0 per EUR 100 execution. Crypto ETPs are not eligible,
+          so the ETF row applies. The plan universe covers 864 ETFs of 14 issuer groups; I read it as the standard plan, not
+          a waiver tied to a named issuer.'
+        evidence:
+          - ev-044
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      fx-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      savings-plan-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  regulatory:
+    score: 80
+    confidence: low
+    rationale:
+      'Rated offer: IT consumer (Italian tax code), direct account at Directa SIM S.p.A. (contract PF 0626, pre-contractual
+      information January 2026, fee annex from 1 Feb 2025). Default venue for the listed crypto ETPs: Euronext Milan (ETFplus)
+      via Best of Book. The commission profile a new client gets without choosing is not recorded; the ETFplus rows of the
+      profiles are compared. The zero-commission table (issuer-tied, buy-only, minimum sizes) is set aside. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-010
+      - ev-033
+      - ev-034
+      - ev-047
+      - ev-048
+      - ev-050
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-062
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          "Directa SIM S.p.A., a SIM in the CONSOB register (no. 59) under CONSOB and Banca d'Italia supervision (ev-001,
+          ev-002), an investment firm with capital requirements, providing the services itself; cash kept in conto terzi at
+          a bank (ev-010). Low: the CONSOB register itself was not read and ev-002 is an Open captcha row."
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-010
+      warnings:
+        reason:
+          "Within 60 months CONSOB fined Directa SIM S.p.A. EUR 65,000 (Delibera 23521, Apr 2025; ev-055) and EUR 80,000
+          each for EMIR, SFTR and MAR reporting breaches (Delibera 23481, Mar 2025; ev-056), and the Banca d'Italia EUR 30,000
+          (2022, client-asset safekeeping and remuneration), EUR 40,000 (2024, remuneration) and EUR 40,000 (Nov 2025, governance,
+          internal controls and conflicts of interest) (ev-057 to ev-059). 25 not met: none exceeds EUR 10 million and none
+          is for AML or sanctions failings (the Banca d'Italia list, read 2026-11-09, has no AML measure). 0 not met: the
+          Turin criminal case (ev-047, ev-048) is an allegation, not a conviction: the trial opened on 11 Nov 2026 with no
+          plea by the company and resumes in February 2027 (ev-062). Census hits concern other firms (ev-050)."
+        evidence:
+          - ev-047
+          - ev-048
+          - ev-050
+          - ev-055
+          - ev-056
+          - ev-057
+          - ev-058
+          - ev-059
+          - ev-062
+      jurisdiction:
+        reason: Italian entity and law, consumer court at the client's residence, ACF named for retail clients (ev-033).
+        not_higher: The record does not state that the ACF is free and binding.
+        evidence:
+          - ev-033
+          - ev-034
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-08'
+      warnings:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-09'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+  privacy:
+    score: 48
+    confidence: low
+    rationale:
+      'Rated offer: IT consumer (Italian tax code), direct account at Directa SIM S.p.A. (contract PF 0626, pre-contractual
+      information January 2026, fee annex from 1 Feb 2025). Default venue for the listed crypto ETPs: Euronext Milan (ETFplus)
+      via Best of Book. The commission profile a new client gets without choosing is not recorded; the ETFplus rows of the
+      profiles are compared. The zero-commission table (issuer-tied, buy-only, minimum sizes) is set aside. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Identification by SPID, CIE or SelfID with document and Italian tax code (ev-036); the AML form on activities
+          and purpose of the relationship is what the AML law requires, and the MiFID II form assesses appropriateness on
+          knowledge (ev-037).
+        not_higher: No retention or no-marketing statement.
+        evidence:
+          - ev-036
+          - ev-037
+          - ev-038
+      data-use:
+        reason:
+          'D1: with consent, direct marketing with tracking pixels in e-mails and profiling to tailor products of Directa
+          or third parties (ev-040); Google Play declares no collection or sharing (ev-041).'
+        not_higher:
+          Profiling for third-party products goes beyond marketing within the group, and the iOS label and an Exodus
+          report were not read.
+        evidence:
+          - ev-040
+          - ev-041
+      data-jurisdiction:
+        reason:
+          Controller Directa SIM, Turin; data stored on servers inside the EU, but transfers outside the EU/EEA 'with
+          the legally required safeguards' without naming them (ev-039). 75 needs transfers only under adequacy, SCCs or BCRs
+          named.
+        evidence:
+          - ev-039
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+  usability:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: IT consumer (Italian tax code), direct account at Directa SIM S.p.A. (contract PF 0626, pre-contractual
+      information January 2026, fee annex from 1 Feb 2025). Default venue for the listed crypto ETPs: Euronext Milan (ETFplus)
+      via Best of Book. The commission profile a new client gets without choosing is not recorded; the ETFplus rows of the
+      profiles are compared. The zero-commission table (issuer-tied, buy-only, minimum sizes) is set aside. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-027
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-038
+      - ev-051
+      - ev-054
+    sub_scores:
+      onboarding: null
+      order-ticket: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "Not rated: 'operational within a few minutes' (ev-036) is not a stated number (D4); the contract is concluded
+          only after AML due diligence and funding (ev-038)."
+        evidence:
+          - ev-036
+          - ev-038
+      order-ticket:
+        reason: "Not rated: no help page or screenshot shows the ticket's cost or venue."
+        evidence:
+          - ev-027
+          - ev-054
+      support-quality:
+        reason: Phone Mon-Fri 08:00-20:30 and live chat answered by a person (ev-035), in Italian and English.
+        not_higher: Complaints answered within 60 days (ev-034).
+        evidence:
+          - ev-035
+          - ev-034
+      transparency:
+        reason: Dated contract, pre-contractual information, fee annex and execution policy public (ev-051); no status page.
+        evidence:
+          - ev-051
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      order-ticket:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  execution:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: IT consumer (Italian tax code), direct account at Directa SIM S.p.A. (contract PF 0626, pre-contractual
+      information January 2026, fee annex from 1 Feb 2025). Default venue for the listed crypto ETPs: Euronext Milan (ETFplus)
+      via Best of Book. The commission profile a new client gets without choosing is not recorded; the ETFplus rows of the
+      profiles are compared. The zero-commission table (issuer-tied, buy-only, minimum sizes) is set aside. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-053
+    sub_scores:
+      venues-routing: 50
+      depth: null
+      order-types-hours: 50
+    reasons:
+      venues-routing:
+        reason:
+          Agency execution with direct exchange membership and named venues (ev-023, ev-024), no internalisation (ev-025),
+          client chooses the market; but the documents do not state whether payments for order flow or venue rebates are received
+          (ev-026), which caps at 50. ETF orders use Euronext Best of Book with Retail Liquidity Providers.
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-025
+          - ev-026
+          - ev-053
+      depth:
+        reason: 'Not rated: needs_test.'
+        evidence:
+          - ev-023
+      order-types-hours:
+        reason: Limit, stop loss, OCO, trailing and multi-day orders (ev-027) during ETFplus hours to 17:40 (ev-028).
+        not_higher:
+          No ETP venue to 22:00 is documented (US markets via View Trade are not shown for ETPs available to the
+          client).
+        evidence:
+          - ev-027
+          - ev-028
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  crypto-access:
+    score: 48
+    confidence: medium
+    rationale:
+      'Rated offer: IT consumer (Italian tax code), direct account at Directa SIM S.p.A. (contract PF 0626, pre-contractual
+      information January 2026, fee annex from 1 Feb 2025). Default venue for the listed crypto ETPs: Euronext Milan (ETFplus)
+      via Best of Book. The commission profile a new client gets without choosing is not recorded; the ETFplus rows of the
+      profiles are compared. The zero-commission table (issuer-tied, buy-only, minimum sizes) is set aside. Holding EUR 10,000,
+      cash EUR 10,000.'
+    evidence:
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-054
+    sub_scores:
+      underlying-coverage: 75
+      savings-plans: 0
+      instrument-information: 50
+    reasons:
+      underlying-coverage:
+        reason:
+          The public zero-commission table lists crypto ETPs on twelve underlyings of the 20-asset list (BTC, ETH, BNB,
+          XRP, SOL, HYPE, LINK, ADA, NEAR, XLM, ZEC, BCH; ev-043). Baskets and BTC+gold not counted; crypto CFDs (ev-042)
+          are not ETPs.
+        not_higher:
+          'The table covers only the issuer groups with the zero-commission condition and the full instrument search
+          is after login, so it is not a complete public list of the crypto ETPs offered (L5: ten or more without a complete
+          public list count at 75).'
+        evidence:
+          - ev-043
+          - ev-042
+      savings-plans:
+        reason: The published PAC universe (864 instruments) contains no crypto ETP (ev-044).
+        evidence:
+          - ev-044
+      instrument-information:
+        reason:
+          Ticker and ISIN for each crypto ETP in the public table (ev-043); no venue column and no KID link, so 75 is
+          not met.
+        evidence:
+          - ev-043
+          - ev-054
+    basis:
+      underlying-coverage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      savings-plans:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      instrument-information:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'

@@ -1,0 +1,76 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: brokers/xtb
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-11-09'
+  - kinds:
+      - outage
+    from: '2025-11-05'
+    to: '2026-11-09'
+events:
+  - id: evt-2018-enforcement
+    kind: enforcement
+    start: '2018-09-18'
+    amount: 9900000
+    currency: PLN
+    amount_basis: press
+    action: fine
+    authority:
+      name: KNF
+      country: PL
+    subject: platform
+    summary:
+      KNF fined X-Trade Brokers DM S.A. (now XTB S.A.) PLN 9.9 million for brokerage services not in clients' best interest
+      (asymmetric price-deviation settings, 2014-2015); the Supreme Administrative Court dismissed XTB's cassation appeal (reported
+      1 Mar 2023).
+    evidence:
+      - ev-064
+  - id: evt-2025-theft
+    kind: theft
+    start: '2025'
+    compensation: pledged
+    subject: users
+    summary:
+      Account takeovers on accounts without 2FA caused client losses (one client reported about PLN 150,000; 0.017 %
+      of clients affected per XTB); XTB made 2FA mandatory and announced it would reimburse all affected clients.
+    evidence:
+      - ev-022
+      - ev-023
+  - id: evt-2025-outage
+    kind: outage
+    start: '2025-11-05'
+    end: '2025-11-05'
+    subject: platform
+    summary:
+      From about 16:00 local time clients could open but not close positions for several hours; CFD trading was suspended
+      22:00-23:00 for repairs.
+    evidence:
+      - ev-020
+  - id: evt-2026-enforcement
+    kind: enforcement
+    start: '2026-03-30'
+    amount: 20000000
+    currency: PLN
+    amount_basis: authority
+    action: fine
+    authority:
+      name: KNF
+      country: PL
+    subject: platform
+    summary:
+      KNF fined XTB S.A. PLN 20 million for appropriateness and product-governance breaches in CFD onboarding (2022-2023);
+      upheld on reconsideration by a final decision of 28 Aug 2026.
+    evidence:
+      - ev-073
+      - ev-074
+      - ev-076
+      - ev-077

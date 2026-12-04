@@ -1,0 +1,623 @@
+product_id: brokers/justtrade
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 70
+    confidence: medium
+    rationale:
+      "Rated offer: DE retail offer of the justTRADE service, contracting entity and custodian Sutor Bank GmbH (Vertragsbedingungen
+      01.07.2026, fee schedule 01.09.2026). No preset venue (the client must choose one per order, ev-027), so the rated route
+      is the cheapest venue offered for the reference order: LS Exchange or Tradegate BSX, ETP row EUR 2.90 less the venue's
+      compensation payment of EUR 1.90 (EUR 1.00 total)."
+    evidence:
+      - ev-003
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      custody-chain: 75
+      cash-protection: 100
+      investor-compensation: 50
+      securities-lending: 50
+      incidents: 75
+      account-protection: 50
+    reasons:
+      custody-chain:
+        reason:
+          Co-ownership (GS credit) or sole ownership, segregation as a third-party account not liable for the bank's
+          debts, holder Sutor Bank GmbH authorised for Depotgeschäft by BaFin. With the authorised broker as named holder
+          this blocks only 100. The AGB lien secures the client's own debts and does not lower the score.
+        not_higher:
+          The CSD is named only for German collective custody (Clearstream); foreign securities sit "in the home
+          market or country of purchase" without named custodians, and no statute is named.
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-003
+          - ev-009
+          - ev-010
+      cash-protection:
+        reason:
+          Cash is a deposit at the contracting bank, EdB EUR 100,000 named in the depositor information sheet, membership
+          confirmed in the EdB's own member list (ev-015, which also shows ESF membership), and the voluntary Einlagensicherungsfonds
+          of the Bundesverband deutscher Banken named with its scope (8.75 % of own funds per creditor). No sweep.
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-015
+          - ev-017
+          - ev-018
+      investor-compensation:
+        reason: Sutor Bank GmbH is assigned to the EdB (member list), statutory securities cover 90 % up to EUR 20,000.
+        not_higher: The limit is below EUR 50,000 and carries coinsurance.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-013
+      securities-lending:
+        reason:
+          A recorded full-text search of the service terms, special terms for securities and general terms (Wertpapierleihe,
+          Wertpapierdarlehen, Darlehen, Leihe) finds no lending clause or programme. The AGB lien secures only the client's
+          own debts and is not a pledge.
+        not_higher: No statement that client securities are not lent.
+        evidence:
+          - ev-012
+          - ev-010
+          - ev-011
+      incidents:
+        reason:
+          Dated searches of 2026-11-08 cover (a) outage news, (b) breach, leak and loss news and (c) BaFin's notices,
+          with no loss, data incident or platform-wide outage within 60 months. The BaFin fine is rated under warnings.
+        not_higher: There is no status page or incident log (status.justtrade.com does not resolve).
+        evidence:
+          - ev-062
+          - ev-061
+          - ev-063
+      account-protection:
+        reason:
+          A non-SMS factor (push via the justTRADE app) is available and set as default for web login, and payouts go
+          only to the reference account in the client's name.
+        not_higher:
+          App login uses e-mail codes only, and the change of the reference account goes by signed form scan, with
+          no second factor documented for it or for payouts.
+        evidence:
+          - ev-045
+          - ev-017
+          - ev-044
+          - ev-043
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      cash-protection:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      investor-compensation:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-08'
+      securities-lending:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      account-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  control:
+    score: 83
+    confidence: medium
+    rationale:
+      "Rated offer: DE retail offer of the justTRADE service, contracting entity and custodian Sutor Bank GmbH (Vertragsbedingungen
+      01.07.2026, fee schedule 01.09.2026). No preset venue (the client must choose one per order, ev-027), so the rated route
+      is the cheapest venue offered for the reference order: LS Exchange or Tradegate BSX, ETP row EUR 2.90 less the venue's
+      compensation payment of EUR 1.90 (EUR 1.00 total)."
+    evidence:
+      - ev-017
+      - ev-018
+      - ev-021
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+    sub_scores:
+      transfer-out: 100
+      cash-transfers: 50
+      freeze-policy: null
+    reasons:
+      transfer-out:
+        reason:
+          Single-position transfers to a domestic bank are free (EUR 0, costs borne by justTRADE), the stated time is
+          up to 3 weeks (at most 15 business days), no minimum per position appears in the fee schedule read in full, and
+          the terms state that savings-plan fractions are sold at the next plan execution. Only domestic transfers without
+          a change of beneficiary are offered, which the reference transfer does not need. Stated time only, untested.
+        evidence:
+          - ev-021
+          - ev-041
+          - ev-040
+          - ev-042
+          - ev-048
+      cash-transfers:
+        reason:
+          SEPA deposits from the client's EU accounts and SEPA payouts to the German reference account, in euro. A payout
+          limit (changeable by form) and payouts of sale proceeds after T+2 are named, not holds in normal operation.
+        not_higher: The FAQ states Sutor Bank has no SEPA Instant connection yet.
+        evidence:
+          - ev-017
+          - ev-043
+          - ev-018
+          - ev-039
+      freeze-policy:
+        reason:
+          "Not rated: Termination needs two months' notice for the securities account and the Ombudsmann der privaten
+          Banken is named, but no blocking or suspension clause is recorded (no recorded search; ev-046 to ev-050 cover termination,
+          venue stops and forced sales for a debit balance only), so 'freezing tied to listed reasons' (50 and 75) is not
+          met in full, and the 25 fault (freezing at sole discretion or for unlisted reasons) would depend on text not read
+          (rule 9; as s-broker, postbank and smartbroker in T1)."
+        evidence:
+          - ev-046
+          - ev-047
+          - ev-048
+          - ev-049
+          - ev-050
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  cost:
+    score: 93
+    confidence: medium
+    rationale:
+      "Rated offer: DE retail offer of the justTRADE service, contracting entity and custodian Sutor Bank GmbH (Vertragsbedingungen
+      01.07.2026, fee schedule 01.09.2026). No preset venue (the client must choose one per order, ev-027), so the rated route
+      is the cheapest venue offered for the reference order: LS Exchange or Tradegate BSX, ETP row EUR 2.90 less the venue's
+      compensation payment of EUR 1.90 (EUR 1.00 total)."
+    evidence:
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-027
+      - ev-039
+      - ev-065
+    sub_scores:
+      order-fees: 100
+      spread: null
+      account-fees: 100
+      fx-fees: 50
+      savings-plan-fees: 100
+    reasons:
+      order-fees:
+        reason:
+          "On the cheapest venue (LS Exchange or Tradegate BSX) the ETP order costs EUR 1.00 total including the venue's
+          compensation payment, with no venue fees: 0.10 % at EUR 1,000 and 0.01 % at EUR 10,000, mean 0.055 %. The compensation
+          payment is the venue's standard row in the fee schedule, not a promotion. At Quotrix (EUR 2.90) the mean would
+          be 0.16 % (75)."
+        evidence:
+          - ev-019
+          - ev-024
+          - ev-027
+          - ev-022
+      spread:
+        reason:
+          'Not rated (needs_test): no published spread figure; LS Exchange and Tradegate BSX are not venue-quote venues,
+          and no broker quote or test order is recorded (rule 23).'
+        evidence:
+          - ev-020
+          - ev-022
+          - ev-023
+          - ev-065
+      account-fees:
+        reason:
+          'Account and custody maintenance, closure and payouts to the reference account are free; no inactivity or
+          dormancy fee is listed: EUR 0.00 a year on the reference holding.'
+        evidence:
+          - ev-018
+          - ev-021
+          - ev-022
+      fx-fees:
+        reason:
+          The fee schedule publishes conversion at the interbank rate with a 0.40 % margin. 75 not met. The three ETP
+          venues trade in euro; see hesitations on na.
+        evidence:
+          - ev-021
+          - ev-017
+      savings-plan-fees:
+        reason:
+          EUR 0 per savings-plan execution in ETFs, ETCs and ETPs (crypto ETPs are eligible), so EUR 0.00 at EUR 100.
+          The LS Exchange spread on plan executions is not a fee.
+        evidence:
+          - ev-020
+          - ev-039
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      fx-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      savings-plan-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  regulatory:
+    score: 80
+    confidence: medium
+    rationale:
+      "Rated offer: DE retail offer of the justTRADE service, contracting entity and custodian Sutor Bank GmbH (Vertragsbedingungen
+      01.07.2026, fee schedule 01.09.2026). No preset venue (the client must choose one per order, ev-027), so the rated route
+      is the cheapest venue offered for the reference order: LS Exchange or Tradegate BSX, ETP row EUR 2.90 less the venue's
+      compensation payment of EUR 1.90 (EUR 1.00 total)."
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-004
+      - ev-050
+      - ev-051
+      - ev-054
+      - ev-059
+      - ev-060
+      - ev-061
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          The contracting entity Sutor Bank GmbH is a BaFin-supervised CRR credit institution with deposit, principal
+          broking and custody permissions (BaFin database, ESMA register). JT Technologies GmbH runs the website and app under
+          outsourcing and provides no licensed service. ev-004 (ESMA) is an open source-unreachable row of the independent
+          check; the score rests on the BaFin entry ev-003 as well.
+        evidence:
+          - ev-003
+          - ev-004
+          - ev-001
+      warnings:
+        reason:
+          'BaFin fined Sutor Bank GmbH EUR 702,500 (3 July 2025) for conflict-of-interest and recording disclosure failures,
+          a smaller fine for other financial-services breaches. 25 not met: below EUR 10 million and not for AML or sanctions.
+          The BaFin warning of 10.12.2025 about a justTRADE imitation and the other third-party warnings do not count (rule
+          24).'
+        evidence:
+          - ev-059
+          - ev-060
+          - ev-061
+      jurisdiction:
+        reason:
+          'Contracting entity in Hamburg, German law, ordinary courts, and the Ombudsmann der privaten Banken named
+          as the out-of-court route. 100 not met on the record: the documents read do not state that the route is free for
+          the consumer and binding on the bank (rule 9, low on this point).'
+        evidence:
+          - ev-050
+          - ev-051
+          - ev-003
+          - ev-054
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-08'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+  privacy:
+    score: 48
+    confidence: medium
+    rationale:
+      "Rated offer: DE retail offer of the justTRADE service, contracting entity and custodian Sutor Bank GmbH (Vertragsbedingungen
+      01.07.2026, fee schedule 01.09.2026). No preset venue (the client must choose one per order, ev-027), so the rated route
+      is the cheapest venue offered for the reference order: LS Exchange or Tradegate BSX, ETP row EUR 2.90 less the venue's
+      compensation payment of EUR 1.90 (EUR 1.00 total)."
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-034
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Identification through Deutsche Post (video, eID or branch, methods recognised under the German AML act),
+          nationality and tax residence, and the target-market check on knowledge and experience. "Information on the financial
+          situation" is listed in the bank's notice without saying who is asked, so it counts as asked on triggers.
+        not_higher: No retention period limited to the legal minimum and no statement excluding marketing use of these data.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-057
+          - ev-034
+          - ev-056
+      data-use:
+        reason:
+          "The website and app controller uses, with consent, Google Ads with enhanced conversions (hashed e-mail or
+          phone), Meta, Reddit and TikTok pixels and OpenAI Ads: advertising use with a way to refuse (consent withdrawable
+          in the broker's cookie settings). 0 not met: no sale or sharing without a way to refuse."
+        not_higher: Third-party advertising pixels go beyond consent-based cookies with group marketing.
+        evidence:
+          - ev-055
+          - ev-056
+          - ev-057
+          - ev-058
+      data-jurisdiction:
+        reason:
+          Both controllers (Sutor Bank GmbH, JT Technologies GmbH) are established in Germany. The weaker controller
+          decides.
+        not_higher:
+          The bank's notice allows transfers outside the EU where needed for orders, by law or with consent without
+          naming safeguards, and no storage region is stated for banking data (only Zendesk support data in Germany).
+        evidence:
+          - ev-057
+          - ev-055
+          - ev-056
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-08'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  usability:
+    score: 44
+    confidence: estimate
+    rationale:
+      "Rated offer: DE retail offer of the justTRADE service, contracting entity and custodian Sutor Bank GmbH (Vertragsbedingungen
+      01.07.2026, fee schedule 01.09.2026). No preset venue (the client must choose one per order, ev-027), so the rated route
+      is the cheapest venue offered for the reference order: LS Exchange or Tradegate BSX, ETP row EUR 2.90 less the venue's
+      compensation payment of EUR 1.90 (EUR 1.00 total)."
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-025
+      - ev-028
+      - ev-033
+      - ev-037
+      - ev-038
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-066
+    sub_scores:
+      onboarding: 50
+      order-ticket: 50
+      support-quality: 25
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Rated without a test, confidence estimate: the broker states about 10 minutes to an activated account (Deutsche
+          Post identification). 50 taken from the documented steps and stated time. Screens not counted.'
+        not_higher: The first deposit cannot be made by an instant rail (no SEPA Instant).
+        evidence:
+          - ev-006
+          - ev-005
+      order-ticket:
+        reason:
+          'From the app guide, confidence medium at most: the ticket requests quotes from all venues and marks the venue,
+          and limit and stop orders can be set.'
+        not_higher: No total cost amount before confirmation is shown; pre-trade cost documents sit in a separate menu.
+        evidence:
+          - ev-038
+          - ev-037
+          - ev-033
+      support-quality:
+        reason: Support by e-mail only ("usually within a few hours" on working days, not a stated target), in German.
+        not_higher: No phone or human chat channel.
+        evidence:
+          - ev-052
+          - ev-053
+          - ev-054
+          - ev-051
+      transparency:
+        reason: Dated fee schedule (01.09.2026), service terms and execution policy (01.07.2026) and general terms are public.
+        not_higher: No status page or incident reports.
+        evidence:
+          - ev-066
+          - ev-028
+          - ev-025
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      order-ticket:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  execution:
+    score: 85
+    confidence: medium
+    rationale:
+      "Rated offer: DE retail offer of the justTRADE service, contracting entity and custodian Sutor Bank GmbH (Vertragsbedingungen
+      01.07.2026, fee schedule 01.09.2026). No preset venue (the client must choose one per order, ev-027), so the rated route
+      is the cheapest venue offered for the reference order: LS Exchange or Tradegate BSX, ETP row EUR 2.90 less the venue's
+      compensation payment of EUR 1.90 (EUR 1.00 total)."
+    evidence:
+      - ev-019
+      - ev-027
+      - ev-028
+      - ev-030
+      - ev-031
+      - ev-035
+      - ev-036
+      - ev-037
+    sub_scores:
+      venues-routing: 75
+      depth: null
+      order-types-hours: 100
+    reasons:
+      venues-routing:
+        reason:
+          Agency execution as commission agent on the venue the client selects (LS Exchange, Quotrix, Tradegate BSX),
+          named in a published execution policy; the venue compensation of EUR 1.90 paid to the client and the bank's inducements
+          from product providers (up to EUR 25 or 0.25 %) are disclosed. No statement on Regulation (EU) 2024/791 found.
+        not_higher:
+          The statement that the bank receives no remuneration for routing sits only in the crypto-asset section
+          of the policy, not for ETPs, and the venues are quote-request venues; no public order book venue is established
+          in the record.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-019
+          - ev-030
+          - ev-031
+      depth:
+        reason: Not rated (needs_test); no venue-quote, broker quote or test order on the client-chosen venues (rule 23).
+        evidence:
+          - ev-027
+      order-types-hours:
+        reason:
+          Limit, stop, stop-limit, trailing stop and OCO (sell) on Quotrix and Tradegate BSX, limits valid up to 90
+          days (client-chosen validity), and hours stated per venue in the execution policy (LS Exchange to 23:00, Quotrix
+          and Tradegate to 22:00).
+        evidence:
+          - ev-036
+          - ev-037
+          - ev-028
+          - ev-035
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+  crypto-access:
+    score: 82
+    confidence: medium
+    rationale:
+      "Rated offer: DE retail offer of the justTRADE service, contracting entity and custodian Sutor Bank GmbH (Vertragsbedingungen
+      01.07.2026, fee schedule 01.09.2026). No preset venue (the client must choose one per order, ev-027), so the rated route
+      is the cheapest venue offered for the reference order: LS Exchange or Tradegate BSX, ETP row EUR 2.90 less the venue's
+      compensation payment of EUR 1.90 (EUR 1.00 total)."
+    evidence:
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-029
+      - ev-033
+      - ev-039
+    sub_scores:
+      underlying-coverage: 100
+      savings-plans: 100
+      instrument-information: 50
+    reasons:
+      underlying-coverage:
+        reason:
+          The public list before login (dated 15.04.25) shows single-asset ETPs on 10 underlyings of the 20-asset list
+          (BTC, ETH, SOL, ADA, LINK, XRP, BNB, BCH, XLM, TRX); baskets (16) not counted. The list is 19 months old while the
+          site states 94 current ETPs; medium.
+        evidence:
+          - ev-026
+          - ev-025
+          - ev-024
+      savings-plans:
+        reason:
+          The public list marks 42 crypto ETPs as plan-eligible, covering at least five underlyings (BTC, ETH, SOL,
+          XRP, ADA, BNB, BCH, XLM, TRX), and the minimum rate is EUR 25.
+        evidence:
+          - ev-025
+          - ev-039
+          - ev-029
+      instrument-information:
+        reason: The public PDF list gives an ISIN for each crypto ETP.
+        not_higher: No venue per instrument and no KID link before login (the KID is linked in the ticket after login).
+        evidence:
+          - ev-025
+          - ev-033
+    basis:
+      underlying-coverage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      savings-plans:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'
+      instrument-information:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-08'

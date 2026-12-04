@@ -1,0 +1,638 @@
+product_id: brokers/xtb
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 59
+    confidence: low
+    rationale:
+      'Rated offer: XTB account (XTB S.A. German Branch, Berlin; branch of XTB S.A., Warszawa, KNF), consumer resident
+      in DE; rated route: an order in a German-listed crypto ETP as the OMI execution policy routes it by default (XTB as
+      systematic internaliser where it quotes the product, otherwise KBC Bank N.V. to the exchange, Tradegate outside 09:00-17:30),
+      entry tier 0 % commission up to EUR 100,000 monthly turnover (the tier a new client gets).'
+    evidence:
+      - ev-004
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-030
+      - ev-080
+      - ev-081
+      - ev-082
+      - ev-083
+    sub_scores:
+      custody-chain: 75
+      cash-protection: 25
+      investor-compensation: 50
+      securities-lending: 50
+      incidents: 75
+      account-protection: 50
+    reasons:
+      custody-chain:
+        reason:
+          XTB S.A., authorised for custody by the KNF and passported, is the holder of the omnibus account in which
+          client OMIs are held separately for the client as beneficial owner, outside the insolvency estates of XTB and the
+          custodian. Fractional rights are a fiduciary claim on XTB.
+        not_higher:
+          The custodian (Depotstelle) is not named and no CSD or statute is named; with the broker as authorised
+          named holder this blocks only 100 (L2).
+        evidence:
+          - ev-008
+          - ev-009
+          - ev-004
+          - ev-010
+          - ev-011
+      cash-protection:
+        reason:
+          Client money sits on segregated XTB accounts at unnamed banks, outside XTB's insolvency estate, and is covered
+          only by the KDPW investor compensation scheme, not by a deposit guarantee scheme.
+        not_higher: No deposit-scheme cover stated.
+        evidence:
+          - ev-012
+          - ev-016
+          - ev-013
+          - ev-014
+          - ev-015
+          - ev-017
+      investor-compensation:
+        reason:
+          KDPW compensation scheme, XTB S.A. in KDPW's own participant list; 100 % up to EUR 3,000 and 90 % above, capped
+          at EUR 22,000 (coinsurance, below EUR 50,000).
+        evidence:
+          - ev-016
+          - ev-018
+      securities-lending:
+        reason:
+          Recorded full-text search of the AGB (Wertpapierleihe, verleih, Pfandrecht, Sicherheit) found no lending or
+          pledge clause; the set-off and payout-blocking rights cover the client's own due amounts (not a pledge).
+        evidence:
+          - ev-019
+      incidents:
+        reason:
+          "Low: the three dated searches exist (news, status host probe, BaFin and KNF publications); outages of 5 Nov
+          2025 (positions could not be closed for several hours) and 3 Aug 2026 (30-40 minutes) were under 24 hours. The mid-2025
+          account takeovers of clients without 2FA are third-party fraud; the record does not show that XTB's own systems
+          were breached, so they do not count (incidents 100 clause). See hesitations."
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-080
+          - ev-081
+          - ev-082
+          - ev-083
+      account-protection:
+        reason:
+          2FA is always on, by SMS or a TOTP app (a non-SMS factor available), with an emergency lock; payouts go only
+          to verified accounts in the client's name (a new one verified by online banking, a deposit or a statement).
+        not_higher: The default factor is not shown to be non-SMS.
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-030
+          - ev-026
+          - ev-022
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      cash-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      investor-compensation:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      securities-lending:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      incidents:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      account-protection:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+  control:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: XTB account (XTB S.A. German Branch, Berlin; branch of XTB S.A., Warszawa, KNF), consumer resident
+      in DE; rated route: an order in a German-listed crypto ETP as the OMI execution policy routes it by default (XTB as
+      systematic internaliser where it quotes the product, otherwise KBC Bank N.V. to the exchange, Tradegate outside 09:00-17:30),
+      entry tier 0 % commission up to EUR 100,000 monthly turnover (the tier a new client gets).'
+    evidence:
+      - ev-010
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+    sub_scores:
+      transfer-out: 25
+      cash-transfers: 50
+      freeze-policy: 75
+    reasons:
+      transfer-out:
+        reason:
+          'Outgoing OMI transfers cost EUR 25 per ISIN: EUR 75 for the reference transfer of three positions, more than
+          EUR 50. Fractional Rights cannot be transferred.'
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-010
+          - ev-029
+      cash-transfers:
+        reason:
+          Deposits by bank transfer (usually 1 working day) from verified own accounts, withdrawals in EUR executed
+          by the next working day. Card and PayPal deposits named, not rated.
+        not_higher: The 'instant transfer, usually within hours' is not shown to be an instant rail.
+        evidence:
+          - ev-026
+          - ev-030
+          - ev-031
+          - ev-025
+      freeze-policy:
+        reason:
+          "Low: blocks and restrictions are tied to listed reasons (missing AML data, suspected abuse) with reasons
+          and expected duration given; XTB terminates only for good cause with one month's notice (no ordinary termination
+          right in the terms read); the Polish Financial Ombudsman is named; no inactive-account closure."
+        not_higher:
+          During the notice only closing and selling are allowed (no stated transfer choice), and no notice before
+          an instrument is withdrawn.
+        evidence:
+          - ev-032
+          - ev-033
+          - ev-034
+          - ev-035
+          - ev-036
+          - ev-037
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  cost:
+    score: 93
+    confidence: low
+    rationale:
+      'Rated offer: XTB account (XTB S.A. German Branch, Berlin; branch of XTB S.A., Warszawa, KNF), consumer resident
+      in DE; rated route: an order in a German-listed crypto ETP as the OMI execution policy routes it by default (XTB as
+      systematic internaliser where it quotes the product, otherwise KBC Bank N.V. to the exchange, Tradegate outside 09:00-17:30),
+      entry tier 0 % commission up to EUR 100,000 monthly turnover (the tier a new client gets).'
+    evidence:
+      - ev-031
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-051
+    sub_scores:
+      order-fees: 100
+      spread: null
+      account-fees: 100
+      fx-fees: 50
+      savings-plan-fees: 100
+    reasons:
+      order-fees:
+        reason:
+          'Low: the entry turnover tier is 0 % commission (minimum EUR 0) up to EUR 100,000 monthly turnover: EUR 0.00
+          on both reference orders; no venue or third-party fee stated and no third-party payments received. Higher tiers
+          (0.2 %, min EUR 10) are above the entry tier. See hesitations.'
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-040
+      spread:
+        reason:
+          'Not rated (needs_test): no spread figure for OMIs; XTB publishes firm SI quotes before login for some crypto
+          ETPs, but they were not captured as a rule-23 measurement at the reference sizes.'
+        evidence:
+          - ev-049
+          - ev-051
+          - ev-048
+          - ev-045
+          - ev-046
+      account-fees:
+        reason:
+          Account and custody EUR 0, withdrawals and bank-transfer deposits free, no fee for keeping an account open
+          or for closing it; yearly cost EUR 0.
+        evidence:
+          - ev-031
+          - ev-036
+          - ev-039
+          - ev-037
+      fx-fees:
+        reason:
+          0.5 % on trades in another currency than the account currency, more than 0.25 % and at most 0.50 % (0.8 %
+          only for transfers between currency accounts at weekends, not the order conversion).
+        evidence:
+          - ev-038
+          - ev-031
+          - ev-041
+      savings-plan-fees:
+        reason:
+          Savings-plan purchases are commission-free within the turnover tier, EUR 0 at EUR 100; crypto eligibility
+          is not stated, so the ETF row applies.
+        evidence:
+          - ev-042
+          - ev-044
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      fx-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      savings-plan-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  regulatory:
+    score: 80
+    confidence: low
+    rationale:
+      'Rated offer: XTB account (XTB S.A. German Branch, Berlin; branch of XTB S.A., Warszawa, KNF), consumer resident
+      in DE; rated route: an order in a German-listed crypto ETP as the OMI execution policy routes it by default (XTB as
+      systematic internaliser where it quotes the product, otherwise KBC Bank N.V. to the exchange, Tradegate outside 09:00-17:30),
+      entry tier 0 % commission up to EUR 100,000 monthly turnover (the tier a new client gets).'
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-035
+      - ev-063
+      - ev-064
+      - ev-065
+      - ev-071
+      - ev-072
+      - ev-073
+      - ev-074
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          XTB S.A. is a KNF-authorised investment firm with execution, own-account dealing and safekeeping (ESMA register),
+          serving DE through its BaFin-registered branch; home-state prudential supervision counts (Q12a). The KNF register
+          itself was not read.
+        evidence:
+          - ev-004
+          - ev-005
+          - ev-001
+          - ev-003
+          - ev-006
+      warnings:
+        reason:
+          'The KNF fined XTB S.A. PLN 20 million (about EUR 4.7 million) on 30 Mar 2026 for appropriateness, target-market,
+          conflict and CFD risk-information breaches, upheld on 28 Aug 2026: below EUR 10 million and not for AML or sanctions.
+          The 2018 fine is older than 60 months. BaFin and FCA entries are impersonation warnings and do not count.'
+        evidence:
+          - ev-063
+          - ev-064
+          - ev-065
+          - ev-071
+          - ev-072
+          - ev-073
+          - ev-074
+      jurisdiction:
+        reason:
+          XTB S.A. (Poland, covered) via its Berlin branch; the client may sue at the court of residence; the Polish
+          Financial Ombudsman is named.
+        not_higher:
+          No governing-law clause was found, so preserved home law is not shown, and the ombudsman is not shown
+          to bind the broker.
+        evidence:
+          - ev-035
+          - ev-001
+          - ev-003
+          - ev-004
+    basis:
+      licence:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-06'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-06'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+  privacy:
+    score: 32
+    confidence: low
+    rationale:
+      'Rated offer: XTB account (XTB S.A. German Branch, Berlin; branch of XTB S.A., Warszawa, KNF), consumer resident
+      in DE; rated route: an order in a German-listed crypto ETP as the OMI execution policy routes it by default (XTB as
+      systematic internaliser where it quotes the product, otherwise KBC Bank N.V. to the exchange, Tradegate outside 09:00-17:30),
+      entry tier 0 % commission up to EUR 100,000 monthly turnover (the tier a new client gets).'
+    evidence:
+      - ev-005
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-069
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          The Google Play declaration states collection of device IDs and of installed apps (shared for analytics),
+          the 25 fault. The declaration also lists ethnic origin; the 0 anchor names the privacy policy, which in the sources
+          read lists no special-category data, so it is not applied. Onboarding itself asks identity, tax data, ID photo with
+          video selfie and knowledge and experience only.
+        evidence:
+          - ev-069
+          - ev-055
+          - ev-057
+          - ev-056
+          - ev-058
+      data-use:
+        reason:
+          The Play declaration states e-mail, user IDs and phone number used for advertising or marketing; direct marketing
+          relies on consent or legitimate interest with a right to object (a refusal exists).
+        evidence:
+          - ev-059
+          - ev-069
+          - ev-058
+      data-jurisdiction:
+        reason:
+          Controller XTB S.A. German Branch (Berlin); transfers outside the EEA under adequacy, SCCs, codes or BCRs,
+          to countries not named; no storage region stated.
+        evidence:
+          - ev-058
+          - ev-060
+          - ev-005
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+  usability:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: XTB account (XTB S.A. German Branch, Berlin; branch of XTB S.A., Warszawa, KNF), consumer resident
+      in DE; rated route: an order in a German-listed crypto ETP as the OMI execution policy routes it by default (XTB as
+      systematic internaliser where it quotes the product, otherwise KBC Bank N.V. to the exchange, Tradegate outside 09:00-17:30),
+      entry tier 0 % commission up to EUR 100,000 monthly turnover (the tier a new client gets).'
+    evidence:
+      - ev-007
+      - ev-035
+      - ev-038
+      - ev-045
+      - ev-048
+      - ev-049
+      - ev-052
+      - ev-055
+      - ev-056
+      - ev-061
+      - ev-062
+      - ev-082
+    sub_scores:
+      onboarding: null
+      order-ticket: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: "Not rated: no test; 'investing possible within minutes' gives no number, so it is not a stated time (D4)."
+        evidence:
+          - ev-055
+          - ev-056
+      order-ticket:
+        reason:
+          'Not rated: no public description or screenshot of the ticket after the recorded search of the help centre
+          and execution policy.'
+        evidence:
+          - ev-045
+      support-quality:
+        reason: German phone line Monday to Friday 09:00-18:00.
+        not_higher: Complaints are answered within 30 days (60 in complex cases), more than 15 business days.
+        evidence:
+          - ev-061
+          - ev-062
+          - ev-035
+      transparency:
+        reason:
+          Dated AGB and fee schedule (27.10.2026) and execution policy are public; no status page (the Statuspage host
+          is inactive).
+        evidence:
+          - ev-007
+          - ev-038
+          - ev-082
+          - ev-045
+          - ev-048
+          - ev-049
+          - ev-052
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      order-ticket:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  execution:
+    score: 60
+    confidence: low
+    rationale:
+      'Rated offer: XTB account (XTB S.A. German Branch, Berlin; branch of XTB S.A., Warszawa, KNF), consumer resident
+      in DE; rated route: an order in a German-listed crypto ETP as the OMI execution policy routes it by default (XTB as
+      systematic internaliser where it quotes the product, otherwise KBC Bank N.V. to the exchange, Tradegate outside 09:00-17:30),
+      entry tier 0 % commission up to EUR 100,000 monthly turnover (the tier a new client gets).'
+    evidence:
+      - ev-040
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-053
+    sub_scores:
+      venues-routing: 50
+      depth: null
+      order-types-hours: 75
+    reasons:
+      venues-routing:
+        reason:
+          'For the crypto ETPs it quotes XTB executes by default as systematic internaliser, against itself, under a
+          published policy that names it; other ETPs go via KBC Bank to named exchanges or SIs, Tradegate outside 09:00-17:30.
+          XTB states it receives no third-party payments; no client venue choice. Low: whether the reference BTC ETP is one
+          of the three SI products decides 50 or 75.'
+        evidence:
+          - ev-045
+          - ev-046
+          - ev-047
+          - ev-048
+          - ev-040
+          - ev-049
+          - ev-050
+      depth:
+        reason: 'Not rated (needs_test): SI quotes show volume but were not measured at both reference sizes.'
+        evidence:
+          - ev-049
+          - ev-047
+      order-types-hours:
+        reason:
+          Market, limit and stop orders, and instruments with 07:30-22:00 hours route to Tradegate outside the Xetra
+          session.
+        not_higher:
+          No further conditional order type, and limit and stop orders are valid until executed or cancelled rather
+          than to a chosen date.
+        evidence:
+          - ev-053
+          - ev-046
+          - ev-047
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  crypto-access:
+    score: 63
+    confidence: low
+    rationale:
+      'Rated offer: XTB account (XTB S.A. German Branch, Berlin; branch of XTB S.A., Warszawa, KNF), consumer resident
+      in DE; rated route: an order in a German-listed crypto ETP as the OMI execution policy routes it by default (XTB as
+      systematic internaliser where it quotes the product, otherwise KBC Bank N.V. to the exchange, Tradegate outside 09:00-17:30),
+      entry tier 0 % commission up to EUR 100,000 monthly turnover (the tier a new client gets).'
+    evidence:
+      - ev-043
+      - ev-044
+      - ev-066
+      - ev-067
+      - ev-068
+    sub_scores:
+      underlying-coverage: 75
+      savings-plans: null
+      instrument-information: 50
+    reasons:
+      underlying-coverage:
+        reason:
+          Public instrument pages show single-asset crypto ETPs on nine of the 20-asset list (BTC, ETH, BNB, XRP, SOL,
+          HYPE, LINK, ADA, NEAR), six or more. Baskets (incl. a stablecoin basket) not counted. The direct crypto offer (exchanges/xtb)
+          earns nothing here.
+        not_higher: Fewer than ten.
+        evidence:
+          - ev-066
+          - ev-067
+          - ev-068
+      savings-plans:
+        reason:
+          'Not rated: savings plans cover ETFs and shares; ETNs and ETCs are not named and the crypto pages carry no
+          savings-plan flag, so eligibility is not established (rule 6).'
+        evidence:
+          - ev-043
+          - ev-044
+      instrument-information:
+        reason: Public instrument pages give ISIN and XTB symbol for each crypto ETP shown.
+        not_higher: No KID link and no venue beyond the symbol's listing suffix, and no complete list.
+        evidence:
+          - ev-066
+          - ev-067
+    basis:
+      underlying-coverage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      savings-plans:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      instrument-information:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'

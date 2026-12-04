@@ -1,0 +1,547 @@
+product_id: brokers/fidelity
+method_version: 1.5.0
+rated_for: US
+criteria:
+  security:
+    score: 51
+    confidence: medium
+    rationale:
+      'Rated offer: US offer of Fidelity Brokerage Services LLC (individual brokerage account, Customer Agreement
+      with Form CRS of 25 Sep 2026; clearing and custody National Financial Services LLC), online buy of a US-listed spot
+      bitcoin ETP (FBTC; the reference ETP is not offered on a US venue, so the ETF row applies), about USD 1,160 and USD
+      11,600, default routing by the Order Flow Management Team. FBTC is not on the 5 % ETF service-fee list. Rule 18: Fidelity
+      Investments serves the US only (Fidelity International is a separate product); access shown in the US.'
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-011
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-029
+      - ev-030
+      - ev-032
+      - ev-037
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-050
+      - ev-051
+    sub_scores:
+      custody-chain: 75
+      cash-protection: 25
+      investor-compensation: 100
+      securities-lending: 50
+      incidents: 25
+      account-protection: 25
+    reasons:
+      custody-chain:
+        reason:
+          'Securities are custodied by the named affiliated clearing broker-dealer National Financial Services LLC (SIPC
+          member), segregated under the US broker-dealer customer protection rules: 75 for a US offer.'
+        not_higher: The depository below NFS and the statute are not named in the documents read.
+        evidence:
+          - ev-001
+          - ev-025
+          - ev-011
+      cash-protection:
+        reason:
+          'Cash awaiting investment sits in the core position: a money market fund (SPAXX or FZFXX, securities, not
+          deposits), or a free credit balance that Fidelity may use in its business, covered only by SIPC; the FDIC sweep
+          applies to the Cash Management Account and IRAs, not the rated brokerage account by default: MMF units or SIPC cash
+          cover = 25.'
+        evidence:
+          - ev-002
+          - ev-003
+          - ev-024
+          - ev-023
+          - ev-026
+      investor-compensation:
+        reason:
+          'FBS and NFS are on the SIPC member list; SIPC up to USD 500,000 per customer (about EUR 445,600, incl. USD
+          250,000 cash), no coinsurance: at least EUR 250,000 = 100. Excess of SIPC (USD 1 billion aggregate) named.'
+        evidence:
+          - ev-023
+          - ev-025
+          - ev-026
+      securities-lending:
+        reason:
+          Fully paid lending is a client choice under a separate agreement with NFS (opt-in), but neither collateral
+          nor the client's revenue share is stated. Fractional shares are never lent; margin-account rehypothecation is outside
+          the rated cash account (named).
+        evidence:
+          - ev-009
+          - ev-008
+          - ev-007
+      incidents:
+        reason:
+          "Between 17 and 19 Aug 2024 an attacker used two customer accounts to access personal information of over
+          77,000 customers (Maine AG filing); the related Massachusetts finding (Apr 2026) concerns customers seeing other
+          customers' document images: a customer-data incident exposing account data within 36 months = 25. Clients were
+          compensated only through a USD 2.5 million class settlement; no asset loss. The 5 Aug 2024 intermittent outages
+          for some customers, confirmed by Fidelity (Reuters, read in the client's Chrome on 2026-11-09, ev-050), were not
+          platform-wide over 24 hours; Investopedia (ev-051) adds that the settlement was made without admission of fault,
+          with payouts up to USD 5,000."
+        evidence:
+          - ev-032
+          - ev-044
+          - ev-045
+          - ev-046
+          - ev-037
+          - ev-050
+          - ev-051
+      account-protection:
+        reason:
+          'Multi-factor authentication with passkeys or other options is available for logins and important transactions,
+          but its default and the payout-account rules are not stated: a second factor is available and 50 is not shown =
+          25. The Customer Protection Guarantee is named; it would count only at 100.'
+        evidence:
+          - ev-030
+          - ev-029
+          - ev-037
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      cash-protection:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      investor-compensation:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      securities-lending:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      account-protection:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+  control:
+    score: 50
+    confidence: low
+    rationale:
+      'Rated offer: US offer of Fidelity Brokerage Services LLC (individual brokerage account, Customer Agreement
+      with Form CRS of 25 Sep 2026; clearing and custody National Financial Services LLC), online buy of a US-listed spot
+      bitcoin ETP (FBTC; the reference ETP is not offered on a US venue, so the ETF row applies), about USD 1,160 and USD
+      11,600, default routing by the Order Flow Management Team. FBTC is not on the 5 % ETF service-fee list. Rule 18: Fidelity
+      Investments serves the US only (Fidelity International is a separate product); access shown in the US.'
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-010
+      - ev-013
+      - ev-033
+      - ev-040
+    sub_scores:
+      transfer-out: 75
+      cash-transfers: null
+      freeze-policy: 25
+    reasons:
+      transfer-out:
+        reason:
+          Transfers out are possible and the fee schedule read in full shows no outgoing transfer fee (counts as none);
+          residual fractions are sold the business day after the whole-share position is transferred (fractions stated).
+        not_higher: No transfer time is stated.
+        evidence:
+          - ev-007
+          - ev-013
+          - ev-040
+      cash-transfers:
+        reason:
+          'Linked-bank (ACH) transfers and wires in both directions are offered, but hold times are on a separate page
+          that was not read, so whether a hold fault (25 or 0) applies is not established: not rated (rule 9).'
+        evidence:
+          - ev-033
+      freeze-policy:
+        reason:
+          'Fidelity may freeze an account or suspend services at any time without notice and close an account at any
+          time for any reason without notice. Not 0: disputes go to pre-dispute arbitration in the US (FINRA forum assumed,
+          a regulator-run route, Q19). Small inactive accounts are liquidated and paid out by cheque (no forfeiture).'
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-010
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  cost:
+    score: 89
+    confidence: medium
+    rationale:
+      'Rated offer: US offer of Fidelity Brokerage Services LLC (individual brokerage account, Customer Agreement
+      with Form CRS of 25 Sep 2026; clearing and custody National Financial Services LLC), online buy of a US-listed spot
+      bitcoin ETP (FBTC; the reference ETP is not offered on a US venue, so the ETF row applies), about USD 1,160 and USD
+      11,600, default routing by the Order Flow Management Team. FBTC is not on the 5 % ETF service-fee list. Rule 18: Fidelity
+      Investments serves the US only (Fidelity International is a separate product); access shown in the US.'
+    evidence:
+      - ev-013
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-027
+    sub_scores:
+      order-fees: 100
+      spread: null
+      account-fees: 100
+      fx-fees: 25
+      savings-plan-fees: null
+    reasons:
+      order-fees:
+        reason:
+          'Online US ETF buys USD 0.00 commission; the spot crypto ETPs are not on the 5 % service-fee list; the Additional
+          Assessment applies to sells only: 0 % = 100.'
+        evidence:
+          - ev-013
+          - ev-018
+          - ev-017
+      spread:
+        reason:
+          "The published average effective spread (USD 0.0056 per share vs the midpoint, Q1 2026) covers all equities
+          and ETFs, not the reference order's instrument (Q18), so it is not a rule 23 source for this instrument: not rated
+          (see hesitations)."
+        evidence:
+          - ev-027
+      account-fees:
+        reason:
+          'No account, custody, inactivity or closure fee on the reference holding (the Residual Balance Maintenance
+          Fee applies only below USD 100); ACH free: USD 0 = 100.'
+        evidence:
+          - ev-016
+          - ev-019
+      fx-fees:
+        reason:
+          "International trading is offered for the account at 1.0 % of principal below USD 100,000: more than 0.50
+          % and at most 1.00 % = 25. The research's 'not applicable' does not hold under L11 (an international service
+          of the same account rules out na)."
+        evidence:
+          - ev-016
+      savings-plan-fees:
+        reason:
+          'Recurring investments are mentioned on the account page, but whether they cover ETFs and at what fee is not
+          documented (fee schedule has no line): not rated (not found, not na).'
+        evidence:
+          - ev-019
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      savings-plan-fees:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  regulatory:
+    score: 75
+    confidence: high
+    rationale:
+      'Rated offer: US offer of Fidelity Brokerage Services LLC (individual brokerage account, Customer Agreement
+      with Form CRS of 25 Sep 2026; clearing and custody National Financial Services LLC), online buy of a US-listed spot
+      bitcoin ETP (FBTC; the reference ETP is not offered on a US venue, so the ETF row applies), about USD 1,160 and USD
+      11,600, default routing by the Order Flow Management Team. FBTC is not on the 5 % ETF service-fee list. Rule 18: Fidelity
+      Investments serves the US only (Fidelity International is a separate product); access shown in the US.'
+    evidence:
+      - ev-001
+      - ev-010
+      - ev-025
+      - ev-031
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          FBS is an SEC-registered broker-dealer (CRD 7784), FINRA and SIPC member, clearing through NFS (CRD 13041),
+          both registered in 53 states.
+        evidence:
+          - ev-001
+          - ev-025
+          - ev-035
+          - ev-036
+      warnings:
+        reason:
+          'Within 60 months: Massachusetts USD 1.25 million (Apr 2026, cybersecurity controls), FINRA USD 600,000 (Jan
+          2025) and USD 900,000 (Oct 2023), Massachusetts USD 750,000 (Oct 2023), NFS FINRA USD 100,000 and USD 175,000: smaller
+          fines for breaches of financial-services law, none above EUR 10 million and none for AML = 50.'
+        evidence:
+          - ev-031
+          - ev-037
+          - ev-038
+          - ev-039
+          - ev-040
+      jurisdiction:
+        reason:
+          'Smithfield, RI entity, Massachusetts law, a pre-dispute arbitration clause whose forum is not recorded (not
+          shown to be FINRA): private arbitration only = 50 (see hesitations).'
+        evidence:
+          - ev-010
+          - ev-025
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-06'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-06'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+  privacy:
+    score: 14
+    confidence: low
+    rationale:
+      'Rated offer: US offer of Fidelity Brokerage Services LLC (individual brokerage account, Customer Agreement
+      with Form CRS of 25 Sep 2026; clearing and custody National Financial Services LLC), online buy of a US-listed spot
+      bitcoin ETP (FBTC; the reference ETP is not offered on a US venue, so the ETF row applies), about USD 1,160 and USD
+      11,600, default routing by the Order Flow Management Team. FBTC is not on the 5 % ETF service-fee list. Rule 18: Fidelity
+      Investments serves the US only (Fidelity International is a separate product); access shown in the US.'
+    evidence:
+      - ev-011
+      - ev-034
+    sub_scores:
+      kyc-scope: null
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          "The categories asked at opening are not described publicly (recorded search of the Customer Agreement and
+          account page); the privacy notice's portfolio and credit-bureau categories do not decide a rung: not rated."
+        evidence:
+          - ev-011
+      data-use:
+        reason:
+          'No sharing with non-affiliates for marketing, but the Android app carried marketing and attribution SDKs
+          (Branch, Localytics, Adobe Experience Cloud) per Exodus (2023 build): 50 is not shown, 25 is the floor (D1).'
+        evidence:
+          - ev-011
+          - ev-034
+      data-jurisdiction:
+        reason:
+          "The privacy notice names 'Fidelity' and its affiliates collectively, not the legal entity that controls
+          the client's data, and no storage location (recorded search of the notice and the August 2026 policy): a group
+          named collectively does not identify the controller (L9) = 0."
+        evidence:
+          - ev-011
+    basis:
+      kyc-scope:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      data-jurisdiction:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  usability:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: US offer of Fidelity Brokerage Services LLC (individual brokerage account, Customer Agreement
+      with Form CRS of 25 Sep 2026; clearing and custody National Financial Services LLC), online buy of a US-listed spot
+      bitcoin ETP (FBTC; the reference ETP is not offered on a US venue, so the ETF row applies), about USD 1,160 and USD
+      11,600, default routing by the Order Flow Management Team. FBTC is not on the 5 % ETF service-fee list. Rule 18: Fidelity
+      Investments serves the US only (Fidelity International is a separate product); access shown in the US.'
+    evidence:
+      - ev-001
+      - ev-013
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-027
+      - ev-028
+    sub_scores:
+      onboarding: null
+      order-ticket: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: "No test; 'answering a few questions online', 'in minutes', is not a number (D4): not rated."
+        evidence:
+          - ev-019
+          - ev-018
+      order-ticket:
+        reason: 'Needs_test: no cited page shows the ticket: not rated.'
+      support-quality:
+        reason: Live phone and chat support 24/7 in English.
+        not_higher: No published complaint procedure with a deadline.
+        evidence:
+          - ev-019
+          - ev-018
+      transparency:
+        reason:
+          'Public fee schedule with the dated Customer Agreement (25 Sep 2026) and execution statistics. No status page.
+          Criterion below its minimum (45 of 100 rated): not scored.'
+        evidence:
+          - ev-013
+          - ev-017
+          - ev-001
+          - ev-027
+          - ev-028
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      order-ticket:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  execution:
+    score: 56
+    confidence: medium
+    rationale:
+      'Rated offer: US offer of Fidelity Brokerage Services LLC (individual brokerage account, Customer Agreement
+      with Form CRS of 25 Sep 2026; clearing and custody National Financial Services LLC), online buy of a US-listed spot
+      bitcoin ETP (FBTC; the reference ETP is not offered on a US venue, so the ETF row applies), about USD 1,160 and USD
+      11,600, default routing by the Order Flow Management Team. FBTC is not on the 5 % ETF service-fee list. Rule 18: Fidelity
+      Investments serves the US only (Fidelity International is a separate product); access shown in the US.'
+    evidence:
+      - ev-012
+      - ev-014
+      - ev-027
+      - ev-028
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+    sub_scores:
+      venues-routing: 75
+      depth: null
+      order-types-hours: 25
+    reasons:
+      venues-routing:
+        reason:
+          'Routing to market centres named in the Q3 2026 Rule 606 report (Nasdaq, NYSE, Citadel, Virtu, G1, CrossStream
+          ATS, NYSE Arca) under the order-flow management policy; remuneration for directing orders disclosed with its amounts:
+          75 for a US offer (Q21).'
+        not_higher: Payment is received.
+        evidence:
+          - ev-027
+          - ev-014
+          - ev-028
+          - ev-040
+          - ev-041
+          - ev-042
+          - ev-043
+      depth:
+        reason: 'Needs_test: no rule 23 source.'
+        evidence:
+          - ev-027
+      order-types-hours:
+        reason:
+          Market and limit orders, standard hours 09:30-16:00 with extended hours; order types beyond market and limit
+          are not documented in the files read (recorded).
+        evidence:
+          - ev-012
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  crypto-access:
+    score: 50
+    confidence: medium
+    rationale:
+      'Rated offer: US offer of Fidelity Brokerage Services LLC (individual brokerage account, Customer Agreement
+      with Form CRS of 25 Sep 2026; clearing and custody National Financial Services LLC), online buy of a US-listed spot
+      bitcoin ETP (FBTC; the reference ETP is not offered on a US venue, so the ETF row applies), about USD 1,160 and USD
+      11,600, default routing by the Order Flow Management Team. FBTC is not on the 5 % ETF service-fee list. Rule 18: Fidelity
+      Investments serves the US only (Fidelity International is a separate product); access shown in the US.'
+    evidence:
+      - ev-020
+    sub_scores:
+      underlying-coverage: 50
+      savings-plans: null
+      instrument-information: 50
+    reasons:
+      underlying-coverage:
+        reason:
+          'Spot crypto ETPs on BTC (FBTC), ETH (FETH) and SOL (FSOL) on the public crypto funds page: three underlyings
+          = 50. Third-party crypto ETPs were not checked (screener blocked), so more is not established (rule 9, low). Designated
+          Investments Agreement gate named (rule 24).'
+        evidence:
+          - ev-020
+      savings-plans:
+        reason: 'Recurring investments exist, but whether crypto ETPs are eligible is not stated: not rated (anchor clause).'
+      instrument-information:
+        reason:
+          The public crypto funds page gives the tickers with prospectus links (for a US offer the ticker with prospectus
+          is the identifier, L6), without the venue. 75 needs the venue for each.
+        evidence:
+          - ev-020
+    basis:
+      underlying-coverage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      savings-plans:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      instrument-information:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'

@@ -1,0 +1,530 @@
+product_id: brokers/firstrade
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 55
+    confidence: low
+    rationale:
+      'Rated offer: DE resident consumer, Firstrade international individual account of Firstrade Securities Inc.
+      (Flushing NY, SEC/FINRA/SIPC), cleared and carried by Apex Clearing Corporation (Customer Account Agreement FTCAA202607);
+      USD account, US-listed securities only (ev-021), funded by international wire or US ACH (ev-019). The reference instrument
+      is not offered: the online ETF row (USD 0). Amounts at USD 1.1224 per EUR, the ECB euro reference rate of 2026-11-05
+      in the record (nordnet ev-049; L-R11).'
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-017
+      - ev-028
+      - ev-031
+    sub_scores:
+      custody-chain: null
+      cash-protection: 25
+      investor-compensation: 100
+      securities-lending: 50
+      incidents: 75
+      account-protection: 25
+    reasons:
+      custody-chain:
+        reason:
+          "Not rated: Firstrade holds no assets; the named clearing firm Apex Clearing Corporation carries all accounts,
+          funds and securities (ev-002), but the record holds no statement of the client's ownership and segregation and
+          no recorded search for one, so 50 and 75 are not met and the 25 fault needs a recorded search (rule 3). For the
+          DE offer rated under L-R12, 75 would also need a holder authorised for safekeeping in or passported into DE, which
+          Apex is not shown to be. Apex's pledge right for amounts due (ev-010) secures the client's own debts."
+        evidence:
+          - ev-002
+          - ev-010
+      cash-protection:
+        reason:
+          "Free cash at Apex is covered by SIPC cash cover (ev-008); the FDIC Program Bank sweep applies 'when an account
+          is enrolled' (ev-009), not shown as the default, so the reference balance sits outside deposit cover by default.
+          Low: the enrolment default is not stated."
+        evidence:
+          - ev-008
+          - ev-009
+          - ev-007
+      investor-compensation:
+        reason:
+          "Firstrade is on the SIPC member list (ev-006); SIPC USD 500,000 incl. USD 250,000 cash (ev-007), at least
+          EUR 250,000. Apex's excess policy (USD 37.5 million per customer) named. L-R11: USD 500,000 = EUR 445,474 at USD
+          1.1224 per EUR, the ECB euro reference rate of 2026-11-05 in the record (nordnet ev-049; L-R11). L-R12: SIPC protects
+          the customers of the member firm, international accounts included as far as the record shows; unchanged for the
+          DE offer."
+        evidence:
+          - ev-008
+          - ev-006
+          - ev-007
+      securities-lending:
+        reason:
+          Fully paid lending only after signing the Apex lending agreement (opt-in), but collateral level and the client's
+          revenue share are not stated in the record. Margin lending is outside the cash account. Apex's 2025 FINRA fine on
+          enrolments is a warnings matter.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-005
+      incidents:
+        reason:
+          The dated news search with outage, breach, hack, loss and FINRA terms found no incident (ev-031) and the supervisors'
+          records in BrokerCheck for Firstrade and Apex show no client-asset loss or data incident (ev-001, ev-005), within
+          60 months.
+        not_higher: No status page.
+        evidence:
+          - ev-031
+          - ev-001
+          - ev-005
+      account-protection:
+        reason:
+          Multi-factor authentication is offered (ev-028), factor type and default not stated; withdrawals go only to
+          the source account for 60 days after a deposit (ev-017), not generally. 50 not met.
+        evidence:
+          - ev-028
+          - ev-017
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      cash-protection:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      investor-compensation:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      securities-lending:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      account-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  control:
+    score: 25
+    confidence: low
+    rationale:
+      'Rated offer: DE resident consumer, Firstrade international individual account of Firstrade Securities Inc.
+      (Flushing NY, SEC/FINRA/SIPC), cleared and carried by Apex Clearing Corporation (Customer Account Agreement FTCAA202607);
+      USD account, US-listed securities only (ev-021), funded by international wire or US ACH (ev-019). The reference instrument
+      is not offered: the online ETF row (USD 0). Amounts at USD 1.1224 per EUR, the ECB euro reference rate of 2026-11-05
+      in the record (nordnet ev-049; L-R11).'
+    evidence:
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-023
+      - ev-024
+      - ev-025
+    sub_scores:
+      transfer-out: null
+      cash-transfers: 25
+      freeze-policy: 25
+    reasons:
+      transfer-out:
+        reason:
+          'Not rated (L-R12, DE offer): outgoing ACAT transfers cost USD 75 (full) or USD 55 (partial) and go only to
+          US institutions (ev-015); the reference transfer is to a custodian in the rated jurisdiction (DE), and the record
+          does not state whether or at what fee a transfer to a German custodian is possible (gaps.yaml: non-US transfer route
+          not stated).'
+        evidence:
+          - ev-015
+      cash-transfers:
+        reason:
+          'L-R12, DE offer: an international account is funded by wire (1-2 business days) or by ACH from a US bank
+          (ev-019, ev-018), and payouts go by ACH, check or wire (ev-017, ev-016); the account is in USD and no SEPA rail
+          exists, so deposits and payouts in EUR are possible only by international transfer and every EUR deposit becomes
+          USD. Low.'
+        evidence:
+          - ev-018
+          - ev-016
+          - ev-017
+      freeze-policy:
+        reason:
+          Firstrade may terminate, close, deactivate or block an account at any time at its sole discretion and liquidate
+          account property (ev-023). FINRA arbitration (ev-024) is the external route, so not 0.
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-025
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  cost:
+    score: 83
+    confidence: low
+    rationale:
+      'Rated offer: DE resident consumer, Firstrade international individual account of Firstrade Securities Inc.
+      (Flushing NY, SEC/FINRA/SIPC), cleared and carried by Apex Clearing Corporation (Customer Account Agreement FTCAA202607);
+      USD account, US-listed securities only (ev-021), funded by international wire or US ACH (ev-019). The reference instrument
+      is not offered: the online ETF row (USD 0). Amounts at USD 1.1224 per EUR, the ECB euro reference rate of 2026-11-05
+      in the record (nordnet ev-049; L-R11).'
+    evidence:
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-016
+      - ev-021
+      - ev-025
+    sub_scores:
+      order-fees: 100
+      spread: null
+      account-fees: 50
+      fx-fees: null
+      savings-plan-fees: na
+    reasons:
+      order-fees:
+        reason: ETFs USD 0 per online trade (ev-012); the SEC fee applies to sells only.
+        evidence:
+          - ev-012
+          - ev-013
+      spread:
+        reason: 'Not rated: needs_test.'
+        evidence:
+          - ev-014
+      account-fees:
+        reason:
+          'L-R12, DE offer: no account maintenance or custody fee and no inactivity fee (ev-013); with no domestic rail
+          for a DE client, the reference payout goes by wire at USD 25 (ev-016), EUR 22.27 at USD 1.1224 per EUR, the ECB
+          euro reference rate of 2026-11-05 in the record (nordnet ev-049; L-R11); incoming wires carry no Firstrade fee:
+          about EUR 22 a year, more than EUR 10 and at most EUR 25. Low.'
+        evidence:
+          - ev-013
+          - ev-016
+          - ev-025
+      fx-fees:
+        reason:
+          "Not rated (L-R12, DE offer): the account holds only US-listed securities in USD (ev-021), which is not the
+          currency of the rated jurisdiction, so na does not apply; the record says the conversion happens at the client's
+          bank before funding and does not show whether Firstrade or Apex converts EUR wires or at what markup, so there is
+          no broker markup on the record to rate (tastytrade reading)."
+        evidence:
+          - ev-021
+      savings-plan-fees:
+        reason:
+          'Na clause: no savings-plan or recurring-investment service found (recorded search of pricing, ETF and international
+          pages).'
+        evidence:
+          - ev-012
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  regulatory:
+    score: 32
+    confidence: low
+    rationale:
+      'Rated offer: DE resident consumer, Firstrade international individual account of Firstrade Securities Inc.
+      (Flushing NY, SEC/FINRA/SIPC), cleared and carried by Apex Clearing Corporation (Customer Account Agreement FTCAA202607);
+      USD account, US-listed securities only (ev-021), funded by international wire or US ACH (ev-019). The reference instrument
+      is not offered: the online ETF row (USD 0). Amounts at USD 1.1224 per EUR, the ECB euro reference rate of 2026-11-05
+      in the record (nordnet ev-049; L-R11).'
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-024
+      - ev-027
+    sub_scores:
+      licence: 25
+      warnings: 50
+      jurisdiction: 25
+    reasons:
+      licence:
+        reason:
+          '25 (L-R12, DE offer; Q12b, LEGAL_REVIEW(method-v1.5)): Firstrade Securities Inc. is an SEC-registered broker-dealer,
+          FINRA and SIPC member (ev-001, ev-006) and serves DE residents through international accounts (ev-019) with no EU
+          or German authorisation named (licence facts): an authorisation outside the rated jurisdiction. The record does
+          not quote a reverse-solicitation statement; the client decision Q12b (a US broker-dealer serving DE: 25, not 0)
+          is applied, counsel to confirm. Low.'
+        evidence:
+          - ev-001
+          - ev-006
+          - ev-002
+      warnings:
+        reason:
+          'FINRA AWC of 28 May 2025, USD 85,000, on crypto communications (ev-003): a smaller fine under financial-services
+          rules within 60 months; actions against the custodian Apex (SEC USD 6 million 2024, FINRA USD 3.2 million 2025;
+          ev-005) cap at 50 and do not lower it. The 2013 AML fine (ev-004) is outside 60 months.'
+        evidence:
+          - ev-003
+          - ev-004
+          - ev-005
+      jurisdiction:
+        reason:
+          "L-R12, DE offer: the contracting entity Firstrade Securities Inc., Flushing NY, is identified (ev-001); the
+          customer agreement applies New York law with pre-dispute FINRA arbitration in New York (ev-024) and the website
+          terms name the courts of New York County (ev-027): foreign law and arbitration abroad without an ombudsman or out-of-court
+          route in DE, the anchor's own example of 25. The FINRA forum counts at 75 only where it runs in the rated jurisdiction
+          (Q19). Low."
+        evidence:
+          - ev-024
+          - ev-027
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+  privacy:
+    score: 38
+    confidence: low
+    rationale:
+      'Rated offer: DE resident consumer, Firstrade international individual account of Firstrade Securities Inc.
+      (Flushing NY, SEC/FINRA/SIPC), cleared and carried by Apex Clearing Corporation (Customer Account Agreement FTCAA202607);
+      USD account, US-listed securities only (ev-021), funded by international wire or US ACH (ev-019). The reference instrument
+      is not offered: the online ETF row (USD 0). Amounts at USD 1.1224 per EUR, the ECB euro reference rate of 2026-11-05
+      in the record (nordnet ev-049; L-R11).'
+    evidence:
+      - ev-026
+      - ev-027
+    sub_scores:
+      kyc-scope: 75
+      data-use: 0
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Identity data with SSN/TIN under the US CIP; employment, income, credit history and scores are listed in the
+          privacy policy without saying who is asked (ev-026), counted as asked on triggers.
+        not_higher: Data are used for advertising.
+        evidence:
+          - ev-026
+      data-use:
+        reason:
+          "The privacy policy read on 2026-11-08 shares information with third-party platforms for advertising and analytics
+          and uses it for targeted ads on and off the site, naming as the refusal only the industry opt-out aboutads.info
+          (ev-026), which is not a refusal the broker itself offers (anchor 100 clause: only the broker's own consent choice,
+          account opt-out or stated contact counts). Low: rests on the policy as recorded."
+        evidence:
+          - ev-026
+      data-jurisdiction:
+        reason:
+          Controller Firstrade Securities Inc., operated from the US (ev-027), a covered jurisdiction; no storage region
+          or transfer mechanism stated.
+        evidence:
+          - ev-027
+          - ev-026
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+  usability:
+    score: 41
+    confidence: estimate
+    rationale:
+      'Rated offer: DE resident consumer, Firstrade international individual account of Firstrade Securities Inc.
+      (Flushing NY, SEC/FINRA/SIPC), cleared and carried by Apex Clearing Corporation (Customer Account Agreement FTCAA202607);
+      USD account, US-listed securities only (ev-021), funded by international wire or US ACH (ev-019). The reference instrument
+      is not offered: the online ETF row (USD 0). Amounts at USD 1.1224 per EUR, the ECB euro reference rate of 2026-11-05
+      in the record (nordnet ev-049; L-R11).'
+    evidence:
+      - ev-012
+      - ev-014
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-029
+      - ev-030
+    sub_scores:
+      onboarding: 25
+      order-ticket: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate, L-R12, DE offer: without a test; international applicants apply online with a passport upload and
+          the stated review takes 1-2 business days (ev-019), up to about 96 hours as calendar time including a weekend, above
+          72 hours. Funding then by wire or US ACH.'
+        evidence:
+          - ev-019
+          - ev-018
+      order-ticket:
+        reason: 'Not rated: no ticket help page or screenshot.'
+        evidence:
+          - ev-012
+      support-quality:
+        reason: Phone stated as available 24/7 (ev-029) in English, Mandarin and Cantonese (ev-020).
+        not_higher: No complaint procedure deadline published.
+        evidence:
+          - ev-029
+          - ev-020
+      transparency:
+        reason:
+          Public pricing page and customer agreement with a dated version code (FTCAA202607), 606 reports; no status
+          page.
+        evidence:
+          - ev-012
+          - ev-030
+          - ev-014
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      order-ticket:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  execution:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: DE resident consumer, Firstrade international individual account of Firstrade Securities Inc.
+      (Flushing NY, SEC/FINRA/SIPC), cleared and carried by Apex Clearing Corporation (Customer Account Agreement FTCAA202607);
+      USD account, US-listed securities only (ev-021), funded by international wire or US ACH (ev-019). The reference instrument
+      is not offered: the online ETF row (USD 0). Amounts at USD 1.1224 per EUR, the ECB euro reference rate of 2026-11-05
+      in the record (nordnet ev-049; L-R11).'
+    evidence:
+      - ev-012
+      - ev-014
+    sub_scores:
+      venues-routing: 50
+      depth: null
+      order-types-hours: null
+    reasons:
+      venues-routing:
+        reason:
+          'Firstrade routes equity orders to exchanges, ECNs or broker-dealers under a best-execution review, and states
+          that some venues may pay it for order flow, shown in the quarterly 606 reports (ev-014): agency execution under
+          a published policy that names no venues.'
+        not_higher:
+          The market centres of the 606 report are not in the record, and for the DE offer rated under L-R12 the
+          Rule 606 clause of Q21 (US offers only) does not apply.
+        evidence:
+          - ev-014
+      depth:
+        reason: 'Not rated: needs_test.'
+        evidence:
+          - ev-014
+      order-types-hours:
+        reason: 'Not rated: order types and hours were not read on public pages.'
+        evidence:
+          - ev-012
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      order-types-hours:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  crypto-access:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: DE resident consumer, Firstrade international individual account of Firstrade Securities Inc.
+      (Flushing NY, SEC/FINRA/SIPC), cleared and carried by Apex Clearing Corporation (Customer Account Agreement FTCAA202607);
+      USD account, US-listed securities only (ev-021), funded by international wire or US ACH (ev-019). The reference instrument
+      is not offered: the online ETF row (USD 0). Amounts at USD 1.1224 per EUR, the ECB euro reference rate of 2026-11-05
+      in the record (nordnet ev-049; L-R11).'
+    evidence:
+      - ev-012
+      - ev-021
+      - ev-022
+    sub_scores:
+      underlying-coverage: null
+      savings-plans: null
+      instrument-information: null
+    reasons:
+      underlying-coverage:
+        reason:
+          'Not rated (L-R12, rule 18): access to a crypto-asset ETP is shown in no served covered jurisdiction; IBIT
+          appears only as an options underlying in the option chain (ev-022), which does not show access (decision 2026-11-08,
+          8-2), and ev-021 names no crypto product. The rated jurisdiction follows rule 5 (DE) and crypto-access is not rated.'
+        evidence:
+          - ev-022
+          - ev-021
+      savings-plans:
+        reason:
+          'Not rated (L-R12, rule 18): access to a crypto-asset ETP is shown in no served covered jurisdiction; IBIT
+          appears only as an options underlying in the option chain (ev-022), which does not show access (decision 2026-11-08,
+          8-2), and ev-021 names no crypto product. The rated jurisdiction follows rule 5 (DE) and crypto-access is not rated.'
+        evidence:
+          - ev-012
+      instrument-information:
+        reason:
+          'Not rated (L-R12, rule 18): access to a crypto-asset ETP is shown in no served covered jurisdiction; IBIT
+          appears only as an options underlying in the option chain (ev-022), which does not show access (decision 2026-11-08,
+          8-2), and ev-021 names no crypto product. The rated jurisdiction follows rule 5 (DE) and crypto-access is not rated.'
+        evidence:
+          - ev-022
+    basis:
+      underlying-coverage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      savings-plans:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      instrument-information:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'

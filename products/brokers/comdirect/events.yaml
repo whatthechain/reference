@@ -1,0 +1,114 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: brokers/comdirect
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2024-12-02'
+    to: '2026-12-02'
+events:
+  - id: evt-2015-enforcement
+    kind: enforcement
+    start: '2015-03-12'
+    amount: 1450000000
+    currency: USD
+    amount_usd: 1450000000
+    amount_basis: authority
+    action: settlement
+    authority:
+      - name: NYDFS
+        country: US
+      - name: US Department of Justice
+        country: US
+      - name: Federal Reserve
+        country: US
+      - name: Manhattan District Attorney
+        country: US
+    subject: platform
+    summary:
+      'Multi-agency US settlement: Commerzbank AG paid USD 1.45 billion for sanctions violations (Iran, Sudan), AML failings
+      and Olympus-fraud payments through its New York branch; an independent monitor was imposed.'
+    evidence:
+      - ev-042
+  - id: evt-2016-data
+    kind: data
+    start: '2016-07-18'
+    end: '2016-07-18'
+    subject: platform
+    summary:
+      A technical fault sent a few thousand customers who logged in into other customers' accounts; comdirect bank AG
+      (then a separate Commerzbank subsidiary) informed those affected.
+    evidence:
+      - ev-045
+  - id: evt-2020-enforcement
+    kind: enforcement
+    start: '2020-06-17'
+    amount: 37805400
+    currency: GBP
+    amount_basis: authority
+    action: fine
+    authority:
+      name: FCA
+      country: GB
+    subject: platform
+    summary:
+      The FCA fined Commerzbank AG (London Branch) GBP 37,805,400 for AML control failings from October 2012 to September
+      2017.
+    evidence:
+      - ev-043
+  - id: evt-2021-data
+    kind: data
+    start: '2021-07-12'
+    end: '2021-07-12'
+    subject: platform
+    summary:
+      After a release update the website's CSV export showed some customers other customers' 30-day account and securities
+      transactions; the website display was switched off for all until the fix at 16:17; number affected not given.
+    evidence:
+      - ev-044
+  - id: evt-2023-data
+    kind: data
+    start: '2023-05'
+    subject: platform
+    summary:
+      Customer data of comdirect clients who used the account-switching service were accessed at the provider Kontowechsel24.de
+      (Majorel) through the MOVEit vulnerability; comdirect gave no number.
+    evidence:
+      - ev-037
+  - id: evt-2024-enforcement
+    kind: enforcement
+    start: '2024-04-22'
+    amount: 1450000
+    currency: EUR
+    amount_basis: authority
+    action: fine
+    authority:
+      name: BaFin
+      country: DE
+    subject: platform
+    summary:
+      BaFin fined Commerzbank AG EUR 1,450,000 in total for AML supervisory failures at Commerzbank and the former comdirect
+      bank AG (customer-data updating); final.
+    evidence:
+      - ev-032
+  - id: evt-2024-outage
+    kind: outage
+    start: '2024-12-02'
+    end: '2024-12-02'
+    subject: platform
+    summary:
+      Login, photoTAN app, online banking and the trading app were disrupted nationwide from about 07:00 to after 11:00
+      (about 4 h); transfers were impossible.
+    evidence:
+      - ev-038
+      - ev-039

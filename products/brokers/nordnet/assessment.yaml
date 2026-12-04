@@ -1,0 +1,599 @@
+product_id: brokers/nordnet
+method_version: 1.5.0
+rated_for: SE
+criteria:
+  security:
+    score: 56
+    confidence: low
+    rationale:
+      'Rated offer: Nordnet Aktie- och fondkonto/depå (Nordnet Bank AB, Stockholm), consumer resident in SE: none
+      of DE, GB, CH, US, CA, AU is served, so rule 18 moves to the other covered jurisdictions with access shown, in rule-5
+      order (seat: SE). No preset venue recorded (Smart Order Router), so the rated route is the cheapest venue offered: a
+      crypto certificate on a Swedish venue at the default courtage class Mini (0.25 %, min SEK 19). SEK at 10.9845 per EUR
+      (ECB 2026-11-05, as recorded).'
+    evidence:
+      - ev-002
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-024
+      - ev-037
+      - ev-038
+      - ev-043
+      - ev-048
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-061
+    sub_scores:
+      custody-chain: 75
+      cash-protection: 75
+      investor-compensation: 50
+      securities-lending: 50
+      incidents: 25
+      account-protection: 50
+    reasons:
+      custody-chain:
+        reason:
+          Nordnet Bank AB holds the depå under its FI custody permission, segregated, with Swedish law giving a separation
+          right; omnibus and nominee holdings in Nordnet's name. The pledge to Nordnet secures the client's obligations and
+          does not lower the score.
+        not_higher:
+          The third-party custodians and sub-custodians are not named and no CSD is named; with Nordnet as the authorised
+          named holder this blocks only 100 (L2).
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-043
+          - ev-006
+          - ev-011
+      cash-protection:
+        reason:
+          Cash on the linked account is a deposit at Nordnet Bank AB covered by the Swedish deposit guarantee (lag 1995:1571)
+          up to SEK 1,150,000, named in the pre-contractual information and the depositor sheet; no sweep.
+        not_higher: No protection beyond the statutory scheme, and the deposit-guarantee member list is not in the record.
+        evidence:
+          - ev-004
+          - ev-010
+          - ev-014
+          - ev-024
+      investor-compensation:
+        reason:
+          Riksgaelden's list shows Nordnet Bank AB connected to the investor protection; limit SEK 250,000 (about EUR
+          22,760, below EUR 50,000). The list page is dated 2019.
+        evidence:
+          - ev-005
+          - ev-060
+          - ev-061
+          - ev-011
+      securities-lending:
+        reason:
+          Recorded search of the general terms and pre-contractual information (utlaan, vaerdepapperslaan, foerfoga)
+          found no lending of client securities. The pledge of all holdings to Nordnet secures the client's own obligations
+          (not counted); custodian security and set-off rights are custody liens.
+        not_higher: No statement that securities are not lent.
+        evidence:
+          - ev-006
+          - ev-013
+      incidents:
+        reason:
+          On 11 Feb 2025 (21 months ago) a faulty login component let customers see other customers' holdings and in
+          one case trade in another account; a customer-data incident exposing account data within 36 months. The platform
+          was shut about 4 h (under 24 h) and the unauthorised order was reversed. The 0 faults are not shown.
+        evidence:
+          - ev-057
+          - ev-058
+          - ev-059
+          - ev-054
+          - ev-055
+          - ev-056
+          - ev-048
+      account-protection:
+        reason:
+          Login with BankID (a national electronic ID) or another Nordnet solution and face recognition, and payouts
+          go only to the client's own account at another Swedish institution; optional withdrawal delay and daily limit.
+        not_higher:
+          That BankID is required by default for payouts or account changes is not documented ('BankID or another
+          Nordnet security solution').
+        evidence:
+          - ev-015
+          - ev-002
+          - ev-037
+          - ev-038
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      cash-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      investor-compensation:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      securities-lending:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      account-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  control:
+    score: 62
+    confidence: low
+    rationale:
+      'Rated offer: Nordnet Aktie- och fondkonto/depå (Nordnet Bank AB, Stockholm), consumer resident in SE: none
+      of DE, GB, CH, US, CA, AU is served, so rule 18 moves to the other covered jurisdictions with access shown, in rule-5
+      order (seat: SE). No preset venue recorded (Smart Order Router), so the rated route is the cheapest venue offered: a
+      crypto certificate on a Swedish venue at the default courtage class Mini (0.25 %, min SEK 19). SEK at 10.9845 per EUR
+      (ECB 2026-11-05, as recorded).'
+    evidence:
+      - ev-002
+      - ev-008
+      - ev-009
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-025
+    sub_scores:
+      transfer-out: 75
+      cash-transfers: null
+      freeze-policy: 50
+    reasons:
+      transfer-out:
+        reason: Transfer of securities from Nordnet (excluding derivatives) SEK 0 in the price list.
+        not_higher: No transfer time and no treatment of fractions stated.
+        evidence:
+          - ev-025
+          - ev-009
+      cash-transfers:
+        reason:
+          "Not rated: payouts go to the client's own Swedish account (site or app SEK 0, express before 14:30 SEK 499),
+          but the deposit rails and settlement times were not read, so the 50 condition (deposits and payouts by the domestic
+          rail) is not met in full."
+        evidence:
+          - ev-002
+          - ev-025
+      freeze-policy:
+        reason:
+          Immediate termination and blocking are tied to listed reasons (tax residence, unlawful service, insolvency,
+          AML, sanctions) with notice in advance where practicable; ordinary termination with 60 days' notice; ARN named.
+          Nordnet may send a termination notice to a depa without holdings and under SEK 100 for a year, but what happens
+          to the remaining cash is not stated, so the inactive-account clause sits at 50.
+        not_higher: Treatment of the assets on that closure not stated.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-015
+          - ev-008
+          - ev-009
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  cost:
+    score: 83
+    confidence: low
+    rationale:
+      'Rated offer: Nordnet Aktie- och fondkonto/depå (Nordnet Bank AB, Stockholm), consumer resident in SE: none
+      of DE, GB, CH, US, CA, AU is served, so rule 18 moves to the other covered jurisdictions with access shown, in rule-5
+      order (seat: SE). No preset venue recorded (Smart Order Router), so the rated route is the cheapest venue offered: a
+      crypto certificate on a Swedish venue at the default courtage class Mini (0.25 %, min SEK 19). SEK at 10.9845 per EUR
+      (ECB 2026-11-05, as recorded).'
+    evidence:
+      - ev-003
+      - ev-020
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-029
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-035
+      - ev-049
+    sub_scores:
+      order-fees: 75
+      spread: null
+      account-fees: 100
+      fx-fees: 75
+      savings-plan-fees: 100
+    reasons:
+      order-fees:
+        reason:
+          'Default class Mini, 0.25 % (min SEK 19) on Swedish venues: SEK 27.46 on EUR 1,000 and SEK 274.61 on EUR 10,000,
+          0.25 % each, mean 0.25 %, at most 0.25 %. Classes Mellan and Fast must be chosen and are named, not rated (D13).
+          Venue fees are not itemised in the schedule.'
+        evidence:
+          - ev-020
+          - ev-026
+          - ev-049
+          - ev-022
+          - ev-023
+          - ev-034
+      spread:
+        reason:
+          'Not rated: no published spread; list bid/ask fields were delayed and zero outside hours; no measurement on
+          the rated route (rule 23).'
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-035
+      account-fees:
+        reason:
+          'Annual and management fee SEK 0, payouts via site or app SEK 0, no closure or dormancy fee in the price list:
+          SEK 0.'
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-003
+      fx-fees:
+        reason:
+          The default automatic conversion on trades in another currency costs 0.25 % (manual conversion via a currency
+          account 0.075 % is optional).
+        evidence:
+          - ev-023
+      savings-plan-fees:
+        reason:
+          Courtage-free monthly saving in crypto certificates, SEK 0 per purchase, no end date stated, on the crypto
+          row (crypto certificates are plan-eligible).
+        evidence:
+          - ev-029
+          - ev-031
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      fx-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      savings-plan-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  regulatory:
+    score: 80
+    confidence: medium
+    rationale:
+      'Rated offer: Nordnet Aktie- och fondkonto/depå (Nordnet Bank AB, Stockholm), consumer resident in SE: none
+      of DE, GB, CH, US, CA, AU is served, so rule 18 moves to the other covered jurisdictions with access shown, in rule-5
+      order (seat: SE). No preset venue recorded (Smart Order Router), so the rated route is the cheapest venue offered: a
+      crypto certificate on a Swedish venue at the default courtage class Mini (0.25 %, min SEK 19). SEK at 10.9845 per EUR
+      (ECB 2026-11-05, as recorded).'
+    evidence:
+      - ev-001
+      - ev-008
+      - ev-018
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-062
+      - ev-063
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Nordnet Bank AB is a Swedish bank with FI permissions for deposits, custody, order execution and own-account
+          dealing, prudentially supervised in SE.
+        evidence:
+          - ev-043
+          - ev-044
+          - ev-001
+      warnings:
+        reason:
+          'FI remark and SEK 100 million sanction fee of 2022-05-24 against Nordnet Bank AB for short-selling control
+          failures (within 60 months; about EUR 9.1 million at 10.9845, below EUR 10 million; not AML or sanctions), upheld
+          on appeal. Not 25: below EUR 10 million and not AML. The BaFin warning concerns a clone domain.'
+        evidence:
+          - ev-045
+          - ev-046
+          - ev-047
+          - ev-062
+          - ev-063
+          - ev-048
+      jurisdiction:
+        reason: Nordnet Bank AB in Stockholm, Swedish law and Swedish courts, out-of-court review by ARN named.
+        not_higher: ARN decisions are not shown in the record to bind the broker.
+        evidence:
+          - ev-008
+          - ev-043
+          - ev-018
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-06'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+  privacy:
+    score: 55
+    confidence: low
+    rationale:
+      'Rated offer: Nordnet Aktie- och fondkonto/depå (Nordnet Bank AB, Stockholm), consumer resident in SE: none
+      of DE, GB, CH, US, CA, AU is served, so rule 18 moves to the other covered jurisdictions with access shown, in rule-5
+      order (seat: SE). No preset venue recorded (Smart Order Router), so the rated route is the cheapest venue offered: a
+      crypto certificate on a Swedish venue at the default courtage class Mini (0.25 %, min SEK 19). SEK at 10.9845 per EUR
+      (ECB 2026-11-05, as recorded).'
+    evidence:
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-043
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          Identity (personnummer, ID, BankID), tax residence, occupation and PEP status (AML), knowledge and experience.
+          Income, economic situation, objectives and risk tolerance are listed for the appropriateness or suitability assessment
+          without saying who is asked, so counted as asked on triggers.
+        not_higher: No published retention at the legal minimum and no no-marketing statement.
+        evidence:
+          - ev-038
+          - ev-039
+      data-use:
+        reason:
+          Cookies for personalisation and marketing under the cookie consent (a way to refuse). No sharing with issuers
+          or data brokers named.
+        not_higher: The store declarations were not read, so 'no tracking' is not shown (D1 floor).
+        evidence:
+          - ev-041
+      data-jurisdiction:
+        reason:
+          Controller Nordnet Bank AB in Stockholm; data processed in Sweden and the EU/EEA, rare third-country transfers
+          under SCCs 2021/914.
+        not_higher: Transfers rest on SCCs, not only adequacy, and IRS reporting goes to the US.
+        evidence:
+          - ev-040
+          - ev-038
+          - ev-043
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+  usability:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: Nordnet Aktie- och fondkonto/depå (Nordnet Bank AB, Stockholm), consumer resident in SE: none
+      of DE, GB, CH, US, CA, AU is served, so rule 18 moves to the other covered jurisdictions with access shown, in rule-5
+      order (seat: SE). No preset venue recorded (Smart Order Router), so the rated route is the cheapest venue offered: a
+      crypto certificate on a Swedish venue at the default courtage class Mini (0.25 %, min SEK 19). SEK at 10.9845 per EUR
+      (ECB 2026-11-05, as recorded).'
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-010
+      - ev-012
+      - ev-015
+      - ev-020
+      - ev-034
+      - ev-036
+      - ev-052
+      - ev-053
+      - ev-056
+    sub_scores:
+      onboarding: null
+      order-ticket: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: 'Not rated: online opening with BankID described, no stated time (D4).'
+        evidence:
+          - ev-052
+          - ev-015
+      order-ticket:
+        reason: 'Not rated: no help page or screenshot showing the ticket was found after the recorded search.'
+        evidence:
+          - ev-053
+      support-quality:
+        reason: Phone customer service and phone orders in Swedish.
+        not_higher:
+          Opening hours were not read, so human support on business days is not shown, although the 14-day complaint
+          target and ARN would meet the other conditions.
+        evidence:
+          - ev-007
+          - ev-008
+      transparency:
+        reason:
+          Dated price list, general terms (2025_2) and execution policy (2026_1) are public; no public status page (the
+          statuspage host is login-only).
+        evidence:
+          - ev-020
+          - ev-012
+          - ev-034
+          - ev-056
+          - ev-036
+          - ev-010
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      order-ticket:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  execution:
+    score: null
+    confidence: null
+    rationale:
+      'Rated offer: Nordnet Aktie- och fondkonto/depå (Nordnet Bank AB, Stockholm), consumer resident in SE: none
+      of DE, GB, CH, US, CA, AU is served, so rule 18 moves to the other covered jurisdictions with access shown, in rule-5
+      order (seat: SE). No preset venue recorded (Smart Order Router), so the rated route is the cheapest venue offered: a
+      crypto certificate on a Swedish venue at the default courtage class Mini (0.25 %, min SEK 19). SEK at 10.9845 per EUR
+      (ECB 2026-11-05, as recorded).'
+    evidence:
+      - ev-019
+      - ev-021
+      - ev-030
+      - ev-032
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-053
+    sub_scores:
+      venues-routing: 50
+      depth: null
+      order-types-hours: null
+    reasons:
+      venues-routing:
+        reason:
+          Smart Order Router under a published execution policy and venue list (Xetra, Nasdaq Nordic, NGM, Spotlight,
+          MTFs, named SIs), possibly against Nordnet's own inventory; the documents read do not state whether payment for
+          order flow or rebates are received.
+        evidence:
+          - ev-034
+          - ev-035
+          - ev-036
+          - ev-021
+      depth:
+        reason: 'Not rated (needs_test): no rule-23 source.'
+        evidence:
+          - ev-032
+      order-types-hours:
+        reason:
+          'Not rated: the order types offered for ETPs were not read (only order channels); the 0 fault (no limit order)
+          depends on that page. Hours follow the venues, mostly 09:00-17:25.'
+        evidence:
+          - ev-030
+          - ev-019
+          - ev-053
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  crypto-access:
+    score: 85
+    confidence: low
+    rationale:
+      'Rated offer: Nordnet Aktie- och fondkonto/depå (Nordnet Bank AB, Stockholm), consumer resident in SE: none
+      of DE, GB, CH, US, CA, AU is served, so rule 18 moves to the other covered jurisdictions with access shown, in rule-5
+      order (seat: SE). No preset venue recorded (Smart Order Router), so the rated route is the cheapest venue offered: a
+      crypto certificate on a Swedish venue at the default courtage class Mini (0.25 %, min SEK 19). SEK at 10.9845 per EUR
+      (ECB 2026-11-05, as recorded).'
+    evidence:
+      - ev-029
+      - ev-031
+      - ev-032
+      - ev-033
+    sub_scores:
+      underlying-coverage: 100
+      savings-plans: 75
+      instrument-information: 75
+    reasons:
+      underlying-coverage:
+        reason:
+          The public crypto list before login shows single-asset trackers on 15 underlyings of the 20-asset list (BTC,
+          ETH, XRP, BNB, SOL, TRX, ZEC, HYPE, DOGE, LINK, ADA, NEAR, XLM, BCH, LEO). Appropriateness test for complex instruments
+          is a gate, named only (rule 24).
+        evidence:
+          - ev-032
+          - ev-033
+      savings-plans:
+        reason:
+          Monthly saving is offered in crypto certificates on BTC, ETH, SOL and XRP among others (two or more underlyings)
+          and the public list flags the plan-eligible trackers.
+        not_higher: Four single-asset underlyings found, fewer than five, and the minimum rate was not read.
+        evidence:
+          - ev-029
+          - ev-032
+      instrument-information:
+        reason: The public list and product pages give ISIN, issuer, currency and venue for every crypto tracker offered.
+        not_higher: No link to each issuer's KID is recorded (the FAQ points to final terms and fact sheets).
+        evidence:
+          - ev-032
+          - ev-031
+    basis:
+      underlying-coverage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      savings-plans:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      instrument-information:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'

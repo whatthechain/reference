@@ -1,0 +1,596 @@
+product_id: brokers/degiro
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 49
+    confidence: medium
+    rationale:
+      "Rated offer: DE offer of flatexDEGIRO Bank SE acting through its Dutch branch as DEGIRO (AGB and Informationen
+      version 20220830, Orderausführungsgrundsätze 20250819, Preisverzeichnis 29-10-2026), buy of the reference BTC ETN GB00BLD4ZL17
+      (on DEGIRO's crypto ETP list), EUR 1,000 and EUR 10,000, ETN/ETC row outside the Tradegate ETF core selection (EUR
+      2.00 + EUR 1.00 handling). The pre-selected venue per instrument is not recorded, so the cheapest venue offered for
+      the reference order is rated: Xetra (same order fee as other exchanges, no connectivity fee). Default profile without
+      the Custody option, which is closed to new clients."
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-006
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-036
+      - ev-044
+      - ev-062
+      - ev-063
+      - ev-064
+      - ev-065
+      - ev-066
+    sub_scores:
+      custody-chain: 50
+      cash-protection: 75
+      investor-compensation: 50
+      securities-lending: 0
+      incidents: 75
+      account-protection: 25
+    reasons:
+      custody-chain:
+        reason:
+          'Client instruments are held by two Dutch foundations (SPV Long Only, SPV Long Short) whose purpose is limited
+          to holding investments for clients, in omnibus accounts with CSDs, custodians or prime brokers selected by DEGIRO
+          but not named: ownership through a foundation and segregation stated, holder named, but the holding foundation is
+          not itself authorised for safekeeping and the authorised custodian below it is not named = 50. 75 needs the authorised
+          holder named (contrast L2: here the named holder is the SPV, not the authorised bank).'
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-013
+          - ev-004
+          - ev-006
+          - ev-062
+      cash-protection:
+        reason:
+          Uninvested cash is a deposit on a personal cash account (own IBAN) at flatexDEGIRO Bank SE under the EdB (EUR
+          100,000), and the EdB list shows the bank as EdB-secured only. The money-market option is not the DE default.
+        not_higher: No protection beyond the statutory scheme (the EdB list states none).
+        evidence:
+          - ev-018
+          - ev-020
+          - ev-021
+          - ev-023
+          - ev-017
+          - ev-003
+      investor-compensation:
+        reason:
+          'EdB investor compensation: 90 % of claims up to EUR 20,000, membership confirmed by the EdB: limit below
+          EUR 50,000 with coinsurance = 50.'
+        evidence:
+          - ev-020
+          - ev-019
+          - ev-003
+          - ev-021
+          - ev-022
+      securities-lending:
+        reason:
+          'By signing the terms, the client consents that DEGIRO may lend securities held by the SPV or bought (AGB
+          Art. 20), replaced by a return claim against DEGIRO collateralised at 104 %; the Custody option that excludes lending
+          is closed to new clients: lending on by default with consent only through the general terms and no opt-out for a
+          new client = 0. No revenue share is stated.'
+        evidence:
+          - ev-015
+          - ev-014
+          - ev-016
+      incidents:
+        reason:
+          Dated searches of 2026-11-06/07 (status-host probe, Google News DE and EN with outage, breach and loss terms,
+          BaFin publications) find no outage, data incident or client-asset loss within 60 months. 100 needs a status page;
+          none.
+        evidence:
+          - ev-063
+          - ev-064
+          - ev-065
+          - ev-066
+      account-protection:
+        reason:
+          "Access needs the access code and an 'authentication instrument' (a second factor, type not stated); money
+          moves only to and from the fixed reference account, changed only after an identification payment and DEGIRO's acceptance:
+          a second factor is available, and a non-SMS factor is not shown = 25 (rule 9, low). The reference-account rule would
+          satisfy 50 and the verification payment 100 once the factor is documented."
+        evidence:
+          - ev-044
+          - ev-036
+          - ev-024
+    basis:
+      custody-chain:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      cash-protection:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      investor-compensation:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      securities-lending:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      incidents:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      account-protection:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  control:
+    score: 50
+    confidence: medium
+    rationale:
+      "Rated offer: DE offer of flatexDEGIRO Bank SE acting through its Dutch branch as DEGIRO (AGB and Informationen
+      version 20220830, Orderausführungsgrundsätze 20250819, Preisverzeichnis 29-10-2026), buy of the reference BTC ETN GB00BLD4ZL17
+      (on DEGIRO's crypto ETP list), EUR 1,000 and EUR 10,000, ETN/ETC row outside the Tradegate ETF core selection (EUR
+      2.00 + EUR 1.00 handling). The pre-selected venue per instrument is not recorded, so the cheapest venue offered for
+      the reference order is rated: Xetra (same order fee as other exchanges, no connectivity fee). Default profile without
+      the Custody option, which is closed to new clients."
+    evidence:
+      - ev-018
+      - ev-024
+      - ev-029
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+    sub_scores:
+      transfer-out: 75
+      cash-transfers: 50
+      freeze-policy: 25
+    reasons:
+      transfer-out:
+        reason:
+          Outbound transfer of listed positions or the whole portfolio is free (internal transfer EUR 7.50 is not the
+          reference transfer).
+        not_higher: No stated time and no treatment of fractions.
+        evidence:
+          - ev-029
+          - ev-033
+      cash-transfers:
+        reason:
+          'EUR transfers only to and from the fixed own reference account, free: domestic (SEPA) rail both ways = 50
+          (the rail is not named, low confidence). No instant rail or settlement time stated.'
+        evidence:
+          - ev-024
+          - ev-029
+          - ev-018
+      freeze-policy:
+        reason:
+          "DEGIRO 'may at its discretion block the client's accounts pending the result of a customer review' (Art.
+          3): freezing at the broker's discretion = 25. Termination needs 2 months' notice and KiFiD is named; immediate
+          termination is tied to listed grounds."
+        evidence:
+          - ev-036
+          - ev-034
+          - ev-035
+          - ev-037
+    basis:
+      transfer-out:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      cash-transfers:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  cost:
+    score: 82
+    confidence: medium
+    rationale:
+      "Rated offer: DE offer of flatexDEGIRO Bank SE acting through its Dutch branch as DEGIRO (AGB and Informationen
+      version 20220830, Orderausführungsgrundsätze 20250819, Preisverzeichnis 29-10-2026), buy of the reference BTC ETN GB00BLD4ZL17
+      (on DEGIRO's crypto ETP list), EUR 1,000 and EUR 10,000, ETN/ETC row outside the Tradegate ETF core selection (EUR
+      2.00 + EUR 1.00 handling). The pre-selected venue per instrument is not recorded, so the cheapest venue offered for
+      the reference order is rated: Xetra (same order fee as other exchanges, no connectivity fee). Default profile without
+      the Custody option, which is closed to new clients."
+    evidence:
+      - ev-023
+      - ev-025
+      - ev-026
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-039
+    sub_scores:
+      order-fees: 75
+      spread: null
+      account-fees: 100
+      fx-fees: 75
+      savings-plan-fees: na
+    reasons:
+      order-fees:
+        reason:
+          'EUR 2.00 + EUR 1.00 handling fee (third-party costs included) = EUR 3.00 flat: 0.30 % at EUR 1,000 and 0.03
+          % at EUR 10,000, mean 0.165 %: more than 0.10 % and at most 0.25 % = 75.'
+        evidence:
+          - ev-025
+          - ev-026
+          - ev-039
+      spread:
+        reason: 'Needs_test: no published spread; no venue capture, pre-login quote or test order (rule 23).'
+        evidence:
+          - ev-039
+          - ev-031
+      account-fees:
+        reason:
+          'Custody and cash account EUR 0; the connectivity fee (EUR 2.50 per exchange per year) is not charged for
+          Xetra, the rated venue; money transfers free; no closure, dormancy or inactivity fee: EUR 0 a year = 100. On Tradegate
+          the fee would be EUR 2.50 (75).'
+        evidence:
+          - ev-028
+          - ev-023
+          - ev-029
+      fx-fees:
+        reason: 'AutoFX 0.25 % included in the trade (the default): more than 0.10 % and at most 0.25 % = 75.'
+        evidence:
+          - ev-030
+      savings-plan-fees:
+        reason:
+          'Recorded search of the price list (29-10-2026), the sitemap and the client agreement: no savings-plan product:
+          na.'
+    basis:
+      order-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      account-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      fx-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 72
+    confidence: high
+    rationale:
+      "Rated offer: DE offer of flatexDEGIRO Bank SE acting through its Dutch branch as DEGIRO (AGB and Informationen
+      version 20220830, Orderausführungsgrundsätze 20250819, Preisverzeichnis 29-10-2026), buy of the reference BTC ETN GB00BLD4ZL17
+      (on DEGIRO's crypto ETP list), EUR 1,000 and EUR 10,000, ETN/ETC row outside the Tradegate ETF core selection (EUR
+      2.00 + EUR 1.00 handling). The pre-selected venue per instrument is not recorded, so the cheapest venue offered for
+      the reference order is rated: Xetra (same order fee as other exchanges, no connectivity fee). Default profile without
+      the Custody option, which is closed to new clients."
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-010
+      - ev-037
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+    sub_scores:
+      licence: 100
+      warnings: 25
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          'FlatexDEGIRO Bank SE is a BaFin-supervised CRR credit institution with Depotgeschäft, acting through a DNB-registered
+          branch: every service authorised in DE by a prudentially supervised institution = 100.'
+        evidence:
+          - ev-004
+          - ev-005
+          - ev-006
+          - ev-001
+          - ev-059
+          - ev-061
+          - ev-062
+      warnings:
+        reason:
+          'BaFin order of 17 Feb 2023 to remedy serious shortcomings in risk management and AML with a special commissioner
+          appointed, and a EUR 1,050,000 fine (7 Feb 2023); AFM AML-reporting fine (Dec 2021, finally EUR 797,500): a penalty
+          incl. the appointment of a special representative and AML failings within 60 months = 25.'
+        evidence:
+          - ev-053
+          - ev-054
+          - ev-055
+          - ev-056
+          - ev-057
+          - ev-058
+          - ev-060
+      jurisdiction:
+        reason:
+          Frankfurt entity, Dutch law without prejudice to mandatory protections of the residence state, complaints
+          then KiFiD or the courts. The EU ODR reference does not count.
+        not_higher: Home courts are not stated as preserved and KiFiD's binding effect is not recorded.
+        evidence:
+          - ev-037
+          - ev-001
+          - ev-002
+          - ev-010
+    basis:
+      licence:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-06'
+      warnings:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-11-06'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 48
+    confidence: medium
+    rationale:
+      "Rated offer: DE offer of flatexDEGIRO Bank SE acting through its Dutch branch as DEGIRO (AGB and Informationen
+      version 20220830, Orderausführungsgrundsätze 20250819, Preisverzeichnis 29-10-2026), buy of the reference BTC ETN GB00BLD4ZL17
+      (on DEGIRO's crypto ETP list), EUR 1,000 and EUR 10,000, ETN/ETC row outside the Tradegate ETF core selection (EUR
+      2.00 + EUR 1.00 handling). The pre-selected venue per instrument is not recorded, so the cheapest venue offered for
+      the reference order is rated: Xetra (same order fee as other exchanges, no connectivity fee). Default profile without
+      the Custody option, which is closed to new clients."
+    evidence:
+      - ev-001
+      - ev-042
+      - ev-043
+      - ev-045
+      - ev-046
+      - ev-047
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'Execution-only: the appropriateness questionnaire on knowledge and experience; financial situation and objectives
+          are not checked; a wealth declaration may be held for AML purposes only (triggers); identification by a GwG-recognised
+          method of an authorised bank (D2).'
+        not_higher: No retention period or marketing exclusion recorded.
+        evidence:
+          - ev-043
+          - ev-042
+      data-use:
+        reason:
+          "Marketing and profiling with a right to object, marketing processors outside the EEA: the broker's own profiling
+          for advertising with a way to refuse = 25. 50 not shown: the Play label declares sharing of location, device IDs
+          and photos (for fraud prevention), and no Exodus report was read."
+        evidence:
+          - ev-045
+          - ev-046
+          - ev-047
+      data-jurisdiction:
+        reason:
+          Controller flatexDEGIRO Bank SE (Frankfurt); third-country processors under adequacy or appropriate safeguards,
+          but storage locations not named.
+        evidence:
+          - ev-045
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  usability:
+    score: 50
+    confidence: low
+    rationale:
+      "Rated offer: DE offer of flatexDEGIRO Bank SE acting through its Dutch branch as DEGIRO (AGB and Informationen
+      version 20220830, Orderausführungsgrundsätze 20250819, Preisverzeichnis 29-10-2026), buy of the reference BTC ETN GB00BLD4ZL17
+      (on DEGIRO's crypto ETP list), EUR 1,000 and EUR 10,000, ETN/ETC row outside the Tradegate ETF core selection (EUR
+      2.00 + EUR 1.00 handling). The pre-selected venue per instrument is not recorded, so the cheapest venue offered for
+      the reference order is rated: Xetra (same order fee as other exchanges, no connectivity fee). Default profile without
+      the Custody option, which is closed to new clients."
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-025
+      - ev-029
+      - ev-037
+      - ev-039
+      - ev-040
+      - ev-048
+    sub_scores:
+      onboarding: null
+      order-ticket: 50
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "No test; no stated time for the DE offer (the 'less than 5 minutes' is on the UK page, a different offer;
+          see hesitations): not rated."
+        evidence:
+          - ev-009
+          - ev-008
+      order-ticket:
+        reason:
+          'The dated execution policy (20250819): the platform pre-selects a venue and the client can choose another
+          from a drop-down; order types limit, market, stop-loss, stop-limit, trailing: order type, limit and venue = 50 (confidence
+          at most medium). 75 not shown: the total cost before confirmation is not described.'
+        evidence:
+          - ev-039
+          - ev-040
+      support-quality:
+        reason: 'Phone Monday to Friday 08:00-17:30 in German and 17:30-22:00: a phone line = 50.'
+        not_higher: Complaints are acknowledged within 14 days, but no deadline for the final answer is published.
+        evidence:
+          - ev-048
+          - ev-037
+          - ev-029
+      transparency:
+        reason:
+          'Dated price list (29-10-2026) and terms with dated version codes (20220830, 20250819). No status page: 75
+          not met.'
+        evidence:
+          - ev-025
+          - ev-039
+          - ev-007
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-ticket:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  execution:
+    score: 75
+    confidence: medium
+    rationale:
+      "Rated offer: DE offer of flatexDEGIRO Bank SE acting through its Dutch branch as DEGIRO (AGB and Informationen
+      version 20220830, Orderausführungsgrundsätze 20250819, Preisverzeichnis 29-10-2026), buy of the reference BTC ETN GB00BLD4ZL17
+      (on DEGIRO's crypto ETP list), EUR 1,000 and EUR 10,000, ETN/ETC row outside the Tradegate ETF core selection (EUR
+      2.00 + EUR 1.00 handling). The pre-selected venue per instrument is not recorded, so the cheapest venue offered for
+      the reference order is rated: Xetra (same order fee as other exchanges, no connectivity fee). Default profile without
+      the Custody option, which is closed to new clients."
+    evidence:
+      - ev-025
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+    sub_scores:
+      venues-routing: 75
+      depth: null
+      order-types-hours: 75
+    reasons:
+      venues-routing:
+        reason:
+          Agency execution on named exchanges (Tradegate, Xetra and others) via direct memberships and Morgan Stanley's
+          SOR under a published policy; the policy states that transaction-related inducements are received and the price
+          list shows for which exchanges and instruments.
+        not_higher: Payments are received, although the venue can be chosen in the ticket.
+        evidence:
+          - ev-039
+          - ev-041
+          - ev-038
+          - ev-025
+      depth:
+        reason: 'Needs_test: no rule 23 source.'
+        evidence:
+          - ev-039
+      order-types-hours:
+        reason:
+          'Limit, stop-loss, stop-limit and trailing stop; Tradegate offered 07:30-22:00: beyond the day session to
+          22:00 = 75.'
+        not_higher: Validity is day or GTC, not a date the client chooses.
+        evidence:
+          - ev-040
+          - ev-041
+    basis:
+      venues-routing:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      depth:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      order-types-hours:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  crypto-access:
+    score: 48
+    confidence: medium
+    rationale:
+      "Rated offer: DE offer of flatexDEGIRO Bank SE acting through its Dutch branch as DEGIRO (AGB and Informationen
+      version 20220830, Orderausführungsgrundsätze 20250819, Preisverzeichnis 29-10-2026), buy of the reference BTC ETN GB00BLD4ZL17
+      (on DEGIRO's crypto ETP list), EUR 1,000 and EUR 10,000, ETN/ETC row outside the Tradegate ETF core selection (EUR
+      2.00 + EUR 1.00 handling). The pre-selected venue per instrument is not recorded, so the cheapest venue offered for
+      the reference order is rated: Xetra (same order fee as other exchanges, no connectivity fee). Default profile without
+      the Custody option, which is closed to new clients."
+    evidence:
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-052
+    sub_scores:
+      underlying-coverage: 75
+      savings-plans: 0
+      instrument-information: 50
+    reasons:
+      underlying-coverage:
+        reason:
+          'The public crypto ETP list (36 ETPs) covers BTC, ETH, XRP, SOL, TRX, ADA and XLM of the 20-asset list: seven
+          = 75. DOT, XTZ, LTC, AVAX, POL, stETH and baskets are named, not counted.'
+        evidence:
+          - ev-049
+          - ev-050
+          - ev-051
+      savings-plans:
+        reason: 'DEGIRO offers no savings plans at all (recorded search): 0 (Q9).'
+        evidence:
+          - ev-052
+      instrument-information:
+        reason:
+          'The public list gives product name, ISIN, issuer and underlying, without venue or KID links: identifier for
+          the products shown = 50.'
+        evidence:
+          - ev-049
+    basis:
+      underlying-coverage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      savings-plans:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      instrument-information:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
