@@ -1,0 +1,440 @@
+product_id: exchanges/wirex
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 17
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-021
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-044
+      - ev-045
+      - ev-048
+      - ev-051
+    sub_scores:
+      custody-model: na
+      proof-of-reserves: na
+      incidents: 0
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, non-custodial): the platform holds no customer crypto-assets
+          (keys on the customer's device), so this sub-criterion is not applicable; the key handling belongs to the mobile-wallet
+          programme."
+        evidence:
+          - ev-005
+          - ev-001
+          - ev-028
+      proof-of-reserves:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, non-custodial): the platform holds no customer crypto-assets
+          (keys on the customer's device), so this sub-criterion is not applicable; the key handling belongs to the mobile-wallet
+          programme."
+        evidence:
+          - ev-005
+          - ev-037
+      incidents:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, incidents): the balance migration from the legacy custodial
+          app to Wirex One failed for all coins and regions from 28 Jun to 29 Oct 2026 (ev-035), which leaves balances unavailable
+          for more than 30 days and counts as a platform-wide withdrawal suspension; no theft, loss or data incident in the
+          dated searches, confirmed by the DefiLlama hacks API on 5 Nov 2026 (ev-051).'
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-048
+          - ev-035
+          - ev-033
+          - ev-032
+          - ev-036
+          - ev-051
+      protection-mechanisms:
+        reason: Passkey or authenticator 2FA is mandatory and confirms every crypto send (factor required by default).
+        not_higher: No allowlist or delay on new addresses.
+        evidence:
+          - ev-030
+          - ev-021
+          - ev-029
+          - ev-028
+    basis:
+      proof-of-reserves:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-009
+      - ev-010
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-032
+      - ev-033
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: na
+      waiting-times: na
+      freeze-policy: 75
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Any supported asset can be sent on-chain without verification; help pages name 11 of the 20-asset list (BTC,
+          ETH, USDT, USDC, XRP, SOL, DOGE, ADA, LINK, XLM, TRX); no public asset list, so 14 is not shown (floor).
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-006
+      limits:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, non-custodial): the platform holds no customer crypto-assets
+          (keys on the customer's device), so this sub-criterion is not applicable to sends the customer signs from the own
+          wallet; the key handling belongs to the mobile-wallet programme."
+        evidence:
+          - ev-024
+          - ev-004
+          - ev-005
+      waiting-times:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, non-custodial): the platform holds no customer crypto-assets
+          (keys on the customer's device), so this sub-criterion is not applicable to sends the customer signs from the own
+          wallet; the key handling belongs to the mobile-wallet programme."
+        evidence:
+          - ev-021
+          - ev-023
+      freeze-policy:
+        reason:
+          Regulated services are suspended only for listed reasons with notice where permitted, ordinary termination
+          needs two months' notice and the national ombudsman or authority route is named (ev-009, ev-010). The self-custodial
+          wallet stays usable after termination, but the legacy app's withdrawals were switched off in the EEA from 30 Sep
+          2026 as a planned discontinuation (ev-033), a suspension longer than 7 days that is not a recorded incident in the
+          sense of the anchor, so 100 is not met.
+        evidence:
+          - ev-005
+          - ev-009
+          - ev-010
+          - ev-033
+          - ev-032
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-018
+      - ev-019
+      - ev-022
+      - ev-024
+      - ev-025
+      - ev-026
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          Trading fee shown only on the in-app Review screen; standard fee not published after searching all 65 help
+          articles (fee schedule address 'XXX').
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-004
+      deposit-withdrawal-fees:
+        reason: SEPA deposit free and BTC send at network fee, but the SEPA withdrawal fee is shown only in the app (no amount).
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-026
+      spread:
+        reason: No spread or markup published for crypto buys; no quote or test.
+        evidence:
+          - ev-018
+          - ev-022
+    basis:
+      trading-fees:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-010
+      - ev-012
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+    sub_scores:
+      licence: 75
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Terms name Crossmint Europe, S.L. for EEA crypto services; it holds MiCA authorisation for custody, exchange
+          for funds and transfer, passported to DE.
+        not_higher: It is a payment institution, not a bank, investment firm or EMI, and holds no trading-platform authorisation.
+        evidence:
+          - ev-002
+          - ev-040
+          - ev-041
+      warnings:
+        reason:
+          The terms name Crossmint Europe, S.L. as the entity for EEA crypto services (ev-002); the searches covered
+          'Wirex' only (clone-domain warnings, the 2023 FCA undertaking with Wirex Limited, the card entity and not a parent
+          of Crossmint), and neither Crossmint, its parent nor the CNMV and Bank of Spain enforcement pages were searched,
+          so no anchor can be established.
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-041
+      jurisdiction:
+        reason:
+          Crypto entity established in ES; English law and courts without depriving consumers of home-country protections;
+          national authority or ombudsman route named.
+        not_higher: Home courts are not preserved (exclusive English jurisdiction).
+        evidence:
+          - ev-012
+          - ev-010
+          - ev-002
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-014
+      - ev-015
+      - ev-027
+      - ev-046
+      - ev-047
+    sub_scores:
+      kyc-scope: 50
+      data-use: null
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          For the regulated buy service the terms require photo ID, proof of address within 6 months and liveness from
+          every customer, enhanced due diligence on triggers; the help page names ID and selfie only.
+        evidence:
+          - ev-007
+          - ev-027
+      data-use:
+        reason:
+          The App Store label declares identifiers and usage data used to track (ev-046), more data-using than Play's
+          'no data shared' (ev-047), which decides; the policy records consent and objection only for Wirex's own direct marketing
+          (ev-015), and no consent or refusal option for advertising tracking is recorded, so per the lead's ruling it is
+          not rated.
+        evidence:
+          - ev-015
+          - ev-046
+          - ev-047
+      data-jurisdiction:
+        reason:
+          Controller expected to be Wirex Europe sp. z o.o. (PL), transfers under adequacy or SCCs, but the storage
+          location is not stated.
+        evidence:
+          - ev-014
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-010
+      - ev-016
+      - ev-018
+      - ev-021
+      - ev-024
+      - ev-027
+      - ev-030
+      - ev-036
+      - ev-037
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: null
+      transparency: 25
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: e-mail sign-up, passkey, ID and selfie with a stated review time of minutes to a
+          few hours and SEPA Instant funding; 100 needs a test.'
+        evidence:
+          - ev-030
+          - ev-027
+          - ev-024
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-018
+          - ev-021
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-010
+          - ev-016
+      transparency:
+        reason: Terms and privacy policy published but the fee schedule is missing ('XXX'), so fees are only partly published.
+        evidence:
+          - ev-004
+          - ev-036
+          - ev-037
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-002
+      - ev-018
+      - ev-040
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason: No order book, no published pricing and no pre-login quote.
+        evidence:
+          - ev-018
+      execution-model:
+        reason:
+          Buys are Crossmint's exchange-for-funds service at a quoted rate (counterparty disclosed); no order execution
+          policy after a recorded search of the legal pages.
+        evidence:
+          - ev-018
+          - ev-002
+          - ev-040
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-024
+      - ev-025
+      - ev-026
+    sub_scores:
+      sepa: null
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA and SEPA Instant both ways, deposits free, but the withdrawal fee is shown only in the app, so neither
+          the EUR 5 nor the EUR 1 bound can be checked.
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-026
+      cards:
+        reason: Local card top-ups free (published), no card payouts and no limits published.
+        evidence:
+          - ev-026
+      local-rails:
+        reason: DE uses EUR.
+        evidence:
+          - ev-026
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,454 @@
+product_id: exchanges/etoro
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-012
+      - ev-025
+      - ev-026
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-037
+      - ev-038
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-052
+      - ev-053
+      - ev-058
+      - ev-059
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          Terms state assets held on the customer's behalf with legal-title records, operational and legal segregation
+          (omnibus), no lending clause and staking only with consent tied to the named staked product; the audited 2025 Form
+          20-F states users have title and the assets are segregated and off balance sheet (ev-052); the holder eToro (Europe)
+          Ltd is MiCA-authorised for custody, confirmed in the live ESMA register on 5 Nov 2026 (ev-058).
+        not_higher: No cold-storage share is published.
+        evidence:
+          - ev-001
+          - ev-003
+          - ev-012
+          - ev-026
+          - ev-048
+          - ev-049
+          - ev-050
+          - ev-052
+          - ev-058
+      proof-of-reserves:
+        reason:
+          No proof of reserves or attestation (recorded search), but the parent's audited 2025 statements report customer
+          crypto-assets held in custody (USD 4.30 bn), which is the 25 anchor.
+        evidence:
+          - ev-032
+          - ev-052
+          - ev-053
+      incidents:
+        reason:
+          DefiLlama (19 Oct and live 5 Nov 2026, ev-030, ev-059) has no eToro entry. The dated customer-data search
+          (21 Oct 2026) found nothing since Oct 2021; the Jul 2020 credential sale is older than 60 months. The status feed
+          (Dec 2023 to Oct 2026) was read, but the durations of the three critical incidents of the last 12 months are not
+          recorded, so 'no withdrawal suspension over 24 h' cannot be confirmed for 100.
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-059
+      protection-mechanisms:
+        reason:
+          Sending from the crypto wallet is confirmed with an SMS code and 2FA is optional with SMS, phone call or push;
+          no authenticator-based withdrawal factor, allowlist or delay is documented.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-025
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-21'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 34
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-021
+      - ev-024
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-039
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 0
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Via the eToro crypto wallet 11 of the 20 assets can be sent to external addresses for eToro Europe clients
+          (no USDT), at least 10 but fewer than 14.
+        evidence:
+          - ev-035
+          - ev-036
+          - ev-037
+          - ev-010
+      limits:
+        reason:
+          Crypto wallet limits are published (USD 50,000 per transaction, 200,000 a day) but fiat withdrawal limits
+          per level are not, and portfolio-to-wallet limits were not found.
+        evidence:
+          - ev-021
+          - ev-024
+      waiting-times:
+        reason:
+          Help-centre previews state that a portfolio-to-wallet transfer for clients in Germany may take up to 10 business
+          days to verify and execute, a stated hold of more than 7 days in normal operation.
+        evidence:
+          - ev-039
+          - ev-036
+      freeze-policy:
+        reason:
+          EToro may freeze, block or terminate the account if it stops providing services, possibly without advance
+          notice, i.e. ordinary termination without a notice period, although other freeze grounds are listed.
+        evidence:
+          - ev-014
+          - ev-016
+          - ev-015
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 42
+    confidence: low
+    evidence:
+      - ev-020
+      - ev-021
+      - ev-023
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 25
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The default Club tiers pay a 1.00 % crypto fee per position (above 0.25 %, at most 1.00 %); the spread is
+          separate.
+        evidence:
+          - ev-020
+      deposit-withdrawal-fees:
+        reason:
+          SEPA in and out of the eToro Money EUR account free; the platform's BTC withdrawal fee is 2 % (min USD 1,
+          max USD 100), about EUR 20 on EUR 1,000, plus an unstated network fee; round trip about EUR 20, more than EUR 15
+          and at most EUR 40.
+        evidence:
+          - ev-021
+          - ev-023
+          - ev-042
+          - ev-043
+          - ev-044
+          - ev-045
+      spread:
+        reason: EToro adds no markup but the market spread is variable and no figure, maximum or range is published; no measurement.
+        evidence:
+          - ev-020
+          - ev-045
+          - ev-046
+          - ev-047
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-013
+      - ev-015
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          EToro (Europe) Ltd holds a MiCA authorisation for custody, exchange, execution, RTO and transfer passported
+          to DE (75) and is itself a CySEC-authorised investment firm (licence 109/10), a prudentially supervised institution.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-003
+      warnings:
+        reason:
+          'On 12 Sep 2024 eToro USA LLC, a group company, settled SEC charges of operating an unregistered broker and
+          clearing agency for crypto assets (USD 1.5 million, cease and desist, ev-054): an enforcement action against another
+          group company for the same kind of service within 36 months, which caps the score at 50. No action against the contracting
+          entity eToro (Europe) Ltd or the parent eToro Group Ltd within 60 months was found (SEC releases, ASIC media release
+          23-204MR, I-SCAN with clone and look-alike entries only, CySEC settlement of Feb 2013 outside the window; ev-055,
+          ev-057). The ASIC case against eToro AUS Capital Limited (filed Aug 2023, CFDs, no merits judgment) is older than
+          36 months and not for crypto or AML; the AGCM fine reported in Jul 2023 (ev-056, secondary, entity not named) would
+          not lower the score below 50.'
+        evidence:
+          - ev-054
+          - ev-055
+          - ev-056
+          - ev-057
+      jurisdiction:
+        reason:
+          EToro Europe is established in Cyprus, claims go to the Limassol courts and CySEC is named as a complaint
+          route.
+        not_higher: The Financial Ombudsman is excluded for crypto and home courts/law are not stated as preserved.
+        evidence:
+          - ev-015
+          - ev-013
+    basis:
+      licence:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-20'
+      warnings:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  privacy:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-024
+      - ev-027
+      - ev-028
+      - ev-029
+    sub_scores:
+      kyc-scope: 50
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Identity document and a utility bill (proof of address) are requested for verification of every customer,
+          further documents as regulation requires.
+        evidence:
+          - ev-027
+          - ev-024
+      data-use:
+        reason:
+          The policy lets third parties serve targeted advertising across the web and apps using cookies (consent-based),
+          more data-using than the Play label.
+        evidence:
+          - ev-028
+          - ev-029
+      data-jurisdiction:
+        reason:
+          Controller is eToro Europe (Cyprus); transfers out of the EEA under adequacy decisions or SCCs, but the storage
+          region is not stated.
+        evidence:
+          - ev-027
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-015
+      - ev-020
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-039
+      - ev-041
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 25
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: Onboarding steps and review times were not captured; no test.
+        evidence:
+          - ev-039
+      interface:
+        reason: No interface test result.
+        evidence:
+          - ev-020
+      support-quality:
+        reason:
+          Help pages offer chat and tickets with no stated human staffing, hours or response target (25 floor); no phone
+          line.
+        evidence:
+          - ev-041
+          - ev-015
+      transparency:
+        reason:
+          Dated entity terms, a fee page and a status page covering Dec 2023 to Oct 2026 meet 75. The audited 20-F is
+          only listed in the EDGAR index (ev-032) and was not read (HTTP 403), so 100 is not shown. Under revised rule 9,
+          75 is the score, with confidence low.
+        evidence:
+          - ev-034
+          - ev-020
+          - ev-031
+          - ev-032
+    basis:
+      onboarding:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-009
+      - ev-020
+      - ev-022
+      - ev-046
+      - ev-047
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          No order book; the fee is 1 % at both sizes but the spread is variable and unpublished and no size quote exists,
+          so the all-in cost is not fixed.
+        evidence:
+          - ev-009
+          - ev-020
+          - ev-046
+          - ev-047
+      execution-model:
+        reason:
+          EToro Europe is the disclosed principal counterparty to crypto trades (Schedule D) (25 met). No search for
+          its order execution policy is recorded, so 50 cannot be confirmed. Under rule 9 the floor is the score, with confidence
+          low.
+        evidence:
+          - ev-009
+          - ev-022
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-022
+      - ev-024
+    sub_scores:
+      sepa: 50
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason: EUR bank transfer deposits (4-7 business days) and free withdrawals from EUR accounts; SEPA Instant not named.
+        evidence:
+          - ev-024
+          - ev-022
+      cards:
+        reason:
+          Card deposits up to USD 40,000 and card withdrawals are offered (card payouts, 75); no card fee figure is
+          published, so 100 is not shown.
+        evidence:
+          - ev-024
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'

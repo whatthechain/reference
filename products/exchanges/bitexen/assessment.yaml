@@ -1,0 +1,440 @@
+product_id: exchanges/bitexen
+method_version: 1.5.0
+rated_for: TR
+criteria:
+  security:
+    score: 34
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-009
+      - ev-013
+      - ev-018
+      - ev-020
+      - ev-021
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-033
+      - ev-034
+      - ev-035
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The user agreement says custody 'may' be done by SPK-authorised custodians 'to be announced', names no holding
+          entity and records no segregation clause, the 25 anchor.
+        evidence:
+          - ev-021
+          - ev-020
+          - ev-001
+      proof-of-reserves:
+        reason:
+          No proof of reserves or reserve disclosure exists after a recorded search (footer pages in a browser; no DefiLlama
+          CEX entry), the 0 anchor.
+        evidence:
+          - ev-026
+          - ev-013
+      incidents:
+        reason:
+          "Both searches the 75 anchor needs are now dated: for asset losses DefiLlama's hacks database and a Turkish
+          web search including hack terms (29 Oct 2026, ev-013) and the platform's announcement (ev-025); for customer-data
+          incidents the KVKK public breach-notice list (ev-033) and Turkish and English news searches of 5 Nov 2026. None
+          found a theft, loss or data incident within 36 months. The 0 condition is not shown: crypto withdrawals were stopped
+          for some assets in Oct 2026 but never platform-wide (ev-018), and on 5 Nov 2026 they are active for BTC, ETH and
+          eight other list assets (ev-027); TRY withdrawals are processed in a queue (ev-025). The owner's detention in a
+          money-laundering investigation (ev-034) is not a platform incident."
+        not_higher: No status page with 12 months of history exists.
+        evidence:
+          - ev-013
+          - ev-025
+          - ev-018
+          - ev-002
+          - ev-033
+          - ev-027
+          - ev-034
+      protection-mechanisms:
+        reason:
+          'The help article on deposits and withdrawals (read 5 Nov 2026, ev-035) states that two-factor authentication
+          must be active for crypto withdrawals and that e-mail approval is requested for newly added wallet addresses. 2FA
+          is SMS or Google Authenticator (ev-029); SMS suffices, so an authenticator is not required by default, and an e-mail
+          approval is neither an allowlist nor a delay: 50 is not met, 25 is met in full.'
+        evidence:
+          - ev-026
+          - ev-009
+          - ev-021
+          - ev-035
+          - ev-029
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 44
+    confidence: low
+    evidence:
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-020
+      - ev-022
+      - ev-025
+      - ev-027
+      - ev-028
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          "The system-status table read on 5 Nov 2026 (ev-027) shows on-chain withdrawals active for 10 assets of the
+          run's 20-asset list (BTC, ETH, USDT, BNB, XRP, USDC, SOL, TRX, DOGE, LINK), passive for 6 (HYPE, ADA, NEAR, RAIN,
+          XLM, BCH) and 4 not listed (ZEC, XMR, USDS, USDe): at least 10, short of 14 for 75. On 30 Oct 2026 the same table
+          showed BTC, ETH and other majors passive (ev-018); the status is read as of 5 Nov 2026 and should be re-checked
+          before release."
+        evidence:
+          - ev-018
+          - ev-016
+          - ev-027
+      limits:
+        reason:
+          'TRY deposit and withdrawal limits for verified accounts are published (TRY 2 million per 24 hours, 10 million
+          per 30 days, ev-017), and the MASAK rules add transfer limits of USD 3,000 equivalent a day and USD 50,000 a month
+          (ev-028): the first verified level allows less than the equivalent of EUR 10,000 a day in crypto-assets.'
+        evidence:
+          - ev-017
+          - ev-028
+      waiting-times:
+        reason:
+          "Bitexen's compliance announcement (ev-028) states that since 28 Jun 2025, under MASAK General Communique
+          no. 29, a withdrawal after a crypto purchase, swap or deposit waits at least 48 hours (72 hours for a first withdrawal):
+          a regulatory hold of 24 hours to 7 days in normal operation. The current TRY queue (ev-025) is incident handling,
+          not a stated hold."
+        not_higher: No maximum time from request to broadcast is stated.
+        evidence:
+          - ev-025
+          - ev-018
+          - ev-015
+          - ev-017
+          - ev-028
+      freeze-policy:
+        reason:
+          The agreement lets Bitexen freeze, suspend or terminate an account without prior notice on detected or reasonably
+          suspected prohibited conduct, i.e. without notice where the law would allow it, the 25 anchor.
+        evidence:
+          - ev-022
+          - ev-020
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: null
+    confidence: null
+    applicable: false
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-015
+      - ev-016
+      - ev-018
+      - ev-019
+    sub_scores:
+      trading-fees: na
+      deposit-withdrawal-fees: na
+      spread: na
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, single cases): Bitexen is closed to new customers by the SPK
+          decision of 23 Sep 2026 (ev-002), so there is no default buy flow and cost is not applicable.'
+        evidence:
+          - ev-018
+          - ev-015
+          - ev-019
+      deposit-withdrawal-fees:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, single cases): Bitexen is closed to new customers by the SPK
+          decision of 23 Sep 2026 (ev-002), so there is no default buy flow and cost is not applicable.'
+        evidence:
+          - ev-016
+          - ev-018
+      spread:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, single cases): Bitexen is closed to new customers by the SPK
+          decision of 23 Sep 2026 (ev-002), so there is no default buy flow and cost is not applicable.'
+        evidence:
+          - ev-007
+          - ev-018
+          - ev-006
+  regulatory:
+    score: 22
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-014
+      - ev-020
+    sub_scores:
+      licence: 25
+      warnings: 0
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Only a provisional SPK transitional status, which SPK says is no authorisation, now with restrictions (no
+          new customers or listings), the 25 anchor; the agreement's claim of SPK authorisation is not supported by the register.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-020
+      warnings:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, warnings): SPK Board decision no. 61 of 23 Sep 2026 bars new
+          customers and new listings until further notice (ev-002), which counts as barred from operating by a supervisor
+          within 60 months.'
+        evidence:
+          - ev-002
+          - ev-014
+      jurisdiction:
+        reason:
+          The contracting entity is established in Istanbul, with Turkish law and the Istanbul Central courts, but no
+          external complaint route is named, the 50 anchor.
+        evidence:
+          - ev-020
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  privacy:
+    score: 50
+    confidence: low
+    evidence:
+      - ev-010
+      - ev-012
+      - ev-023
+      - ev-024
+    sub_scores:
+      kyc-scope: 50
+      data-use: null
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          The KYC policy requires an official ID photo checked against MERNIS with visual support and a proof-of-address
+          document from every user at entry, which rules out 75; no broader collection is recorded, so 50.
+        evidence:
+          - ev-023
+          - ev-012
+      data-use:
+        reason:
+          The App Store label declares tracking and Google Play declares e-mail and phone shared for advertising, but
+          no consent or opt-out is recorded, so it is not rated.
+        evidence:
+          - ev-010
+          - ev-012
+          - ev-024
+      data-jurisdiction:
+        reason:
+          The TR controller may transfer data abroad under KVKK articles 8 and 9 without naming destinations or the
+          storage location, the 50 anchor.
+        evidence:
+          - ev-024
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-002
+      - ev-004
+      - ev-011
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-020
+      - ev-026
+    sub_scores:
+      onboarding: na
+      interface: null
+      support-quality: null
+      transparency: null
+    reasons:
+      onboarding:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0): the SPK decision of 23 Sep 2026 bars new customers, so onboarding
+          is not applicable.'
+        evidence:
+          - ev-002
+      interface:
+        reason: No interface test on file (lead ruling).
+        evidence:
+          - ev-004
+      support-quality:
+        reason: No support test on file (lead ruling).
+        evidence:
+          - ev-011
+      transparency:
+        reason:
+          Fee schedule, limits, user agreement and a per-asset status table are public and readable (ev-015 to ev-018,
+          ev-020), but no date of the user agreement is recorded, so 50 is not shown in full; no lower fault is shown.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-017
+          - ev-020
+          - ev-018
+          - ev-026
+    basis:
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-009
+      - ev-018
+      - ev-019
+      - ev-021
+    sub_scores:
+      depth-slippage: null
+      execution-model: null
+    reasons:
+      depth-slippage:
+        reason: No route 1 measurement (the BTCTRY book is not readable; the order book is active only for USDT).
+        evidence:
+          - ev-006
+          - ev-007
+      execution-model:
+        reason:
+          BTC trades only through Hızlı Al/Sat (the order book is active only for USDT, ev-018); Exenpay, stated as
+          not affiliated, provides market making (ev-019), but the counterparty and pricing of quick buy are not stated, and
+          the only recorded search for an execution disclosure is the unreadable 29 Oct page shells.
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-009
+          - ev-021
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  fiat-access:
+    score: 33
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-009
+      - ev-016
+      - ev-017
+      - ev-025
+    sub_scores:
+      sepa: na
+      cards: 0
+      local-rails: 50
+    reasons:
+      sepa:
+        reason: TR is outside the SEPA area.
+        evidence:
+          - ev-001
+      cards:
+        reason: No card funding is described after a recorded search of the fee and limits pages, the 0 anchor.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-009
+      local-rails:
+        reason:
+          TRY by domestic bank transfer in both directions, withdrawal TRY 3 + VAT (under EUR 5), no instant rail or
+          time stated, the 50 anchor; withdrawals are currently processed gradually in queue.
+        evidence:
+          - ev-017
+          - ev-016
+          - ev-025
+          - ev-009
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'

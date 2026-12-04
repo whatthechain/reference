@@ -1,0 +1,1004 @@
+# Research draft (WhatTheChain exchange research, Phase B, 2026-10-19). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: exchanges/bitvavo
+items:
+  - id: ev-001
+    statement:
+      The ESMA interim MiCA register (CASPS file of 19 Oct 2026) lists Bitvavo B.V. (LEI 724500MX2WBKDJP9HE56,
+      AFM, authorised 26 Jun 2025, Keizersgracht, Amsterdam) for custody and administration of crypto-assets (a),
+      operation of a trading platform (b) and transfer services (j), with cross-border services in all 27 EU states
+      plus IS, LI and NO.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-19'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-002
+    statement:
+      The AFM crypto register (xlsx of 19 Oct 2026) lists Bitvavo B.V. with relation number 41000010 as a
+      CASP authorisation under Article 63 MiCAR dated 26 Jun 2025 for services (a), (b) and (j).
+    sources:
+      - src-afm-crypto-register
+    retrieved_on: '2026-10-19'
+    url: https://www.afm.nl/~/profmedia/files/registers/register-cryptopartijen.xlsx
+  - id: ev-003
+    statement:
+      The footer of the Bitvavo API documentation (read 19 Oct 2026) states that Bitvavo B.V. is registered
+      at the Dutch Chamber of Commerce under number 68743424.
+    sources:
+      - src-bitvavo-docs-home
+    retrieved_on: '2026-10-19'
+    url: https://docs.bitvavo.com/
+  - id: ev-004
+    statement:
+      The App Store lookup for app 1483903423 (storefront NL, 19 Oct 2026) returns "Bitvavo" by seller Bitvavo
+      B.V., version 2.130.0 released 19 Oct 2026, languages NL, EN, FR, DE, IT, PT, ES.
+    sources:
+      - src-apple-app-store-lookup
+    retrieved_on: '2026-10-19'
+    url: https://itunes.apple.com/lookup?id=1483903423&country=nl
+  - id: ev-005
+    statement:
+      The App Store lookup for app 1483903423 in the GB storefront (version 2.130.0 released 19 Oct 2026,
+      read 19 Oct 2026) addresses UK customers, offers GBP deposits and withdrawals by bank transfer, states trading
+      fees from 0.00 % to 0.25 %, says the majority of digital assets is stored offline in cold wallets and accounts
+      are protected with two-factor authentication and device confirmation, and ends "Approved by Gateway 21 Limited
+      on 10/08/2026."; the NL storefront description of the same version no longer contains these UK facts.
+    sources:
+      - src-apple-app-store-lookup
+    retrieved_on: '2026-10-19'
+    url: https://itunes.apple.com/lookup?id=1483903423&country=gb
+  - id: ev-006
+    statement: The census snapshot of the FCA cryptoasset firm list (19 Oct 2026) contains no firm named Bitvavo.
+    sources:
+      - src-fca-register-crypto-firms
+    retrieved_on: '2026-10-19'
+    url: https://register.fca.org.uk/s/
+  - id: ev-007
+    statement:
+      The public markets endpoint (read 19 Oct 2026) returned 438 markets quoted in EUR or USDC, with 427
+      distinct base assets in status trading; order types market, limit, stop-loss and take-profit.
+    sources:
+      - src-bitvavo-api-markets
+    retrieved_on: '2026-10-19'
+    url: https://api.bitvavo.com/v2/markets
+  - id: ev-008
+    statement:
+      'The public assets endpoint (read 19 Oct 2026) returned 481 assets: 439 with withdrawal status OK,
+      16 in maintenance and 26 delisted; EUR is withdrawn over SEPA with a withdrawal fee of 0.'
+    sources:
+      - src-bitvavo-api-assets
+    retrieved_on: '2026-10-19'
+    url: https://api.bitvavo.com/v2/assets
+  - id: ev-009
+    statement:
+      'In the same assets response 14 of the 20 run-list assets have deposit and withdrawal status OK with
+      one network each: BTC (BTC, fee 0.000017), ETH (ETH, 0.00033), BNB (BSC, 0.00062), XRP (0.35), USDC (ETH, 1.1),
+      SOL (0.0059), TRX (1.4), HYPE (HYPE, 0.0043), DOGE (4.1), LINK (ETH, 0.088), ADA (2.1), NEAR (0.067), XLM (1.8)
+      and BCH (0.006); USDT, ZEC, XMR, USDS, RAIN and USDE are not listed.'
+    sources:
+      - src-bitvavo-api-assets
+    retrieved_on: '2026-10-19'
+    url: https://api.bitvavo.com/v2/assets
+  - id: ev-010
+    statement:
+      The archived fee page (Wayback capture of 13 Nov 2025) lists Category A assets (including BTC, ETH,
+      SOL, XRP, ADA) at 0.15 % maker and 0.25 % taker from EUR 0 of 30-day volume, falling by volume tier to 0.00
+      % maker and 0.01 % taker; Category B stablecoin pairs (USDC/EUR, EURC/EUR, EUROP/EUR) at 0.10 %/0.10 %; Category
+      C (all other euro pairs) from 0.15 %/0.25 %; Category D (USDC markets) from 0.05 %/0.05 %.
+    sources:
+      - src-wayback-bitvavo-fees-2025-11-13
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20251113103313/https://bitvavo.com/en/fees
+  - id: ev-011
+    statement:
+      The Get market fees documentation (read 19 Oct 2026) states that fees depend on the market category
+      and the 30-day trading volume in EUR, with tier 0 as the first tier; its example response shows tier 0 with
+      taker 0.0025 and maker 0.0015.
+    sources:
+      - src-bitvavo-docs-get-market-fees
+    retrieved_on: '2026-10-19'
+    url: https://docs.bitvavo.com/docs/rest-api/get-market-fees/
+  - id: ev-012
+    statement:
+      'The archived fee page (13 Nov 2025) lists deposit fees: SEPA bank transfer free (maximum EUR 5,000,000+),
+      iDEAL free (EUR 50,000), Apple Pay free (EUR 10,000), credit card 1.00 % (EUR 10,000), PayPal 2.00 % (EUR 10,000),
+      Bancontact free (EUR 10,000), EPS Überweisung 1.75 % (EUR 1,000) and Giropay 1.75 % (EUR 1,000); crypto deposits
+      are free and a EUR 50 administration fee applies to recovery of wrongly sent assets.'
+    sources:
+      - src-wayback-bitvavo-fees-2025-11-13
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20251113103313/https://bitvavo.com/en/fees
+  - id: ev-013
+    statement:
+      The archived fee page (13 Nov 2025) states that staking offers flexible and fixed-term options with
+      a guaranteed APY as displayed, paid for the whole opt-in period, and refers to a Pricing Policy.
+    sources:
+      - src-wayback-bitvavo-fees-2025-11-13
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20251113103313/https://bitvavo.com/en/fees
+  - id: ev-014
+    statement:
+      The navigation of the archived fee page (13 Nov 2025) links Security, Proof of Reserves, Countries,
+      Complaints, Trading Rules, Pricing Policy, Status and Networks pages and the User Agreement and Privacy Notice;
+      on 19 Oct 2026 all bitvavo.com pages returned HTTP 403 to the desk.
+    sources:
+      - src-wayback-bitvavo-fees-2025-11-13
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20251113103313/https://bitvavo.com/en/fees
+  - id: ev-015
+    statement:
+      DefiLlama's CEX entry for Bitvavo (read 19 Oct 2026) tracks USD 292.5 million in wallets it attributes
+      to Bitvavo, mainly on Ethereum (USD 160.0 million), Bitcoin (USD 107.1 million), Hyperliquid L1 (USD 10.6 million)
+      and Base (USD 9.8 million); it lists no hacks.
+    sources:
+      - src-defillama-cex-bitvavo
+    retrieved_on: '2026-10-19'
+    url: https://api.llama.fi/protocol/bitvavo
+  - id: ev-016
+    statement: The DefiLlama hacks database (queried 19 Oct 2026, 1,307 entries) contains no entry naming Bitvavo.
+    sources:
+      - src-defillama-hacks-api
+    retrieved_on: '2026-10-19'
+    url: https://api.llama.fi/hacks
+  - id: ev-017
+    statement:
+      'The status.bitvavo.com incidents endpoint returned 25 incidents on 19 Oct 2026, dated 9 Aug to 10
+      Oct 2026: 20 minor, 3 major, 2 without impact level. Major entries: KITE and RVN deposits and withdrawals suspended
+      after security incidents on those networks (9 and 10 Aug 2026, about 598 h and 690 h) and FIX API difficulties
+      (15 Aug 2026, about 146 h); minor entries include stuck crypto withdrawals on Ethereum (8 Sep 2026).'
+    sources:
+      - src-bitvavo-status-incidents
+    retrieved_on: '2026-10-19'
+    url: https://status.bitvavo.com/api/v2/incidents.json
+  - id: ev-018
+    statement:
+      The API FAQ (read 19 Oct 2026) states that crypto withdrawals, internal and external, are only possible
+      to addresses added to the address book, that a crypto withdrawal lock can be set in the account, and that for
+      API withdrawals 2FA and e-mail address confirmation are disabled.
+    sources:
+      - src-bitvavo-docs-faqs
+    retrieved_on: '2026-10-19'
+    url: https://docs.bitvavo.com/docs/faqs/
+  - id: ev-019
+    statement:
+      The Withdraw crypto assets documentation (read 19 Oct 2026) requires asset, network, address and amount,
+      states that funds sent to a wrong address cannot be recovered, and that memos must match the address book entry.
+    sources:
+      - src-bitvavo-docs-withdraw-crypto
+    retrieved_on: '2026-10-19'
+    url: https://docs.bitvavo.com/docs/rest-api/withdraw-crypto-assets/
+  - id: ev-020
+    statement:
+      The public order-book endpoint returned a BTC-EUR book on 19 Oct 2026 (best bid EUR 73,569, best ask
+      EUR 73,570), usable for route 1 snapshots.
+    sources:
+      - src-bitvavo-api-orderbook
+    retrieved_on: '2026-10-19'
+    url: https://api.bitvavo.com/v2/BTC-EUR/book
+  - id: ev-021
+    statement:
+      The Google Play data safety section for com.bitvavo.android (read 19 Oct 2026) declares sharing of
+      device IDs, user IDs and app interactions for analytics and advertising or marketing, of e-mail for advertising
+      or marketing, and of name, voice recordings, photos and videos for abuse prevention and compliance; it declares
+      collection of approximate location, encryption in transit and a deletion request route.
+    sources:
+      - src-gplay-datasafety-com-bitvavo-android
+    retrieved_on: '2026-10-19'
+    url: https://play.google.com/store/apps/datasafety?id=com.bitvavo.android&hl=en
+  - id: ev-022
+    statement:
+      The Bitvavo User Agreement in the version of 7 Jun 2022 (Wayback capture of 28 Sep 2023, before MiCA
+      authorisation) is concluded with Bitvavo B.V., Bitvavo Custody B.V. (off-chain staking only) and Stichting Bitvavo
+      Payments, a foundation that keeps and manages customers' funds for asset segregation and may use banks and third-party
+      custodians.
+    sources:
+      - src-wayback-bitvavo-terms-20230928
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20230928210237/https://bitvavo.com/en/terms
+  - id: ev-023
+    statement:
+      The same 2022 User Agreement lets Bitvavo suspend or block an account, cancel orders, deposits or withdrawals
+      and freeze funds for the duration of an investigation into misuse, states that the user "may lose all rights
+      to its Funds" if legitimacy cannot be determined, and lets Bitvavo refuse or terminate an account "for any reason
+      or without reason".
+    sources:
+      - src-wayback-bitvavo-terms-20230928
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20230928210237/https://bitvavo.com/en/terms
+  - id: ev-024
+    statement:
+      The same 2022 User Agreement is governed exclusively by Dutch law, without excluding mandatory consumer
+      protection of the user's country of residence; disputes with non-consumers go to the competent court in Amsterdam;
+      complaints are submitted to Bitvavo with name and e-mail address.
+    sources:
+      - src-wayback-bitvavo-terms-20230928
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20230928210237/https://bitvavo.com/en/terms
+  - id: ev-025
+    statement:
+      The Bitvavo Privacy Notice in the version of 7 Jun 2022 (Wayback capture of 21 Sep 2023) names Bitvavo
+      B.V. as controller (and Stichting Bitvavo Payments for its processing), states that identification data includes
+      biometric data processed with providers such as Onfido (UK), and that transfers to US software providers rely
+      on Standard Contractual Clauses and to UK providers on the adequacy decision.
+    sources:
+      - src-wayback-bitvavo-privacy-20230921
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20230921221607/https://bitvavo.com/en/privacy
+  - id: ev-026
+    statement:
+      A bitvavo.com page captured on 31 Mar 2026 states "Bitvavo is not currently available in the UK"; the
+      App Store GB listing of Oct 2026 (ev-005) addresses UK customers, so UK availability is contested between the
+      two provider sources.
+    sources:
+      - src-wayback-bitvavo-uk-not-available-20260331
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20260331190242/https://bitvavo.com/en/uk-not-available
+  - id: ev-027
+    statement:
+      The Exodus Privacy report for com.bitvavo.android version 2.124.0 (report created 15 Sep 2026) finds
+      8 trackers (Amplitude, AppsFlyer, Google Analytics, Google CrashLytics, Google Firebase Analytics, Google Tag
+      Manager, OpenTelemetry, Snowplow) and 33 permissions.
+    sources:
+      - src-exodus-privacy-com-bitvavo-android
+    retrieved_on: '2026-10-19'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.bitvavo.android/latest/
+  - id: ev-028
+    statement:
+      The Bitvavo User Agreement in the version of 7 May 2026 (shown on bitvavo.com/en/terms on 20 Oct 2026
+      as valid until 12 Nov 2026) is a contract between the user and Bitvavo B.V. (Chamber of Commerce 68743424) and
+      Bitvavo Custody B.V. (80118844), the latter a party only for the Lending Service and the Margin Trading Facility;
+      it states AFM registration number 41000010 as a MiCA crypto-asset service provider for operation of a trading
+      platform, custody and transfer services.
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-029
+    statement:
+      The same agreement (7 May 2026) states that Bitvavo Custody B.V. is not regulated by MiCA or other
+      European sectoral legislation and not supervised by the AFM or any other authority, and that the Lending Service,
+      Margin Trading Facility, Price Guarantee Service and Staking Service are not regulated under MiCA.
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-030
+    statement:
+      Article 2.1 of the User Agreement (7 May 2026) restricts opening or using an account to residents of
+      or entities established in the European Economic Area, with onboarding of persons residing in a SEPA country
+      on an exceptional basis where allowed; Article 2.3 requires that the user is not a U.S. Person.
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-031
+    statement:
+      'Articles 4.2 to 4.4 and 6.3 to 6.4 of the User Agreement (7 May 2026): user funds and digital assets
+      are safeguarded through Stichting Bitvavo Payments (the Foundation), must be segregated from Bitvavo assets
+      and "cannot be used for Bitvavo’s own account"; digital assets sit in pooled omnibus wallets that hold no Bitvavo
+      assets; users have a claim against the Foundation and the assets do not form part of Bitvavo''s estate, also
+      in a Bitvavo bankruptcy.'
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-032
+    statement:
+      Article 4.3 of the User Agreement (7 May 2026) states that Bitvavo ensures that the Foundation at all
+      times holds assets covering its liabilities at least 1:1; Article 6.9 allows the Foundation to store digital
+      assets offline and with authorised third-party crypto-asset service providers, and states that in a default
+      or bankruptcy of such a provider the user may not retain all its digital assets; Article 6.12 obliges Bitvavo
+      to compensate the Foundation for losses relating directly to safekeeping.
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-033
+    statement:
+      Article 21.3 of the User Agreement (7 May 2026) limits the liability of Bitvavo and its affiliates
+      to, among other caps, the fees paid by the user in the preceding twelve months, and for loss of digital assets
+      in custody, transfer, staking or lending caused by an incident attributable to Bitvavo to the market value of
+      the lost assets at the time of the loss.
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-034
+    statement:
+      Under the User Agreement (7 May 2026) staking requires the user to opt in (Article 10.2); enabling
+      the Lending Service lets Bitvavo Custody borrow all current and future digital assets in the account and remove
+      them from Bitvavo custody (Article 11.2); for Lending-Enabled Assets the user must consent to the Lending Service
+      before buying and can opt out only by selling or withdrawing them (Article 8.3).
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-035
+    statement:
+      The Risk Disclosure (displayed version of 15 July 2026) states that digital assets borrowed by Bitvavo
+      Custody under the Lending Service are held outside segregated custody without the safeguards for custodied assets,
+      that losses from borrower default are first absorbed by the capital of Bitvavo Custody, and that the services
+      are not covered by any deposit guarantee or investor protection scheme.
+    sources:
+      - src-bitvavo-risk-disclosure
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/risk-disclosure
+  - id: ev-036
+    statement:
+      The help article "Lending at Bitvavo" (updated 18 Oct 2026) states that Global Lending is optional
+      and can be switched off at any time, that for a small number of Lending-Enabled Assets lending is required before
+      buying and cannot be switched off manually (only by selling or withdrawing), and that Bitvavo may temporarily
+      block opt-out when an asset nears its lending limit.
+    sources:
+      - src-bitvavo-hc-lending
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/25307127969681-Lending-at-Bitvavo
+  - id: ev-037
+    statement:
+      The help articles "What is Auto Earn?" (updated 19 Sep 2026) and "Staking at Bitvavo" (updated 15 Oct
+      2026) describe Auto Earn as flexible staking plus lending that generates rewards on all eligible assets once
+      enabled, with each part switchable; staking is provided by Bitvavo B.V. and lending by Bitvavo Custody B.V.,
+      both outside MiCA. Neither article states whether Auto Earn is switched on for a new account.
+    sources:
+      - src-bitvavo-hc-auto-earn
+      - src-bitvavo-hc-staking
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/49299673646481-What-is-Auto-Earn
+  - id: ev-038
+    statement:
+      Article 2.10.1 of the User Agreement (7 May 2026) lets Bitvavo terminate the agreement and the account
+      (i) at any time for compliance reasons, breach of the agreement or Trading Rules, at the request of competent
+      authorities, for risk management or orderly trading, or (ii) "at any time for any reason or without any reason,
+      upon 1 month notice", except where prohibited by regulation.
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-039
+    statement:
+      "Articles 2.13 and 2.14 of the User Agreement (7 May 2026): after termination by Bitvavo, open orders
+      are cancelled and the user can only withdraw; funds and digital assets are returned to the verified bank account
+      or the user's verified external wallet within 14 days of receipt of a valid IBAN or wallet address (longer
+      for compliance reasons or with Lending); trade-only assets may be sold if no withdrawal request arrives within
+      two months."
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-040
+    statement:
+      Article 2.19 of the User Agreement (7 May 2026) lets Bitvavo suspend or block an account, cancel orders,
+      deposits or withdrawals and freeze funds for the duration of an investigation into misuse; if legitimacy cannot
+      be determined "the User may lose all rights to its Funds and Digital Assets"; on suspected breaches of law,
+      illegitimate activity, market abuse or manifest error Bitvavo may freeze or restrict orders and transfers at
+      its sole discretion. The article sets no notice requirement.
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-041
+    statement:
+      Under the User Agreement (7 May 2026) Bitvavo may suspend or cancel deposits and withdrawals on suspected
+      fraud or misuse until legitimacy is verified (Article 4.9), may apply a cooldown period after deposits during
+      which nothing can be withdrawn (Article 4.13), and gives at least one month notice of changes to services or
+      the agreement except where stated otherwise or in force majeure (Article 19.1).
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-042
+    statement:
+      'Article 18 of the User Agreement (7 May 2026): complaints go to Bitvavo under its complaints policy
+      and, if unresolved, to the competent courts; the agreement is governed exclusively by Dutch law, which "does
+      not exclude" protection by mandatory provisions of the user''s country of residence (18.4); disputes with users
+      who are not consumers go exclusively to the court in Amsterdam (18.5). This updates ev-024 (2022 version).'
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-043
+    statement:
+      The User Agreement version of 12 Nov 2026 shown on the same page keeps Dutch law with mandatory home-country
+      consumer protection (18.4), but its Article 18.5 sends disputes "exclusively to the competent court in Amsterdam,
+      the Netherlands" without the earlier limitation to non-consumers; it adds that the account is not subject to
+      a deposit guarantee scheme (2.24) and lets Bitvavo Custody stake lent assets, including liquid staking. Updates
+      ev-042.
+    sources:
+      - src-bitvavo-user-agreement
+      - src-bitvavo-hc-updated-terms-2026-10
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-044
+    statement:
+      The Annex Germany of the User Agreement (7 May 2026) requires users residing in Germany to accept the
+      terms and a trust agreement (Treuhandvereinbarung) of Sutor Bank GmbH, which holds their euro funds in a trust
+      account; their digital assets remain with the Foundation, defined there as Stichting Bitvavo Payments with Chamber
+      of Commerce number 69238923.
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-045
+    statement:
+      Article 7.8 of the User Agreement (7 May 2026) requires two-factor authentication and an initial fiat
+      transfer before the first digital asset withdrawal, with two-factor authentication and additional e-mail confirmations
+      used to ensure the withdrawal address is under the user's control.
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-046
+    statement:
+      'Article 9.2 of the User Agreement (7 May 2026) and section 5.6 of the Trading Rules (7 May 2026):
+      orders of users who opted in to the Price Guarantee Service and all Convert orders are routed as requests for
+      quote to the RfQ segment, where responding parties may include Bitvavo affiliates; all other orders are routed
+      to the central limit order book (CLOB) segment.'
+    sources:
+      - src-bitvavo-user-agreement
+      - src-bitvavo-trading-rules
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-047
+    statement:
+      The Trading Rules (displayed version of 7 May 2026) state that on the CLOB orders are matched on price-time
+      priority (section 6.5), that the platform trades 24 hours a day except during down-time, and that halted markets
+      resume through an auction.
+    sources:
+      - src-bitvavo-trading-rules
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/trading-rules
+  - id: ev-048
+    statement:
+      The help article "Price Guarantee for trading" (updated 8 Oct 2026) states that with the price guarantee
+      a market maker holds the price for up to 5 seconds and adds a mark-up to the mid-price, that clients currently
+      trade against Inveniam B.V., a group entity of Bitvavo Holding B.V., and that the price guarantee is disabled
+      when the market spread exceeds 1 %.
+    sources:
+      - src-bitvavo-hc-price-guarantee
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/25974760217873-Price-Guarantee-for-trading
+  - id: ev-049
+    statement:
+      The help article "How to set your default order type for trading" (updated 11 Oct 2026) lets users
+      choose Market order or Price guarantee order as default for all buy and sell orders in the app settings; it
+      does not state which option is preselected for a new account.
+    sources:
+      - src-bitvavo-hc-default-order-type
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/34402209296401-How-to-set-your-default-order-type-for-trading
+  - id: ev-050
+    statement:
+      The help article "How do I easily buy crypto?" (updated 5 Oct 2026) describes the app purchase as select
+      asset, tap Buy, enter amount, Preview order, confirm, and calls it the fastest way, with instructions for how
+      "to quickly make a market order for a crypto".
+    sources:
+      - src-bitvavo-hc-easy-buy
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405182039057-How-do-I-easily-buy-crypto
+  - id: ev-051
+    statement:
+      The help article on Bitvavo Convert (updated 7 Oct 2026) describes Convert as a crypto-to-crypto swap
+      from the portfolio button, executed as a price guarantee order against Inveniam B.V., with the rate and a single
+      trading fee shown in the quote before confirmation and a minimum of EUR 5.
+    sources:
+      - src-bitvavo-hc-convert
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405142368273-What-is-Bitvavo-Convert-and-how-does-it-work
+  - id: ev-052
+    statement:
+      The help article "What is the trading fee when I buy or sell crypto?" (updated 8 Oct 2026) states that
+      all market orders pay the taker fee, that a maximum fee of 0.25 % is reserved for orders not executed immediately,
+      gives the example of EUR 2.50 fee on a EUR 1,000 sale at 0.25 %, and that personalised fees are not possible.
+    sources:
+      - src-bitvavo-hc-trading-fee
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405175148689-What-is-the-trading-fee-when-I-buy-or-sell-crypto
+  - id: ev-053
+    statement:
+      The fees page read on 20 Oct 2026 lists Category A (all crypto pairs on EUR markets) at 0.15 % maker
+      / 0.25 % taker from EUR 0 of 30-day volume down to 0.00 % / 0.02 % from EUR 100,000,000; Category B (USDC markets)
+      0.05 % / 0.05 %; Category C (stablecoin pairs USDC/EUR, EUROP/EUR, EURCV/EUR, USDCV/EUR, EURC/USDC) 0.10 % /
+      0.10 %; Category D (EURC/EUR) 0.00 % / 0.01 %. Updates ev-010 (archived schedule of Nov 2025).
+    sources:
+      - src-bitvavo-fees
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/fees
+  - id: ev-054
+    statement:
+      'The fees page read on 20 Oct 2026 lists deposit fees: SEPA bank transfer EUR 0.00 (maximum EUR 5,000,000+),
+      iDEAL | Wero 0.00 % (EUR 50,000), Apple Pay, Google Pay, credit card and PayPal 1.00 % (EUR 10,000 each), Bancontact
+      0.00 % (EUR 10,000), EPS Überweisung 1.75 % (EUR 1,000); crypto deposits free; a EUR 50 fee for recovery of
+      wrongly sent assets. Updates ev-012 (PayPal 2.00 % and Giropay in Nov 2025).'
+    sources:
+      - src-bitvavo-fees
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/fees
+  - id: ev-055
+    statement:
+      'The fees page read on 20 Oct 2026 lists crypto withdrawal fees (minimum amount in brackets): BTC 0.000018
+      (0.000018), ETH 0.00033 (0.00047), XRP 0.35 (10), BNB 0.00062, USDC 1.1, SOL 0.006, TRX 1.4, HYPE 0.0043, DOGE
+      4.1, LINK 0.089, ADA 2.1, NEAR 0.067, XLM 1.8, BCH 0.006; the public assets endpoint showed BTC at 0.000017
+      on 19 Oct 2026 (ev-009).'
+    sources:
+      - src-bitvavo-fees
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/fees
+  - id: ev-056
+    statement:
+      The help article "How do I withdraw euros to my bank account?" (updated 13 Oct 2026) states that Bitvavo
+      charges no fee for euro withdrawals, which go only to linked bank accounts (not to cards or PayPal), take one
+      business day for Dutch and two for non-Dutch bank accounts, and need no 2FA.
+    sources:
+      - src-bitvavo-hc-withdraw-euro
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405188690065-How-do-I-withdraw-euros-to-my-bank-account
+  - id: ev-057
+    statement:
+      The help article on missing euro withdrawals (updated 8 Oct 2026) states that Bitvavo processes withdrawals
+      immediately, gives two business days (Netherlands) and three (international) as indication, says some withdrawals
+      are processed via the instant payments network subject to a daily limit on instant transactions, and up to five
+      working days in exceptional cases.
+    sources:
+      - src-bitvavo-hc-euro-withdrawal-delay
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405194247185-Why-haven-t-I-received-my-euro-withdrawal-to-my-bank-account-yet
+  - id: ev-058
+    statement:
+      The help article "SEPA deposits" (updated 10 Oct 2026) states that SEPA deposits are free and take
+      1 working day from Dutch and 2 from other bank accounts, that deposits without the exact payment reference are
+      returned, and lists receiving IBANs in the Netherlands, France, Spain, Ireland and Germany in the name of Stichting
+      Bitvavo Payments.
+    sources:
+      - src-bitvavo-hc-sepa-deposits
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405194732561-SEPA-deposits-bank-transfers
+  - id: ev-059
+    statement:
+      The help article "How can I deposit euro to Bitvavo?" (updated 19 Oct 2026) lists Bancontact, EPS and
+      iDEAL at 0 %, SEPA at 0 % with a maximum of EUR 1,000,000, PayPal, credit card and Apple Pay at 1.00 %; deposits
+      by Bancontact, PayPal, Apple Pay or card do not verify a bank account, so withdrawals need another method first.
+      Its EPS fee (0 %, EUR 10,000) and SEPA maximum differ from the fees page (ev-054).
+    sources:
+      - src-bitvavo-hc-deposit-euro
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405187872657-How-can-I-deposit-euro-to-Bitvavo
+  - id: ev-060
+    statement:
+      The help article on credit card deposits (updated 25 Sep 2026) states a 1 % fee for credit card, Apple
+      Pay and Google Pay deposits after a fee change in August 2026, accepts Mastercard and Visa but not Maestro,
+      and says deposits by SEPA, iDEAL, Bancontact and EPS carry no deposit fee.
+    sources:
+      - src-bitvavo-hc-credit-card
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/21896525491857-How-can-I-transfer-funds-using-a-credit-card
+  - id: ev-061
+    statement:
+      'The countries page read on 20 Oct 2026 lists 25 countries: AT, BE, BG, CZ, DK, EE, FI, FR, DE, HU,
+      IE, IT, LV, LT, LU, MT, NL, NO, PL, PT, RO, SK, SI, ES, SE; it does not list HR, CY, GR, IS or LI. For Germany
+      it lists SEPA, credit card, Apple Pay, Google Pay and PayPal; iDEAL | Wero only for the Netherlands; Bancontact
+      for Belgium (pointing Belgian citizens to bitvavo.be) and EPS for most others.'
+    sources:
+      - src-bitvavo-countries
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/countries
+  - id: ev-062
+    statement:
+      The help article "In which countries can I use Bitvavo?" (updated 1 Oct 2026) says users must reside
+      in a supported SEPA-zone country to create an account and lists 24 countries (the 25 of ev-061 without Hungary);
+      it names Dutch, English, French, German, Italian and Spanish as site languages.
+    sources:
+      - src-bitvavo-hc-countries
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405238046993-In-which-countries-can-I-use-Bitvavo
+  - id: ev-063
+    statement:
+      Help articles of 28 Sep and 15 Oct 2026 state that Bitvavo B.V. became the contractual partner of German
+      retail users of "Bitvavo powered by Hyphe" from 1 Sep 2025, that "Bitvavo is available again for users in Germany",
+      and that German users with a locked old account must open a new account under the new verification procedure.
+    sources:
+      - src-bitvavo-hc-hyphe-germany
+      - src-bitvavo-hc-german-new-account
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/37329892317457-What-does-the-contractual-transfer-from-Bitvavo-powered-by-Hyphe-to-Bitvavo-mean-for-German-customers
+  - id: ev-064
+    statement:
+      The help article "Changes to your Bitvavo UK account" (updated 18 Oct 2026) states that existing UK
+      accounts could no longer buy or deposit from 23 Jun 2026 and were closed after 21 Jul 2026, and that Bitvavo
+      was "relaunching in the UK in August with a new platform" trading in GBP that requires new registration. Relates
+      to ev-005 and ev-026.
+    sources:
+      - src-bitvavo-hc-uk-account
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/48017575557777-Changes-to-your-Bitvavo-UK-account
+  - id: ev-065
+    statement:
+      The help article "Two-Factor Authentication (2FA)" (updated 19 Oct 2026) states that 2FA is mandatory
+      with push notification and/or authenticator app as methods, that "Authenticator app 2FA is required to withdraw
+      crypto", and that disabling authenticator app 2FA blocks crypto withdrawals until it is re-enabled.
+    sources:
+      - src-bitvavo-hc-2fa
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405125367057-Two-Factor-Authentication-2FA
+  - id: ev-066
+    statement:
+      Help articles of 15 Oct and 30 Sep 2026 state that crypto withdrawals are disabled for accounts without
+      2FA and are enabled after activating 2FA and a EUR 1 or EUR 0.01 deposit from the linked bank account, and that
+      accounts that do not set up 2FA in time have functions restricted until they do.
+    sources:
+      - src-bitvavo-hc-enable-withdrawals
+      - src-bitvavo-hc-2fa-restrictions
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/18379816766737-How-do-I-enable-crypto-withdrawals
+  - id: ev-067
+    statement:
+      Help articles of 17 and 16 Oct 2026 state that crypto can only be withdrawn to addresses in the address
+      book, which must be the user's own and are activated through an e-mail verification link; on the website the
+      user confirms the network, previews and confirms the withdrawal and confirms it by e-mail; larger withdrawals
+      may require Travel Rule address verification.
+    sources:
+      - src-bitvavo-hc-address-book
+      - src-bitvavo-hc-withdraw-crypto
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405186765201-How-can-I-add-an-external-wallet-exchange-address-to-the-address-book
+  - id: ev-068
+    statement:
+      The help article on temporarily blocked crypto withdrawals (updated 21 Sep 2026) states that a 24-hour
+      crypto withdrawal block is set automatically after an e-mail change, password reset, 2FA reset or phone number
+      change and cannot be lifted early; euro withdrawals and trading continue.
+    sources:
+      - src-bitvavo-hc-withdrawal-block
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405243608337-Why-are-my-crypto-withdrawals-temporarily-blocked
+  - id: ev-069
+    statement:
+      'Help articles of 10 and 19 Oct 2026 describe two optional user locks: disabling crypto withdrawals
+      (re-enabling requires identity verification steps) and "Freeze withdrawals" on the website, which only the Fraud
+      department can lift after review.'
+    sources:
+      - src-bitvavo-hc-disable-withdrawals
+      - src-bitvavo-hc-freeze-withdrawals
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/16580973773073-How-do-I-disable-crypto-withdrawals
+  - id: ev-070
+    statement:
+      The security page read on 20 Oct 2026 states that "the vast majority" of digital assets is held in
+      offline cold wallets with two custodial partners insured up to USD 755 million, that large transfers need multiple
+      approvals, that the Bitvavo Payments foundation is a bankruptcy-remote vehicle, and offers 2FA, device and IP
+      management, anti-phishing code, a withdrawal address whitelist and API IP whitelists. It names no passkey or
+      hardware security key.
+    sources:
+      - src-bitvavo-security
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/security
+  - id: ev-071
+    statement:
+      The help article "Insured cold storage solutions at Bitvavo" (updated 12 Aug 2026) names Coinbase Custody
+      International (crime policy with a USD 255 million limit) and Copper (USD 500 million cover for cold storage)
+      as custodial partners and states that the cold storage cover does not apply to losses from unauthorised access
+      to a Bitvavo account.
+    sources:
+      - src-bitvavo-hc-cold-storage
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405242921233-Insured-cold-storage-solutions-at-Bitvavo
+  - id: ev-072
+    statement:
+      Help articles of 17 Oct 2026 and 30 Jun 2025 state that customers' digital currency is "in principle"
+      held in an omnibus account of Stichting Bitvavo Payments, that most is in cold wallets, mostly with insured
+      custody providers, and that a percentage is kept in a hot wallet; no cold-storage share is given as a number.
+    sources:
+      - src-bitvavo-hc-assets-safe
+      - src-bitvavo-hc-hosted-wallet-security
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405243566353-Are-the-digital-currency-on-my-account-safe
+  - id: ev-073
+    statement:
+      The help article "Bitvavo Account Guarantee" (updated 15 Oct 2026) offers reimbursement of up to EUR
+      100,000 once for unauthorised crypto or euro withdrawals, for fully verified users trading for at least 30 days
+      with authenticator app 2FA active 30 days before the incident, with a police report filed within 90 days; it
+      is not insurance or a deposit guarantee and Bitvavo may end or amend the pilot.
+    sources:
+      - src-bitvavo-hc-account-guarantee
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4912194434705-Bitvavo-Account-Guarantee
+  - id: ev-074
+    statement:
+      'The help article "Updated terms October 2026" (updated 13 Oct 2026) announces for 12 Nov 2026 liquid
+      staking and EMT lending within Lending Services, and new Account Guarantee conditions: authenticator app 2FA
+      required ("SMS or email codes alone no longer qualify"), no cover when the user approves a request it did not
+      initiate or when access is gained physically.'
+    sources:
+      - src-bitvavo-hc-updated-terms-2026-10
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/51869866831633-Updated-terms-October-2026
+  - id: ev-075
+    statement:
+      'The Proof of Reserves page read on 20 Oct 2026 names The Network Firm LLP as independent accounting
+      firm and shows reserve ratios (platform assets divided by users'' assets) "as of 31/03/2026" and "updated annually"
+      for 13 assets: BTC, ETH, SOL, ADA, XRP, FET, SHIB, LINK, HBAR, SUI, VET at 100 %, DOGE 104 %, EUR 113 %; customers
+      verify inclusion via a Merkle tree and download the report after login. Updates ev-014 and the not_found of
+      19 Oct.'
+    sources:
+      - src-bitvavo-proof-of-reserves
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/proof-of-reserves
+  - id: ev-076
+    statement:
+      The help article on Proof of Reserves (updated 21 Nov 2025) says attestations are conducted quarterly
+      by an independent accounting firm and that "Bitvavo publishes the reserve ratios each quarter", with the same
+      13 assets in scope as of 31 Dec 2024; this differs from the annual update stated on the Proof of Reserves page
+      (ev-075).
+    sources:
+      - src-bitvavo-hc-por
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/32989013769873-What-is-Proof-of-Reserves-PoR-and-how-can-I-verify-my-funds
+  - id: ev-077
+    statement:
+      Help articles of 17 and 9 Oct 2026 state a standard withdrawal limit of EUR 25,000 per 24 hours, cumulative
+      for euro and crypto, for all users; higher limits follow Proof of Source of Funds, which cannot be started in
+      advance, is reviewed within about two business days and leads to individually set limits; bank transfers of
+      up to EUR 1,000,000 each and unlimited crypto deposits are accepted.
+    sources:
+      - src-bitvavo-hc-withdrawal-limits
+      - src-bitvavo-hc-posof
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405133301137-Withdrawal-limits
+  - id: ev-078
+    statement:
+      Articles 3.5 to 3.8 of the User Agreement (7 May 2026) allow daily to total trading, deposit and withdrawal
+      limits based on user information, changes to limits without prior notice, requests for higher limits without
+      guarantee, and waiting periods after a trade or transaction before further services are permitted.
+    sources:
+      - src-bitvavo-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/terms
+  - id: ev-079
+    statement:
+      The help article on the cooldown period (updated 20 Sep 2026) states that after a new account first
+      deposits funds, crypto bought cannot be withdrawn for a standard 24 hours, extendable to 72 hours for higher-risk
+      deposits, and that the cooldown cannot be removed.
+    sources:
+      - src-bitvavo-hc-cooldown
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405185724817-What-is-a-cooldown-period-and-how-long-does-it-last
+  - id: ev-080
+    statement:
+      The crypto withdrawal help article (updated 16 Oct 2026) says crypto "should arrive at the designated
+      address within two hours"; the networks page read on 20 Oct 2026 states that transfer instructions received
+      between 00:00 and 23:59 CET/CEST are processed on the same calendar day; the article on delayed withdrawals
+      (15 Oct 2026) says an additional compliance check can prolong processing.
+    sources:
+      - src-bitvavo-hc-withdraw-crypto
+      - src-bitvavo-networks-status
+      - src-bitvavo-hc-withdrawal-not-arrived
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405186610193-How-can-I-withdraw-send-cryptocurrency-from-my-Bitvavo-account-to-my-external-wallet
+  - id: ev-081
+    statement:
+      The networks page read on 20 Oct 2026 shows deposits and withdrawals Operational for BTC, ETH, BNB,
+      XRP, USDC, SOL, TRX, HYPE, DOGE, LINK, ADA, NEAR, XLM and BCH and lists no USDT, ZEC, XMR, USDS, RAIN or USDE;
+      network names are not in the saved text. A help article (18 Oct 2026) states ETH deposits via Ethereum, Base
+      and Arbitrum.
+    sources:
+      - src-bitvavo-networks-status
+      - src-bitvavo-hc-networks
+    retrieved_on: '2026-10-20'
+    url: https://networks.bitvavo.com/en
+  - id: ev-082
+    statement:
+      The help article on withdrawal costs (updated 20 Oct 2026) says Bitvavo may charge higher withdrawal
+      fees than a private wallet for fast processing and to cover its hosted wallet structure; the Pricing Policy
+      page says crypto withdrawal fees reflect network costs "and may include a premium for added security and volatility
+      management".
+    sources:
+      - src-bitvavo-hc-withdrawal-fees
+      - src-bitvavo-pricing-policy
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405434807057-The-withdrawal-costs-blockchain-fees-for-digital-currency
+  - id: ev-083
+    statement:
+      The Pricing Policy summary read on 20 Oct 2026 states "No hidden costs or spreads beyond those published",
+      that market makers may receive tailored terms, that Bitvavo keeps 10-40 % of protocol yield on fixed and 50-80
+      % on flexible staking, and that Bitvavo Custody may lend opted-in assets onward at its full discretion.
+    sources:
+      - src-bitvavo-pricing-policy
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/pricing-policy
+  - id: ev-084
+    statement:
+      The help article "How are cryptocurrency prices determined?" (updated 16 Oct 2026) states that price
+      guarantee trades include a spread, that a limit order trades at 0 % spread against other users, that warnings
+      show above 0.75 % spread or 1.5 % slippage, and that market orders are blocked when the estimated price difference
+      exceeds 2 %.
+    sources:
+      - src-bitvavo-hc-prices
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405191470353-How-are-cryptocurrency-prices-determined
+  - id: ev-085
+    statement:
+      The complaints page and help article (updated 15 Oct 2026) accept free complaints by e-mail, web form
+      or post in English, Dutch, German, French, Spanish and Italian, acknowledge within 1 business day, aim to resolve
+      within 10 business days and up to two months, and refer unresolved complaints to the competent court under the
+      User Agreement; a copy may go to the AFM, which "will not provide any remarks to the complaint or offer a solution".
+    sources:
+      - src-bitvavo-complaints
+      - src-bitvavo-hc-formal-complaint
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/complaints
+  - id: ev-086
+    statement:
+      The help article "How do I contact the support team?" (updated 14 Oct 2026) names live chat (AI assistant
+      with hand-over to human agents) and e-mail as the only channels, human agents Monday to Sunday 07:00-23:00 CET,
+      a reply target of 24 hours, and no telephone support.
+    sources:
+      - src-bitvavo-hc-contact
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405239686929-How-do-I-contact-the-support-team
+  - id: ev-087
+    statement:
+      Help articles of 15 and 12 Oct 2026 describe identity verification as a photo of an ID document plus
+      a short video in which the user reads numbers aloud and turns the head; for residents of Germany an ID card,
+      passport or residence permit is accepted but not a driving licence; documents from outside the EEA, Switzerland
+      and the United Kingdom are not accepted.
+    sources:
+      - src-bitvavo-hc-verify-identity
+      - src-bitvavo-hc-id-documents
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405133599249-How-do-I-verify-my-identity
+  - id: ev-088
+    statement:
+      The help article "Proof of Source of Funds" (updated 9 Oct 2026) states that proof of source of funds
+      may be requested at any time under financial regulation and must cover at least total deposits, with lists of
+      accepted documents per source.
+    sources:
+      - src-bitvavo-hc-posof
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405132168209-Proof-of-Source-of-Funds-POSOF
+  - id: ev-089
+    statement:
+      The Privacy Notice (version of 30 March 2026) names Bitvavo B.V. as controller, Bitvavo Custody B.V.
+      as controller for the Lending Service and Stichting Bitvavo Payments as controller for its own processing, with
+      a Data Protection Officer as contact.
+    sources:
+      - src-bitvavo-privacy-notice
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/privacy
+  - id: ev-090
+    statement:
+      The Privacy Notice (30 Mar 2026) lists identification data including an ID document and a video with
+      audio (facial images, voice and polygon mesh data), employment information including annual income, financial
+      information including source of funds and wealth and tax identification number; it retains the photo to verify
+      identity on digital asset withdrawals and checks addresses with Google Maps.
+    sources:
+      - src-bitvavo-privacy-notice
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/privacy
+  - id: ev-091
+    statement:
+      The Privacy Notice (30 Mar 2026) collects advertising identifiers (IDFA, GAID) and click identifiers
+      and shares hashed identifiers and click IDs with advertising platforms and mobile measurement partners (Meta,
+      Google, Microsoft, Snap, Reddit, TikTok, AppsFlyer, Moloco, X) for campaign optimisation, conversion measurement
+      and fraud prevention; personalised advertising runs on consent via the cookie banner, campaign measurement on
+      legitimate interest, and marketing e-mails can be unsubscribed.
+    sources:
+      - src-bitvavo-privacy-notice
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/privacy
+  - id: ev-092
+    statement:
+      'The Privacy Notice (30 Mar 2026) names processors with locations: Amazon Web Services (hosting, Luxembourg),
+      Zendesk and Braze (United States), Onfido and ComplyAdvantage and NetSuite (United Kingdom), Pipedrive (Estonia),
+      Freeday (Netherlands), Lumoa (Finland); Chainalysis (United States) receives transaction hashes; transfers outside
+      the EEA rely on adequacy decisions (for the US, participation in the EU-U.S. Data Privacy Framework) or Standard
+      Contractual Clauses.'
+    sources:
+      - src-bitvavo-privacy-notice
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/privacy
+  - id: ev-093
+    statement:
+      The Privacy Notice (30 Mar 2026) states retention of tax-relevant data for 7 years after the last relevant
+      calendar year and of anti-money-laundering data for 5 years after the business relationship ends or after an
+      FIU report.
+    sources:
+      - src-bitvavo-privacy-notice
+    retrieved_on: '2026-10-20'
+    url: https://bitvavo.com/en/privacy
+  - id: ev-094
+    statement:
+      Help articles of 19 and 18 Oct 2026 list account blocks for a second account, age under 18, PayPal
+      deposits without a verified IBAN, an expired residence permit or other reasons, and state that transfers to
+      third parties or gambling platforms can lead to temporarily disabled crypto deposits and withdrawals, FIU reports
+      and offboarding.
+    sources:
+      - src-bitvavo-hc-blocked-account
+      - src-bitvavo-hc-transaction-monitoring
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/32542676170001-Why-is-my-Bitvavo-account-blocked
+  - id: ev-095
+    statement:
+      The help article "Company details Bitvavo" (updated 24 Aug 2026) gives Keizersgracht 281, Amsterdam,
+      Chamber of Commerce number 68743424 for Bitvavo B.V. and 69228922 for Stichting Bitvavo Payments; the Annex
+      Germany of the User Agreement gives 69238923 for the Foundation (ev-044).
+    sources:
+      - src-bitvavo-hc-company-details
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405241847569-Company-details-Bitvavo
+  - id: ev-096
+    statement:
+      Help articles of 12 Aug and 16 Oct 2026 state that Bitvavo B.V. holds a MiCAR licence from the AFM
+      for custody and administration, operation of a trading platform and transfer services, under AFM conduct supervision,
+      and that it allows services in all EU countries.
+    sources:
+      - src-bitvavo-hc-regulated
+      - src-bitvavo-hc-micar-licence
+    retrieved_on: '2026-10-20'
+    url: https://support.bitvavo.com/hc/en-us/articles/4405243220753-Is-Bitvavo-regulated
+  - id: ev-097
+    statement:
+      'Bitvavo''s post "Update on Incident: September 7" (7 Sep 2022) states that a misconfiguration of its
+      caching solution made personal data of eight users visible for about 15 minutes to users who logged in, that
+      the app was locked down while local caches cleared (about 2 hours), that the eight users were contacted and
+      the Dutch data protection authority (AP) notified, and that it was not a hack.'
+    sources:
+      - src-bitvavo-news-incident-report-2022-09-07
+    retrieved_on: '2026-10-21'
+    url: https://bitvavo.com/en/news/incident-report-september-7
+  - id: ev-098
+    statement:
+      The NL Times report of 15 Oct 2025, citing NOS and Financieele Dagblad, states that Bitvavo's management
+      and owners had easy access to customer data and accounts until spring 2024, which Bitvavo confirmed and called
+      necessary in its early years; only authorised departments now have access, an investigation by Stibbe and PwC
+      was under way, and no misuse of data is reported.
+    sources:
+      - src-nltimes-bitvavo-managers-client-data-2025-10-15
+    retrieved_on: '2026-10-21'
+    url: https://nltimes.nl/2025/10/15/managers-crypto-firm-bitvavo-easy-access-client-data-report
+  - id: ev-depth-2026-10-21
+    statement:
+      "WhatTheChain order-book measurement (route 1), 3 public snapshots on 2 days (2026-10-19T1200Z to 2026-10-21T0800Z),
+      pair BTC/EUR: a market buy of EUR 10,000 equivalent had median slippage 0.11 bp against the venue's own mid;
+      median half-spread 0.068 bp; median depth within +-1 % of mid EUR 4,443,217. Non-EUR quotes converted per snapshot
+      from the Kraken BTC/EUR and BTC/USD mids (USDT treated as USD) or BtcTurk BTC/TRY. The measurement week of 42
+      snapshots is still running."
+    sources:
+      - src-wtc-test-order-book-depth-bitvavo-2026-10-19
+    retrieved_on: '2026-10-21'
+    url: https://github.com/ccxt/ccxt
+  - id: ev-099
+    statement:
+      'Bitvavo status history (read in a browser on 5 Nov 2026): the history is browsable in periods back to at least
+      Nov 2025 (periods Aug-Nov 2026, May-Aug 2026, Feb-May 2026, Nov 2025-Feb 2026, each listing incidents per month), so more
+      than 12 months of incident history are public. Updates ev-017 (the JSON endpoint returned only Aug-Oct 2026).'
+    sources:
+      - src-bitvavo-status-history
+    retrieved_on: '2026-11-05'
+    url: https://status.bitvavo.com/history
+  - id: ev-100
+    statement:
+      'Bitvavo status history, period Aug-Nov 2026 (read 5 Nov 2026): incidents include an open incident of 5 Nov 2026
+      "Delays with crypto deposits and withdrawals" (most queued transfers processed; full operation expected by end of day),
+      margin issues (3 Nov), a trading pause for selected assets (2 Nov), a staking opt-in prompt that disabled staking for
+      users who closed it (28 Oct), and network-level security incidents with suspended transfers for NES, RVN, KITE, CRO, ICX
+      and MANTRA (Aug-Sep 2026); no platform-wide suspension of withdrawals over 24 hours is shown.'
+    sources:
+      - src-bitvavo-status-history
+    retrieved_on: '2026-11-05'
+    url: https://status.bitvavo.com/history
+  - id: ev-101
+    statement:
+      'SlowMist Hacked (all categories, pages 1-118, 2,336 events from 6 Jan 2012 to 2 Nov 2026), the DefiLlama hacks
+      API (1,337 entries) and I-SCAN keyword search "Bitvavo" (no warnings), all read 5 Nov 2026: no entry naming Bitvavo.'
+    sources:
+      - src-slowmist-hacked
+      - src-defillama-hacks-api
+      - src-iosco-iscan-search-bitvavo
+    retrieved_on: '2026-11-05'
+    url: https://hacked.slowmist.io/
+  - id: ev-102
+    statement:
+      'ESMA interim MiCA register, CASPS.csv read live on 5 Nov 2026: Bitvavo B.V. (LEI 724500MX2WBKDJP9HE56; AFM)
+      authorised 26 Jun 2025 for a (custody and administration of crypto-assets on behalf of clients), b (operation of a trading
+      platform for crypto-assets) and j (transfer services); last update 30 Jun 2025. Confirms ev-001.'
+    sources:
+      - src-esma-interim-mica-casps-csv
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv

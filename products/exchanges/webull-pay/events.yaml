@@ -1,0 +1,82 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/webull-pay
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - insolvency
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - restriction
+      - enforcement
+    from: '2021-11-09'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-12-02'
+events:
+  - id: evt-2023-enforcement
+    kind: enforcement
+    start: '2023-02'
+    amount: 3000000
+    currency: USD
+    amount_basis: provider
+    action: fine
+    authority:
+      name: FINRA
+      country: US
+    subject: group
+    summary:
+      FINRA AWC with a USD 3 m fine over options approval and complaint handling (per the group 20-F; before the Jul
+      2023 spin-off of Webull Pay).
+    evidence:
+      - ev-050
+  - id: evt-2024-enforcement
+    kind: enforcement
+    start: '2024-11-22'
+    amount: 125000
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: SEC
+      country: US
+    subject: group
+    summary:
+      Censure, cease-and-desist and USD 125,000 penalty for deficient suspicious activity reports, with an AML programme
+      review.
+    evidence:
+      - ev-049
+  - id: evt-2025-enforcement
+    kind: enforcement
+    start: '2025'
+    amount: 1600000
+    currency: USD
+    amount_basis: provider
+    action: fine
+    authority:
+      name: FINRA
+      country: US
+    subject: group
+    summary:
+      FINRA AWC with censure and a USD 1.6 m fine (per the group 20-F; date within 2025 not stated). A USD 500,000 Massachusetts
+      settlement is also listed in the 20-F without a date.
+    evidence:
+      - ev-050
+  - id: evt-2025-suspension
+    kind: suspension
+    start: '2025-05-20'
+    ongoing: true
+    subject: platform
+    summary:
+      Crypto transfers in and out (coin transfers) unavailable platform-wide since 20 May 2025 during the move of custody
+      from Bakkt to Coinbase; still unavailable on 29 Oct 2026; USD deposits and withdrawals continue.
+    evidence:
+      - ev-010
+      - ev-021
+      - ev-022

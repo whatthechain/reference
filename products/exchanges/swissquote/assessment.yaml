@@ -1,0 +1,431 @@
+product_id: exchanges/swissquote
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 52
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-019
+      - ev-020
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-057
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          Swissquote Bank Europe holds crypto as nominee, legally segregated and outside creditors' recourse, does not
+          use it for its own account, and is MiCA-authorised for custody.
+        not_higher: No cold-storage share is published.
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-013
+          - ev-014
+          - ev-006
+      proof-of-reserves:
+        reason:
+          A recorded search of the CH/LU crypto, wallet, pricing and legal pages and DefiLlama found no proof of reserves
+          or reserve disclosure; daily internal reconciliation is not a published proof.
+        evidence:
+          - ev-013
+      incidents:
+        reason:
+          'Both searches are recorded: DefiLlama and SlowMist (all 2,336 events to 2 Nov 2026, read 5 Nov 2026, ev-057,
+          ev-019) have no Swissquote event, and the dated customer-data search of news and Swissquote press releases (2026-10-21)
+          found nothing since Oct 2021; the 2025 FINMA request concerned attack attempts and Swissquote stated its systems
+          were not compromised (ev-022). I-SCAN entries name clone sites only (ev-057).'
+        not_higher: No status page.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-022
+          - ev-057
+      protection-mechanisms:
+        reason:
+          2FA is always required and an in-app biometric push on one device is available, and destinations must be whitelisted
+          and pre-cleared; without Mobile Level 3 the factor falls back to SMS or e-mail, so a non-SMS default (75) is not
+          shown.
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-025
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  control:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-025
+      - ev-027
+      - ev-028
+      - ev-030
+      - ev-042
+    sub_scores:
+      on-chain-withdrawal: null
+      limits: 25
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          EEA transfers to external addresses exist, but only 10 run-list assets are listed in the EEA offer and the
+          bank decides which may be transferred without publishing a per-asset list, so neither 'at least 10 withdrawable'
+          (50) nor 'fewer than 10' (25) is shown.
+        evidence:
+          - ev-003
+          - ev-025
+          - ev-027
+      limits:
+        reason: The EEA terms state that the bank sets transfer limits generally and per client; no figures are published.
+        evidence:
+          - ev-027
+      waiting-times:
+        reason:
+          A maximum of one business day after verification is stated, which can exceed 24 hours, and cold storage may
+          lengthen it; I placed it in the 24 h-7 day band, not 75.
+        evidence:
+          - ev-028
+      freeze-policy:
+        reason:
+          Rejection and suspension are tied to listed reasons (AML/CFT, risk scoring, technical, security) and the CSSF
+          procedure is named, but the terms read state no notice and reasons or termination notice period.
+        evidence:
+          - ev-030
+          - ev-042
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      limits:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-037
+      - ev-039
+      - ev-051
+      - ev-052
+      - ev-053
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason: EEA commission is 1 % for EUR 0-9,999, so a EUR 1,000 BTC purchase costs 1.00 % (50 band).
+        evidence:
+          - ev-033
+      deposit-withdrawal-fees:
+        reason:
+          "EEA rate card: transfer in and SEPA out free; outgoing crypto transfers carry the network fee 'or higher
+          fees the bank deems necessary' and the rate card has no crypto-transfer row, so it does not cover that rail and
+          the BTC leg is unknown."
+        evidence:
+          - ev-034
+          - ev-035
+          - ev-052
+          - ev-053
+      spread:
+        reason:
+          "'No added spread', but the liquidity providers' market spread is not published as a figure, maximum or
+          range and there is no measurement."
+        evidence:
+          - ev-037
+          - ev-039
+          - ev-051
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 80
+    confidence: high
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-011
+      - ev-020
+      - ev-021
+      - ev-040
+      - ev-042
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Swissquote Bank Europe SA holds a MiCA authorisation for custody, execution and transfer (every service it
+          provides) and is itself a CSSF-supervised credit institution.
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-008
+          - ev-011
+      warnings:
+        reason:
+          The parent Swissquote Group Holding was fined CHF 75,000 by SIX (Jan 2023) for an ad hoc publicity breach,
+          a smaller fine for another breach within 60 months.
+        evidence:
+          - ev-021
+          - ev-020
+      jurisdiction:
+        reason: Luxembourg entity and law, no arbitration clause, and the CSSF out-of-court procedure named.
+        not_higher: Preservation of home consumer law and binding decisions are not stated.
+        evidence:
+          - ev-040
+          - ev-042
+    basis:
+      licence:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-047
+      - ev-054
+      - ev-055
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          The KYC form asks every customer for estimated global assets, an asset breakdown, banks used and source of
+          funds, which is beyond ID and liveness.
+        evidence:
+          - ev-043
+      data-use:
+        reason:
+          Personalised ads (AdRoll, Google Ads, Facebook, LinkedIn) and Google Analytics Advertising Features only after
+          opt-in consent, data shared with advertising networks; advertising tracking with consent gives 25 per the lead's
+          ruling.
+        evidence:
+          - ev-044
+          - ev-047
+          - ev-054
+          - ev-055
+      data-jurisdiction:
+        reason: Controller in Luxembourg with SCCs for non-EEA transfers, but no storage region stated.
+        evidence:
+          - ev-044
+          - ev-045
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-022
+      - ev-033
+      - ev-034
+      - ev-040
+      - ev-042
+      - ev-043
+      - ev-049
+      - ev-050
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-049
+          - ev-043
+      interface:
+        reason: No test.
+        evidence:
+          - ev-034
+      support-quality:
+        reason:
+          EEA phone and e-mail support in Luxembourg, complaints answered within 10 business days and the CSSF procedure
+          named (50 met); the EEA support hours and languages are not stated, so the business-day and German-language conditions
+          of 75 are not shown.
+        evidence:
+          - ev-040
+          - ev-042
+          - ev-001
+      transparency:
+        reason:
+          Dated, versioned terms, policies and fee pages; no status page, reserve report or financial statements in
+          the evidence.
+        evidence:
+          - ev-050
+          - ev-033
+          - ev-022
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-050
+      - ev-051
+    sub_scores:
+      depth-slippage: null
+      execution-model: 75
+    reasons:
+      depth-slippage:
+        reason:
+          Market orders go to external liquidity providers; the commission is fixed (1 % at EUR 100, 0.75 % at EUR 10,000)
+          but the providers' spread is unpublished and no size quote exists, so the all-in cost is not fixed.
+        evidence:
+          - ev-037
+          - ev-051
+      execution-model:
+        reason:
+          Agency execution via a smart order router across several liquidity providers under a published Order Execution
+          Policy, with the affiliated SQX venue disclosed.
+        not_higher: The entity is not authorised to operate a trading platform.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-039
+          - ev-006
+          - ev-050
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-035
+      - ev-049
+      - ev-052
+    sub_scores:
+      sepa: 50
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason: Incoming transfers and outgoing SEPA are free; SEPA Instant and settlement times are not stated.
+        evidence:
+          - ev-035
+          - ev-049
+      cards:
+        reason:
+          Card deposits to the trading account cost 0.5 % for SEPA cards (published), but no card limits are published
+          and no card payout exists, so 75 and 100 are not met.
+        evidence:
+          - ev-035
+          - ev-052
+      local-rails:
+        reason: DE uses EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'

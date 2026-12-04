@@ -1,0 +1,577 @@
+product_id: exchanges/binance-us
+method_version: 1.5.0
+rated_for: US
+criteria:
+  security:
+    score: 44
+    confidence: low
+    evidence:
+      - ev-098
+      - ev-100
+      - ev-101
+      - ev-102
+      - ev-103
+      - ev-104
+      - ev-105
+      - ev-113
+      - ev-124
+      - ev-125
+      - ev-126
+      - ev-127
+      - ev-132
+      - ev-133
+      - ev-136
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          "The Terms state beneficial ownership by the customer, omnibus hot or cold wallets for the customer's sole
+          benefit and a UCC Article 8 financial-asset election under California law (ev-100); the about page states segregated
+          accounting of customer and corporate assets (ev-104). BAM automatically enrols eligible Soft-Stake tokens in staking
+          on acceptance of the Terms, with an opt-out, keeping the customer's ownership (ev-101): staking on by default with
+          an opt-out. Named: BAM holds money transmitter licences, not a custody charter; the majority of crypto is said to
+          be in US cold storage without a figure (ev-103); BitGo custody applies only to NY and NC, which are not served (ev-105)."
+        not_higher:
+          Eligible tokens are staked by default on acceptance of the Terms (Soft-Staking, opt-out only, ev-101),
+          so use of the assets without the customer's separate consent is not excluded.
+        evidence:
+          - ev-100
+          - ev-101
+          - ev-102
+          - ev-103
+          - ev-104
+          - ev-105
+      proof-of-reserves:
+        reason:
+          'Only a 1:1 full-reserve statement without figures on the trust and about pages (ev-103, ev-104). The dated
+          search of 29 Oct 2026 (trust and about pages, 699 help-centre articles, DefiLlama: no binance-us entry) found no
+          attestation, Merkle proof or reserve report.'
+        not_higher:
+          No proof including customer liabilities (a Merkle-tree or zero-knowledge proof customers can check) is
+          published.
+        evidence:
+          - ev-103
+          - ev-104
+      incidents:
+        reason:
+          'Dated searches of 29 Oct 2026 of DefiLlama and rekt.news (no Binance.US or BAM entry) and of news and the
+          Binance.US announcements (only the 2020 Twitter breach, no user funds sent) found no theft, loss or customer-data
+          incident (ev-136). The group theft at Binance of 29 Oct 2026 is not counted: BAM is not a subsidiary of Binance
+          Holdings Ltd but a sister under common majority ownership that licenses its trading technology (ev-098), and the
+          record does not show Binance.US wallets affected (method question). Named: from 21 Jul 2023 USD left only via stablecoins
+          while crypto withdrawals stayed open (ev-113); one DFAL outage, 30 Aug 2026, maintenance (ev-133).'
+        not_higher:
+          The status page history (ev-132) was not read in full for the last 12 months, and the DFAL list (ev-133)
+          covers only outages affecting 10,000 or more users, so no platform-wide withdrawal suspension of more than 24 hours
+          is ruled out.
+        evidence:
+          - ev-136
+          - ev-113
+          - ev-132
+          - ev-133
+          - ev-098
+      protection-mechanisms:
+        reason:
+          Every account must set up at least one second factor, a TOTP authenticator app or SMS (ev-124); withdrawals
+          are confirmed on a Preview screen and by e-mail (ev-127); an address book with whitelist-only withdrawals can be
+          switched on, on the website only (ev-125); withdrawals lock for 48 h after a 2FA reset or password change and 120
+          h after an e-mail change (ev-126). No passkey or security key is named and no insurance (FDIC and SIPC excluded,
+          ev-100, ev-103).
+        not_higher:
+          SMS can be the only required factor (ev-124), so a factor other than SMS or e-mail is not shown to be
+          required for withdrawals by default.
+        evidence:
+          - ev-124
+          - ev-125
+          - ev-126
+          - ev-127
+          - ev-103
+          - ev-100
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 42
+    confidence: low
+    evidence:
+      - ev-103
+      - ev-114
+      - ev-115
+      - ev-116
+      - ev-117
+      - ev-122
+      - ev-126
+      - ev-127
+      - ev-128
+      - ev-135
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 25
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          '16 of the 20-asset list are listed with deposit and withdrawal networks (BTC, ETH, USDT, BNB, XRP, USDC,
+          SOL, TRX, ZEC, HYPE, DOGE, LINK, ADA, NEAR, XLM, BCH; ev-135). D4: ADA, NEAR, DOGE, LINK and BCH are also offered
+          on BEP-20, but each has its own network listed (Cardano, NEAR Mainnet, Dogecoin, ERC-20, Bitcoin Cash) on the listings
+          page re-read on 11 Nov 2026 (not yet in the evidence, see gaps), so none leaves only as a pegged token.'
+        not_higher: XMR, USDS, RAIN and USDE are not listed (ev-135), so 16 assets, not 18, can be withdrawn.
+        evidence:
+          - ev-135
+      limits:
+        reason:
+          Basic verification unlocks crypto withdrawals (ev-122). The recorded search of 29 Oct 2026 (verification article,
+          Deposits & Withdrawals collection, trade-limits page) found no crypto withdrawal limit figures; USD limits are personalised
+          and shown only in the account (ev-122). Crypto bought with ACH or card funds is held 7 days (ev-126).
+        not_higher: Withdrawal limits per verification level are published neither for fiat nor for crypto-assets (ev-122).
+        evidence:
+          - ev-122
+          - ev-126
+      waiting-times:
+        reason:
+          The crypto withdrawal guide states no processing time (ev-127) and none was found in the help centre. A hold
+          of 7 days (168 h) applies to crypto bought with ACH or card deposits (ev-126), which is not more than 7 days; suspicious
+          withdrawals can be held up to 120 h (ev-103); ACH payouts take 1-5 business days (ev-128).
+        not_higher: No typical time from request to broadcast is stated for crypto withdrawals (ev-127).
+        evidence:
+          - ev-126
+          - ev-127
+          - ev-103
+          - ev-128
+      freeze-policy:
+        reason:
+          BAM may terminate, suspend or restrict accounts and block transactions in its sole and absolute discretion
+          with immediate effect "for any reason or no reason whatsoever", the listed cases being examples (ev-114); no notice
+          period and no timeline for returning assets after termination (ev-115). A Complaint Officer and state regulators
+          are named as complaint routes (ev-116), and arbitration is AAA in the US (ev-117), so the full 0 fault is not met.
+        not_higher:
+          'Suspension and termination are not tied to listed reasons: the Terms allow them "for any reason or no
+          reason whatsoever" (ev-114).'
+        evidence:
+          - ev-114
+          - ev-115
+          - ev-116
+          - ev-117
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-105
+      - ev-106
+      - ev-107
+      - ev-129
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          'The default flow is recorded: the app''s Home-screen Buy button opens Buy Crypto, paid from the USD balance
+          (ACH deposits free, ev-107) or USDT, or by One-Click Buy from the linked bank account (ev-129). Buy, Sell and Convert
+          carry no maker or taker fee; their cost is a spread in the Preview price (ev-106), rated under spread. Disclosed
+          fee 0 % for a USD 1,000 BTC purchase. Other flow named: the spot order book in the same account, 0 % maker and 0.02
+          % taker at the entry tier (ev-106), in the same band. Not recorded whether BTC is offered in Buy Crypto ("not all
+          assets", ev-129); both flows fall in the same band.'
+        evidence:
+          - ev-129
+          - ev-106
+          - ev-107
+      deposit-withdrawal-fees:
+        reason:
+          ACH deposits and withdrawals are free (wire out USD 25, ev-107), but the platform's BTC withdrawal fee is
+          dynamic and shown only before confirmation in the account, with no amount published (ev-107); whether it is a platform
+          fee or a passed-on network fee is not stated. No band can be placed without it (rule 6); read on the withdrawal
+          preview. NY/NC BitGo fee of 0.05 % (ev-105) does not apply to the rated offer.
+        evidence:
+          - ev-107
+          - ev-105
+      spread:
+        reason:
+          The default Buy Crypto flow prices with a spread shown on Preview, with no published figure, range or typical
+          value (ev-106); quotes only after login, no test purchase. The default flow is recorded, so the order-book fallback
+          does not apply; the spot book "carries no spread" beyond its own bid-ask (ev-106) and is the other flow. Not rated
+          until a test purchase.
+        evidence:
+          - ev-106
+          - ev-129
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 35
+    confidence: medium
+    evidence:
+      - ev-095
+      - ev-098
+      - ev-108
+      - ev-109
+      - ev-110
+      - ev-111
+      - ev-112
+      - ev-113
+      - ev-116
+      - ev-117
+      - ev-201
+      - ev-202
+      - ev-203
+      - ev-204
+    sub_scores:
+      licence: 50
+      warnings: 0
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          'BAM is a FinCEN MSB (registration received 21 May 2025, ev-109) with money transmitter licences in 32 states
+          by its own count, Florida among them (ev-203); the KY, LA and MD licences exclude virtual currency (ev-108). California
+          is served (ev-095) under a pending DFAL application: BAM is on the DFPI list of applications under review (30 Jul
+          2026, ev-201), and from 1 Jul 2026 a completed application on file meets the DFAL requirement (ev-202). Licensed
+          in part of the states it serves, one application pending: 50 (minutes item 8). Not 0: no state it still serves has
+          refused or withdrawn a licence; the Oregon revocation, the AK and ME renewal denials and the NC and CT suspensions
+          (CT licence surrendered under a consent order of 18 Jun 2025, ev-204) concern states no longer served and are rated
+          under warnings (ev-111 to ev-113).'
+        not_higher:
+          Licensed in only part of the states it serves, with California under a pending DFAL application and the
+          KY, LA and MD licences excluding virtual currency.
+        evidence:
+          - ev-108
+          - ev-109
+          - ev-201
+          - ev-202
+          - ev-203
+          - ev-111
+          - ev-112
+          - ev-113
+          - ev-204
+          - ev-095
+      warnings:
+        reason:
+          "The contracting entity itself was barred by supervisors within 60 months: Oregon DFR revoked BAM's licence
+          and entered a final cease-and-desist order (2024, MT-24-0026, ev-111, ev-112); North Carolina issued a summary suspension
+          and cease-and-desist order on 23 Jan 2024 and Connecticut a summary suspension and temporary cease-and-desist order
+          with notice of a civil penalty on 24 Apr 2024 (ev-113). These are financial supervisors (D5), as for Coinme. Also
+          named: the SEC action against BAM, dismissed with prejudice on 29 May 2025 without penalty (ev-110). The Binance
+          Holdings guilty plea of 21 Nov 2023 would decide 0 only for a parent; ev-098 makes BHL a sister under common majority
+          ownership, which caps at 50 under D3 and cannot lower the score further. D8 is not engaged."
+        not_higher:
+          'Within 60 months supervisors barred BAM itself from operating: the Oregon revocation and final cease-and-desist
+          order (2024, ev-112) and the North Carolina cease-and-desist order of 23 Jan 2024 (ev-113).'
+        evidence:
+          - ev-111
+          - ev-112
+          - ev-113
+          - ev-110
+          - ev-098
+      jurisdiction:
+        reason:
+          BAM Trading Services Inc. is a Delaware corporation headquartered in Miami (ev-098), in a covered jurisdiction.
+          The Terms apply California law and send disputes to binding individual AAA consumer arbitration, held virtually,
+          with jury-trial and class-action waivers (ev-117); a Complaint Officer and state regulators are named as complaint
+          routes (ev-116).
+        not_higher:
+          Disputes go only to individual AAA arbitration with a jury-trial and class-action waiver (ev-117), so
+          the customer cannot go to the courts.
+        evidence:
+          - ev-098
+          - ev-117
+          - ev-116
+    basis:
+      licence:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 36
+    confidence: medium
+    evidence:
+      - ev-098
+      - ev-118
+      - ev-119
+      - ev-120
+      - ev-121
+      - ev-122
+      - ev-123
+      - ev-137
+    sub_scores:
+      kyc-scope: null
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Basic verification (legal name, date of birth, SSN, address) unlocks buying and crypto withdrawals (ev-122,
+          ev-123); ID document and selfie (Advanced) only for higher bank limits and OTC (ev-122); proof of address, employment
+          and source of wealth only under risk-based enhanced due diligence (ev-118, ev-137). The 75 anchor needs an identity
+          document and liveness check at entry, which Basic verification does not ask, and no evidence item states that its
+          database check counts as a legally recognised identification method (minutes item 9; ev-137 names only a Customer
+          Identification Program). The 50 anchor needs the same document and liveness check at entry. No anchor is met and
+          no 25 or 0 fault is shown (no IMEI, MAC address, precise location or installed-app list declared), so not rated,
+          as ruled for River (2026-10-30).
+        evidence:
+          - ev-122
+          - ev-123
+          - ev-118
+          - ev-137
+          - ev-120
+          - ev-119
+      data-use:
+        reason:
+          Data are used for targeted marketing; third-party advertising cookies count as sale or share under US state
+          laws and identifiers are used for tailored advertising on other sites, each with an opt-out BAM offers (ev-119).
+          The App Store label declares Identifiers and Usage Data used to track and for third-party advertising (ev-121).
+          The Exodus report was not fetched.
+        not_higher:
+          Personal data are used for third-party targeted advertising (ad cookies, identifiers on other sites) and
+          the App Store label declares tracking (ev-119, ev-121).
+        evidence:
+          - ev-119
+          - ev-121
+      data-jurisdiction:
+        reason:
+          The policy is issued by BAM Trading Services Inc. and affiliates, US (ev-120; seat in Miami per the Terms,
+          ev-098); data may be stored and processed within and outside the United States, with no storage region and no named
+          transfer safeguards (ev-120).
+        not_higher:
+          The controller is established in the US, not in a jurisdiction with a data protection law equivalent to
+          the GDPR (EEA, GB, CH), and no storage region is stated (ev-120).
+        evidence:
+          - ev-120
+          - ev-098
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: 66
+    confidence: estimate
+    evidence:
+      - ev-098
+      - ev-103
+      - ev-106
+      - ev-116
+      - ev-121
+      - ev-122
+      - ev-123
+      - ev-127
+      - ev-129
+      - ev-131
+      - ev-132
+      - ev-133
+      - ev-134
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: 50
+      transparency: 75
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test, from the documented steps: e-mail, password and SMS, then Basic verification (SSN
+          last four digits, legal name, address), stated to be "often completed in real-time" (ev-123), which unlocks buying
+          (ev-122); the first purchase can be paid by card deposit, credited at once (ev-131), and Buy Crypto takes Preview
+          and Confirm (ev-129). Screens are not counted. Advanced verification is manual with no stated time but is not needed
+          to buy.'
+        not_higher:
+          'No onboarding test: neither a verified account and first purchase within 1 hour and 20 screens nor a
+          match of the stated review time is shown.'
+        evidence:
+          - ev-123
+          - ev-122
+          - ev-131
+          - ev-129
+      interface:
+        reason:
+          'Only help text: Preview Withdrawal and Preview Buy screens showing fees, a network check on the web withdrawal
+          flow (ev-127, ev-129, ev-106). The screens were not observed; not rated until the interface test.'
+        evidence:
+          - ev-127
+          - ev-129
+          - ev-106
+      support-quality:
+        reason:
+          AI chatbot first, human live chat 7 days a week 6 a.m. to midnight ET and a toll-free phone line on weekdays
+          (ev-134), in English (ev-121); complaints answered within 30 business days, then state regulators (ev-116).
+        not_higher: The complaint response deadline is 30 business days (ev-116), not at most 15.
+        evidence:
+          - ev-134
+          - ev-116
+          - ev-121
+      transparency:
+        reason:
+          A fee page (undated) with dated Terms (5 Jun 2026) and Privacy Policy (22 Jul 2026) is readable without an
+          account (ev-106, ev-098); a public status page with past incidents (ev-132) and the DFAL outage report for the preceding
+          12 months (ev-133) are published.
+        not_higher:
+          No reserve attestation at the proof-of-reserves 75 level and no audited financial statements of BAM or
+          its group are published (ev-103).
+        evidence:
+          - ev-106
+          - ev-098
+          - ev-132
+          - ev-133
+          - ev-103
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-106
+      - ev-129
+      - ev-130
+      - ev-135
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          'D10: the own public order book (api.binance.us, ccxt binanceus; BTC/USD, BTC/USDT, BTC/USDC, ev-135) is open
+          to every customer in the same account, so depth is rated on it while cost stays on Buy Crypto. No route 1 measurement
+          exists: binance-us is not yet in the protocol week. Not rated until it is measured.'
+        evidence:
+          - ev-135
+      execution-model:
+        reason:
+          'The default flow (Buy Crypto, One-Click Buy) is executed against or facilitated by BAM, entities under common
+          ownership or others, as the Terms disclose (ev-130, ev-129); no order execution policy for it is on file. Other
+          flow named: the spot book matches by price-time priority under published Trading Rules with BAM as agent (ev-130),
+          which would meet the 75 anchor. The criterion stays unrated while depth-slippage is not rated.'
+        not_higher:
+          No order execution policy for the Buy Crypto flow, where BAM or affiliates are counterparty, is published
+          on file (ev-130).
+        evidence:
+          - ev-130
+          - ev-129
+          - ev-106
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-095
+      - ev-107
+      - ev-128
+      - ev-131
+    sub_scores:
+      sepa: na
+      cards: 25
+      local-rails: 50
+    reasons:
+      sepa:
+        reason: The US is outside the SEPA area; USD by ACH and wire is rated under local rails.
+        evidence:
+          - ev-107
+      cards:
+        reason:
+          Debit or credit card deposits (also Apple Pay and Google Pay) cost 3.99 % (ev-107), with a 7-day withdrawal
+          hold; no card limits or card payouts are stated (ev-131).
+        not_higher: Card deposits cost 3.99 % (ev-107), more than 3.00 %.
+        evidence:
+          - ev-131
+          - ev-107
+      local-rails:
+        reason:
+          USD by ACH, free in both directions (withdrawal 1-5 business days), and wire (in free, out USD 25), with USD
+          trading pairs (ev-107, ev-128). USD services are not offered in KS and WI (ev-095).
+        not_higher: No domestic instant rail (RTP or FedNow) is named (ev-128).
+        evidence:
+          - ev-107
+          - ev-128
+          - ev-095
+    basis:
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

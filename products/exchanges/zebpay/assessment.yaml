@@ -1,0 +1,541 @@
+product_id: exchanges/zebpay
+method_version: 1.5.0
+rated_for: AU
+criteria:
+  security:
+    score: 26
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-012
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-046
+      - ev-051
+      - ev-053
+    sub_scores:
+      custody-model: 0
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The AU Terms (re-read 6 Nov 2026) let ZebPay commingle client assets with its own and lend or invest client
+          funds and keep the profits, without consent to a named product (ev-051, ev-009); custody may sit with unnamed third-party
+          providers (ev-010). The 0 fault applies to the AU offer as it did to the global one.
+        evidence:
+          - ev-008
+          - ev-009
+          - ev-010
+          - ev-051
+      proof-of-reserves:
+        reason:
+          'Unchanged and jurisdiction-independent: the recorded searches of the global and AU sites, the help centre
+          and DefiLlama (ev-034, ev-036) found no proof of reserves.'
+        evidence:
+          - ev-034
+          - ev-036
+      incidents:
+        reason:
+          'Unchanged and jurisdiction-independent: dated searches of SlowMist, rekt.news and DefiLlama (ev-038, ev-034),
+          CourtListener (ev-035) and news found no loss or customer-data incident within 60 months.'
+        not_higher: No public status page.
+        evidence:
+          - ev-034
+          - ev-035
+          - ev-036
+          - ev-038
+      protection-mechanisms:
+        reason:
+          The AU security page requires two-factor authentication for access (ev-046, ev-037) and the AU pricing page
+          applies the same whitelisting rules, withdrawals at KYC level 1 only to whitelisted addresses after a 24-hour cooling
+          period (ev-053, ev-015, ev-017); the type of the second factor for withdrawals is not named, so 50 is not shown
+          and the 25 floor of the committee ruling of 2026-11-03 applies.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-017
+          - ev-037
+          - ev-012
+          - ev-046
+          - ev-053
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 39
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-011
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-019
+      - ev-023
+      - ev-049
+      - ev-050
+      - ev-053
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'The AU withdrawal fee table lists the same 14 assets of the 20-asset list as the public endpoint (ev-053,
+          ev-019), but DOGE, ADA and NEAR leave only on BNB Smart Chain as Binance-pegged tokens (Binance-Peg Dogecoin, Cardano
+          and NEAR contracts on the endpoint, re-read 6 Nov 2026). Under method 1.5.0 as now written and the D4 wording of
+          minutes item 30, an asset that can leave only by conversion into another asset counts as not withdrawable, whoever
+          issues the token. 11 assets remain (BTC, ETH, USDT, BNB, XRP, USDC, SOL, TRX, LINK, XLM, BCH): at least 10, not
+          14 (75). HYPE, RAIN and USDE are listed without a chain; ZEC, XMR and USDS are not listed.'
+        evidence:
+          - ev-019
+          - ev-053
+      limits:
+        reason:
+          The AU pricing page publishes crypto withdrawal limits per KYC level (level 1 USDT 200 a day to whitelisted
+          addresses) but no AUD withdrawal limit beyond the AUD 50 minimum (ev-053, ev-015); the first level allows far less
+          than EUR 10,000 a day.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-053
+      waiting-times:
+        reason:
+          'Unchanged and jurisdiction-independent: crypto withdrawals are processed manually from cold wallets with
+          no typical or maximum time stated (ev-011, ev-017).'
+        evidence:
+          - ev-011
+          - ev-017
+      freeze-policy:
+        reason:
+          'The AU Terms let ZebPay freeze an account on its own determination without prior notice, suspend for reasons
+          listed as not exhaustive, and terminate where it deems it should, without an ordinary notice period (ev-050): the
+          25 faults. The 0 anchor is not met because the courts of Victoria and the Federal Court of Australia, in a covered
+          jurisdiction, are available (ev-049); no external complaint route is named, so 50 and 75 are not met either.'
+        evidence:
+          - ev-023
+          - ev-006
+          - ev-050
+          - ev-049
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 35
+    confidence: medium
+    evidence:
+      - ev-013
+      - ev-014
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-039
+      - ev-051
+      - ev-052
+      - ev-054
+      - ev-062
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 0
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The public order book has no AUD pair (ev-020), so an AUD purchase uses Quick Trade, the instant buy flow
+          with ZebPay as counterparty (ev-051, ev-022); its AU fee is 0.5 % onwards (0.55 % with GST), more than 0.25 % and
+          at most 1.00 % (ev-052). The monthly membership fee for inactive accounts is a plan fee and not counted.
+        evidence:
+          - ev-013
+          - ev-021
+          - ev-022
+          - ev-020
+          - ev-052
+          - ev-051
+      deposit-withdrawal-fees:
+        reason:
+          "AU round trip by the only listed AUD rail, bank transfer (no PayID found, ev-054): AUD 40 deposit plus AUD
+          30 withdrawal, exclusive of GST (ev-052), is EUR 43.66 before GST at the ECB rate of 5 Nov 2026 (ev-062), plus the
+          platform's BTC fee of 0.0002 BTC (AU page and public endpoint agree, ev-052, ev-039), about EUR 13.59: more than
+          EUR 40. The earlier BTC fee conflict concerned the global page and does not apply to the AU offer."
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-019
+          - ev-052
+          - ev-054
+          - ev-062
+          - ev-039
+      spread:
+        reason:
+          'No spread or markup figure for Quick Trade on the AU pages or in the help centre, no pre-login AUD quote
+          and no test purchase (ev-022, ev-052): not rated.'
+        evidence:
+          - ev-022
+          - ev-021
+          - ev-052
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-006
+      - ev-013
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-063
+    sub_scores:
+      licence: 75
+      warnings: 75
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          "The contracting entity Awlencan Innovations Australia Pty Ltd is on AUSTRAC's virtual asset service provider
+          register under the trading names ZEBPAY and ZEBPAY AUSTRALIA, without conditions (ev-045), as the AU security page
+          also states (ev-046): the registration AU requires for exchange, transfer and custody of virtual assets is held
+          by the entity the customer terms name. Whether the AU offer also needs an AFS licence is open for counsel (LEGAL_REVIEW(au-digital-asset-afsl));
+          the yield banner on the AU home page leads to a page that no longer exists (ev-058)."
+        not_higher: It is not a prudentially supervised institution and holds no AFS licence (ev-048).
+        evidence:
+          - ev-032
+          - ev-004
+          - ev-013
+          - ev-045
+          - ev-046
+          - ev-048
+          - ev-058
+      warnings:
+        reason:
+          "The contracting entity is now identified (ev-044). Dated searches found no warning, sanction or enforcement
+          action within 60 months against Awlencan, the named group company Ohana DAO Pte Ltd or ZebPay: AUSTRAC's enforcement
+          and virtual asset registration action pages, the supervisor where Awlencan is registered (ev-042); I-SCAN for ZebPay,
+          Awlencan and Ohana DAO (ev-043, ev-059); the census warning lists (ev-032); FIU-IND's compliance orders for the
+          Indian group business (ev-061); and web searches (ev-063). Ohana DAO has no MAS authorisation (ev-060). The 2019
+          Indian Companies Act matter is older than 60 months (ev-033). The clean-record anchor is met."
+        not_higher: The MAS alert list could not be read and the full history of every record was not searched.
+        evidence:
+          - ev-032
+          - ev-033
+          - ev-035
+          - ev-042
+          - ev-043
+          - ev-059
+          - ev-060
+          - ev-061
+          - ev-063
+      jurisdiction:
+        reason:
+          The AU contracting entity is identified and established in AU, a covered jurisdiction (ev-044, ev-047). Victorian
+          law applies with non-exclusive jurisdiction of the Victorian and Federal courts, and court proceedings stay open
+          when neither party uses mediation or arbitration (ev-049), so courts and home law are preserved; but complaints
+          go only to the company by e-mail and no external route such as AFCA is named (ev-049).
+        evidence:
+          - ev-001
+          - ev-006
+          - ev-044
+          - ev-047
+          - ev-049
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-025
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-047
+      - ev-056
+      - ev-057
+      - ev-058
+    sub_scores:
+      kyc-scope: 0
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'The AU Privacy Policy of the controller Awlencan lists contact-list information alongside IMEI, IMSI and
+          MAC address as standard collected online identifiers (ev-056, ev-027): contacts are the 0 fault. The 100-point identity
+          check is the law of AU (ev-058).'
+        evidence:
+          - ev-027
+          - ev-025
+          - ev-005
+          - ev-056
+          - ev-058
+      data-use:
+        reason:
+          'The AU Cookie Policy uses targeting cookies for targeted advertising and affiliate tracking (ev-057) and
+          the App Store label of the AU app declares tracking (ev-030); the platform asks for cookie consent by banner and
+          the Privacy Policy offers objection to processing through the DPO and an unsubscribe link (ev-057, ev-056): advertising
+          use with a way to refuse. The policy states personal information is not sold (ev-029), so 0 is not met.'
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-031
+          - ev-057
+          - ev-056
+      data-jurisdiction:
+        reason:
+          Controller Awlencan Innovations Australia Pty Ltd is established in AU, a covered jurisdiction (ev-056, ev-047);
+          transfers to service providers outside Australia rest on unspecified contracts and no storage location is stated
+          (ev-056, ev-028). AU is not one of the GDPR-equivalent regions of 75.
+        evidence:
+          - ev-005
+          - ev-028
+          - ev-056
+          - ev-047
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-007
+      - ev-013
+      - ev-014
+      - ev-016
+      - ev-017
+      - ev-025
+      - ev-031
+      - ev-044
+      - ev-049
+      - ev-052
+      - ev-055
+      - ev-058
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 25
+      transparency: 25
+    reasons:
+      onboarding:
+        reason:
+          'No onboarding test; the AU home page claims account set-up in under 2 minutes with "Zero-doc KYC" while the
+          AU 100-point check requires documents (ev-058), and no review time for verification is stated: not rated.'
+        evidence:
+          - ev-025
+          - ev-016
+          - ev-058
+      interface:
+        reason: No test result on file (jurisdiction-independent).
+        evidence:
+          - ev-014
+          - ev-017
+      support-quality:
+        reason:
+          'Support runs through an in-app chatbot, tickets and social media, with no human chat or phone and no response
+          target stated (ev-055); complaints go by e-mail without a deadline or external route (ev-049): written or bot-only
+          channels without a published response target.'
+        evidence:
+          - ev-031
+          - ev-007
+          - ev-055
+          - ev-049
+      transparency:
+        reason:
+          'The AU Terms (version 1.4) and the AU pricing page are public without login but undated (ev-044, ev-052):
+          terms without a date count as only partly published.'
+        evidence:
+          - ev-001
+          - ev-003
+          - ev-013
+          - ev-044
+          - ev-052
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-013
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-051
+      - ev-052
+      - ev-054
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          'Quick Trade has no public AUD book and no all-in pricing at both sizes (ev-020, ev-052); Quick Trade orders
+          are capped at AUD 10,001: not rated.'
+        evidence:
+          - ev-020
+          - ev-013
+          - ev-052
+      execution-model:
+        reason:
+          'The AU Terms disclose that Instant Buy/Sell trades are made with ZebPay as counterparty and OTC prices are
+          set by ZebPay (ev-051); a recorded search of the help centre and AU legal page found no order execution policy (ev-054):
+          counterparty, disclosed, without a published policy. The default buy flow is Quick Trade (no AUD order book, ev-020).'
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-051
+          - ev-054
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 17
+    confidence: medium
+    evidence:
+      - ev-013
+      - ev-018
+      - ev-052
+      - ev-054
+      - ev-062
+    sub_scores:
+      sepa: na
+      cards: 0
+      local-rails: 25
+    reasons:
+      sepa:
+        reason: AU is outside the SEPA area; AUD access is rated under local-rails.
+        evidence:
+          - ev-013
+      cards:
+        reason:
+          The AU pricing page lists bank transfer as the only deposit method and a help-centre search found no card
+          funding (ev-052, ev-054). The AML policy's reference to an electronic card payment is a due-diligence rule, not
+          an offered funding route.
+        evidence:
+          - ev-013
+          - ev-052
+          - ev-054
+      local-rails:
+        reason:
+          AUD is supported by a domestic bank transfer, but a deposit costs AUD 40 and a withdrawal AUD 30 plus GST,
+          more than the equivalent of EUR 5 (ev-052, ev-062); no PayID, Osko or other instant rail was found (ev-054).
+        evidence:
+          - ev-018
+          - ev-052
+          - ev-054
+          - ev-062
+    basis:
+      cards:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'

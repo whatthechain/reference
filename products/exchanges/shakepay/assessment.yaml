@@ -1,0 +1,481 @@
+product_id: exchanges/shakepay
+method_version: 1.5.0
+rated_for: CA
+criteria:
+  security:
+    score: 44
+    confidence: low
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-011
+      - ev-016
+      - ev-018
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-037
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-056
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 25
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          Crypto is held in trust, not owned by Shakepay, recorded separately and may not be lent or encumbered; at
+          least 80 % sits with Coinbase Custody Trust Company (chartered trust company) and the rest with Shakepay Inc., a
+          registered investment dealer and CIRO member in CA.
+        not_higher: The 80 % cold share is only the provider's own disclosure.
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-016
+          - ev-018
+          - ev-052
+      proof-of-reserves:
+        reason:
+          Only a CipherBlade review as of 26 Aug 2020 (asset sufficiency, no liability proof), far older than 12 months;
+          no later attestation after recorded searches.
+        evidence:
+          - ev-037
+          - ev-056
+      incidents:
+        reason:
+          A customer-data breach detected on 13 Dec 2023 (34 months ago) exposed account data (balances, transaction
+          activity, address, date of birth), which is the 25 fault; no asset loss found.
+        evidence:
+          - ev-054
+          - ev-055
+          - ev-053
+      protection-mechanisms:
+        reason:
+          Authenticator app and passkeys are available and an enforced address book with a 24 h cooldown can be switched
+          on; by default only SMS 2FA and e-mail confirmation protect withdrawals, so 75 is not met.
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-033
+          - ev-034
+          - ev-035
+          - ev-011
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-004
+      - ev-010
+      - ev-012
+      - ev-014
+      - ev-027
+      - ev-028
+      - ev-030
+      - ev-043
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 75
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason: Only BTC, ETH and USDC (3 of the 20-asset list) can be withdrawn on-chain, fewer than 10.
+        evidence:
+          - ev-028
+          - ev-030
+          - ev-002
+      limits:
+        reason:
+          Fiat limits (Interac CAD 10,000 per transfer, wires without maximum) and crypto limits (no maximum) are published
+          and exceed EUR 10,000 a day; the agreement allows holds on external transfers after purchases, so the no-holding
+          condition of 100 is not met.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-010
+      waiting-times:
+        reason:
+          Typical times are stated (normal about 12 hours, fast about 10 minutes) without a maximum; the agreement's
+          power to hold transfers after purchases is discretionary, not a stated hold over 7 days in normal operation.
+        evidence:
+          - ev-028
+          - ev-010
+      freeze-policy:
+        reason:
+          Shakepay may freeze or restrict accounts 'in its sole discretion and without prior notice or justification'
+          and either party may terminate for no reason without notice (25 faults); 0 is not reached because OBSI and AMF complaint
+          routes are named.
+        evidence:
+          - ev-004
+          - ev-012
+          - ev-043
+          - ev-014
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 74
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-020
+      - ev-021
+      - ev-023
+      - ev-026
+      - ev-027
+      - ev-028
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 100
+      spread: 25
+    reasons:
+      trading-fees:
+        reason:
+          'Spread-paid broker: no commission or funding fee is disclosed for the default Buy flow funded by Interac,
+          so the separately disclosed fee is 0 %; the markup is rated under spread.'
+        evidence:
+          - ev-009
+          - ev-023
+          - ev-027
+          - ev-026
+      deposit-withdrawal-fees:
+        reason:
+          'Interac e-Transfer deposit and withdrawal are free and a BTC withdrawal at normal speed is free with network
+          fees covered by Shakepay: round trip EUR 0.'
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-023
+      spread:
+        reason:
+          The Best Execution Policy publishes a targeted spread of 0.5 %–2.0 % over the benchmark (midpoint 1.25 %,
+          up to 1.5 % more in adverse conditions), within more than 1.00 % and at most 2.00 %.
+        evidence:
+          - ev-021
+          - ev-023
+          - ev-020
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 88
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-013
+      - ev-014
+      - ev-029
+      - ev-052
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      licence: 100
+      warnings: 75
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Shakepay Inc., the contracting entity, is registered as an investment dealer in all provinces and territories
+          and is a CIRO dealer member operating its platform under AMF/OSC exemptive relief (decision of 8 Jan 2025); it is
+          itself a prudentially supervised investment firm in CA.
+        evidence:
+          - ev-052
+          - ev-003
+          - ev-029
+      warnings:
+        reason:
+          FINTRAC notices of administrative monetary penalties (ev-059) and I-SCAN (ev-060) name no Shakepay entity;
+          the WA DFI entry names an impostor domain (ev-057). The Capital Markets Tribunal (Ontario) finds no proceeding against
+          Shakepay Inc. or Shake Labs Inc. (ev-061), and the CIRO enforcement list, active and concluded, has none (ev-062);
+          the CIRO membership bulletin and terms of 8 Jan 2025 are not enforcement (ev-058). The AMF (Quebec) site search,
+          which indexes AMF warnings, TMF order news and the AMF Bulletin, returns only non-enforcement pages, including a
+          TMF hearing roll in which Shakepay inc. is an impleaded third party to freeze orders against other persons (ev-063).
+          Clean record within 60 months.
+        not_higher: SOQUIJ was not searched and FINTRAC notices cover a limited period.
+        evidence:
+          - ev-057
+          - ev-052
+          - ev-058
+          - ev-059
+          - ev-060
+          - ev-061
+          - ev-062
+          - ev-063
+      jurisdiction:
+        reason:
+          Shakepay Inc. is a Canadian corporation in Montreal, courts are available and OBSI and the AMF dispute service
+          are named.
+        not_higher: OBSI decisions do not bind the firm and Montreal courts are imposed on all provinces.
+        evidence:
+          - ev-001
+          - ev-013
+          - ev-014
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-038
+      - ev-039
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Physical photo ID and a recorded video selfie (liveness) at entry; proof of source of funds only on triggers
+          or high volume (ev-039); no proof of address at entry; the agreement's list (occupation, SIN, biometrics) is what
+          'may' be requested (ev-005), not shown as required of every customer.
+        not_higher: No retention limit with a no-marketing statement.
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-005
+      data-use:
+        reason:
+          'The App Store label declares tracking (identifiers, usage data) and developer advertising, and the policy
+          lets customers refuse targeted advertising: targeted advertising with an opt-out.'
+        evidence:
+          - ev-047
+          - ev-049
+          - ev-050
+      data-jurisdiction:
+        reason:
+          Controller Shake Labs Inc. in CA (PIPEDA, Quebec law); service providers may be in the US without named safeguards
+          and the storage location is not stated.
+        evidence:
+          - ev-046
+          - ev-047
+          - ev-048
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-026
+      - ev-027
+      - ev-034
+      - ev-037
+      - ev-038
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-044
+      - ev-053
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-038
+          - ev-044
+      interface:
+        reason: No test result on file.
+        evidence:
+          - ev-026
+          - ev-034
+      support-quality:
+        reason: No test result on file.
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-042
+      transparency:
+        reason:
+          Fee page and dated agreement (11 Aug 2026) are published and the public status page incident feed covers Sep
+          2025–Oct 2026 (over 12 months).
+        not_higher: No current reserve attestation or audited statements.
+        evidence:
+          - ev-027
+          - ev-001
+          - ev-053
+          - ev-037
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-017
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          No public book; pricing is a spread range and quotes only after login, so the all-in cost at EUR 100 and EUR
+          10,000 is not fixed by stated figures.
+        evidence:
+          - ev-021
+          - ev-023
+          - ev-024
+      execution-model:
+        reason:
+          Shakepay is principal and counterparty to every trade under a published Best Execution Policy with the conflict
+          disclosed.
+        not_higher: No own CLOB or agency execution.
+        evidence:
+          - ev-020
+          - ev-022
+          - ev-017
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 67
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-027
+      - ev-044
+      - ev-045
+    sub_scores:
+      sepa: na
+      cards: 0
+      local-rails: 100
+    reasons:
+      sepa:
+        reason: CA is outside the SEPA area.
+        evidence:
+          - ev-045
+      cards:
+        reason:
+          Recorded search of the fees and card pages and clause 9.1.1 found no card funding (the prepaid Visa is for
+          spending only).
+        evidence:
+          - ev-027
+      local-rails:
+        reason: Interac e-Transfer in and out is free with funds available in minutes, and trading is in CAD.
+        evidence:
+          - ev-027
+          - ev-044
+          - ev-009
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

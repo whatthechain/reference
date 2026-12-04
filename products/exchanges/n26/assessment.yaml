@@ -1,0 +1,423 @@
+product_id: exchanges/n26
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 53
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-013
+      - ev-014
+      - ev-021
+      - ev-027
+      - ev-041
+      - ev-043
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: na
+    reasons:
+      custody-model:
+        reason:
+          Bitpanda Asset Management GmbH, a BaFin-authorised MiCA custodian (custody (a), confirmed in the live ESMA
+          register on 5 Nov 2026, ev-041), holds the assets as trustee with the client as beneficial owner in a ledger marked
+          as fiduciary property; N26 Bank SE is notified for reception and transmission only.
+        not_higher: The cold share is only 'most', not a number confirmed independently.
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-006
+          - ev-003
+          - ev-008
+          - ev-041
+      proof-of-reserves:
+        reason:
+          A recorded search of the N26 crypto page, its legal documents and the Bitpanda terms found no proof of reserves
+          or reserve disclosure.
+      incidents:
+        reason:
+          "Both searches are recorded: DefiLlama (no entry on 19 Oct and 5 Nov 2026, ev-027, ev-043) and the dated customer-data
+          search of news and N26 press (2026-10-21), nothing since Oct 2021 (the 2023 Majorel/MOVEit leak named other banks).
+          The custodian Bitpanda's own record (exchanges/bitpanda, same searches) shows no asset loss or data incident either."
+        not_higher: No public status history.
+        evidence:
+          - ev-027
+          - ev-043
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-021
+          - ev-007
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      incidents:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  control:
+    score: 21
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-019
+    sub_scores:
+      on-chain-withdrawal: 0
+      limits: na
+      waiting-times: na
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason: 'Terms s. 3.8: the Brokerservice supports no crypto-asset transfers to another wallet.'
+        evidence:
+          - ev-007
+      limits:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-007
+          - ev-019
+      waiting-times:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-007
+      freeze-policy:
+        reason:
+          Suspension is tied to listed reasons, termination by N26 needs two months' notice, and Bundesbank/BaFin arbitration
+          boards are named, but the terms read do not provide notice and reasons for a suspension; termination ends the custody
+          contract with no on-chain exit.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-011
+          - ev-012
+    basis:
+      on-chain-withdrawal:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-015
+      - ev-017
+      - ev-020
+      - ev-033
+      - ev-036
+      - ev-037
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: 100
+      spread: null
+    reasons:
+      trading-fees:
+        reason: The default (Standard) BTC purchase fee is 1.5 %, in the 1-2 % band; Metal's 1 % is an optional plan.
+        evidence:
+          - ev-017
+      deposit-withdrawal-fees:
+        reason:
+          No crypto withdrawals (BTC leg at zero, as the anchor provides); cash moves through the N26 current account,
+          where EEA EUR transfers in and out are free (price list v4.4); round trip EUR 0.
+        evidence:
+          - ev-007
+          - ev-033
+          - ev-036
+      spread:
+        reason: Bitpanda adds a premium to the market price but publishes no figure or range; no measurement.
+        evidence:
+          - ev-015
+          - ev-020
+          - ev-037
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 48
+    confidence: high
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-005
+      - ev-006
+      - ev-011
+      - ev-016
+      - ev-028
+      - ev-029
+      - ev-030
+    sub_scores:
+      licence: 50
+      warnings: 25
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          "N26 Bank SE holds a MiCA authorisation for reception and transmission and the Bitpanda entities named in
+          the terms hold custody and exchange authorisations, which would meet 75 and, with N26 a CRR credit institution,
+          100; but BaFin imposed restrictions on N26's operations (orders final Dec 2025: special representative, own-funds
+          add-on, Dutch mortgage-lending ban, ev-028), the fault named at 50, which caps the score."
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-003
+          - ev-005
+          - ev-006
+          - ev-028
+      warnings:
+        reason:
+          BaFin's final EUR 9.2 m fine (May 2024) for late suspicious activity reports is an AML penalty on the contracting
+          entity within 60 months.
+        evidence:
+          - ev-030
+          - ev-028
+          - ev-029
+      jurisdiction:
+        reason:
+          German entity, German law preserving mandatory home consumer law, and the Bundesbank and BaFin arbitration
+          boards named.
+        not_higher: Nothing in the evidence says their decisions bind N26.
+        evidence:
+          - ev-011
+          - ev-016
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  privacy:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-032
+      - ev-038
+      - ev-039
+      - ev-040
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason: Government ID with video-ident/biometric check at entry and proof of address only on request.
+        not_higher: No published minimal retention period or no-marketing statement.
+        evidence:
+          - ev-022
+          - ev-023
+      data-use:
+        reason:
+          Retargeting audiences on Apple, Meta, Google and TikTok via Adjust run only with prior explicit consent (accept/decline
+          tool); advertising tracking with consent gives 25 per the lead's ruling; Exodus finds Adjust, so not 50 or above.
+        evidence:
+          - ev-024
+          - ev-032
+          - ev-038
+          - ev-039
+          - ev-040
+      data-jurisdiction:
+        reason: Controller N26 Bank SE in Berlin; the sections read state no storage location or transfer safeguards.
+        evidence:
+          - ev-023
+          - ev-002
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-005
+      - ev-011
+      - ev-017
+      - ev-018
+      - ev-020
+      - ev-022
+      - ev-026
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-022
+          - ev-018
+      interface:
+        reason: No test or measurement.
+        evidence:
+          - ev-020
+      support-quality:
+        reason: Support chat daily 07:00-23:00 and arbitration boards named.
+        not_higher: No complaint response deadline is published.
+        evidence:
+          - ev-022
+          - ev-011
+          - ev-026
+      transparency:
+        reason:
+          Dated price list and user documents (4 Sep 2026) are published; no status page (statuspage inactive) or reserve
+          report.
+        evidence:
+          - ev-017
+          - ev-005
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-015
+      - ev-017
+      - ev-037
+      - ev-042
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          No order book; the 1.5 % service fee is fixed, but the prices including a possible spread are set by Bitpanda
+          Asset Management GmbH and not published (N26 crypto page, 5 Nov 2026, ev-042), and no quote exists before login.
+        evidence:
+          - ev-015
+          - ev-017
+          - ev-037
+          - ev-042
+      execution-model:
+        reason: Bitpanda is the disclosed counterparty at its own prices; no order execution policy is in the evidence.
+        evidence:
+          - ev-006
+          - ev-015
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 67
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-033
+      - ev-034
+      - ev-035
+    sub_scores:
+      sepa: 75
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          'N26 customers fund their own N26 account (no direct debit of an account elsewhere), so SEPA is rated (lead
+          ruling): SEPA in and out free, incoming SEPA Instant free, executed within one business day (price list v4.4). 100
+          needs SEPA Instant in both directions.'
+        evidence:
+          - ev-008
+          - ev-033
+      cards:
+        reason:
+          "Account top-up by card, Apple Pay or Google Pay at 3 % ('Instant Account Funding with Stripe', price list
+          v4.4), EUR 20 to 150 per top-up; no card payout. At most 3 % meets 50. Confidence low: the price-list item is matched
+          to card top-ups by inference."
+        evidence:
+          - ev-008
+          - ev-034
+          - ev-035
+      local-rails:
+        reason: DE uses EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-19'

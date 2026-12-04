@@ -1,0 +1,447 @@
+product_id: exchanges/xt
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 34
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-005
+      - ev-007
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-024
+      - ev-025
+      - ev-030
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 50
+      incidents: null
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The User Agreement, read in full, is silent on customer ownership, segregation and insolvency treatment and
+          names no holding entity.
+        not_higher: No ownership and segregation clause.
+        evidence:
+          - ev-005
+          - ev-001
+          - ev-024
+      proof-of-reserves:
+        reason:
+          Merkle-tree proof with user liabilities and an open-source verifier, snapshot 7 Oct 2026 (within 12 months),
+          run by XT without a named attestor.
+        not_higher: No published attestor report.
+        evidence:
+          - ev-025
+          - ev-007
+      incidents:
+        reason:
+          Hot-wallet theft of about USD 1.7 m on 28 Nov 2024 (23 months ago), XT says platform-owned funds and customers
+          unaffected, acknowledged the same day; the withdrawal resumption date is not on file, so 50 (restored within 7 days)
+          cannot be confirmed and the 25 fault (suspension over 7 days) is not shown.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-018
+          - ev-030
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): only login password, fund password
+          and phone codes are documented, so the second factor is shown only as an SMS code; 50 is not met.'
+        evidence:
+          - ev-004
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 61
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-009
+      - ev-010
+      - ev-027
+      - ev-028
+    sub_scores:
+      on-chain-withdrawal: 100
+      limits: 75
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          All 20 assets of the run's list have at least one chain with withdrawal enabled in the public currency endpoint,
+          which also publishes networks and fees per asset.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-027
+      limits:
+        reason:
+          Daily withdrawal limits after personal verification are published for fiat (USD 500,000) and crypto (USDT
+          10,000,000), well above EUR 10,000, and verification is the published way to raise them; the 100 condition on holding
+          periods after bank-transfer purchases is not addressed (no bank-transfer funding exists), so 75 stands by the floor.
+        evidence:
+          - ev-028
+      waiting-times:
+        reason:
+          No processing time for crypto withdrawals stated after a recorded search of xt.com pages and the help-centre
+          agreements.
+      freeze-policy:
+        reason:
+          The Agreement lets XT modify, suspend or terminate services at any time without prior notice and terminate
+          or ban accounts at any time, with no notice period and no complaint route (ev-004), the 25 faults; no clause lets
+          XT freeze, liquidate or confiscate customer assets for any reason, so the 0 fault is not shown.
+        evidence:
+          - ev-004
+          - ev-003
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 86
+    confidence: low
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-013
+      - ev-023
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: null
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: BTC/USDT taker 0.20 % at VIP 0, more than 0.10 % and at most 0.25
+          %. Other flows: Buy Crypto / One-click Buy, fees shown only after an amount is entered.'
+        evidence:
+          - ev-026
+          - ev-011
+          - ev-029
+          - ev-013
+      deposit-withdrawal-fees:
+        reason:
+          BTC withdrawal 0.0001 BTC (ev-027); no fiat withdrawal by bank transfer is documented, but no search for a
+          fiat withdrawal route is recorded and the Buy Crypto payment methods (where a sell or payout route would appear)
+          load only after an amount is entered and were not read (ev-029), so the 0 condition 'no fiat withdrawal is offered'
+          is not established.
+        evidence:
+          - ev-010
+          - ev-013
+          - ev-027
+          - ev-029
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: route 1 median half-spread of BTC/USDT 0.001 bp (ev-depth-2026-10-30),
+          at most 0.10 %. One-click Buy and Buy Crypto markups are unpublished.'
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-023
+          - ev-013
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-008
+      - ev-014
+      - ev-015
+      - ev-019
+      - ev-021
+      - ev-024
+      - ev-033
+      - ev-034
+      - ev-035
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          XT serves Germany (not excluded, app in the DE store) with no entry in the ESMA MiCA, BaFin or any other covered
+          register (census snapshots ev-024; live ESMA register files of 5 Nov 2026, ev-035). The CNMV lists www.xt.com as
+          an unregistered entity offering financial products or services (I-SCAN 38434, last updated 27 Oct 2026, ev-034).
+        evidence:
+          - ev-024
+          - ev-002
+          - ev-019
+          - ev-008
+          - ev-035
+          - ev-034
+      warnings:
+        reason:
+          "The CNMV unauthorised-entities entry for www.xt.com (9 Jun 2025, ev-015) is current: relayed by I-SCAN 38434,
+          last updated 27 Oct 2026 and re-read 5 Nov 2026 (ev-034); Spain is covered. Under committee ruling 6 (minutes 2026-11-02,
+          method 1.5.0) a current entry on a supervisor's list of firms offering crypto-asset services without authorisation
+          is the 0 case, not graded by age; the FCA warning list entry of 25 Mar 2025 (ev-014) is of the same kind. The Securities
+          Commission Malaysia warning of 31 Aug 2025 (I-SCAN 40550, ev-033) would give 50 under decision D1, but the lower
+          covered-jurisdiction score takes precedence."
+        evidence:
+          - ev-014
+          - ev-015
+          - ev-033
+          - ev-034
+      jurisdiction:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0): terms that do not identify the contracting entity are the
+          0 fault: the Agreement names no contracting entity, no governing law, forum or complaint route (ev-001, ev-003).'
+        evidence:
+          - ev-001
+          - ev-003
+          - ev-019
+          - ev-021
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-006
+      - ev-020
+      - ev-022
+      - ev-028
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          Identity document with photos/video (liveness), needed only for fiat purchases and higher limits, no proof
+          of address in the requirements (ev-028), the 75 anchor. The 'device ID' in the store labels (ev-020, ev-022) is
+          a generic identifier, not a hardware identifier.
+        not_higher: Retention is only 'as required by law' and no no-marketing statement is published.
+        evidence:
+          - ev-028
+      data-use:
+        reason:
+          'App Store DE label declares tracking and the AppsFlyer SDK measures advertising, while the policy makes advertising
+          use subject to explicit consent (ruling: EEA tracking with consent -> 25).'
+        evidence:
+          - ev-006
+          - ev-020
+          - ev-022
+      data-jurisdiction:
+        reason:
+          The Privacy Terms name no controller, storage location or transfer safeguard, so the controller cannot be
+          identified.
+        evidence:
+          - ev-006
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-006
+      - ev-008
+      - ev-010
+      - ev-019
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+    sub_scores:
+      onboarding: 25
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, single cases): the stated review time 'typically up to 2 business
+          days' (ev-028) counts as calendar time including a weekend, up to 96 hours, more than 72 hours."
+        evidence:
+          - ev-028
+      interface:
+        reason: No WhatTheChain interface test on file.
+        evidence:
+          - ev-010
+      support-quality:
+        reason: No WhatTheChain support test on file (lead ruling).
+        evidence:
+          - ev-008
+          - ev-019
+      transparency:
+        reason: Fee schedule and dated User Agreement are published; no status page or incident reports found.
+        evidence:
+          - ev-001
+          - ev-006
+          - ev-026
+          - ev-027
+          - ev-025
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-013
+      - ev-024
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1, BTC/USDT, 3 snapshots on 2 days, 0 not filled: median slippage 0.0 bp (p90 0.0 bp) for a EUR 10,000
+          buy (<=5 bp -> 100); the measured book is a USDT pair of a venue rated for the EUR jurisdiction DE (no EUR pair
+          exists).'
+        evidence:
+          - ev-depth-2026-10-30
+      execution-model:
+        reason: Own spot order book with maker/taker fees, but no published matching rules, execution or conflicts policy.
+        evidence:
+          - ev-011
+          - ev-013
+          - ev-024
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-013
+      - ev-029
+    sub_scores:
+      sepa: null
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          Buy Crypto payment methods appear only after a currency and amount are entered and were not read, so the absence
+          of a SEPA rail is not established (rule 6).
+        evidence:
+          - ev-013
+          - ev-029
+      cards:
+        reason:
+          Card purchases via One-click Buy exist (not 0), but providers' fees are not readable, so no fee band can be
+          applied.
+        evidence:
+          - ev-013
+          - ev-029
+      local-rails:
+        reason: Rated jurisdiction DE uses EUR; local rails do not apply.
+        evidence:
+          - ev-013
+    basis:
+      sepa:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

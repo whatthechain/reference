@@ -1,0 +1,52 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/bingx
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - insolvency
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - restriction
+      - enforcement
+    from: '2021-11-09'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-12-02'
+events:
+  - id: evt-2024-suspension
+    kind: suspension
+    start: '2024-09-20'
+    end: '2024-09-22'
+    subject: platform
+    summary:
+      All withdrawals and deposits suspended; major-asset withdrawals resumed by 21 Sep 08:30 (UTC+8), deposits by 22
+      Sep, other assets gradually after; pending withdrawal requests cancelled.
+    evidence:
+      - ev-040
+      - ev-041
+  - id: evt-2024-theft
+    kind: theft
+    start: '2024-09-20'
+    amount: 43300000
+    currency: USD
+    amount_usd: 43300000
+    amount_basis: tracker
+    compensation: full
+    subject: platform
+    summary:
+      Hot wallet compromised at about 04:00 UTC+8; estimates from USD 26 m to 52 m (DefiLlama 43.3 m, SlowMist 45 m,
+      rekt.news 44.7 m); first called maintenance, then an attack; BingX said user assets were unaffected and losses covered
+      from reserves; about USD 10 m frozen.
+    evidence:
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041

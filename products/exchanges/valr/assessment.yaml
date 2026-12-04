@@ -1,0 +1,487 @@
+product_id: exchanges/valr
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 59
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-070
+      - ev-071
+      - ev-077
+    sub_scores:
+      custody-model: 50
+      proof-of-reserves: 25
+      incidents: 100
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          Terms keep customers beneficial owners, exclude the assets from VALR's insolvency estate, no lending and staking
+          only on opt-in.
+        not_higher: VALR (Pty) Ltd / VALR Vault hold no custody authorisation in DE (South African FSP only).
+        evidence:
+          - ev-014
+          - ev-015
+          - ev-016
+          - ev-017
+          - ev-011
+      proof-of-reserves:
+        reason:
+          Hacken's one-time proof including client-balance liabilities has a snapshot of 14 Aug 2025, older than 12
+          months at the assessment date.
+        evidence:
+          - ev-070
+          - ev-071
+          - ev-018
+          - ev-020
+      incidents:
+        reason:
+          Dated searches of DefiLlama, SlowMist (all 2,336 events to 2 Nov 2026), web and CourtListener found no loss
+          or data incident in 60 months (the Aug 2020 outage is older) (ev-021 to ev-023, ev-077), and the status-page history
+          read for 12 months (ev-024) shows network-specific delays and a 3.6-hour login outage but no platform-wide withdrawal
+          suspension over 24 h.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-024
+          - ev-077
+      protection-mechanisms:
+        reason:
+          Authenticator 2FA is available and an address-book restriction with a 24-hour cool-down can be switched on;
+          SMS is the default factor, so 75 is not met; no passkey or insurance.
+        evidence:
+          - ev-025
+          - ev-026
+          - ev-027
+          - ev-029
+          - ev-030
+          - ev-031
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-030
+      - ev-032
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-044
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'The public endpoint shows 14 of the 20 assets with an active withdrawal network (HYPE, USDS, NEAR without
+          network; XMR inactive; RAIN, USDE not listed): 14, short of 18.'
+        evidence:
+          - ev-032
+      limits:
+        reason:
+          Crypto withdrawal limits per level are published (0.2 BTC a day Fully-verified, about EUR 14,600; 100 BTC
+          PLUS) but no fiat withdrawal limits (no EUR withdrawal rail).
+        evidence:
+          - ev-036
+          - ev-037
+      waiting-times:
+        reason: The Terms only promise processing 'as soon as possible'; no typical or maximum crypto withdrawal time is stated.
+        evidence:
+          - ev-038
+          - ev-030
+      freeze-policy:
+        reason:
+          VALR may suspend or freeze 'for any reason whatsoever', with or without notice, and no notice period applies
+          to termination; the FAIS Ombud is named, so not 0.
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-042
+          - ev-044
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 80
+    confidence: low
+    evidence:
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-052
+      - ev-054
+      - ev-055
+      - ev-072
+      - ev-074
+      - ev-depth-2026-11-04
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 0
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          "Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: BTCUSDC taker 0.10 % at the entry tier, at most 0.10 %. Other
+          flows: Simple Buy at 1.6 % (presented 'for beginners') and the fiat pairs at 0.35 %."
+        evidence:
+          - ev-046
+          - ev-045
+          - ev-047
+          - ev-074
+          - ev-072
+      deposit-withdrawal-fees:
+        reason: EUR can only be deposited (SEPA 0.10 %, min EUR 3, into EURC); no EUR withdrawal is offered.
+        evidence:
+          - ev-054
+          - ev-055
+          - ev-072
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the own order book is rated: route 1 median
+          half-spread of BTC/USDC 3.066 bp (ev-depth-2026-11-04), at most 0.10 %.'
+        evidence:
+          - ev-048
+          - ev-052
+          - ev-depth-2026-11-04
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 20
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-013
+      - ev-022
+      - ev-043
+      - ev-044
+      - ev-073
+      - ev-075
+      - ev-076
+      - ev-079
+    sub_scores:
+      licence: 0
+      warnings: 50
+      jurisdiction: 25
+    reasons:
+      licence:
+        reason:
+          VALR excludes no EU country and serves DE (EUR deposits via SEPA) while VALR (Pty) Ltd holds no MiCA authorisation
+          or BaFin licence; the Polish pre-MiCA VASP entry of VALR EU covers only the deposit entity.
+        evidence:
+          - ev-073
+          - ev-010
+          - ev-011
+          - ev-008
+          - ev-009
+      warnings:
+        reason:
+          "The Securities Commission Malaysia alert of 16 Feb 2026 names VALR at www.valr.com and its apps for operating
+          a digital asset exchange without registration (I-SCAN 48768, ev-075): a warning by a regulator outside the covered
+          jurisdictions within 36 months, which under decision D1 scores 50 and excludes 75. Of the contracting entity's
+          own supervisor, the South African FSCA, the Enforcement Actions table read on 6 Nov 2026 (actions from 19 Dec 2006
+          to 5 Nov 2026) has no action naming VALR (ev-079), and the Enforcement Matters page and the Regulatory Actions Report
+          for Apr 2025 to Mar 2026 name none (ev-076), so no FSCA penalty (25) or bar (0) is shown. The census warning snapshots
+          and CourtListener found no warning or action naming VALR (the FCA 'SWIFT VALR TRADE' warning concerns the clone
+          domain swiftvalrtrade.com, ev-013)."
+        evidence:
+          - ev-013
+          - ev-022
+          - ev-010
+          - ev-075
+          - ev-076
+          - ev-079
+      jurisdiction:
+        reason:
+          VALR (Pty) Ltd is identified but established in South Africa (outside the covered jurisdictions), with South
+          African law, a class-action waiver and only the South African FAIS Ombud; courts remain open, so not 0.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-043
+          - ev-044
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 12
+    confidence: medium
+    evidence:
+      - ev-036
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+      - ev-064
+      - ev-065
+    sub_scores:
+      kyc-scope: 25
+      data-use: null
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          The Privacy Policy lists bank statements, proof of address and source of funds or wealth among data collected
+          at registration from every natural person.
+        evidence:
+          - ev-060
+          - ev-036
+      data-use:
+        reason:
+          The policy uses interest-based advertising and third-party targeting cookies (the more data-using statement
+          decides over the App Store 'Data Not Collected'), but neither consent nor a refusal option is recorded (null under
+          the ruling).
+        evidence:
+          - ev-061
+          - ev-064
+          - ev-065
+      data-jurisdiction:
+        reason:
+          Controller VALR (Pty) Ltd is in South Africa (outside the covered jurisdictions) and transfers rest on consent
+          and 'reasonable endeavours', with no named safeguard.
+        evidence:
+          - ev-059
+          - ev-062
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-007
+      - ev-024
+      - ev-035
+      - ev-044
+      - ev-050
+      - ev-054
+      - ev-057
+      - ev-066
+      - ev-067
+      - ev-072
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: null
+      transparency: 75
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: documented steps (e-mail or Apple/Google ID, e-mail and mobile verification, address,
+          ID session, ev-066) with a stated verification "in under 5 minutes" (ev-067); the platform''s own fiat route is
+          SEPA into EURC, taking up to 48 business hours (ev-054), and the only instant route is a third-party MoonPay card
+          purchase (ev-057), so no instant rail of the platform for 75; within 72 hours. Confidence estimate.'
+        evidence:
+          - ev-066
+          - ev-067
+          - ev-054
+          - ev-057
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-035
+          - ev-050
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-007
+          - ev-044
+      transparency:
+        reason: A fee page, dated Terms (13 Sep 2026) and a public status page with history since Jan 2024.
+        not_higher: The Hacken proof is stale and no financial statements are published.
+        evidence:
+          - ev-072
+          - ev-001
+          - ev-024
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 70
+    confidence: low
+    evidence:
+      - ev-047
+      - ev-048
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-depth-2026-11-04
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement, 3 snapshots on 2 days (2026-11-03 to 2026-11-04), pair BTC/USDC (BTC/USDC, the venue
+          has no EUR or USDT book; USDC treated as USD): median slippage of a EUR 10,000 market buy 3.07 bp, at most 0.05
+          % (ev-depth-2026-11-04). The measurement reads the visible public book only.'
+        evidence:
+          - ev-052
+          - ev-051
+          - ev-depth-2026-11-04
+      execution-model:
+        reason:
+          Simple Buy, presented as the beginner flow, has VALR "broker" the trade at a live price net of its margin
+          (disclosed counterparty) without a published order execution policy; the own order book has no published matching
+          rules either (50 at most), and which flow the Buy button uses is not documented, but the shown counterparty fault
+          caps at 25.
+        evidence:
+          - ev-048
+          - ev-047
+          - ev-053
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-054
+      - ev-055
+      - ev-057
+    sub_scores:
+      sepa: 25
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason: SEPA deposits only (0.10 %, min EUR 3, into EURC), no SEPA withdrawals.
+        evidence:
+          - ev-054
+          - ev-055
+      cards:
+        reason:
+          'The only card route is MoonPay: VALR''s 0.5 % ecosystem fee plus MoonPay''s fee of "up to 4.5 %" with a USD
+          3.99 minimum (ev-057); the provider fee is a ceiling, not a published figure, so neither the over-3 % fault nor
+          a published fee band is shown; no card payouts.'
+        evidence:
+          - ev-057
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+        evidence:
+          - ev-055
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

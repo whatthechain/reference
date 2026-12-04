@@ -1,0 +1,478 @@
+product_id: exchanges/blockchain-com
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 62
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-047
+      - ev-048
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 100
+      protection-mechanisms: null
+    reasons:
+      custody-model:
+        reason:
+          Trading Account assets keep the user's title, are not lent or pledged, sit in segregated omnibus wallets separate
+          from firm wallets with insolvency separation, held by Blockchain.com Operations (Malta), a MiCA custody CASP passported
+          to DE.
+        not_higher: The 95 % cold share is the platform's own statement, not independently confirmed.
+        evidence:
+          - ev-011
+          - ev-013
+          - ev-006
+          - ev-015
+          - ev-012
+      proof-of-reserves:
+        reason:
+          No proof of reserves, attestation or reserve disclosure on the security page or legal centre and no DefiLlama
+          entry (recorded search 19 Oct 2026).
+        not_higher: No reserve claim, asset-side disclosure or audited figures were found.
+        evidence:
+          - ev-016
+      incidents:
+        reason:
+          No DefiLlama entry (dated search 19 Oct 2026), and the dated customer-data search (21 Oct 2026) found no incident
+          since Oct 2021; the 2023 warning concerns a clone site. The status endpoint covers the 12 months to 19 Oct 2026
+          in full (7 incidents). The two critical entries are single-asset network delays (Polkadot about 27 h, Cardano about
+          17 h), and the Oct 2026 Rewards issue left funds and withdrawals unaffected (ev-047). No platform-wide withdrawal
+          suspension lasted more than 24 hours.
+        evidence:
+          - ev-017
+          - ev-018
+          - ev-019
+          - ev-047
+      protection-mechanisms:
+        reason:
+          The Security page says the Wallet and Exchange support 2FA (ev-015), not that a second factor protects Trading
+          Account withdrawals. Google sign-in opens the Trading Account without a password (ev-048), and no allowlist or delay
+          is documented on the pages read.
+        evidence:
+          - ev-015
+          - ev-048
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 39
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-024
+      - ev-033
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-044
+      - ev-055
+      - ev-056
+      - ev-057
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          '14 run-list assets are listed for the Trading Account and withdrawable on their primary network (ev-038,
+          ev-039), but USDT is not available to German customers: the supported-assets article (5 Nov 2026) lists USDT with
+          euro-zone countries excluded (ev-055), and the article on USDT changes for European users states that USDT trading
+          and deposits ended for the EU states including Germany, plus IS, LI and NO, and that external withdrawals were possible
+          only until 13 April, with remaining balances converted to USDC (ev-056). For a German customer 13 assets are withdrawable;
+          75 needs 14. The multichain article lists USDT networks without a regional note (ev-057); the two articles that
+          address Europe decide.'
+        not_higher:
+          'Only 13 assets of the 20-asset list can be withdrawn by German customers: USDT withdrawals ended for
+          EU users on 13 April 2026, so 14 are not reached.'
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-055
+          - ev-056
+          - ev-057
+      limits:
+        reason:
+          Crypto (USD 200,000/day) and fiat (USD 100,000/day) limits are published for verified users, but no route
+          to raise them is published, so 75 is not met.
+        not_higher: No way to raise the withdrawal limits is published.
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-024
+      waiting-times:
+        reason:
+          No time to broadcast is stated (withdrawals may be batched); the up-to-7-day hold on purchased assets would
+          meet 50 but the lower 25 condition caps.
+        not_higher: No time from request to broadcast is stated (withdrawals may be batched).
+        evidence:
+          - ev-024
+          - ev-044
+          - ev-022
+      freeze-policy:
+        reason:
+          Malta Terms allow suspension, restriction or closure without reason on five days' notice, on confidential
+          risk criteria; the Arbiter for Financial Services is named and termination needs one month, but unlisted-reason
+          suspension is a 25 fault.
+        not_higher: Suspension, restriction or closure is allowed without reason on confidential risk criteria.
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-022
+          - ev-033
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-044
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: null
+      spread: 25
+    reasons:
+      trading-fees:
+        reason:
+          EU processing fee of 1.49 % for orders of EUR 150-20,000 when paying from balance by bank transfer (card adds
+          2 %).
+        not_higher: The processing fee of 1.49 % is above 1.00 %.
+        evidence:
+          - ev-029
+      deposit-withdrawal-fees:
+        reason:
+          SEPA in free and out EUR 0.50, but the BTC withdrawal fee is network fee plus a USD 0.50-10 margin shown only
+          at confirmation, so the round trip could fall in the 100 or 75 band.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-044
+      spread:
+        reason: EU disclosure publishes a 1.50 % spread on buys of non-EMT crypto-assets.
+        not_higher: The published spread on buys is 1.50 %, above 1.00 %.
+        evidence:
+          - ev-029
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  regulatory:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-006
+      - ev-008
+      - ev-019
+      - ev-023
+      - ev-033
+      - ev-058
+      - ev-059
+    sub_scores:
+      licence: 75
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Blockchain.com Operations (Malta) Limited holds a MiCA CASP authorisation for custody, exchange, execution
+          and transfer passported to DE; it does not operate a trading platform and a limited payment institution licence
+          is not in the 100 list.
+        not_higher:
+          The contracting entity is not a prudentially supervised institution in Germany, and its MiCA authorisation
+          does not cover operating a trading platform.
+        evidence:
+          - ev-006
+          - ev-004
+          - ev-001
+      warnings:
+        reason:
+          Only a clone-site warning in the census lists (ev-019) and a clean FCA record (ev-008); I-SCAN (5 Nov 2026)
+          shows two impersonation warnings only (ev-059). The MFSA site search for Blockchain.com and Blue Cube and the latest
+          ten entries of its penalties list (27 Jul to 26 Oct 2026) name no Blockchain.com entity (ev-058), but the penalties
+          list was not read back over 60 months and the enforcement pages of the US state regulators of the group company
+          Blockchain.com, Inc. were not searched, so the clean record of 75 is not established; not rated.
+        evidence:
+          - ev-019
+          - ev-008
+          - ev-058
+          - ev-059
+      jurisdiction:
+        reason: Maltese entity, Maltese law, Arbiter for Financial Services named.
+        not_higher: Home courts and mandatory home law are not stated as preserved.
+        evidence:
+          - ev-023
+          - ev-033
+          - ev-001
+    basis:
+      licence:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-19'
+      warnings:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-015
+      - ev-026
+      - ev-034
+      - ev-035
+      - ev-036
+    sub_scores:
+      kyc-scope: 0
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          The Play data-safety declaration lists race and ethnicity among data collected (plus installed apps and precise
+          location).
+        not_higher: The Play data-safety declaration lists race and ethnicity among the data collected.
+        evidence:
+          - ev-036
+          - ev-026
+      data-use:
+        reason:
+          Sharing with advertising providers and third-party tracking technologies; device IDs collected for advertising;
+          direct marketing on legitimate interest, which can be refused.
+        not_higher:
+          Data are shared with advertising providers and third-party trackers, and device IDs are collected for
+          advertising.
+        evidence:
+          - ev-035
+          - ev-036
+      data-jurisdiction:
+        reason: Controller in Malta, data primarily processed in the EEA and UK, transfers on adequacy, SCCs or UK IDTA.
+        not_higher: SCC transfers.
+        evidence:
+          - ev-034
+          - ev-015
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-013
+      - ev-018
+      - ev-023
+      - ev-029
+      - ev-030
+      - ev-033
+      - ev-037
+      - ev-039
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-053
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-048
+          - ev-049
+      interface:
+        reason: No interface test.
+        evidence:
+          - ev-039
+          - ev-050
+      support-quality:
+        reason:
+          'Customers are told to contact the support team by chat (ev-053). 75 fails: the complaint reply can take up
+          to 35 business days (ev-033), above 15.'
+        not_higher: The complaint reply can take up to 35 business days, not at most 15.
+        evidence:
+          - ev-053
+          - ev-033
+          - ev-037
+      transparency:
+        reason:
+          Dated terms and MiCAR disclosures (fees, execution, safeguarding) and a public status page with incidents
+          from Nov 2024.
+        not_higher: No reserve report or published financial statements.
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-013
+          - ev-018
+          - ev-023
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-029
+      - ev-030
+      - ev-054
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 50
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'The EU offer (Blue Cube Malta) executes against the company outside a trading platform; the fees disclosure
+          fixes fee and spread as stated figures at both sizes: EUR 100 = EUR 0.99 + 1.50 % (2.49 %), EUR 10,000 = 1.49 %
+          + 1.50 % (2.99 %); the large purchase costs 0.50 % more, more than 0.15 % and at most 0.50 %.'
+        not_higher: A EUR 10,000 purchase costs 0.50 % more than a EUR 100 purchase (2.99 % against 2.49 %), above 0.15 %.
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-054
+      execution-model:
+        reason:
+          Company is counterparty to all orders, executed outside a trading platform under a published Order Execution
+          Policy.
+        not_higher:
+          No own order book or agency execution across several venues; the company is the counterparty to every
+          order.
+        evidence:
+          - ev-030
+          - ev-006
+    basis:
+      depth-slippage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 75
+    confidence: low
+    evidence:
+      - ev-014
+      - ev-028
+      - ev-029
+      - ev-041
+      - ev-042
+    sub_scores:
+      sepa: 75
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA deposits are free and offered as 'SEPA Instant' (ev-028, ev-042), and SEPA withdrawals cost EUR 0.50,
+          so SEPA Instant is available in at least one direction and the withdrawal fee is at most EUR 1.
+        not_higher: Withdrawals are neither instant nor free.
+        evidence:
+          - ev-028
+          - ev-042
+          - ev-014
+      cards:
+        reason: Card purchases at 2.00 % published with a 1,200 per-deposit limit, and card withdrawals exist.
+        not_higher: Above 1 %.
+        evidence:
+          - ev-029
+          - ev-041
+      local-rails:
+        reason: Rated jurisdiction uses EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'

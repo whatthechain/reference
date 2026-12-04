@@ -1,0 +1,498 @@
+product_id: exchanges/bybit
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 49
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-042
+      - ev-045
+      - ev-063
+      - ev-072
+      - ev-073
+      - ev-074
+      - ev-082
+      - ev-083
+      - ev-084
+      - ev-090
+      - ev-091
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 50
+      protection-mechanisms: 75
+    reasons:
+      custody-model:
+        reason:
+          Custody Agreement and policy summary state client ownership, segregated omnibus wallets with an off-chain
+          ledger, no use of client assets and insolvency protection, and Bybit EU GmbH holds a MiCA custody authorisation.
+        not_higher: No cold-storage share is published.
+        evidence:
+          - ev-009
+          - ev-063
+          - ev-083
+          - ev-084
+      proof-of-reserves:
+        reason:
+          'The rated offer is Bybit EU (rule 5). The proof-of-reserves addresses on bybit.eu redirect to the home page
+          and the help-centre topic lists hold no proof-of-reserves article (ev-091, searched 5 Nov 2026), and no Bybit EU
+          reserve report was found (ev-082): no proof, attestation or reserve disclosure for the DE offer after a recorded
+          search. The global bybit.com page (snapshot 27 Oct 2026, Merkle verification, ev-090) and the DefiLlama tracking
+          of Bybit-attributed addresses (ev-036) name no Bybit EU scope, and Bybit EU customers, whose assets Bybit EU GmbH
+          holds in its own segregated omnibus wallets (ev-063), have no Bybit EU page to check a balance against; they describe
+          the global platform and are named here, not scored.'
+        not_higher: No reserve claim, asset-side disclosure or audited figures were found for the Bybit EU offer.
+        evidence:
+          - ev-035
+          - ev-036
+          - ev-082
+          - ev-090
+          - ev-091
+      incidents:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, incidents): the group theft of 21 Feb 2025 (about USD 1.5 bn,
+          within 36 months) hit the global platform that provides the Bybit EU platform, so it counts for Bybit EU; Bybit
+          disclosed it the same day, kept withdrawals open and made customers whole within two days. No incident of Bybit
+          EU GmbH itself in the dated searches.'
+        not_higher:
+          The group theft of about USD 1.5 billion on 21 Feb 2025 hit the platform that provides Bybit EU, within
+          36 months.
+        evidence:
+          - ev-063
+          - ev-037
+          - ev-038
+          - ev-042
+          - ev-045
+      protection-mechanisms:
+        reason:
+          E-mail plus Google Authenticator are required for on-chain withdrawals to non-whitelisted addresses and a
+          24-hour withdrawal restriction follows password, phone, e-mail, 2FA and address-lock changes.
+        not_higher: No passkey and no insurance or compensation fund is named for Bybit EU.
+        evidence:
+          - ev-072
+          - ev-073
+          - ev-074
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 69
+    confidence: medium
+    evidence:
+      - ev-064
+      - ev-069
+      - ev-070
+      - ev-072
+      - ev-073
+      - ev-075
+      - ev-079
+      - ev-085
+      - ev-086
+      - ev-092
+      - ev-093
+      - ev-094
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 75
+      waiting-times: 75
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'The public Bybit EU Deposit/Withdrawal Status page (updated 5 Nov 2026) shows withdrawal status Normal for
+          BTC, ETH, USDC, SOL, BNB, XRP, TRX, HYPE, DOGE, LINK, ADA, NEAR, XLM and BCH, 14 of the 20-asset list; USDT, ZEC,
+          XMR, USDS, RAIN and USDE are not in the table (ev-092). Each of the 14 has a public deposit chain (ev-079). At least
+          14 but fewer than 18: the 75 anchor.'
+        not_higher:
+          Only 14 assets of the 20-asset list are withdrawable (USDT, ZEC, XMR, USDS, RAIN and USDE not listed),
+          not 18.
+        evidence:
+          - ev-079
+          - ev-073
+          - ev-069
+          - ev-092
+      limits:
+        reason:
+          Crypto withdrawal limits (USD 1 million a day at Standard, the first verified level; 2 and 4 million at Advanced
+          and Business) and fiat withdrawal limits per level are published, with the way to raise them (ev-072, ev-075, ev-094).
+          The Bybit EU fiat deposit, fiat withdrawal and crypto withdrawal FAQs read on 5 Nov 2026 state no holding period
+          for crypto bought with bank-transfer funds, and the cooling-period article has no content on bybit.eu (ev-093);
+          risk-control reviews of up to 2 working days may apply before the limits are reached. The 100 condition on holding
+          periods is not stated, so 75 by the floor; the pages were read and are silent.
+        not_higher:
+          'Bybit EU does not state that crypto bought with bank-transfer funds can be withdrawn without a holding
+          period beyond settlement: its FAQs are silent and the cooling-period article is empty.'
+        evidence:
+          - ev-072
+          - ev-075
+          - ev-070
+          - ev-093
+          - ev-094
+      waiting-times:
+        reason:
+          "'Instant withdrawal may take up to 15 minutes to process' is a stated maximum within 1 hour; 100 needs
+          a WhatTheChain withdrawal test (floor)."
+        not_higher: No WhatTheChain withdrawal test has been done; 100 needs one.
+        evidence:
+          - ev-072
+      freeze-policy:
+        reason:
+          General Terms s. 14.3 tie freezes and suspensions to listed reasons and ordinary termination needs two months'
+          notice, with external complaint routes named, but notice and reasons for a freeze are not provided in the terms
+          as read, so 50 not 75.
+        not_higher: Notice and reasons for a freeze are not provided in the terms.
+        evidence:
+          - ev-085
+          - ev-086
+          - ev-064
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-065
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-070
+      - ev-071
+      - ev-095
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          "The Bybit EU beginner guide names two routes under Buy Crypto, One-Click Buy by card or fiat balance and
+          a EUR bank deposit followed by a fiat-balance purchase, which also starts at Buy Crypto then One-Click Buy, and
+          lists Spot separately (ev-095, ev-068); neither names the flow behind the app's primary Buy button. Bybit EU runs
+          no own order book (it is counterparty to every Spot order, ev-066), so the default-flow rule rates the sub-criterion
+          only when every candidate flow falls in one band: One-Click Buy with EUR balance has no separate fee (100) and Spot
+          costs 0.25 % at VIP 0 (75, ev-065): not rated."
+        evidence:
+          - ev-065
+          - ev-067
+          - ev-068
+          - ev-095
+      deposit-withdrawal-fees:
+        reason:
+          Fiat deposits are free, but the SEPA withdrawal fee and the BTC on-chain withdrawal fee are shown only in
+          the app; the round trip cannot be computed.
+        evidence:
+          - ev-069
+          - ev-070
+          - ev-071
+      spread:
+        reason:
+          "As for trading-fees, the app Buy button flow is not named (ev-095). One-Click Buy publishes a spread of 1.30
+          % on weekdays and 1.80 % otherwise (midpoint 1.55 %, 25, ev-067); Spot is priced off Bybit EU's own Liquidity View
+          with no measurement on file (ev-066). The candidate flows are not shown to fall in one band: not rated."
+        evidence:
+          - ev-066
+          - ev-067
+          - ev-068
+          - ev-095
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-050
+      - ev-063
+      - ev-064
+      - ev-087
+      - ev-088
+      - ev-096
+    sub_scores:
+      licence: 75
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          The contracting entity Bybit EU GmbH holds a MiCA authorisation for custody, exchange for funds and crypto,
+          and transfer, passported to DE.
+        not_higher:
+          It does not operate a trading platform and is not a bank, investment firm or EMI (the EMI licence of Bybit
+          Payments GmbH does not lift it).
+        evidence:
+          - ev-009
+          - ev-063
+          - ev-087
+      warnings:
+        reason:
+          "The Austrian company register shows Bybit EU GmbH (FN 636180i) wholly owned by Bybit (EU) Holdings GmbH (FN
+          605833g), wholly owned by BYBIT GLOBAL DIGITAL SOLUTIONS FZE; GLEIF reports the ultimate parent as non-public (ev-096).
+          The AML penalty under the Indian PMLA (ev-050) and the DNB fine (ev-047) against Bybit Fintech Limited cap the score
+          at 50 as group actions. The enforcement pages of the FZE's own supervisors (UAE) were not searched and the ultimate
+          parent is undisclosed, so the 25 fault (a fine or AML penalty on the contracting entity or its parent) could apply
+          if the FZE or the ultimate parent was sanctioned or is Bybit Fintech Limited: a lower fault depending on pages not
+          read (rule 9), not rated; 50 is the upper bound once the parents are searched."
+        evidence:
+          - ev-063
+          - ev-047
+          - ev-050
+          - ev-046
+          - ev-048
+          - ev-088
+          - ev-096
+      jurisdiction:
+        reason:
+          Contracting entity in Vienna; Austrian law without prejudice to mandatory law of the EEA residence state,
+          no forum clause, and external routes (Austrian banking conciliation board, Verbraucherschlichtung, Ombudsstelle,
+          FMA) are named.
+        not_higher: Binding effect of the named route is not recorded.
+        evidence:
+          - ev-087
+          - ev-064
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  privacy:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-061
+      - ev-075
+      - ev-078
+      - ev-088
+      - ev-089
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason: ID with selfie/liveness for everyone; proof of address only at Advanced and proof of funds only in EDD.
+        not_higher: KYC data are not used for marketing but retained 10 years, not a published legal-minimum period.
+        evidence:
+          - ev-075
+      data-use:
+        reason:
+          The privacy policy names targeted advertising and performance tracking on consent or legitimate interest and
+          the iOS label declares tracking with usage data; with consent in the EEA this is 25 under the lead's ruling (Google
+          Play declares no sharing; the more data-using statement decides).
+        not_higher: The privacy policy names targeted advertising and performance tracking, and the iOS label declares tracking.
+        evidence:
+          - ev-089
+          - ev-078
+          - ev-061
+      data-jurisdiction:
+        reason:
+          Controller Bybit EU GmbH (AT); transfers to Bybit Technology Limited (Seychelles) and AWS Singapore under
+          SCCs with the storage location stated.
+        not_higher: Data are stored outside the EEA.
+        evidence:
+          - ev-088
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-064
+      - ev-065
+      - ev-067
+      - ev-073
+      - ev-075
+      - ev-077
+      - ev-085
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No WhatTheChain test and no stated review time for Standard verification at Bybit EU (only EDD within 72 h).
+        evidence:
+          - ev-075
+      interface:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-073
+          - ev-067
+      support-quality:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-064
+          - ev-077
+      transparency:
+        reason: Dated fee pages (5 and 25 Oct 2026) and dated General Terms (12 June 2026, read as PDF) are published.
+        not_higher: No status page, incident log or Bybit EU reserve report was found.
+        evidence:
+          - ev-065
+          - ev-085
+          - ev-064
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-063
+      - ev-066
+      - ev-079
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          'Bybit EU has no public order book (its Liquidity View is its own counterparty price ladder, "not a public
+          order book", ev-066); the BTC/EUR measurement on file is of the global bybit.com book and does not describe Bybit
+          EU, and no all-in pricing at EUR 100 and EUR 10,000 in a documented default flow is on file: null. Committee ruling
+          of 2026-11-03: the Liquidity View can be measured like an order book if Bybit EU states that its quotes are executable
+          at those prices; no such statement is on file, so not rated.'
+        evidence:
+          - ev-066
+          - ev-079
+          - ev-depth-2026-10-21
+      execution-model:
+        reason:
+          Bybit EU is disclosed as counterparty to every Spot order, priced from aggregated LP data; no published order
+          execution policy is on file, so 50 is not met (floor).
+        not_higher: No order execution policy is published.
+        evidence:
+          - ev-066
+          - ev-063
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-067
+      - ev-070
+      - ev-071
+      - ev-076
+      - ev-081
+    sub_scores:
+      sepa: null
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA deposits (free) and withdrawals exist, but the SEPA withdrawal fee is shown only in the app, so neither
+          the 50 (fee at most EUR 5) nor the 25 condition can be decided; no SEPA Instant named.
+        evidence:
+          - ev-070
+          - ev-071
+          - ev-081
+      cards:
+        reason: Card purchases cost 1.10 % (Visa, Mastercard), published with per-order and daily limits.
+        not_higher: Above 1.00 % and no card payouts recorded.
+        evidence:
+          - ev-076
+          - ev-070
+          - ev-067
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR; SEPA carries fiat access.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

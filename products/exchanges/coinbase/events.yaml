@@ -1,0 +1,122 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/coinbase
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-11-09'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-11-09'
+events:
+  - id: evt-2021-theft
+    kind: theft
+    start: '2021'
+    compensation: full
+    subject: users
+    summary:
+      Attackers combined phished credentials with a flaw in SMS account recovery to bypass 2FA on more than 6,000 customer
+      accounts and drain them (dated 1 Oct 2021 by DefiLlama, the notification date; the attack period is not in the sources
+      read); Coinbase reimbursed affected customers per DefiLlama; amount not reported.
+    evidence:
+      - ev-018
+      - ev-082
+  - id: evt-2023-enforcement
+    kind: enforcement
+    start: '2023-01-04'
+    amount: 50000000
+    currency: USD
+    amount_basis: press
+    action: settlement
+    authority:
+      name: NYDFS
+      country: US
+    subject: platform
+    summary:
+      Consent order over AML, sanctions screening and transaction-monitoring failures; USD 50 m civil penalty plus USD
+      50 m compliance investment, monitor extended by 12 months (law-firm summary; NYDFS page not readable).
+    evidence:
+      - ev-084
+  - id: evt-2023-enforcement-2
+    kind: enforcement
+    start: '2023-01-18'
+    amount: 3325000
+    currency: EUR
+    amount_basis: authority
+    action: fine
+    authority:
+      name: DNB
+      country: NL
+    subject: platform
+    summary:
+      DNB fine of EUR 3,325,000 for offering crypto services in the Netherlands without registration from 15 Nov 2020
+      to 22 Sep 2022.
+    evidence:
+      - ev-083
+  - id: evt-2024-enforcement
+    kind: enforcement
+    start: '2024-07-23'
+    amount: 3503546
+    currency: GBP
+    amount_basis: authority
+    action: fine
+    authority:
+      name: FCA
+      country: GB
+    subject: platform
+    summary:
+      FCA Final Notice with a GBP 3,503,546 penalty under the Electronic Money Regulations 2011 for breaching voluntary
+      requirements (onboarding high-risk customers), after a 30 % settlement discount.
+    evidence:
+      - ev-010
+      - ev-011
+  - id: evt-2024-data
+    kind: data
+    start: '2024-12-26'
+    subject: users
+    summary:
+      Bribed support contractors and employees outside the US collected data of at least 69,461 customers (names, addresses,
+      masked SSN and bank numbers, ID images, balances); no keys or passwords; Coinbase paid USD 311.2 m in 2025 for voluntary
+      reimbursements of customers tricked by impostors and costs.
+    evidence:
+      - ev-007
+      - ev-006
+      - ev-072
+  - id: evt-2025-theft
+    kind: theft
+    start: '2025-08-13'
+    amount: 300000
+    currency: USD
+    amount_usd: 300000
+    amount_basis: tracker
+    subject: platform
+    summary:
+      Corporate funds lost when MEV bots used ERC-20 approvals granted to a 0x Settler swapper contract (DefiLlama USD
+      300,000; rekt.news USD 550,000); no customer assets involved.
+    evidence:
+      - ev-018
+      - ev-082
+  - id: evt-2025-enforcement
+    kind: enforcement
+    start: '2025-11-06'
+    amount: 21464734
+    currency: EUR
+    amount_basis: authority
+    action: fine
+    authority:
+      name: Central Bank of Ireland
+      country: IE
+    subject: platform
+    summary:
+      Fine of EUR 21,464,734 for AML/CFT transaction-monitoring breaches between 23 Apr 2021 and 19 Mar 2025 (over 30
+      million transactions not monitored in time).
+    evidence:
+      - ev-009

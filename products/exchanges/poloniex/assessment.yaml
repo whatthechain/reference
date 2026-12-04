@@ -1,0 +1,435 @@
+product_id: exchanges/poloniex
+method_version: 1.5.0
+rated_for: CH
+criteria:
+  security:
+    score: 24
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-030
+      - ev-031
+      - ev-033
+      - ev-034
+      - ev-035
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 50
+      incidents: 0
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The Agreement says Polo does not own users' assets, but names no holding entity and has no segregation clause
+          after a recorded search.
+        evidence:
+          - ev-003
+          - ev-004
+          - ev-001
+      proof-of-reserves:
+        reason: Self-run monthly Merkle-tree/zk proof with user balances as liabilities, snapshot 1 Oct 2026, user self-verification.
+        not_higher: No attestor named.
+        evidence:
+          - ev-030
+          - ev-031
+      incidents:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, incidents): hot wallets were drained of about USD 126-130 million
+          on 10 Nov 2023 (ev-025, ev-026, ev-027), within 60 months. Poloniex's own announcements (archived copies) pledge
+          full reimbursement (ev-033), resume deposits and withdrawals in phases from 30 Nov 2023 after nearly 20 days (ev-034)
+          and fully from 30 Jan 2024 (ev-035); none states that reimbursement was completed or that customer balances were
+          restored, and the dated searches of 5 Nov 2026 found only reports of the pledge. Completed compensation is not documented,
+          so customers do not count as made whole."
+        evidence:
+          - ev-025
+          - ev-026
+          - ev-027
+          - ev-033
+          - ev-034
+          - ev-035
+      protection-mechanisms:
+        reason:
+          2FA is only 'strongly' advised, not required, and no allowlist, delay or insurance is described; the script-rendered
+          help pages were not read, so confidence is low.
+        evidence:
+          - ev-006
+          - ev-005
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 36
+    confidence: low
+    evidence:
+      - ev-004
+      - ev-007
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-017
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 25
+      waiting-times: 25
+      freeze-policy: 0
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'The public currencies endpoint shows 17 of the 20 assets withdrawable with networks (XMR disabled, HYPE and
+          RAIN not listed): at least 14, short of 18.'
+        evidence:
+          - ev-017
+          - ev-004
+      limits:
+        reason:
+          No withdrawal limit figures per level are published after a recorded search; help-centre search returned errors,
+          so low confidence.
+        evidence:
+          - ev-007
+          - ev-009
+      waiting-times:
+        reason: No withdrawal processing time is stated.
+        evidence:
+          - ev-009
+      freeze-policy:
+        reason:
+          Polo may suspend or terminate 'in our sole and absolute discretion, without liability', refuse withdrawals
+          from closed accounts and suspend services without notice, and names only internal complaints, AAA arbitration and
+          Panama courts - no external complaint route.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-011
+          - ev-012
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 86
+    confidence: low
+    evidence:
+      - ev-008
+      - ev-018
+      - ev-019
+      - ev-032
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: null
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: BTC/USDT taker 0.20 % at VIP 0, more than 0.10 % and at most 0.25
+          %. Other flow: Simplex card purchase, fee unpublished.'
+        evidence:
+          - ev-008
+          - ev-019
+          - ev-032
+      deposit-withdrawal-fees:
+        reason:
+          BTC withdrawal 0.00004334 BTC (ev-018); no own fiat rail is described (fiat only in via Simplex, ev-008),
+          but no search for a fiat withdrawal route is recorded and Simplex's payment and payout methods were not read, so
+          the 0 condition 'no fiat withdrawal is offered' is not established.
+        evidence:
+          - ev-008
+          - ev-018
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: route 1 median half-spread of BTC/USDT 0.085 bp (ev-depth-2026-10-30),
+          at most 0.10 %. The Simplex markup is unpublished.'
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-008
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-011
+      - ev-012
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-028
+    sub_scores:
+      licence: null
+      warnings: 25
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          Poloniex serves CH (not excluded, app in the CH storefront, ev-028) and no authorisation, registration or
+          SRO membership of Poloniex or Polo Digital Assets is in the searched registers including FINMA (ev-024); whether
+          a foreign platform serving Swiss residents cross-border needs a FINMA authorisation or SRO affiliation is not on
+          file, so the 0 fault is not shown; the FCA, CNMV and OSC warnings concern other jurisdictions; no provisional or
+          foreign registration exists for 25. TODO(legal), research backlog L1 (committee ruling of 2026-11-03); not rated
+          until counsel answers.
+        evidence:
+          - ev-024
+          - ev-021
+          - ev-022
+          - ev-028
+      warnings:
+        reason:
+          'The FCA warning of 6 Dec 2023 (about 35 months old, ev-021) says Poloniex / Polo Digital Assets is not authorised
+          and "may be targeting people in the UK", and the CNMV warning of 7 Oct 2024 (ev-023) names it too: warnings in covered
+          jurisdictions within 36 months; neither states that the platform serves local customers without authorisation, so
+          they are graded by age (lead), not 0; the OSC warning (Dec 2022, ev-022) is older; the 2021/2023 SEC and OFAC settlements
+          concern Poloniex LLC under the former owner and are not verified in this run.'
+        evidence:
+          - ev-021
+          - ev-023
+          - ev-022
+      jurisdiction:
+        reason:
+          An unnamed 'Polo' group entity (Seychelles per FCA), Panama law and courts, AAA arbitration with a class-action
+          waiver and no ombudsman.
+        evidence:
+          - ev-001
+          - ev-012
+          - ev-011
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 14
+    confidence: low
+    evidence:
+      - ev-007
+      - ev-015
+      - ev-016
+      - ev-029
+    sub_scores:
+      kyc-scope: null
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          Government photo ID and proof of residency 'may be required' at registration (ev-007), with selfie-to-ID matching
+          by third parties (ev-015); the policy's generic 'device identifiers' and 'location data' (ev-015) are not hardware
+          identifiers or precise location, so the 25 fault is not shown; whether proof of address is required of every customer
+          at entry (50) or only later (75) is not shown, so no anchor is met in full.
+        evidence:
+          - ev-015
+          - ev-007
+      data-use:
+        reason:
+          Third-party advertising partners may track users and receive combined data for targeted ads, with a marketing
+          opt-out.
+        evidence:
+          - ev-015
+          - ev-029
+      data-jurisdiction:
+        reason:
+          'The controller Polo Digital Assets, Ltd. is established outside the covered jurisdictions (Seychelles), and
+          the policy transfers data within a group "based in various locations globally" under unnamed "appropriate safeguards"
+          without naming any contractual measure or storage location (ev-016): no transfer safeguard is named.'
+        evidence:
+          - ev-015
+          - ev-016
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-007
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-030
+      - ev-032
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-007
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-013
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-014
+          - ev-011
+      transparency:
+        reason:
+          A dated User Agreement (1 Apr 2026) and a fee schedule are published; no status page (outages on Twitter),
+          and the reserve proof is below the 75 anchor.
+        evidence:
+          - ev-001
+          - ev-032
+          - ev-030
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-019
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 on BTC/USDT (no fiat pair; CH rated, CHF not offered): median slippage 0.21 bp (p90 0.75 bp) for
+          EUR 10,000 over 3 snapshots on 2 days, all filled - at most 5 bp.'
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-019
+      execution-model:
+        reason: Own order book without published matching rules or execution policy.
+        evidence:
+          - ev-019
+          - ev-001
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-008
+      - ev-019
+    sub_scores:
+      sepa: null
+      cards: null
+      local-rails: null
+    reasons:
+      sepa:
+        reason:
+          CH is in the SEPA area and Poloniex describes no own fiat rail (ev-008, ev-019), but fiat enters through Simplex,
+          whose payment methods were not read and no search for a SEPA route is recorded, so the absence of SEPA deposits
+          (a gateway SEPA deposit would be 25) is not established.
+        evidence:
+          - ev-008
+          - ev-019
+      cards:
+        reason:
+          Card purchases exist only via Simplex with no published fee; neither the >3 % fault nor a published fee is
+          shown.
+        evidence:
+          - ev-008
+      local-rails:
+        reason:
+          "No CHF pair (ev-019) and no own fiat rail (ev-008), but CHF purchases through Simplex (a third-party payment
+          service, 25) cannot be excluded: Simplex's currencies and methods were not read and no search is recorded, so 'CHF
+          is not supported' is not established."
+        evidence:
+          - ev-019
+          - ev-008
+    basis:
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,498 @@
+product_id: exchanges/bitstamp
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 51
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-010
+      - ev-011
+      - ev-017
+      - ev-018
+      - ev-029
+      - ev-037
+      - ev-043
+      - ev-050
+      - ev-055
+      - ev-057
+      - ev-063
+      - ev-064
+      - ev-065
+      - ev-084
+      - ev-085
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 100
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          'Bitstamp Europe S.A. (MiCA custody, confirmed in the live ESMA register on 5 Nov 2026, ev-084) takes no title
+          and legally segregates client assets, but omnibus wallets at times hold its own assets and clients are automatically
+          opted into Inflation and Governance Earn products with an opt-out: both are 25 faults.'
+        not_higher: Omnibus wallets at times hold Bitstamp's own assets, and clients are opted into Earn products by default.
+        evidence:
+          - ev-037
+          - ev-050
+          - ev-001
+          - ev-055
+          - ev-084
+      proof-of-reserves:
+        reason:
+          No proof of reserves or attestation found (recorded search of blog, legal page); only a 2022 aim to publish
+          one and a statement that assets are held for customers; DefiLlama tracks about USD 4.83 billion in Bitstamp wallets,
+          assets only (5 Nov 2026, ev-085).
+        not_higher:
+          "No proof that includes customer liabilities was found: only a 2022 aim to publish one, and DefiLlama's
+          asset-side tracking of Bitstamp wallets."
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-057
+          - ev-085
+      incidents:
+        reason:
+          'The only recorded loss is the Jan 2015 phishing loss, older than 60 months and not counted (DefiLlama, 19
+          Oct and live 5 Nov 2026, ev-018, ev-085), and the dated customer-data search (21 Oct 2026) found nothing since Oct
+          2021. The status endpoint covers the full 12 months to 19 Oct 2026 (24 incidents): the all-market trading halts
+          lasted about 0.6 h, and the long entries are single-asset suspensions (EGLD about 222 h). No platform-wide withdrawal
+          suspension lasted more than 24 hours.'
+        evidence:
+          - ev-018
+          - ev-017
+          - ev-085
+      protection-mechanisms:
+        reason: Terms require 2FA (TOTP authenticator) for any account activity, and optional whitelisting exists.
+        not_higher: No default allowlist or 24 h delay.
+        evidence:
+          - ev-043
+          - ev-064
+          - ev-065
+          - ev-063
+          - ev-029
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-20'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 38
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-015
+      - ev-039
+      - ev-041
+      - ev-042
+      - ev-046
+      - ev-049
+      - ev-061
+      - ev-069
+      - ev-075
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 25
+      waiting-times: 0
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          For Bitstamp Europe S.A. 15 run assets are listed with networks (USDT unsupported in the EEA), at least 14
+          but below 18.
+        not_higher:
+          Only 15 assets of the 20-asset list are listed for Bitstamp Europe (USDT not supported in the EEA), not
+          18.
+        evidence:
+          - ev-049
+          - ev-075
+          - ev-015
+          - ev-008
+      limits:
+        reason:
+          No crypto or SEPA withdrawal limit figures are published for personal accounts after the recorded search;
+          card limits are purchase limits.
+        not_higher: No withdrawal limit figures per verification level are published for personal accounts.
+        evidence:
+          - ev-039
+          - ev-069
+      waiting-times:
+        reason:
+          Terms cl. 10 hold assets bought by Instant Purchase up to 14 days before withdrawal, a stated hold above 7
+          days in normal operation; otherwise no processing time is stated.
+        not_higher: Assets bought by Instant Purchase are held up to 14 days, more than 7 days in normal operation.
+        evidence:
+          - ev-039
+          - ev-061
+          - ev-049
+      freeze-policy:
+        reason:
+          Two months' notice for ordinary termination and a CSSF route, but withdrawals may be rejected 'for another
+          valid reason' (reasons not listed), suspension is immediate without stated notice, and crypto is converted to fiat
+          after termination.
+        not_higher:
+          Withdrawals may be rejected 'for another valid reason' without listed reasons, and suspension is immediate
+          without notice.
+        evidence:
+          - ev-041
+          - ev-039
+          - ev-042
+          - ev-046
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  cost:
+    score: 56
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-040
+      - ev-053
+      - ev-056
+      - ev-067
+      - ev-068
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: null
+      spread: 0
+    reasons:
+      trading-fees:
+        reason:
+          The app's Buy button is Basic Trading with no trading fee (spread only, rated under spread); paying from EUR
+          balance adds no service fee.
+        evidence:
+          - ev-067
+          - ev-068
+          - ev-040
+      deposit-withdrawal-fees:
+        reason:
+          SEPA deposit free and withdrawal EUR 3, but the BTC withdrawal fee is only 'disclosed before confirmation'
+          with no amount published, so the round trip could fall in the 75 or 50 band.
+        evidence:
+          - ev-056
+          - ev-026
+      spread:
+        reason:
+          "The app's Buy is Basic Trading on a guaranteed quote (ev-067), not an order on the book, so the published
+          spread decides: 1.8 % fixed plus a 0-0.5 % volatility spread, range 1.8-2.3 %, midpoint 2.05 %, above 2.00 %."
+        not_higher: The published spread of the app's Basic Trading is 1.8 to 2.3 %, above 2.00 %.
+        evidence:
+          - ev-053
+          - ev-067
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  regulatory:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-007
+      - ev-019
+      - ev-020
+      - ev-036
+      - ev-045
+      - ev-046
+      - ev-080
+      - ev-081
+      - ev-082
+      - ev-083
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Contracting entity Bitstamp Europe S.A. itself holds a CSSF MiCA authorisation covering operation of a trading
+          platform and custody, passported to DE.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-036
+      warnings:
+        reason:
+          'Within 36 months other companies of the Robinhood group, which has owned Bitstamp Ltd since Jun 2025 (ev-007),
+          were sanctioned: the SEC settlement of 13 Jan 2025 with Robinhood Securities LLC and Robinhood Financial LLC (USD
+          45 million, including suspicious-activity reporting failings, ev-080), the FINRA action of 7 Mar 2025 against the
+          same firms (USD 29.75 million, including AML violations, ev-081) and the California Attorney General settlement
+          of 4 Sep 2024 with Robinhood Crypto, LLC over crypto withdrawals and custody statements (USD 3.9 million, ev-082).
+          No action against Bitstamp Europe S.A., Bitstamp Ltd (Texas and Vermont orders of Nov 2020, 71 months old) or Robinhood
+          Markets, Inc. within 60 months was found (ev-083, ev-003). Decision D3 (2026-11-05): the group is taken as it is
+          on the assessment date.'
+        not_higher: No action against other companies of the group within 36 months.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-003
+          - ev-007
+          - ev-080
+          - ev-081
+          - ev-082
+          - ev-083
+      jurisdiction:
+        reason: Luxembourg entity, Luxembourg law subject to mandatory home law, CSSF out-of-court procedure named.
+        not_higher: Luxembourg courts are exclusive, so home courts are not preserved.
+        evidence:
+          - ev-045
+          - ev-046
+    basis:
+      licence:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-20'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  privacy:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-022
+      - ev-035
+      - ev-058
+      - ev-059
+      - ev-073
+      - ev-074
+    sub_scores:
+      kyc-scope: 50
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          ID, face video and proof of residence are required at entry from every customer; the follow-up KYC form is
+          described as helping speed processing rather than as mandatory.
+        not_higher: Proof of residence is required from every customer at entry, not only for higher limits.
+        evidence:
+          - ev-073
+          - ev-074
+          - ev-059
+      data-use:
+        reason:
+          Play declares sharing of personal info and device IDs for advertising; Exodus finds Branch and Salesforce
+          Marketing Cloud; marketing cookies and unsubscribe exist, data are never sold.
+        not_higher:
+          Google Play declares personal info and device IDs shared for advertising; Exodus finds Branch and Salesforce
+          Marketing Cloud.
+        evidence:
+          - ev-022
+          - ev-035
+          - ev-059
+      data-jurisdiction:
+        reason:
+          Controller Bitstamp Europe S.A. (LU), data stored primarily in the EU, third-country transfers on SCCs, BCRs
+          or codes of conduct; not limited to adequacy countries.
+        not_higher: Third-country transfers are not limited to adequacy countries (SCCs, BCRs or codes of conduct are used).
+        evidence:
+          - ev-058
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-017
+      - ev-021
+      - ev-026
+      - ev-036
+      - ev-044
+      - ev-046
+      - ev-052
+      - ev-057
+      - ev-071
+      - ev-073
+      - ev-074
+      - ev-076
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-073
+          - ev-074
+      interface:
+        reason: No interface test.
+        evidence:
+          - ev-071
+          - ev-026
+      support-quality:
+        reason:
+          Phone lines exist and complaints get a response within 15 business days with a CSSF route, but communication
+          is English only (app English only), which stays at 50 for DE; hours not published.
+        not_higher: Support is in English only, and support hours are not published.
+        evidence:
+          - ev-044
+          - ev-046
+          - ev-021
+          - ev-076
+      transparency:
+        reason: Dated fee schedule and Terms (15 Oct 2026) and a public status page with incidents back to Feb 2024.
+        not_higher: No reserve attestation or published audited statements.
+        evidence:
+          - ev-052
+          - ev-036
+          - ev-017
+          - ev-057
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  liquidity-execution:
+    score: 100
+    confidence: high
+    evidence:
+      - ev-001
+      - ev-040
+      - ev-047
+      - ev-048
+      - ev-057
+      - ev-084
+      - ev-086
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 100
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement on BTC/EUR (ev-depth-2026-10-21): median slippage of a EUR 10,000 market buy is 0.49
+          bp (p90 0.53 bp) over 3 snapshots on 2 days, none unfilled. That is at most 5 bp.'
+        evidence:
+          - ev-depth-2026-10-21
+      execution-model:
+        reason:
+          "Orders run on Bitstamp Europe S.A.'s own trading platform under published Trading Rules and Order Execution
+          Information naming it as sole venue (Trading Rules cl. 3.7.1: orders are matched in a central limit order book by
+          price-time priority, ev-086), with conflicts disclosed, under a MiCA authorisation to operate a trading platform
+          (b) and execute orders (e), confirmed in the live ESMA register on 5 Nov 2026 (ev-084); Basic RFQ is principal but
+          hedged on that venue and disclosed."
+        evidence:
+          - ev-047
+          - ev-040
+          - ev-048
+          - ev-001
+          - ev-057
+          - ev-084
+          - ev-086
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  fiat-access:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-056
+      - ev-062
+      - ev-069
+      - ev-070
+      - ev-072
+    sub_scores:
+      sepa: 50
+      cards: 25
+      local-rails: na
+    reasons:
+      sepa:
+        reason: SEPA (incl. Instant) deposits free and SEPA withdrawals at EUR 3.00, above the EUR 1 needed for 75.
+        not_higher: SEPA withdrawals cost EUR 3.00, more than EUR 1.
+        evidence:
+          - ev-056
+          - ev-072
+          - ev-062
+      cards:
+        reason: Instant Purchase by card costs 4 %, above 3 %.
+        not_higher: Card purchases cost 4 %, above 3 %.
+        evidence:
+          - ev-056
+          - ev-069
+          - ev-070
+      local-rails:
+        reason: Rated jurisdiction uses EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'

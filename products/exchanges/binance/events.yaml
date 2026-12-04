@@ -1,0 +1,178 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/binance
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-12-02'
+events:
+  - id: evt-2019-suspension
+    kind: suspension
+    start: '2019-05-07'
+    subject: platform
+    summary:
+      Deposits and withdrawals halted platform-wide for about one week after the hot-wallet theft; trading continued.
+      Exact resumption date not in the source read.
+    evidence:
+      - ev-150
+  - id: evt-2019-theft
+    kind: theft
+    start: '2019-05-07'
+    amount_usd: 40000000
+    amount_basis: tracker
+    compensation: full
+    subject: platform
+    summary:
+      Hot-wallet theft of 7,000 BTC (about USD 40 m) after API keys and 2FA codes were obtained by phishing and malware;
+      Binance said SAFU would cover the loss and user wallets were not directly affected (completion of the cover not separately
+      documented).
+    evidence:
+      - ev-018
+      - ev-150
+  - id: evt-2021-restriction
+    kind: restriction
+    start: '2021-06-25'
+    subject: group
+    summary:
+      FCA First Supervisory Notice required Binance Markets Limited to carry out no regulated activity without consent
+      and to display a notice on binance.com; its permissions were cancelled on 30 May 2023.
+    evidence:
+      - ev-023
+      - ev-022
+      - ev-090
+  - id: evt-2022-enforcement
+    kind: enforcement
+    start: '2022-07-18'
+    amount: 3300000
+    currency: EUR
+    amount_basis: press
+    action: fine
+    authority:
+      name: DNB
+      country: NL
+    subject: platform
+    summary:
+      DNB fined Binance EUR 3.3 m for offering crypto services in the Netherlands without the required registration (21
+      May 2020 to at least 1 Dec 2021); DNB had warned on 18 Aug 2021.
+    evidence:
+      - ev-151
+      - ev-093
+      - ev-092
+  - id: evt-2022-theft
+    kind: theft
+    start: '2022-10-06'
+    amount: 570000000
+    currency: USD
+    amount_usd: 570000000
+    amount_basis: tracker
+    subject: protocol
+    summary:
+      Exploit of the BNB Chain cross-chain bridge (forged proofs, 2 million BNB minted); a chain-level incident, not
+      a theft from the exchange's custody wallets.
+    evidence:
+      - ev-019
+  - id: evt-2023-enforcement
+    kind: enforcement
+    start: '2023-11-21'
+    amount: 3400000000
+    currency: USD
+    amount_usd: 3400000000
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: FinCEN
+      country: US
+    subject: platform
+    summary:
+      FinCEN civil money penalty of USD 3.4 bn with a five-year monitorship and undertakings including a complete exit
+      from the United States (credited in part against the DOJ resolution).
+    evidence:
+      - ev-027
+  - id: evt-2023-enforcement-2
+    kind: enforcement
+    start: '2023-11-21'
+    amount: 968618825
+    currency: USD
+    amount_usd: 968618825
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: OFAC
+      country: US
+    subject: platform
+    summary:
+      Settlement of USD 968,618,825 for 1,667,153 apparent violations of several sanctions programmes (2017 to 2022)
+      with a five-year compliance monitor.
+    evidence:
+      - ev-028
+      - ev-027
+  - id: evt-2024-enforcement-2
+    kind: enforcement
+    start: '2024-05-07'
+    amount: 6002000
+    currency: CAD
+    amount_basis: authority
+    action: fine
+    authority:
+      name: FINTRAC
+      country: CA
+    subject: platform
+    summary:
+      Administrative monetary penalty of CAD 6,002,000 for failing to register as a foreign money services business and
+      to report large virtual currency transactions.
+    evidence:
+      - ev-029
+  - id: evt-2025-theft
+    kind: theft
+    start: '2025-10-10'
+    amount: 283000000
+    currency: USD
+    amount_usd: 283000000
+    amount_basis: press
+    compensation: full
+    subject: users
+    summary:
+      USDe, BNSOL and WBETH traded below their pegs on Binance between 21:36 and 22:16 UTC; Binance paid about USD 283
+      m to affected futures, margin and loan users and to users with verified losses; further cases were under review.
+    evidence:
+      - ev-141
+  - id: evt-2026-suspension
+    kind: suspension
+    start: '2026-10-29'
+    end: '2026-11-01'
+    subject: platform
+    summary:
+      Deposits and withdrawals suspended platform-wide after the 29 Oct 2026 theft; phased resumption by network and
+      asset from 1 Nov 2026 (BTC withdrawals partly suspended that morning); full restoration date not established.
+    evidence:
+      - ev-147
+      - ev-148
+  - id: evt-2026-theft
+    kind: theft
+    start: '2026-10-29'
+    amount: 6360000000
+    currency: USD
+    amount_usd: 6360000000
+    amount_basis: tracker
+    compensation: pledged
+    subject: platform
+    summary:
+      About USD 6.36 bn withdrawn without authorisation across ten chains via a compromised DevOps laptop and service
+      container (no leaked private key per Binance); about USD 2.7 bn frozen by issuers; Binance says users bear no loss and
+      reported 98 % of the assets replenished on 4 Nov 2026.
+    evidence:
+      - ev-146
+      - ev-147
+      - ev-148
+      - ev-149

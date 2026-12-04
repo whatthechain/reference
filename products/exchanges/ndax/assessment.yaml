@@ -1,0 +1,485 @@
+product_id: exchanges/ndax
+method_version: 1.5.0
+rated_for: CA
+criteria:
+  security:
+    score: 45
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-045
+      - ev-064
+      - ev-065
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 50
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          At least 80 % of client crypto sits with trust-company custodians (Coinbase Custody, BitGo, accepted under
+          CIRO relief) in segregated omnibus accounts in trust for clients, the rest with Ndax (a CIRO investment dealer)
+          separately; no use except opt-in staking.
+        not_higher: Insolvency treatment is stated as 'undetermined' and no current cold-storage figure is confirmed externally.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-012
+          - ev-014
+          - ev-015
+          - ev-016
+          - ev-045
+      proof-of-reserves:
+        reason: Ndax states 'We don't publish public PoR attestations'.
+        evidence:
+          - ev-017
+      incidents:
+        reason:
+          Ndax's KYC vendor Sumsub detected in January 2026 that a threat actor had accessed records through a third-party
+          support ticketing platform in July 2024 (ev-018, ev-019); Sumsub's own statement of 4 Feb 2026 (ev-064), whose dates
+          match Ndax's notice, states that mainly names and, in a smaller set of records, e-mail addresses or phone numbers
+          were exposed and that identity document images and bank or payment details were not accessed; Ndax states that credentials,
+          ID images, government ID and payment details were not accessed. A customer-data incident within 36 months that exposed
+          contact data only; identity documents or account data are not shown to be exposed, so the 25 fault is not met. No
+          asset loss in DefiLlama (ev-065), SlowMist or web searches. No public status page (ev-020).
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-020
+          - ev-064
+          - ev-065
+      protection-mechanisms:
+        reason:
+          Withdrawals require the authenticator-app 2FA code plus e-mail confirmation by default; whitelisting (with
+          24-hour cooling) is optional and the post-reset manual review is not a stated 24-hour delay, so 75 is not met; no
+          passkey.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-013
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-032
+      - ev-033
+      - ev-041
+      - ev-042
+      - ev-056
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 75
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          '14 of the 20 assets are listed with withdrawal enabled (TRX, ZEC, XMR, USDS, RAIN, USDE not listed), networks
+          on the Fees page: at least 14, short of 18.'
+        evidence:
+          - ev-041
+          - ev-042
+          - ev-056
+      limits:
+        reason:
+          Fiat withdrawal limits are published (e-Transfer CAD 10,000 per 24 h, EFT unlimited) but no crypto withdrawal
+          limits.
+        evidence:
+          - ev-032
+          - ev-033
+          - ev-024
+      waiting-times:
+        reason: The User Agreement commits to process crypto withdrawals 'within 24 hours after receipt'
+        not_higher: No WhatTheChain test.
+        evidence:
+          - ev-025
+          - ev-023
+      freeze-policy:
+        reason:
+          Freezing and termination 'in our sole and unfettered discretion', access termination 'without prior notice
+          and for any reason', no notice period; OBSI and CIRO are named, so not 0.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-026
+          - ev-029
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-030
+      - ev-032
+      - ev-034
+      - ev-039
+      - ev-040
+      - ev-056
+      - ev-057
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: 50
+      spread: 75
+    reasons:
+      trading-fees:
+        reason: Both the Trade > Buy market order and Simple Trade carry the flat 0.20 % fee, in the >0.10-0.25 % band.
+        evidence:
+          - ev-030
+          - ev-039
+          - ev-040
+          - ev-057
+      deposit-withdrawal-fees:
+        reason:
+          'Interac e-Transfer deposit free, withdrawal CAD 1.50 (about EUR 1.00), BTC withdrawal at the standard speed
+          0.00007 BTC (about EUR 5.1): about EUR 6.1, in the EUR 5-15 band.'
+        evidence:
+          - ev-032
+          - ev-056
+          - ev-057
+      spread:
+        reason:
+          The default buy is a market order on the own BTC/CAD book; route 1 median half-spread 15.913 bp (0.16 %) over
+          3 snapshots on 2 days, in the >0.10-0.30 % band.
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-039
+          - ev-034
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 86
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-004
+      - ev-029
+      - ev-036
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      licence: 100
+      warnings: null
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Ndax Canada Inc., the contracting entity, is a registered investment dealer in all provinces and a CIRO dealer
+          and marketplace member approved to run an ATS (OSC decision of 18 Aug 2026) - a prudentially supervised investment
+          firm.
+        evidence:
+          - ev-001
+          - ev-045
+          - ev-036
+      warnings:
+        reason:
+          "FINTRAC's public notices of administrative monetary penalties (5 years, ev-059), the Alberta Securities
+          Commission notices, decisions, orders and enforcement pages (first page as served, ev-060) and I-SCAN (ev-062, the
+          BCSC NDAXinvestments entry names an impostor, ev-047) show no action against Ndax Canada Inc.; the only court matter
+          found is a dismissed civil claim (ev-063). The CIRO site search returned HTTP 403 or an empty query (ev-061), so
+          the enforcement pages of CIRO, which supervises Ndax as dealer and marketplace member, were not read: the clean
+          record of 75 is not established, not rated."
+        evidence:
+          - ev-047
+          - ev-046
+          - ev-045
+          - ev-059
+          - ev-060
+          - ev-061
+          - ev-062
+          - ev-063
+      jurisdiction:
+        reason:
+          Ndax Canada Inc. is established in CA (covered) and OBSI is named, but disputes go 'finally and conclusively'
+          to arbitration in Calgary.
+        evidence:
+          - ev-004
+          - ev-002
+          - ev-003
+          - ev-029
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-009
+      - ev-037
+      - ev-048
+      - ev-049
+      - ev-051
+      - ev-052
+      - ev-053
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, KYC scope): the employment information and the appropriateness
+          assessment (financial assets, income, risk tolerance) are required of every client by CSA/CIRO know-your-client
+          and suitability rules and do not count; beyond them ID and a selfie (liveness) are required at entry, no proof of
+          address or source of funds of every customer is on file.'
+        evidence:
+          - ev-048
+          - ev-049
+          - ev-037
+      data-use:
+        reason:
+          The App Store label declares usage data used to track across other companies' apps and websites, with a cookie
+          accept/refuse banner.
+        evidence:
+          - ev-007
+          - ev-053
+          - ev-051
+          - ev-009
+      data-jurisdiction:
+        reason:
+          Controller Ndax Canada Inc. in CA (covered), storage in Calgary, but affiliate providers in the US and Germany
+          without named safeguards.
+        evidence:
+          - ev-052
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-002
+      - ev-020
+      - ev-029
+      - ev-030
+      - ev-032
+      - ev-048
+      - ev-050
+      - ev-054
+    sub_scores:
+      onboarding: 25
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: documented steps (registration data, employment, photo ID and selfie, ev-048) with
+          a stated verification time of "instant" when complete and "up to 3 business days" on manual review (ev-050); taking
+          the stated maximum, three business days are at least 72 elapsed hours and more over a weekend, so the at-most-72-hours
+          condition of 50 is not met. Confidence estimate.'
+        evidence:
+          - ev-050
+          - ev-048
+          - ev-032
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-030
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-054
+          - ev-029
+      transparency:
+        reason:
+          A fee schedule and a dated User Agreement (15 Sep 2026) are published; the status page is inactive and no
+          incident log covers 12 months.
+        evidence:
+          - ev-030
+          - ev-002
+          - ev-020
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: 70
+    confidence: high
+    evidence:
+      - ev-034
+      - ev-036
+      - ev-038
+      - ev-045
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 50
+      execution-model: 100
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 on BTC/CAD (main pair for CA): median slippage 21.45 bp (p90 21.46 bp) for EUR 10,000 over 3 snapshots
+          on 2 days, all filled - above 15 and at most 50 bp.'
+        evidence:
+          - ev-depth-2026-10-30
+      execution-model:
+        reason:
+          Own central limit order book with time-and-price priority and client priority, Ndax's liquidity-provider role
+          and conflicts disclosed, operated as an approved ATS under CIRO membership and CSA relief in CA.
+        evidence:
+          - ev-036
+          - ev-038
+          - ev-034
+          - ev-045
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-032
+      - ev-033
+      - ev-057
+      - ev-058
+    sub_scores:
+      sepa: na
+      cards: 0
+      local-rails: 75
+    reasons:
+      sepa:
+        reason: CA is outside the SEPA area.
+        evidence:
+          - ev-001
+      cards:
+        reason:
+          The Fees page and the Funding & Deposits help section list only Interac, wire and crypto; no card funding
+          is offered.
+        evidence:
+          - ev-057
+          - ev-058
+      local-rails:
+        reason:
+          Interac e-Transfer deposits free (0-30 min) and withdrawals CAD 1.50 (about EUR 1.00, 30-60 min), with CAD
+          pairs; the withdrawal fee rules out 100.
+        evidence:
+          - ev-032
+          - ev-033
+          - ev-057
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

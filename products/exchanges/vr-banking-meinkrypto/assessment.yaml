@@ -1,0 +1,420 @@
+product_id: exchanges/vr-banking-meinkrypto
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 41
+    confidence: low
+    evidence:
+      - ev-004
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-019
+      - ev-021
+      - ev-032
+      - ev-036
+    sub_scores:
+      custody-model: null
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: na
+    reasons:
+      custody-model:
+        reason:
+          The banks' crypto special conditions are not public, so the 50 conditions (ownership and segregation stated
+          in the terms) cannot be confirmed; the custodian's whitepaper and BaFin entry alone do not decide it.
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-008
+          - ev-010
+          - ev-011
+          - ev-032
+      proof-of-reserves:
+        reason:
+          A recorded search of five banks' pages, the custodian whitepaper and DefiLlama found no proof of reserves
+          or reserve disclosure.
+        evidence:
+          - ev-008
+      incidents:
+        reason:
+          'Both searches are recorded: DefiLlama (no entry for DZ BANK, Boerse Stuttgart Digital or the banks) and the
+          dated customer-data search of news and the DZ BANK press page (2026-10-21), nothing since Oct 2021; the custodian
+          also states no successful hack since 2019.'
+        not_higher: No outage history or status page.
+        evidence:
+          - ev-021
+          - ev-009
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-004
+          - ev-008
+          - ev-019
+          - ev-036
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-21'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+  control:
+    score: 21
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-012
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-030
+      - ev-032
+    sub_scores:
+      on-chain-withdrawal: 0
+      limits: na
+      waiting-times: na
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          A recorded search of five banks' pages, FAQs, price lists, AGB and DZ BANK documents found no external transfer;
+          the banks are notified for execution only and holdings move by book entry.
+        evidence:
+          - ev-002
+          - ev-012
+          - ev-032
+          - ev-030
+      limits:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-012
+          - ev-002
+      waiting-times:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-002
+      freeze-policy:
+        reason:
+          The general terms tie termination without notice to good cause and name the BVR ombudsman, but the two-month
+          notice period applies only to payment and securities accounts (otherwise 'reasonable notice'), and no crypto suspension
+          clause with notice and reasons was found.
+        evidence:
+          - ev-025
+          - ev-026
+          - ev-027
+    basis:
+      on-chain-withdrawal:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 48
+    confidence: low
+    evidence:
+      - ev-002
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-031
+      - ev-034
+      - ev-035
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: 100
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The commission is set per bank; the highest published bank fee in the evidence is 1.5 % per purchase at Volksbank
+          Raiffeisenbank Würzburg (ev-016), in the 1.00-2.00 % band. Hannoversche Volksbank, VR-Bank Rottal-Inn and VR TeilhaberBank
+          charge 0.78 % (50 band).
+        evidence:
+          - ev-016
+          - ev-017
+      deposit-withdrawal-fees:
+        reason:
+          No crypto transfers (BTC leg zero); orders settle against the bank's giro account; online SEPA transfers and
+          credits at the example bank cost EUR 0 to 0.15 each depending on the account model; round trip at most EUR 0.30.
+        evidence:
+          - ev-002
+          - ev-016
+          - ev-034
+      spread:
+        reason: A spread applies (EUWAX RFQ on reference VWAPs) but no figure is published.
+        evidence:
+          - ev-018
+          - ev-031
+          - ev-035
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 57
+    confidence: low
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-020
+      - ev-025
+      - ev-027
+      - ev-029
+    sub_scores:
+      licence: 50
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Each contracting cooperative bank holds a MiCA Art. 60 notification for execution of orders only, while custody
+          sits with DZ BANK and Boerse Stuttgart Digital Custody (both authorised), which meets 50 in full; whether the unpublished
+          special conditions name those entities for custody (75, and 100 as the bank is a CRR institution) cannot be read,
+          so regulatory confidence is low.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-011
+          - ev-010
+          - ev-029
+      warnings:
+        reason:
+          The warning lists and ESMA NCASP file show no entry, but no search of BaFin's enforcement publications for
+          the banks, DZ BANK or the custodian is recorded, which 75 requires.
+        evidence:
+          - ev-012
+      jurisdiction:
+        reason: German cooperative banks under German law, with no arbitration clause and the BVR ombudsman and BaFin named.
+        not_higher: The evidence does not state that the ombudsman's decisions bind the bank.
+        evidence:
+          - ev-025
+          - ev-027
+          - ev-020
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  privacy:
+    score: 48
+    confidence: low
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-023
+      - ev-024
+      - ev-033
+      - ev-037
+      - ev-038
+      - ev-039
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Only existing bank customers with an ID on file (identity check under 24 months) and German residence; nothing
+          beyond ID is collected for the crypto service.
+        not_higher: No published minimal retention or no-marketing statement.
+        evidence:
+          - ev-004
+          - ev-005
+      data-use:
+        reason:
+          The VR Banking App privacy notice (read 5 Nov 2026) uses, with consent, Adobe Customer Journey Analytics,
+          Meta Ads for interest-based advertising with device and provider advertising IDs, Google Ads and The Trade Desk
+          for conversion tracking and remarketing (ev-037, ev-023); the App Store label declares usage data used for tracking
+          and advertising data linked to the user (ev-038); the Exodus report finds AppsFlyer among four trackers (ev-033).
+          Targeted advertising through ad networks with a consent choice the app offers is 25. The Google Play declaration
+          of no collection or sharing (ev-039, ev-024) conflicts; the more data-using statement decides.
+        evidence:
+          - ev-023
+          - ev-033
+          - ev-024
+          - ev-037
+          - ev-038
+          - ev-039
+      data-jurisdiction:
+        reason: Controller is the customer's German bank; no storage region or transfer statement was read.
+        evidence:
+          - ev-023
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-016
+      - ev-017
+      - ev-022
+      - ev-025
+      - ev-027
+      - ev-028
+      - ev-030
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 25
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-022
+          - ev-004
+      interface:
+        reason: No test.
+        evidence:
+          - ev-022
+          - ev-030
+      support-quality:
+        reason:
+          Bank phone line and video service (Würzburg example) and the BVR ombudsman named, but no complaint response
+          deadline is published.
+        evidence:
+          - ev-028
+          - ev-027
+      transparency:
+        reason:
+          Price lists and the execution policy are published, but the crypto special conditions are not, so the customer
+          terms are only partly published.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-030
+          - ev-025
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-016
+      - ev-017
+      - ev-030
+      - ev-031
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason: No order book; bank commission fixed per size but the spread is unpublished and no quote exists before login.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-031
+      execution-model:
+        reason:
+          Commission-agent chain to a single venue (EUWAX) by RFQ under a published execution policy with no PFOF; not
+          several venues or a CLOB (75).
+        evidence:
+          - ev-030
+          - ev-031
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: null
+    confidence: null
+    applicable: false
+    evidence:
+      - ev-005
+    sub_scores:
+      sepa: na
+      cards: na
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          Purchases debit the customer's existing giro account at the cooperative bank; there is no platform account
+          to fund.
+        evidence:
+          - ev-005
+      cards:
+        reason: 'Same: purchases debit the current account directly.'
+        evidence:
+          - ev-005
+      local-rails:
+        reason: DE uses EUR.
+    basis:
+      cards:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-19'

@@ -1,0 +1,448 @@
+product_id: exchanges/gemini
+method_version: 1.5.0
+rated_for: US
+criteria:
+  security:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-010
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-024
+      - ev-031
+      - ev-040
+      - ev-044
+      - ev-062
+      - ev-063
+      - ev-065
+      - ev-066
+      - ev-070
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 25
+      protection-mechanisms: 75
+    reasons:
+      custody-model:
+        reason:
+          Client assets are custodied in omnibus wallets segregated from Gemini's own, 1:1, staking opt-in and rehypothecation
+          limited to collateral given for margin, by Gemini Trust Company, a NYDFS-chartered trust company and qualified custodian.
+        not_higher: Cold storage is 'the overwhelming majority', not a number.
+        evidence:
+          - ev-005
+          - ev-008
+          - ev-010
+          - ev-007
+          - ev-004
+          - ev-024
+      proof-of-reserves:
+        reason:
+          No proof including liabilities after a recorded search; a full-reserve claim and audited financial statements
+          are published.
+        evidence:
+          - ev-008
+      incidents:
+        reason:
+          "Dated searches of 5 Nov 2026 (SlowMist, all 2,285 events; rekt.news; DefiLlama hacks, ev-070) list only the
+          IRA Financial account compromise of 12 Feb 2022, which is not shown as a breach of Gemini's systems. In Jun 2024,
+          28 months back, a service provider of Gemini's ACH banking partner exposed names with bank account and routing
+          numbers of about 15,000 customers (ev-065, ev-066): a customer-data incident exposing account data. The Dec 2022
+          vendor leak of e-mail addresses and partial phone numbers (ev-062, ev-063) and the Earn/Genesis freeze (returned
+          100 % in kind, ev-031) lie 37 to 60 months back."
+        evidence:
+          - ev-065
+          - ev-066
+          - ev-062
+          - ev-063
+          - ev-015
+          - ev-031
+          - ev-070
+      protection-mechanisms:
+        reason:
+          2FA by passkey, security key or authenticator is required by default for withdrawals (SMS not a 2FA form per
+          the agreement), and a 72-hour withdrawal hold follows a password reset or new Authy device.
+        not_higher: The hot-wallet crime insurance names no insurer or amount for exchange accounts.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-040
+          - ev-044
+          - ev-006
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-20'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 35
+    confidence: medium
+    evidence:
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-040
+      - ev-042
+      - ev-045
+      - ev-046
+      - ev-067
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          For Gemini Trust Company customers 9 of the 20 assets are withdrawable (BNB, HYPE, TRX and USDT only for Gemini
+          Moonbase accounts), fewer than 10; Moonbase states reach 13 (50).
+        evidence:
+          - ev-016
+          - ev-045
+          - ev-046
+      limits:
+        reason:
+          'The transfer-limits help article is now read (5 Nov 2026, no update date shown, ev-067): ACH withdrawals
+          are limited to USD 100,000 a day, debit-card purchases and PayPal to USD 1,000 a day, wire deposits have no limit
+          and ACH deposit limits reset every 24 business hours without a figure; no crypto withdrawal limit and no limits
+          per verification level are stated. Fiat withdrawal limits are published and crypto limits are not, which is 50;
+          75 needs both. The agreement lets Gemini raise or lower ACH and debit-card limits at its discretion (ev-017).'
+        evidence:
+          - ev-017
+          - ev-042
+          - ev-067
+      waiting-times:
+        reason:
+          Withdrawals typically at network speed with no maximum, and holds of 4-5 business days after ACH deposits,
+          24 h after card purchases and 72 h after a password reset (holds between 24 h and 7 days, 50).
+        evidence:
+          - ev-017
+          - ev-040
+      freeze-policy:
+        reason:
+          Gemini may suspend and freeze all related accounts on suspicion formed 'in its sole discretion' until it decides,
+          and may dispose of funds after a source-of-funds review.
+        evidence:
+          - ev-018
+          - ev-019
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-061
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The default Gemini mode publishes no fee figures (shown only on the review screen); the ActiveTrader 1.20
+          % taker fee is not the default flow.
+        evidence:
+          - ev-021
+          - ev-020
+          - ev-061
+      deposit-withdrawal-fees:
+        reason: ACH in and out are free, but the BTC withdrawal fee is a dynamic network fee without an amount recorded.
+        evidence:
+          - ev-022
+          - ev-023
+      spread:
+        reason: Gemini mode spread not published; no measurement or test.
+        evidence:
+          - ev-021
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 68
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-009
+      - ev-024
+      - ev-025
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-068
+    sub_scores:
+      licence: 100
+      warnings: 25
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Gemini Trust Company, LLC, the contracting entity in the user agreement, holds a NYDFS limited purpose trust
+          charter plus FinCEN registration and state MTLs (75), and is itself a trust company.
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-009
+          - ev-004
+      warnings:
+        reason:
+          'The lower fault is now checked: the NYDFS press release of 28 Feb 2024 (ev-068) records a settlement under
+          which Gemini Trust Company, LLC, the contracting entity, pays a USD 37 million penalty to DFS (and USD 40 million
+          to the Genesis estate for Earn customers) for failures in due diligence on Genesis, inadequate Earn reserves, unsafe
+          and unsound practices and compliance deficiencies. A penalty of more than EUR 10 million within 60 months is the
+          25 fault. The USD 5 million CFTC penalty of Jan 2025 (ev-029, later the subject of a joint motion for relief, ev-030)
+          and the SEC action dismissed in Jan 2026 (ev-031) do not lower it further; no conviction, bar or current warning
+          in a covered jurisdiction is on file, so 0 is not shown.'
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-031
+          - ev-068
+      jurisdiction:
+        reason:
+          New York entity and law, but disputes go to binding individual arbitration with a class waiver, courts only
+          where arbitration does not apply.
+        evidence:
+          - ev-032
+    basis:
+      licence:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  privacy:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-019
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-054
+      - ev-055
+      - ev-057
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Photo ID and biometric selfie (with SSN) at entry, no proof of address listed, source of funds only on review;
+          no retention limit or marketing exclusion is published.
+        evidence:
+          - ev-054
+          - ev-055
+          - ev-057
+          - ev-019
+      data-use:
+        reason:
+          Play declares sharing of name, e-mail and app interactions with other companies for advertising or marketing,
+          and the policy shares data with advertising providers; an opt-out is not recorded.
+        evidence:
+          - ev-035
+          - ev-036
+      data-jurisdiction:
+        reason:
+          Controller Gemini Trust Company in New York (covered); data are stored worldwide with safeguards named only
+          for EEA transfers.
+        evidence:
+          - ev-033
+          - ev-034
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-008
+      - ev-012
+      - ev-014
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-055
+      - ev-056
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 25
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No review time stated and no test.
+        evidence:
+          - ev-055
+          - ev-056
+      interface:
+        reason: No interface test result.
+        evidence:
+          - ev-021
+          - ev-023
+      support-quality:
+        reason: Support only by e-mail and request form, no phone, no published response target.
+        evidence:
+          - ev-012
+          - ev-056
+      transparency:
+        reason:
+          Dated fee schedules and the user agreement are published. The status feed read covers only May to Oct 2026,
+          so 12 months of history for 75 was not read. Under rule 9 the floor is the score, with confidence low.
+        evidence:
+          - ev-020
+          - ev-022
+          - ev-014
+          - ev-008
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: 65
+    confidence: medium
+    evidence:
+      - ev-021
+      - ev-039
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 75
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          Route 1 measurement on Gemini's ActiveTrader book, BTC/EUR as the measurement lists it. The US offer is rated,
+          but the venue's listed pair is used, not BTC/USD. Of 3 snapshots on 2 days, 1 was not filled by the visible book
+          (less than half). The median slippage over the 2 filled snapshots is 7.92 bp, over 5 and at most 15 bp.
+      execution-model:
+        reason:
+          Own maker-taker order book for ActiveTrader without published matching rules or a US execution policy; how
+          Gemini mode orders are filled is not described.
+        evidence:
+          - ev-039
+          - ev-021
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-022
+    sub_scores:
+      sepa: na
+      cards: 25
+      local-rails: 50
+    reasons:
+      sepa:
+        reason: US offer outside the SEPA area.
+        evidence:
+          - ev-001
+      cards:
+        reason: Debit card purchases cost 3.49 %, above 3.00 %, and no card payouts.
+        evidence:
+          - ev-022
+      local-rails:
+        reason: USD ACH deposits and withdrawals free, not instant.
+        evidence:
+          - ev-022
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'

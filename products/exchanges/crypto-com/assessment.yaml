@@ -1,0 +1,456 @@
+product_id: exchanges/crypto-com
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-005
+      - ev-006
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-043
+      - ev-044
+      - ev-045
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 50
+      protection-mechanisms: 75
+    reasons:
+      custody-model:
+        reason:
+          Assets are held for the client in a ring-fenced pooled custody account segregated from proprietary accounts
+          and shielded from creditors, staking only client-activated, by Foris DAX MT, a MiCA CASP authorised for custody.
+        not_higher: The 'all deposits in cold storage' claim (ev-018) is platform-controlled, not independently confirmed.
+        evidence:
+          - ev-002
+          - ev-003
+          - ev-005
+          - ev-027
+      proof-of-reserves:
+        reason: The only proof including liabilities (Mazars, Merkle tree) has a snapshot of 7 Dec 2022, older than 12 months.
+        evidence:
+          - ev-023
+          - ev-024
+      incidents:
+        reason:
+          Both searches are recorded (DefiLlama 2026-10-19; customer-data search 2026-10-21). The 18 Jan 2022 theft
+          (USD 33.7 m, about 400 accounts) is 57 months back, and the CEO said all affected accounts were repaid (ev-043).
+          A 2023 employee-phishing breach before Mar 2023 exposed limited personal data of a very small number of individuals.
+          Both fall in the 37-60 month band of 50, and nothing within 36 months is recorded. The compensation and the breach
+          rest on press reports, not on a primary source.
+        evidence:
+          - ev-026
+          - ev-043
+          - ev-044
+          - ev-045
+          - ev-025
+      protection-mechanisms:
+        reason: Withdrawals require passkey or TOTP 2FA plus SMS and go only to whitelisted addresses.
+        not_higher:
+          Passkeys incl. security keys are offered, but no insurance or compensation fund with insurer or size is
+          published (terms exclude cover).
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-020
+          - ev-021
+          - ev-006
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  control:
+    score: 59
+    confidence: low
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-011
+      - ev-012
+      - ev-015
+      - ev-017
+      - ev-018
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          In the EEA tables 14 of the 20 assets are withdrawable on at least one network (USDT, TRX, ZEC absent; XMR,
+          RAIN, USDE not listed), at least 14 but below 18.
+        evidence:
+          - ev-015
+          - ev-012
+      limits:
+        reason:
+          Fiat withdrawal limits are published (SEPA EUR 100,000 a day, combined USD 500,000 a day), but no crypto withdrawal
+          limits per verification level and no way to raise them are stated in the read pages (rule 9 floor at 50).
+        evidence:
+          - ev-017
+          - ev-011
+      waiting-times:
+        reason: A typical time (crypto withdrawals normally within 2-3 hours) is stated without a maximum.
+        evidence:
+          - ev-018
+          - ev-011
+      freeze-policy:
+        reason:
+          Freezing, suspension and termination are tied to listed reasons, and the Malta Arbiter is named, but no notice
+          period for ordinary termination and no duty to give notice and reasons are stated.
+        evidence:
+          - ev-007
+          - ev-009
+          - ev-008
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-010
+      - ev-013
+      - ev-014
+      - ev-016
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 25
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The app's cash-to-crypto purchase from a bank-funded balance costs 0.80 % (above 0.25 %, at most 1.00 %);
+          an admin fee may be added and is shown only on the trade preview.
+        evidence:
+          - ev-010
+          - ev-016
+          - ev-013
+      deposit-withdrawal-fees:
+        reason:
+          SEPA in free and out EUR 1.00 plus a BTC withdrawal of 0.0004 BTC (above 0.002 BTC), about USD 33 at the run's
+          USD 82,314 BTC price, so the round trip is about EUR 28-32 (above 15, at most 40).
+        evidence:
+          - ev-010
+          - ev-016
+          - ev-014
+      spread:
+        reason: Principal dealing without a published spread; no quote measurement or test purchase.
+        evidence:
+          - ev-004
+          - ev-013
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  regulatory:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-008
+      - ev-009
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-032
+      - ev-033
+      - ev-046
+      - ev-047
+      - ev-048
+    sub_scores:
+      licence: 75
+      warnings: 25
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Foris DAX MT is a MiCA CASP for custody, exchange, execution, RTO and transfer, passported to DE, covering
+          every service provided.
+        not_higher: It is not shown to be prudentially supervised beyond that or authorised for a trading platform.
+        evidence:
+          - ev-002
+          - ev-027
+          - ev-028
+      warnings:
+        reason:
+          'I-SCAN warning 35245 relays a KNF (Poland) warning of 12 Nov 2024 on "Foris DAX MT operating through website
+          crypto.com" (ev-048): a warning in a covered jurisdiction naming the platform and the contracting entity within
+          36 months. The KNF warnings search shows no such entry on 5 Nov 2026, so it is not current and not the 0 case. DNB
+          fined Foris DAX MT on 2 Oct 2023 for crypto services in the Netherlands without registration; objection decided
+          28 Jun 2024, appeal lodged 1 Aug 2024, no ruling recorded (ev-046); the amount of EUR 2.85 million rests on a press
+          report (ev-047). That fine, within 60 months and below EUR 10 million, gives at most 50 and does not lower the score.
+          No conviction or bar is recorded; the FCA warning of Dec 2021 concerns an impostor (ev-033).'
+        not_higher: No warning naming the platform in a covered jurisdiction within 36 months (KNF, 12 Nov 2024).
+        evidence:
+          - ev-033
+          - ev-029
+          - ev-032
+          - ev-046
+          - ev-047
+          - ev-048
+      jurisdiction:
+        reason:
+          Foris DAX MT is established in Malta, but disputes go to UNCITRAL arbitration in Malta under Maltese law,
+          although the Arbiter for Financial Services is named.
+        evidence:
+          - ev-008
+          - ev-009
+    basis:
+      licence:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          ID and selfie at entry with proof of address on request would meet 75, but the Play declaration states collection
+          and sharing of precise location, the 25 fault.
+        evidence:
+          - ev-034
+          - ev-035
+          - ev-036
+          - ev-038
+      data-use:
+        reason:
+          Data are used to deliver and measure advertisements on legitimate-interest or consent grounds and Play declares
+          sharing of device IDs and location for advertising (objection available).
+        evidence:
+          - ev-037
+          - ev-038
+      data-jurisdiction:
+        reason:
+          Controller Foris DAX MT in Malta, transfers under adequacy decisions or SCCs, but the storage location is
+          not stated.
+        evidence:
+          - ev-036
+          - ev-037
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  usability:
+    score: 50
+    confidence: estimate
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-013
+      - ev-014
+      - ev-023
+      - ev-025
+      - ev-034
+      - ev-041
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: app-only sign-up with name, ID and selfie and a stated review of a few hours to
+          a couple of business days (within 72 h, not within 24 h, so 50).'
+        evidence:
+          - ev-034
+          - ev-041
+      interface:
+        reason: No interface test result.
+        evidence:
+          - ev-013
+          - ev-014
+      support-quality:
+        reason: In-app chat and complaints by telephone.
+        not_higher: Complaints may take up to 45 days, above 15 business days.
+        evidence:
+          - ev-008
+          - ev-009
+      transparency:
+        reason:
+          Dated EEA fee and limit tables and dated terms are published. The status feed read reaches back only to Dec
+          2025, so 12 months of history (75) was not read. Under rule 9 the floor is the score, with confidence low.
+        evidence:
+          - ev-010
+          - ev-025
+          - ev-023
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-004
+      - ev-049
+      - ev-050
+      - ev-052
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 50
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          "Route 1 measurement on BTC/EUR on the Crypto.com Exchange book: 3 snapshots on 2 days, all filled, median
+          slippage 23.08 bp for a EUR 10,000 buy, over 15 and at most 50 bp. The app's default flow deals as principal; the
+          lead's ruling applies the venue measurement."
+      execution-model:
+        reason:
+          'The app deals as principal on its own account (terms clause 8.1, ev-004); the Article 72 MiCA conflicts disclosure
+          (23 Dec 2025) confirms dealing on own account from own inventory, with hedging on third-party venues including affiliated
+          entities (ev-049). A dated search on 5 Nov 2026 found no order execution policy of Foris DAX MT: the web search
+          returned only the conflicts documents, the terms and both conflicts documents refer to no execution policy, and
+          the guessed policy address is not linked from any document (ev-050). A disclosed counterparty model without a published
+          order execution policy, now on a recorded search rather than as a floor. ESMA lists no trading-platform service
+          for Foris DAX MT (ev-052).'
+        evidence:
+          - ev-004
+          - ev-002
+          - ev-049
+          - ev-050
+          - ev-052
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-016
+      - ev-040
+      - ev-041
+    sub_scores:
+      sepa: 25
+      cards: 25
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA in free and out EUR 1.00, but withdrawals take 3-5 working days review plus 1-2 days transfer, more than
+          5 business days in normal operation.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-040
+          - ev-041
+      cards:
+        reason: Card purchases up to 4 % and EUR card deposits 3.99 %, both above 3.00 %, and no card payouts.
+        evidence:
+          - ev-010
+          - ev-016
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'

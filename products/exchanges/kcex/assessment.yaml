@@ -1,0 +1,420 @@
+product_id: exchanges/kcex
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 41
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-008
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-046
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 75
+    reasons:
+      custody-model:
+        reason:
+          User Agreement, Privacy Policy and Risk Disclaimer contain no custody, ownership or segregation clause and
+          name no holding entity; 'cold wallet custody' in a guide carries no figures.
+        evidence:
+          - ev-008
+          - ev-001
+          - ev-041
+      proof-of-reserves:
+        reason:
+          No proof of reserves, attestation or wallet list after a recorded search (/proof-of-reserves 404, help-centre
+          search, no DefiLlama CEX entry).
+        evidence:
+          - ev-041
+          - ev-042
+      incidents:
+        reason:
+          Dated searches of DefiLlama, SlowMist, CourtListener and news for hacks, data breaches and suspensions found
+          no KCEX incident.
+        not_higher: No status page.
+        evidence:
+          - ev-042
+          - ev-043
+          - ev-046
+      protection-mechanisms:
+        reason:
+          Withdrawals require an e-mail code and a Google Authenticator code, and withdrawals are disabled for 24 hours
+          after resetting a security item.
+        not_higher: FIDO passkeys are supported, but no insurance or protection fund is published.
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-033
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 41
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-005
+      - ev-007
+      - ev-020
+      - ev-028
+      - ev-031
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 25
+      freeze-policy: 0
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The public coin-summary JSON shows 18 of the 20 run assets withdrawal-enabled, but networks per asset are
+          shown only on the withdrawal page, not published, so 75 rather than 100.
+        evidence:
+          - ev-020
+      limits:
+        reason:
+          A crypto limit is published only for basic verification (30 BTC a day) and KCEX offers no fiat withdrawals,
+          so limits are not published for both, and the way to raise them is not published.
+        evidence:
+          - ev-028
+          - ev-007
+      waiting-times:
+        reason: No processing time is stated in the withdrawal guides, fee article or User Agreement after a recorded search.
+        evidence:
+          - ev-031
+      freeze-policy:
+        reason:
+          KCEX may suspend or terminate services 'for any reason at its own discretion' and freeze account permissions
+          without consent or prior notice, and only Singapore courts are named, with no complaint route.
+        evidence:
+          - ev-004
+          - ev-005
+          - ev-003
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 69
+    confidence: low
+    evidence:
+      - ev-021
+      - ev-022
+      - ev-026
+      - ev-044
+      - ev-045
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 0
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The buy guide (ev-045) documents the BTC purchase as a spot order after funding with USDT or USDC (by Express
+          Buy or on-chain deposit); spot taker fee 0 % since 14 Apr 2024 (open-ended event, ev-022), confirmed on the fee
+          page on 30 Oct 2026. Express Buy buys the stablecoin, not BTC; KCEX has no bank-transfer rail.
+        evidence:
+          - ev-022
+          - ev-044
+          - ev-045
+      deposit-withdrawal-fees:
+        reason: KCEX offers no fiat deposit or withdrawal (no EUR rail on the fee page or in the help centre), which is 0.
+        evidence:
+          - ev-026
+          - ev-044
+      spread:
+        reason: Default flow is the BTC/USDT book, but there is only one depth snapshot and no route 1 measurement in summary.csv.
+        evidence:
+          - ev-021
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          No MiCA or other authorisation in any covered EEA register (census snapshots of 19 Oct 2026, ev-016; live
+          ESMA CASPS.csv of 5 Nov 2026, ev-050) while Germany is not excluded, so the platform serves DE customers without
+          the required authorisation. The only registration on file is FinCEN's MSB entry for KCEX US LIMITED (ev-013).
+        evidence:
+          - ev-016
+          - ev-013
+          - ev-050
+      warnings:
+        reason:
+          "Committee ruling of 2026-11-03: a current entry on a supervisor's list of firms offering crypto-asset services
+          without authorisation in a covered jurisdiction is the 0 case. The Alberta Securities Commission lists KCEX (kcex.com,
+          kcex.io) on its caution list as unregistered (published 8 Apr 2026, updated 27 Oct 2026, I-SCAN 51447, ev-049),
+          and the British Columbia Securities Commission's caution list states that KCEX is not registered with it (14 Sep
+          2026, ev-014): current entries in Canada, where the app is in the storefront (ev-017) although the User Agreement
+          excludes Canadian residents. SC Malaysia's entry on KCEX Fintech Limited, the App Store seller (28 Aug 2026, ev-048),
+          is outside the covered jurisdictions; the Washington DFI alert concerns an impostor domain (ev-015)."
+        not_higher: No current warning naming the platform in a covered jurisdiction (Alberta and British Columbia list it).
+        evidence:
+          - ev-014
+          - ev-015
+          - ev-047
+          - ev-048
+          - ev-049
+      jurisdiction:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0): terms that do not identify the contracting entity are the
+          0 fault: the terms name no contracting entity; Singapore law and courts, no complaint route.'
+        evidence:
+          - ev-001
+          - ev-003
+          - ev-017
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-006
+      - ev-028
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          Basic KYC is an ID document with a photo of the customer holding it, plus name, address, date of birth and
+          nationality; no proof of address or source of funds at entry, and the Google Play "device or other IDs" are not
+          hardware identifiers. A photo holding the ID is less than a liveness check, which does not add a fault.
+        not_higher: No retention period limited to the legal minimum or marketing exclusion for verification data.
+        evidence:
+          - ev-028
+          - ev-006
+          - ev-035
+      data-use:
+        reason:
+          Targeted marketing, data from advertising partners, promotional cookies refusable in browser settings, and
+          an App Store label declaring tracking (25 under the lead's ruling).
+        evidence:
+          - ev-036
+          - ev-038
+          - ev-035
+      data-jurisdiction:
+        reason: The Privacy Policy names no controller entity.
+        evidence:
+          - ev-037
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-022
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-040
+      - ev-044
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-029
+          - ev-028
+      interface:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-030
+          - ev-031
+      support-quality:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-040
+      transparency:
+        reason:
+          Fee page and User Agreement (page dated 17 Jul 2026) are published; no status page, reserve report or financial
+          statements.
+        evidence:
+          - ev-001
+          - ev-022
+          - ev-044
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-019
+      - ev-021
+      - ev-027
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason: No route 1 measurement for KCEX in summary.csv.
+        evidence:
+          - ev-021
+      execution-model:
+        reason: Own spot order book with a matching system, without published matching rules or execution policy.
+        evidence:
+          - ev-027
+          - ev-019
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-044
+      - ev-045
+    sub_scores:
+      sepa: 0
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          DE is in the SEPA area and KCEX offers no SEPA deposits or withdrawals (help centre, fee page and purchase
+          guide searched).
+        evidence:
+          - ev-026
+          - ev-044
+          - ev-045
+      cards:
+        reason: "'Express Buy' is named without provider, methods, fees or limits; whether cards are offered is not shown."
+        evidence:
+          - ev-045
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,896 @@
+# Research draft (WhatTheChain exchange research, Phase B, 2026-10-19; regional offer merged in the T2 run 2026-10-29, batch r1). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: exchanges/bybit
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns "Bybit: New Financial Platform" (id 1488296980, seller Bybit Fintech Limited, version 5.27.0 released 2026-10-16) in 43
+      covered storefronts (US, CA, AU, NZ, AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, PL, PT, RO, SE, SI, SK, IS, NO, GB, CH, AL,
+      BA, ME, MK, RS, XK, MD, UA, TR); resultCount 0 in FR, LI, AD, MC.'
+    sources:
+      - src-apple-lookup-bybit
+    retrieved_on: '2026-10-19'
+    url: https://itunes.apple.com/lookup?id=1488296980&country=gb
+  - id: ev-002
+    statement:
+      'Google Play listing com.bybit.app: version 5.26.5, updated 14 Oct 2026, developer Bybit, 49,077,807 installs, privacy policy https://www.bybit.com/app/terms-service/privacyPolicy
+      (read via the US storefront).'
+    sources:
+      - src-gplay-listing-com-bybit-app
+    retrieved_on: '2026-10-19'
+    url: https://play.google.com/store/apps/details?id=com.bybit.app
+  - id: ev-003
+    statement:
+      The App Store page in the DE storefront names Bybit Fintech Limited as provider and states that it "has not identified itself as a trader for this app"
+      and that EEA consumer rights do not apply to agreements with the provider.
+    sources:
+      - src-apple-appstore-bybit-de
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/de/app/id1488296980?l=en-GB
+  - id: ev-004
+    statement:
+      The App Store description in the GB storefront carries the UK risk warning ("Don't invest unless you're prepared to lose all the money you invest"),
+      lists UK channels (x.com/UK_Bybit, linkedin.com/company/bybit-uk) and ends "Approved by Archax Ltd on 27/01/2026".
+    sources:
+      - src-apple-appstore-bybit
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/gb/app/id1488296980?l=en-GB
+  - id: ev-005
+    statement:
+      'The App Store page lists 18 app languages: English, Arabic, Filipino, French, Hindi, Indonesian, Japanese, Kazakh, Korean, Portuguese, Russian, Simplified
+      Chinese, Spanish, Thai, Traditional Chinese, Turkish, Ukrainian and Vietnamese (no German, Italian, Polish or Dutch).'
+    sources:
+      - src-apple-appstore-bybit
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/gb/app/id1488296980?l=en-GB
+  - id: ev-006
+    statement:
+      'App Store privacy label (developer-declared): "Data Used to Track You": Usage Data; "Data Linked to You": Usage Data and Advertising Data (app functionality);
+      "Data Not Linked to You": Usage Data (analytics), Diagnostics.'
+    sources:
+      - src-apple-appstore-bybit
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/gb/app/id1488296980?l=en-GB
+  - id: ev-007
+    statement:
+      'Google Play data safety (com.bybit.app): the developer declares that the app collects no user data and shares none with third parties; data encrypted
+      in transit; deletion can be requested.'
+    sources:
+      - src-gplay-datasafety-com-bybit-app
+    retrieved_on: '2026-10-19'
+    url: https://play.google.com/store/apps/datasafety?id=com.bybit.app&hl=en
+  - id: ev-008
+    statement:
+      On 2026-10-19 https://www.bybit.com/en/terms-service/ and https://www.bybit.com/en/proof-of-reserve redirected to the homepage, and the legal pages (https://www.bybit.com/en/legal,
+      privacy policy) returned only a script shell without text; the Terms of Service, privacy policy and reserve page are not sources in this run.
+    sources:
+      - src-bybit-terms-of-service
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/terms-service/
+  - id: ev-009
+    statement:
+      'ESMA interim MiCA register (CASPS file read 19 Oct 2026): Bybit EU GmbH (LEI 5299005V5GBSN2A4C303, Vienna, competent authority FMA, commercial name
+      "Bybit", website www.bybit.eu) authorised on 28 May 2025 for custody, exchange for funds and for other crypto-assets, placing and transfer services (a, c, d,
+      f, j), with 29 EEA states listed for these services (Malta is not listed); no entry for Bybit Fintech Limited.'
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-19'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-010
+    statement:
+      GET /v5/market/instruments-info?category=spot (2026-10-19) returns 527 spot symbols, all with status Trading, covering 390 base coins; quote coins include
+      USDT 389, USDC 82, EUR 18, BRL 5, AED 4, PLN 3, TRY 3 and USD 3 symbols.
+    sources:
+      - src-bybit-api-instruments-spot
+    retrieved_on: '2026-10-19'
+    url: https://api.bybit.com/v5/market/instruments-info?category=spot&limit=1000
+  - id: ev-011
+    statement:
+      Of the run's 20-asset list, 17 are traded on Bybit spot on 2026-10-19; ZEC, XMR and RAIN are not. Networks and withdrawal status per coin come from GET
+      /v5/asset/coin/query-info, which returned "apiKey is missing" without credentials.
+    sources:
+      - src-bybit-api-instruments-spot
+      - src-bybit-api-coin-info
+    retrieved_on: '2026-10-19'
+    url: https://api.bybit.com/v5/market/instruments-info?category=spot&limit=1000
+  - id: ev-012
+    statement:
+      GET /v5/market/orderbook?category=spot&symbol=BTCEUR returned a snapshot on 2026-10-19 (best bid EUR 73,425.4, best ask EUR 73,588.1); BTC and ETH spot
+      pairs exist against EUR, USD, USDT, USDC, PLN, TRY, BRL and AED.
+    sources:
+      - src-bybit-api-orderbook
+      - src-bybit-api-instruments-spot
+    retrieved_on: '2026-10-19'
+    url: https://api.bybit.com/v5/market/orderbook?category=spot&symbol=BTCEUR&limit=5
+  - id: ev-013
+    statement:
+      'Trading Fee Structure (last updated 2026-09-02): VIP 0 spot crypto-crypto 0.1000 % taker / 0.1000 % maker; VIP 1 (USD 1,000,000 30-day spot volume or
+      asset-balance criterion) 0.0800 % / 0.0675 %; the page states actual rates may vary by region and refers to "My Fee Rate" after identity verification.'
+    sources:
+      - src-bybit-hc-trading-fee-structure
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/Trading-Fee-Structure
+  - id: ev-014
+    statement:
+      'Trading Fee Structure (2026-09-02): spot fiat-crypto pairs at VIP 0 cost 0.2000 % taker / 0.1500 % maker below USD 100,000 30-day spot volume, falling
+      to 0.1200 % / 0.1000 % from USD 550,000; Adventure Zone and xStocks 0.2000 % / 0.2000 % at VIP 0.'
+    sources:
+      - src-bybit-hc-trading-fee-structure
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/Trading-Fee-Structure
+  - id: ev-015
+    statement:
+      "Bybit's Fees That You Need to Know (2026-04-08): no fee on on-chain crypto deposits and internal transfers; on-chain withdrawal fees are fixed per
+      coin and chain and shown in the withdrawal window; fiat deposit and withdrawal fees depend on currency and method and are shown on the fiat pages; Buy Crypto
+      fees are charged by the service provider."
+    sources:
+      - src-bybit-hc-bybit-fees-you-need-to-know
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/Bybit-Fees-You-Need-to-Know
+  - id: ev-016
+    statement:
+      'FAQ On-Chain Crypto Withdrawals (2026-04-12): VIP 0 limits are 20K USDT per day and 100K USDT per month without identity verification, 1M USDT per day
+      (Standard KYC), 2M USDT (Advanced), 4M USDT (Business); higher VIP and Pro levels up to 60M USDT per day; no monthly limit after verification.'
+    sources:
+      - src-bybit-hc-faq-crypto-withdrawal
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/FAQ-Crypto-Withdrawal
+  - id: ev-017
+    statement:
+      'The same FAQ states that instant withdrawal "may take up to 15 mins to process", longer under network congestion; and that the following trigger a 24-hour
+      withdrawal restriction: password, phone or e-mail change, toggling the New Address Withdrawal Lock, disabling Google Authenticator, changing the fund password,
+      KYC transfer, self-reactivation and passkey removal.'
+    sources:
+      - src-bybit-hc-faq-crypto-withdrawal
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/FAQ-Crypto-Withdrawal
+  - id: ev-018
+    statement:
+      'How to Submit an On-Chain Withdrawal Request (2026-04-12): after selecting coin and address the user selects the chain and "will see the withdrawal
+      fee amount for each blockchain network"; the minimum amount is shown; e-mail and Google 2FA verification are required unless the address is whitelisted; processing
+      "may take up to 30 minutes or one hour".'
+    sources:
+      - src-bybit-hc-how-to-submit-on-chain-withdrawal-request
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/How-to-submit-on-chain-withdrawal-request
+  - id: ev-019
+    statement:
+      The same article states Bybit supports withdrawals for coins on the Funding Assets page with an available Withdraw button, requires tags or memos for
+      XRP, XLM and similar coins, and may require Travel Rule wallet-address verification.
+    sources:
+      - src-bybit-hc-how-to-submit-on-chain-withdrawal-request
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/How-to-submit-on-chain-withdrawal-request
+  - id: ev-020
+    statement:
+      'FAQ Individual KYC (2026-08-20): Standard verification (identity assessment and proof of identity) is mandatory for all Bybit products and services;
+      Advanced adds proof of address; Pro requires enhanced due diligence; certain regions require additional verification; KYC takes about 15 minutes and up to 48
+      hours.'
+    sources:
+      - src-bybit-hc-individual-kyc-faq
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/Individual-KYC-FAQ
+  - id: ev-021
+    statement:
+      'How to Complete Individual KYC (2026-07-06): proof of identity is a photo of an ID document plus a facial-recognition scan; some users must complete
+      an Identity Assessment Questionnaire and those who fail it cannot complete Standard verification; proof of address must be a utility bill, bank statement or government
+      residential proof dated within three months.'
+    sources:
+      - src-bybit-hc-how-to-complete-individual-kyc-verification
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/How-to-Complete-Individual-KYC-Verification
+  - id: ev-022
+    statement:
+      The KYC FAQ states that personal information from verification is used "for the sole purpose of verifying your identity" and is "neither shared nor repurposed
+      for any marketing".
+    sources:
+      - src-bybit-hc-individual-kyc-faq
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/Individual-KYC-FAQ
+  - id: ev-023
+    statement:
+      'How to Enhance the Security of Your Account (2026-05-23): suggested measures are Google 2FA, a separate fund password for withdrawals, a FIDO passkey,
+      Secure Transaction Approval on a primary device, an anti-phishing code in e-mails and SMS, trusted-device management, a New Address Withdrawal Lock (24 hours)
+      and self-deactivation when an account is at risk.'
+    sources:
+      - src-bybit-hc-how-to-enhance-your-account-security
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/How-to-Enhance-Your-Account-Security
+  - id: ev-024
+    statement:
+      'Introduction to Bybit Protect (2026-06-21): Basic Protect comprises e-mail and SMS codes, Google 2FA, anti-phishing code and passkey; Advanced Protect
+      adds Secure Transaction Approval and the fund password; Scenario-Based Protection covers withdrawal whitelist, address-book-only withdrawals, the 24-hour new-address
+      lock and user-set withdrawal limits. None of these is described as enabled by default.'
+    sources:
+      - src-bybit-hc-introduction-to-bybit-protect
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Protect
+  - id: ev-025
+    statement:
+      'How to Manage Your Withdrawal Security (2026-07-17): whitelisted addresses skip e-mail and 2FA codes; a daily whitelist withdrawal limit can be set;
+      "Withdrawal Protection" delays on-chain withdrawals by a user-chosen period; "Only Allow Withdrawals via App" blocks web withdrawals; disabling the new-address
+      lock restricts withdrawals for 24 hours.'
+    sources:
+      - src-bybit-hc-how-to-manage-your-withdrawal-security
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/How-to-Manage-Your-Withdrawal-Security
+  - id: ev-026
+    statement:
+      'How to Deposit Fiat Currencies (2026-08-28): EUR via SEPA ("only supported for users in certain EU countries"), Zen.com and bank card; GBP via Zen.com
+      and Faster Payments; USD via SWIFT (non-US banks) and bank card; PLN via Zen.com, SWIFT and BLIK (EEA users only; 850 per order and 5k lifetime before extra review);
+      RON, HUF and CZK via Zen.com; CHF via SWIFT and Zen.com; fees and processing time are shown when a method is selected.'
+    sources:
+      - src-bybit-hc-how-to-deposit-fiat-currencies-on-bybit
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/How-to-Deposit-Fiat-Currencies-on-Bybit
+  - id: ev-027
+    statement:
+      'FAQ Fiat Deposit (2026-10-07): fiat deposit and One-Click Buy limits at VIP 0 are USD 80k per order, 300k per day, 1.5M per week and 6M per month for
+      Standard verification and USD 100k / 400k / 2M / 10M for Advanced; for SEPA a virtual account must be created first, with an application review of typically 3
+      to 5 business days.'
+    sources:
+      - src-bybit-hc-faq-fiat-deposit
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/FAQ-Fiat-Deposit
+  - id: ev-028
+    statement:
+      'How to Withdraw Fiat Currencies (2026-06-14): EUR via SEPA (certain EU countries) and Zen.com, GBP via Zen.com and FPS after a first deposit by the
+      same method, PLN via Zen.com, TRY bank transfer for Turkish users only, USD via SWIFT only for VIP 3 or higher with an account older than six months.'
+    sources:
+      - src-bybit-hc-how-to-withdraw-fiat-currencies-on-bybit
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/How-to-Withdraw-Fiat-Currencies-on-Bybit
+  - id: ev-029
+    statement:
+      'FAQ Fiat Withdrawal (2026-07-17): depending on the account''s security status, fiat assets may be "temporarily locked for withdrawal for 1 to 7 days";
+      new SEPA withdrawal accounts take 3 to 5 business days to approve; unrecognised withdrawal details trigger a manual review of up to 48 hours; beneficiary details
+      must match the KYC name.'
+    sources:
+      - src-bybit-hc-faq-fiat-withdrawal
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/FAQ-Fiat-Withdrawal
+  - id: ev-030
+    statement:
+      'Transaction Fee Rate, Bank Card Payment (2026-10-13): Visa and Mastercard cards issued in the 27 EU member states cost 2.10 %, cards issued elsewhere
+      3.70 %, JCB (Asia) 5 %; Bybit may amend the rates at any time without notice.'
+    sources:
+      - src-bybit-hc-transaction-fee-rate-bank-card-payment
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/Transaction-Fee-Rate-Bank-Card-Payment
+  - id: ev-031
+    statement:
+      'Supported Countries/Regions for One-Click Buy (2026-06-26): Visa/Mastercard is offered for cards issued in a list of countries including Canada, New
+      Zealand, Switzerland, Turkey, Ukraine, the United Kingdom, Moldova, Montenegro and most EU states (not Austria or Luxembourg); Apple Pay in a separate list including
+      Australia.'
+    sources:
+      - src-bybit-hc-supported-countries-regions-for-bank-card-payment
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/Supported-Countries-Regions-for-Bank-Card-Payment
+  - id: ev-032
+    statement:
+      'List of Restricted Issuing Countries for Fiat Service (2026-10-03): the general fiat service (deposit, withdrawal, One-Click Buy) is not offered to
+      KYC countries including Albania, Bosnia and Herzegovina, Serbia and the United States of America; SEPA excludes among others Australia, Kosovo, Moldova, Montenegro,
+      North Macedonia, Turkey, Ukraine and Gibraltar.'
+    sources:
+      - src-bybit-hc-list-of-restricted-issuing-countries-for-fiat-service
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/List-of-Restricted-Issuing-Countries-for-Fiat-Service
+  - id: ev-033
+    statement:
+      'How to Reactivate Your Account (2026-08-19): self-service reactivation applies only to self-deactivated accounts, not to accounts "suspended due to
+      security concerns"; after reactivation withdrawals are restricted; if suspicious activity is detected, documents such as proof of previous deposits are reviewed
+      in about 5 to 7 working days.'
+    sources:
+      - src-bybit-hc-how-to-reactivate-your-account
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/How-to-Reactivate-Your-Account
+  - id: ev-034
+    statement:
+      'FAQ Travel Rule (2026-08-23): "according to the local compliance requirements", Travel Rule verification is required for all crypto deposit and withdrawal
+      transactions on Bybit.'
+    sources:
+      - src-bybit-hc-faq-travel-rule
+    retrieved_on: '2026-10-19'
+    url: https://www.bybit.com/en/help-center/article/FAQ-Travel-Rule
+  - id: ev-035
+    statement:
+      Bybit publishes an open-source Merkle proof validation tool on GitHub (bybit-exchange/merkle-proof, last push 2026-09-24) that verifies a user's proof
+      file copied from the Bybit website; the repository contains no attestation dates or totals.
+    sources:
+      - src-bybit-github-merkle-proof
+    retrieved_on: '2026-10-19'
+    url: https://github.com/bybit-exchange/merkle-proof
+  - id: ev-036
+    statement:
+      DefiLlama's CEX transparency data for Bybit show USD 15.86 billion in assets on Bybit-attributed addresses on 2026-10-19 across 40 chains (Ethereum USD
+      5.40 bn, Bitcoin USD 4.79 bn, Tron USD 1.43 bn). Assets only.
+    sources:
+      - src-defillama-cex-bybit
+    retrieved_on: '2026-10-19'
+    url: https://api.llama.fi/protocol/bybit
+  - id: ev-037
+    statement:
+      DefiLlama's hacks database lists "Bybit" on 2025-02-21, USD 1,400,000,000, classification Social Engineering, technique "Signer Phishing", chain Ethereum,
+      target type CEX, with a "returnedFunds" value of 1,400,000,000 (DefiLlama field, not explained in the API).
+    sources:
+      - src-llama-hacks
+    retrieved_on: '2026-10-19'
+    url: https://api.llama.fi/hacks
+  - id: ev-038
+    statement:
+      'FBI PSA I-022625-PSA (26 Feb 2025): North Korea ("TraderTraitor") was responsible for the theft of approximately USD 1.5 billion in virtual assets from
+      Bybit on or about 21 Feb 2025; the FBI lists Ethereum addresses holding the stolen assets.'
+    sources:
+      - src-fbi-ic3-psa-250226-bybit
+    retrieved_on: '2026-10-19'
+    url: https://www.ic3.gov/PSA/2025/PSA250226
+  - id: ev-depth-2026-10-21
+    statement:
+      "WhatTheChain order-book measurement (route 1), 3 public snapshots on 2 days (2026-10-19T1200Z to 2026-10-21T0800Z), pair BTC/EUR: a market buy of EUR
+      10,000 equivalent had median slippage 53.76 bp against the venue's own mid; median half-spread 2.485 bp; median depth within +-1 % of mid EUR 13,085. Non-EUR
+      quotes converted per snapshot from the Kraken BTC/EUR and BTC/USD mids (USDT treated as USD) or BtcTurk BTC/TRY. The measurement week of 42 snapshots is still
+      running."
+    sources:
+      - src-wtc-test-order-book-depth-bybit-2026-10-19
+    retrieved_on: '2026-10-21'
+    url: https://github.com/ccxt/ccxt
+  - id: ev-039
+    statement:
+      'Bybit press release "Bybit launches in the UK" (London, 19 Dec 2025): Bybit "is not authorised, regulated, or registered by the FCA"; the UK offer is
+      "Spot trading on 100 pairs and P2P", provided "through arrangements designed to meet applicable FCA financial promotion rules", marked "Approved by Archax 18/12/2025".
+      The release names no UK contracting entity.'
+    sources:
+      - src-aap-bybit-uk-launch-2025-12-19
+    retrieved_on: '2026-10-21'
+    url: https://www.aap.com.au/aapreleases/cision20251219ae49828
+  - id: ev-040
+    statement:
+      'The Block (19 Dec 2025): Bybit says its UK promotions comply with local rules "through an arrangement approved by FCA-authorised firm Archax"; Bybit
+      noted it is not authorised, regulated or registered by the FCA and that its crypto services are not covered by the FSCS or the Financial Ombudsman Service.'
+    sources:
+      - src-theblock-bybit-uk-relaunch-2025-12-19
+    retrieved_on: '2026-10-21'
+    url: https://www.theblock.co/post/383291/bybit-relaunches-crypto-exchange-in-uk
+  - id: ev-041
+    statement:
+      'Bybit P2P Terms and Conditions (effective 19 Jan 2026), clause 1.1: the P2P Trading and P2P HotSwap services are "facilitated Bybit Technology Limited
+      (\"Bybit\", \"we\" ...)" and the terms form part of the Terms of Service; clause 20.1: governing law and dispute resolution are those "set forth in the Terms
+      of Service".'
+    sources:
+      - src-bybit-p2p-terms-2026-01-19
+    retrieved_on: '2026-10-21'
+    url: https://www.bybit.com/common-static/compliance/legal/BYBIT/e41128234b4bc7a830e184e509b93245.pdf
+  - id: ev-042
+    statement:
+      'Bybit press release (23 Feb 2025): on 21 Feb 2025 hackers stole about USD 1.5 bn from Bybit''s Ethereum wallet; Bybit says it addressed the community
+      "within 30 minutes via X" and held a livestream one hour after the incident, that "withdrawal and product services remained uninterrupted", that it processed
+      "over 350,000 withdrawal requests" within 12 hours, and that its "1:1 reserve guarantee ensured that client assets remained fully intact" (self-reported).'
+    sources:
+      - src-aap-bybit-hack-recap-2025-02-23
+    retrieved_on: '2026-10-21'
+    url: https://aapnews.aap.com.au/news/cision20250223AE25135
+  - id: ev-043
+    statement:
+      'The Block (21 Feb 2025, 2:33 PM EST): the CEO said in an X Space on the day of the theft that "all client withdrawals will be processed, even if they
+      are under review", and that Bybit had secured a bridge loan from partners covering about 80 % of the lost ETH.'
+    sources:
+      - src-theblock-bybit-bridge-loan-2025-02-21
+    retrieved_on: '2026-10-21'
+    url: https://www.theblock.co/post/342739/bybit-secures-80-lost-eth-bridge-loan-partners-liquidity-crunch-following-hack
+  - id: ev-044
+    statement:
+      'Benzinga (23 Feb 2025): the CEO stated that Bybit had "fully closed" the ETH gap through loans, whale deposits and ETH purchases, returning to full
+      backing of client assets; the article names no independent verifier.'
+    sources:
+      - src-benzinga-bybit-eth-gap-2025-02-23
+    retrieved_on: '2026-10-21'
+    url: https://www.benzinga.com/markets/cryptocurrency/25/02/43905078/bybit-nears-recovery-after-crypto-heist-freezes-42-89-million-in-stolen-funds-secures-1-23-billion-in-eth-through-whales-and-loans
+  - id: ev-045
+    statement:
+      Khaleej Times (24 Feb 2025) reports Bybit's statements that withdrawal services stayed "uninterrupted", that it "processed over 350,000 withdrawal requests
+      within 12 hours", and that client activity returned to pre-hack levels within 24 hours; the report does not describe any customer loss.
+    sources:
+      - src-khaleejtimes-bybit-normal-24h-2025-02-24
+    retrieved_on: '2026-10-21'
+    url: https://www.khaleejtimes.com/uae/dubai-bybit-operations-back-to-normal-within-24-hours-after-15-billion-crypto-hack
+  - id: ev-046
+    statement:
+      'Capital Markets Tribunal (Ontario), Settlement Agreement dated 9 Jun 2022, In the Matter of Bybit Fintech Limited: Bybit Fintech Limited admitted operating
+      as an unregistered dealer and distributing securities without a prospectus to Ontario investors (Securities Act ss. 25 and 53); it agreed to disgorge USD 2,468,910,
+      pay CAD 10,000 investigation costs and be reprimanded.'
+    sources:
+      - src-ontario-cmt-bybit-settlement-2022-06-09
+    retrieved_on: '2026-10-21'
+    url: https://www.capitalmarketstribunal.ca/en/proceedings/bybit-fintech-limited-re/settlement-agreement-matter-bybit-fintech-limited
+  - id: ev-047
+    statement:
+      'DNB enforcement publication (30 Oct 2024): DNB imposed a fine of EUR 2,250,000 on Bybit Fintech Limited by decision of 22 Oct 2024 for offering crypto
+      services in the Netherlands without the legally required registration (required since 21 May 2020) until September 2023.'
+    sources:
+      - src-dnb-fine-bybit-fintech-2024-10-30
+    retrieved_on: '2026-10-21'
+    url: https://www.dnb.nl/en/general-news/enforcement-measures-2024/fine-for-bybit-fintech-limited-for-offering-crypto-services-in-the-netherlands-without-the-legally-required-registration-until-september-2023/
+  - id: ev-048
+    statement:
+      'AMF notice (16 May 2024, marked by the AMF as no longer up to date): the cryptoasset trading platform BYBIT has been on the AMF black list since 20
+      May 2022; "BYBIT is not authorised to provide its digital asset services in France."'
+    sources:
+      - src-amf-bybit-blacklisted-2024-05-16
+    retrieved_on: '2026-10-21'
+    url: https://www.amf-france.org/sites/institutionnel/files/pdf/72752/en/The_AMF_reminds_the_public_that_the_cryptoasset_trading_platform_BYBIT_is_blacklisted.pdf
+  - id: ev-049
+    statement:
+      Cointelegraph (14 Feb 2025) reports that Bybit had recently been removed from the AMF black list, on which it had been since May 2022; no removal date
+      is given.
+    sources:
+      - src-cointelegraph-bybit-amf-removed-2025-02-14
+    retrieved_on: '2026-10-21'
+    url: https://cointelegraph.com/news/bybit-removed-france-amf-blacklist
+  - id: ev-050
+    statement:
+      'FIU-IND Order in original No. 15/DIR/FIU-IND/2024 (dated 31 Jan 2025): the Director FIU-IND imposed a total penalty of INR 92,700,000 (9.27 crore) on
+      Bybit Fintech Limited under section 13 of the Prevention of Money Laundering Act 2002 for contraventions including section 12(1) PMLA and the PML Rules while
+      serving Indian clients as a virtual digital asset service provider.'
+    sources:
+      - src-fiu-ind-bybit-order-15-2024
+    retrieved_on: '2026-10-21'
+    url: https://fiuindia.gov.in/pdfs/judgements/Bybit_Order_15_2024.pdf
+  - id: ev-051
+    statement:
+      'Bybit Help Center en-GB "How to Deposit Fiat Currencies on Bybit" (last updated 2026-04-28): Bybit supports GBP deposits by "Easy Bank Payment" (redirect
+      to the customer''s bank); "The fiat deposit fees and processing time for each payment method are visible when selecting the payment method"; deposits are usually
+      credited within 3 working days. No fee amount is published on the page.'
+    sources:
+      - src-bybit-hc-en-gb-how-to-deposit-fiat
+    retrieved_on: '2026-10-21'
+    url: https://www.bybit.com/en-GB/help-center/article/How-to-Deposit-Fiat-Currencies-on-Bybit
+  - id: ev-052
+    statement:
+      'Bybit Help Center en-GB "How to Withdraw Fiat Currencies on Bybit" (last updated 2026-04-28): GBP withdrawals by "FPS (Faster Payments Service)" to
+      a bank account (name, account number, sort code); fiat withdrawal fees and processing time "can be viewed on this page" (the in-app withdrawal page). No fee amount
+      is published on the article.'
+    sources:
+      - src-bybit-hc-en-gb-how-to-withdraw-fiat
+    retrieved_on: '2026-10-21'
+    url: https://www.bybit.com/en-GB/help-center/article/How-to-Withdraw-Fiat-Currencies-on-Bybit
+  - id: ev-053
+    statement:
+      'Bybit Help Center en-GB "FAQ — One-Click Buy" (last updated 2026-06-29): the payment-method fee table lists for GBP only "Bank Card" (fee per FAQ Bank
+      Card Payments); per-order limit below USD 10,000 (Standard) and daily USD 20,000 / 50,000 (Standard / Advanced), shared with fiat deposits.'
+    sources:
+      - src-bybit-hc-en-gb-faq-one-click-buy
+    retrieved_on: '2026-10-21'
+    url: https://www.bybit.com/en-GB/help-center/article/FAQ-One-Click-Buy
+  - id: ev-054
+    statement:
+      'Bybit Help Center en-GB "How to Buy Coins With One-Click Buy" (last updated 2025-12-17): One-Click Buy is reached via "Buy Crypto → One-Click Buy" and
+      lets users buy crypto with fiat "through any of our supported payment methods: Bank Card Payment".'
+    sources:
+      - src-bybit-hc-en-gb-how-to-buy-one-click
+    retrieved_on: '2026-10-21'
+    url: https://www.bybit.com/en-GB/help-center/article/How-to-Buy-Coins-With-One-Click-Buy
+  - id: ev-055
+    statement:
+      'Bybit Learn guide "How to buy and sell crypto with the Bybit App" (27 Mar 2025, global version): One-Click Buy is opened in the app via "Home tab, tap
+      on More followed by Buy Crypto" and accepts P2P, bank card, third-party payment or fiat balance; Spot orders are placed via the Trade tab → Spot. The guide does
+      not say which entry the app''s primary Buy button opens.'
+    sources:
+      - src-bybit-learn-how-to-buy-sell-app
+    retrieved_on: '2026-10-21'
+    url: https://www.bybit.com/en/learn/bybit-guide/how-to-buy-and-sell-crypto-bybit-app
+  - id: ev-056
+    statement:
+      'Bybit Help Center en-GB "Bybit''s Fees That You Need to Know" (last updated 2026-04-08): for Buy Crypto "Transaction fees will be charged by our service
+      provider depending on the currency and the payment method used" and are shown on the order page; the on-chain withdrawal fee is fixed per coin and chain and shown
+      "on the withdrawal window"; Spot taker 0.1 %, maker 0.1 %.'
+    sources:
+      - src-bybit-hc-en-gb-fees-you-need-to-know
+    retrieved_on: '2026-10-21'
+    url: https://www.bybit.com/en-GB/help-center/article/Bybit-Fees-You-Need-to-Know
+  - id: ev-057
+    statement:
+      'Bybit public API (retrieved 2026-10-21): instruments-info for spot symbol BTCGBP returns an empty list; the spot instrument list has EUR-quoted pairs
+      (e.g. BTCEUR, ETHEUR, USDTEUR) and no GBP-quoted pair.'
+    sources:
+      - src-bybit-api-instruments-spot
+    retrieved_on: '2026-10-21'
+    url: https://api.bybit.com/v5/market/instruments-info?category=spot&symbol=BTCGBP
+  - id: ev-058
+    statement:
+      'Bybit public API /v5/asset/deposit/query-allowed-list (retrieved 2026-10-21, per coin of the 20-asset list): deposits are switched on for BTC (BTC),
+      ETH (ETH, ARBI, BSC, OP, MANTLE, ZKV2, BASE, LINEA), USDT (incl. ETH, TRX, SOL, BSC, TON), BNB (BSC), XRP, USDC (incl. ETH, SOL, BSC, BASE), SOL, TRX, HYPE (HYPEREVM),
+      DOGE, USDS (ETH), LINK (ETH), ADA, NEAR, XLM, BCH and USDE (ETH, MANTLE, TON) - 17 assets; switched off for ZEC, XMR and RAIN. The endpoint covers deposits, not
+      withdrawals.'
+    sources:
+      - src-bybit-api-deposit-allowed-list
+    retrieved_on: '2026-10-21'
+    url: https://api.bybit.com/v5/asset/deposit/query-allowed-list
+  - id: ev-059
+    statement:
+      AMBCrypto (2026) reports a Bybit notice of 29 Jun 2026 restricting Bybit Global services for residents of most EEA countries "including France, Germany,
+      Italy, Spain, and the Netherlands", with gradual migration to Bybit's regulated EU platform; the report names no entity and no deadline.
+    sources:
+      - src-ambcrypto-bybit-eea-phase-out-2026
+    retrieved_on: '2026-10-21'
+    url: https://ambcrypto.com/bybit-to-phase-out-global-services-for-eea-users-as-mica-migration-begins/
+  - id: ev-060
+    statement:
+      'App Store lookup API (29 Oct 2026): "Bybit.eu: Kaufe BTC & Krypto" (id 6745866031, seller Bybit EU GmbH, version 5.21.11 released 2026-10-22) is listed
+      in the AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, NL, PL, PT, RO, SE, SI, SK, IS and NO storefronts; resultCount 0 in MT and
+      LI. Supersedes the unknown EEA availability of ev-001/ev-059 for the EEA: the EEA is served by the regional offer Bybit EU.'
+    sources:
+      - src-apple-lookup-bybit-eu
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=6745866031&country=de
+  - id: ev-061
+    statement:
+      'Google Play (29 Oct 2026, de storefront): com.bybit.eu "Bybit.eu: Buy Bitcoin & Crypto", developer Bybit EU GmbH, version 5.21.11, 500,000+ installs,
+      privacy policy https://www.bybit.eu/en-EU/terms-service/privacyPolicy/; data safety section: no data shared with third parties; name and phone number collected
+      (optional) for app functionality, communications, fraud prevention and account management; data encrypted in transit; deletion can be requested.'
+    sources:
+      - src-googleplay-bybit-eu
+    retrieved_on: '2026-10-29'
+    url: https://play.google.com/store/apps/datasafety?id=com.bybit.eu&hl=en
+  - id: ev-062
+    statement:
+      'Bybit EU help article "Service Restricted Countries" (read 29 Oct 2026): Bybit EU is not available to nationals of Afghanistan, American Samoa, Belarus,
+      Canada, Crimea, Cuba, Donetsk, Guam, Hong Kong, Iran, Luhansk, Malaysia, Malta, North Korea, Northern Mariana Islands, Puerto Rico, Russia, Singapore, Sudan,
+      Syria, the United States, Uzbekistan and the US Virgin Islands, nor to stateless individuals.'
+    sources:
+      - src-bybit-eu-restricted-countries
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/Service-Restricted-Countries
+  - id: ev-063
+    statement:
+      'FMA notice of 30 May 2025: Bybit EU GmbH (FN 636180i) was authorised as a crypto-asset service provider under Art. 63 MiCAR by decision of 28 May 2025
+      for custody and administration, exchange of crypto-assets for funds and for other crypto-assets, placing and transfer services (no operation of a trading platform,
+      no execution of orders on behalf of clients). FMA notice of 4 Aug 2026: Bybit Payments GmbH (FN 636179h, Donau-City-Strasse 7, Vienna) was licensed on 4 Aug 2026
+      as an e-money institution, also for payment services. The FMA site search for "bybit" (29 Oct 2026) shows no warning or sanction against either entity.'
+    sources:
+      - src-fma-bybit-eu-authorisation
+      - src-fma-bybit-payments-licence
+      - src-fma-search-bybit
+    retrieved_on: '2026-10-29'
+    url: https://www.fma.gv.at/en/granting-of-authorisation-bybit-eu-gmbh/
+  - id: ev-064
+    statement:
+      'Bybit EU GmbH Complaints Management (read 29 Oct 2026; covers Bybit EU GmbH and Bybit Payments GmbH): complaints free of charge via online case, 24/7
+      live chat or post to Donau-City-Strasse 7, 1220 Vienna; initial written response within 5 working days, final decision within 15 working days in most cases, at
+      most 35 working days; external routes: Joint Conciliation Board of the Austrian Banking Industry, Arbitration for Consumer Transactions (verbraucherschlichtung.at),
+      Ombudsstelle des Fachverbandes Finanzdienstleister, the EU ODR platform and the FMA.'
+    sources:
+      - src-bybit-eu-complaints
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/Bybit-EU-GmbH-Complaints-Management
+  - id: ev-065
+    statement:
+      'Bybit EU Trading Fee Structure (last updated 2026-10-05) and Spot Fees Explained (2026-10-25): from 5 Oct 2026 a single fee rate per VIP level applies
+      to Spot and Spot Margin trades: VIP 0 0.2500 % (0.2200 % from EUR 100,000 30-day volume, 0.2000 % from 250,000, 0.1500 % from 500,000), VIP 1 0.1200 %, down to
+      0.0450 % for Supreme VIP; the fee is charged in the purchased asset.'
+    sources:
+      - src-bybit-eu-trading-fee-structure
+      - src-bybit-eu-spot-fees
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/Trading-Fee-Structure
+  - id: ev-066
+    statement:
+      'Bybit EU FAQ "Spot Order Filling" (read 29 Oct 2026): a Spot order is an exchange transaction "exclusively with Bybit EU GmbH"; Bybit EU "is your contractual
+      counterparty and does not operate a crypto-asset trading platform"; orders are not matched with other users; prices in the "Liquidity View" are derived from aggregated
+      price data of several liquidity providers and/or crypto exchanges; the Liquidity View "is not a public order book"; market orders execute only within 5 % of the
+      best price shown; Bybit EU does not guarantee the best external price.'
+    sources:
+      - src-bybit-eu-spot-order-filling
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/FAQ-Spot-Order-Filling-On-Bybit-EU
+  - id: ev-067
+    statement:
+      'Bybit EU FAQ One-Click Buy (read 29 Oct 2026): the spread "is the fee included in the quoted exchange rate": 1.30 % on weekdays 07:31-20:59 UTC and
+      1.80 % at other times and weekends, for all user tiers; Standard KYC limits at VIP 0 are EUR 250,000 per order and 500,000 per day; coins are usually credited
+      within 10 minutes; ZEN.COM and BLIK are not offered in Germany.'
+    sources:
+      - src-bybit-eu-faq-one-click-buy
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/FAQ-One-Click-Buy
+  - id: ev-068
+    statement:
+      'Bybit EU "How to Buy Coins With One-Click Buy" and "With Fiat Balance" (read 29 Oct 2026): Buy Crypto -> One-Click Buy accepts bank card or fiat balance,
+      and per currency BLIK (PLN), PayPal, Zen.com, iDEAL (NL KYC only) and Trustly; with the EUR balance the user selects EUR Balance, sees a reference price refreshed
+      every 30 seconds, confirms, and the coin is credited within 1-2 minutes. Which flow the app''s Home-screen Buy button opens is not stated.'
+    sources:
+      - src-bybit-eu-how-one-click-buy
+      - src-bybit-eu-buy-fiat-balance
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/How-to-Buy-Coins-With-One-Click-Buy
+  - id: ev-069
+    statement:
+      'Bybit EU "Fees You Need to Know" (read 29 Oct 2026): no fee for on-chain crypto deposits or internal transfers; a fixed on-chain withdrawal fee per
+      coin and chain shown in the withdrawal window (no amounts published in the article); Buy Crypto fees are charged by the service provider and shown on the order
+      page; fiat deposit and withdrawal fees are shown per currency and method on the fiat pages.'
+    sources:
+      - src-bybit-eu-fees-overview
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/Bybit-Fees-You-Need-to-Know
+  - id: ev-070
+    statement:
+      'Bybit EU FAQ Fiat Deposit (read 29 Oct 2026): "Bybit EU GmbH charges zero exchange deposit fees for Fiat Deposits" (third-party providers may charge);
+      SEPA deposits are limited to EUR 10 million per order for all users; other methods have KYC/VIP limits (Standard VIP 0: EUR 250,000 per order, 500,000 per day);
+      Visa, Mastercard, Google Pay and Apple Pay are accepted in listed EEA countries including Germany; processing times are shown per method in the app, up to 5 business
+      days in special circumstances.'
+    sources:
+      - src-bybit-eu-faq-fiat-deposit
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/FAQ-Fiat-Deposit
+  - id: ev-071
+    statement:
+      'Bybit EU FAQ Fiat Withdrawal and How to Withdraw Fiat (read 29 Oct 2026): EUR withdrawals by SEPA ("only supported for users in certain EU countries"),
+      Zen.com and PayPal; fees and processing times are shown only on the in-app withdrawal page; SEPA withdrawals are limited to EUR 10 million per order; a first
+      fiat deposit is required, and a new withdrawal account is reviewed in 3-5 business days; withdrawals need e-mail authentication, Google 2FA and KYC.'
+    sources:
+      - src-bybit-eu-faq-fiat-withdrawal
+      - src-bybit-eu-how-withdraw-fiat
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/FAQ-Fiat-Withdrawal
+  - id: ev-072
+    statement:
+      'Bybit EU FAQ Crypto Withdrawal (read 29 Oct 2026): daily crypto withdrawal limits at VIP 0 are USD 20,000 (monthly 100,000) without KYC, USD 1 million
+      with Standard, 2 million with Advanced and 4 million with Business verification; "Instant withdrawal may take up to 15 minutes to process", longer under network
+      congestion; withdrawals are restricted for 24 hours after a password, phone, e-mail, 2FA or new-address-lock change; minimum amounts and fees per coin and chain
+      are on the Deposit/Withdrawal Status page and in the withdrawal window.'
+    sources:
+      - src-bybit-eu-faq-crypto-withdrawal
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/FAQ-Crypto-Withdrawal
+  - id: ev-073
+    statement:
+      'Bybit EU "How to submit an on-chain withdrawal request" (read 29 Oct 2026): e-mail and Google Authenticator are required before a first on-chain withdrawal;
+      the user selects coin and address, then the chain, and "will see the withdrawal fee amount for each blockchain network", the minimum amount and the remaining
+      daily and monthly limits, then confirms with e-mail and 2FA codes unless the address is verified on the whitelist.'
+    sources:
+      - src-bybit-eu-onchain-withdrawal
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/How-to-submit-on-chain-withdrawal-request
+  - id: ev-074
+    statement:
+      'Bybit EU "How to Enhance Your Account Security" and "Withdrawal Address Book" (read 29 Oct 2026): Google 2FA (advised), fund password, Secure Transaction
+      Approval on a designated device, anti-phishing code, trusted devices, New Address Withdrawal Lock; optional address whitelist (verified addresses then skip the
+      e-mail and 2FA codes) and address-book-only withdrawals; no passkey or security key is named in these articles.'
+    sources:
+      - src-bybit-eu-account-security
+      - src-bybit-eu-address-book
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/How-to-Enhance-Your-Account-Security
+  - id: ev-075
+    statement:
+      'Bybit EU KYC articles (read 29 Oct 2026): at least Standard verification is mandatory for all products; Standard covers proof of identity by quick,
+      bank (deposit from an own account) or video verification (ID, selfie, liveness, video interview, phone) plus a profile survey; Advanced adds proof of address;
+      EDD asks for proof of funds or wealth with review "within 72 hours"; KYC data are "neither shared nor repurposed for any marketing". Daily limits: crypto withdrawal
+      USDC 1 million (Standard) or 2 million (Advanced, Pro), fiat withdrawal EUR 500,000 / 600,000 / 8 million; SEPA EUR 10 million per order.'
+    sources:
+      - src-bybit-eu-kyc-how
+      - src-bybit-eu-kyc-faq
+      - src-bybit-eu-kyc-levels
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/How-to-Complete-Individual-KYC-Verification
+  - id: ev-076
+    statement:
+      'Bybit EU "Transaction Fee Rate: Bank Card Payment" (read 29 Oct 2026): card purchases cost 1.10 % for Visa and Mastercard; the feature "is currently
+      not available to Austrian nationals, residents, or tax residents"; Bybit EU may change the rates without prior notice.'
+    sources:
+      - src-bybit-eu-card-fee-rate
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/Transaction-Fee-Rate-Bank-Card-Payment
+  - id: ev-077
+    statement:
+      'Bybit EU "How to Submit a Support Ticket" (read 29 Oct 2026): cases via the help-centre form; the support team responds within 5 working days; a standard
+      complaint template is available. The complaints page names 24/7 live chat. The App Store page lists English and 14 other languages (Arabic, Filipino, French,
+      Indonesian, Japanese, Kazakh, Portuguese, Russian, Chinese, Spanish, Thai, Ukrainian, Vietnamese); German is not listed.'
+    sources:
+      - src-bybit-eu-support-ticket
+      - src-bybit-eu-complaints
+      - src-apple-appstore-bybit-eu
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/How-to-Submit-a-Support-Ticket
+  - id: ev-078
+    statement:
+      'App Store page of Bybit.eu (DE storefront, read 29 Oct 2026): privacy label by Bybit EU GmbH declares Usage Data "used to track you", Usage Data and
+      Advertising Data linked to the user for app functionality, and analytics data not linked; provider Bybit EU GmbH identifies itself as a trader.'
+    sources:
+      - src-apple-appstore-bybit-eu
+    retrieved_on: '2026-10-29'
+    url: https://apps.apple.com/de/app/bybit-eu-buy-bitcoin-crypto/id6745866031
+  - id: ev-079
+    statement:
+      "Bybit EU public API (29 Oct 2026, ccxt id bybiteu): instruments-info lists 128 spot symbols trading on 108 base assets, quoted in EUR, PLN and USDC
+      (BTC: BTCEUR, BTCPLN, BTCUSDC); the orderbook endpoint returns BTCEUR price levels of the Liquidity View. Of the run's 20-asset list, deposit chains are enabled
+      for BTC, ETH (ERC20, Arbitrum, Base, OP), USDT (ERC20, Solana, AVAX C; not traded), BNB (BSC), XRP, USDC (5 chains), SOL, TRX, HYPE, DOGE, LINK, ADA, NEAR, XLM
+      and BCH (16); ZEC, XMR, USDS, RAIN and USDE have no deposit chain. Withdrawal chains need the authenticated endpoint."
+    sources:
+      - src-bybit-eu-api-instruments
+      - src-bybit-eu-api-deposit-allowed
+      - src-bybit-eu-api-orderbook
+    retrieved_on: '2026-10-29'
+    url: https://api.bybit.eu/v5/market/instruments-info?category=spot&limit=1000
+  - id: ev-080
+    statement:
+      'Bybit EU Spot Trading Rules (read 29 Oct 2026): market orders are cancelled beyond an index-based price limit and limited to 10,000 fills; minimum order
+      value 1 USDC and maximum order quantity 71.73 BTC for BTC/USDC; thresholds may change without prior notice.'
+    sources:
+      - src-bybit-eu-spot-trading-rules
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/Bybit-Spot-Trading-Rules
+  - id: ev-081
+    statement:
+      'Bybit EU "How to Deposit Fiat Currencies" (read 29 Oct 2026): EUR by Easy Bank Payment, SEPA (only in "certain EU countries", possibly via a virtual
+      account and varying suppliers), Zen.com, PayPal, iDEAL (NL KYC only) and MB Way; fees and processing times are shown when selecting the method; no SEPA Instant
+      is named.'
+    sources:
+      - src-bybit-eu-how-deposit-fiat
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/How-to-Deposit-Fiat-Currencies-on-Bybit
+  - id: ev-082
+    statement:
+      The Bybit EU help-centre pages "General Terms", "Bybit EU Platform Terms and Conditions", "Standard Agreement for Custody and Administration of Crypto-Assets",
+      "Agreement for Exchanging Crypto-Assets", "Transfer Agreement" and "IMPRINT" only point to documents under https://www.bybit.eu/legal/, which render by script;
+      their text could not be read on 29 Oct 2026.
+    sources:
+      - src-bybit-eu-general-terms-pointer
+    retrieved_on: '2026-10-29'
+    url: https://www.bybit.eu/en-EU/help-center/article/General-Terms
+  - id: ev-083
+    statement:
+      'Bybit EU Custody Agreement (legal-centre version of 22 Jan 2026; page read in a browser on 30 Oct 2026): provider Bybit EU GmbH; it uses segregated
+      accounts and wallets, its own assets are in different on-chain wallets; it "will not use Custody Assets" and acts only on the user''s instructions; omnibus wallets
+      with an off-chain ledger assigning assets per user; balance statement at least every three months; hot, warm and cold omnibus wallets (no share stated); withdrawal
+      at any time except as in the Transfer Agreement section 6.'
+    sources:
+      - src-bybit-eu-custody-agreement
+    retrieved_on: '2026-10-30'
+    url: https://www.bybit.eu/common-static/compliance/legal/EU/62c2cd718427ad2716a753fb4aca4773.pdf
+  - id: ev-084
+    statement:
+      'Bybit EU Summary of the Custody and Administration Policy (28 May 2026, read 30 Oct 2026): full third-party custody, no self-custody; client assets
+      segregated under Art. 75(7) MiCAR; clients remain legal and beneficial owners and Bybit EU is "mere factual holder", intended to protect assets in Bybit EU''s
+      insolvency; no delegation of custody to another CASP (no sub-custody); third-party technology providers may be used.'
+    sources:
+      - src-bybit-eu-custody-policy-summary
+    retrieved_on: '2026-10-30'
+    url: https://www.bybit.eu/common-static/compliance/legal/EU/a9df609a786eef228d7b493a74e6665c.pdf
+  - id: ev-085
+    statement:
+      'Bybit EU General Terms (12 June 2026, read in a browser on 30 Oct 2026) s. 14.3: Bybit EU may apply temporary measures (account suspension, transaction
+      freezing, service restrictions) for security checks, AML/CFT and Travel Rule checks, unverified or outdated data, regulatory requests, legal disputes, technical
+      malfunctions or succession; while examining a suspected cause for extraordinary termination it may block services (e.g. withdrawals), freeze deposits/withdrawals
+      or suspend the account; measures are lifted "once such reasons no longer exist" (s. 14.3.6).'
+    sources:
+      - src-bybit-eu-general-terms-2026-06-12
+    retrieved_on: '2026-10-30'
+    url: https://www.bybit.eu/common-static/compliance/legal/EU/25b8bab33390c440f00b79208d116ea4.pdf
+  - id: ev-086
+    statement:
+      "Bybit EU General Terms (12 June 2026) s. 14.1-15: the user may terminate at any time (not while the account is frozen, suspended or blocked); Bybit
+      EU may terminate the account or any service with two months' notice, or for cause; after termination the user must withdraw assets promptly; from one month after
+      termination a custody fee of 0.1 % per month (maximum EUR 25 per month) may be charged. Delistings: at least 4 weeks' notice (s. 11.3)."
+    sources:
+      - src-bybit-eu-general-terms-2026-06-12
+    retrieved_on: '2026-10-30'
+    url: https://www.bybit.eu/common-static/compliance/legal/EU/25b8bab33390c440f00b79208d116ea4.pdf
+  - id: ev-087
+    statement:
+      "Bybit EU General Terms (12 June 2026) s. 1.2, 1.3, 21.8: contracting party Bybit EU GmbH, Vienna (FN 636180i), supervised by the Austrian FMA; Austrian
+      law governs, excluding the CISG and Austrian conflict rules, and applies only so far as it does not restrict mandatory provisions of the user's EEA state of
+      residence; the German version prevails. No place-of-jurisdiction clause was found in the document; complaints go to the complaints team (s. 9.1.5)."
+    sources:
+      - src-bybit-eu-general-terms-2026-06-12
+    retrieved_on: '2026-10-30'
+    url: https://www.bybit.eu/common-static/compliance/legal/EU/25b8bab33390c440f00b79208d116ea4.pdf
+  - id: ev-088
+    statement:
+      'Bybit EU Privacy Policy (effective February 2026, read in a browser on 30 Oct 2026): controller Bybit EU GmbH (Vienna, FN 636180i) for the platform
+      "provided by Bybit Fintech Limited"; personal data are transferred to Bybit Technology Limited (Seychelles) as part of the group and stored and processed on AWS
+      in Singapore, both under Standard Contractual Clauses (Art. 46(2)(c) GDPR) with transfer impact assessments.'
+    sources:
+      - src-bybit-eu-privacy-policy-2026-02
+    retrieved_on: '2026-10-30'
+    url: https://www.bybit.eu/common-static/compliance/legal/EU/dee4e1c218cc633f29c2fe990783bed0.pdf
+  - id: ev-089
+    statement:
+      'Bybit EU Privacy Policy (effective February 2026): data are used for marketing, user growth and "targeted advertisements, performance tracking" based
+      on consent where required or legitimate interest; recipients include group affiliates, IT, payment, support, identity-verification and cloud providers, advisers,
+      authorities and potential acquirers; no sale of data is mentioned; KYC data retained 10 years, tax data at least 7 years, other contract data until limitation
+      periods expire (typically 3 years).'
+    sources:
+      - src-bybit-eu-privacy-policy-2026-02
+    retrieved_on: '2026-10-30'
+    url: https://www.bybit.eu/common-static/compliance/legal/EU/dee4e1c218cc633f29c2fe990783bed0.pdf
+  - id: ev-090
+    statement:
+      'Bybit Proof of Reserves page (bybit.com, global platform, read in a browser on 5 Nov 2026): "Bybit has a 1:1
+      reserve on all user assets on the platform"; audit scope snapshot 2026-10-27 06:00 UTC listing assets per chain (e.g.
+      BTC 57,373); user assets covered are trading accounts (Spot, Futures, Options, Unified Margin) and funding accounts; links
+      to an audit report and a Merkle-tree verification. The page names no Bybit EU scope and no auditor in its text.'
+    sources:
+      - src-bybit-proof-of-reserve-page
+    retrieved_on: '2026-11-05'
+    url: https://www.bybit.com/en/app/user/proof-of-reserve
+  - id: ev-091
+    statement:
+      'Bybit EU (5 Nov 2026): https://www.bybit.eu/en-EU/proof-of-reserve and /en-EU/app/user/proof-of-reserve redirect
+      to the Bybit EU home page; the help-centre topic lists fetched on 5 Nov 2026 (fiat deposits/withdrawals, buy crypto, platform
+      walkthrough, start, crypto withdrawal FAQ links) contain no proof-of-reserves article.'
+    sources:
+      - src-bybit-eu-faq-crypto-withdrawal
+    retrieved_on: '2026-11-05'
+    url: https://www.bybit.eu/en-EU/proof-of-reserve
+  - id: ev-092
+    statement:
+      'Bybit EU Crypto Deposit/Withdrawal Status page (page last updated 2026-11-05 12:52:22, read in a browser on
+      5 Nov 2026): withdrawal status "Normal" for BTC, ETH, USDC, SOL, BNB, XRP, TRX, HYPE, DOGE, LINK, ADA, NEAR, XLM and BCH
+      (14 of the run''s 20 assets); USDT, ZEC, XMR, USDS, RAIN and USDE are not in the table. Per-chain withdrawal networks
+      and fees are not shown on the page.'
+    sources:
+      - src-bybit-eu-deposit-withdraw-status
+    retrieved_on: '2026-11-05'
+    url: https://www.bybit.eu/en-EU/announcement-info/deposit-withdraw/
+  - id: ev-093
+    statement:
+      'Bybit EU help (fetched 5 Nov 2026): FAQ Fiat Deposit (updated 2026-09-03) and FAQ Fiat Withdrawal (updated 2026-07-02)
+      state fees, KYC requirement, processing times (up to 5 business days in special cases), limits and that "Additional verification
+      may be requested even before reaching the limit due to risk control" (review up to 2 working days); FAQ Crypto Withdrawal
+      lists 24-hour withdrawal restrictions after security changes. None of them states a holding period for crypto bought with
+      bank-transfer funds; the "Introduction to the Crypto Withdrawal Cooling Period" article has no content on bybit.eu.'
+    sources:
+      - src-bybit-eu-faq-fiat-deposit
+      - src-bybit-eu-faq-fiat-withdrawal
+      - src-bybit-eu-faq-crypto-withdrawal
+    retrieved_on: '2026-11-05'
+    url: https://www.bybit.eu/en-EU/help-center/article/FAQ-Fiat-Withdrawal
+  - id: ev-094
+    statement:
+      'Bybit EU "How to Change Your Withdrawal Limit" (last updated 2025-11-25, fetched 5 Nov 2026): users manage daily
+      and monthly crypto withdrawal limits within the maximum for their VIP and verification level; Google Authenticator is
+      required to adjust it; defaults "1m for Standard KYC and 2m for Advanced KYC".'
+    sources:
+      - src-bybit-eu-change-withdrawal-limit
+    retrieved_on: '2026-11-05'
+    url: https://www.bybit.eu/en-EU/help-center/article/How-to-Change-Your-Withdrawal-Limit
+  - id: ev-095
+    statement:
+      'Bybit EU "Everything You Need to Know to Get Started" (fetched 5 Nov 2026), Step 4 "Buy Crypto": names two routes,
+      "Via One-Click Buy" (bank card payment or fiat balance) and "Via Fiat Deposit" (bank transfer in EUR, then "use your fiat
+      balance to buy crypto directly"); Spot trading is listed separately under Step 5 among "Beginner-Recommended Products".
+      "How to Buy Coins With Your Fiat Balance" (updated 2025-11-25) starts at "Buy Crypto → One-Click Buy" in the navigation
+      bar. Neither names the flow behind the app''s primary Buy button.'
+    sources:
+      - src-bybit-eu-getting-started
+      - src-bybit-eu-buy-fiat-balance
+    retrieved_on: '2026-11-05'
+    url: https://www.bybit.eu/en-EU/help-center/article/Everything-You-Need-to-Know-to-Get-Started-on-Bybit
+  - id: ev-096
+    statement:
+      'EVI Firmenbuch publications (fetched 5 Nov 2026): the sole shareholder of Bybit EU GmbH (FN 636180i) is "Bybit
+      (EU) Holdings GmbH" (entered 17 Sep 2024, contribution EUR 10,000); the sole shareholder of Bybit (EU) Holdings GmbH (FN
+      605833g) is "BYBIT GLOBAL DIGITAL SOLUTIONS FZE" (entered 31 Aug 2024, contribution EUR 35,000). GLEIF (LEI 5299005V5GBSN2A4C303)
+      reports the direct parent as "NO_LEI" and the ultimate parent as "NON_PUBLIC". No source read names Bybit Fintech Limited
+      in this chain.'
+    sources:
+      - src-evi-bybit-eu-gmbh
+      - src-evi-bybit-eu-holdings-gmbh
+      - src-gleif-lei-5299005v5gbsn2a4c303
+    retrieved_on: '2026-11-05'
+    url: https://www.evi.gv.at/f/636180i
+  - id: ev-097
+    statement:
+      'Bybit EU default buy entry (read 7 Nov 2026, no login): on the website the "Buy Crypto" menu link and its first
+      item "One-Click Buy" both open /en-EU/fiat/trade/express/home/ (One-Click Buy); the help articles "How to Buy Coins With
+      One-Click Buy" (updated 2026-07-14), "How to Buy Coins with Your Bank Card" and "How to Buy Coins With Your Fiat Balance"
+      (both 2025-11-25) all start at "Buy Crypto → One-Click Buy". For the app, the One-Click Buy article starts "On your Bybit
+      EU App homepage, tap on More → Buy Crypto". No help page names the flow behind a primary Buy button in the app, so One-Click
+      Buy is the documented default buy flow on the website; for the app it is the documented Buy Crypto flow, but not shown to
+      be the default.'
+    sources:
+      - src-bybit-eu-home-nav-2026-11-07
+      - src-bybit-eu-how-one-click-buy
+      - src-bybit-eu-how-buy-bank-card
+      - src-bybit-eu-buy-fiat-balance
+      - src-bybit-eu-getting-started
+    retrieved_on: '2026-11-07'
+    url: https://www.bybit.eu/en-EU/help-center/article/How-to-Buy-Coins-With-One-Click-Buy

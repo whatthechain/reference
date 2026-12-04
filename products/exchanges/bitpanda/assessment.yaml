@@ -1,0 +1,465 @@
+product_id: exchanges/bitpanda
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 62
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-024
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 100
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          Bitpanda GmbH holds E-Tokens as trustee, client remains beneficial owner, pooled wallets segregated from own
+          assets, not used as collateral; Bitpanda GmbH is a MiCA CASP authorised for custody and passported to DE.
+        not_higher: No cold-storage share as a number.
+        evidence:
+          - ev-014
+          - ev-015
+          - ev-016
+          - ev-017
+          - ev-003
+          - ev-004
+          - ev-018
+      proof-of-reserves:
+        reason:
+          No proof or attestation found (recorded search, /proof-of-reserves 404); only a 1:1 backing claim and 'regularly
+          validated' without figures.
+        not_higher: No proof that includes customer liabilities; only a 1:1 backing claim without figures.
+        evidence:
+          - ev-019
+          - ev-017
+      incidents:
+        reason:
+          No DefiLlama entry (dated search 19 Oct 2026), and the dated customer-data search (21 Oct 2026) found no incident
+          since Oct 2021, so 75 holds for 60 months. The status endpoint history, read in full for the 12 months to 19 Oct
+          2026, shows 37 incidents (1 critical, 8 major), each resolved within hours where a duration is given, and no platform-wide
+          withdrawal suspension of more than 24 hours.
+        evidence:
+          - ev-020
+          - ev-021
+      protection-mechanisms:
+        reason:
+          TOTP 2FA exists but is optional and advised only; no address allowlist or withdrawal delay is documented.
+          The E&O insurance does not lift a 25.
+        not_higher: No address allowlist or delay on new withdrawal addresses, and no second factor required by default.
+        evidence:
+          - ev-022
+          - ev-024
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-027
+      - ev-028
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-051
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 25
+      freeze-policy: 75
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Withdrawal networks and fees published for 14 run assets; HYPE and NEAR quoted without withdrawal entry, four
+          not listed, so not 18.
+        not_higher:
+          Only 14 assets of the 20-asset list are withdrawable (HYPE and NEAR without a withdrawal entry; four not
+          listed), not 18.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-012
+      limits:
+        reason: Fiat limits per 24 h and month are published for verified EUR accounts.
+        not_higher: No crypto withdrawal limits (only minimums), and regulatory limits are excluded.
+        evidence:
+          - ev-030
+          - ev-031
+      waiting-times:
+        reason:
+          No time from request to broadcast is stated ('waiting times of up to several hours are not uncommon' for BTC
+          refers to network confirmation); the 7-day hold applies only to suspicious withdrawals.
+        not_higher: No time from request to broadcast is stated.
+        evidence:
+          - ev-032
+          - ev-033
+          - ev-034
+      freeze-policy:
+        reason:
+          Blocking only while a cause for termination is examined, with notice on a durable medium unless unlawful;
+          ordinary termination two months; FMA and conciliation bodies named; 100 not met as no 36-month withdrawal-suspension
+          record is read.
+        not_higher:
+          No record of platform-wide withdrawal suspensions over the last 36 months was read, so that condition
+          of 100 is not shown.
+        evidence:
+          - ev-035
+          - ev-036
+          - ev-037
+          - ev-051
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 65
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-027
+      - ev-038
+      - ev-041
+      - ev-042
+      - ev-054
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 100
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          Default broker buy of BTC costs 0.99 % on a firm quote (>0.25 % and <=1.00 %); Fusion at 0.25 % is a separate
+          product.
+        not_higher: The default broker buy of BTC costs 0.99 %, above 0.25 %.
+        evidence:
+          - ev-038
+          - ev-054
+      deposit-withdrawal-fees:
+        reason:
+          'E-money issuance and redemption by SEPA 0 %, BTC withdrawal 0.00000598 BTC (well under EUR 1): round trip
+          at most EUR 2.'
+        evidence:
+          - ev-041
+          - ev-027
+          - ev-042
+      spread:
+        reason: Firm quotes, spread not published; no measurement.
+        evidence:
+          - ev-038
+          - ev-012
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  regulatory:
+    score: 68
+    confidence: high
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-004
+      - ev-005
+      - ev-044
+      - ev-051
+    sub_scores:
+      licence: 75
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Contracting entity Bitpanda GmbH holds a MiCA CASP authorisation (FMA) for custody, exchange and execution
+          passported to DE.
+        not_higher: It does not operate a trading platform and is not itself a bank/investment firm/EMI.
+        evidence:
+          - ev-003
+          - ev-004
+          - ev-001
+      warnings:
+        reason:
+          'FMA fine of EUR 70,000 on Bitpanda GmbH (14 Aug 2026) for MiCAR white-paper and marketing breaches: a smaller
+          fine for other breaches within 60 months.'
+        not_higher: The FMA fined Bitpanda GmbH EUR 70,000 on 14 Aug 2026 for MiCAR white-paper and marketing breaches.
+        evidence:
+          - ev-044
+      jurisdiction:
+        reason:
+          Austrian entity, Austrian law without restricting mandatory home consumer law, no arbitration clause, external
+          routes (FMA, conciliation bodies, BaFin/Bundesbank conciliation) named.
+        not_higher: These are not shown to be binding on the platform.
+        evidence:
+          - ev-001
+          - ev-051
+          - ev-005
+    basis:
+      licence:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  privacy:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-045
+      - ev-047
+      - ev-048
+      - ev-049
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          Play data safety declares collection of precise location, a 25 fault; verification includes ID, utility bill,
+          PEP and video/biometrics.
+        not_higher: The Play data-safety declaration states collection of precise location.
+        evidence:
+          - ev-048
+          - ev-045
+      data-use:
+        reason:
+          Targeting and partner advertising on legitimate interest and ad tracking with consent; Play declares device
+          IDs shared for advertising; consent withdrawable, so not 0.
+        not_higher: Data are used for targeting and partner advertising, and Google Play declares device IDs shared for advertising.
+        evidence:
+          - ev-047
+          - ev-048
+      data-jurisdiction:
+        reason: Controller Bitpanda GmbH (Vienna); data generally processed in the EEA.
+        not_higher: Transfers on adequacy, SCCs or BCRs, so not limited to adequacy countries.
+        evidence:
+          - ev-049
+          - ev-005
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-021
+      - ev-027
+      - ev-038
+      - ev-046
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 75
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-046
+      interface:
+        reason: No interface test.
+        evidence:
+          - ev-001
+          - ev-027
+      support-quality:
+        reason:
+          24/7 chat with human escalation, weekday calls in German; complaints get an initial decision within 3-5 business
+          days; external routes named.
+        not_higher: No support test.
+        evidence:
+          - ev-050
+          - ev-051
+          - ev-052
+      transparency:
+        reason: Dated, versioned terms and cost documents, and a public status page with incident history beyond 12 months.
+        not_higher: No reserve attestation or audited statements found.
+        evidence:
+          - ev-053
+          - ev-021
+          - ev-038
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-040
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-058
+      - ev-059
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          No public order book; the fee is fixed at 0.99 % for BTC at both sizes, but the spread inside the firm quote
+          is not published and no size quote exists, so the all-in cost at EUR 100 and EUR 10,000 is not fixed.
+        evidence:
+          - ev-040
+          - ev-058
+          - ev-059
+      execution-model:
+        reason:
+          Bitpanda GmbH is disclosed as counterparty on firm quotes and sole principal on Fusion; no order execution
+          policy is among the published legal documents.
+        not_higher: No order execution policy is published for the firm-quote or Fusion flows.
+        evidence:
+          - ev-054
+          - ev-040
+          - ev-055
+          - ev-053
+    basis:
+      depth-slippage:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-030
+      - ev-041
+      - ev-042
+      - ev-056
+      - ev-057
+      - ev-060
+      - ev-061
+      - ev-062
+    sub_scores:
+      sepa: 100
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA deposits and withdrawals in EUR are free of Bitpanda charges (help article read 5 Nov 2026, ev-060).
+          SEPA Instant is offered for EUR deposits and withdrawals around the clock, with the bank leg taking at most ten
+          seconds and funds arriving within minutes, at no extra Bitpanda charge (blog of 29 Nov 2021, read 5 Nov 2026, ev-062);
+          the status incident of 21 Mar 2026 on SEPA Instant deposits and withdrawals shows the service is still offered in
+          both directions (ev-057). Standard transfers are processed within 1 business day (ev-061). SEPA Instant in both
+          directions, free of platform fees, with stated settlement times. The wait of 1 to 2 business days that may apply
+          before a withdrawal after a recent fiat deposit (ev-061) is not a SEPA hold of more than 5 business days.
+        evidence:
+          - ev-042
+          - ev-056
+          - ev-057
+          - ev-041
+          - ev-060
+          - ev-061
+          - ev-062
+      cards:
+        reason:
+          Card deposits exist with published limits and card payouts exist for PLN, SEK, DKK, HUF and CZK, but no card
+          fee is published and Bitpanda's fee and support pages were not readable (404/403); the 25 fault (over 3 %) depends
+          on unread pages, so not rated.
+        evidence:
+          - ev-030
+          - ev-042
+      local-rails:
+        reason: Rated jurisdiction uses EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'

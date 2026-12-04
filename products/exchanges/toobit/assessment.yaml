@@ -1,0 +1,449 @@
+product_id: exchanges/toobit
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 46
+    confidence: low
+    evidence:
+      - ev-004
+      - ev-006
+      - ev-017
+      - ev-020
+      - ev-021
+      - ev-024
+      - ev-031
+      - ev-034
+      - ev-036
+      - ev-037
+      - ev-043
+      - ev-044
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 50
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          "The Terms say withdrawals leave 'the omnibus user account held by the Platform' and that 'The Company
+          maintains full custody of the assets', with no ownership, segregation or insolvency clause (25: silent on ownership);
+          no custody authorisation."
+        evidence:
+          - ev-006
+          - ev-004
+          - ev-034
+      proof-of-reserves:
+        reason:
+          'PoR page (last updated 1 Oct 2026) with reserve ratios against user assets (104-108 %), a Merkle root and
+          open-source verifier: a liabilities proof within 12 months run without a published attestor report.'
+        not_higher:
+          Hacken's engagement of 28 Apr 2026 is an implementation review, not a published snapshot attestation within
+          6 months.
+        evidence:
+          - ev-036
+          - ev-020
+          - ev-021
+          - ev-037
+      incidents:
+        reason:
+          Dated DefiLlama search, dated news search (hack, breach, withdrawals suspended, outage) and CourtListener
+          found no loss or data incident.
+        not_higher: No status page.
+        evidence:
+          - ev-031
+          - ev-017
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): Google Authenticator and passkeys
+          are available; no non-SMS factor required by default and no allowlist or new-address delay; the Shield Fund has
+          no insurer or claim terms, so 50 is not met.'
+        evidence:
+          - ev-043
+          - ev-024
+          - ev-004
+          - ev-044
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  control:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-005
+      - ev-014
+      - ev-015
+      - ev-039
+      - ev-040
+      - ev-042
+    sub_scores:
+      on-chain-withdrawal: 100
+      limits: 25
+      waiting-times: 0
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'Public exchangeInfo endpoint: 18 of the 20 assets withdrawable on-chain (XLM network disabled, XMR not tradable),
+          with networks and fees per asset published.'
+        evidence:
+          - ev-014
+          - ev-015
+          - ev-039
+      limits:
+        reason:
+          No withdrawal limits per KYC level are published after a recorded search (Terms, Support Center, KYC article,
+          help centre).
+        evidence:
+          - ev-042
+          - ev-040
+          - ev-004
+      waiting-times:
+        reason:
+          "Terms clause 7.4: withdrawals 'may take up to three (3) days' and larger withdrawals 'up to thirty (30)
+          days', a stated hold of more than 7 days in normal operation."
+        evidence:
+          - ev-004
+      freeze-policy:
+        reason:
+          Suspension, freezing or termination at Toobit's sole discretion, including a catch-all reason, without prior
+          notice and with no obligation to give grounds; no external complaint route; not 0 because Warsaw courts with mandatory
+          consumer law are available.
+        evidence:
+          - ev-005
+          - ev-003
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 100
+    confidence: low
+    evidence:
+      - ev-019
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: null
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: BTC/USDT spot taker 0 % at the entry tier. Other flow: Buy crypto
+          by card or third-party providers, fees not shown before login.'
+        evidence:
+          - ev-038
+          - ev-040
+          - ev-041
+          - ev-019
+      deposit-withdrawal-fees:
+        reason:
+          No SEPA rail or fiat balance is documented and EUR enters only by card, third-party providers or P2P; but
+          no search for a fiat withdrawal route is recorded for this sub-criterion and the providers' payment methods (where
+          a sell or payout route would appear) show only after an amount is entered and were not read, so 'no fiat withdrawal
+          is offered' is not established (BTC withdrawal fee 0.0004 BTC on the fee page, 0.00005 BTC in the API).
+        evidence:
+          - ev-040
+          - ev-019
+          - ev-039
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: route 1 median half-spread of BTC/USDT 0.001 bp (ev-depth-2026-10-30),
+          at most 0.10 %. Card and provider markups are unpublished.'
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-019
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-032
+      - ev-034
+      - ev-035
+      - ev-045
+      - ev-046
+    sub_scores:
+      licence: 0
+      warnings: 75
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Toobit serves Germany through Elyndret Sp. z o.o., which holds no MiCA authorisation; its Polish VASP entry
+          is struck off and never authorised CASP activity.
+        evidence:
+          - ev-034
+          - ev-032
+          - ev-001
+      warnings:
+        reason:
+          'Dated searches of 5 Nov 2026: the KNF public warnings list of the contracting entity''s home supervisor returns
+          no warning for "toobit" or "Elyndret" (ev-045); I-SCAN shows only the FMA warning of 2023 on the impostor domain
+          toobit-gb.me (ev-046, ev-035), which does not count; the census warning lists and the ESMA register files show no
+          entry (ev-034). The Polish VASP register authority publishes the register but no enforcement list was found. No
+          warning, sanction or enforcement action within 60 months is found after these searches. The KNF list shows current
+          warnings only, so the absence of any action at any time (100) is not shown.'
+        evidence:
+          - ev-035
+          - ev-034
+          - ev-045
+          - ev-046
+      jurisdiction:
+        reason:
+          Polish contracting entity (covered), Polish law with the consumer's mandatory home law preserved and exclusive
+          Warsaw courts, but no external complaint route named.
+        evidence:
+          - ev-003
+          - ev-001
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 22
+    confidence: low
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-026
+      - ev-029
+      - ev-042
+    sub_scores:
+      kyc-scope: 75
+      data-use: 0
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          ID upload and, where required, facial verification at the advanced level (ev-042); no proof of address at
+          entry; income, net worth and source of funds 'may' be collected (ev-010), not shown as required from every customer;
+          GPS only with permission; the policy's 'device identifiers' are not shown to be hardware identifiers.
+        not_higher: No published retention limit or no-marketing statement.
+        evidence:
+          - ev-042
+          - ev-010
+      data-use:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, single cases): the policy uses data to advertise the platform
+          on third-party websites and the App Store label declares identifiers used to track (ev-011, ev-026); browser cookie
+          settings and the iOS tracking prompt are not a refusal the platform offers, so third-party advertising has no way
+          to refuse.'
+        evidence:
+          - ev-011
+          - ev-026
+          - ev-029
+      data-jurisdiction:
+        reason:
+          The policy names Future Planet Pte. Ltd. (Cayman Islands) as provider, not the EU entity; transfers rest on
+          blanket consent without named safeguards.
+        evidence:
+          - ev-010
+          - ev-012
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-009
+      - ev-024
+      - ev-036
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-042
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: the KYC article states review usually within 1 hour, up to 48 hours (ev-042); taking
+          the stated maximum, verification and a card purchase stay within 72 hours.'
+        not_higher: The maximum exceeds 24 hours and screens are not documented.
+        evidence:
+          - ev-042
+          - ev-040
+      interface:
+        reason: No WhatTheChain interface test on file.
+        evidence:
+          - ev-024
+      support-quality:
+        reason: No WhatTheChain support test on file (lead ruling).
+        evidence:
+          - ev-009
+      transparency:
+        reason: Dated Terms and a public fee-rate policy with withdrawal fees; no status page or incident reports.
+        evidence:
+          - ev-001
+          - ev-038
+          - ev-039
+          - ev-036
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-013
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1, BTC/USDT, 3 snapshots on 2 days, 0 not filled: median slippage 0.0 bp (p90 0.0 bp) for a EUR 10,000
+          buy; the measured book is a USDT pair of a venue rated for the EUR jurisdiction DE (no EUR pair exists).'
+        evidence:
+          - ev-depth-2026-10-30
+      execution-model:
+        reason:
+          Own order book where Toobit states it is not a counterparty, but no published matching rules or execution
+          policy.
+        evidence:
+          - ev-009
+          - ev-013
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-019
+      - ev-027
+      - ev-040
+      - ev-041
+    sub_scores:
+      sepa: null
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          Buy crypto payment methods appear only after an amount is entered and were not read, so the absence of a SEPA
+          rail through providers is not established (rule 6).
+        evidence:
+          - ev-040
+          - ev-019
+      cards:
+        reason:
+          Card purchases exist (EUR 11-25,200), but provider fees are not stated pre-login; no card payouts; no band
+          applicable.
+        evidence:
+          - ev-040
+          - ev-041
+      local-rails:
+        reason: Rated jurisdiction DE uses EUR.
+        evidence:
+          - ev-027
+    basis:
+      sepa:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

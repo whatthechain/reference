@@ -1,0 +1,461 @@
+product_id: exchanges/cash-app
+method_version: 1.5.0
+rated_for: US
+criteria:
+  security:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-020
+      - ev-022
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-040
+      - ev-042
+    sub_scores:
+      custody-model: 50
+      proof-of-reserves: 25
+      incidents: 50
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          Terms state title stays with the customer, assets are not company property nor subject to creditors and are
+          not lent or hypothecated unless instructed; Block holds money transmitter licences and an NYDFS BitLicense but no
+          bank, trust or qualified-custodian charter is shown for the US offer, so 75 is not met in full.
+        evidence:
+          - ev-004
+          - ev-005
+          - ev-006
+          - ev-020
+          - ev-022
+      proof-of-reserves:
+        reason:
+          Only a 1:1 full-reserve claim without figures is published; no proof including liabilities was found after
+          a recorded search of cash.app and DefiLlama.
+        evidence:
+          - ev-006
+          - ev-037
+      incidents:
+        reason:
+          "Both searches are recorded: DefiLlama (2026-10-19) and the customer-data search of 2026-10-21, with Block's
+          8-K read. DefiLlama has no hack. The 8-K reports that on 10 Dec 2021 a former employee downloaded Cash App Investing
+          reports with names and brokerage account numbers of about 8.2 million US customers (disclosed 4 Apr 2022). That
+          was 58 months ago, inside the 37-60 month band, so it caps at 50. No incident within 36 months is recorded, so 25
+          does not apply."
+        evidence:
+          - ev-037
+          - ev-036
+          - ev-042
+      protection-mechanisms:
+        reason:
+          A PIN/biometric Security Lock for moving money exists but is optional; no authenticator, passkey, allowlist
+          or withdrawal delay is documented, so the 50 conditions are not met.
+        evidence:
+          - ev-034
+          - ev-040
+          - ev-035
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  control:
+    score: 30
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-017
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 25
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Only BTC of the 20-asset list can be withdrawn on-chain; USDC leaves only by conversion from USD, so fewer
+          than 10 assets.
+        not_higher: Only BTC of the 20-asset list can be withdrawn on-chain.
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-009
+          - ev-010
+      limits:
+        reason:
+          On-chain sending limits are shown only in the app (ev-012); only deposit and Lightning caps are published,
+          so no withdrawal limit figures per level are published.
+        not_higher: No withdrawal limit figures are published; on-chain sending limits are shown only in the app.
+        evidence:
+          - ev-012
+          - ev-007
+          - ev-011
+          - ev-027
+      waiting-times:
+        reason:
+          Maximum times by speed are stated (Standard 24 h, Priority 10 min), but bitcoin bought by bank transfer cannot
+          leave until a holding period ends, a post-purchase hold that caps at 50; its length is not stated.
+        not_higher: Bitcoin bought by bank transfer is held for a holding period of unstated length before it can leave.
+        evidence:
+          - ev-017
+          - ev-027
+      freeze-policy:
+        reason:
+          Block may suspend or terminate at its sole discretion and freeze any transaction for any reason, with notice;
+          notice is given and state complaint routes exist, so not 0.
+        not_higher: Block may suspend or terminate at its sole discretion and freeze any transaction for any reason.
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-026
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-014
+      - ev-015
+      - ev-017
+      - ev-039
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 100
+      spread: 50
+    reasons:
+      trading-fees:
+        reason:
+          A EUR 1,000 buy falls in the USD 1,000-1,999 tier at 0.9 % for all payment methods (above 0.25 %, at most
+          1.00 %).
+        evidence:
+          - ev-014
+      deposit-withdrawal-fees:
+        reason:
+          Standard transfers out to the linked bank are free and a Standard on-chain BTC withdrawal is free (ev-017).
+          The terms' Section I fee list for the cash balance (ev-039) covers bank transfers out and paper-money deposits but
+          lists no fee for adding cash from a linked bank, so under the lead's ruling that deposit counts as zero. The round
+          trip is at most EUR 2.
+        evidence:
+          - ev-039
+          - ev-017
+      spread:
+        reason: Published spread range 0 % to 0.75 % for buys under USD 2,000; midpoint 0.375 % lies in the 0.30-1.00 % band.
+        evidence:
+          - ev-015
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  regulatory:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-028
+      - ev-029
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-052
+    sub_scores:
+      licence: 75
+      warnings: 25
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Block, Inc. holds state money transmitter licences (NMLS 942933), an NYDFS BitLicense and FinCEN MSB registration
+          for the services it provides.
+        not_higher: It is not a bank or trust company.
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-022
+          - ev-019
+      warnings:
+        reason:
+          In January 2025 Block, Inc., the contracting entity, agreed with 48 state financial regulators to pay a USD
+          80 million fine for Bank Secrecy Act and AML violations concerning Cash App (ev-023, ev-047), an AML penalty within
+          60 months. The CFPB consent order of 16 Jan 2025 (ev-052) adds a USD 55 million civil money penalty and USD 75-120
+          million redress for consumer-protection and Regulation E violations, with conduct and compliance provisions but
+          no bar on new customers or on the service, so the 0 fault is not met. The NYDFS consent order of 10 Apr 2025 (ev-048),
+          read in full (21 pages), imposes a USD 40 million penalty for BSA/AML and OFAC failings and an independent monitor
+          for 12 months, with no bar; the 10-K reports a pending multistate Attorneys General investigation. I-SCAN has no
+          entry naming Block or cash.app (ev-050).
+        evidence:
+          - ev-023
+          - ev-047
+          - ev-048
+          - ev-049
+          - ev-050
+          - ev-052
+      jurisdiction:
+        reason:
+          Block is established in the US, but by default disputes go to individual NAM arbitration (30-day opt-out only),
+          so the court access 75 requires is not the default.
+        evidence:
+          - ev-028
+          - ev-029
+          - ev-022
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  privacy:
+    score: 36
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-010
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+    sub_scores:
+      kyc-scope: null
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Terms say Block 'may require' source of funds and employment information and the notice lists biometrics and
+          'location', but neither states whether these are asked of every customer nor whether location is precise, so no
+          anchor can be decided.
+        evidence:
+          - ev-003
+          - ev-030
+          - ev-010
+      data-use:
+        reason:
+          From Feb 2026 data are used for personalised ads for other brands and masked identifiers shared with ad-tech
+          providers, with an in-app opt-out; the policy is more data-using than the Play label and decides.
+        evidence:
+          - ev-031
+          - ev-033
+      data-jurisdiction:
+        reason:
+          Controller Block, Inc. is in the US (covered); data may be stored in the US and many other countries with
+          no transfer safeguards named.
+        evidence:
+          - ev-030
+          - ev-032
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-010
+      - ev-014
+      - ev-034
+      - ev-036
+      - ev-040
+      - ev-041
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No onboarding test and no stated review time.
+        evidence:
+          - ev-040
+          - ev-041
+      interface:
+        reason: Needs an interface test; no screenshots read.
+        evidence:
+          - ev-014
+          - ev-010
+      support-quality:
+        reason: 24/7 in-app chat and a phone line seven days a week.
+        not_higher: No published complaint procedure with a response deadline.
+        evidence:
+          - ev-034
+          - ev-005
+      transparency:
+        reason:
+          The fee and spread tables, dated terms (updated 11 Sep 2026) and a public status page with incidents from
+          Apr 2025 to Sep 2026 meet 75. Block's audited 10-K, which would decide 100, was not read. Under revised rule 9 the
+          met anchor is the score, with confidence low.
+        evidence:
+          - ev-001
+          - ev-014
+          - ev-036
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: 70
+    confidence: low
+    evidence:
+      - ev-005
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-043
+      - ev-044
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          No order book; published pricing fixes the large purchase (above USD 2,000, the EUR 10,000 equivalent) at
+          0 % fee and zero spread, while the EUR 100 equivalent pays a 2.0 % fee plus a 0-0.75 % spread; whatever the small-size
+          spread, the small purchase is dearer, so the large purchase carries no premium (at most 0.05 %).
+        evidence:
+          - ev-014
+          - ev-015
+          - ev-016
+          - ev-043
+          - ev-044
+      execution-model:
+        reason: Block is the disclosed counterparty at its Conversion Rate; no order execution policy is published.
+        evidence:
+          - ev-016
+          - ev-005
+    basis:
+      depth-slippage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-039
+      - ev-040
+    sub_scores:
+      sepa: na
+      cards: 75
+      local-rails: 50
+    reasons:
+      sepa:
+        reason: US offer outside the SEPA area.
+        evidence:
+          - ev-002
+      cards:
+        reason:
+          Bitcoin can be bought with a linked debit card and instant transfers to a linked card (payouts) are offered
+          at 0.5-2.5 %; no card-specific purchase fee is published, so 100 is not met.
+        evidence:
+          - ev-040
+          - ev-039
+      local-rails:
+        reason:
+          USD via linked bank account (ACH), standard withdrawal free in 1-3 business days; instant transfers cost 0.5-2.5
+          % (USD 5 or more on EUR 1,000), above the EUR 2 of 75.
+        evidence:
+          - ev-039
+          - ev-040
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'

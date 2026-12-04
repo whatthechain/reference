@@ -1,0 +1,139 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/gemini
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-11-09'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-11-09'
+events:
+  - id: evt-2022-data
+    kind: data
+    start: '2022'
+    subject: users
+    summary:
+      E-mail addresses and partial phone numbers of about 5.3 million customers gathered through a third-party vendor
+      incident (HIBP traces it to Twilio/Authy) and used for phishing; no Gemini account information or systems affected per
+      Gemini.
+    evidence:
+      - ev-062
+      - ev-063
+  - id: evt-2022-data-2
+    kind: data
+    start: '2022'
+    subject: users
+    summary:
+      Two third-party vendor incidents (one in autumn 2022) exposed names, e-mail addresses and partial phone numbers
+      of a limited number of UK and EEA customers; ICO and DPC informed per the client e-mail reported by The Block.
+    evidence:
+      - ev-064
+  - id: evt-2022-theft
+    kind: theft
+    start: '2022-02-12'
+    amount: 36000000
+    currency: USD
+    amount_usd: 36000000
+    amount_basis: tracker
+    compensation: unknown
+    subject: partner
+    summary:
+      Attackers used IRA Financial's master API key to consolidate and withdraw about USD 36 m of BTC and ETH from its
+      customers' sub-accounts at Gemini; no breach of Gemini's own systems is listed (IRA Financial later sued Gemini).
+    evidence:
+      - ev-015
+      - ev-070
+  - id: evt-2022-suspension
+    kind: suspension
+    start: '2022-11'
+    subject: partner
+    summary:
+      Gemini Earn withdrawals froze when Genesis Global Capital stopped redemptions; more than 230,000 Earn investors
+      could not withdraw; assets were later returned in kind through the Genesis bankruptcy and settlements.
+    evidence:
+      - ev-072
+      - ev-071
+      - ev-031
+  - id: evt-2023-insolvency
+    kind: insolvency
+    start: '2023-01-19'
+    subject: partner
+    summary:
+      Chapter 11 filing (S.D.N.Y.) of the Earn lending partner, holding more than USD 900 m of Gemini customers' funds;
+      per the SEC dismissal of Jan 2026 Earn investors received a 100 % in-kind return of their crypto; 376 arbitrations for
+      additional interest pending in Jul 2026.
+    evidence:
+      - ev-073
+      - ev-011
+      - ev-031
+      - ev-068
+  - id: evt-2024-enforcement
+    kind: enforcement
+    start: '2024-02-28'
+    amount: 37000000
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: NYDFS
+      country: US
+    subject: platform
+    summary:
+      Settlement with a USD 37 m penalty and a USD 40 m contribution to the Genesis bankruptcy for Earn customers, for
+      due-diligence, monitoring, reserve and compliance failures in the Earn programme.
+    evidence:
+      - ev-068
+  - id: evt-2024-data
+    kind: data
+    start: '2024-06-03'
+    end: '2024-06-07'
+    subject: users
+    summary:
+      A service provider of an ACH banking partner had potential unauthorised access to names and bank account and routing
+      numbers of about 15,000 customers; no evidence of customer impact per Gemini.
+    evidence:
+      - ev-065
+      - ev-066
+  - id: evt-2024-enforcement-2
+    kind: enforcement
+    start: '2024-06-14'
+    amount: 50000000
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: New York Attorney General
+      country: US
+    subject: platform
+    summary:
+      Settlement returning about USD 50 m of digital assets to Earn investors and barring Gemini from crypto lending
+      programmes in New York.
+    evidence:
+      - ev-071
+  - id: evt-2025-enforcement
+    kind: enforcement
+    start: '2025-01-13'
+    amount: 5000000
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: CFTC
+      country: US
+    subject: platform
+    summary:
+      Consent order with a permanent injunction and USD 5 m civil penalty for misleading statements to the CFTC in 2017
+      on a bitcoin futures self-certification; on 27 May 2026 the CFTC joined Gemini in a motion for relief from the judgment
+      (outcome not read).
+    evidence:
+      - ev-029
+      - ev-030

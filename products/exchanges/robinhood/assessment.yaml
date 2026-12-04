@@ -1,0 +1,422 @@
+product_id: exchanges/robinhood
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-071
+      - ev-072
+      - ev-083
+      - ev-086
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          Robinhood Europe holds clients' cryptoassets as custodian in omnibus wallets recorded per account and separate
+          from its corporate wallets, under its MiCA custody authorisation, and the audited 2025 statements keep them off
+          balance sheet.
+        not_higher: Only 'the majority' in cold storage is stated, no number.
+        evidence:
+          - ev-064
+          - ev-065
+          - ev-083
+          - ev-066
+      proof-of-reserves:
+        reason:
+          No proof of reserves found in the EU disclosure library and help centre; the audited 2025 financial statements
+          (EY) report EUR 42 m of customer crypto-assets, which is the 25 anchor.
+        not_higher: No liabilities-inclusive proof.
+        evidence:
+          - ev-066
+          - ev-007
+      incidents:
+        reason:
+          "Dated searches of DefiLlama (2026-10-29: only a USD 8,200 social-account takeover of Jan 2023, not a platform
+          loss), SlowMist (2026-10-30) and news for Robinhood Europe (2026-10-29) and for customer-data incidents (2026-10-21)
+          found no loss or data incident of Robinhood Europe, the 75 anchor; the group's US data incident of 3 Nov 2021 is
+          not counted (see note). Committee ruling of 2026-11-03: a group incident counts for a subsidiary on the same platform
+          or systems; whether the EU app shares the US systems is to be researched; kept at 75 until then."
+        not_higher: No EU status page.
+        evidence:
+          - ev-086
+          - ev-010
+          - ev-008
+          - ev-066
+          - ev-009
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): 2FA/MFA is required to enable
+          crypto transfers, the factor type is not stated on the EU pages read; 50 is not shown.'
+        evidence:
+          - ev-071
+          - ev-072
+          - ev-065
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-070
+      - ev-071
+      - ev-072
+      - ev-073
+      - ev-074
+      - ev-075
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          '13 of the 20 run assets have withdrawal address formats in the transfers article (BTC, ETH, BNB, XRP, USDC,
+          SOL, HYPE, DOGE, LINK, NEAR, XLM, BCH, ADA): at least 10, but not 14 (ZEC listed without a format).'
+        evidence:
+          - ev-073
+          - ev-071
+      limits:
+        reason:
+          Fiat limits are published (SEPA withdrawals EUR 100,000 per business day) but no crypto withdrawal limit figures,
+          which is the 50 anchor.
+        evidence:
+          - ev-070
+          - ev-071
+      waiting-times:
+        reason:
+          Each transfer's security review 'usually takes a few minutes', a typical time without a maximum; the transfers
+          policy states no maximum.
+        evidence:
+          - ev-071
+          - ev-072
+      freeze-policy:
+        reason:
+          Pauses and terminations without notice are tied to listed reasons (default, fraud, sanctions, legal requirement,
+          suspected crime) and the Bank of Lithuania route is named, but ordinary termination needs only 30 days' notice (<
+          2 months), so 50; liquidation after termination is possible.
+        evidence:
+          - ev-074
+          - ev-072
+          - ev-075
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 65
+    confidence: medium
+    evidence:
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-070
+      - ev-071
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 100
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The documented Buy flow (crypto page, Buy, EUR amount) costs 0.95 % of the euro amount, between 0.25 % and
+          1.00 %.
+        evidence:
+          - ev-067
+          - ev-069
+      deposit-withdrawal-fees:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, single cases): SEPA deposits and withdrawals are free and Robinhood
+          charges EUR 0 for crypto transfers; only the platform's own fee counts, not the estimated network fee, so the round
+          trip at the platform's fee is EUR 0."
+        evidence:
+          - ev-067
+          - ev-070
+          - ev-071
+      spread:
+        reason:
+          Orders are filled OTC by third-party market makers; no spread or markup figure, pre-login quote or test purchase
+          is on file.
+        evidence:
+          - ev-068
+          - ev-067
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-062
+      - ev-066
+      - ev-074
+      - ev-075
+      - ev-083
+      - ev-084
+      - ev-085
+      - ev-089
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Robinhood Europe, UAB is the contracting entity and holds MiCA authorisation for custody, execution, reception
+          and transmission and transfer (all services, 75), and is itself a Bank of Lithuania-licensed financial brokerage
+          firm (investment firm, category A) and payment institution.
+        evidence:
+          - ev-062
+          - ev-083
+          - ev-066
+      warnings:
+        reason:
+          No measure against Robinhood Europe, UAB in the live Bank of Lithuania enforcement measures list (all 514
+          entries to 29 Oct 2026, ev-089, replacing the 6 Aug 2025 capture ev-085) and no I-SCAN warning (ev-087), but FINRA's
+          March 2025 fine on sister companies Robinhood Financial and Robinhood Securities includes AML and CIP failings within
+          36 months (ev-084), which caps at 50.
+        evidence:
+          - ev-084
+          - ev-085
+          - ev-089
+      jurisdiction:
+        reason:
+          Contracting entity in Vilnius; Lithuanian law with the courts of the client's residence available and the
+          Bank of Lithuania consumer dispute route named.
+        not_higher: The terms do not state that mandatory home consumer law is preserved or that the route binds the platform.
+        evidence:
+          - ev-074
+          - ev-075
+          - ev-062
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-077
+      - ev-078
+    sub_scores:
+      kyc-scope: 75
+      data-use: null
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason: ID matched with a selfie at entry; source of funds and wealth only 'occasionally' on request.
+        not_higher: Retention up to seven years with no legal-minimum statement or marketing exclusion for KYC data.
+        evidence:
+          - ev-077
+          - ev-078
+      data-use:
+        reason:
+          "The EU privacy policy processes marketing/advertising and tracking data and receives data from advertising
+          partners, but neither a consent nor a refusal option is recorded, and no EU app store label is on file (lead's
+          ruling: null)."
+        evidence:
+          - ev-077
+      data-jurisdiction:
+        reason:
+          Controller Robinhood Europe, UAB (LT); most systems hosted in the US with transfers to US group companies
+          under SCCs or adequacy decisions, storage location stated; storage outside the EEA rules out 100.
+        evidence:
+          - ev-077
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-062
+      - ev-066
+      - ev-067
+      - ev-069
+      - ev-071
+      - ev-075
+      - ev-076
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No WhatTheChain test and no stated review time for the EU account.
+        evidence:
+          - ev-071
+      interface:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-069
+          - ev-071
+      support-quality:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-076
+          - ev-075
+      transparency:
+        reason:
+          Dated Client Agreement (15 Oct 2026) and fee schedule published, audited 2025 financial statements too, but
+          no EU status page or incident reports (the US status page lists nothing after Apr 2022), so 75 and therefore 100
+          are not met.
+        evidence:
+          - ev-062
+          - ev-067
+          - ev-066
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-062
+      - ev-067
+      - ev-068
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          No public order book; the 0.95 % fee is flat but market-maker prices are not published and no quotes at EUR
+          100 and EUR 10,000 are on file.
+        evidence:
+          - ev-067
+          - ev-068
+      execution-model:
+        reason:
+          Orders are executed OTC with selected third-party market makers acting as counterparty under a published Order
+          Execution Policy Summary.
+        not_higher: Venue choice is at Robinhood's discretion and no venue list or conflicts disclosure is recorded.
+        evidence:
+          - ev-068
+          - ev-062
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 67
+    confidence: medium
+    evidence:
+      - ev-067
+      - ev-070
+    sub_scores:
+      sepa: 100
+      cards: 0
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA and SEPA Instant deposits and withdrawals, no Robinhood fee for money transfers, with stated times (seconds
+          by Instant, otherwise within 2 business days).
+        evidence:
+          - ev-070
+      cards:
+        reason: No card funding method in the EU bank-transfer help pages and fee schedule searched on 29 Oct 2026.
+        evidence:
+          - ev-070
+          - ev-067
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,482 @@
+product_id: exchanges/digifinex
+method_version: 1.5.0
+rated_for: CH
+criteria:
+  security:
+    score: 54
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-058
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 50
+      incidents: 75
+      protection-mechanisms: 75
+    reasons:
+      custody-model:
+        reason:
+          The Terms describe funds 'belonging to the customer' held in the company's centralised custody addresses but
+          contain no segregation, lending or insolvency clause (read in full) and do not name the holding entity beyond 'Digifinex',
+          so 25; not 50 for lack of segregation and no-use terms.
+        evidence:
+          - ev-014
+          - ev-015
+          - ev-016
+          - ev-001
+      proof-of-reserves:
+        reason:
+          Merkle-tree proof including users' liabilities with a snapshot of 26 May 2026 (within 12 months), run by DigiFinex
+          without an attestor ('currently looking at involving third-party audit partners'), so 50, not 75.
+        evidence:
+          - ev-019
+          - ev-020
+      incidents:
+        reason:
+          Dated searches of DefiLlama hacks (ev-052), rekt.news and SlowMist (all 2,285 events read on 5 Nov 2026, ev-058)
+          for losses, and of web news, court records (ev-053) and the help centre for data incidents, found none within 36
+          or 60 months. The Sep 2025 batch wallet upgrade suspended networks for unstated periods but is not shown to exceed
+          30 days (ev-050).
+        not_higher: No public status page or incident log.
+        evidence:
+          - ev-052
+          - ev-053
+          - ev-050
+          - ev-051
+          - ev-058
+      protection-mechanisms:
+        reason:
+          Google Authenticator must be enabled before any on-chain withdrawal (non-SMS factor required by default) and
+          withdrawals are blocked for 24 hours after a password change.
+        not_higher: U2F keys are offered but no insurance or compensation fund is published.
+        evidence:
+          - ev-022
+          - ev-021
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-017
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-039
+      - ev-040
+      - ev-041
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 0
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The public /v3/currencies endpoint shows on-chain withdrawal enabled for 14 of the 20 assets with networks
+          per asset; TRX, HYPE and NEAR disabled and XMR, RAIN, USDE not listed, so fewer than 18.
+        evidence:
+          - ev-028
+          - ev-027
+      limits:
+        reason:
+          Crypto withdrawal limits per level are published (10,000 USDT/day without KYC, 100,000 USDT after real-name
+          verification), but there is no fiat rail and so no fiat limits, which is the 50 anchor.
+        evidence:
+          - ev-025
+          - ev-026
+          - ev-039
+      waiting-times:
+        reason:
+          Automatic processing with arrival typically about 10 minutes after block confirmation, but no maximum stated
+          (the Terms warn of offline-key delays of 48 hours or more), so 50.
+        evidence:
+          - ev-024
+          - ev-017
+      freeze-policy:
+        reason:
+          The Terms let DigiFinex refuse any order or transaction 'at any time and in our sole discretion, without giving
+          any reason and without notice', with no external complaint route and disputes only to Singapore mediation, SIAC
+          arbitration or Singapore courts (outside the covered jurisdictions), the 0 anchor.
+        evidence:
+          - ev-039
+          - ev-040
+          - ev-041
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: 52
+    confidence: medium
+    evidence:
+      - ev-027
+      - ev-029
+      - ev-030
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-056
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: 0
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: BTC/USDT spot taker 0.200 % at the entry tier, more than 0.10
+          % and at most 0.25 %. Other flows: the Express card route via vendors (about 3.5 % in older articles) and P2P USDT
+          purchase (no fee stated).'
+        evidence:
+          - ev-030
+          - ev-032
+          - ev-033
+          - ev-035
+          - ev-036
+          - ev-034
+      deposit-withdrawal-fees:
+        reason:
+          No fiat withdrawal is offered (no bank rail, no fiat pairs; fiat enters only via third-party vendors or P2P),
+          the 0 anchor.
+        evidence:
+          - ev-034
+          - ev-029
+          - ev-027
+      spread:
+        reason:
+          The default buy flow is not established and there is no route 1 measurement on file (only a single context
+          snapshot, half-spread about 0.006 %); Express rates appear only after amount entry.
+        evidence:
+          - ev-056
+          - ev-032
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-006
+      - ev-010
+      - ev-011
+      - ev-041
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-057
+      - ev-059
+      - ev-060
+    sub_scores:
+      licence: null
+      warnings: null
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          'DigiFinex serves CH (not excluded, app in the CH storefront) and no FINMA authorisation, FinTech licence
+          or SRO membership of DigiFinex or its named entities is in the searched registers, including the SRO member search
+          (ev-054); whether a foreign platform serving Swiss residents cross-border needs a FINMA authorisation or SRO affiliation
+          is not on file, so the 0 fault (serving without the required authorisation) is not shown, and no provisional or
+          foreign registration exists for 25. TODO(legal), research backlog L1: whether cross-border service into CH needs
+          a FINMA authorisation or SRO affiliation (committee ruling of 2026-11-03); not rated until counsel answers.'
+        evidence:
+          - ev-054
+          - ev-002
+          - ev-011
+          - ev-006
+      warnings:
+        reason:
+          Census warning snapshots (ev-055), a dated I-SCAN search and the full FINMA warning list of 5 Nov 2026 (ev-057),
+          CourtListener (ev-053) and web searches found no warning or action naming DigiFinex. AUSTRAC's virtual asset registration
+          actions (Dec 2018 to Aug 2026) and enforcement actions (2009 to Nov 2026) name no Digifinex entity, and the group's
+          Australian company Digifinex Australia Pty Ltd is on AUSTRAC's register without conditions (ev-059, ev-060). The
+          entity serving CH is not identified (the Terms name only 'Digifinex', ev-001), so its supervisor, if any, cannot
+          be fixed, and the clean record of 75 is not established.
+        evidence:
+          - ev-055
+          - ev-054
+          - ev-053
+          - ev-001
+          - ev-057
+          - ev-059
+          - ev-060
+      jurisdiction:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0): terms that do not identify the contracting entity are the
+          0 fault: the Terms name the contracting party only as 'Digifinex' without legal name or seat (ev-001; DIGIFINEX
+          LIMITED in help notices, ev-010, and DIGIFINEX PTE. LTD. as App Store seller, ev-011, are not named as the contracting
+          party), Singapore law and courts or SIAC, no complaint route (ev-041)."
+        evidence:
+          - ev-001
+          - ev-041
+          - ev-010
+          - ev-011
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-047
+      - ev-048
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          The Privacy Policy states collection of the MAC address and of information on installed apps and running processes,
+          a 25-anchor fault.
+        evidence:
+          - ev-044
+          - ev-026
+      data-use:
+        reason:
+          The App Store label declares identifiers used to track and Google Play declares device IDs for advertising;
+          marketing runs with an opt-out, so advertising tracking with a refusal option gives 25.
+        evidence:
+          - ev-047
+          - ev-048
+          - ev-045
+      data-jurisdiction:
+        reason:
+          The Privacy Policy is headed by three group names (DigiFinex Group, DigiFinex Canada Limited, DigiFinex Hong
+          Kong Limited) and names no single controller or seat for the customer, so the controller cannot be identified.
+        evidence:
+          - ev-042
+          - ev-043
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-019
+      - ev-023
+      - ev-026
+      - ev-030
+      - ev-032
+      - ev-033
+      - ev-038
+      - ev-049
+      - ev-051
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "Estimate without a test: stated web verification 'within 1 minute', but no platform fiat rail - a first
+          purchase goes through third-party Express vendors or P2P merchants - so no instant rail of the platform for 75;
+          50."
+        evidence:
+          - ev-026
+          - ev-032
+          - ev-033
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-023
+          - ev-038
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-049
+      transparency:
+        reason: Fee schedule (undated) and Terms with an update date (21 Sep 2026) are public.
+        not_higher:
+          No status page or incident reports covering 12 months (only maintenance notices), no attested reserve
+          report and no financial statements.
+        evidence:
+          - ev-030
+          - ev-001
+          - ev-019
+          - ev-051
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-037
+      - ev-056
+    sub_scores:
+      depth-slippage: null
+      execution-model: 75
+    reasons:
+      depth-slippage:
+        reason:
+          Order-book venue but no route 1 measurement in summary.csv and no ev-depth-2026-10-30 item; the single BTC/USDT
+          snapshot of 30 Oct 2026 is context only (fewer than 3 snapshots on 2 days).
+        evidence:
+          - ev-056
+      execution-model:
+        reason:
+          Own order book with matching rules published in the Terms (best price, then time priority) and disclosure
+          that DigiFinex and affiliates may trade on the book as counterparty.
+        not_higher: No authorisation for a trading platform.
+        evidence:
+          - ev-037
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  fiat-access:
+    score: 15
+    confidence: low
+    evidence:
+      - ev-027
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+    sub_scores:
+      sepa: 0
+      cards: 25
+      local-rails: 25
+    reasons:
+      sepa:
+        reason:
+          CH is in the SEPA area and the platform offers no SEPA deposit or withdrawal after a recorded search (help
+          centre 'SEPA', Express page, Terms clause 8), the 0 anchor.
+        evidence:
+          - ev-034
+          - ev-032
+          - ev-027
+      cards:
+        reason:
+          Card purchases via third-party vendors at '3.5 % or minimum USD 10' (help articles 5-6 years old; current
+          Express fees appear only after amount entry), more than 3.00 %, so 25.
+        evidence:
+          - ev-035
+          - ev-036
+          - ev-032
+      local-rails:
+        reason:
+          CHF is supported only through third-party Express vendors or P2P merchants, with no CHF bank rail or CHF pair
+          (ev-027), the 25 anchor.
+        evidence:
+          - ev-032
+          - ev-033
+          - ev-027
+    basis:
+      sepa:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'

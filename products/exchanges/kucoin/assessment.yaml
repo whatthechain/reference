@@ -1,0 +1,417 @@
+product_id: exchanges/kucoin
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-059
+      - ev-060
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 50
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The global Terms of Use (read in full, 29 Sep 2026) contain no ownership, segregation, cold-storage or rehypothecation
+          clause and do not name the entity holding the assets; KuCoin EU's segregated MiCA custody does not apply to the
+          rated offer.
+        evidence:
+          - ev-006
+          - ev-021
+      proof-of-reserves:
+        reason:
+          Merkle-tree PoR including user liabilities (e.g. 7,358.67 BTC user assets vs 7,994.37 BTC wallet assets) with
+          a 30 Sep 2026 snapshot, within 12 months.
+        not_higher: The 'independent third party' is not named and no report is published.
+        evidence:
+          - ev-021
+          - ev-022
+      incidents:
+        reason:
+          DefiLlama and SlowMist (both read 5 Nov 2026, ev-059, ev-060) list the Sep 2020 hot-wallet compromise (USD
+          281 m per DefiLlama, USD 150 m per SlowMist; older than 60 months, not counted) and the Apr 2023 takeover of the
+          official X account (USD 22,628 lost by users, not a loss of platform-held assets); nothing later. The dated customer-data
+          search found nothing since Oct 2021 (ev-023).
+        not_higher: No status page.
+        evidence:
+          - ev-023
+          - ev-059
+          - ev-060
+      protection-mechanisms:
+        reason:
+          Google Authenticator or SMS 2FA, passkey and a trading password are offered but only advised, with no address
+          allowlist or new-address delay documented, which is the 25 anchor (optional, no other withdrawal protection).
+        evidence:
+          - ev-019
+          - ev-020
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 61
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-014
+      - ev-016
+      - ev-018
+      - ev-024
+      - ev-041
+    sub_scores:
+      on-chain-withdrawal: 100
+      limits: 75
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The public /api/v3/currencies endpoint shows all 20 run assets with at least one withdrawal-enabled chain,
+          with networks and fees per asset.
+        evidence:
+          - ev-024
+      limits:
+        reason:
+          VIP 0 (verified) crypto withdrawals of 1,000,000 USDT per 24 h, fiat daily limits of 150,000 USDT and the
+          VIP ladder to raise them are published; whether a holding period applies to crypto bought with bank-transfer funds
+          is not stated, so 100 is not confirmed.
+        evidence:
+          - ev-014
+          - ev-016
+          - ev-018
+      waiting-times:
+        reason: No crypto withdrawal processing time is stated in the global help centre after a recorded search.
+        evidence:
+          - ev-041
+      freeze-policy:
+        reason:
+          Art. 36 lets the platform suspend or terminate services and delete data 'on its unilateral and independent
+          judgement' without notice, and disputes go only to SIAC arbitration; the trigger is tied to 'trading security',
+          not 'any reason', so I did not apply 0.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-008
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 81
+    confidence: medium
+    evidence:
+      - ev-014
+      - ev-015
+      - ev-025
+      - ev-027
+      - ev-depth-2026-10-21
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 50
+      spread: 75
+    reasons:
+      trading-fees:
+        reason:
+          The Buy-button flow is not documented, but both bank-funded candidates cost 0.1 % at entry level (spot taker
+          Class A, and buying with fiat balance), so every candidate falls in the 100 band.
+        evidence:
+          - ev-014
+          - ev-015
+      deposit-withdrawal-fees:
+        reason:
+          SEPA EUR 1 in + EUR 1 out + BTC withdrawal 0.00009 BTC (about EUR 6.6 at EUR 73,500/BTC) is about EUR 8.6,
+          in the EUR 5-15 band.
+        evidence:
+          - ev-015
+          - ev-025
+          - ev-027
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: route 1 median half-spread of BTC/EUR 12.18 bp (0.12 %, ev-depth-2026-10-21),
+          more than 0.10 % and at most 0.30 %. The fiat-balance buy flow publishes no spread.'
+        evidence:
+          - ev-depth-2026-10-21
+          - ev-015
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-008
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-056
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          The global operator Peken Global Limited holds no MiCA authorisation or BaFin registration (ESMA register
+          and census registers searched), yet the platform serves DE residents, whose MiCA transitional period has ended;
+          KuCoin EU's authorisation does not cover the global platform.
+        evidence:
+          - ev-031
+          - ev-029
+          - ev-030
+          - ev-006
+      warnings:
+        reason:
+          "Peken Global Limited, which the OSC names as owner and operator of kucoin.com (ev-029) and FINTRAC as 'operating
+          as KuCoin' (ev-030), pleaded guilty in S.D.N.Y. on 27 Jan 2025 (fine USD 112.9 m, forfeiture USD 184.5 m, ev-028),
+          within 60 months: the 0 anchor; FINTRAC's CAD 19.55 m AML penalty (2025) adds to it. I-SCAN (5 Nov 2026, ev-056)
+          also lists alerts naming KuCoin itself by the FCA (9 Oct 2023) and the Alberta Securities Commission (5 May 2023),
+          both covered jurisdictions and older than 36 months, and by the Japan FSA (27 Mar 2026, 2 Dec 2024) and the Securities
+          Commission Malaysia (7 May 2024), outside the covered jurisdictions; the alert pages were not opened, so whether
+          the FCA entry is current is not recorded. None of them changes the 0."
+        evidence:
+          - ev-028
+          - ev-030
+          - ev-056
+      jurisdiction:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0): terms that do not identify the contracting entity are the
+          0 fault: the Terms name no contracting company ('this Company'); Turks and Caicos law, SIAC arbitration in Singapore,
+          no complaint route."
+        evidence:
+          - ev-006
+          - ev-008
+          - ev-029
+    basis:
+      licence:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 12
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-012
+      - ev-013
+      - ev-018
+    sub_scores:
+      kyc-scope: 25
+      data-use: null
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          Entry KYC is ID and face verification, but the Google Play data-safety declaration states collection of installed
+          apps (and sharing of race and ethnicity, contacts and browsing history), which caps at 25; the 0 anchor needs the
+          privacy policy itself to state such collection.
+        evidence:
+          - ev-018
+          - ev-005
+      data-use:
+        reason:
+          Advertising SDKs (AppsFlyer, Facebook, Google) and tracking identifiers are declared, but no consent or refusal
+          mechanism of the global platform is recorded (the consent clause is KuCoin EU's notice), so null per the lead's
+          ruling.
+        evidence:
+          - ev-013
+          - ev-004
+          - ev-005
+      data-jurisdiction:
+        reason: The global privacy policy names 'KuCoin' as controller without an entity, so the controller cannot be identified.
+        evidence:
+          - ev-012
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-003
+      - ev-006
+      - ev-014
+      - ev-018
+      - ev-021
+      - ev-041
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No WhatTheChain test and no stated review time.
+        evidence:
+          - ev-018
+      interface:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-041
+      support-quality:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-003
+      transparency:
+        reason: Dated fee articles and dated Terms of Use (29 Sep 2026) are published.
+        not_higher: No status page or incident reports, and the PoR is at the 50 anchor.
+        evidence:
+          - ev-014
+          - ev-006
+          - ev-021
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-014
+      - ev-027
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 50
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 on the global BTC/EUR book from the 2026-10-19 row of summary.csv (the T1 measurement, 3 snapshots
+          on 2 days, 19-21 Oct 2026, used by lead ruling as no 2026-10-29 row exists): median slippage 15.36 bp for EUR 10,000
+          (p90 23.52 bp, depth within 1 % EUR 58,575), above 15 and at most 50, so 50.'
+        evidence:
+          - ev-depth-2026-10-21
+          - ev-027
+      execution-model:
+        reason:
+          Own order book with maker/taker fees and a public book, but no matching rules or execution policy published
+          (the terms call the platform an 'information intermediary').
+        evidence:
+          - ev-014
+          - ev-027
+          - ev-006
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-015
+      - ev-016
+      - ev-018
+    sub_scores:
+      sepa: 75
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason: SEPA and SEPA Instant deposits and withdrawals at EUR 1 each.
+        not_higher: Not free.
+        evidence:
+          - ev-015
+          - ev-016
+      cards:
+        reason: Card purchases exist after KYC, but no card fee was found, so no band can be set.
+        evidence:
+          - ev-018
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,67 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/gate
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-11-09'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-11-09'
+events:
+  - id: evt-2018-theft
+    kind: theft
+    start: '2018-04-21'
+    amount: 235000000
+    currency: USD
+    amount_usd: 235000000
+    amount_basis: tracker
+    compensation: unknown
+    subject: platform
+    summary:
+      Exchange private keys compromised (attributed by DefiLlama to North Korean hackers); about USD 230-235 m in BTC,
+      ETH, DOGE and tokens drained; DefiLlama states Gate did not disclose it until it was revealed in 2024.
+    evidence:
+      - ev-021
+  - id: evt-2019-theft
+    kind: theft
+    start: '2019-01-06'
+    subject: platform
+    summary:
+      Ethereum Classic 51 % attack (double spends) affecting several exchanges including Gate.io, listed by SlowMist;
+      Gate's own figure not read.
+    evidence:
+      - ev-083
+  - id: evt-2022-restriction
+    kind: restriction
+    start: '2022-01-12'
+    subject: platform
+    summary:
+      CONSOB ordered Internet providers to block access from Italy to Gate domains (gate.io, gateio.ws, gateio.rocks)
+      offering investment services without authorisation (relayed by the CNMV list); predates Gate's 2025 MiCA authorisation.
+    evidence:
+      - ev-015
+  - id: evt-2026-theft
+    kind: theft
+    start: '2026-07-08'
+    amount: 1700000
+    currency: USD
+    amount_basis: press
+    compensation: none
+    subject: single-account
+    summary:
+      About USD 1.7 m drained from one user's account after unauthorised security-setting changes; Gate says identity
+      data came from outside its systems and no leakage logs exist, pursues freezes with police and issuers; not compensated
+      as of 11 Jul 2026 (contested).
+    evidence:
+      - ev-073
+      - ev-076
+      - ev-077

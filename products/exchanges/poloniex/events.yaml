@@ -1,0 +1,93 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/poloniex
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - insolvency
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - enforcement
+    from: '2021-08-09'
+    to: '2026-12-02'
+  - kinds:
+      - restriction
+    from: '2021-11-09'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-12-02'
+events:
+  - id: evt-2014-theft
+    kind: theft
+    start: '2014-03-04'
+    amount_usd: 50000
+    amount_basis: tracker
+    compensation: unknown
+    subject: platform
+    summary: A race condition in withdrawal processing let an attacker withdraw 97 BTC by sending concurrent withdrawal requests.
+    evidence:
+      - ev-025
+      - ev-026
+  - id: evt-2021-enforcement
+    kind: enforcement
+    start: '2021-08-09'
+    amount: 10400000
+    currency: USD
+    amount_basis: press
+    action: settlement
+    authority:
+      name: SEC
+      country: US
+    subject: platform
+    summary:
+      Settlement of SEC charges of operating an unregistered digital asset exchange; about USD 8.5 m disgorgement, USD
+      0.4 m interest and USD 1.5 m penalty (press report).
+    evidence:
+      - ev-048
+  - id: evt-2023-enforcement
+    kind: enforcement
+    start: '2023-05-01'
+    amount: 7591630
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: OFAC
+      country: US
+    subject: platform
+    summary:
+      Settlement of USD 7,591,630 for apparent violations of Crimea, Cuba, Iran, Sudan and Syria sanctions (Jan 2014
+      to Nov 2019).
+    evidence:
+      - ev-047
+  - id: evt-2023-suspension
+    kind: suspension
+    start: '2023-11-10'
+    subject: platform
+    summary:
+      Wallets disabled for maintenance after the theft; the length of the withdrawal suspension is not documented in
+      the sources read.
+    evidence:
+      - ev-027
+  - id: evt-2023-theft
+    kind: theft
+    start: '2023-11-10'
+    amount: 126000000
+    currency: USD
+    amount_usd: 126000000
+    amount_basis: tracker
+    compensation: pledged
+    subject: platform
+    summary:
+      Hot wallets on Ethereum, TRON and Bitcoin drained from 10:30 UTC (USD 126-130 m); Poloniex first announced maintenance;
+      Justin Sun promised full reimbursement; actual compensation not documented at tier 1.
+    evidence:
+      - ev-025
+      - ev-026
+      - ev-027

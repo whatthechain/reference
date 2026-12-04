@@ -1,0 +1,450 @@
+product_id: exchanges/degiro
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 53
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-022
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-029
+      - ev-030
+      - ev-047
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: na
+    reasons:
+      custody-model:
+        reason:
+          Crypto is held by Tangany GmbH, a MiCA CASP authorised for custody in DE, as genuine tokens segregated from
+          its own assets and outside its insolvency estate; no staking or lending.
+        not_higher: No cold-storage share is published.
+        evidence:
+          - ev-010
+          - ev-025
+          - ev-026
+          - ev-022
+          - ev-024
+          - ev-013
+      proof-of-reserves:
+        reason: No proof of reserves or attestation by DEGIRO or Tangany after a recorded search.
+        evidence:
+          - ev-025
+      incidents:
+        reason:
+          Dated searches of DefiLlama, SlowMist, rekt.news and the web for hacks, breaches and outages found nothing
+          in 36 months (the Jan 2021 outage is older than 60 months).
+        not_higher: No status page.
+        evidence:
+          - ev-029
+          - ev-030
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-047
+          - ev-011
+          - ev-014
+          - ev-025
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  control:
+    score: 21
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-012
+      - ev-027
+      - ev-037
+      - ev-038
+      - ev-039
+    sub_scores:
+      on-chain-withdrawal: 0
+      limits: na
+      waiting-times: na
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason: DEGIRO states crypto cannot be withdrawn from or deposited to the account; customers can only sell to EUR.
+        evidence:
+          - ev-011
+          - ev-012
+      limits:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-011
+      waiting-times:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-011
+          - ev-027
+      freeze-policy:
+        reason:
+          Blocking is tied to listed reasons and ordinary termination needs 2 months' notice, with KiFiD named, but
+          blocking takes effect 'without prior notice' also where the law would allow notice and reasons; positions are closed
+          after termination, so not 100.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-039
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 78
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-008
+      - ev-011
+      - ev-015
+      - ev-046
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 100
+      spread: 100
+    reasons:
+      trading-fees:
+        reason: A crypto order carries a 0.50 % commission (EUR 5 on EUR 1,000) and no handling fee, in the >0.25-1.00 % band.
+        evidence:
+          - ev-008
+          - ev-001
+          - ev-015
+      deposit-withdrawal-fees:
+        reason:
+          'SEPA deposits and withdrawals are free; with no crypto withdrawal the BTC leg is taken at zero, as the anchor
+          says: round trip EUR 0.'
+        evidence:
+          - ev-008
+          - ev-046
+          - ev-011
+      spread:
+        reason:
+          A published spread of 0.1 % for Major assets including BTC (total cost 0.6 % guaranteed up to EUR 50,000),
+          at most 0.10 %.
+        evidence:
+          - ev-001
+          - ev-005
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 72
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-039
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-055
+    sub_scores:
+      licence: 100
+      warnings: 25
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          FlatexDEGIRO Bank SE, the contracting entity, is a BaFin CRR credit institution with a MiCA Art. 60 notification
+          for execution of orders (4 Apr 2025, passported incl. DE); Tangany (MiCA CASP, custody) and Tradias (Art. 60, exchange
+          and execution) cover the other services, as the live ESMA register of 5 Nov 2026 confirms (ev-055) - every service
+          authorised and the contracting entity is a bank.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-024
+          - ev-009
+          - ev-055
+      warnings:
+        reason:
+          "The AFM fined the contracting entity flatexDEGIRO Bank AG on 23 Dec 2021 because DeGiro B.V. reported unusual
+          transactions to the FIU late or with a wrong date in 2019 and 2020 (Wwft art. 16, AML); the CBb set the fine at
+          EUR 797,500 on 30 Jun 2025 (ev-053): a fine for AML failings within 60 months. Under the committee ruling of 2026-11-03,
+          BaFin's order of 17 Feb 2023 to remedy shortcomings including money-laundering prevention, monitored by a special
+          commissioner (ev-031), meets 25 as well. Also named: the BaFin fine of EUR 1.05 million (7 Feb 2023, ev-031), the
+          AFM fine of EUR 700,000 for 2019 transaction-reporting breaches (ev-054), the FMA penalty of EUR 22,480 (ev-032),
+          BaFin advertising fines (ev-033) and the parent's MAR fine (ev-034); impostor-site warnings do not count (ev-035).
+          No conviction, ban or unauthorised-service warning, so not 0."
+        not_higher: No AML penalty or order on the contracting entity within 60 months.
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-033
+          - ev-034
+          - ev-035
+          - ev-053
+          - ev-054
+      jurisdiction:
+        reason:
+          FlatexDEGIRO Bank SE is established in DE (Frankfurt, HRB 141330, LEI record active, ev-052); Dutch law without
+          removing mandatory home consumer protection, and consumers may go to KiFiD, the EU ODR platform or competent courts.
+        not_higher: Whether KiFiD decisions bind DEGIRO and are free is not in the evidence.
+        evidence:
+          - ev-039
+          - ev-036
+          - ev-009
+          - ev-052
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-019
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-046
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, KYC scope): the IDnow video call with a live document check
+          (ev-019) is a legally recognised German identification method and counts as identity document and liveness check;
+          no proof of address or source of funds of every customer is on file.'
+        evidence:
+          - ev-019
+          - ev-046
+      data-use:
+        reason:
+          Profiling for targeted advertising with a right to object, and Google Play declares phone numbers shared for
+          advertising or marketing (25 under the ruling).
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-042
+      data-jurisdiction:
+        reason:
+          Controller flatexDEGIRO Bank SE (DE) with adequacy or appropriate safeguards for transfers, but no storage
+          location stated.
+        evidence:
+          - ev-040
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-015
+      - ev-019
+      - ev-020
+      - ev-036
+      - ev-039
+      - ev-045
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-019
+          - ev-020
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-015
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-045
+          - ev-039
+      transparency:
+        reason: A dated price list (29 Oct 2026) and versioned customer terms (20220830) are published; no status page.
+        evidence:
+          - ev-008
+          - ev-007
+          - ev-036
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-008
+      - ev-021
+      - ev-023
+      - ev-051
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          No public book; published all-in pricing fixes 0.6 % (0.5 % commission + 0.1 % spread) for BTC up to EUR 50,000,
+          minimum fee EUR 0.01, so EUR 100 and EUR 10,000 cost the same (difference 0, 100).
+        evidence:
+          - ev-001
+          - ev-008
+      execution-model:
+        reason:
+          DEGIRO's published order execution policy (version 20250819, ev-051) states that for crypto-assets DEGIRO
+          acts as commission agent receiving and transmitting orders, executed over the counter with a market maker (for example
+          Tradias GmbH), not on an exchange; it states a best-execution duty under MiFID II and MiCAR and validates OTC prices
+          against the mid of the best bid and offer of four European exchanges (Bitstamp, Coinbase Pro, Kraken, OKX). The
+          price list names Tradias as the venue (ev-008). A counterparty model with a published order execution policy meets
+          50.
+        not_higher: Execution with a single market maker is not agency execution across several venues.
+        evidence:
+          - ev-008
+          - ev-021
+          - ev-023
+          - ev-051
+    basis:
+      depth-slippage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 67
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-050
+    sub_scores:
+      sepa: 100
+      cards: 0
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA Instant deposits (available within 5 seconds) and SEPA Instant payouts (within 10 seconds, 24/7, EUR
+          10,000 per transfer), both free with stated settlement times.
+        evidence:
+          - ev-050
+          - ev-048
+          - ev-049
+          - ev-008
+      cards:
+        reason:
+          Funding is only by SEPA transfer from the reference account; no card funding after a recorded search; the
+          na clause does not apply since the cash account is funded.
+        evidence:
+          - ev-050
+          - ev-046
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+        evidence:
+          - ev-046
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

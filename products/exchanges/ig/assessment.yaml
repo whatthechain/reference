@@ -1,0 +1,447 @@
+product_id: exchanges/ig
+method_version: 1.5.0
+rated_for: GB
+criteria:
+  security:
+    score: 52
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-025
+      - ev-029
+      - ev-031
+      - ev-038
+      - ev-039
+      - ev-041
+      - ev-055
+    sub_scores:
+      custody-model: 50
+      proof-of-reserves: 0
+      incidents: 100
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          The agreement states beneficial ownership, segregation from IG's assets and no lending or encumbrance without
+          the client's direction (50 met in full); the holder IG Digital Assets Limited has only an FCA registration under
+          the Money Laundering Regulations (ev-004), not an authorisation or charter for custody, and Coinbase Prime's GB
+          authorisation is not on file (ev-019), so 75 is not shown.
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-019
+          - ev-004
+      proof-of-reserves:
+        reason:
+          No proof of reserves, attestation or reserve page after recorded searches of IG UK crypto, charges and help
+          pages, DefiLlama and the web.
+      incidents:
+        reason:
+          Dated searches of DefiLlama, rekt.news, SlowMist and news show no asset loss or data incident at the platform;
+          the status incident JSON for the last 12 months (18 incidents, longest about 1.9 h) shows no withdrawal suspension
+          over 24 h.
+        evidence:
+          - ev-041
+          - ev-055
+          - ev-039
+          - ev-038
+      protection-mechanisms:
+        reason:
+          'Authenticator TOTP 2FA must be enabled before Transfer Out can be used (factor required for withdrawals,
+          ev-029, ev-031: 50).'
+        not_higher:
+          Withdrawals go only to wallets whose ownership the client proves (WalletConnect, Ledger, Trezor) or that
+          pass Travel Rule checks (ev-025), a compliance gate any wallet holder can pass, not an allowlist or new-address
+          delay.
+        evidence:
+          - ev-029
+          - ev-031
+          - ev-025
+          - ev-019
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 35
+    confidence: low
+    evidence:
+      - ev-010
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-028
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Transfer Out (help 748148, 17 Jul 2026) covers 7 of the 20-asset list (BTC, ETH, XRP, SOL, DOGE, LINK, XLM),
+          fewer than 10; FAQ 685739 (11 Sep 2026) still says withdrawals are coming soon, so the sources conflict and the
+          value follows the specific Transfer Out articles.
+        evidence:
+          - ev-025
+          - ev-028
+          - ev-024
+      limits:
+        reason: Crypto Transfer Out GBP 10,000 a day and fiat limits are published (first level above EUR 10,000).
+        not_higher: No way to raise them is published.
+        evidence:
+          - ev-026
+          - ev-010
+      waiting-times:
+        reason:
+          Transfers usually complete in 10-50 minutes with rare manual reviews up to 5 business days; no maximum for
+          normal operation stated.
+        evidence:
+          - ev-026
+      freeze-policy:
+        reason:
+          Suspension grounds are non-exhaustive ('including but not limited to') and service-provider suspensions may
+          be immediate without notice; 30 days' termination notice and 30 days to transfer out would not lift it.
+        evidence:
+          - ev-032
+          - ev-034
+          - ev-033
+          - ev-035
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-012
+      - ev-027
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 100
+      spread: 100
+    reasons:
+      trading-fees:
+        reason: 'BTC: 0 % commission plus a disclosed 0.07 % external exchange fee included in the price, at most 0.10 %.'
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-012
+      deposit-withdrawal-fees:
+        reason:
+          'Faster Payments deposit and withdrawal free and no IG fee (in most cases no network fee) for BTC Transfer
+          Out: round trip GBP 0.'
+        evidence:
+          - ev-008
+          - ev-027
+          - ev-009
+      spread:
+        reason: Published spread 0.00 % for BTC (0.07 % fee in the price), at most 0.10 %; provider figure, not measured.
+        evidence:
+          - ev-006
+          - ev-007
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 68
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-005
+      - ev-035
+      - ev-036
+      - ev-042
+      - ev-043
+      - ev-044
+    sub_scores:
+      licence: 75
+      warnings: null
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          IG Digital Assets Limited holds the FCA MLR cryptoasset registration GB requires for exchange and custodian
+          wallets.
+        not_higher: It is not itself a prudentially supervised institution for this service.
+        evidence:
+          - ev-004
+          - ev-001
+          - ev-005
+      warnings:
+        reason:
+          Census warning snapshots (FCA, AMF, BaFin, CNMV and others), the AMF sanctions page and a web search found
+          no action against IG Digital Assets Limited or IG Group Holdings plc within 60 months (the 2018 AMF sanction is
+          older; the 2024 FINRA fine on tastytrade concerns supervision), but the FCA enforcement pages (final notices) of
+          the contracting entity's own supervisor were not searched or read, so the clean record of 75 is not established.
+        evidence:
+          - ev-042
+          - ev-043
+          - ev-044
+      jurisdiction:
+        reason:
+          Contracting entity in England and Wales, English courts open, but FOS recourse is excluded and ADR only if
+          IG agrees, so no external complaint route is named.
+        evidence:
+          - ev-001
+          - ev-035
+          - ev-036
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-014
+      - ev-015
+      - ev-050
+      - ev-051
+      - ev-053
+      - ev-056
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Every applicant gives proof of address plus employment and financial background and an appropriateness assessment
+          at application.
+        evidence:
+          - ev-015
+          - ev-014
+      data-use:
+        reason:
+          App Store label declares tracking and advertising data for the developer's advertising; policy bases marketing
+          on legitimate interest or consent (GB tracking with a refusal option).
+        evidence:
+          - ev-050
+          - ev-051
+          - ev-056
+      data-jurisdiction:
+        reason:
+          Controller established in GB, but the privacy page read in full (30 Oct 2026) states no storage location and
+          no transfer safeguards.
+        evidence:
+          - ev-053
+          - ev-056
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-007
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-030
+      - ev-036
+      - ev-037
+      - ev-038
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No test; eIDV 'a few seconds' plus a mandatory 24-hour cooling period, but no total review time stated.
+        evidence:
+          - ev-014
+          - ev-015
+          - ev-016
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-013
+          - ev-030
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-037
+          - ev-036
+      transparency:
+        reason:
+          Charges page, dated crypto agreement (Jan 2026) and a status incident log covering 12 months are public; IG
+          Group annual reports were not read, so 100 is not established.
+        evidence:
+          - ev-007
+          - ev-001
+          - ev-038
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-013
+      - ev-021
+      - ev-034
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          'No public book; published pricing fixes the all-in BTC cost at 0 % commission plus 0.07 % included fee with
+          no minimum at both EUR 100 and EUR 10,000 equivalents: difference 0 (at most 0.05 %).'
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-013
+      execution-model:
+        reason:
+          IG accepts and executes orders itself (an external venue implied by the 0.07 % fee but not named); no order
+          execution policy for crypto (the UK policy covers CFDs and spread bets).
+        evidence:
+          - ev-013
+          - ev-021
+          - ev-006
+          - ev-034
+    basis:
+      depth-slippage:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-010
+    sub_scores:
+      sepa: na
+      cards: 100
+      local-rails: 100
+    reasons:
+      sepa:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, single cases): IG is rated for GB, outside the euro area, and
+          its domestic rail (Faster Payments) is rated under local-rails, so SEPA is not applicable; this replaces the T1
+          ruling that GB counts as SEPA area.'
+        evidence:
+          - ev-009
+      cards:
+        reason: Debit and credit card deposits free (0 %, published with limits) and card withdrawals offered and free.
+        evidence:
+          - ev-008
+          - ev-009
+      local-rails:
+        reason:
+          Faster Payments in both directions without IG fee, stated times (deposit up to 2 hours, withdrawal typically
+          instant), prices in GBP.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-008
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,470 @@
+product_id: exchanges/okx
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-044
+      - ev-049
+      - ev-055
+      - ev-056
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 50
+      incidents: 25
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          EEA terms record client crypto per client and hold it separately from OKX's own (pooled omnibus counts), and
+          OKX Europe Limited is MiCA-authorised for custody.
+        not_higher: No cold-storage share is published.
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-012
+          - ev-049
+          - ev-039
+      proof-of-reserves:
+        reason:
+          Monthly zk-STARK/Merkle proof including liabilities (48th report, Oct 2026) with an open-source verifier,
+          but no independent attestor is named.
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-042
+      incidents:
+        reason:
+          "The dated customer-data search (2026-10-21) found that in Jun 2024 a requester using forged judicial documents
+          obtained personal information of 'very few' users, two of whose accounts were then drained and compensated (ev-055,
+          ev-056): a customer-data incident exposing account data within 36 months, the 25 fault. The Aug 2020 ETC loss is
+          older than 60 months; the Dec 2023 OKX DEX key compromise hit a non-custodial DeFi contract, not assets the group
+          held for customers, so the 0 fault was not applied."
+        evidence:
+          - ev-044
+          - ev-055
+          - ev-056
+      protection-mechanisms:
+        reason: 2FA codes and passkeys exist and an allowlist with optional 24-hour new-address lock can be switched on.
+        not_higher: Defaults are not stated and the Security Fund excludes breaches.
+        evidence:
+          - ev-033
+          - ev-034
+          - ev-035
+          - ev-036
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  control:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-015
+      - ev-016
+      - ev-020
+      - ev-023
+      - ev-030
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-047
+    sub_scores:
+      on-chain-withdrawal: null
+      limits: 50
+      waiting-times: 0
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          17 of 20 assets are spot-listed, but networks and withdrawal status per asset sit behind an authenticated
+          endpoint (HTTP 401), so the withdrawable count cannot be read.
+        evidence:
+          - ev-047
+          - ev-038
+      limits:
+        reason:
+          A crypto withdrawal limit (USD 10 m/24 h at Regular tier) is published, but fiat limits are shown only after
+          login.
+        evidence:
+          - ev-023
+          - ev-030
+      waiting-times:
+        reason:
+          "EEA Terms §5.1 allow a withdrawal hold of up to 30 business days or longer on SEPA-funded money and the crypto
+          bought with it, by risk profile: a contractual hold over 7 days in normal operation. The 'speed of the network'
+          statement gives no maximum."
+        evidence:
+          - ev-015
+          - ev-039
+      freeze-policy:
+        reason:
+          OKX may suspend and change or terminate services 'at our sole and absolute discretion' without notice; the
+          Malta Arbiter is named, which keeps it above 0.
+        evidence:
+          - ev-016
+          - ev-011
+          - ev-037
+          - ev-020
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 72
+    confidence: low
+    evidence:
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-048
+      - ev-057
+      - ev-058
+      - ev-060
+      - ev-depth-2026-10-21
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 75
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          "Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: Spot taker 0.35 % at the entry tier, more than 0.25 % and at most
+          1.00 %. Other flow: the app's Buy quote, no separate fee."
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-025
+          - ev-057
+          - ev-058
+      deposit-withdrawal-fees:
+        reason:
+          SEPA deposits and withdrawals free; BTC withdrawal minimum fee 0.000044 BTC (about EUR 3.26) from the JSON
+          the withdrawal-fee page loads; round trip about EUR 3.26, more than EUR 2 and at most EUR 5.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-060
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: route 1 median half-spread of BTC/EUR 0.22 bp (ev-depth-2026-10-21),
+          at most 0.10 %. The Buy quote spread is up to 1.00 %.'
+        evidence:
+          - ev-025
+          - ev-026
+          - ev-048
+          - ev-057
+          - ev-058
+          - ev-depth-2026-10-21
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 75
+    confidence: high
+    evidence:
+      - ev-008
+      - ev-012
+      - ev-017
+      - ev-020
+      - ev-049
+      - ev-053
+      - ev-054
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          The DE contracting entity OKX Europe Limited holds a MiCA authorisation covering both operation of a trading
+          platform and custody, passported to DE.
+        evidence:
+          - ev-012
+          - ev-049
+          - ev-008
+      warnings:
+        reason:
+          The CNMV warning on okx.com (Apr 2022) is older than 36 months, and the 2025 guilty plea of group company
+          Aux Cayes for AML failings caps at 50; the evidence does not show Aux Cayes is OKX Europe's parent.
+        evidence:
+          - ev-053
+          - ev-054
+      jurisdiction:
+        reason:
+          Maltese entity, but disputes go to UNCITRAL arbitration in Malta rather than courts, although the Malta Arbiter
+          is named.
+        evidence:
+          - ev-017
+          - ev-020
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  privacy:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-018
+      - ev-021
+      - ev-022
+      - ev-031
+      - ev-032
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Original ID plus facial check at entry, with source of funds or wealth only 'in certain cases' The store labels
+          declare generic device IDs, approximate location and contacts, none of them a listed 25 fault.
+        not_higher: Retention is 'at least five years' with no no-marketing statement for verification data.
+        evidence:
+          - ev-031
+          - ev-018
+          - ev-032
+          - ev-022
+          - ev-006
+          - ev-007
+      data-use:
+        reason:
+          The App Store label declares identifiers used for tracking, with marketing only on prior consent as the way
+          to refuse; tracking rules out 50.
+        evidence:
+          - ev-006
+          - ev-021
+          - ev-022
+      data-jurisdiction:
+        reason:
+          Controller in Malta with SCCs for third-country transfers, but storage may be 'in any country where OKX is
+          licensed, present or uses providers', so no storage region is stated.
+        evidence:
+          - ev-021
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-005
+      - ev-008
+      - ev-009
+      - ev-012
+      - ev-020
+      - ev-023
+      - ev-026
+      - ev-031
+      - ev-038
+      - ev-045
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test; 'most complete quickly' is not a stated review time.
+        evidence:
+          - ev-031
+      interface:
+        reason: Help text only, no test.
+        evidence:
+          - ev-038
+          - ev-026
+      support-quality:
+        reason: 24/7 chat with an external route (Malta Arbiter).
+        not_higher:
+          The complaint process states only a 5-day acknowledgement, not a response deadline, and German support
+          is not stated.
+        evidence:
+          - ev-020
+          - ev-009
+          - ev-005
+      transparency:
+        reason: Dated fee schedule and terms.
+        not_higher: A status page exists but no 12-month history was found.
+        evidence:
+          - ev-023
+          - ev-012
+          - ev-045
+          - ev-008
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: 80
+    confidence: high
+    evidence:
+      - ev-019
+      - ev-024
+      - ev-025
+      - ev-049
+      - ev-061
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement on BTC/EUR, 3 snapshots on 2 days (19-21 Oct 2026), none unfilled: median slippage of
+          a EUR 10,000 buy 0.80 bp (p90 1.52 bp), within 5 bp.'
+      execution-model:
+        reason:
+          'Own central limit order book operated by OKX Europe Limited under its MiCA authorisation for operating a
+          trading platform (ev-049). The EEA execution policy (updated 21 Mar 2025, ev-061) is published: OKX Europe may execute
+          client orders on its own order book or through other entities it does not name, weighting speed and total consideration,
+          and does not aggregate client orders; the express Buy quote is routed to market makers that may include an affiliate
+          (ev-025). No matching rules (price-time priority) were found after a recorded search, and no venue list is published,
+          so 75 is not met for the order-book flow or the quote flow.'
+        evidence:
+          - ev-019
+          - ev-024
+          - ev-025
+          - ev-049
+          - ev-061
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 33
+    confidence: medium
+    evidence:
+      - ev-015
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-057
+      - ev-059
+    sub_scores:
+      sepa: 25
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA Instant deposits and SEPA withdrawals are free, but under EEA Terms §5.1 SEPA-funded money may be held
+          up to 30 business days by risk profile, a hold over 5 business days in normal operation, the 25 fault.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-015
+      cards:
+        reason:
+          EUR card purchases cost 1.99 %, published; limits are shown only at checkout (not published) and Sell has
+          no card payouts, so 75 (published with limits, or payouts) is not met.
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-057
+          - ev-059
+      local-rails:
+        reason: DE uses EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'

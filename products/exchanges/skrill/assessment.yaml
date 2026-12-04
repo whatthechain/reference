@@ -1,0 +1,425 @@
+product_id: exchanges/skrill
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 34
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-016
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-030
+      - ev-031
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          "The terms (s. 8.3.3, 18) state trust ownership, legal and operational segregation and insolvency remoteness,
+          but the assets sit in a pooled omnibus account at 'a crypto exchange partner authorised under MiCAR' that the
+          terms do not name (ev-005): the 25 fault 'do not name the entity that holds the assets' is shown; otherwise 75
+          via the named MiCA custody of a partner."
+        evidence:
+          - ev-005
+          - ev-016
+          - ev-018
+      proof-of-reserves:
+        reason:
+          No proof of reserves or attestation after a recorded search of crypto pages, terms, fees, the 2025 20-F and
+          the web.
+        evidence:
+          - ev-018
+      incidents:
+        reason:
+          Dated searches of DefiLlama, rekt.news, SlowMist and the web found no loss or data incident within 60 months
+          (the 2015 Paysafe data report is older); 20-F reports no material incident in 2025.
+        not_higher: The status feed covers only five weeks.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-019
+          - ev-020
+          - ev-030
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): crypto withdrawals are confirmed
+          with the Skrill PIN (ev-031), not shown as device-bound or an authenticator, and no allowlist or delay, so 50 is
+          not met.'
+        evidence:
+          - ev-031
+          - ev-005
+          - ev-006
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 41
+    confidence: low
+    evidence:
+      - ev-004
+      - ev-006
+      - ev-007
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-031
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 25
+      waiting-times: 75
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Transfer to an external wallet exists, and only 9 of the 20-asset list are listed at all (eligible assets
+          shown only in the account), so fewer than 10 can be withdrawn.
+        evidence:
+          - ev-006
+          - ev-004
+          - ev-012
+      limits:
+        reason:
+          Limits depend on country and verification and are shown only in the account; the only published crypto figure
+          is EUR 1,000 per non-custodial withdrawal, not a per-level schedule.
+        evidence:
+          - ev-013
+          - ev-006
+          - ev-031
+      waiting-times:
+        reason:
+          The support answer (ev-031) states that blockchain posting of a crypto withdrawal can take up to 24 hours,
+          a maximum of 24 hours to broadcast; the terms' s. 17.5 (ev-006) displays an estimated time and guarantees no timeline,
+          which does not state a longer time (the same clause in the Paysafe terms for Neteller concerns the time once broadcast),
+          and delays for financial-crime checks are individual investigations.
+        not_higher: No test.
+        evidence:
+          - ev-031
+          - ev-006
+      freeze-policy:
+        reason: Suspension tied to listed reasons, three months' notice for ordinary closure and the FSPO named.
+        not_higher: Suspension or termination for breach is without notice where the law would allow it.
+        evidence:
+          - ev-014
+          - ev-015
+          - ev-007
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-006
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: 25
+      spread: null
+    reasons:
+      trading-fees:
+        reason: 'Instant Buy from the EUR balance: 1.50 % at the standard level (EUR 15.00 on EUR 1,000).'
+        evidence:
+          - ev-009
+          - ev-004
+          - ev-008
+      deposit-withdrawal-fees:
+        reason:
+          'Bank deposit EUR 0 + bank withdrawal 1.75 % (EUR 17.50) + BTC withdrawal from the crypto balance 1.50 % (EUR
+          15) plus network fee: over EUR 15 and under EUR 40.'
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-006
+      spread:
+        reason: No spread published; live prices JavaScript-only; no quote or test.
+        evidence:
+          - ev-001
+          - ev-008
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 88
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-015
+      - ev-016
+      - ev-018
+      - ev-019
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-036
+    sub_scores:
+      licence: 100
+      warnings: 75
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Contracting entity Paysafe Payment Solutions Limited holds MiCA authorisation for custody, exchange and transfer
+          passported to DE (75) and is itself a CBI-authorised e-money institution.
+        evidence:
+          - ev-016
+          - ev-003
+          - ev-018
+      warnings:
+        reason:
+          The Central Bank of Ireland enforcement list (Mar 2020 to Oct 2026) (ev-032) names no Paysafe or Skrill entity,
+          and the FCA publications search (6 Nov 2026) shows no final, decision or supervisory notice naming Skrill, Skrill
+          Limited or Paysafe (ev-035), with positive controls (ev-036). No action against the contracting entity, its parent
+          or a group company within the windows.
+        not_higher: The searches do not cover the entities' whole history.
+        evidence:
+          - ev-019
+          - ev-016
+          - ev-032
+          - ev-033
+          - ev-035
+          - ev-036
+      jurisdiction:
+        reason: IE entity, Irish law and courts 'except where EU law prohibits', free FSPO named.
+        not_higher: Home courts and home law are not expressly preserved.
+        evidence:
+          - ev-015
+          - ev-003
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-013
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason: ID and selfie at entry; proof of wealth or source of funds on risk triggers and for higher limits.
+        not_higher: Retention of 7-10 years is not limited to the legal minimum.
+        evidence:
+          - ev-023
+          - ev-013
+      data-use:
+        reason:
+          App Store and Google Play declare tracking and IDs shared for advertising; the notice allows third-party marketing
+          with consent or opt-out (EEA tracking with a refusal option).
+        evidence:
+          - ev-025
+          - ev-026
+          - ev-024
+      data-jurisdiction:
+        reason: Controller in IE with model clauses for transfers, but the storage location is not stated.
+        evidence:
+          - ev-024
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-006
+      - ev-008
+      - ev-009
+      - ev-020
+      - ev-023
+      - ev-027
+      - ev-029
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-001
+          - ev-023
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-006
+          - ev-008
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-029
+          - ev-027
+      transparency:
+        reason: Fee page and dated terms published; the status page history read covers only five weeks, not 12 months.
+        evidence:
+          - ev-009
+          - ev-003
+          - ev-020
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-008
+      - ev-009
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason: Fee fixed at 1.50 % but spread unpublished; no quotes on file.
+        evidence:
+          - ev-009
+          - ev-008
+      execution-model:
+        reason:
+          Orders are filled with an unnamed crypto exchange partner (disclosed in outline) without a published crypto
+          execution policy.
+        evidence:
+          - ev-008
+          - ev-004
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-011
+    sub_scores:
+      sepa: 25
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason: Bank deposit free but bank withdrawal 1.75 % (min EUR 3.50; EUR 17.50 on EUR 1,000) costs more than EUR 5.
+        evidence:
+          - ev-010
+          - ev-011
+      cards:
+        reason: Card deposits up to 1.25 % published and card payouts offered (up to 3.99 %), meeting 75.
+        not_higher: Card deposit cost above 1.00 %.
+        evidence:
+          - ev-010
+          - ev-011
+      local-rails:
+        reason: DE uses EUR.
+        evidence:
+          - ev-010
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

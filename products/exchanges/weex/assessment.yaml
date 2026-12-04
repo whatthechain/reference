@@ -1,0 +1,502 @@
+product_id: exchanges/weex
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-006
+      - ev-018
+      - ev-021
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-049
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-062
+      - ev-063
+      - ev-064
+    sub_scores:
+      custody-model: 0
+      proof-of-reserves: 50
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          Terms clause 3 grants WEEX 'the rights over the Digital Assets', warns users may not be able to exercise 'some
+          and/or all of the rights of ownership' and lets WEEX hold them in group wallets and retain any benefits - no ownership
+          claim and use without consent; segregation is only a help-page statement.
+        evidence:
+          - ev-004
+          - ev-006
+          - ev-038
+      proof-of-reserves:
+        reason:
+          The PoR page gives reserves against user net holdings (liabilities) for ETH, USDT and BTC at a 30 Sep 2026
+          snapshot, and logged-in users can verify their inclusion with the published tool; no attestor is named despite the
+          'Audited' heading, so 75 is not met.
+        evidence:
+          - ev-058
+          - ev-059
+          - ev-035
+          - ev-036
+      incidents:
+        reason:
+          Dated searches of DefiLlama (29 Oct and 5 Nov 2026, ev-049, ev-063), SlowMist (all 2,336 events to 2 Nov 2026,
+          ev-062), rekt.news (ev-063), web news for hacks, breaches and frozen withdrawals, and CourtListener (ev-057) found
+          no incident within 36 months.
+        not_higher: No status page or incident log exists.
+        evidence:
+          - ev-049
+          - ev-057
+          - ev-062
+          - ev-063
+      protection-mechanisms:
+        reason:
+          "An authenticator app is available and a withdrawal address whitelist with a delay on new addresses can be
+          switched on. WEEX's withdrawal guide says users may need to verify a withdrawal with 2FA depending on their settings,
+          and its account-security article describes the whitelist as optional and names no insurer (ev-064), so 2FA is not
+          shown as required by default, no passkey is offered and the protection fund names no insurer: not 75 or 100."
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-018
+          - ev-021
+          - ev-037
+          - ev-064
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-007
+      - ev-008
+      - ev-012
+      - ev-016
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-061
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 0
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The public coins endpoint lists withdrawal-enabled networks for 17 of the 20 assets (XMR, USDE, USDS not),
+          meeting 75 but one short of the 18 needed for 100.
+        evidence:
+          - ev-016
+          - ev-061
+      limits:
+        reason:
+          'Crypto withdrawal limits per verification level are published (VIP 0: USDT 10,000 basic, 1,000,000 advanced
+          per 24 h), but none for fiat (not offered), and the first verified level allows about EUR 8,700 a day, below EUR
+          10,000.'
+        evidence:
+          - ev-023
+          - ev-022
+          - ev-012
+      waiting-times:
+        reason:
+          A typical time of 15-30 minutes is stated without a maximum, with manual review of every withdrawal and a
+          24-hour hold after security changes.
+        evidence:
+          - ev-020
+          - ev-019
+          - ev-021
+      freeze-policy:
+        reason:
+          WEEX may decline or reverse instructions 'at any time without the need for any justification', suspend without
+          notice on its unilateral judgement and terminate at its sole discretion, and the only dispute route is ICC arbitration
+          in Saint Vincent and the Grenadines (outside the covered jurisdictions) - both 0 conditions.
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-003
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-014
+      - ev-015
+      - ev-017
+      - ev-044
+      - ev-045
+      - ev-047
+      - ev-060
+      - ev-061
+      - ev-065
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: 0
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          "Not rated. The Buy flow is now recorded, so the committee default-flow ruling of 2026-11-02 no longer applies:
+          the app's primary home-screen action is 'Einzahlen' (Deposit) with a 'Quick-Buy' shortcut next to it (App Store
+          DE screenshot, read 5 Nov 2026), and WEEX's Quick Buy guide (ev-045) and how-to-buy page (updated 5 Nov 2026, ev-065)
+          describe the path Deposit or Assets > Buy Crypto, which opens third-party Quick Buy; the order book is reached only
+          through the Trade tab. The Quick Buy fee for bank transfer/SEPA is undisclosed (ev-065 states a transaction fee
+          without an amount, ev-045 calls it fee-free) and no pre-login provider calculator is on file, so the sub-criterion
+          is not rated. Other flow: spot BTC/USDT taker 0.10 % at VIP 0 (ev-014, ev-015)."
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-011
+          - ev-014
+          - ev-015
+          - ev-060
+          - ev-065
+      deposit-withdrawal-fees:
+        reason:
+          Fiat withdrawals are not offered ('Fiat withdrawals may not be available as a product feature'), which is
+          the 0 condition; the BTC withdrawal fee is 0.00016 BTC.
+        evidence:
+          - ev-012
+          - ev-010
+          - ev-017
+          - ev-061
+      spread:
+        reason:
+          The own book's median half-spread is 0.002 bp on BTC/USDT (100 band), but the Quick Buy rate 'may include
+          spreads' with no figure and the default flow is not documented; not rated.
+        evidence:
+          - ev-011
+          - ev-047
+          - ev-depth-2026-10-30
+          - ev-044
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-044
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-066
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          WEEX serves DE (not excluded in the Terms, SEPA purchase route, app in the DE storefront) with no MiCA authorisation
+          or other covered licence of the operator; the Polish VASP entry of an unlinked company and FinCEN MSB registrations
+          do not authorise CASP services.
+        evidence:
+          - ev-053
+          - ev-002
+          - ev-044
+          - ev-052
+          - ev-054
+      warnings:
+        reason:
+          "Committee ruling of 2026-11-03 (minutes 2026-11-02, decision 6): a current entry on a supervisor's list
+          of firms offering crypto-asset services without authorisation is the 0 case. The OSC investor warning that WEEX
+          at www.weex.com is not registered in Ontario to trade (8 Jun 2023) is live on the OSC list (opened 29 Oct 2026,
+          ev-055) and still relayed by I-SCAN on 5 Nov 2026 (ev-066); Canada is a covered jurisdiction. The Arkansas cease-and-desist
+          order against WEEX International Exchange LTD (11 Dec 2024, ev-050) names the platform within 36 months as well.
+          The BCSC entries name other domains and are not counted (ev-051, ev-056)."
+        evidence:
+          - ev-050
+          - ev-055
+          - ev-051
+          - ev-056
+          - ev-053
+          - ev-066
+      jurisdiction:
+        reason:
+          The Terms name no legal entity or seat, apply Saint Vincent and the Grenadines law and require individual
+          ICC arbitration in Kingstown with a class-action waiver and no complaint route; 25 would need an identified contracting
+          entity.
+        evidence:
+          - ev-001
+          - ev-003
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 10
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-024
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-030
+      - ev-033
+    sub_scores:
+      kyc-scope: 0
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          The Privacy Notice lists 'gender, race and ethnicity' among data collected once an account reaches a threshold,
+          plus MAC address, IMEI and Advertising ID - special-category data the service does not need.
+        evidence:
+          - ev-026
+          - ev-024
+      data-use:
+        reason:
+          Data are used to deliver advertising, received from ad networks and data brokers, and the App Store label
+          declares identifiers used to track, with an opt-out from promotional use and third-party promotional sharing.
+        evidence:
+          - ev-027
+          - ev-030
+          - ev-033
+      data-jurisdiction:
+        reason:
+          The notice names no controller entity or seat and transfers worldwide on user consent without named safeguards;
+          the controller cannot be identified.
+        evidence:
+          - ev-028
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-018
+      - ev-019
+      - ev-024
+      - ev-025
+      - ev-041
+      - ev-044
+      - ev-057
+      - ev-058
+      - ev-060
+      - ev-061
+    sub_scores:
+      onboarding: 25
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "Estimate without a test: documented steps (country, document type, upload, Sumsub liveness, ev-025) with
+          a stated manual review 'generally within three working days' (ev-024); taken as elapsed time, three working days
+          exceed 72 hours whenever a weekend intervenes, so the at-most-72-hours condition of 50 is not met and the stated
+          time places it above 72 hours. Confidence estimate."
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-044
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-018
+          - ev-019
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-041
+      transparency:
+        reason: Dated Terms (7 Jul 2026) and a public fee schedule are published.
+        not_higher: No status page or incident reports.
+        evidence:
+          - ev-001
+          - ev-060
+          - ev-061
+          - ev-057
+          - ev-058
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-013
+      - ev-014
+      - ev-045
+      - ev-053
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1: median slippage 0.0 bp (p90 0.0 bp) for a EUR 10,000 market buy on BTC/USDT over 3 snapshots on
+          2 days, all filled - at most 5 bp; the measured book is a USDT pair of a venue rated for the EUR jurisdiction DE
+          (no EUR pair).'
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-014
+      execution-model:
+        reason:
+          An own order book with published price-time priority (Spot Trading Terms), but no conflicts-of-interest or
+          affiliated-venue disclosure, so 75 is not met in full; read as 50.
+        evidence:
+          - ev-013
+          - ev-045
+          - ev-053
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 25
+    confidence: low
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-031
+      - ev-044
+      - ev-046
+    sub_scores:
+      sepa: 25
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA bank transfer is offered for purchases (deposit direction) but no SEPA withdrawal, which is 'SEPA deposits
+          only'.
+        evidence:
+          - ev-044
+          - ev-010
+          - ev-012
+      cards:
+        reason:
+          Card purchases via Alchemy Pay, MoonPay and others exist, but fees are set by the providers and not published,
+          so neither the >3 % fault nor a published fee is shown.
+        evidence:
+          - ev-031
+          - ev-046
+          - ev-011
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+        evidence:
+          - ev-031
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

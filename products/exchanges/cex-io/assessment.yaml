@@ -1,0 +1,463 @@
+product_id: exchanges/cex-io
+method_version: 1.5.0
+rated_for: GB
+criteria:
+  security:
+    score: 51
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-012
+      - ev-015
+      - ev-018
+      - ev-032
+      - ev-037
+      - ev-039
+      - ev-040
+      - ev-050
+      - ev-051
+      - ev-058
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 100
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          'The UK Terms of CEX.IO Markets UK LTD (30 Jun 2026), which govern the GB offer, were searched on 5 Nov 2026
+          for segregation, custody, trust, title, insolvency, cold storage, omnibus and beneficial terms: they list holding
+          and administration of digital asset balances as a service (10.1(b)) but contain no clause on segregation of customer
+          assets from company assets, on title or on treatment in insolvency; the only segregation clause concerns balances
+          of deactivated accounts (16.3) (ev-058). Terms that state no segregation after a recorded search are the 25 case;
+          no title transfer or use without consent is shown, so not 0. The cold-storage glossary gives no share (ev-037).
+          The segregation statements of CEX.IO Corp (ev-011, ev-012) concern the US offer.'
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-037
+          - ev-018
+          - ev-058
+      proof-of-reserves:
+        reason:
+          No proof page (cex.io/proof-of-reserves 404, homepage read); only asset-side balances tracked by DefiLlama
+          exist; no proof including liabilities.
+        evidence:
+          - ev-050
+      incidents:
+        reason:
+          'DefiLlama (2026-10-19) has no CEX.IO entry. The dated customer-data search (2026-10-21: web search and blog.cex.io)
+          found no incident since Oct 2021, so 75 holds for the full 60 months. The status feed read runs from Aug 2025 to
+          Sep 2026, covering the last 12 months in full: 47 entries, all maintenance or minor and per network, with no platform-wide
+          withdrawal suspension over 24 h.'
+        evidence:
+          - ev-051
+          - ev-032
+      protection-mechanisms:
+        reason:
+          2FA is mandatory for withdrawals with an authenticator app available and a 48-hour withdrawal lock after 2FA/e-mail
+          changes.
+        not_higher:
+          SMS is also allowed as the factor and trusted addresses skip 2FA, so a non-SMS factor is not required
+          by default.
+        evidence:
+          - ev-039
+          - ev-040
+          - ev-015
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  control:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-016
+      - ev-018
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-036
+      - ev-038
+      - ev-039
+      - ev-057
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason: 16 of the 20 assets have wallet withdrawals enabled in the public endpoint (at least 14).
+        not_higher: Fewer than 18 and networks per asset not published.
+        evidence:
+          - ev-029
+      limits:
+        reason:
+          Fiat and card limits are published, and new customers are limited to USD 1,000 a day for three months, below
+          EUR 10,000 a day.
+        evidence:
+          - ev-026
+          - ev-027
+      waiting-times:
+        reason:
+          The crypto withdrawal guide states no processing time; 48 h blocks after sign-up and card-funded holds of
+          3-7 business days are recorded (faults at 50, possibly 0), and the lowest met-or-shown cap is 25 as no broadcast
+          time is stated.
+        evidence:
+          - ev-039
+          - ev-036
+          - ev-038
+      freeze-policy:
+        reason:
+          "The UK Terms (30 Jun 2026), section 22: CEX.IO may suspend, restrict, freeze, close or terminate the account,
+          balances, deposits or withdrawals for listed if broad reasons (22.1), including closure or termination for operational,
+          reputational or risk-management reasons with no notice period; 22.6 (re-read 5 Nov 2026, not yet in ev-057) says
+          CEX.IO is not obliged to give prior notice of any suspension, freeze, closure or termination where notice would
+          be unlawful or would expose CEX.IO, users or third parties to legal, regulatory, sanctions, fraud, security, operational
+          or market-integrity risk, and 22.7 only 'endeavours' to notify (ev-057). Freezing without notice where the law
+          would allow notice is the 25 fault (faults cap)."
+        evidence:
+          - ev-016
+          - ev-018
+          - ev-057
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-027
+      - ev-048
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-059
+      - ev-060
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: 50
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          'EEA closed to new users, so GB is rated. The default flow (Add funds, then Instant Buy) carries a commission
+          whose rate is still not published: section 11 of the UK Terms leaves parameters to CEX.IO and calls quotes indicative
+          (ev-059), and the Trade and Wallet tabs of the Limits and Commissions page (5 Nov 2026) give only the spot schedule
+          (0.25 % at the entry tier) and card deposit fees (ev-060). The other flows (Convert 0 %, Spot 0.25 %) are not the
+          default; not rated.'
+        evidence:
+          - ev-048
+          - ev-052
+          - ev-053
+          - ev-054
+          - ev-055
+          - ev-059
+          - ev-060
+      deposit-withdrawal-fees:
+        reason:
+          Faster Payments deposit free, withdrawal GBP 2.99 (about EUR 3.57); BTC withdrawal 0.000075 BTC (about EUR
+          5.56); round trip about EUR 9.13, more than EUR 5 and at most EUR 15.
+        evidence:
+          - ev-027
+          - ev-056
+      spread:
+        reason:
+          Instant Buy is a locked quote executed by CEX.IO with no published spread or markup; the book half-spread
+          applies only to Spot orders.
+        evidence:
+          - ev-052
+          - ev-053
+          - ev-054
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 68
+    confidence: medium
+    evidence:
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-062
+    sub_scores:
+      licence: 75
+      warnings: null
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          CEX.IO Markets UK LTD, the GB contracting entity, is FCA-registered under the MLRs for cryptoassets (FRN 1007192),
+          the registration GB requires for its wallet and spot services.
+        not_higher: It is not prudentially supervised.
+        evidence:
+          - ev-018
+          - ev-019
+      warnings:
+        reason:
+          Census warning lists including the FCA show no entry (ev-021); I-SCAN (5 Nov 2026) lists only warnings on
+          other domains (FCA cexlivetrading.org, GFSC 2021 to 2023), none on cex.io or a CEX.IO group entity (ev-062). The
+          enforcement pages of the US state regulators that license the group company CEX.IO Corp were searched for Texas
+          only, and NMLS Consumer Access was not used, so the 75 search condition is not met; not rated.
+        evidence:
+          - ev-021
+          - ev-062
+      jurisdiction:
+        reason:
+          GB entity, English law and UK courts with home UK courts preserved, but the services are outside the FOS and
+          no external complaint route is named.
+        evidence:
+          - ev-018
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      warnings:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  privacy:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-041
+      - ev-042
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: null
+    reasons:
+      kyc-scope:
+        reason: Identity document and selfie/liveness at entry, address verification only at a further level.
+        not_higher: Face data are kept 5-8 years (US) and no marketing exclusion is stated.
+        evidence:
+          - ev-041
+          - ev-042
+          - ev-025
+      data-use:
+        reason:
+          The App Store label declares purchases, identifiers and usage data used to track, and the policy uses ad IDs
+          and hashed contact data for advertising with consent.
+        evidence:
+          - ev-005
+          - ev-024
+      data-jurisdiction:
+        reason:
+          The policy read names CEX OVRS LLC as controller for non-US/UK users; the controller and transfer terms for
+          GB customers are not in the evidence.
+        evidence:
+          - ev-022
+          - ev-023
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  usability:
+    score: 52
+    confidence: estimate
+    evidence:
+      - ev-018
+      - ev-027
+      - ev-032
+      - ev-039
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-060
+      - ev-061
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: 50
+      transparency: 25
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: a stated automatic review typically within 5 minutes and few documented steps (personal
+          data, ID, selfie), first purchase fundable by Faster Payments; 100 needs a test that confirms the stated time and
+          screen count.'
+        evidence:
+          - ev-041
+          - ev-042
+          - ev-027
+      interface:
+        reason: No interface test result.
+        evidence:
+          - ev-044
+          - ev-039
+      support-quality:
+        reason: Live chat in the help centre, no phone.
+        not_higher: No complaint deadline and the services are outside the FOS.
+        evidence:
+          - ev-043
+          - ev-018
+      transparency:
+        reason:
+          'The Trade tab of the Limits and Commissions page is now read (5 Nov 2026): the spot schedule runs from 0.25
+          % to 0.10 % by 30-day volume, but neither tab nor the UK Terms give the commission of Instant Buy, the default buy
+          flow (ev-060, ev-059), so fees are only partly published, the 25 fault. Dated terms (30 Jun 2026, ev-018) and a
+          status feed covering the last 12 months (ev-032) are on file; CEX.IO Markets UK LTD has filed total exemption full
+          accounts to 30 Sep 2025 at Companies House (ev-061), whose audit status was not read.'
+        evidence:
+          - ev-018
+          - ev-027
+          - ev-032
+          - ev-060
+          - ev-061
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-015
+      - ev-030
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          "Route 1 measurement on BTC/EUR, the pair the measurement lists (GB is rated, so the venue's pair is used
+          instead of BTC/GBP): 3 snapshots on 2 days, all filled, median slippage 3.56 bp for a EUR 10,000 buy, at most 5
+          bp."
+      execution-model:
+        reason: Own spot order book without published matching rules or execution policy.
+        evidence:
+          - ev-030
+          - ev-015
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 65
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-030
+      - ev-045
+    sub_scores:
+      sepa: 50
+      cards: 75
+      local-rails: 75
+    reasons:
+      sepa:
+        reason:
+          'GB is in the SEPA area and listed as a SEPA country: deposits free, withdrawals EUR 2.99 (at most EUR 5),
+          standard SEPA about 1 business day; no SEPA Instant stated.'
+        evidence:
+          - ev-027
+          - ev-028
+      cards:
+        reason:
+          Visa and Mastercard card payouts are offered; card deposit fees range 0.49-4.99 % plus an unstated service
+          charge, so 100's at most 1.00 % is not shown.
+        evidence:
+          - ev-026
+          - ev-045
+      local-rails:
+        reason:
+          GBP Faster Payments deposits are free (instant rail, one direction at most EUR 2), withdrawals GBP 2.99, GBP
+          pairs exist.
+        not_higher: Withdrawals carry a fee.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-030
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'

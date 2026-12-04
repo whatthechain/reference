@@ -1,0 +1,467 @@
+product_id: exchanges/whitebit
+method_version: 1.5.0
+rated_for: CH
+criteria:
+  security:
+    score: 44
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-006
+      - ev-011
+      - ev-027
+      - ev-029
+      - ev-032
+      - ev-034
+      - ev-035
+      - ev-036
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          The User Agreement, read in full, contains no ownership, segregation, cold-storage or insolvency clause and
+          names no holding entity.
+        evidence:
+          - ev-011
+          - ev-001
+          - ev-032
+      proof-of-reserves:
+        reason:
+          The latest proof including liabilities with a named attestor (Hacken, snapshot 18 Nov 2024) is older than
+          12 months at the run date, which the 25 anchor names explicitly.
+        evidence:
+          - ev-027
+      incidents:
+        reason:
+          Dated searches of DefiLlama, SlowMist and rekt.news and a dated news search ('hack OR breach OR exploit OR
+          outage') found no loss or data incident.
+        not_higher: Status-page history not read.
+        evidence:
+          - ev-029
+      protection-mechanisms:
+        reason:
+          'The help centre, now read (5 Nov 2026), shows that an authenticator (TOTP) or a passkey can be activated
+          and confirms withdrawals where enabled, and that an address whitelist can be switched on with a 2FA code, after
+          which withdrawals go only to listed addresses (ev-034, ev-035, ev-036): an authenticator or passkey is available
+          and an allowlist can be switched on. 2FA is optional; by default each withdrawal is confirmed with an e-mail code
+          only (ev-034), so a second factor other than SMS or e-mail is not required by default and 75 is not met. Withdrawals
+          are restricted for 72 hours after 2FA is disabled or the password is changed (ev-036, ev-035; Agreement, ev-006).
+          No insurance or compensation fund was found.'
+        evidence:
+          - ev-006
+          - ev-034
+          - ev-035
+          - ev-036
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 56
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-019
+      - ev-030
+      - ev-033
+      - ev-034
+      - ev-037
+    sub_scores:
+      on-chain-withdrawal: 100
+      limits: 25
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The public assets endpoint shows 19 of the 20 assets withdrawable (USDe not listed) with networks and fees
+          per asset; for CH (outside the EEA) USDT is withdrawable.
+        evidence:
+          - ev-019
+          - ev-030
+      limits:
+        reason:
+          'Recorded search of 5 Nov 2026: the verification-levels article gives no deposit or withdrawal limits per
+          level (ev-037), the crypto withdrawal article states no maximum (ev-034), and the public endpoints and fee tables
+          give only per-transaction minimums and maximums per asset and rail (ev-019, ev-021, ev-031); the Agreement lets
+          WhiteBIT set and change limits at its discretion (ev-006). No daily or per-level withdrawal limit figures are published,
+          which is 25.'
+        evidence:
+          - ev-019
+          - ev-006
+          - ev-037
+          - ev-034
+      waiting-times:
+        reason:
+          'The crypto withdrawal article (5 Nov 2026) states that withdrawals usually take from one minute to one hour,
+          with exceptions when a network or provider is overloaded (ev-034): a typical processing time without a stated maximum,
+          which is 50; 75 needs a stated maximum of 24 hours or less. Fiat times are published per rail (SEPA up to 7 banking
+          days, cards 1 to 30 minutes, ev-033); no time is published for the CHF SIC rail.'
+        evidence:
+          - ev-006
+          - ev-034
+          - ev-033
+      freeze-policy:
+        reason:
+          Termination 'without prior notice' on compliance grounds, no ordinary termination notice period, annulment
+          of delisted assets after a period WhiteBIT sets and an inactivity fee that can consume the balance; no external
+          complaint route; not 0 because grounds are listed and arbitration sits in London.
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-009
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 90
+    confidence: medium
+    evidence:
+      - ev-021
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-030
+      - ev-031
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 50
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          "Both candidate flows fall in the 100 band: spot taker 0.10 % on BTC_EUR/BTC_CHF and Convert with '0% conversion
+          commission' (its rate counted under spread), so the undocumented Buy-button flow does not matter."
+        evidence:
+          - ev-024
+          - ev-026
+      deposit-withdrawal-fees:
+        reason:
+          'CHF via SIC: CHF 1 deposit + CHF 1 withdrawal (about EUR 2.2) + BTC withdrawal 0.00009 BTC (about EUR 6.5
+          at the EUR 71,800 mid of 29 Oct 2026) = about EUR 8.6, between EUR 5 and 15.'
+        evidence:
+          - ev-031
+          - ev-021
+          - ev-030
+          - ev-025
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: route 1 median half-spread of BTC/EUR 2.18 bp (ev-depth-2026-10-30),
+          at most 0.10 %; BTC/CHF, the pair of the rated jurisdiction, was not measured. Convert publishes no spread.'
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-026
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-009
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-029
+      - ev-032
+      - ev-041
+    sub_scores:
+      licence: null
+      warnings: null
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          No FINMA authorisation or Swiss SRO entry was found for WhiteBIT or its named group entities in the census
+          register snapshots, and the MiCA CASP (WB-Shields) serves the unlaunched whitebit.eu; but whether a foreign platform
+          serving Swiss residents cross-border needs a FINMA authorisation or SRO affiliation is not on file and the SRO member
+          lists were not searched (rule 3). TODO(legal), research backlog L1 (committee ruling of 2026-11-03); not rated until
+          counsel answers.
+        evidence:
+          - ev-017
+          - ev-016
+          - ev-015
+          - ev-032
+      warnings:
+        reason:
+          'Dated searches of 5 Nov 2026 found no warning or action naming WhiteBIT: I-SCAN, the KNF (Poland) public
+          warnings list and the FMA (Austria) site search (ev-041), in addition to the census lists (ev-017) and the earlier
+          web search (ev-029). The Bank of Lithuania pages could not be read (Cloudflare check) and the FINMA warning list
+          was not searched by name, and the Agreement still names no contracting entity for CH, so the clean record of 75
+          is not established; not rated.'
+        evidence:
+          - ev-017
+          - ev-029
+          - ev-041
+      jurisdiction:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0): terms that do not identify the contracting entity are the
+          0 fault: the Agreement names the WhiteBIT Group (entities in LT, CH, PL, BG, Seychelles, SVG, Panama and others)
+          without the entity that serves CH, which counts as not identified; English law, LCIA London, no complaint route
+          (ev-001, ev-009, ev-032).'
+        evidence:
+          - ev-001
+          - ev-009
+          - ev-032
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  privacy:
+    score: 14
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+    sub_scores:
+      kyc-scope: null
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          "The KYC article (now 'How to pass the identity verification (KYC)?', re-read 5 Nov 2026) gives Level 1
+          (Basic, non-EU) as profile details, ID document, selfie and a questionnaire, unlocking crypto deposit and withdrawal
+          only; fiat deposit and withdrawal and Buy Crypto come only at Level 3, which adds a financial questionnaire (risk
+          profiling), proof of address, a beneficial-owner declaration and phone (ev-037 states otherwise and needs correction).
+          A CH newcomer funding in CHF therefore needs Level 3 at entry; whether its financial questionnaire asks income or
+          source of wealth (25 fault) or not (50) is behind login, so the lower fault depends on a page not read (rule 9):
+          not rated."
+        evidence:
+          - ev-012
+          - ev-005
+          - ev-014
+          - ev-037
+          - ev-039
+          - ev-040
+      data-use:
+        reason:
+          'The App Store label (CH storefront, 5 Nov 2026) declares usage data used to track the user (ev-038), and
+          the Exodus report for the Android app lists the Adjust attribution SDK besides Firebase Analytics and Sentry, with
+          the advertising ID and attribution permissions (ev-040); Google Play declares sharing of device IDs for analytics
+          and of name, user IDs, address and phone for fraud prevention, with nothing for advertising (ev-039). Where the
+          store declarations differ, the more data-using statement decides: tracking declared in the App Store label is the
+          25 case. The privacy policy states marketing by consent with an opt-out and no sale of data (ev-012), a refusal
+          route offered by the platform, so the 0 fault is not shown.'
+        evidence:
+          - ev-012
+          - ev-038
+          - ev-039
+          - ev-040
+      data-jurisdiction:
+        reason: The Privacy Policy names no controller entity.
+        evidence:
+          - ev-012
+          - ev-013
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-005
+      - ev-014
+      - ev-018
+      - ev-026
+      - ev-028
+      - ev-030
+      - ev-031
+      - ev-032
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 25
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-005
+          - ev-014
+      interface:
+        reason: No WhatTheChain interface test on file.
+        evidence:
+          - ev-026
+      support-quality:
+        reason: No WhatTheChain support test on file (lead ruling).
+        evidence:
+          - ev-018
+      transparency:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, single cases): fee tables and the User Agreement are published,
+          but the Agreement carries no date, so it counts as only partly published.'
+        evidence:
+          - ev-032
+          - ev-030
+          - ev-031
+          - ev-028
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 65
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-026
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 75
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1, BTC/EUR (first in the main-pair order), 3 snapshots on 2 days, 0 not filled: median slippage 11.62
+          bp (p90 12.16 bp) for a EUR 10,000 buy, between 5 and 15 bp.'
+        evidence:
+          - ev-depth-2026-10-30
+      execution-model:
+        reason:
+          Own order book with instant matching, but no published matching rules or execution policy; Convert counterparty
+          not stated.
+        evidence:
+          - ev-010
+          - ev-026
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-021
+      - ev-022
+      - ev-024
+      - ev-031
+    sub_scores:
+      sepa: 50
+      cards: 75
+      local-rails: 50
+    reasons:
+      sepa:
+        reason: EUR SEPA deposits (0.1 %) and withdrawals (EUR 5) via FINCI, no SEPA Instant or settlement time stated.
+        evidence:
+          - ev-031
+          - ev-022
+      cards:
+        reason:
+          "The cheapest published card route for buying crypto is the EUR Apple Pay card top-up at 1.5 % (EUR 10-2,000)
+          (ev-031), at most 2.00 % and published with limits, and card payouts are offered (2.25 % + EUR 2, ev-022). Committee
+          ruling of 2026-11-03: the Apple Pay fee is stated as 1.5 % or 3.5 % without the condition, so the higher figure
+          counts for the fee; 75 stays, because card payouts are offered (the 75 anchor's second condition)."
+        not_higher: No card route costs at most 1 %.
+        evidence:
+          - ev-031
+          - ev-022
+      local-rails:
+        reason: CHF deposits and withdrawals via SIC at CHF 1 each with five CHF pairs, but no instant rail stated.
+        evidence:
+          - ev-021
+          - ev-031
+          - ev-024
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'

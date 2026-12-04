@@ -1,0 +1,453 @@
+product_id: exchanges/oobit
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 30
+    confidence: low
+    evidence:
+      - ev-017
+      - ev-024
+      - ev-025
+      - ev-035
+      - ev-037
+      - ev-038
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-050
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 0
+    reasons:
+      custody-model:
+        reason:
+          The last global Terms (Wayback capture, ev-024) keep title with the user, but assets may sit in shared addresses
+          controlled by Oobit or affiliates, segregation from Oobit's own assets is not stated and Oobit takes a lien over
+          account funds; no ownership-plus-segregation clause for 50 and no custody authorisation. On 5 Nov 2026 the legal
+          index still serves only the Brazil terms and the card terms, which say nothing on custody (ev-043, ev-044); no Oobit
+          entity is in the ESMA register.
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-035
+          - ev-043
+          - ev-044
+      proof-of-reserves:
+        reason:
+          No proof of reserves, attestation or address list after recorded searches of legal, fee and research pages,
+          the help centre and DefiLlama (30 Oct 2026), repeated on 5 Nov 2026 with a web search and the DefiLlama protocols
+          list (no Oobit entry, ev-050).
+        evidence:
+          - ev-050
+      incidents:
+        reason:
+          Dated searches of DefiLlama, rekt.news, SlowMist (all events), CourtListener and the news (30 Oct 2026, ev-037,
+          ev-042), repeated for DefiLlama and the news on 5 Nov 2026 (ev-050), found no Oobit loss or data incident; freezing
+          StablR-exploit funds passing through Oobit is not an Oobit loss.
+        not_higher: No status page.
+        evidence:
+          - ev-037
+          - ev-042
+          - ev-038
+          - ev-050
+      protection-mechanisms:
+        reason:
+          'A recorded search of the help-centre collections Account & Security (6 articles), Getting Started and the
+          protections article (30 Oct 2026) documents identity verification, card locking and fee display but no second factor
+          for withdrawals, no allowlist, delay or insurance (ev-017): the 0 anchor rests on a recorded search (rule 3). Confidence
+          low (in-app settings not read).'
+        evidence:
+          - ev-017
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 25
+    confidence: low
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-045
+    sub_scores:
+      on-chain-withdrawal: null
+      limits: 25
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          On-chain withdrawal exists; 11 of the 20 assets are named as supported, but withdrawability is set per asset
+          and shown only in the app, so the count withdrawable (at most 11) is not established.
+        evidence:
+          - ev-010
+          - ev-011
+      limits:
+        reason:
+          'The limits article, read again on 5 Nov 2026 (ev-045), gives only USD 1-50,000 per crypto withdrawal and
+          an unpublished daily limit per asset, ATM and swap limits, with no limits per verification level and no bank payout
+          limits (25: limits not published as figures after a recorded read).'
+        evidence:
+          - ev-013
+          - ev-011
+          - ev-045
+      waiting-times:
+        reason:
+          'The pending-withdrawals article says only that most withdrawals complete quickly and to contact support after
+          a few hours: no typical or maximum time stated.'
+        evidence:
+          - ev-012
+      freeze-policy:
+        reason:
+          The last global Terms let Oobit suspend or terminate 'at our sole discretion ... for any reason and at any
+          time, given proper notice', with address reviews that may hold funds and no external complaint route; not 0 because
+          notice is given and Lithuanian courts are named.
+        evidence:
+          - ev-027
+          - ev-026
+          - ev-028
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-011
+      - ev-014
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The app's Buy opens a Transak card checkout with no Oobit fee but Transak's fee shown only at checkout (unpublished);
+          the bank-funded alternative (0.65 % conversion + 0.95 % swap, about 1.6 %) is a different flow.
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-008
+      deposit-withdrawal-fees:
+        reason:
+          SEPA deposit about EUR 6.50 + SEPA payout 1 % + USD 1.50 (about EUR 11.30) = about EUR 17.8 before the BTC
+          withdrawal fee, which is a network fee not published, so the band (25 or 0) cannot be fixed.
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-011
+      spread:
+        reason:
+          No published spread or markup for Transak purchases or swaps after a recorded search; no quote measurement
+          or test purchase.
+        evidence:
+          - ev-006
+          - ev-014
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 14
+    confidence: low
+    evidence:
+      - ev-023
+      - ev-028
+      - ev-035
+      - ev-036
+      - ev-040
+      - ev-041
+      - ev-043
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-051
+      - ev-052
+    sub_scores:
+      licence: 0
+      warnings: null
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Oobit serves Germany with no MiCA authorisation of any entity in the ESMA register; the Lithuanian and Danish
+          pre-MiCA VASP registrations cited in 2025 no longer suffice after the transitional period.
+        evidence:
+          - ev-035
+          - ev-023
+          - ev-036
+      warnings:
+        reason:
+          'Census warning lists, the ESMA non-compliant file, I-SCAN, CourtListener, a web search and the Danish FSA
+          warning list found nothing (ev-049); the Bank of Lithuania enforcement measures list (514 entries, 26 Jan 2012 to
+          29 Oct 2026, ev-051) and the FNTT AML decisions (30 Nov 2021 to 21 Jul 2025, ev-052) name no Oobit entity, though
+          seven FNTT entries are published without a name. The Danish FSA rulings for Oobit Technologies ApS load by script
+          and were not read, so the search is not complete: not rated.'
+        evidence:
+          - ev-036
+          - ev-035
+          - ev-041
+          - ev-049
+          - ev-051
+          - ev-052
+      jurisdiction:
+        reason:
+          The last published global Terms name a Lithuanian (or Danish) entity, Lithuanian law and exclusive Lithuanian
+          courts, with complaints only to support; the current contracting entity for German users is still not published
+          (ev-043). Aggregator copies of the Lithuanian and Danish company registers show Oobit Technologies, UAB (306074900,
+          Vilnius) and Oobit Technologies ApS (CVR 45210898, Copenhagen) without insolvency (ev-047, ev-048); the official
+          registers were not queried.
+        evidence:
+          - ev-028
+          - ev-023
+          - ev-040
+          - ev-043
+          - ev-047
+          - ev-048
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  privacy:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-015
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+    sub_scores:
+      kyc-scope: 25
+      data-use: null
+      data-jurisdiction: 25
+    reasons:
+      kyc-scope:
+        reason:
+          Google Play declares collection and sharing of precise location, and the Privacy Notice lists education, job
+          title and source of funds among profile data; 0 not applied because the special categories (criminal records, political
+          affiliations) are tied to AML/PEP checks the law requires.
+        evidence:
+          - ev-034
+          - ev-031
+          - ev-015
+      data-use:
+        reason:
+          'Cookies and pixels customise advertising and the App Store declares tracking, but no consent or refusal option
+          is recorded either way (lead ruling: null).'
+        evidence:
+          - ev-030
+          - ev-033
+      data-jurisdiction:
+        reason:
+          The only published Privacy Notice names Oobit Tecnologia LTDA (Brazil), outside the covered jurisdictions;
+          group transfers on adequacy or SCCs; no storage location.
+        evidence:
+          - ev-030
+          - ev-032
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-011
+      - ev-015
+      - ev-016
+      - ev-028
+      - ev-039
+      - ev-040
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 25
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-015
+          - ev-016
+      interface:
+        reason: No WhatTheChain interface test on file.
+        evidence:
+          - ev-007
+          - ev-011
+      support-quality:
+        reason: No WhatTheChain support test on file (lead ruling).
+        evidence:
+          - ev-028
+      transparency:
+        reason:
+          'A dated fee article and a fee page are published, but the general Terms for non-Brazil users are not (the
+          link serves the Brazil terms): terms only partly published.'
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-040
+          - ev-039
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-013
+      - ev-014
+      - ev-029
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason: No public order book, no pre-login quotes and no published all-in pricing at both sizes.
+        evidence:
+          - ev-006
+          - ev-013
+      execution-model:
+        reason:
+          Card purchases are executed by Transak and swaps run on Oobit's own non-locked quotes; no order execution
+          policy after a recorded search.
+        evidence:
+          - ev-006
+          - ev-014
+          - ev-029
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  fiat-access:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-013
+    sub_scores:
+      sepa: 25
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA deposits (converted at about 0.65 %) and SEPA payouts at 1 % + USD 1.50, i.e. more than EUR 5 for a EUR
+          1,000 withdrawal.
+        evidence:
+          - ev-008
+          - ev-007
+          - ev-009
+      cards:
+        reason: Card purchases via Transak exist, fee shown only at checkout; no card payouts; no band applicable.
+        evidence:
+          - ev-006
+          - ev-013
+      local-rails:
+        reason: Rated jurisdiction DE uses EUR.
+        evidence:
+          - ev-008
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-30'

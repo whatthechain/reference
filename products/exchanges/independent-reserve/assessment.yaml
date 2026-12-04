@@ -1,0 +1,476 @@
+product_id: exchanges/independent-reserve
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 44
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-062
+      - ev-063
+      - ev-065
+      - ev-068
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          Assets are held on trust (customer keeps ownership), but Terms cl. 8 lets Independent Reserve stake customer
+          assets in smart contracts without consent or notice and keep the rewards, with an opt-out only by withdrawing or
+          selling, and the third-party custodian is not named; no custody authorisation in DE, so 50+ is out of reach anyway.
+        evidence:
+          - ev-026
+          - ev-027
+          - ev-028
+          - ev-029
+      proof-of-reserves:
+        reason:
+          'Only a claim of a full 1:1 reserve without figures and an annual external audit of the financial statements
+          without a published report (ev-063, ev-030). The /proof-of-reserves URL returns HTTP 404 without a human check (ev-062),
+          the sitemap lists no reserve or audit page, and DefiLlama has no entry (ev-058): no proof including customer liabilities
+          is published after a recorded search, so 50 is not met.'
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-058
+          - ev-062
+          - ev-063
+      incidents:
+        reason:
+          Dated searches on 5 Nov 2026 of the DefiLlama hacks API, the rekt.news leaderboard and SlowMist Hacked (Exchange
+          pages 1-10) found no entry (ev-068), and the earlier dated searches of DefiLlama, web news for hacks, breaches,
+          outages and suspended withdrawals, and CourtListener found nothing in 36 months (ev-059, ev-060).
+        not_higher: No status page exists (status.independentreserve.com does not connect).
+        evidence:
+          - ev-059
+          - ev-060
+          - ev-068
+      protection-mechanisms:
+        reason:
+          The live security page (5 Nov 2026) lists authenticator 2FA with optional SMS backup, a 72-hour block of crypto
+          withdrawals after security changes and address whitelisting with SMS confirmation of new addresses (ev-063); withdrawals
+          go only to address-book addresses (ev-033) and an authenticator is needed for 2FA actions other than login (ev-032).
+          The knowledge base describes enabling 2FA as the user's choice (ev-065), so a factor other than SMS is not shown
+          as required by default and 75 is not met; no passkey or FIDO key and no published insurance found.
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-033
+          - ev-034
+          - ev-063
+          - ev-065
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 34
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-011
+      - ev-031
+      - ev-033
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-042
+      - ev-064
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 25
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          "The public API shows on-chain withdrawal for 13 of the 20 assets (BNB, ZEC, XMR, USDS, NEAR, RAIN, USDE not
+          listed): at least 10 but under 14; withdrawals go to the customer's own verified addresses, not only to a regulated
+          provider, so the 25 restriction does not apply."
+        evidence:
+          - ev-009
+          - ev-011
+          - ev-033
+      limits:
+        reason:
+          'No withdrawal limit figures per verification level are published: the live fees page (5 Nov 2026) shows only
+          an unlimited daily deposit limit with increases through support and no withdrawal limits for fiat or crypto (ev-064);
+          the help centre sits behind login and the former FAQ, Getting Started and Terms paths now return 404.'
+        evidence:
+          - ev-036
+          - ev-037
+          - ev-064
+      waiting-times:
+        reason:
+          No typical or maximum processing time for crypto withdrawals is stated; only flagged withdrawals 'may take
+          several hours' of manual review; the 72-hour block applies after security changes, not in normal operation.
+        evidence:
+          - ev-035
+          - ev-031
+      freeze-policy:
+        reason:
+          The Terms allow suspension or termination 'at our complete discretion ... for any reason' without an ordinary
+          notice period, and holdings are sold into fiat on termination; AFCA is named as external route, so the 0 condition
+          is not met.
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-040
+          - ev-042
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-010
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-018
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 0
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          'One trading fee applies to all order types on the own book: 0.50 % at the entry tier (30-day volume under
+          AUD 50,000), in the >0.25-1.00 % band.'
+        evidence:
+          - ev-012
+          - ev-022
+          - ev-023
+          - ev-024
+      deposit-withdrawal-fees:
+        reason:
+          'No SEPA/EUR rail exists for DE; via USD SWIFT the round trip is USD 15 deposit + USD 25 withdrawal (FAQ:
+          USD 50) + 0.0001 BTC (about EUR 7), about EUR 41 or more, above EUR 40.'
+        evidence:
+          - ev-007
+          - ev-014
+          - ev-015
+          - ev-016
+          - ev-018
+          - ev-010
+      spread:
+        reason:
+          The default buy is an order on the own book; the route 1 measurement gives a median half-spread of 3.646 bp
+          (0.036 %) on BTC/AUD over 3 snapshots on 2 days, at most 0.10 %; the book is shared across AUD/USD/NZD/SGD, no EUR
+          pair.
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-013
+          - ev-022
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-060
+      - ev-061
+    sub_scores:
+      licence: 0
+      warnings: 75
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          The Terms make the platform available to residents of Germany, but Independent Reserve holds no MiCA authorisation
+          or BaFin licence (no entry in ESMA or covered registers); only AUSTRAC DCE registration (AU) - serving DE without
+          the required authorisation.
+        evidence:
+          - ev-002
+          - ev-003
+          - ev-046
+          - ev-043
+          - ev-044
+      warnings:
+        reason:
+          No warning, sanction or enforcement found in the census warning lists, AUSTRAC's registration actions page
+          and dated web and court searches; I did not take 100 because the searches cover current warning lists and AUSTRAC
+          registration actions, not the full enforcement history of ASIC/AUSTRAC.
+        evidence:
+          - ev-045
+          - ev-046
+          - ev-060
+      jurisdiction:
+        reason:
+          Independent Reserve Pty Ltd is established in AU (covered) and AFCA is named, but NSW law and the exclusive
+          jurisdiction of the NSW courts apply without preserving the DE consumer's mandatory home law (a 50 condition, so
+          not 75).
+        evidence:
+          - ev-001
+          - ev-041
+          - ev-042
+          - ev-061
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-053
+      - ev-054
+      - ev-055
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          The Privacy Policy states collection of IP or MAC address (a device identifier), which caps at 25; ID verification
+          with liveness otherwise.
+        evidence:
+          - ev-049
+          - ev-053
+      data-use:
+        reason:
+          Cookies are used for targeted advertising campaigns through third-party sites, refusable by deactivating cookies
+          (25 under the ruling); no sale of data.
+        evidence:
+          - ev-050
+          - ev-054
+          - ev-055
+      data-jurisdiction:
+        reason:
+          Controller Independent Reserve Pty Ltd is in AU (covered), but transfers to Singapore, New Zealand and the
+          US (incl. data storage) name no safeguards and no storage location is stated.
+        evidence:
+          - ev-048
+          - ev-051
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-012
+      - ev-016
+      - ev-033
+      - ev-042
+      - ev-056
+      - ev-057
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time for overseas residents; not rated.
+        evidence:
+          - ev-057
+          - ev-004
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-033
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-056
+          - ev-042
+      transparency:
+        reason:
+          A fee schedule (also as public API) and dated Terms (8 Oct 2026) are published, read via Wayback; no status
+          page, incident reports, reserve report or financial statements for 75/100.
+        evidence:
+          - ev-012
+          - ev-001
+          - ev-016
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 65
+    confidence: medium
+    evidence:
+      - ev-022
+      - ev-023
+      - ev-046
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 75
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 on BTC/AUD (no EUR pair; DE rated): median slippage 7.84 bp (p90 20.4 bp) for a EUR 10,000 market
+          buy over 3 snapshots on 2 days, all filled - above 5 and at most 15 bp.'
+        evidence:
+          - ev-depth-2026-10-30
+      execution-model:
+        reason:
+          An own central limit order book with price/time priority stated in the Terms, but no execution policy or conflicts
+          disclosure (OTC trades at own quotes), so 75 is not met in full.
+        evidence:
+          - ev-022
+          - ev-023
+          - ev-046
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-014
+      - ev-019
+      - ev-021
+    sub_scores:
+      sepa: 0
+      cards: 0
+      local-rails: na
+    reasons:
+      sepa:
+        reason: DE is in the SEPA area and no EUR or SEPA deposits or withdrawals are offered (fiat AUD, USD, NZD, SGD only).
+        evidence:
+          - ev-007
+          - ev-019
+      cards:
+        reason: Card deposits exist only for Australian cards (and AUD PayPal); no card funding route for DE residents.
+        evidence:
+          - ev-021
+          - ev-014
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+        evidence:
+          - ev-014
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

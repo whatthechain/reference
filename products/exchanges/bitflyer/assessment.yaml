@@ -1,0 +1,467 @@
+product_id: exchanges/bitflyer
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 34
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-028
+      - ev-029
+      - ev-042
+      - ev-043
+      - ev-047
+      - ev-048
+      - ev-050
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The live Terms, read in full, contain no ownership or insolvency clause for crypto balances; segregation appears
+          only on the security page, so the terms are silent on ownership after a recorded read, although the entity holds
+          a MiCA custody authorisation.
+        evidence:
+          - ev-050
+          - ev-048
+          - ev-047
+          - ev-001
+      proof-of-reserves:
+        reason:
+          No proof of reserves, attestation or published financial statements after a recorded search (Wayback pages,
+          live site footer, DefiLlama, web search); a Big 4 audit is only mentioned.
+        evidence:
+          - ev-043
+          - ev-029
+      incidents:
+        reason:
+          Dated DefiLlama search and dated news search (hack, outage, data breach 2024-2026) found no asset loss or
+          data incident within 60 months; the 2018 FSA order is older than 60 months.
+        not_higher: No status page.
+        evidence:
+          - ev-043
+          - ev-042
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): two-step authentication by SMS,
+          e-mail or authenticator can be enabled (default not stated, ev-028, ev-047); no switchable allowlist or new-address
+          delay, so 50 is not met.'
+        evidence:
+          - ev-028
+          - ev-047
+          - ev-029
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 35
+    confidence: low
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-012
+      - ev-014
+      - ev-017
+      - ev-021
+      - ev-024
+      - ev-025
+      - ev-027
+      - ev-030
+      - ev-045
+      - ev-047
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 75
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Of the 20-asset list only BTC, ETH, XLM and BCH have published withdrawal fees and XRP, DOGE, LINK are listed
+          without one; 13 are not listed, so at most 7 are withdrawable, fewer than 10.
+        evidence:
+          - ev-045
+          - ev-021
+          - ev-017
+      limits:
+        reason:
+          Trade Pro (first verified level, reached by Quick ID) has 'unlimited deposits, withdrawals and trading' for
+          fiat and crypto and the upgrade path is published; the 100 condition on holding periods for crypto bought with bank-transfer
+          funds is not stated, so 75 by the floor.
+        evidence:
+          - ev-027
+          - ev-025
+          - ev-024
+      waiting-times:
+        reason:
+          'Every crypto send is checked by staff and no processing time or maximum is stated (25: manual review without
+          a stated time).'
+        evidence:
+          - ev-047
+          - ev-030
+          - ev-024
+      freeze-policy:
+        reason:
+          The Terms let bitFlyer suspend or limit the account or funds 'at its sole discretion' against the risk of
+          breach (ev-009), a 25 fault, although ordinary closure needs two months' notice, closure reasons are listed and
+          the CSSF route is named (ev-010, ev-014).
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-012
+          - ev-014
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: 76
+    confidence: medium
+    evidence:
+      - ev-015
+      - ev-018
+      - ev-020
+      - ev-023
+      - ev-045
+      - ev-046
+      - ev-depth-2026-11-04
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 25
+      spread: 75
+    reasons:
+      trading-fees:
+        reason:
+          "Both candidate flows fall in the 100 band: Buy/Sell 'FREE' (spread counted separately) and Lightning taker
+          0.10 % at the entry tier (at most 0.10 %), so the undocumented Buy-button flow does not matter."
+        evidence:
+          - ev-046
+          - ev-015
+          - ev-018
+          - ev-020
+      deposit-withdrawal-fees:
+        reason:
+          SEPA deposit free + SEPA withdrawal EUR 0.30 + BTC withdrawal 0.0004 BTC (about EUR 28.8 at the EUR 71,946
+          mid of 29 Oct 2026) = about EUR 29.1, between EUR 15 and 40.
+        evidence:
+          - ev-046
+          - ev-045
+          - ev-023
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the own order book is rated: route 1 median
+          half-spread of BTC/EUR 10.87 bp (ev-depth-2026-11-04), more than 0.10 % and at most 0.30 %.'
+        evidence:
+          - ev-020
+          - ev-023
+          - ev-depth-2026-11-04
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-004
+      - ev-006
+      - ev-012
+      - ev-014
+      - ev-040
+      - ev-042
+      - ev-048
+      - ev-052
+      - ev-053
+      - ev-054
+    sub_scores:
+      licence: 75
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          The contracting entity bitFlyer EUROPE S.A. holds a CSSF MiCA authorisation for custody, exchange, execution
+          of orders and transfer, passported to DE, covering every service it provides (orders on Lightning are executed on
+          the customer's behalf).
+        not_higher: It has no service b and is a payment institution, not a bank, investment firm or EMI.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-004
+          - ev-006
+      warnings:
+        reason:
+          "I-SCAN (5 Nov 2026) shows only warnings about impostor domains, bfuseg.com (BCSC) and www.bit-flyer.com and
+          www.bitflyerex.net (CSSF, which states that bitFlyer EUROPE S.A. is not related to them), which do not count (ev-052,
+          ev-053, ev-040). The Japanese FSA order against the parent of 2018 is older than 60 months (ev-042). The NYDFS consent
+          order to bitFlyer USA, Inc. of 1 May 2023 (ev-054) concerns another company of the group and lies 42 months back,
+          outside the 36-month window for group actions. The CSSF sanctions page was not read entry by entry and the Japanese
+          FSA was searched only through the web, so the dated search of the supervisors' enforcement pages that 75 needs
+          is incomplete: not rated."
+        evidence:
+          - ev-040
+          - ev-042
+          - ev-001
+          - ev-052
+          - ev-053
+          - ev-054
+      jurisdiction:
+        reason: Luxembourg entity, Luxembourg courts and a named CSSF out-of-court complaint procedure.
+        not_higher: Exclusive Luxembourg jurisdiction without preserving the consumer's home courts.
+        evidence:
+          - ev-012
+          - ev-014
+          - ev-048
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-013
+      - ev-027
+      - ev-034
+      - ev-035
+      - ev-037
+      - ev-039
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Besides ID and live photo, financial information is collected from all customers under KYC rules, i.e. data
+          beyond identity verification with liveness from every customer.
+        evidence:
+          - ev-027
+          - ev-013
+      data-use:
+        reason:
+          'Targeted advertising and sharing of device IDs for advertising (Google Play) and tracking identifiers (App
+          Store), with marketing refusal and declinable cookies (ruling: EEA tracking with refusal option -> 25).'
+        evidence:
+          - ev-035
+          - ev-039
+          - ev-037
+      data-jurisdiction:
+        reason:
+          Controller bitFlyer EUROPE S.A. in Luxembourg, but transfers to group entities in Japan and the US are made
+          'in accordance with Applicable Law' without a named safeguard and no storage location is stated.
+        evidence:
+          - ev-034
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-007
+      - ev-014
+      - ev-015
+      - ev-019
+      - ev-020
+      - ev-025
+      - ev-027
+      - ev-031
+      - ev-033
+      - ev-045
+      - ev-048
+      - ev-051
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: null
+      transparency: 25
+    reasons:
+      onboarding:
+        reason:
+          No test; stated verification time under 5 minutes and SEPA funding of 1-3 business days give a first purchase
+          within about 72 hours with few documented steps (estimate).
+        not_higher: The first purchase cannot be paid by an instant rail.
+        evidence:
+          - ev-027
+          - ev-019
+          - ev-033
+          - ev-025
+      interface:
+        reason: No WhatTheChain interface test on file.
+        evidence:
+          - ev-007
+          - ev-020
+      support-quality:
+        reason: No WhatTheChain support test on file (lead ruling).
+        evidence:
+          - ev-031
+          - ev-014
+      transparency:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, single cases): the fee page and the Terms are public, but the
+          live Terms carry no date (ev-048), so they count as only partly published.'
+        evidence:
+          - ev-015
+          - ev-045
+          - ev-048
+          - ev-051
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 50
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-006
+      - ev-007
+      - ev-022
+      - ev-023
+      - ev-depth-2026-11-04
+    sub_scores:
+      depth-slippage: 50
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement, 3 snapshots on 2 days (2026-11-03 to 2026-11-04), pair BTC/EUR: median slippage of a
+          EUR 10,000 market buy 20.68 bp, more than 0.15 % and at most 0.50 % (ev-depth-2026-11-04). The measurement reads
+          the visible public book only.'
+        evidence:
+          - ev-023
+          - ev-022
+          - ev-depth-2026-11-04
+      execution-model:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, single cases): the research does not record which flow the
+          Buy button uses, so the default flow (the own order book) applies: the Lightning book has no published matching
+          rules or execution policy. The Buy/Sell flow with bitFlyer as counterparty would be 25.'
+        evidence:
+          - ev-007
+          - ev-006
+          - ev-001
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 33
+    confidence: medium
+    evidence:
+      - ev-016
+      - ev-025
+      - ev-026
+      - ev-046
+    sub_scores:
+      sepa: 50
+      cards: 0
+      local-rails: na
+    reasons:
+      sepa:
+        reason: SEPA deposits free and SEPA withdrawals EUR 0.30, 1-3 business days.
+        not_higher: SEPA Instant not offered or not mentioned.
+        evidence:
+          - ev-046
+          - ev-025
+      cards:
+        reason: Accepted payment methods are bank transfer and PayPal (unavailable); no card funding.
+        evidence:
+          - ev-026
+      local-rails:
+        reason: Rated jurisdiction DE uses EUR.
+        evidence:
+          - ev-016
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

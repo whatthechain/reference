@@ -1,0 +1,481 @@
+product_id: exchanges/binance-tr
+method_version: 1.5.0
+rated_for: TR
+criteria:
+  security:
+    score: null
+    confidence: null
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-031
+      - ev-043
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 0
+      incidents: null
+      protection-mechanisms: null
+    reasons:
+      custody-model:
+        reason:
+          Agreement keeps customer assets in customer (pooled) wallets, tracked separately and not put to work, with
+          an authorised custodian, but the custodian is only 'announced on the website' and was not found, so the holding
+          entity is not named.
+        not_higher: The custodian is not named (only 'announced on the website' and not found).
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-009
+      proof-of-reserves:
+        reason:
+          No proof of reserves, attestation or reserve disclosure found after the recorded search of binance.tr and
+          DefiLlama (2026-10-19).
+        not_higher: No reserve claim, asset-side disclosure or audited figures were found.
+      incidents:
+        reason:
+          "DefiLlama lists a theft of about USD 6.36 billion from Binance on 29 Oct 2026 (key leaked via infrastructure);
+          the entry names Binance, not Binance TR (ev-053). On 30 Oct 2026 Binance TR suspended crypto withdrawals platform-wide
+          as a precaution while trading, TRY rails and deposits continued, and said user assets were safe (ev-051, ev-052);
+          no resumption is reported by 5 Nov 2026 (ev-050). Binance TR is a separate legal entity (ev-003); the group rule
+          applies only if it runs on the Binance group's systems, which the record does not establish, and its own announcements
+          were not read (the support centre needs its UI). The 0 fault (a group loss without documented compensation, or a
+          suspension of more than 30 days, which this one becomes after 29 Nov 2026) rests on facts not established: not rated
+          (rule 9). Earlier dated searches found no Binance TR loss (ev-043)."
+        evidence:
+          - ev-043
+          - ev-053
+          - ev-051
+          - ev-052
+          - ev-050
+      protection-mechanisms:
+        reason:
+          An approved address list with change controls and a 48 h hold after the first deposit are documented, but
+          which second factors exist for withdrawals was not found, which every anchor from 25 up needs.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-031
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  control:
+    score: 34
+    confidence: low
+    evidence:
+      - ev-010
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-016
+      - ev-030
+      - ev-031
+      - ev-033
+      - ev-034
+      - ev-040
+      - ev-050
+      - ev-051
+      - ev-052
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 25
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'The withdrawal tab of the fee schedule (read 5 Nov 2026) lists unsuspended native or main networks for 10
+          assets of the 20-asset list (BTC, ETH, USDT, BNB, XRP, USDC, SOL, TRX, DOGE, LINK; BTC fee 0.00002 BTC); ADA, NEAR
+          and XLM only on BNB Smart Chain, HYPE and BCH with all networks suspended, and ZEC, XMR, USDS, RAIN and USDE not
+          listed (ev-050, ev-040). Decision D4 (2026-11-05): Binance-pegged tokens on BNB Smart Chain are a conversion and
+          do not count. The suspension of all crypto withdrawals since 30 Oct 2026 (ev-051, ev-052) is described under security.incidents
+          and not counted here.'
+        not_higher: Only 10 assets of the 20-asset list can be withdrawn on their own network, not 14.
+        evidence:
+          - ev-040
+          - ev-010
+          - ev-033
+          - ev-050
+          - ev-051
+          - ev-052
+      limits:
+        reason: Limits are shown only after login; no public limit table after the recorded search.
+        not_higher: No withdrawal limit figures per verification level are published.
+        evidence:
+          - ev-034
+      waiting-times:
+        reason:
+          No crypto withdrawal processing time is stated (only TRY bank times); the 48 h hold after a first TRY deposit
+          would meet 50, but the lower 25 condition caps the score.
+        not_higher: No processing time is stated for crypto withdrawals.
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-033
+      freeze-policy:
+        reason:
+          Accounts may be closed without notice for just cause under MASAK rules or the platform's 'own policies' and
+          blocked without informing the customer; ordinary termination needs only one day's notice and crypto is converted
+          to TRY; Istanbul courts are named, so not 0.
+        not_higher:
+          Accounts may be closed without notice, or blocked without informing the customer, for the platform's 'own
+          policies', a reason the terms do not list.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-014
+          - ev-016
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      limits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 89
+    confidence: medium
+    evidence:
+      - ev-029
+      - ev-033
+      - ev-041
+      - ev-042
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-depth-2026-11-04
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: 100
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          Serves none of DE/GB/CH/US/CA/AU, so rated in TR, the contracting entity's covered jurisdiction (rule 5 fallback).
+          The platform's how-to-buy guide advises Easy Buy/Sell to newcomers, which places a market order charged the TRY-pair
+          taker of 0.20 % at the entry tier (JSON fee table behind the public fee page); more than 0.10 % and at most 0.25
+          % gives 75.
+        not_higher: The entry-tier taker fee of 0.20 % on Easy Buy/Sell is above 0.10 %.
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-046
+      deposit-withdrawal-fees:
+        reason:
+          TRY bank transfers (Havale/FAST) free in and out per the fee schedule and fiat config; BTC withdrawal 0.00002
+          BTC, about EUR 1.48; round trip about EUR 1.48, at most EUR 2.
+        evidence:
+          - ev-029
+          - ev-033
+          - ev-048
+          - ev-049
+      spread:
+        reason:
+          'The default flow is a market order on the own BTC/TRY book: route 1 median half-spread of BTC/TRY 0.001 bp
+          (ev-depth-2026-11-04), at most 0.10 %.'
+        evidence:
+          - ev-041
+          - ev-042
+          - ev-044
+          - ev-depth-2026-11-04
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 30
+    confidence: low
+    evidence:
+      - ev-003
+      - ev-005
+      - ev-006
+      - ev-016
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+    sub_scores:
+      licence: 25
+      warnings: 25
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason: Only on SPK's provisional list under transitional article 11 of Law 6362, which SPK states is not an authorisation.
+        not_higher: Only on SPK's provisional list, which is not an authorisation, even for part of the services.
+        evidence:
+          - ev-005
+          - ev-003
+      warnings:
+        reason:
+          "Cointelegraph reported on 26 Dec 2021 that MASAK fined Binance Turkey TRY 8 million, the maximum administrative
+          fine, under Law No. 5549 on money laundering (ev-054); the operator was BN Teknoloji A.S., the contracting entity's
+          former name (ev-005): an AML penalty on the contracting entity within 60 months. MASAK publishes no named record
+          of its fines (ev-058), so it rests on a secondary source. SPK's sanctions database, read in full on 6 Nov 2026,
+          names no measure on the entity and its list shows no restriction marker (ev-055 to ev-057), so no bar is shown and
+          not 0. The Binance Holdings plea of Nov 2023 is not attributed as a parent action (ev-003)."
+        not_higher: No AML penalty on the contracting entity within 60 months.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-003
+          - ev-054
+          - ev-055
+          - ev-056
+          - ev-057
+          - ev-058
+      jurisdiction:
+        reason:
+          Contracting entity in Istanbul, Turkish law and Istanbul courts, but no ombudsman or supervisor complaint
+          route is named.
+        not_higher: No external complaint route is named (no ombudsman, arbiter or supervisor's procedure).
+        evidence:
+          - ev-003
+          - ev-016
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      warnings:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason: The privacy policy states that GPS, MAC address, installed-app list and IMEI may be obtained, a 25 fault.
+        not_higher: The privacy policy states that GPS, MAC address, installed-app list and IMEI may be collected.
+        evidence:
+          - ev-026
+          - ev-023
+      data-use:
+        reason:
+          App Store label declares identifiers used for tracking; marketing otherwise only with consent, so 25 with
+          the system opt-out, not 0.
+        not_higher: The App Store label declares identifiers used for tracking.
+        evidence:
+          - ev-027
+          - ev-025
+          - ev-026
+          - ev-028
+      data-jurisdiction:
+        reason:
+          Controller in Turkey (covered, but not EEA/GB/CH); worldwide transfers on standard contracts under KVKK; storage
+          location not stated.
+        not_higher: Turkey's KVKK is not a GDPR-equivalent regime (EEA, GB, CH), and the storage region is not stated.
+        evidence:
+          - ev-024
+          - ev-025
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-017
+      - ev-024
+      - ev-033
+      - ev-035
+      - ev-036
+      - ev-037
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 25
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-035
+      interface:
+        reason: No test; FAQ screens not readable.
+      support-quality:
+        reason: Phone line and a live-chat link exist.
+        not_higher: No complaint procedure with a deadline or external route.
+        evidence:
+          - ev-036
+          - ev-037
+      transparency:
+        reason:
+          Agreement public but undated and fee tables not readable on the public page, so the 50 condition (fee schedule
+          and dated terms) is not met.
+        not_higher: The agreement is undated and the fee tables are not readable on the public page.
+        evidence:
+          - ev-033
+          - ev-017
+          - ev-024
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: 80
+    confidence: high
+    evidence:
+      - ev-019
+      - ev-020
+      - ev-041
+      - ev-042
+      - ev-044
+      - ev-depth-2026-11-04
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement, 3 snapshots on 2 days (2026-11-03 to 2026-11-04), pair BTC/TRY: median slippage of a
+          EUR 10,000 market buy 1.96 bp, at most 0.05 % (ev-depth-2026-11-04). The measurement reads the visible public book
+          only.'
+        evidence:
+          - ev-041
+          - ev-042
+          - ev-044
+          - ev-depth-2026-11-04
+      execution-model:
+        reason:
+          Order book with price-time priority and best-execution care in the agreement, but orders may be filled by
+          the platform as counterparty or matched with unnamed foreign entities (in practice Binance's global book), so the
+          affiliated venue is not disclosed and 75 is not met.
+        not_higher:
+          The terms let the platform fill orders as counterparty or match them with unnamed foreign entities, and
+          the affiliated venue is not disclosed.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-042
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 67
+    confidence: medium
+    evidence:
+      - ev-029
+      - ev-030
+      - ev-033
+      - ev-039
+    sub_scores:
+      sepa: na
+      cards: 0
+      local-rails: 100
+    reasons:
+      sepa:
+        reason: Turkey is outside the SEPA area.
+        evidence:
+          - ev-039
+      cards:
+        reason: FAQ states card deposits are not supported.
+        not_higher: Card purchases or deposits are not offered.
+        evidence:
+          - ev-029
+      local-rails:
+        reason: TRY by FAST 24/7 in both directions, free of charge, with stated processing times, and 309 TRY pairs.
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-033
+          - ev-039
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'

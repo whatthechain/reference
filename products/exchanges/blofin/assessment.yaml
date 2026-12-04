@@ -1,0 +1,508 @@
+product_id: exchanges/blofin
+method_version: 1.5.0
+rated_for: GB
+criteria:
+  security:
+    score: 40
+    confidence: low
+    evidence:
+      - ev-008
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-032
+      - ev-035
+      - ev-036
+      - ev-038
+      - ev-042
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The Terms contain no clause on ownership, segregation, custody or insolvency and name no holding entity after
+          a recorded read; no custody authorisation anywhere.
+        evidence:
+          - ev-008
+          - ev-035
+          - ev-032
+      proof-of-reserves:
+        reason:
+          A 1:1 reserve claim and DefiLlama asset-side balances (about USD 73.6 m) meet 25; a Merkle-tree check with
+          liabilities exists but its snapshot date sits behind login and was not read, so 50 cannot be confirmed (floor 25,
+          confidence low).
+        evidence:
+          - ev-018
+          - ev-019
+      incidents:
+        reason:
+          Dated DefiLlama search and dated news search ('hack OR breach OR withdrawals suspended OR outage') found no
+          asset loss, data incident or suspension.
+        not_higher: No status page.
+        evidence:
+          - ev-020
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): the live help centre (5 Nov 2026)
+          offers Google Authenticator and passkey management (ev-036); withdrawals and sells need verification by SMS, e-mail
+          and/or Google Authenticator (ev-028, ev-042); withdrawals are locked for 1 hour after a login from a new device
+          or environment (ev-038) and for 24 hours after security resets (ev-026). No factor other than SMS or e-mail is stated
+          as required by default and no switchable address allowlist or delay on new addresses was found, so 50 is not met.
+          The new-device lock is a delay after login, not on new addresses.'
+        evidence:
+          - ev-026
+          - ev-028
+          - ev-027
+          - ev-036
+          - ev-038
+          - ev-042
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 31
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-028
+      - ev-037
+      - ev-038
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 50
+      waiting-times: null
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'On-chain withdrawal to external addresses exists (ev-028, ev-037). The public spot API lists 17 assets of
+          the 20-asset list (XMR, USDS and USDE not listed, ev-043), but the per-asset withdrawal status and networks are
+          shown only on the Withdraw page after login and the currencies endpoint needs authentication (HTTP 401, ev-043),
+          so how many assets can be withdrawn is not established: the anchor floor of 25 (rule 9); 50 and above need the logged-in
+          view.'
+        evidence:
+          - ev-028
+          - ev-024
+          - ev-001
+          - ev-043
+          - ev-037
+      limits:
+        reason:
+          'The live help article (5 Nov 2026) publishes 24-hour crypto withdrawal limits per KYC level: Basic KYC USDT
+          20,000 (above EUR 10,000), Personal Verification USDT 1,000,000, Address Verification USDT 2,000,000, raised by
+          completing KYC (ev-037). Fiat payouts now exist (SEPA payout of USDT sold for EUR, ev-040; payout to the verified
+          Visa card, ev-042), but no fiat withdrawal limits are published; gateway limits are set by Simplex and Alchemy (ev-041).
+          Limits are published for crypto but not for fiat, the 50 anchor; 75 needs fiat limits too.'
+        evidence:
+          - ev-025
+          - ev-023
+          - ev-037
+          - ev-040
+          - ev-041
+          - ev-042
+      waiting-times:
+        reason:
+          'Holds of 24 to 48 hours apply after any fiat deposit before withdrawals (ev-041, ev-023), which meets the
+          50 condition. The live Deposit & Withdrawal articles read on 5 Nov 2026 (withdrawal fees, new-device restriction;
+          ev-037, ev-038) and the Buy Crypto FAQ (ev-041) state no processing time for crypto withdrawals, but the withdrawal
+          guide (Beginners Guide) is on file only as a Wayback capture of May 2026 (ev-028) and only list page 1 of the Deposit
+          & Withdrawal category was read, so the lower 25 fault (no time stated after a recorded search) still rests on pages
+          not read live (rule 9): not rated.'
+        evidence:
+          - ev-023
+          - ev-026
+          - ev-028
+          - ev-041
+          - ev-037
+          - ev-038
+      freeze-policy:
+        reason:
+          Freezing on grounds BloFin suspects at its sole discretion and termination 'at any time and for any reason'
+          without a notice period, HKIAC arbitration with class-action waiver; not 0 because freezing is tied to listed grounds
+          and 5 business days to withdraw follow termination. Facts from the Feb 2025 Terms (current clause not re-extracted).
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-005
+    basis:
+      on-chain-withdrawal:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-022
+      - ev-028
+      - ev-033
+      - ev-037
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-044
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: no source records which flow the Buy button
+          opens (searched 5 Nov 2026), so the own order book is rated: BTC/USDT spot taker 0.10 % at the entry tier (ev-033);
+          Convert is 0 % (100 too). Other flows: Buy Crypto through Simplex or Alchemy (vendor fees not published, ev-041)
+          and Buy Crypto paid from a Fiat Balance funded by bank transfer, with any fees shown only in the order review (ev-039).'
+        evidence:
+          - ev-033
+          - ev-022
+          - ev-039
+          - ev-041
+      deposit-withdrawal-fees:
+        reason:
+          'BloFin charges no own fee on crypto withdrawals; the BTC fee is the network fee shown on the Withdraw page
+          (ev-037), which does not count, so the BTC leg is zero. Fiat withdrawals now exist (SEPA payout of USDT sold for
+          EUR, ev-040; Visa card payout, ev-042), so the 0 fault (no fiat withdrawal) is not shown. GB has no GBP rail at
+          BloFin, and no fee is published for the bank-transfer Fiat Deposit (ev-039) or the SEPA payout (ev-040), so the
+          round trip cannot be costed: not rated.'
+        evidence:
+          - ev-022
+          - ev-028
+          - ev-001
+          - ev-037
+          - ev-039
+          - ev-040
+          - ev-042
+      spread:
+        reason:
+          'No spread or markup is disclosed for Buy Crypto, Convert or the Visa sell (rate shown only in the order review,
+          ev-042). Under the default-flow ruling the route 1 median half-spread of the own book decides; the public BTC/USDT
+          book answers from a non-restricted vantage point (ev-044), but no route 1 measurement is on file yet: not rated.'
+        evidence:
+          - ev-022
+          - ev-001
+          - ev-044
+          - ev-042
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-005
+      - ev-014
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-035
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          BloFin serves the UK (not restricted, app in GB store, UK risk warning) with no FCA cryptoasset registration
+          or any covered authorisation.
+        evidence:
+          - ev-032
+          - ev-034
+          - ev-014
+          - ev-003
+      warnings:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, warnings): the AMF black list of websites offering crypto-asset
+          investments without authorisation lists blofin.com (3 Dec 2024, still on the list of 8 Oct 2026), a current entry
+          that counts as a warning that the platform serves customers in France without authorisation; the FCA 'Blofinext'
+          warning names an impostor and does not count."
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-031
+      jurisdiction:
+        reason:
+          The Terms contract with 'BloFin' without legal name or seat (app provider Blofin Inc.), apply Hong Kong arbitration
+          (HKIAC) with a class-action waiver and name no complaint route (ev-005, ev-004), the 0 anchor as decided for weex;
+          25 needs an identified contracting entity.
+        evidence:
+          - ev-035
+          - ev-005
+          - ev-004
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-017
+      - ev-037
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          'The Privacy Notice lists gender, nationality, a generic device ID and a liveness video and photo (ev-012),
+          none of which is a 25 fault (lead ruling: the fault names hardware identifiers). The live help article names three
+          KYC levels, Basic KYC, Personal Verification and Address Verification, with proof of address only at the highest
+          level for the USDT 2,000,000 limit (ev-037): identity verification with liveness at entry and proof of address only
+          for higher limits, the 75 anchor. The level-requirements article itself was not found; the levels are named in the
+          withdrawal-limits article.'
+        not_higher:
+          No retention period limited to the legal minimum and no statement excluding verification data from marketing
+          are on file.
+        evidence:
+          - ev-012
+          - ev-009
+          - ev-037
+      data-use:
+        reason:
+          'Policy shares personal data with marketing partners for targeting and advertising, objection possible by
+          e-mail; store labels claim less, and the more data-using statement decides (ruling: tracking with refusal option
+          -> 25).'
+        evidence:
+          - ev-013
+          - ev-012
+          - ev-015
+          - ev-017
+      data-jurisdiction:
+        reason:
+          Controller 'BloFin and its affiliates' without a legal entity or seat; transfers rest on blanket consent with
+          no safeguard.
+        evidence:
+          - ev-011
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-003
+      - ev-005
+      - ev-009
+      - ev-015
+      - ev-025
+      - ev-028
+      - ev-033
+      - ev-034
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-009
+          - ev-025
+      interface:
+        reason: No WhatTheChain interface test on file.
+        evidence:
+          - ev-028
+      support-quality:
+        reason: No WhatTheChain support test on file (lead ruling).
+        evidence:
+          - ev-005
+          - ev-015
+      transparency:
+        reason:
+          Fee schedule and dated Terms (updated 2 Apr 2026) are published and readable outside Germany; no status page
+          or incident reports.
+        evidence:
+          - ev-033
+          - ev-034
+          - ev-003
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-008
+      - ev-022
+      - ev-044
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          No route 1 measurement is on file. The public BTC/USDT spot book answers a US cloud connection (best bid and
+          ask recorded 5 Nov 2026 10:22 UTC, ev-044), so a measurement from a non-restricted vantage point is possible; until
+          it is taken the sub-criterion is not rated.
+        evidence:
+          - ev-001
+          - ev-044
+      execution-model:
+        reason:
+          Own order book with automatic execution under 'posted trade execution procedures' that were not found published;
+          no matching rules or conflicts policy.
+        evidence:
+          - ev-008
+          - ev-022
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-022
+      - ev-040
+      - ev-041
+      - ev-042
+    sub_scores:
+      sepa: 25
+      cards: null
+      local-rails: null
+    reasons:
+      sepa:
+        reason:
+          'SEPA bank transfer is accepted only inbound for Buy Crypto through third-party gateways; no SEPA withdrawal
+          (25: deposits only).'
+        evidence:
+          - ev-022
+      cards:
+        reason:
+          'Card purchases run through Simplex and Alchemy, whose fees appear only in the purchase flow (ev-041) and
+          whose public pages or price calculators were not read; KYC-verified users can sell USDT to the verified Visa card
+          used for buying (ev-042), so card payouts are offered and the 0 fault is not shown. Gateway fees of this type can
+          exceed 3.00 %, so the 25 fault depends on pages not read (rule 9): not rated.'
+        evidence:
+          - ev-022
+          - ev-041
+          - ev-042
+      local-rails:
+        reason:
+          'GB uses GBP. The help articles read on 5 Nov 2026 name SEPA payouts in EUR, SWIFT, and Visa payouts in USD,
+          EUR or BRL (ev-040, ev-041, ev-042), and no GBP rail or Faster Payments; but list page 2 of the Buy Crypto FAQ could
+          not be read and the Simplex and Alchemy currency lists appear only in the flow, so whether GBP is supported through
+          a third-party service (25) is not established (rule 6): not rated.'
+        evidence:
+          - ev-022
+          - ev-040
+          - ev-041
+          - ev-042
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'

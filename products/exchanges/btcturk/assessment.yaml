@@ -1,0 +1,462 @@
+product_id: exchanges/btcturk
+method_version: 1.5.0
+rated_for: TR
+criteria:
+  security:
+    score: 29
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-030
+      - ev-031
+      - ev-037
+      - ev-039
+      - ev-044
+      - ev-047
+      - ev-048
+      - ev-049
+    sub_scores:
+      custody-model: 0
+      proof-of-reserves: 25
+      incidents: 50
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          "The risk statement lets credited crypto be commingled with BtcTurk's own and 'returned in kind' (misliyle
+          iade), BtcTurk may convert account crypto at its discretion and holds a pledge over all assets: the terms give no
+          ownership claim to the specific assets."
+        not_higher:
+          The terms give no ownership of the specific assets (crypto is commingled and 'returned in kind', and BtcTurk
+          holds a pledge over all assets).
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-037
+          - ev-039
+          - ev-002
+      proof-of-reserves:
+        reason:
+          KPMG weekly agreed-upon procedures cover cold-wallet holdings of selected assets (ev-012). That is an asset-side
+          disclosure without customer liabilities. Whether current reports include liabilities decides 50; the Reports page
+          was not read, so confidence is low (rule 9).
+        evidence:
+          - ev-012
+      incidents:
+        reason:
+          Two hot-wallet thefts within 36 months (Jun 2024, Aug 2025) cap the score at 50; both were disclosed the same
+          or next day, the loss was borne by the company with no customer loss reported, and per-asset withdrawals reopened
+          within a day (no platform-wide suspension over 7 days shown); the May 2021 data leak is older than 60 months.
+        not_higher: Two hot-wallet thefts within 36 months (Jun 2024 and Aug 2025).
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-015
+          - ev-016
+          - ev-047
+          - ev-048
+          - ev-049
+      protection-mechanisms:
+        reason: Withdrawals go only to addresses defined with a 2FA code, and an authenticator app can replace the SMS default.
+        not_higher: SMS stays the default factor.
+        evidence:
+          - ev-023
+          - ev-025
+          - ev-044
+          - ev-024
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 39
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-010
+      - ev-011
+      - ev-033
+      - ev-034
+      - ev-036
+      - ev-038
+      - ev-040
+      - ev-044
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason: 13 run assets listed with withdrawals enabled in the public API (at least 10, below 14); networks not published.
+        not_higher: Only 13 assets of the 20-asset list can be withdrawn, not 14.
+        evidence:
+          - ev-005
+      limits:
+        reason:
+          Stablecoin withdrawals are limited to USD 3,000 a day (below EUR 10,000) and TRY limits are published; limits
+          for other crypto are set per user at BtcTurk's discretion.
+        not_higher:
+          Withdrawal limits for crypto-assets other than stablecoins are set per user at BtcTurk's discretion, and
+          the stablecoin limit (USD 3,000 a day) is below EUR 10,000.
+        evidence:
+          - ev-011
+          - ev-010
+          - ev-040
+      waiting-times:
+        reason:
+          No broadcast time is stated for crypto withdrawals (transfers above limits wait for approval 'at a time BtcTurk
+          chooses'); the 48-72 h waiting period would meet 50 but the lower 25 condition caps.
+        not_higher: No broadcast time is stated for crypto withdrawals.
+        evidence:
+          - ev-011
+          - ev-040
+          - ev-044
+      freeze-policy:
+        reason:
+          Freezes for a long list of reasons including defamatory statements, services changed or stopped without notice,
+          termination by notice with no notice period, crypto may be sold after closure; Istanbul courts are available, so
+          not 0.
+        not_higher: Freezes are allowed for a long, open list of reasons, and termination by notice has no notice period.
+        evidence:
+          - ev-033
+          - ev-034
+          - ev-036
+          - ev-038
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      limits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  cost:
+    score: 84
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-009
+      - ev-018
+      - ev-026
+      - ev-027
+      - ev-050
+      - ev-depth-2026-10-21
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: 75
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          Order book is the only buy route; entry-tier taker fee on crypto/TRY is 0.24 % incl. VAT (above 0.10 %, at
+          most 0.25 %).
+        not_higher: The entry-tier taker fee on crypto/TRY is 0.24 % including VAT, above 0.10 %.
+        evidence:
+          - ev-009
+          - ev-007
+      deposit-withdrawal-fees:
+        reason:
+          TRY deposits and withdrawals by FAST and contracted banks are free (ev-018). The public fee page, read on
+          5 Nov 2026, sets the on-chain BTC withdrawal fee at 0.00005 BTC (Lightning 0 BTC) (ev-050), about EUR 3.48 at the
+          Kraken BTC/EUR mid of 4 Nov 2026 (EUR 69,637, WhatTheChain route 1 measurement). The round trip costs about EUR
+          3.48, more than EUR 2 and at most EUR 5; any BTC rate between EUR 40,000 and EUR 100,000 gives the same band.
+        not_higher: The round trip costs about EUR 3.48, above EUR 2 (BTC withdrawal fee 0.00005 BTC).
+        evidence:
+          - ev-018
+          - ev-026
+          - ev-027
+          - ev-050
+      spread:
+        reason:
+          "The order book is the only buy route, so the default buy is an order on BtcTurk's own book, and the route
+          1 median half-spread on BTC/TRY (the venue's pair for the TR offer) applies: 1.74 bp (0.0174 %) over 3 snapshots
+          on 2 days, at most 0.10 %."
+        evidence:
+          - ev-006
+          - ev-007
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  regulatory:
+    score: 30
+    confidence: low
+    evidence:
+      - ev-002
+      - ev-017
+      - ev-029
+      - ev-038
+      - ev-051
+      - ev-053
+    sub_scores:
+      licence: 25
+      warnings: 25
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason: Only on SPK's provisional operating list, which SPK says is not an authorisation.
+        not_higher: Only on SPK's provisional operating list, which is not an authorisation, even for part of the services.
+        evidence:
+          - ev-002
+      warnings:
+        reason:
+          Two press reports of 17 Feb 2022 (Webtekno, ev-017; Capital, ev-051), both citing Anadolu Ajansi, state that
+          MASAK fined Eliptik Yazilim ve Ticaret AS (BtcTurk's former name) TRY 2.45 million for breaches of Law 5549 (AML)
+          obligations, within 60 months; an AML fine of any size is 25. No MASAK publication of the fine was found (dated
+          search of 5 Nov 2026), and I-SCAN shows no warning for BtcTurk (ev-053). The score rests on one secondary source.
+        not_higher:
+          MASAK fined BtcTurk's former company TRY 2.45 million for AML breaches within 60 months (press reports
+          of 17 Feb 2022).
+        evidence:
+          - ev-017
+          - ev-051
+          - ev-053
+      jurisdiction:
+        reason:
+          Turkish entity, Turkish law and Istanbul courts, but the terms exclude consumer status and law and name no
+          external complaint route.
+        not_higher: No external complaint route is named (no ombudsman, arbiter or supervisor's complaint procedure).
+        evidence:
+          - ev-029
+          - ev-038
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-021
+      - ev-022
+      - ev-028
+      - ev-041
+      - ev-046
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Every customer gives occupation and account purpose and does a video call besides NFC ID and liveness, a 25
+          fault.
+        not_higher: Every customer must give occupation and account purpose and do a video call at entry.
+        evidence:
+          - ev-022
+          - ev-041
+      data-use:
+        reason:
+          Exodus finds Adjust and Insider marketing/attribution SDKs; marketing messages with opt-out; Play declares
+          no sharing, but the KVKK notice and iOS label were not read.
+        not_higher: Exodus finds the Adjust and Insider marketing and attribution SDKs in the app.
+        evidence:
+          - ev-028
+          - ev-046
+          - ev-021
+      data-jurisdiction:
+        reason:
+          Controller in Turkey (covered, not EEA/GB/CH); transfer bases and storage not stated in the read documents
+          (KVKK notice not captured); 75 needs a GDPR-equivalent jurisdiction.
+        not_higher: Turkey's KVKK is not a GDPR-equivalent regime, and the transfer bases and storage region are not stated.
+        evidence:
+          - ev-046
+          - ev-008
+          - ev-041
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-007
+      - ev-009
+      - ev-016
+      - ev-020
+      - ev-022
+      - ev-029
+      - ev-038
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 25
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-022
+      interface:
+        reason: No interface test.
+        evidence:
+          - ev-007
+      support-quality:
+        reason: 24/7 live support exists.
+        not_higher: No complaint deadline or external route published.
+        evidence:
+          - ev-020
+          - ev-038
+      transparency:
+        reason:
+          The user agreement shows no version date and the fee page sits behind a bot check (fees known from a dated
+          announcement); the 50 anchor needs dated customer terms, though a status page with 12 months of history exists.
+        not_higher: The user agreement shows no version date.
+        evidence:
+          - ev-029
+          - ev-009
+          - ev-016
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  liquidity-execution:
+    score: 90
+    confidence: low
+    evidence:
+      - ev-032
+      - ev-042
+      - ev-043
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 75
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement on BTC/TRY, the main pair for the TR offer: median slippage of a EUR 10,000 buy is 2.04
+          bp (p90 2.77 bp) over 3 snapshots on 2 days, none unfilled. That is at most 5 bp.'
+      execution-model:
+        reason:
+          Own order book matched on price-time priority in the published agreement and execution policy, with market
+          makers and the possibility of BtcTurk as counterparty disclosed in the agreement.
+        not_higher: No full trading-platform authorisation.
+        evidence:
+          - ev-042
+          - ev-043
+          - ev-032
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  fiat-access:
+    score: 67
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-018
+      - ev-044
+    sub_scores:
+      sepa: na
+      cards: 0
+      local-rails: 100
+    reasons:
+      sepa:
+        reason: Turkey is outside the SEPA area.
+        evidence:
+          - ev-004
+      cards:
+        reason: Card and payment-institution funds are not accepted and are returned.
+        not_higher: Card payments are not accepted.
+        evidence:
+          - ev-044
+      local-rails:
+        reason:
+          TRY by FAST/contracted banks 24/7 in both directions, free, withdrawals within 1 business day at the latest,
+          192 TRY pairs.
+        evidence:
+          - ev-018
+          - ev-044
+          - ev-004
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'

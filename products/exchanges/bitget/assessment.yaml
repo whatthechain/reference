@@ -1,0 +1,494 @@
+product_id: exchanges/bitget
+method_version: 1.5.0
+rated_for: GB
+criteria:
+  security:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-047
+      - ev-048
+      - ev-060
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 50
+      incidents: 50
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          "Terms 19.12: credited assets are not segregated on-chain from Bitget's own business assets and Bitget is
+          not a trustee; only an entitlement to the same quantity is stated, so pooling with own assets caps at 25."
+        not_higher: Credited assets are not segregated from Bitget's own business assets, and Bitget is not a trustee.
+        evidence:
+          - ev-010
+      proof-of-reserves:
+        reason:
+          The proof-of-reserves page, now read in a browser (ev-060), shows a Merkle-tree proof that includes users'
+          balances with a snapshot of 21 Oct 2026 (within 12 months), a total reserve ratio of 115 % and per-asset figures
+          of users' assets against platform assets (BTC 113 %, USDT 105 %, ETH 162 %, USDC 101 %), published monthly by Bitget's
+          statement (ev-040). It is run by Bitget without a named auditor or attestor, so 50, not 75.
+        not_higher: No named independent auditor or attestor; the proof is run by Bitget itself.
+        evidence:
+          - ev-040
+          - ev-048
+          - ev-060
+      incidents:
+        reason:
+          '24 Sep 2026 hot-wallet theft (about USD 387.5 m) was disclosed the same day (ev-042), stated covered by the
+          User Protection Fund with user balances unaffected (ev-044). Withdrawals reopened in phases: BTC on 28 Sep (4 days),
+          ETH 29 Sep, USDT 30 Sep, others, fiat and P2P on 2 Oct. A theft within 36 months rules out 75. Dated customer-data
+          search (21 Oct 2026) found nothing since Oct 2021.'
+        not_higher: A hot-wallet theft of about USD 387.5 million on 24 Sep 2026, within 36 months.
+        evidence:
+          - ev-042
+          - ev-043
+          - ev-044
+          - ev-045
+          - ev-047
+      protection-mechanisms:
+        reason: Google Authenticator is required for withdrawals and FIDO passkeys are offered.
+        not_higher: Whitelisting is optional and no default delay applies.
+        evidence:
+          - ev-032
+          - ev-033
+          - ev-035
+          - ev-041
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  control:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-023
+      - ev-029
+      - ev-034
+      - ev-036
+    sub_scores:
+      on-chain-withdrawal: 100
+      limits: 50
+      waiting-times: 25
+      freeze-policy: 0
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Public coins endpoint lists withdrawable networks for 18 of the 20 run assets (XMR without networks, RAIN
+          absent).
+        evidence:
+          - ev-023
+      limits:
+        reason: Crypto 24-hour limits per VIP level are published (3 m USDT at VIP 0).
+        not_higher: Fiat limits are only said to depend on verification level without figures.
+        evidence:
+          - ev-036
+          - ev-029
+          - ev-014
+      waiting-times:
+        reason: Withdrawal status page names causes of delay but states no processing time.
+        not_higher: No processing time is stated for withdrawals.
+        evidence:
+          - ev-034
+      freeze-policy:
+        reason:
+          Terms 8.1-8.3 allow holding, restricting, closing, liquidating and converting assets immediately, without
+          notice and 'for any reason'; the only dispute route is HKIAC arbitration in Hong Kong.
+        not_higher:
+          Holding, closing and converting assets 'for any reason' without notice, and no complaint route other than
+          HKIAC arbitration.
+        evidence:
+          - ev-011
+          - ev-013
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 74
+    confidence: low
+    evidence:
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-029
+      - ev-031
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-depth-2026-10-21
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: 25
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          "Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: spot BTCUSDT taker 0.20 % at the entry tier, more than 0.10 %
+          and at most 0.25 %. Other flows: card Buy Crypto (about 1.8 % or 'zero fees' per conflicting guides)."
+        not_higher: The entry-tier spot taker fee of 0.20 % is above 0.10 %.
+        evidence:
+          - ev-025
+          - ev-031
+          - ev-051
+          - ev-052
+          - ev-053
+          - ev-055
+      deposit-withdrawal-fees:
+        reason:
+          'No GBP rail and no EUR bank rail for GB; the only bank rail open to GB is USD SWIFT: deposit USD 0, withdrawal
+          USD 30 (about EUR 26.70) plus BTC withdrawal 0.00002 BTC (about EUR 1.48), about EUR 28 in total, more than EUR
+          15 and at most EUR 40.'
+        not_higher: For GB the only bank rail is USD SWIFT, at about EUR 28 for the round trip, above EUR 15.
+        evidence:
+          - ev-024
+          - ev-029
+          - ev-053
+          - ev-054
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: route 1 median half-spread of BTC/EUR 1.79 bp (ev-depth-2026-10-21),
+          at most 0.10 %. Card, third-party and convert routes publish no markup.'
+        evidence:
+          - ev-026
+          - ev-051
+          - ev-052
+          - ev-depth-2026-10-21
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 12
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-013
+      - ev-016
+      - ev-017
+      - ev-019
+      - ev-049
+      - ev-050
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-063
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-067
+    sub_scores:
+      licence: 25
+      warnings: 0
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          BTG Technology Holdings Limited (Seychelles) contracts with UK users under Hong Kong law (ev-056) and holds
+          no FCA registration (FCA register firm search of 5 Nov 2026, no result, and the cryptoasset firms list of 19 Oct
+          2026, ev-066, ev-057) and no MiCA authorisation (live ESMA CASPS.csv, ev-066); UK promotions are approved by Archax
+          Ltd (ev-016, ev-057), so the services rest on a registration outside the covered jurisdictions. No supervisor has
+          listed it as non-compliant or barred it in GB, so the 0 fault is not shown.
+        not_higher: No FCA registration and no MiCA authorisation for the contracting entity, even for part of the services.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-049
+          - ev-056
+          - ev-057
+          - ev-058
+          - ev-059
+          - ev-066
+      warnings:
+        reason:
+          "I-SCAN 30127 (Alberta Securities Commission, 5 Apr 2024) and the live ASC Investment Caution List entry 'Canada
+          Bitget Limited' (added 1 Apr 2024, read 5 Nov 2026) state that the Bitget platform at bitget.com is not registered
+          to trade in or advise on securities or derivatives in Alberta: a current entry on the platform itself in a covered
+          jurisdiction, the 0 case under committee ruling 6. I-SCAN 28742 (FMA Austria, 8 Feb 2024) is no longer current at
+          the FMA, so it counts as a warning within 36 months (25). The Japan FSA warning of 20 Jun 2025 (ev-064) and entries
+          of MAS (ev-065), SC Malaysia, HK SFC and Thailand SEC would give 50 under decision D1; the lower covered-jurisdiction
+          score prevails (ev-063)."
+        not_higher: No current warning naming the platform in a covered jurisdiction (the Alberta caution list entry is current).
+        evidence:
+          - ev-050
+          - ev-063
+          - ev-064
+          - ev-065
+      jurisdiction:
+        reason:
+          Operator BTG Technology Holdings Limited, established in Seychelles (outside the covered jurisdictions), confirmed
+          by its LEI record (register RA000521, no. 242948, ev-067); Hong Kong law and individual HKIAC arbitration in Hong
+          Kong with a class-action waiver (ev-013, ev-056).
+        not_higher:
+          The operator is in Seychelles, outside the covered jurisdictions, and the terms require individual HKIAC
+          arbitration in Hong Kong with a class-action waiver.
+        evidence:
+          - ev-007
+          - ev-019
+          - ev-013
+          - ev-067
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-21'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-031
+      - ev-037
+      - ev-038
+    sub_scores:
+      kyc-scope: 0
+      data-use: 25
+      data-jurisdiction: 25
+    reasons:
+      kyc-scope:
+        reason:
+          The Play data-safety declaration lists race and ethnicity among data collected and shared, special-category
+          data the service does not need; ID and liveness for all otherwise.
+        not_higher: The Play data-safety declaration lists race and ethnicity among the data collected and shared.
+        evidence:
+          - ev-006
+          - ev-037
+          - ev-038
+          - ev-018
+          - ev-031
+      data-use:
+        reason:
+          Data go to social-media and advertising platforms that may use them for their own purposes; iOS tracking and
+          Play advertising sharing declared; marketing can be refused and third-party marketing needs opt-in.
+        not_higher:
+          Data go to social-media and advertising platforms for their own purposes, and the store labels declare
+          tracking and advertising sharing.
+        evidence:
+          - ev-022
+          - ev-005
+          - ev-006
+      data-jurisdiction:
+        reason: Controller under the Seychelles Data Protection Act (outside covered); transfers on SCCs or BCRs.
+        not_higher: The controller is under Seychelles law, outside the covered jurisdictions.
+        evidence:
+          - ev-019
+          - ev-021
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-007
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-031
+      - ev-032
+      - ev-036
+      - ev-037
+      - ev-039
+      - ev-042
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          Estimate from documented steps (country, ID type, name, document photos, liveness; ev-037) and a stated review
+          time of typically up to 60 minutes (ev-036). The first purchase can be paid by card, which is instant (ev-031).
+          100 needs a test.
+        not_higher: No WhatTheChain onboarding test has been done; 100 needs one.
+        evidence:
+          - ev-036
+          - ev-037
+          - ev-031
+      interface:
+        reason: Help pages only; no interface test.
+        evidence:
+          - ev-032
+      support-quality:
+        reason: Only the support-centre title ('24/7') was read; the contact page renders by script, so the channels are unknown.
+        evidence:
+          - ev-039
+      transparency:
+        reason: Dated terms (16 Oct 2026) and dated fee help pages are published.
+        not_higher: Incident notices exist for the Sep 2026 event but no status page or 12-month incident log.
+        evidence:
+          - ev-007
+          - ev-027
+          - ev-028
+          - ev-029
+          - ev-042
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: 65
+    confidence: medium
+    evidence:
+      - ev-025
+      - ev-027
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 75
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          "Route 1 measurement on Bitget's BTC/EUR book, the pair the measurement lists; the GB offer is rated on it
+          because Bitget offers no GBP pair route. Median slippage of a EUR 10,000 buy is 5.78 bp (p90 9.16 bp) over 3 snapshots
+          on 2 days, none unfilled: above 5 bp and at most 15 bp."
+        not_higher: The median slippage of a EUR 10,000 buy is 5.78 bp, above 5 bp.
+      execution-model:
+        reason: Own order book; no matching rules or execution policy found on the legal page (recorded search).
+        not_higher: No matching rules or order execution policy are published.
+        evidence:
+          - ev-025
+          - ev-027
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 10
+    confidence: low
+    evidence:
+      - ev-029
+      - ev-030
+      - ev-031
+    sub_scores:
+      sepa: 0
+      cards: 50
+      local-rails: 0
+    reasons:
+      sepa:
+        reason: GB is in the SEPA area, but EUR SEPA is offered only for listed EEA countries and requires an EEA-issued ID.
+        not_higher: EUR SEPA is offered only for listed EEA countries with an EEA ID, so not to GB customers.
+        evidence:
+          - ev-029
+          - ev-030
+      cards:
+        reason:
+          Card purchases (Visa, Mastercard, Google Pay, Apple Pay) are offered. The help page publishes the fee shown
+          before confirmation with an example of 1.8 % (ev-031), within 3.00 %.
+        not_higher: No card payouts and no fee table with limits.
+        evidence:
+          - ev-031
+      local-rails:
+        reason: GBP is not among the supported bank currencies on the bank-region and fee pages.
+        not_higher: GBP is not supported at all, not even through SWIFT or a third-party payment service.
+        evidence:
+          - ev-029
+          - ev-030
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'

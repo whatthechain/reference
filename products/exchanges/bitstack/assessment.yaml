@@ -1,0 +1,475 @@
+product_id: exchanges/bitstack
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 51
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-025
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-050
+      - ev-052
+      - ev-053
+      - ev-054
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 0
+    reasons:
+      custody-model:
+        reason:
+          Bitstack Digital Assets SAS (MiCA custody, AMF, passported to DE) holds client bitcoin via BitGo Europe with
+          on-chain and book segregation, no use without consent and insolvency separation.
+        not_higher: No cold-storage share published.
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-031
+          - ev-008
+      proof-of-reserves:
+        reason:
+          Only a 'No fractional reserves' claim without figures after a recorded search of the sitemap, regulatory documents,
+          help centre and DefiLlama.
+        evidence:
+          - ev-032
+      incidents:
+        reason:
+          Dated searches of DefiLlama, rekt.news, SlowMist, CourtListener and French-language news for losses and data
+          incidents found nothing; impostor domains do not count.
+        not_higher: No status page.
+        evidence:
+          - ev-053
+          - ev-052
+          - ev-050
+          - ev-054
+      protection-mechanisms:
+        reason:
+          "After a recorded search of all 82 help-centre articles (security articles cover phishing only) and GTC v5.8
+          (no 2FA clause), no second factor for bitcoin withdrawals is documented; the Compliance approval of destination
+          addresses (ev-025) is a compliance check, not a second factor: the 0 anchor on a recorded search (ruling: 'not
+          found' anchors need a recorded search)."
+        evidence:
+          - ev-025
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-023
+      - ev-025
+      - ev-026
+      - ev-028
+      - ev-035
+      - ev-036
+      - ev-038
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 25
+      waiting-times: 75
+      freeze-policy: 75
+    reasons:
+      on-chain-withdrawal:
+        reason: 'Bitcoin-only: 1 of the 20-asset list withdrawable on-chain.'
+        evidence:
+          - ev-007
+          - ev-025
+      limits:
+        reason:
+          No withdrawal limit figures published after a recorded search of help centre, GTC and pricing; purchase limits
+          shown only in the app.
+        evidence:
+          - ev-028
+      waiting-times:
+        reason: GTC art. 2.5.2 states a maximum of one day after Compliance approval of the address (24 hours).
+        not_higher: No WhatTheChain test.
+        evidence:
+          - ev-025
+          - ev-023
+          - ev-026
+      freeze-policy:
+        reason:
+          Suspension tied to listed grounds (incl. breach of the terms), temporary and proportionate, with information
+          on grounds where lawful; no ordinary termination by Bitstack; AMF Ombudsman named.
+        not_higher:
+          A post-termination on-chain withdrawal window of 14 days and the 36-month suspension history (no status
+          page) are not shown.
+        evidence:
+          - ev-035
+          - ev-036
+          - ev-038
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 36
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-019
+      - ev-021
+      - ev-023
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: null
+      spread: 50
+    reasons:
+      trading-fees:
+        reason:
+          In DE there is no cash account (residents of France only, ev-057), so the default Buy is paid by card, which
+          adds 0.70 % (ev-015, ev-055). The Standard tiers are 1.50 % under EUR 250, 1.25 % from EUR 250 to EUR 1,000 and
+          1 % above EUR 1,000 (ev-055). The help article updated 7 Oct 2026 ties the tiers to cumulative volume over the previous
+          30 days and applies the reduced fee from the transaction that moves the customer into the next tier, with the example
+          of a EUR 250 purchase charged 1.25 % (ev-056); the live pricing page bases the tiers on how much the customer buys
+          (ev-055). A new customer's single EUR 1,000 purchase is therefore charged 1.25 % + 0.70 % = 1.95 % (EUR 19.50),
+          more than 1.00 % and at most 2.00 %. Read together, the two documents give the same result, so the earlier reading
+          of 1.50 % + 0.70 % = 2.20 % falls away. The Plus plan (0.75 %) is optional, not the default.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-015
+          - ev-016
+          - ev-017
+          - ev-055
+          - ev-056
+          - ev-057
+      deposit-withdrawal-fees:
+        reason:
+          'DE residents cannot deposit by SEPA, the main domestic rail (cash account for residents of France only, ev-057);
+          sale proceeds are paid by bank transfer to the own IBAN within 5 business days with no payout fee published (ev-058,
+          ev-055); the BTC Standard withdrawal is free (ev-023). Without a SEPA deposit and a published payout fee the round
+          trip cannot be computed: not rated.'
+        evidence:
+          - ev-021
+          - ev-019
+          - ev-023
+          - ev-055
+          - ev-057
+          - ev-058
+      spread:
+        reason: Published spread range 0 % to 1 % counts at its midpoint 0.50 % (>0.30 % to 1.00 %).
+        evidence:
+          - ev-014
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-037
+      - ev-038
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-066
+      - ev-067
+      - ev-068
+    sub_scores:
+      licence: 75
+      warnings: 75
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason: MiCA CASP A2025-003 (AMF) for custody, exchange, execution and transfer, passported to DE.
+        not_higher: Not a prudentially supervised institution and no trading-platform authorisation.
+        evidence:
+          - ev-008
+          - ev-009
+          - ev-010
+          - ev-011
+      warnings:
+        reason:
+          'Census warning snapshots, ESMA NCASP, FinCEN and CourtListener found only impersonation entries on other
+          domains, which do not count. The AMF Enforcement Committee decisions and the AMF approved settlements, read in full
+          on 6 Nov 2026 (ev-066, ev-067), and the ACPR sanctions list (ev-068) name no action against Bitstack SAS or Bitstack
+          Digital Assets SAS within 60 months; 100 is not shown: the AMF lists reach back to 2004 and the ACPR list to 2011,
+          but the other legs (census warning lists, ESMA file, I-SCAN) show only current entries.'
+        evidence:
+          - ev-050
+          - ev-051
+          - ev-052
+          - ev-059
+          - ev-060
+          - ev-061
+          - ev-066
+          - ev-067
+          - ev-068
+      jurisdiction:
+        reason:
+          FR entity; French law without prejudice to mandatory home consumer law; no arbitration; free AMF Ombudsman
+          referral.
+        not_higher: Home courts are not stated and AMF Ombudsman opinions do not bind.
+        evidence:
+          - ev-001
+          - ev-037
+          - ev-038
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 62
+    confidence: medium
+    evidence:
+      - ev-028
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-048
+    sub_scores:
+      kyc-scope: 75
+      data-use: null
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          ID, selfie video and QES at entry; proof of address, source of funds and tax assessment only for higher limits
+          or monitoring.
+        not_higher: No retention-limit and no-marketing statement for verification data.
+        evidence:
+          - ev-042
+          - ev-041
+          - ev-043
+          - ev-028
+      data-use:
+        reason:
+          'App Store label declares tracking and advertising use, but no consent or refusal option is recorded (policy
+          has no advertising section): lead ruling null.'
+        evidence:
+          - ev-046
+          - ev-047
+          - ev-048
+      data-jurisdiction:
+        reason: Controller in FR with adequacy/SCC transfers, but the storage location is not stated.
+        evidence:
+          - ev-044
+          - ev-045
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-012
+      - ev-013
+      - ev-023
+      - ev-038
+      - ev-039
+      - ev-041
+      - ev-042
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: stated review time 24-48 hours on weekdays, up to 72 hours at weekends (within 72
+          h, over 24 h).'
+        evidence:
+          - ev-041
+          - ev-042
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-013
+          - ev-023
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-039
+          - ev-038
+      transparency:
+        reason: Pricing page and dated GTC (v5.8, 31 Aug 2026) published; no status page or incident reports found.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-001
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-012
+      - ev-014
+      - ev-033
+      - ev-034
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          Published fees fix 2.20 % at EUR 100 and 1.70 % at EUR 10,000 (card), but the spread is a 0-1 % range, so
+          the all-in cost is not fixed.
+        evidence:
+          - ev-012
+          - ev-014
+      execution-model:
+        reason: Bitstack is counterparty to every order under a published Best Execution Policy naming Bitstamp Europe.
+        not_higher: Not an own book or agency execution.
+        evidence:
+          - ev-033
+          - ev-034
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 33
+    confidence: medium
+    evidence:
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-021
+      - ev-028
+    sub_scores:
+      sepa: 25
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, single cases): DE residents cannot fund purchases by SEPA (ev-016,
+          ev-017); sale proceeds are paid by SEPA transfer 'within 5 business days' (ev-021): SEPA withdrawals without SEPA
+          deposits count as 25."
+        evidence:
+          - ev-017
+          - ev-016
+          - ev-021
+      cards:
+        reason: Card purchases at a published 0.70 % payment-method fee.
+        not_higher: Limits are shown only in the app and no card payouts.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-028
+      local-rails:
+        reason: DE uses EUR.
+        evidence:
+          - ev-016
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

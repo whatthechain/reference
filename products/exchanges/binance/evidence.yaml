@@ -1,0 +1,982 @@
+# Research draft (WhatTheChain exchange research, Phase B, 2026-10-19; regional offer merged in the T2 run 2026-10-29, batch r1; US regional offer split out again 2026-11-11 into exchanges/binance-us (client decision 2026-11-10)). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: exchanges/binance
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns "Binance: Buy Bitcoin & Crypto" (id 1436799971, seller Binance Switzerland AG, version 3.22.2 released 2026-10-16) in 42
+      of the covered storefronts (CA, AU, NZ, AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MT, PL, PT, RO, SE, SI, SK, IS, NO, GB, CH,
+      AL, BA, ME, MK, RS, XK, MD, UA, TR); resultCount 0 in US, NL, LI, AD, MC; the API rejects the country codes SM, VA, JE, GG, IM, GI (no storefront).'
+    sources:
+      - src-apple-lookup-binance
+    retrieved_on: '2026-10-19'
+    url: https://itunes.apple.com/lookup?id=1436799971&country=de
+  - id: ev-002
+    statement:
+      The App Store description states "Binance App is available only to non-U.S. citizens and residents. For U.S. citizens and residents, please install the
+      Binance.US App."
+    sources:
+      - src-apple-appstore-binance
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/de/app/id1436799971?l=en-GB
+  - id: ev-003
+    statement:
+      The App Store page (DE storefront) names Binance Switzerland AG, Gubelstrasse 11, 6300 Zug, Switzerland (DUNS 480250440) as provider and EU trader for
+      the app, with the contact e-mail Binance-UK-App@binance.com; the description ends with "Binance Investments Co., LTD, United Arab Emirates".
+    sources:
+      - src-apple-appstore-binance
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/de/app/id1436799971?l=en-GB
+  - id: ev-004
+    statement:
+      'Google Play listing com.binance.dev ("Binance: Buy Bitcoin & Crypto"): version 3.22.3, updated 16 Oct 2026, developer Binance Inc., 225,900,786 installs,
+      privacy policy link https://www.binance.com/en/privacy. The listing returned "not found" for the DE and GB storefronts of the scraper and was read via the US
+      storefront.'
+    sources:
+      - src-gplay-listing-com-binance-dev
+    retrieved_on: '2026-10-19'
+    url: https://play.google.com/store/apps/details?id=com.binance.dev
+  - id: ev-005
+    statement:
+      The App Store description states that user assets are "held 1:1" and names the Secure Asset Fund for Users (SAFU), real-time risk monitoring and KYC
+      as protections; it describes Binance Earn (staking, dual investment, Auto-invest) as optional earning products.
+    sources:
+      - src-apple-appstore-binance
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/de/app/id1436799971?l=en-GB
+  - id: ev-006
+    statement:
+      The App Store description states that accounts can be funded "via card, P2P, bank transfer, or third-party providers, depending on your region" and that
+      securities orders are executed by the clearing broker Alpaca Securities LLC.
+    sources:
+      - src-apple-appstore-binance
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/de/app/id1436799971?l=en-GB
+  - id: ev-007
+    statement:
+      'The App Store description states "Binance offers 24/7 live chat customer support in 18 languages": English, Arabic, German, French, Filipino, Indonesian,
+      Italian, Japanese, Chinese, Russian, Spanish, Polish, Portuguese, Romanian, Turkish, Korean, Ukrainian and Vietnamese.'
+    sources:
+      - src-apple-appstore-binance
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/de/app/id1436799971?l=en-GB
+  - id: ev-008
+    statement:
+      'The App Store page lists 11 app languages: English, Danish, Georgian, Kazakh, Portuguese, Russian, Simplified Chinese, Spanish, Traditional Chinese,
+      Turkish and Vietnamese.'
+    sources:
+      - src-apple-appstore-binance
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/de/app/id1436799971?l=en-GB
+  - id: ev-009
+    statement:
+      'App Store privacy label (developer-declared, not verified by Apple): "Data Used to Track You": Identifiers and Usage Data; "Data Linked to You": Identifiers
+      (Device ID) for analytics and app functionality; "Data Not Linked to You": Usage Data, Diagnostics.'
+    sources:
+      - src-apple-appstore-binance
+    retrieved_on: '2026-10-19'
+    url: https://apps.apple.com/de/app/id1436799971?l=en-GB
+  - id: ev-010
+    statement:
+      'Google Play data safety (com.binance.dev, US storefront): data shared with third parties: approximate and precise location (app functionality), crash
+      logs and diagnostics (analytics), files and docs (fraud prevention, security and compliance); data collected includes photos and videos (optional; fraud prevention,
+      security, compliance, account management), device IDs, name, e-mail, address, phone number, user payment info; data encrypted in transit; deletion can be requested.
+      The DE storefront returned "not found".'
+    sources:
+      - src-gplay-datasafety-com-binance-dev
+    retrieved_on: '2026-10-19'
+    url: https://play.google.com/store/apps/datasafety?id=com.binance.dev&hl=en&gl=us
+  - id: ev-011
+    statement:
+      The public endpoint GET /api/v3/exchangeInfo (permissions SPOT, server time 2026-10-19 12:08 UTC) lists 3,689 spot symbols, of which 1,380 have status
+      TRADING, covering 512 base assets (524 assets including quote assets).
+    sources:
+      - src-binance-api-exchangeinfo
+    retrieved_on: '2026-10-19'
+    url: https://api.binance.com/api/v3/exchangeInfo?permissions=SPOT
+  - id: ev-012
+    statement:
+      Of the run's 20-asset list, 18 are base or quote assets of TRADING spot symbols on 2026-10-19 (BTC, ETH, USDT, BNB, XRP, USDC, SOL, TRX, ZEC, HYPE, DOGE,
+      USDS, LINK, ADA, NEAR, XLM, BCH, USDE); XMR and RAIN have no TRADING spot symbol. The endpoint does not state withdrawal networks or withdrawal status.
+    sources:
+      - src-binance-api-exchangeinfo
+    retrieved_on: '2026-10-19'
+    url: https://api.binance.com/api/v3/exchangeInfo?permissions=SPOT
+  - id: ev-013
+    statement:
+      'exchangeInfo on 2026-10-19 lists TRADING spot symbols quoted in covered fiat currencies: TRY 310, EUR 29, USD 7 (including BTCEUR, ETHEUR, BTCTRY, ETHTRY,
+      BTCUSD, ETHUSD); no symbol is quoted in GBP, CHF, CAD, AUD, PLN or other covered fiat currencies.'
+    sources:
+      - src-binance-api-exchangeinfo
+    retrieved_on: '2026-10-19'
+    url: https://api.binance.com/api/v3/exchangeInfo?permissions=SPOT
+  - id: ev-014
+    statement:
+      'exchangeInfo lists for BTCEUR the order types LIMIT, LIMIT_MAKER, MARKET, STOP_LOSS, STOP_LOSS_LIMIT, TAKE_PROFIT and TAKE_PROFIT_LIMIT with default
+      self-trade prevention mode EXPIRE_MAKER: a central limit order book operated by the platform.'
+    sources:
+      - src-binance-api-exchangeinfo
+    retrieved_on: '2026-10-19'
+    url: https://api.binance.com/api/v3/exchangeInfo?permissions=SPOT
+  - id: ev-015
+    statement:
+      The public endpoint GET /api/v3/depth?symbol=BTCEUR returned a top-of-book snapshot on 2026-10-19 (best bid EUR 73,512.66, best ask EUR 73,512.67); the
+      API documentation gives a request weight of 5 for limits 1 to 100 and 50 for limits 501 to 1000.
+    sources:
+      - src-binance-api-depth
+      - src-binance-github-spot-api-docs
+    retrieved_on: '2026-10-19'
+    url: https://api.binance.com/api/v3/depth?symbol=BTCEUR&limit=5
+  - id: ev-016
+    statement:
+      Binance publishes the source code of its proof-of-solvency circuit (Groth16 zk-SNARK over BN254 via gnark, Merkle tree of user balances, asset tiers
+      up to 700 assets) under the MIT licence on GitHub; the repository was last pushed on 9 Oct 2026. The repository does not give attestation dates or results.
+    sources:
+      - src-binance-github-zkmerkle-por
+    retrieved_on: '2026-10-19'
+    url: https://github.com/binance/zkmerkle-proof-of-solvency
+  - id: ev-017
+    statement:
+      'DefiLlama''s CEX transparency data for "Binance CEX" show USD 172.05 billion in assets on addresses attributed to Binance on 2026-10-19, across 39 chains
+      (largest: Ethereum USD 68.4 bn, Bitcoin USD 52.2 bn, BNB Chain USD 29.9 bn). DefiLlama counts assets only, not customer liabilities.'
+    sources:
+      - src-defillama-cex-binance-cex
+    retrieved_on: '2026-10-19'
+    url: https://api.llama.fi/protocol/binance-cex
+  - id: ev-018
+    statement:
+      DefiLlama's hacks database lists "Binance" on 2019-05-07, USD 40,000,000, classification Key Compromise, technique "Hot Wallet Key Compromised", chain
+      Bitcoin, target type CEX; returned funds not recorded.
+    sources:
+      - src-defillama-hacks-api
+    retrieved_on: '2026-10-19'
+    url: https://api.llama.fi/hacks
+  - id: ev-019
+    statement:
+      DefiLlama's hacks database lists "Binance Bridge" on 2022-10-06, USD 570,000,000, classification Bridge & Cross-Chain, technique "Proof Verifier Bug",
+      chain BSC, target type DeFi Protocol (a bridge of the BNB Chain, not the exchange's custody wallets).
+    sources:
+      - src-defillama-hacks-api
+    retrieved_on: '2026-10-19'
+    url: https://api.llama.fi/hacks
+  - id: ev-020
+    statement: The ESMA interim MiCA register of authorised CASPs (CASPS.csv, downloaded 2026-10-19) contains no entry whose legal or commercial name contains "Binance".
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-19'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-021
+    statement:
+      The AMF list of deregistered PSAN (print of 10 Jul 2026) lists BINANCE France SAS, registration E2022-037 of 4 May 2022 (RCS 905 060 109) for custody,
+      buying or selling digital assets for legal tender, exchange of digital assets for other digital assets and operation of a trading platform, deregistered on 2
+      Jul 2026 for "Caducité automatique du fait de la fin de période transitoire MiCA".
+    sources:
+      - src-amf-liste-psan-radies
+    retrieved_on: '2026-10-19'
+    url: https://www.amf-france.org/sites/institutionnel/files/pdf/61000/fr/Liste_des_PSAN_radies.pdf
+  - id: ev-022
+    statement:
+      The FCA consumer warning (first published 26 Jun 2021, last updated 7 Jun 2023) states that Binance Markets Limited's cancellation of FCA permissions
+      was completed on 30 May 2023 and that "No other entity in the Binance Group holds any form of UK authorisation or registration to conduct regulated business in
+      the UK."
+    sources:
+      - src-fca-binance-consumer-warning
+    retrieved_on: '2026-10-19'
+    url: https://www.fca.org.uk/news/news-stories/consumer-warning-binance-markets-limited-and-binance-group
+  - id: ev-023
+    statement:
+      FCA First Supervisory Notice of 25 Jun 2021 to Binance Markets Limited (FRN 688849) required the firm not to carry out regulated activities without the
+      FCA's prior written consent, with immediate effect, and to display a notice on www.binance.com and the Binance apps.
+    sources:
+      - src-fca-binance-markets-first-supervisory-notice
+    retrieved_on: '2026-10-19'
+    url: https://www.fca.org.uk/publication/supervisory-notices/first-supervisory-notice-binance-markets-limited.pdf
+  - id: ev-024
+    statement:
+      The FCA statement on Binance and Eqonex (first published 7 Mar 2022, last updated 6 Feb 2026) states that the requirement on Binance Markets Limited
+      was imposed because, in the FCA's view, the firm "is not capable of being effectively supervised", and that Bifinity is the new legal name of Binance UAB.
+    sources:
+      - src-fca-binance-eqonex-statement
+    retrieved_on: '2026-10-19'
+    url: https://www.fca.org.uk/news/press-releases/recent-statements-binance-and-eqonex-limited
+  - id: ev-025
+    statement:
+      'CFTC press release 8680-23 (27 Mar 2023): the CFTC filed a civil enforcement action in the U.S. District Court for the Northern District of Illinois
+      against Changpeng Zhao, Binance Holdings Limited, Binance Holdings (IE) Limited and Binance (Services) Holdings Limited for violations of the Commodity Exchange
+      Act, including offering derivatives to U.S. persons from July 2019.'
+    sources:
+      - src-cftc-binance-charges-2023
+    retrieved_on: '2026-10-19'
+    url: https://www.cftc.gov/PressRoom/PressReleases/8680-23
+  - id: ev-026
+    statement:
+      'CFTC press release 8825-23 (21 Nov 2023): Binance and Zhao agreed to a proposed consent order requiring Binance to disgorge USD 1.35 billion and pay
+      a USD 1.35 billion civil monetary penalty, and Zhao to pay USD 150 million; together with DOJ, FinCEN and OFAC resolutions the monetary penalties exceed USD 4.3
+      billion. The order was subject to court approval.'
+    sources:
+      - src-cftc-binance-settlement-2023
+    retrieved_on: '2026-10-19'
+    url: https://www.cftc.gov/PressRoom/PressReleases/8825-23
+  - id: ev-027
+    statement:
+      "U.S. Treasury press release jy1925 (21 Nov 2023): FinCEN assessed a civil money penalty of USD 3.4 billion with a five-year monitorship and undertakings
+      including Binance's complete exit from the United States; OFAC assessed USD 968 million for apparent violations of multiple sanctions programmes."
+    sources:
+      - src-treasury-binance-settlements-2023
+    retrieved_on: '2026-10-19'
+    url: https://home.treasury.gov/news/press-releases/jy1925
+  - id: ev-028
+    statement:
+      'OFAC recent action of 21 Nov 2023: settlement of USD 968,618,825 with Binance Holdings, Ltd. (Cayman Islands) for 1,667,153 apparent violations of multiple
+      sanctions programmes between 2017 and 2022, with an independent compliance monitor for five years.'
+    sources:
+      - src-ofac-binance-settlement-2023
+    retrieved_on: '2026-10-19'
+    url: https://ofac.treasury.gov/recent-actions/20231121
+  - id: ev-029
+    statement:
+      'FINTRAC news release (9 May 2024): an administrative monetary penalty of CAD 6,002,000 was imposed on Binance Holdings Limited (also operating as Binance.com)
+      on 7 May 2024 for failure to register as a foreign money services business and failure to report large virtual currency transactions of CAD 10,000 or more.'
+    sources:
+      - src-fintrac-binance-penalty-2024
+    retrieved_on: '2026-10-19'
+    url: https://fintrac-canafe.canada.ca/new-neuf/nr/2024-05-09-eng
+  - id: ev-030
+    statement:
+      'CourtListener docket SEC v. Binance Holdings Limited (D.D.C. 1:23-cv-01599, Judge Amy Berman Jackson): filed 5 Jun 2023; a stipulation of dismissal
+      and releases by the SEC was entered on 29 May 2025; the case was terminated on 30 May 2025.'
+    sources:
+      - src-courtlistener-sec-v-binance
+    retrieved_on: '2026-10-19'
+    url: https://www.courtlistener.com/docket/67474542/securities-and-exchange-commission-v-binance-holdings-limited/
+  - id: ev-031
+    statement:
+      'On 2026-10-19 every www.binance.com page requested by the desk (terms, privacy, fee schedule, support FAQ, announcements, proof of reserves, licences,
+      sitemap) and developers.binance.com returned HTTP 202 with an empty body and the header "x-amzn-waf-action: challenge"; the desk did not work around the challenge,
+      so the platform''s terms, privacy notice, fee and limit pages and help centre are not sources in this run.'
+    sources:
+      - src-binance-terms-of-use
+    retrieved_on: '2026-10-19'
+    url: https://www.binance.com/en/terms
+  - id: ev-032
+    statement:
+      The Binance spot trading fee page (Wayback capture of 2 Oct 2026; the capture does not state which regional version was served) lists for a Regular User
+      (30-day volume below USD 1,000,000 or BNB balance of 0 or more) 0.100 % maker / 0.100 % taker, or 0.075 % / 0.075 % when fees are paid in BNB (25 % off); for
+      USDC pairs the taker fee is 0.095 % (0.07125 % with BNB) and the maker fee is shown as "Standard".
+    sources:
+      - src-wayback-binance-fee-trading-20261002
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20261002193029/https://www.binance.com/en/fee/trading
+  - id: ev-033
+    statement:
+      'The same capture lists the first tier change at VIP 1 (30-day volume of at least USD 1,000,000 and at least 5 BNB): 0.090 % maker / 0.100 % taker; it
+      states that trade volume includes spot, margin, Convert, copy trading and trading bots.'
+    sources:
+      - src-wayback-binance-fee-trading-20261002
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20261002193029/https://www.binance.com/en/fee/trading
+  - id: ev-034
+    statement:
+      The Binance Proof of Reserves page (Wayback capture of 24 Sep 2026) states that Binance holds all user assets 1:1 including reserves, that it has "zero
+      debt in our capital structure", and that it keeps an emergency fund (SAFU) for extreme cases such as hacks; the audit time and Merkle root fields were empty in
+      the capture.
+    sources:
+      - src-wayback-binance-proof-of-reserves-20260924
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20260924140710/https://www.binance.com/en/proof-of-reserves
+  - id: ev-035
+    statement:
+      'The same page (capture of 24 Sep 2026) describes the method: verification of ownership of reserve addresses (cold and hot wallets), a snapshot of customer
+      account balances, a Merkle tree of hashed UIDs and balances, and zk-SNARK proofs that every balance is included and non-negative; customers can verify their own
+      inclusion after login.'
+    sources:
+      - src-wayback-binance-proof-of-reserves-20260924
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20260924140710/https://www.binance.com/en/proof-of-reserves
+  - id: ev-036
+    statement:
+      'The site footer on the same captures (24 Sep and 2 Oct 2026) states that Binance ADGM entities are regulated by the FSRA of Abu Dhabi Global Market:
+      Nest Exchange Limited (Recognised Investment Exchange), Nest Clearing and Custody Limited (Recognised Clearing House, custody) and Nest Trading Limited (dealing,
+      arranging, managing assets, money services, arranging custody).'
+    sources:
+      - src-wayback-binance-fee-trading-20261002
+      - src-wayback-binance-proof-of-reserves-20260924
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20261002193029/https://www.binance.com/en/fee/trading
+  - id: ev-037
+    statement:
+      The Binance FAQ "How to Create a Passkey" (updated 10 Dec 2025, Wayback capture of 5 Jun 2026) states that passkeys can be used for two-factor authentication
+      on all linked devices, created with iCloud Keychain, Google Password Manager, another device or a USB/NFC security key (app 2.60 or later).
+    sources:
+      - src-wayback-binance-faq-passkey-20260605
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20260605212501/https://www.binance.com/en/support/faq/detail/2aec8fe0437242f2a5fbef9cdb71d4c2
+  - id: ev-038
+    statement:
+      The Binance FAQ "Why Hasn't My Withdrawal Arrived?" (updated 13 Aug 2026, Wayback capture of 21 Aug 2026) gives typical confirmation times per block
+      (BTC about 10-60 min, ETH about 5 min, BNB and TRON about 3 min) and asks customers to contact support "if no TxID appears after 6 hours"; it states no maximum
+      processing time.
+    sources:
+      - src-wayback-binance-faq-withdrawal-not-arrived-20260821
+    retrieved_on: '2026-10-19'
+    url: https://web.archive.org/web/20260821142840/https://www.binance.com/en/support/faq/detail/115003743192
+  - id: ev-039
+    statement:
+      The Exodus Privacy report for com.binance.dev version 3.17.1 (report created 16 Jul 2026) finds code signatures of 7 trackers (AppsFlyer, Google CrashLytics,
+      Google Firebase Analytics, JiGuang Aurora Mobile JPush, OpenTelemetry, Pangle (advertisement), Sensors Analytics) and 52 permissions, including precise and approximate
+      location.
+    sources:
+      - src-exodus-privacy-com-binance-dev
+    retrieved_on: '2026-10-19'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.binance.dev/latest/
+  - id: ev-040
+    statement:
+      "The Binance Terms of Use (effective 21 Jul 2026, PDF linked from binance.com, read on 20 Oct 2026) are an agreement with three ADGM entities regulated
+      by the FSRA: Nest Exchange Limited (operator of Binance RIE, a multilateral trading facility; not the user's counterparty), Nest Clearing and Custody Limited
+      (NCCL; clearing, settlement, custody and lending) and Nest Trading Limited (broker-dealer that may act as principal or agent), each at Addax Tower, Al Reem Island,
+      Abu Dhabi."
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-041
+    statement:
+      The same Terms (21 Jul 2026) state that existing account holders of Nest Exchange Limited (formerly Nest Services Limited) agree to novation of their
+      contract to the three ADGM entities by continuing to use the services after 14:00 UAE time on 5 Jan 2026, and that Local Terms with a Binance affiliate or third
+      party supplement the agreement where they apply.
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-042
+    statement:
+      The Terms of Use (21 Jul 2026) contain no clause, annex or Local Terms specific to the EEA or to Germany; eligibility excludes residents of jurisdictions
+      on Binance's List of Prohibited Countries, which is not part of the captured pages, so the captures do not state whether a German resident is eligible or which
+      list applies.
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-043
+    statement:
+      'The Privacy Notice (last updated 17 Jul 2026) names data controllers by residence: for Argentina, Australia, Bahrain, Brazil, El Salvador, France, India,
+      Indonesia, Italy, Japan, Kazakhstan, Mexico, New Zealand, Poland (Belgium also via Binance Poland sp. z o.o.), South Africa, Spain, Sweden, Thailand and Dubai
+      the ADGM entities and/or the local regulated entity; for the "Rest of World" Nest Exchange Limited (trading), Nest Trading Limited (broker-dealer and money services)
+      and NCCL (custody, clearing, settlement, lending), all in Abu Dhabi. Germany is not listed separately.'
+    sources:
+      - src-binance-privacy-notice-2026-07-17
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/f639ba0aa4897d49508a8e72c0e31ab07fff7eccac06c33f689f80f3fa96d20a.pdf
+  - id: ev-044
+    statement:
+      Clauses 8.1 and 8.2 of the Terms (21 Jul 2026) appoint NCCL as custodian of all digital assets, securities and currency in the account; NCCL holds them
+      as trustee, and the user's entitlement is recorded in NCCL's internal ledger.
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-045
+    statement:
+      'Clause 8.4.1 of the Terms (21 Jul 2026): NCCL segregates client assets from its own in its internal ledger and the user has a beneficial interest in
+      assets of the same quantity and type; on-chain, client assets may sit in omnibus wallets "together with Digital Assets held by NCCL for itself and its other clients",
+      all held on trust; ledger and wallets are reconciled at least weekly.'
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-046
+    statement:
+      "Clauses 8.4.2 to 8.4.5 of the Terms (21 Jul 2026): assets held on trust are not NCCL's property and benefit from ADGM protections in an NCCL insolvency;
+      distribution costs are met first from NCCL's own trust share and then pro rata from client assets; assets may be held outside the ADGM and with a financial institution
+      of the same group."
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-047
+    statement:
+      'Clause 8.5 of the Terms (21 Jul 2026): NCCL "shall not rehypothecate, lend or otherwise use Client Assets" for its own or others'' purposes except with
+      express consent in Product Terms, under rights of deduction or lien, for operational purposes such as network fees, and temporarily during settlement processes.'
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-048
+    statement:
+      "Clause 8.3 of the Terms (21 Jul 2026): currency is held by NCCL as client money with financial institutions or a group client-money entity in pooled
+      accounts, outside NCCL's estate on insolvency; currency in a separate Fiat Wallet is not held by NCCL nor covered by the client money rules; interest earned
+      on client money is kept by NCCL or affiliates."
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-049
+    statement: Clause 18.2 of the Terms (21 Jul 2026) states that Binance "shall not be obliged to insure the Digital Assets".
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-050
+    statement:
+      'The Proof of Reserves page read on 20 Oct 2026 shows Audit Time "01/10/26 00:00:00 UTC" at BTC block height 969369 (read as 1 Oct 2026), verification
+      by zk-SNARKs with a published Merkle root, and per-asset ratios of on-chain wallet balance to net account balances: BTC 100.35 %, ETH 100.00 %, USDT 103.88 %,
+      BNB 100.47 %, SOL 100.00 %, USDC 108.26 % on the first of 10 asset pages. Updates ev-034 (fields empty in the Sep 2026 capture).'
+    sources:
+      - src-binance-proof-of-reserves
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/proof-of-reserves
+  - id: ev-051
+    statement:
+      The same page splits on-chain balances into exchange balance and third-party custody (for example BTC 679,550.124 on exchange and 11,453.469 with third-party
+      custody against 688,572.68 net account balances), links a report that is not part of the capture, names no external auditor or attestor in the saved text, and
+      lets users verify inclusion of their balance via a Merkle leaf after login.
+    sources:
+      - src-binance-proof-of-reserves
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/proof-of-reserves
+  - id: ev-052
+    statement:
+      The FAQ "How to Manage Withdrawal Settings" (last updated 3 Mar 2025) describes an optional withdrawal whitelist, an optional whitelist withdrawal limit
+      that suspends withdrawals to newly added whitelist addresses for 24, 48 or 72 hours (advised to keep enabled), a 24 to 72 hour suspension after changing the
+      whitelist with the limit on, an optional one-step withdrawal of small amounts to whitelisted addresses without 2FA, and up to 200 addresses; changes are verified
+      with passkey or 2FA.
+    sources:
+      - src-binance-faq-withdrawal-settings
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/1d08944f103b4fc78d3519913b600086
+  - id: ev-053
+    statement:
+      The FAQ "Why Do I Need to Complete Identity Verification" (updated 2 Apr 2026) names passkeys, Binance Authenticator and SMS verification as 2FA methods
+      and states "You need to activate at least three authentications before you can withdraw funds"; access from multiple IP addresses can temporarily suspend withdrawals.
+    sources:
+      - src-binance-faq-why-verify
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/f36339596002454a9eb2a2228b2695f7
+  - id: ev-054
+    statement:
+      The FAQ on Google Authenticator (updated 10 Dec 2025) describes authenticator-app 2FA for the app; Clause 14.2 of the Terms (21 Jul 2026) states that
+      Binance may require multi-factor authentication for access and for withdrawals, security changes and adding or amending withdrawal addresses.
+    sources:
+      - src-binance-faq-google-authenticator
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/f3b1adaed1c846bbbba0f3650ad23e45
+  - id: ev-055
+    statement:
+      'The FAQ "How to Deposit/Withdraw Cryptocurrency on Binance?" (updated 18 Mar 2026) describes the app withdrawal: paste the address, select the network,
+      enter the amount and see the network fee and final amount, tap Withdraw, confirm again, and verify with passkeys or 2FA; it warns that a wrong network can lose
+      funds.'
+    sources:
+      - src-binance-faq-deposit-withdraw
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/85a1c394ac1d489fb0bfac0ef2fceafd
+  - id: ev-056
+    statement:
+      The crypto deposit and withdrawal fee page read on 20 Oct 2026 states that Binance does not charge deposit fees and that each withdrawal carries a flat
+      fee per network that "can fluctuate without notice" with network congestion.
+    sources:
+      - src-binance-fee-crypto-deposit-withdrawal
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/fee/cryptoFee
+  - id: ev-057
+    statement:
+      'The fee page searches read on 20 Oct 2026 list withdrawal networks and fees: BTC on Bitcoin 0.00002 BTC, BTC (SegWit) 0.001, Lightning 0.000001, BEP20
+      0.00000027, ERC20 0.000012; USDT on 19 networks including Ethereum 0.4, Tron 1.5, BEP20 0.01, Solana 0.3; BNB on BEP20 0.00001, ERC20 0.0014, opBNB 0.00001; XRP
+      on XRP Ledger 0.2, BEP20 0.017, ERC20 0.74; USDC on at least 20 networks including Ethereum 0.5, Solana 0.3, Base 0.2, BEP20 0.'
+    sources:
+      - src-binance-fee-crypto-search-btc
+      - src-binance-fee-crypto-search-usdt
+      - src-binance-fee-crypto-search-bnb
+      - src-binance-fee-crypto-search-xrp
+      - src-binance-fee-crypto-search-usdc
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/fee/cryptoFee#search-BTC
+  - id: ev-058
+    statement:
+      'The same searches list: SOL on Solana 0.001 and BEP20 0.00021; TRX on Tron 1.5 and ERC20 2.9; ZEC on Zcash 0.0005 and BEP20 0.000019; HYPE on Hyperliquid
+      EVM 0.0001; DOGE on Dogecoin 4 and BEP20 0.28; USDS on ERC20 0.96.'
+    sources:
+      - src-binance-fee-crypto-search-sol
+      - src-binance-fee-crypto-search-trx
+      - src-binance-fee-crypto-search-zec
+      - src-binance-fee-crypto-search-hype
+      - src-binance-fee-crypto-search-doge
+      - src-binance-fee-crypto-search-usds
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/fee/cryptoFee#search-SOL
+  - id: ev-059
+    statement:
+      'The same searches list: LINK on ERC20 0.08 and BEP20 0.0018; ADA on Cardano 1.5 and BEP20 0.1; NEAR on NEAR Protocol 0.02 and BEP20 0.0045; XLM on Stellar
+      0.004 and BEP20 0.12; BCH on Bitcoin Cash 0.0002, BEP20 0.000078 and ERC20 0.0034; USDE on ERC20 0.5 and BEP20 0.2.'
+    sources:
+      - src-binance-fee-crypto-search-link
+      - src-binance-fee-crypto-search-ada
+      - src-binance-fee-crypto-search-near
+      - src-binance-fee-crypto-search-xlm
+      - src-binance-fee-crypto-search-bch
+      - src-binance-fee-crypto-search-usde
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/fee/cryptoFee#search-LINK
+  - id: ev-060
+    statement:
+      In the fee page searches of 20 Oct 2026 the ETH search showed rows for BETH, ETHFI, ETHW, ENA, ENS and other tokens but no row for ETH itself; the XMR
+      and RAIN searches returned no asset rows.
+    sources:
+      - src-binance-fee-crypto-search-eth
+      - src-binance-fee-crypto-search-xmr
+      - src-binance-fee-crypto-search-rain
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/fee/cryptoFee#search-ETH
+  - id: ev-061
+    statement:
+      The spot trading fee page read on 20 Oct 2026 lists for a Regular User (30-day volume below USD 1,000,000) 0.100 % maker / 0.100 % taker, 0.075 % / 0.075
+      % with the BNB discount, USDC pairs taker 0.095 %; VIP 1 0.090 % / 0.100 %; trade volume includes Spot, Margin, Convert, Copy Trading and Trading Bots. This confirms
+      the archived schedule of ev-032 on the live page.
+    sources:
+      - src-binance-fee-spot-trading
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/fee/trading
+  - id: ev-062
+    statement:
+      The Fiat tab of the spot trading fee page read on 20 Oct 2026 shows only TRY and states that for fiat pairs a Regular User pays 0.1000 % maker / 0.2000
+      % taker (0.0750 % / 0.1500 % with BNB); no EUR rate is shown on that tab.
+    sources:
+      - src-binance-fee-spot-fiat-pairs
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/fee/fiatSpot#tab-Fiat
+  - id: ev-063
+    statement:
+      'The Buy/Sell fee page read on 20 Oct 2026 lists Buy Crypto fees: card (Visa/Mastercard) 2 %, Apple Pay 2 %, Google Pay 2 %, Revolut 1.1 %, PayPal 1.5
+      %, SEPA EUR 1; Sell Crypto: card 2 %, Apple Pay 2 %, Google Pay 2 %, PayPal 1.5 %, SEPA EUR 1.'
+    sources:
+      - src-binance-fee-buy-sell
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/fee/buyandsell#tab-Buy-Sell
+  - id: ev-064
+    statement:
+      The fiat deposit and withdrawal fee page read on 20 Oct 2026 lists for EUR deposits by card, Apple Pay and Google Pay 3.3 % and SWIFT bank transfer 0,
+      and for EUR withdrawals SEPA Instant EUR 1 and SWIFT EUR 35; no SEPA deposit row is shown for EUR.
+    sources:
+      - src-binance-fee-fiat-deposit-withdrawal
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/fee/fiatFee#fiat-deposit-withdrawal
+  - id: ev-065
+    statement:
+      'The same page lists other currencies: AZN via m10 (deposit 1 %, withdrawal 1.5 %), CHF withdrawal by SWIFT CHF 35, CZK by SWIFT CZK 1,700, DKK instant
+      bank transfer DKK 20, GBP by SWIFT GBP 70, HUF by SWIFT HUF 27,000; the saved text covers currencies from AZN to HUF only and shows no deposit method for CHF,
+      CZK, DKK, GBP or HUF.'
+    sources:
+      - src-binance-fee-fiat-deposit-withdrawal
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/fee/fiatFee#fiat-deposit-withdrawal
+  - id: ev-066
+    statement:
+      The FAQs on the Lite and Pro versions of the app state "Binance Lite is the default mode for new users", in which purchases are made from the homepage
+      with wallet balance, credit or debit card or P2P; prices differ between payment methods because quotes are "provided separately by the Fiat and P2P channels";
+      Pro adds futures, options, margin and advanced order types.
+    sources:
+      - src-binance-faq-lite
+      - src-binance-faq-pro
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/be0ef58e4a56449f9743a1ddb476bafb
+  - id: ev-067
+    statement:
+      The FAQ "How to Buy Crypto Using Spot Wallet Balance? (EEA Residents)" (published 3 Jul 2024) describes Add Funds, Buy with EUR and Buy crypto in the
+      app; the quote is for reference and the exact total "will be displayed once the market order is executed in the Spot Market after payment is received"; EEA users
+      face MiCA restrictions on unauthorised stablecoins.
+    sources:
+      - src-binance-faq-eea-buy-spot-wallet
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/ccc6127a55a7441496fa1a4485a0099d
+  - id: ev-068
+    statement:
+      The FAQ on buying crypto with a card (updated 9 Dec 2025) states that Buy Crypto accepts Visa and Mastercard credit and debit cards, Apple Pay and Google
+      Pay in 50 currencies including EUR, that up to five cards can be linked, and that price and amount may be recalculated before confirmation.
+    sources:
+      - src-binance-faq-card-buy
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/8df758a570ba4d18941f38423f63aae5
+  - id: ev-069
+    statement:
+      The FAQ on the termination of Bifinity UAB (updated 16 Dec 2025) states that Bifinity UAB's terms ended on 31 Dec 2025, that EEA fiat funds are held
+      by Harmoniie SAS ("Ouitrust", authorised by the ACPR) for EUR and DKK and by UAB ZEN.COM (Bank of Lithuania) for PLN and other currencies, BPay Global B.S.C.
+      (c) outside the EEA, and that Binance.com services are provided through ADGM-licensed entities.
+    sources:
+      - src-binance-faq-bifinity
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/f02ca4ffb79248d4814369ec79693413
+  - id: ev-070
+    statement:
+      The Binance licence document (PDF linked from the licences page, read on 20 Oct 2026) lists licences and registrations under ADGM (three Nest entities),
+      Kazakhstan (AIFC), Bahrain, Dubai (VARA), Australia, India, Indonesia, Japan, New Zealand, Thailand, Mexico, El Salvador, Argentina, Brazil and South Africa;
+      it lists no licence or registration in any European jurisdiction.
+    sources:
+      - src-binance-licences-registrations-pdf
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/a60b6908e64f3e4fe3200a60726d56531384e55ab000939fe6be13d1e27f78f9.pdf
+  - id: ev-071
+    statement:
+      The licence document and the site footer read on 20 Oct 2026 state that Nest Exchange Limited is a Recognised Investment Exchange (derivatives) with
+      a stipulation to operate a multilateral trading facility for virtual assets and fiat-referenced tokens, Nest Clearing and Custody Limited a Recognised Clearing
+      House with a stipulation for custody, and Nest Trading Limited holds permissions including dealing as principal and agent, arranging custody and money services,
+      all by the FSRA of ADGM.
+    sources:
+      - src-binance-licences-registrations-pdf
+      - src-binance-fee-spot-trading
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/a60b6908e64f3e4fe3200a60726d56531384e55ab000939fe6be13d1e27f78f9.pdf
+  - id: ev-072
+    statement:
+      The FAQ "How to raise a complaint?" (published 10 Jul 2026) states acknowledgement within two business days, a final response aimed within 30 business
+      days and in all cases endeavoured within 60 business days, and escalation to the FSRA of ADGM after the internal process, which "does not act as a dispute adjudicator"
+      and only considers events on or after 5 Jan 2026, when Binance became FSRA-authorised; support is 24/7 in multiple languages.
+    sources:
+      - src-binance-faq-complaint
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/fcda7991306f4d5f91bb2a1709d26b4c
+  - id: ev-073
+    statement:
+      'Clause 36 of the Terms (21 Jul 2026): if a complaint is not resolved by customer support within 80 calendar days, the user must submit a Notice of Claim,
+      followed by 90 days of confidential negotiation, as a mandatory prerequisite to arbitration.'
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-074
+    statement:
+      'Clauses 37 to 39 of the Terms (21 Jul 2026): claims are resolved exclusively by binding individual ICC arbitration with three arbitrators, seat in the
+      ADGM, in English and confidential; the Terms are governed by ADGM law; users waive class or representative actions.'
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-075
+    statement:
+      Clause 25.1 of the Terms (21 Jul 2026) lets Binance terminate, suspend, hold or restrict accounts or services "with immediate effect and for any reason",
+      listing among others ineligibility, suspected unauthorised or unlawful use, creditworthiness concerns, pending KYC or enhanced due diligence, court or regulatory
+      direction, breach, chargebacks, identity issues, not trading responsibly and "any other valid reason"; notice is given "where appropriate".
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-076
+    statement:
+      Clause 25.2 of the Terms (21 Jul 2026) calls these examples non-exhaustive and allows decisions on confidential risk criteria that need not be disclosed;
+      Clause 25.4 allows holds on assets believed stolen until evidence acceptable to Binance is provided. The captured Terms state no notice period for termination
+      by Binance.
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-077
+    statement:
+      'Clause 24 of the Terms (21 Jul 2026): users may close an account at any time free of charge and must then withdraw all digital assets; after 90 days
+      without access Binance sends a dormancy notice and after 30 more days may convert assets, transfer them to a third party or affiliate, charge a monthly dormant
+      account fee or close the account, with notice of these actions.'
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-078
+    statement:
+      'Clauses 16.4 and 20 of the Terms (21 Jul 2026): Binance initiates an on-chain transfer on a withdrawal request, may refuse it where rules prevent it
+      and may suspend withdrawals to resolve platform incidents; for delisted assets only withdrawal remains and Binance may convert remaining holdings after a notified
+      period.'
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-079
+    statement:
+      Clause 19 of the Terms (21 Jul 2026) states that transaction and transfer limits apply per period, are "shown in your Binance Account", and may be changed
+      at Binance's discretion.
+    sources:
+      - src-binance-terms-of-use-adgm-2026-07-21
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/bf4879710c904b991848972ec4818ba2cf9e4ce314c09adae84fa2750d3477f7.pdf
+  - id: ev-080
+    statement:
+      The FAQ on wallet maintenance (published 27 Jun 2023) says deposits and withdrawals are suspended during maintenance for upgrades, hard forks, network
+      congestion or insufficient hot wallet balances; the FAQ on unsuccessful withdrawals (updated 13 Aug 2026) advises waiting 15 to 30 minutes when a network is busy.
+      Neither states a maximum processing time.
+    sources:
+      - src-binance-faq-wallet-maintenance
+      - src-binance-faq-unsuccessful-withdrawals
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/9d023829830a41a6b2782e69ef6fc053
+  - id: ev-081
+    statement:
+      'The FAQ "How to Verify My Binance Account? (EEA Countries)" (updated 12 Mar 2026) requires all new users to complete verification before deposits, trades
+      and withdrawals: country and document upload, liveness check, personal details, residential address and compliance questions; existing unverified users are restricted
+      to "Withdraw Only"; the verification level determines account limits.'
+    sources:
+      - src-binance-faq-eea-verification
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/5843ae03965047598db1023b3b1fce04
+  - id: ev-082
+    statement:
+      FAQs of 13 Mar and 20 Apr 2026 state that EEA users must re-verify under EU anti-money-laundering standards, including proof of address and an enhanced
+      due diligence questionnaire, or be restricted to "Withdrawal Only", and that proof of address is part of verification with a validity of 2 to 6 months depending
+      on the jurisdiction (6 months for countries not listed separately; Germany is not listed separately).
+    sources:
+      - src-binance-faq-eea-reverification
+      - src-binance-faq-proof-of-address
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/bad81fdd4e8f404e980e6eda04eb200d
+  - id: ev-083
+    statement:
+      The Privacy Notice (17 Jul 2026) states that Binance may process biometric data, for example comparing facial scan data from a selfie or video with the
+      ID photo, and retains anti-money-laundering data after account closure as long as the law requires and voice call recordings up to six years.
+    sources:
+      - src-binance-privacy-notice-2026-07-17
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/f639ba0aa4897d49508a8e72c0e31ab07fff7eccac06c33f689f80f3fa96d20a.pdf
+  - id: ev-084
+    statement:
+      The Privacy Notice (17 Jul 2026) states that Binance may share personal data with marketing partners for targeting, modelling, analytics, marketing and
+      advertising, partly via cookies, shares contact data with third parties for marketing only with explicit consent, and offers a right to object to direct marketing.
+    sources:
+      - src-binance-privacy-notice-2026-07-17
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/f639ba0aa4897d49508a8e72c0e31ab07fff7eccac06c33f689f80f3fa96d20a.pdf
+  - id: ev-085
+    statement:
+      The Privacy Notice (17 Jul 2026) allows transfers worldwide, including to affiliates in the ADGM, with Standard Contractual Clauses or other safeguards
+      where no adequacy decision applies; data of Mandarin or Chinese-speaking users may be accessed by customer support in China; EU users may complain to their national
+      data protection authority. No storage location is stated.
+    sources:
+      - src-binance-privacy-notice-2026-07-17
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/f639ba0aa4897d49508a8e72c0e31ab07fff7eccac06c33f689f80f3fa96d20a.pdf
+  - id: ev-086
+    statement:
+      The Privacy Notice (17 Jul 2026) states that under the US plea agreements (United States v. Binance Holdings Limited, W.D. Wash., and FinCEN 2023-04)
+      Binance may share account information and transaction details with the US Monitors, who act as independent controllers.
+    sources:
+      - src-binance-privacy-notice-2026-07-17
+    retrieved_on: '2026-10-20'
+    url: https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/f639ba0aa4897d49508a8e72c0e31ab07fff7eccac06c33f689f80f3fa96d20a.pdf
+  - id: ev-087
+    statement:
+      The FAQ on user privacy (published 8 Dec 2025) states that from 5 Jan 2026 Nest Services Limited, Nest Clearing and Custody Limited and Nest Trading
+      Limited are data controllers for users served globally except where local entities are required, and describes the ADGM data protection regime as aligned with
+      standards such as the GDPR (Binance statement).
+    sources:
+      - src-binance-faq-privacy-adgm
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/ae444cb2c5054b3287c1149a390eeec2
+  - id: ev-088
+    statement:
+      'U.S. Department of Justice press release 23-1323 (21 Nov 2023, read on 20 Oct 2026): Binance Holdings Limited pleaded guilty to Bank Secrecy Act violations,
+      failure to register as a money transmitting business and IEEPA sanctions violations, agreed to forfeit USD 2,510,650,588 and pay a criminal fine of USD 1,805,475,575
+      (total USD 4,316,126,163) and to retain an independent compliance monitor for three years; Changpeng Zhao pleaded guilty to failing to maintain an effective AML
+      program and resigned as CEO.'
+    sources:
+      - src-doj-binance-plea-2023-11-21
+    retrieved_on: '2026-10-20'
+    url: https://www.justice.gov/archives/opa/pr/binance-and-ceo-plead-guilty-federal-charges-4b-resolution
+  - id: ev-089
+    statement:
+      According to the same DOJ release, Binance admitted that it required KYC from all users only from August 2021 while letting unverified users trade until
+      May 2022, never filed a suspicious activity report with FinCEN, and caused over USD 898 million in trades between U.S. users and users in Iran between January
+      2018 and May 2022; DOJ credited about USD 1.8 billion toward the CFTC, FinCEN and OFAC resolutions.
+    sources:
+      - src-doj-binance-plea-2023-11-21
+    retrieved_on: '2026-10-20'
+    url: https://www.justice.gov/archives/opa/pr/binance-and-ceo-plead-guilty-federal-charges-4b-resolution
+  - id: ev-090
+    statement:
+      The binance.com notice "Special Notice About Binance Markets Limited" (published 1 Jul 2021, read on 20 Oct 2026), issued at the FCA's request, states
+      that Binance Markets Limited is not permitted to undertake regulated activities in the UK and that no other entity related to Binance.com holds UK authorisation,
+      registration or licence.
+    sources:
+      - src-binance-faq-bml-notice
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/e328a8a1ed5a401298262738d6f49edf
+  - id: ev-091
+    statement:
+      The Binance Live Chat Policy (updated 4 Sep 2025) describes live chat with customer service agents and a suspension mechanism under which users who abuse
+      agents can only chat with the CS bot for a period set by Binance, with an appeal form.
+    sources:
+      - src-binance-faq-live-chat
+    retrieved_on: '2026-10-20'
+    url: https://www.binance.com/en/support/faq/detail/fe4f305d237344d68c2c8565e483635d
+  - id: ev-092
+    statement:
+      The DNB site search for "Binance" (read 20 Oct 2026; 3 pages and 19 documents found) shows the DNB news item of 18 Aug 2021 "DNB warns against Binance",
+      whose excerpt states that Binance was providing crypto services in the Netherlands without the required registration with DNB and was therefore not complying
+      with the Wwft (Dutch AML/CTF Act).
+    sources:
+      - src-dnb-search-results-binance
+    retrieved_on: '2026-10-20'
+    url: https://www.dnb.nl/en/search-results/?s=Binance&p=1&l=10
+  - id: ev-093
+    statement:
+      The same DNB search results show a DNB page of 20 Oct 2025 on supervision of crypto service providers whose excerpt states "In 2022 we imposed a fine
+      on Binance", and a DNB news item of 12 Jun 2025 whose excerpt states that Binance chose to exit the Dutch market when confronted with its non-compliance with
+      AML rules. The underlying pages, including the fine amount, were not opened; the results are search excerpts.
+    sources:
+      - src-dnb-search-results-binance
+    retrieved_on: '2026-10-20'
+    url: https://www.dnb.nl/en/search-results/?s=Binance&p=1&l=10
+  - id: ev-depth-2026-10-21
+    statement:
+      "WhatTheChain order-book measurement (route 1), 3 public snapshots on 2 days (2026-10-19T1200Z to 2026-10-21T0800Z), pair BTC/EUR: a market buy of EUR
+      10,000 equivalent had median slippage 1.55 bp against the venue's own mid; median half-spread 0.001 bp; median depth within +-1 % of mid EUR 986,601. Non-EUR
+      quotes converted per snapshot from the Kraken BTC/EUR and BTC/USD mids (USDT treated as USD) or BtcTurk BTC/TRY. The measurement week of 42 snapshots is still
+      running."
+    sources:
+      - src-wtc-test-order-book-depth-binance-2026-10-19
+    retrieved_on: '2026-10-21'
+    url: https://github.com/ccxt/ccxt
+  - id: ev-094
+    statement:
+      The FAQ "How to Deposit EUR to Binance via SEPA Bank Transfer?" (published 19 Nov 2020, updated 10 Jul 2026; read 21 Oct 2026 by web fetch) states that
+      the amount credited to the Spot account is the amount selected "minus the transaction fees applied", that "The fee charged depends on the method you choose",
+      gives the example "we will charge you a 1 EUR fee, and the final amount to be credited in your account shall be 99 EUR" for a EUR 100 SEPA Instant deposit, and
+      notes that deposit fees are subject to promotions. It says nothing about a trading fee on a later purchase with the EUR balance.
+    sources:
+      - src-binance-faq-deposit-eur-sepa
+    retrieved_on: '2026-10-21'
+    url: https://www.binance.com/en/support/faq/how-to-deposit-eur-via-sepa-bank-transfer-e117b4c063534e5f93b735b980575000
+  - id: ev-138
+    statement:
+      'Public JSON that the Binance crypto deposit/withdrawal fee page loads (bapi/capital/v1/public/capital/getNetworkCoinAll,
+      read 5 Nov 2026 from an EEA connection, 991 coins): withdrawals enabled on at least one network for BTC (Bitcoin 0.00002
+      BTC; SegWit and Lightning disabled), ETH (Ethereum 0.00015 ETH, also BSC, Arbitrum, Base), USDT, BNB (BSC), XRP, USDC,
+      SOL, TRX, ZEC, DOGE, LINK, USDE (Ethereum), and for ADA, NEAR and XLM only via BSC (native networks disabled); withdrawals
+      disabled for HYPE, XMR, USDS and BCH; RAIN not listed.'
+    sources:
+      - src-binance-fee-crypto-deposit-withdrawal
+    retrieved_on: '2026-11-05'
+    url: https://www.binance.com/en/fee/cryptoFee
+  - id: ev-139
+    statement:
+      'Binance Proof of Reserves page (read in a browser on 5 Nov 2026): "Audit Time 04/11/26 00:00:00 UTC | BTC Block
+      Height 974457", zk-SNARKs, "Merkle Root Hash: In Progress"; ratios BTC 100.03 % (net account balances 685,523.923, on-chain
+      685,732.066 incl. third-party custody 8,324.172), ETH 100.02 %, USDT 101.55 %, BNB 101.49 %, SOL 100.13 %, USDC 103.12
+      %, XRP 102.13 %, USD1 100.96 % (page 1 of 6). "View Report" and "Download All Address" are buttons (file downloads, not
+      opened); no auditor or attestor is named. Updates ev-050 (snapshot of 1 Oct 2026).'
+    sources:
+      - src-binance-proof-of-reserves
+    retrieved_on: '2026-11-05'
+    url: https://www.binance.com/en/proof-of-reserves
+  - id: ev-140
+    statement:
+      'Binance "Maintenance Updates" announcements (page 1 of 62, read in a browser on 5 Nov 2026): scheduled items
+      only, e.g. "Wallet Maintenance for Ethereum Network (ETH) - 2026-10-28" and stock-trading upgrades of 3, 10 and 31 Oct
+      2026; no outage or incident post on that page.'
+    sources:
+      - src-binance-announcements-maintenance
+    retrieved_on: '2026-11-05'
+    url: https://www.binance.com/en/support/announcement/list/157
+  - id: ev-141
+    statement:
+      The Block (12 Oct 2025) reports that Binance paid about USD 283 million in two batches to futures, margin and
+      loan users with USDe, BNSOL or WBETH collateral affected between 21:36 and 22:16 UTC on 10 Oct 2025, when these assets
+      traded below their pegs on Binance (USDe below USD 0.66), and to users with verified losses from internal transfers or
+      Earn redemptions; Binance stated further cases were under review.
+    sources:
+      - src-theblock-binance-compensation-2025-10-12
+    retrieved_on: '2026-11-05'
+    url: https://www.theblock.co/post/374295/binance-pays-283-million-in-compensation-following-fridays-depegs-covering-user-losses
+  - id: ev-142
+    statement:
+      'FSRA Public Register (read in a browser on 5 Nov 2026): Nest Clearing and Custody Limited (previous name Binance
+      (AD) Limited, trading name Binance), status Active, Recognition Order 0070 of 8 Dec 2025, Recognised Clearing House for
+      options, futures, virtual assets, spot commodities, fiat-referenced tokens and securities; private company limited; registered
+      address Office Suite 4606, Addax Tower, Al Reem Island, Abu Dhabi.'
+    sources:
+      - src-adgm-fsra-register-nccl
+    retrieved_on: '2026-11-05'
+    url: https://www.adgm.com/public-registers/fsra/firms/recognized-bodies/nest-clearing-and-custody-limited
+  - id: ev-143
+    statement:
+      'FSRA Public Register, Recognised Bodies list (read in a browser on 5 Nov 2026): Nest Exchange Limited, Recognition
+      Order 0072, status Active, Office Suite 4606, Addax Tower, Al Reem Island (detail page not opened: link did not navigate).'
+    sources:
+      - src-adgm-fsra-register-recognised-bodies
+    retrieved_on: '2026-11-05'
+    url: https://www.adgm.com/public-registers/fsra/firms?firmtype=recognised-bodies
+  - id: ev-144
+    statement:
+      'FSRA Public Register (read in a browser on 5 Nov 2026): Nest Trading Limited, FSP 260000 of 5 Jan 2026, Financial
+      Firm, ADGM private company limited by shares, status Active, Tamouh Tower, Reem Island; regulated activities from 5 Jan
+      2026: arranging deals in investments, dealing as agent, dealing as principal (not matched), managing assets, providing
+      money services, arranging custody.'
+    sources:
+      - src-adgm-fsra-register-nest-trading
+    retrieved_on: '2026-11-05'
+    url: https://www.adgm.com/public-registers/fsra/firms/financial-firms/nest-trading-limited-260000
+  - id: ev-145
+    statement:
+      'IOSCO I-SCAN keyword search "Binance" (read in a browser on 5 Nov 2026), 20 results. Entries naming binance.com
+      or Binance itself: Monetary Authority of Singapore (www.binance.com, 30 Mar 2026), Chile CMF (binance.com/es, 10 Jun 2025),
+      CONSOB ("Binance Group", 11 Aug 2021), MFSA (warning regarding Binance and other unlicensed VFA providers, 20 Jul 2021),
+      CVM ("BINANCE FUTURES", 20 Jul 2020). The others name clone or unrelated domains (e.g. binancege.cc, binancefxtrading.com,
+      binancecenterai.com, "Binance Zone (no relation to ... Binance Holdings Ltd.)").'
+    sources:
+      - src-iosco-iscan
+    retrieved_on: '2026-11-05'
+    url: https://www.iosco.org/i-scan/?Keywords=Binance
+  - id: ev-146
+    statement:
+      'DefiLlama hacks API (read 5 Nov 2026) lists "Binance CEX" on 29 Oct 2026, USD 6,360,000,000, classification
+      "Frontend & Infrastructure", technique "Key Leaked via Infrastructure", chains Ethereum, Bitcoin, TRON, Avalanche, Optimism,
+      Arbitrum, Base; description: unauthorized withdrawals via operational infrastructure, a possibly compromised DevOps engineer''s
+      laptop giving access to a service container, about USD 3 bn later frozen, Binance "committed to covering all losses using
+      its SAFU fund and company reserves". Updates ev-018/ev-019 (no 2026 entry on 19 Oct).'
+    sources:
+      - src-defillama-hacks-api
+    retrieved_on: '2026-11-05'
+    url: https://api.llama.fi/hacks
+  - id: ev-147
+    statement:
+      "BleepingComputer (30 Oct 2026): about USD 6.36 bn left Binance wallets on 29 Oct 2026, mostly within about 20
+      minutes from 20:05 UTC (TRM Labs), across ten blockchains; Binance attributes it to a compromised DevOps engineer's laptop
+      and access to a service container, found no leaked wallet private key, suspended deposits and withdrawals, and said it
+      will cover all losses from SAFU and company funds; about USD 2.7 bn frozen by issuers and the Arbitrum Security Council;
+      TRM and Chainalysis attribute it to TraderTraitor (DPRK)."
+    sources:
+      - src-bleepingcomputer-binance-devops-laptop-2026-10-30
+    retrieved_on: '2026-11-05'
+    url: https://www.bleepingcomputer.com/news/security/binance-links-63-billion-crypto-theft-to-compromised-devops-laptop/
+  - id: ev-148
+    statement:
+      'TechCrunch (1 Nov 2026): Binance began a phased resumption of withdrawals on 1 Nov 2026 by network and asset
+      (its status page showed BTC withdrawals partially suspended that morning); Binance said it had covered 95 % of the stolen
+      assets and "These losses will not be passed on to users"; net outflow USD 3.6 bn between 06:00 and 15:30 UTC.'
+    sources:
+      - src-techcrunch-binance-resumes-withdrawals-2026-11-01
+    retrieved_on: '2026-11-05'
+    url: https://techcrunch.com/2026/11/01/binance-resumes-withdrawals-following-6-3-billion-breach/
+  - id: ev-149
+    statement:
+      'Binance''s own X article "Security Incident | Recovery Update #7: 98% of Stolen Assets Covered; New & Expanded
+      PoR Snapshot" (dated 2026-11-04, read in a browser on 5 Nov 2026) states that Binance will cover the cost of the funds
+      stolen in the recent security incident, not its users, that it has set aside more than 100 % of the funds needed from
+      its own resources, that it has replenished approximately 98 % of the impacted amount and continues to buy the remaining
+      token assets through market and OTC channels (the remaining 2 % expected to be slower), that a new PoR snapshot was
+      taken at 2026-11-04 00:00 UTC covering 44 tokens with the zero-knowledge proof expected in about 50 to 60 hours, and
+      that withdrawals reopen in phases. No completed credit to affected users is stated; replenishment is reported as incomplete.'
+    sources:
+      - src-x-binance-recovery-update-7-2026-11-04
+    retrieved_on: '2026-11-05'
+    url: https://x.com/binance/status/2118001921252347938
+  - id: ev-150
+    statement:
+      'Decrypt (May 2019): on 7 May 2019 attackers withdrew 7,000 BTC (about USD 40 m) from Binance hot wallets in a single transaction
+      after obtaining API keys and 2FA codes by phishing and malware; cold storage was not touched; deposits and withdrawals were halted
+      for about a week while trading continued; Binance said the SAFU fund would cover the stolen bitcoin and user wallets were not directly
+      affected.'
+    sources:
+      - src-decrypt-binance-hack-2019-05-08
+    retrieved_on: '2026-11-09'
+    url: https://decrypt.co/6930/binance-hack-security-breach
+  - id: ev-151
+    statement:
+      'CNBC (18 Jul 2022): De Nederlandsche Bank fined Binance EUR 3.3 million (about USD 3.4 million) for offering crypto services
+      in the Netherlands without the required DNB registration from 21 May 2020 until at least 1 Dec 2021.'
+    sources:
+      - src-cnbc-binance-dnb-fine-2022-07-18
+    retrieved_on: '2026-11-09'
+    url: https://www.cnbc.com/2022/07/18/crypto-exchange-binance-fined-by-dutch-central-bank.html

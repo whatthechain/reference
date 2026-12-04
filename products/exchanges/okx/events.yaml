@@ -1,0 +1,121 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/okx
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-11-09'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-11-09'
+events:
+  - id: evt-2020-theft
+    kind: theft
+    start: '2020-08-18'
+    amount: 5600000
+    currency: USD
+    amount_usd: 5600000
+    amount_basis: tracker
+    compensation: unknown
+    subject: platform
+    summary: Ethereum Classic 51 % attack let attackers double-spend ETC deposits against OKEx (net about USD 5.6 m per DefiLlama).
+    evidence:
+      - ev-044
+      - ev-062
+  - id: evt-2020-suspension
+    kind: suspension
+    start: '2020-10-16'
+    end: '2020-11-26'
+    subject: platform
+    summary:
+      Crypto withdrawals suspended platform-wide because a private-key holder (the founder) was in Chinese police custody;
+      reopening announced for 26 Nov 2020 (expected date per the report).
+    evidence:
+      - ev-063
+  - id: evt-2023-theft
+    kind: theft
+    start: '2023-12-12'
+    amount: 2700000
+    currency: USD
+    amount_usd: 2700000
+    amount_basis: tracker
+    compensation: unknown
+    subject: protocol
+    summary:
+      The OKX DEX proxy admin key leaked; the attacker upgraded the contract and took about USD 2.7 m from wallets with
+      standing approvals (a DEX product, not exchange custody).
+    evidence:
+      - ev-044
+      - ev-062
+  - id: evt-2024-data
+    kind: data
+    start: '2024-06'
+    subject: users
+    summary:
+      Personal information of very few users released to a requester using forged judicial documents (OKX post-mortem
+      on X).
+    evidence:
+      - ev-055
+  - id: evt-2024-theft
+    kind: theft
+    start: '2024-06-09'
+    compensation: full
+    subject: users
+    summary:
+      A hacker used forged judicial documents to obtain personal data of very few users; at least two accounts were drained
+      through new API keys after fake SMS notices; OKX denied a verification flaw and said it would bear the losses.
+    evidence:
+      - ev-055
+      - ev-056
+  - id: evt-2024-theft-2
+    kind: theft
+    start: '2024-06-20'
+    amount: 14000
+    currency: USD
+    amount_usd: 14000
+    amount_basis: tracker
+    compensation: unknown
+    subject: protocol
+    summary:
+      Access-control flaw in the NFT aggregator's withdrawal and transfer functions exploited; about USD 14,000 of user
+      funds stolen.
+    evidence:
+      - ev-044
+  - id: evt-2025-enforcement
+    kind: enforcement
+    start: '2025-02-24'
+    amount: 84457629
+    currency: USD
+    amount_basis: court
+    action: guilty-plea
+    authority:
+      name: US Department of Justice
+      country: US
+    subject: platform
+    summary:
+      Guilty plea to one felony count (unlicensed money transmitting business); judgment of 3 Mar 2025 with a fine of
+      USD 84,457,629 plus forfeiture in instalments (USD 84 m, USD 179 m and a remainder); amount field is the fine only.
+    evidence:
+      - ev-053
+  - id: evt-2025-enforcement-2
+    kind: enforcement
+    start: '2025-04-03'
+    amount: 1100000
+    currency: EUR
+    amount_basis: press
+    action: fine
+    authority:
+      name: FIAU
+      country: MT
+    subject: group
+    summary: FIAU penalty of EUR 1.1 m for serious and systematic AML failures found in a 2023 compliance review.
+    evidence:
+      - ev-064

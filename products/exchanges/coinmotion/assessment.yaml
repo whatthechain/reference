@@ -1,0 +1,453 @@
+product_id: exchanges/coinmotion
+method_version: 1.5.0
+rated_for: FI
+criteria:
+  security:
+    score: 26
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-023
+      - ev-025
+      - ev-027
+      - ev-028
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-049
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 0
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          Coinmotion holds standard assets itself in customer-only wallets separate from its own, outside its bankruptcy
+          estate, with no encumbrance without consent, and is a MiCA CASP authorised for custody in FI.
+        not_higher: The 95-98 % cold target is not confirmed by an outside source.
+        evidence:
+          - ev-008
+          - ev-009
+          - ev-010
+          - ev-001
+      proof-of-reserves:
+        reason:
+          No proof of reserves, attestation or address list after a recorded search of coinmotion.com, the help centre
+          and DefiLlama.
+        evidence:
+          - ev-049
+      incidents:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, incidents): customers of the Tesseract interest service offered
+          in the Coinmotion app lost assets to borrower defaults in 2022 (37-60 months ago), and the June 2026 recovery was
+          not full (ev-048): a loss in a product the platform offered to its customers counts, and customers were not made
+          whole. No theft or data incident of Coinmotion itself was found in the dated searches.'
+        evidence:
+          - ev-045
+          - ev-046
+          - ev-047
+          - ev-048
+          - ev-049
+      protection-mechanisms:
+        reason:
+          Authenticator 2FA is optional and transfers are confirmed by e-mail, SMS or 2FA as the customer chooses; the
+          24-hour hold follows a new IP address, not new addresses, and there is no allowlist.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-025
+          - ev-023
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 35
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-015
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-026
+      - ev-029
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Only 7 of the 20 assets can be sent on-chain (BTC, ETH, XRP, USDC, LINK, ADA, XLM); Bitpanda-held Expansion
+          assets cannot leave - fewer than 10.
+        evidence:
+          - ev-023
+          - ev-021
+          - ev-011
+      limits:
+        reason: Daily crypto transfer maxima are published (10 BTC, about EUR 696,000) but no fiat withdrawal limit.
+        evidence:
+          - ev-022
+          - ev-029
+      waiting-times:
+        reason:
+          Reviews are 'typically within a few hours and at most one day' per the help centre, but 'one to two days'
+          per the transfer notification; with conflicting maxima I take only a typical time as stated.
+        evidence:
+          - ev-025
+          - ev-026
+      freeze-policy:
+        reason:
+          Coinmotion may suspend 'with immediate effect' within the limits of law without listed reasons, though ordinary
+          termination needs 60 days and crypto can be withdrawn by a deadline; a 9.90 % p.a. custody fee applies to frozen
+          assets and no ombudsman is named.
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-015
+          - ev-040
+          - ev-041
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: 36
+    confidence: medium
+    evidence:
+      - ev-013
+      - ev-014
+      - ev-016
+      - ev-017
+      - ev-020
+      - ev-024
+      - ev-029
+      - ev-052
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: null
+      spread: 50
+    reasons:
+      trading-fees:
+        reason: A new customer pays 2.00 % (EUR 20 on EUR 1,000) on the app Buy, in the >1.00-2.00 % band.
+        evidence:
+          - ev-013
+          - ev-016
+          - ev-017
+      deposit-withdrawal-fees:
+        reason:
+          'SEPA deposit free and withdrawal EUR 0.90, but the BTC withdrawal fee is set by Coinmotion automatically,
+          shown before confirmation and not published as an amount (ev-052, ev-014): the round trip cannot be costed, not
+          rated.'
+        evidence:
+          - ev-014
+          - ev-024
+          - ev-029
+          - ev-052
+      spread:
+        reason:
+          'Pre-login rates JSON: BTC/EUR buy 69,584.29 vs sell 68,999.47, about 0.42 % above the midpoint before the
+          2 % fee, in the >0.30-1.00 % band; one sample against the own mid only.'
+        evidence:
+          - ev-020
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-040
+      - ev-041
+      - ev-044
+      - ev-050
+      - ev-051
+    sub_scores:
+      licence: 75
+      warnings: 75
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Coinmotion Oy, the contracting entity, is a MiCA CASP (FIN-FSA) for custody, exchange for funds, execution
+          and transfer, and a payment institution.
+        not_higher: Not a bank, investment firm or EMI and no trading-platform authorisation.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-044
+      warnings:
+        reason:
+          Dated searches of the FIN-FSA website on 5 Nov 2026, the contracting entity's own supervisor, for "Coinmotion"
+          and "Coinmotion Oy" in English and Finnish returned no result, while the same search finds the LocalBitcoins penalty
+          release of 3 Jun 2025, so it covers sanction releases (ev-051). The census warning lists of 19 Oct 2026 and the
+          live ESMA non-compliant file hold no entry; the Bitcoin Motion entries are an unrelated name (ev-050). No warning,
+          sanction or enforcement action against Coinmotion Oy within 60 months. Whether the search reaches the supervisor's
+          records at any time and covers a parent company is not established, so 100 is not met (floor 75).
+        evidence:
+          - ev-050
+          - ev-001
+          - ev-051
+      jurisdiction:
+        reason:
+          Coinmotion Oy is in FI with Finnish law and courts for Finnish residents, but no ombudsman or out-of-court
+          complaint route is named.
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-002
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  privacy:
+    score: 38
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+    sub_scores:
+      kyc-scope: 25
+      data-use: null
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Every customer fills a KYC form at onboarding and yearly covering origin of funds, reasons for use and crypto
+          knowledge.
+        evidence:
+          - ev-033
+          - ev-034
+          - ev-005
+      data-use:
+        reason:
+          The App Store label declares usage data used to track, while the policy names no advertising use; neither
+          consent nor a refusal option is recorded (null under the ruling).
+        evidence:
+          - ev-036
+          - ev-034
+          - ev-037
+      data-jurisdiction:
+        reason: Controller Coinmotion Oy (FI), transfers under SCCs, but no storage location stated.
+        evidence:
+          - ev-034
+          - ev-035
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-002
+      - ev-005
+      - ev-013
+      - ev-016
+      - ev-023
+      - ev-032
+      - ev-042
+      - ev-047
+      - ev-053
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-032
+          - ev-005
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-016
+          - ev-023
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-042
+      transparency:
+        reason:
+          Price list, Terms valid from 19 Nov 2025 and a public status page with history back to 2021. Coinmotion's
+          filed financial statements exist (a third-party summary gives 2025 revenue of EUR 8.49 m, ev-053), but no publication
+          by Coinmotion was found and the statements themselves, including whether they are audited, were not read, so 100
+          cannot be checked (floor, low confidence).
+        evidence:
+          - ev-013
+          - ev-002
+          - ev-047
+          - ev-053
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-013
+      - ev-018
+      - ev-020
+      - ev-043
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          The 2 % fee is flat at both sizes, but the spread is not a stated figure, so the all-in cost at EUR 100 and
+          EUR 10,000 is not fixed.
+        evidence:
+          - ev-013
+          - ev-020
+      execution-model:
+        reason:
+          Retail orders fill at Coinmotion's own price (counterparty, disclosed); the published execution policy covers
+          only the OTC service, not app trades.
+        evidence:
+          - ev-018
+          - ev-043
+          - ev-001
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  fiat-access:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-014
+      - ev-029
+      - ev-030
+      - ev-031
+    sub_scores:
+      sepa: 50
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          Free SEPA deposits (plus instant Paytrail online banking) and SEPA withdrawals at EUR 0.90 (0-2 days); SEPA
+          Instant is not stated.
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-014
+      cards:
+        reason: Card deposits and card-paid purchases carry no separate card fee, with published limits (EUR 5,000/day, 25,000/month).
+        not_higher: No card payouts.
+        evidence:
+          - ev-029
+          - ev-014
+          - ev-031
+      local-rails:
+        reason: FI uses EUR; SEPA carries fiat access.
+        evidence:
+          - ev-029
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-30'

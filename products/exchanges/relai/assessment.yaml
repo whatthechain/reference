@@ -1,0 +1,477 @@
+product_id: exchanges/relai
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 67
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-004
+      - ev-005
+      - ev-021
+      - ev-023
+      - ev-032
+      - ev-033
+      - ev-037
+      - ev-048
+    sub_scores:
+      custody-model: na
+      proof-of-reserves: na
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, non-custodial): the platform holds no customer crypto-assets
+          (keys on the customer's device), so this sub-criterion is not applicable; the key handling belongs to the mobile-wallet
+          programme."
+        evidence:
+          - ev-002
+          - ev-021
+          - ev-033
+      proof-of-reserves:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, non-custodial): the platform holds no customer crypto-assets
+          (keys on the customer's device), so this sub-criterion is not applicable; the key handling belongs to the mobile-wallet
+          programme."
+        evidence:
+          - ev-002
+          - ev-004
+      incidents:
+        reason:
+          Dated searches of DefiLlama, rekt.news (via web search) and the web for hacks, data breaches and outages (2026-10-29)
+          found nothing within 36 months.
+        not_higher: The status page is inactive.
+        evidence:
+          - ev-048
+          - ev-023
+      protection-mechanisms:
+        reason:
+          Sending bitcoin requires the app on the bound device with PIN or face scan with liveness (device-bound confirmation
+          required by default, 50).
+        not_higher: No allowlist or delay exists (searched).
+        evidence:
+          - ev-005
+          - ev-037
+          - ev-032
+    basis:
+      custody-model:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 35
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-004
+      - ev-007
+      - ev-008
+      - ev-010
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-032
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Only bitcoin (1 of the 20-asset list) is offered and delivered on-chain to the client's wallet, fewer than
+          10 assets.
+        evidence:
+          - ev-029
+          - ev-002
+          - ev-032
+      limits:
+        reason:
+          "Bitcoin leaves the self-custodial wallet without limit, but the only bitcoin a customer can receive is what
+          he buys, and the first verified level allows EUR 10,000 of buys and sales lifetime (EUR 50,000 per 30 days after
+          proof of address): less than the equivalent of EUR 10,000 a day reaching the customer, so the 50 condition holds;
+          limits and the way to raise them are published. Committee ruling of 2026-11-03: Relai delivers each purchase to
+          the customer's wallet itself, a platform step, so this sub-criterion stays rated."
+        evidence:
+          - ev-027
+          - ev-026
+          - ev-002
+          - ev-029
+      waiting-times:
+        reason:
+          "Payouts go out in hourly batches, 'usually within the next hour' (typical time), while the terms say batches
+          may take several hours without a stated maximum. Committee ruling of 2026-11-03: Relai delivers each purchase to
+          the customer's wallet itself, a platform step, so this sub-criterion stays rated."
+        evidence:
+          - ev-029
+          - ev-004
+      freeze-policy:
+        reason:
+          Relai may suspend or terminate the account and cease the service 'at its sole discretion' without prior notice,
+          although client bitcoin in the self-custodial wallet cannot be frozen and the AMF Ombudsman is named.
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-010
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 65
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-016
+      - ev-025
+      - ev-028
+      - ev-030
+      - ev-039
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 100
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          Default (+) Buy flow paid by instant SEPA carries the 1.00 % service fee (EUR 10 on EUR 1,000), within more
+          than 0.25 % and at most 1.00 %; card adds 3.0 %.
+        evidence:
+          - ev-030
+          - ev-013
+          - ev-025
+      deposit-withdrawal-fees:
+        reason:
+          'Instant SEPA payment and payout of sale proceeds carry no Relai fee (help article: no fee for bank transfers),
+          Relai pays the network fee on purchase payouts and charges nothing for sending; round trip about EUR 0.'
+        evidence:
+          - ev-025
+          - ev-028
+          - ev-015
+          - ev-039
+      spread:
+        reason:
+          The Pricing Policy adds a margin to a five-venue reference without a figure; 'up to 1 %' applies to sale prices
+          only; no quote measurement or test purchase on file.
+        evidence:
+          - ev-012
+          - ev-016
+          - ev-025
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-010
+      - ev-011
+      - ev-041
+      - ev-042
+      - ev-049
+      - ev-050
+      - ev-052
+      - ev-053
+      - ev-054
+    sub_scores:
+      licence: 75
+      warnings: 75
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Relai EU SASU holds a MiCA authorisation (AMF, service c) passported to DE, covering the only service it provides
+          (exchange for funds; no custody).
+        not_higher: It is not a bank, investment firm or EMI and holds no trading-platform authorisation.
+        evidence:
+          - ev-041
+          - ev-042
+          - ev-001
+          - ev-002
+      warnings:
+        reason:
+          'Census warning lists (incl. AMF black lists), the ESMA non-compliant file and a web search found no action
+          against Relai EU SASU, Relai AG or Relai Holding AG (ev-049, ev-050). The AMF Enforcement Committee decisions and
+          the AMF approved settlements, read in full on 6 Nov 2026 (ev-052, ev-053), and the ACPR sanctions list (ev-054)
+          name no action against Relai EU SASU, Relai AG or Relai Holding AG within 60 months; 100 is not shown: the AMF lists
+          reach back to 2004 and the ACPR list to 2011, but the other legs (census warning lists, ESMA file, I-SCAN) show
+          only current entries.'
+        evidence:
+          - ev-049
+          - ev-041
+          - ev-050
+          - ev-052
+          - ev-053
+          - ev-054
+      jurisdiction:
+        reason:
+          Relai EU SASU is established in FR, consumers can sue at their place of residence and the AMF Ombudsman is
+          named.
+        not_higher:
+          Preservation of mandatory home law and a binding out-of-court decision are not stated (the AMF mediator's
+          opinions are not binding).
+        evidence:
+          - ev-001
+          - ev-011
+          - ev-010
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-035
+      - ev-046
+      - ev-047
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          Store declarations state collection of precise location (App Store linked to user, Play for fraud prevention)
+          and every client answers origin-of-funds questions at sign-up, both 25 faults.
+        evidence:
+          - ev-035
+          - ev-046
+          - ev-047
+      data-use:
+        reason:
+          Store labels declare location used for tracking and device IDs shared for advertising (more data-using than
+          the policy, which decides); the policy runs Google and OpenAI advertising tags with cookie consent; per lead ruling,
+          advertising tracking in an EEA jurisdiction with consent gives 25.
+        evidence:
+          - ev-018
+          - ev-046
+          - ev-047
+      data-jurisdiction:
+        reason:
+          Controller Relai EU SASU in FR, storage mainly on EU/EEA servers, transfers to CH (adequacy) and the US under
+          the DPF or SCCs; SCC-based transfers prevent 100.
+        evidence:
+          - ev-017
+          - ev-019
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-012
+      - ev-017
+      - ev-023
+      - ev-027
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-035
+      - ev-036
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          Estimate from documented steps (e-mail, MFA, NFC ID, selfie, tax country, funds questions, address, phone)
+          and a stated manual review of up to 24 hours, with the first purchase payable by instant SEPA.
+        not_higher: The stated time exceeds 1 hour.
+        evidence:
+          - ev-035
+          - ev-027
+          - ev-003
+      interface:
+        reason: No test result on file.
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-032
+      support-quality:
+        reason: No test result on file.
+        evidence:
+          - ev-034
+          - ev-036
+      transparency:
+        reason:
+          Dated pricing policy and terms (11 Jun 2026) are published; the status page is inactive and no incident reports
+          exist, so 75 is not met.
+        evidence:
+          - ev-012
+          - ev-001
+          - ev-017
+          - ev-023
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-012
+      - ev-013
+      - ev-016
+      - ev-041
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          No public book or pre-login quotes; the service fee is 1.00 % at both EUR 100 and EUR 10,000 but the margin
+          is not a stated figure, so the all-in cost is not fixed.
+        evidence:
+          - ev-013
+          - ev-016
+          - ev-012
+      execution-model:
+        reason:
+          Relai acts as principal against its own inventory with a published Pricing Policy describing the firm-price
+          execution (counterparty model with a published policy).
+        not_higher: No agency or own CLOB.
+        evidence:
+          - ev-006
+          - ev-012
+          - ev-041
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 67
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-013
+      - ev-014
+      - ev-025
+      - ev-028
+      - ev-039
+    sub_scores:
+      sepa: 75
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          Purchases are paid by SEPA Instant without Relai fee and sale proceeds go to the client IBAN without Relai
+          fee, but payouts are standard transfers (up to 3 business days), so not instant both ways.
+        evidence:
+          - ev-003
+          - ev-028
+          - ev-014
+          - ev-039
+          - ev-025
+      cards:
+        reason: Card, Apple Pay and Google Pay purchases cost a published 3.0 %, at most 3.00 %.
+        not_higher: No card payouts and no EU card limits published.
+        evidence:
+          - ev-013
+          - ev-028
+      local-rails:
+        reason: Rated jurisdiction DE uses EUR; SEPA carries fiat access.
+        evidence:
+          - ev-003
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,600 @@
+product_id: exchanges/revolut-x
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 25
+    confidence: low
+    evidence:
+      - ev-003
+      - ev-005
+      - ev-009
+      - ev-010
+      - ev-017
+      - ev-026
+      - ev-036
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-047
+      - ev-048
+      - ev-053
+      - ev-062
+      - ev-063
+      - ev-064
+      - ev-065
+      - ev-067
+      - ev-068
+      - ev-071
+      - ev-072
+      - ev-073
+      - ev-074
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 25
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          'Holdings on Revolut X sit in the one Cryptoassets Account with RDAEL and are held under the Cryptocurrency
+          Terms (ev-003, ev-005, ev-026): RDAEL as nominee on trust with the customer as beneficial owner, omnibus accounts
+          (ev-040), entity-level segregation from RDAEL''s own assets (ev-041), no pledging or own-account use (ev-043), and
+          RDAEL is a MiCA CASP authorised for custody (ev-036). That would meet 75; 100 is not met because cold storage is
+          stated as a "majority" without a number (ev-042). Staking within the interface follows the Cryptocurrency Terms
+          (ev-005), which opt some tokens into staking automatically once a minimum balance is held, with an opt-out toggle
+          (ev-072, ev-073, re-read 7 Nov 2026): staking on by default with an opt-out is the 25 fault, as for exchanges/revolut.'
+        evidence:
+          - ev-005
+          - ev-003
+          - ev-026
+          - ev-040
+          - ev-041
+          - ev-042
+          - ev-043
+          - ev-036
+          - ev-010
+          - ev-072
+          - ev-073
+      proof-of-reserves:
+        reason:
+          'Only reserve claims without figures: the Revolut X page states that assets are held 1:1 and never lent out
+          (ev-017) and the safeguarding summary an aim of 1:1 backing (ev-043). No proof including liabilities after the recorded
+          searches of the cryptoasset legal index, the Revolut X help section and DefiLlama (facts searched list).'
+        evidence:
+          - ev-017
+          - ev-043
+      incidents:
+        reason:
+          "Group incidents on the shared Revolut account and systems count. In Sep 2026 Revolut disclosed customer information
+          to impostors using a government agency e-mail domain (ev-062, ev-063); the TechCrunch report cited there lists copies
+          of passports and driving licences among the data (ev-074): a customer-data incident exposing identity documents
+          within 36 months, the 25 fault. The Sep 2022 incident (ev-064, 37 to 60 months) alone would cap at 50. DefiLlama
+          (7 Nov 2026) has no Revolut entry and the dated news search found no hack, loss or withdrawal suspension of Revolut
+          X (ev-065, ev-071), so not 0. Named, not scored: the 20 Oct 2026 group-wide service disruption without reported
+          duration or crypto impact (ev-067) and a secondary report of a 2022 loss of about USD 20 m of Revolut's own funds
+          through a US payment flaw, not customer assets (ev-068)."
+        evidence:
+          - ev-062
+          - ev-063
+          - ev-074
+          - ev-064
+          - ev-065
+          - ev-071
+          - ev-067
+          - ev-068
+      protection-mechanisms:
+        reason:
+          'A second factor is available: a new withdrawal address needs a 6-digit code sent to the phone (archived help
+          of May 2025, ev-048); the app needs a passcode and biometrics are advised, and Revolut disclaims liability where
+          2FA is not used (ev-047), so a factor other than SMS is not shown to be required for withdrawals by default. API
+          keys can be bound to trusted IP addresses (ev-009), which is not a withdrawal allowlist; internal checks may disable
+          addresses (ev-053). No allowlist mode, new-address delay, passkey or insurance was found in the recorded search
+          of the Revolut X terms, rules and help section. 50 is not met; the in-app withdrawal factor is not observed, so
+          confidence low.'
+        evidence:
+          - ev-047
+          - ev-048
+          - ev-053
+          - ev-009
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  control:
+    score: 30
+    confidence: low
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-015
+      - ev-016
+      - ev-029
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-045
+      - ev-046
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-052
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 25
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'On-chain withdrawal to external wallets exists under the Cryptocurrency Terms (ev-005, ev-045), and bought
+          assets can be withdrawn at once (ev-015). 15 of the 20 run-list assets are listed on Revolut X (ev-032), but per-asset
+          and per-network withdrawability is shown only in the app (help examples: BTC, ETH, USDC, USDT, XRP, SOL, ev-052),
+          and the public API has no withdrawal endpoint (ev-034). The count against 10 and 14 is not established, so the 25
+          floor applies; confidence low until an account read. D4: no platform-issued pegged token is recorded for any listed
+          asset.'
+        evidence:
+          - ev-005
+          - ev-045
+          - ev-015
+          - ev-032
+          - ev-052
+          - ev-034
+      limits:
+        reason:
+          RDAEL may set withdrawal limits and shows them in the interface (ev-005, ev-045); crypto withdrawal limits
+          are daily and monthly and shown only in the app (archived help, ev-049). The recorded search of 7 Nov 2026 (Revolut
+          X Terms, Trading Rules, fees page, help section) found no limit figures; the public per-order trading limits (BTC/EUR
+          up to EUR 1,000,000, ev-031) are not withdrawal limits. No published withdrawal limit figures after a recorded search.
+        evidence:
+          - ev-005
+          - ev-045
+          - ev-049
+          - ev-031
+      waiting-times:
+        reason:
+          'Typical times are stated without a maximum: 95 % of transfers within 1 minute, 4.1 % with checks typically
+          within 3 hours, broadcast usually within seconds (archived help of Oct 2025, ev-050, ev-051); during unplanned maintenance
+          transfers stay pending (ev-029). 75 needs a stated maximum. Archived copies only, so confidence low.'
+        evidence:
+          - ev-050
+          - ev-051
+          - ev-029
+      freeze-policy:
+        reason:
+          RDAEL only "will try" to give two months' notice to end the Revolut X Services and may suspend or terminate
+          immediately in listed cases that include a good reason to believe use could damage its reputation (ev-007); orders
+          can be refused on reputational grounds (ev-006), withdrawals frozen on the same ground (ev-046), and trading suspended
+          at RDAEL's sole discretion (ev-016). Ordinary termination has no binding notice period. On termination holdings
+          are sold into fiat rather than withdrawn, and no external complaint route is named (ev-008).
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-046
+          - ev-016
+          - ev-008
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  cost:
+    score: 92
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-004
+      - ev-012
+      - ev-013
+      - ev-017
+      - ev-019
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-030
+      - ev-033
+      - ev-059
+      - ev-070
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 75
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          "The research does not record which flow the primary Buy button of the Revolut X app opens. Revolut X is an
+          order-book exchange (orders are placed on the book and matched with other users, ev-001; market and limit orders,
+          ev-019, ev-028), so under the default-flow ruling (1.5.0) the taker fee at the entry tier of the book is rated:
+          0.09 % taker, 0 % maker, flat regardless of volume (fees page 1.0.2 of 15 Oct 2026, ev-012; Revolut X page, ev-017),
+          EUR 0.90 on a EUR 1,000 BTC market buy, at most 0.10 %. Other flow named: Convert (and Move Money) in the same app
+          buys from RDAEL as counterparty outside the book at the main app's fees (ev-004, ev-027), on Standard the greater
+          of a minimum fee or 1.49 % plus a product added spread typically 0 to 3 % (ev-070), which would fall in the 25 band."
+        evidence:
+          - ev-012
+          - ev-017
+          - ev-001
+          - ev-028
+          - ev-019
+          - ev-004
+          - ev-027
+          - ev-070
+      deposit-withdrawal-fees:
+        reason:
+          'Round trip by SEPA on the Standard plan: bank-transfer top-up free and euro SEPA payment free (Revolut Bank
+          UAB German branch fees from 15 Oct 2026, ev-059), moved to and from the Revolut X fiat balance (ev-026, ev-003);
+          RDAEL charges no deposit fee and a BTC withdrawal costs a Revolut service fee of GBP 3, about EUR 3.4 at the assessment
+          date (ev-012, ev-030; any GBP/EUR rate between 0.67 and 1.66 keeps it in the band). The variable network fee is
+          passed on and is not counted (1.5.0). Round trip about EUR 3.4, more than EUR 2 and at most EUR 5.'
+        evidence:
+          - ev-012
+          - ev-030
+          - ev-059
+          - ev-026
+          - ev-003
+      spread:
+        reason:
+          "Under the default-flow ruling the spread is the route 1 median half-spread of the Revolut X BTC-EUR book
+          (region EEA). No measurement yet: the single read of 7 Nov 2026 (ev-033) is not a measurement, and earlier captures
+          of venue revolut-x are context captures filed under exchanges/revolut that feed no rating. The protocol week of
+          10 to 17 Nov 2026 captures the book (orderbook_direct.py venue revolut-x) for this product; not rated until then.
+          Other flow named: Convert carries the main app's product added spread, published as typically 0 to 3 % (ev-070)."
+        evidence:
+          - ev-033
+          - ev-013
+          - ev-070
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  regulatory:
+    score: 68
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-008
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-058
+      - ev-066
+    sub_scores:
+      licence: 100
+      warnings: 25
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          The contracting entity RDAEL holds a CySEC MiCA authorisation (CASP001/25, ev-037) covering custody and administration
+          and operation of a trading platform, passported to DE (ESMA register read 19 Oct and 5 Nov 2026, ev-036; AMF white
+          list, ev-038; terms, ev-002). A MiCA authorisation of the contracting entity itself for both operating a trading
+          platform and custody.
+        evidence:
+          - ev-036
+          - ev-037
+          - ev-038
+          - ev-002
+          - ev-001
+      warnings:
+        reason:
+          'D8: the Revolut X Terms require every retail customer to hold a Revolut Bank Account with Revolut Bank UAB
+          or its branch (ev-003), so Revolut Bank UAB counts as a contracting entity for warnings. The Bank of Lithuania,
+          a financial supervisor (D5), fined Revolut Bank UAB EUR 3,500,000 for AML failings on 4 Apr 2025 and EUR 50,000
+          with a warning for AML failings on 15 Mar 2022 (ev-058): a fine for AML failings on a contracting entity within
+          60 months. No action names RDAEL: dated search of all CySEC Board Decisions on 7 Nov 2026 with a positive control
+          (ev-066); the FCA disciplinary history of Revolut Ltd is empty (ev-039). Nothing reaches 0 (no conviction, bar or
+          unauthorised-service warning). D3 (group as it is today) and D1 (warnings outside the covered jurisdictions) cannot
+          lower the score further. Without D8 the same fines, on a group company, would cap at 50 as in exchanges/revolut.'
+        evidence:
+          - ev-003
+          - ev-058
+          - ev-066
+          - ev-039
+      jurisdiction:
+        reason:
+          'RDAEL is established in Cyprus (HE430310, ev-002); Cypriot law applies with the mandatory law of the country
+          of residence preserved, and the courts of Cyprus with action in local courts possible (ev-008). The terms state
+          that a complaint is not likely to fall within the Cyprus Financial Ombudsman and name no other external route (ev-008):
+          courts and home law preserved but no external complaint route.'
+        evidence:
+          - ev-008
+          - ev-002
+    basis:
+      licence:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-07'
+      warnings:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-07'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-020
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          The privacy policy lists device identifiers including IMEI, the types of installed apps and GPS location when
+          enabled (ev-055); the Play data safety section declares installed apps and device IDs (ev-022) and εxodus finds
+          QUERY_ALL_PACKAGES (ev-023). Declared collection of device identifiers and the list of installed apps is the 25
+          fault. Sign-up asks ID, selfie and personal data (ev-024), employment and salary for crypto products (ev-055).
+        evidence:
+          - ev-055
+          - ev-024
+          - ev-022
+          - ev-023
+      data-use:
+        reason:
+          Name, e-mail and app events are shared with social media platforms to measure and target ads, with an opt-out
+          by e-mail or in the app (ev-056); no sale of data (ev-054). The App Store label declares Identifiers used to track
+          the user (ev-020) and εxodus finds AppsFlyer and the advertising ID permission (ev-023); Play declares no third-party
+          sharing (ev-022), and the more data-using statement decides. Targeted advertising with an opt-out.
+        evidence:
+          - ev-056
+          - ev-054
+          - ev-020
+          - ev-022
+          - ev-023
+      data-jurisdiction:
+        reason:
+          'The Revolut X Terms refer to the Customer Privacy Notice (ev-008): the providing Revolut company is controller
+          and Revolut Bank UAB (Lithuania) the primary controller in the EEA, lead authority the Lithuanian SDPI (ev-054);
+          transfers outside the EEA under contracts with safeguards, and no storage region is stated (ev-057). Controller
+          in a covered jurisdiction, storage location not stated.'
+        evidence:
+          - ev-054
+          - ev-057
+          - ev-008
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  usability:
+    score: 32
+    confidence: estimate
+    evidence:
+      - ev-008
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-017
+      - ev-019
+      - ev-024
+      - ev-025
+      - ev-029
+      - ev-030
+      - ev-053
+      - ev-069
+      - ev-071
+    sub_scores:
+      onboarding: 0
+      interface: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: the documented sign-up (phone, e-mail, personal data, government ID, selfie, ev-024)
+          has a stated identity-verification time that "usually only takes 1 business day, but may take up to 7 business days
+          in some cases" (ev-025). The stated maximum stands in for the elapsed time, as decided in earlier waves (LBank,
+          WEEX, Young Platform) and by ruling D11; 7 business days are at least 9 calendar days with a weekend (1.5.0), more
+          than the 7 days of the 0 anchor. Existing Revolut customers confirm in the Revolut app instead (ev-024); that path
+          is not the newcomer''s.'
+        evidence:
+          - ev-024
+          - ev-025
+      interface:
+        reason:
+          Help and rules text only (fee estimated before an order, trade history with price and fees, withdrawal total
+          shown before confirmation, address must match the network; ev-015, ev-030, ev-053); withdrawal and order screens
+          were not observed. Not rated until the interface test.
+        evidence:
+          - ev-015
+          - ev-012
+          - ev-030
+          - ev-053
+      support-quality:
+        reason:
+          '24/7 support via chat (ev-017; App Store: 24/7 in 100+ languages, ev-019) with a live agent on request in
+          the chat (ev-029): a chat with human escalation.'
+        not_higher:
+          No response deadline for complaints is published and no external complaint route is named (ev-008); the
+          crypto complaints procedure PDF was not read.
+        evidence:
+          - ev-017
+          - ev-019
+          - ev-029
+          - ev-008
+      transparency:
+        reason:
+          Dated Revolut X Terms with version history (1.0.0 of 19 Jun to 1.0.3 of 4 Nov 2026, ev-011), a dated fees
+          page (1.0.2, ev-012) and Trading Rules (1.0.5, ev-013) are published without login. status.revolut.com did not respond
+          to the desk (ev-071), so a status page was not read; no incident reports or reserve report found. The group publishes
+          financial statements of Revolut Bank UAB and Revolut Holdings Europe UAB (ev-069), whether audited not checked.
+          Floor 50 under rule 9, confidence low.
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-013
+          - ev-069
+          - ev-071
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-013
+      - ev-014
+      - ev-033
+      - ev-034
+      - ev-036
+    sub_scores:
+      depth-slippage: null
+      execution-model: 100
+    reasons:
+      depth-slippage:
+        reason:
+          'Revolut X is its own order book (A10), so depth is rated on the BTC-EUR book, region EEA (public endpoint,
+          ev-033, ev-034); Convert in the same app is the other flow (D10 does not change cost). No measurement yet: the single
+          read of 7 Nov 2026 (ev-033) is not a measurement and earlier revolut-x captures are context captures under exchanges/revolut.
+          The protocol week of 10 to 17 Nov 2026 captures the book (venue revolut-x); not rated until then.'
+        evidence:
+          - ev-033
+          - ev-034
+      execution-model:
+        reason:
+          "Own central limit order book under published Trading Rules (Art. 76 MiCA operating rules): price-time priority
+          for all traders, market orders filled within 5 % of an index price (ev-013); RDAEL is not counterparty (ev-001),
+          and the affiliated internal market maker Revolut Ltd, acting as principal without priority, is disclosed (ev-014).
+          Operated under RDAEL's MiCA authorisation for operation of a trading platform in DE (ev-036). Convert is outside
+          the book with RDAEL as counterparty (ev-004). The criterion stays unrated while depth-slippage (60 %) is not rated."
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-001
+          - ev-036
+          - ev-004
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-07'
+  fiat-access:
+    score: 67
+    confidence: low
+    evidence:
+      - ev-003
+      - ev-026
+      - ev-059
+      - ev-060
+      - ev-061
+    sub_scores:
+      sepa: 75
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          'Revolut X orders are paid from the Revolut Bank Account or the Revolut X fiat balance, which is topped up
+          from and withdrawn to it (ev-003, ev-026). Bank-transfer top-ups and euro SEPA payments are free on Standard (ev-059);
+          incoming SEPA Instant arrives within a few minutes and regular SEPA within up to 2 business days (ev-060): SEPA
+          in and out with SEPA Instant in at least one direction, no withdrawal fee. Outbound SEPA Instant is not stated,
+          so 100 is not met (floor 75).'
+        evidence:
+          - ev-003
+          - ev-026
+          - ev-059
+          - ev-060
+      cards:
+        reason:
+          'Funding the Revolut Bank Account by stored EEA card is free (archived fee page of Jul 2025, ev-061): at most
+          3 %, published. Card limits and card payouts are not in the evidence, and the Revolut X documents name no card purchase
+          of their own (ev-003), so 75 is open (rule 9); archived copy only, confidence low.'
+        evidence:
+          - ev-061
+          - ev-003
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-07'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-11-07'

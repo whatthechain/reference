@@ -1,0 +1,494 @@
+product_id: exchanges/gate
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 52
+    confidence: low
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-019
+      - ev-021
+      - ev-023
+      - ev-032
+      - ev-035
+      - ev-042
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-062
+      - ev-063
+      - ev-065
+      - ev-073
+      - ev-074
+      - ev-075
+      - ev-076
+      - ev-077
+      - ev-079
+      - ev-080
+      - ev-081
+      - ev-082
+      - ev-083
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          Gate EU terms and Custody Policy state the user as beneficial owner, segregation from Gate's own assets, no
+          use without written authorisation and protection from creditors, held by Gate Technology Ltd with MiCA custody authorisation.
+        not_higher: No cold-storage share is published.
+        evidence:
+          - ev-035
+          - ev-042
+          - ev-023
+          - ev-010
+      proof-of-reserves:
+        reason:
+          The Gate EU proof-of-reserves page (read 5 Nov 2026) describes the Merkle-tree and zk-SNARK method but shows
+          no data for Gate Technology Ltd ("Not Data", ev-079), and no EU reserve report or attestation is published after
+          the recorded search of the EU legal and help pages. The global page shows a self-published proof of 18 Oct 2026
+          including customer liabilities (ev-080), but it does not say whether Gate EU client balances are included, and Gate
+          directs EU visitors to the empty EU page; Hacken reviewed only the implementation (3 Jan 2024). For the rated offer
+          no proof is published.
+        evidence:
+          - ev-019
+          - ev-032
+          - ev-009
+          - ev-079
+          - ev-080
+      incidents:
+        reason:
+          Dated searches of SlowMist, DefiLlama and rekt.news (5 Nov 2026) show no loss of platform-held assets after
+          Oct 2023 (ev-083), and the announcements page, now read, shows no incident notice (ev-081). The Jul 2026 loss from
+          one account, which Gate attributes to identity data obtained outside its systems, is not shown as a platform fault
+          (ev-073, ev-076, ev-077). A ransomware group's claim of 7 Oct 2026 to hold data on 12 million users is unverified
+          and reported only by secondary trackers, with no Gate statement found (ev-082); it is not shown as a customer-data
+          incident, so it does not cap the score, and it is named here.
+        not_higher: No status page history was read.
+        evidence:
+          - ev-021
+          - ev-073
+          - ev-074
+          - ev-075
+          - ev-076
+          - ev-077
+          - ev-081
+          - ev-082
+          - ev-083
+      protection-mechanisms:
+        reason:
+          Google Authenticator is available for withdrawals and a non-removable 24-hour withdrawal block follows any
+          security change; the withdrawal factors are user-configurable and trusted addresses skip verification, so a non-SMS
+          factor is not shown as required by default (not 75); passkeys are for login only.
+        evidence:
+          - ev-062
+          - ev-057
+          - ev-058
+          - ev-059
+          - ev-065
+          - ev-063
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-016
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-045
+      - ev-047
+      - ev-056
+      - ev-057
+      - ev-060
+      - ev-061
+      - ev-084
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The full Gate EU deposit and withdrawal list, read on 5 Nov 2026 (ev-084), shows 14 of the run's 20-asset
+          list withdrawable on-chain with one network each (BTC, ETH, BNB, XRP, USDC, SOL, TRX, HYPE, DOGE, LINK, ADA, NEAR,
+          XLM, BCH); USDT, ZEC, XMR, USDS, RAIN and USDe are not in the EU list and count as not withdrawable. At least 14
+          meets 75; 18 for 100 is not reached.
+        evidence:
+          - ev-045
+          - ev-047
+          - ev-016
+          - ev-084
+      limits:
+        reason:
+          Crypto withdrawal limits per KYC level are published (100,000 USDT a day initially) with a way to raise them,
+          but fiat withdrawal limits are not published.
+        evidence:
+          - ev-056
+          - ev-040
+      waiting-times:
+        reason:
+          No processing time for normal withdrawals is stated after a recorded search of the EU help pages; the 24-hour
+          block after first KYC or security changes would cap only at 50.
+        evidence:
+          - ev-060
+          - ev-057
+          - ev-061
+      freeze-policy:
+        reason:
+          Gate may freeze 'in its absolute discretion, and without prior notice', including where it 'has reasonable
+          basis to do so in general', i.e. for unlisted reasons; termination notice is 30 days and the Arbiter is named.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-039
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  cost:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-044
+      - ev-045
+      - ev-066
+      - ev-070
+      - ev-084
+      - ev-085
+      - ev-086
+      - ev-depth-2026-10-21
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 100
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          Buying on the order book via the Trade tab pays the VIP 0 taker fee of 0.1 % (at most 0.10 %); card Quick
+          Buy is a separate entry under Buy Crypto.
+        evidence:
+          - ev-044
+          - ev-070
+      deposit-withdrawal-fees:
+        reason:
+          The Gate EU fiat pages read before login on 5 Nov 2026 state SEPA deposits at no fee (ev-085) and SEPA withdrawals
+          at 0.06 % + EUR 0.50, EUR 1.10 on EUR 1,000 (ev-086); the EU fee list sets the BTC withdrawal fee at 0 BTC (ev-084).
+          The round trip costs EUR 1.10, at most EUR 2.
+        evidence:
+          - ev-045
+          - ev-066
+          - ev-084
+          - ev-085
+          - ev-086
+      spread:
+        reason:
+          The recorded default buy flow is a Trade-tab order on Gate's own book (ev-070), so the spread is the route
+          1 median half-spread. On BTC/USDT, the pair the measurement lists (Gate has no BTC/EUR book), it is 0.006 bp (0.00006
+          %), at most 0.10 %.
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  regulatory:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-034
+      - ev-039
+      - ev-043
+      - ev-049
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Gate Technology Ltd, the contracting entity, holds a MiCA authorisation covering both operating a trading
+          platform and custody (plus exchange, execution, transfer), passported to DE.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-013
+          - ev-034
+          - ev-043
+      warnings:
+        reason:
+          A CNMV warning named gate.io in Feb 2022, older than 36 months but within 60; the CONSOB 2022 blocking order
+          was against Gate Technology Corp, a group company not shown to be the parent, so it caps at 50 and does not lower
+          further.
+        evidence:
+          - ev-014
+          - ev-015
+      jurisdiction:
+        reason:
+          Maltese entity, but Maltese law applies exclusively without preserving home law and disputes go first to arbitration,
+          although the Arbiter for Financial Services is named.
+        evidence:
+          - ev-039
+          - ev-049
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-20'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-008
+      - ev-030
+      - ev-033
+      - ev-040
+      - ev-051
+      - ev-053
+      - ev-054
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Every customer must answer a questionnaire on source of funds, occupation, trading purpose and assets and
+          provide proof of address at entry, data beyond identity and liveness.
+        evidence:
+          - ev-054
+          - ev-053
+          - ev-040
+      data-use:
+        reason:
+          Exodus finds Pangle, AppsFlyer and Adjust, Play declares device IDs shared for advertising and iOS declares
+          tracking, with consent/opt-out for marketing.
+        evidence:
+          - ev-033
+          - ev-008
+          - ev-005
+          - ev-051
+      data-jurisdiction:
+        reason:
+          Controller Gate Technology Ltd in Malta, transfers under adequacy, SCCs or the DPF, but the storage region
+          is not stated (service providers inside or outside the EEA), so 75 is not met.
+        evidence:
+          - ev-051
+          - ev-030
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  usability:
+    score: 50
+    confidence: estimate
+    evidence:
+      - ev-002
+      - ev-009
+      - ev-034
+      - ev-041
+      - ev-044
+      - ev-049
+      - ev-053
+      - ev-054
+      - ev-059
+      - ev-068
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: documented steps with a stated review of 30 minutes to 48 hours, within 72 h but
+          not 24 h.'
+        evidence:
+          - ev-053
+          - ev-054
+      interface:
+        reason: No interface test result.
+        evidence:
+          - ev-059
+          - ev-068
+      support-quality:
+        reason:
+          Live chat stated as 24/7 in-app service, complaints answered within 15 business days with the Malta Arbiter
+          named, but German-language support is not stated and formal communications are in English, so it stays at 50.
+        evidence:
+          - ev-049
+          - ev-002
+          - ev-041
+      transparency:
+        reason:
+          The EU fee page and the dated User Agreement are published. status.gate.com did not respond, so the 12-month
+          history for 75 was not read. Under rule 9 the floor is the score, with confidence low.
+        evidence:
+          - ev-044
+          - ev-034
+          - ev-009
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  liquidity-execution:
+    score: 100
+    confidence: high
+    evidence:
+      - ev-010
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 100
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement on BTC/USDT, the pair the measurement lists (no BTC/EUR book): 3 snapshots on 2 days,
+          all filled, median slippage 0.72 bp for a EUR 10,000 equivalent buy, at most 5 bp.'
+      execution-model:
+        reason:
+          Own order book with published price-time priority, published Order Execution Policy and conflicts policy,
+          Gate not trading on its own platform, operated under a MiCA trading-platform authorisation passported to DE.
+        evidence:
+          - ev-047
+          - ev-046
+          - ev-048
+          - ev-010
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  fiat-access:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-034
+      - ev-040
+      - ev-066
+      - ev-068
+      - ev-078
+      - ev-085
+      - ev-086
+    sub_scores:
+      sepa: 50
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          'Gate EU publishes SEPA deposits (no fee) and SEPA withdrawals (0.06 % + EUR 0.50, EUR 1.10 on EUR 1,000),
+          both "instantly or within 2 business days" (ev-085, ev-086): standard SEPA in both directions with a withdrawal
+          fee of at most EUR 5. SEPA Instant is not named on the Gate EU pages (the 2024 global announcement, ev-078, does
+          not refer to Gate EU) and the withdrawal fee is above EUR 1, so 75 is not met.'
+        evidence:
+          - ev-012
+          - ev-034
+          - ev-066
+          - ev-078
+          - ev-085
+          - ev-086
+      cards:
+        reason:
+          Card purchases via Gate Connect exist (so not 0), but no fee is published, so neither the 25 fault nor 50
+          can be confirmed.
+        evidence:
+          - ev-040
+          - ev-068
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'

@@ -1,0 +1,428 @@
+product_id: exchanges/sofi
+method_version: 1.5.0
+rated_for: US
+criteria:
+  security:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-008
+      - ev-009
+      - ev-020
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-036
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: null
+      incidents: 75
+      protection-mechanisms: na
+    reasons:
+      custody-model:
+        reason:
+          The Crypto Account Agreement states assets are held for the customer's benefit and are not SoFi Bank's general
+          assets (UCC Art. 8), kept in omnibus addresses with per-account ledgers, and not lent or pledged without instruction
+          (50), held by SoFi Bank, an OCC-chartered national bank.
+        not_higher: No cold-storage share published as a number.
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-023
+          - ev-003
+          - ev-002
+      proof-of-reserves:
+        reason:
+          The 10-K and 10-Q contain no reserve attestation and do not report customer crypto-assets, but sofi.com/crypto,
+          the legal pages, the fee sheet and the help centre returned a human-verification page and were not read, so 'none
+          published after a recorded search' (0) rests on unread pages (rule 6); 25 is not shown either.
+        evidence:
+          - ev-008
+          - ev-009
+      incidents:
+        reason:
+          Dated searches of DefiLlama, SlowMist (all events) and rekt.news and a dated news search (fined, consent order,
+          data breach) found no loss or data incident; the 10-Q reports no custodial losses.
+        not_higher: No status page.
+        evidence:
+          - ev-020
+          - ev-036
+          - ev-009
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  control:
+    score: 10
+    confidence: medium
+    evidence:
+      - ev-017
+      - ev-021
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-031
+    sub_scores:
+      on-chain-withdrawal: 0
+      limits: na
+      waiting-times: na
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          "The agreement marks outbound transfers 'Subject to Availability' and states that until then customers withdraw
+          by selling to a stablecoin and redeeming to a SoFi account: no on-chain withdrawal to an external address."
+        evidence:
+          - ev-026
+          - ev-017
+      limits:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-026
+          - ev-028
+      waiting-times:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets cannot be withdrawn on-chain,
+          so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain withdrawal.'
+        evidence:
+          - ev-026
+      freeze-policy:
+        reason:
+          SoFi Bank may suspend, restrict or close accounts in its sole discretion without prior notice and delay or
+          reject any transfer for any reason; not 0 because disputes can go to New York courts (arbitration opt-out) in a
+          covered jurisdiction.
+        evidence:
+          - ev-027
+          - ev-021
+          - ev-031
+    basis:
+      on-chain-withdrawal:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-017
+      - ev-029
+      - ev-030
+      - ev-032
+      - ev-037
+      - ev-038
+      - ev-039
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          "The Crypto Fee Sheet (effective and last updated 5 Oct 2026, read in full, ev-037) sets the buy/sell fee
+          by monthly volume: 1.90 % for USD 0 to 1k, 1.50 % for 1k to 5k, 1.25 % for 5k to 10k, 0.90 % above 10k, shown before
+          the order is authorised. A new customer starts in the first tier; a EUR 1,000 purchase (about USD 1,150) is charged
+          1.90 % or, if the order itself moves the customer into the next tier, 1.50 % (the sheet does not say how an order
+          crossing USD 1k is split). Both lie above 1.00 % and at most 2.00 %. The price comes from a request-for-quote process
+          with SoFi Bank's liquidity providers (ev-038), which is rated under spread. The earlier secondary report of a flat
+          1 % is superseded."
+        evidence:
+          - ev-032
+          - ev-029
+          - ev-017
+          - ev-037
+          - ev-038
+      deposit-withdrawal-fees:
+        reason:
+          'There are no crypto withdrawals, so the BTC leg counts at zero; funding from SoFi Checking or Savings is
+          free (ev-032). The fee sheet read in full (ev-039) lists no ACH, debit-card or redemption fee figure and leaves
+          direct-funding or third-party processing fees to a disclosure before authorisation, without a figure; it names no
+          domestic rail (ACH) for the crypto account and no fee of zero for redeeming to the connected account. The round
+          trip by the main domestic rail cannot be computed from published figures: not rated.'
+        evidence:
+          - ev-032
+          - ev-030
+          - ev-029
+          - ev-039
+      spread:
+        reason:
+          "No spread or markup figure is published. The fee sheet (ev-038) describes request-for-quote pricing from
+          SoFi Bank's liquidity providers with a price-movement tolerance of typically up to 0.10 %, which SoFi Bank may
+          retain or absorb; that tolerance is not a stated spread against a reference mid, and the agreement says a spread
+          may be included in the price (ev-029). No pre-login quote or test purchase is on file: not rated."
+        evidence:
+          - ev-029
+          - ev-038
+    basis:
+      trading-fees:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 82
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-004
+      - ev-007
+      - ev-021
+      - ev-031
+      - ev-040
+    sub_scores:
+      licence: 100
+      warnings: 75
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          The contracting entity SoFi Bank, N.A. is an OCC-supervised national bank providing custody and exchange under
+          OCC guidance, covering every service (75), and is itself a prudentially supervised bank in the US.
+        evidence:
+          - ev-003
+          - ev-001
+          - ev-021
+      warnings:
+        reason:
+          "The cause of null is removed: the OCC enforcement-action dataset of the contracting entity's supervisor
+          (all 6,071 records to 13 Oct 2026, read 5 Nov 2026 through the search page's JSON endpoint, ev-040) has no action
+          naming SoFi or Social Finance; the Golden Pacific Bank, N.A. records (the charter SoFi Bank took over) are actions
+          against two individuals of 2016 and 2020. With the census warning snapshots, the 10-K legal proceedings and the
+          web search already on file (ev-007, ev-004), no warning, sanction or enforcement action against SoFi Bank, N.A.
+          or its parent lies within 60 months. The 2019 FTC consent order (ev-007) rules out 100; the 2022 Federal Reserve
+          determination is a permissibility ruling, not an enforcement action (ev-004)."
+        evidence:
+          - ev-007
+          - ev-004
+          - ev-040
+      jurisdiction:
+        reason:
+          US contracting entity, New York law, arbitration with a 90-day opt-out and New York County courts, but no
+          external complaint route named.
+        evidence:
+          - ev-021
+          - ev-031
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-015
+      - ev-016
+      - ev-033
+      - ev-034
+      - ev-035
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          The App Store label declares precise location collected (for advertising) (ev-015, ev-033), a store-declared
+          fault named at 25 (rule 1); the account itself needs name, address, SSN and sometimes photo ID. The label's 'Device
+          ID' is a generic identifier and not the deciding fault.
+        evidence:
+          - ev-015
+          - ev-033
+          - ev-035
+      data-use:
+        reason:
+          The Privacy Policy shares identity, online-activity and limited financial data with social media and marketing
+          companies for interest-based advertising, with an opt-out; store labels declare tracking.
+        evidence:
+          - ev-035
+          - ev-015
+          - ev-016
+      data-jurisdiction:
+        reason:
+          Controllers in the US (covered, but not a GDPR-equivalent regime); transfers abroad under SCCs, storage location
+          not stated.
+        evidence:
+          - ev-034
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-012
+      - ev-013
+      - ev-021
+      - ev-032
+      - ev-033
+      - ev-037
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-032
+          - ev-033
+      interface:
+        reason: No WhatTheChain interface test on file.
+      support-quality:
+        reason: No WhatTheChain support test on file (lead ruling).
+        evidence:
+          - ev-013
+      transparency:
+        reason:
+          'A dated fee schedule is now read: the Crypto Fee Sheet (effective and last updated 5 Oct 2026, ev-037) is
+          a public PDF with the full tier table, next to the dated Crypto Account Agreement (ev-021). No public status page
+          or 12-month incident log is on file (the incidents searches found none), so 75 is not met and the audited SEC filings
+          (ev-012) cannot lift the score to 100 (rule 9 floor at 50).'
+        evidence:
+          - ev-021
+          - ev-032
+          - ev-012
+          - ev-037
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      transparency:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-008
+      - ev-010
+      - ev-025
+      - ev-038
+    sub_scores:
+      depth-slippage: null
+      execution-model: null
+    reasons:
+      depth-slippage:
+        reason: No public book, pre-login quotes or published all-in pricing read.
+      execution-model:
+        reason:
+          "The 10-Q discloses sales from SoFi's inventory with unnamed third-party counterparties (ev-008) and the
+          fee sheet (ev-038) describes a request-for-quote process with SoFi Bank's liquidity providers; neither is an order
+          execution policy. Whether one is published could not be checked, since the support centre still shows a human check,
+          so the 25 condition (counterparty without a published policy) rests on an unread page (rule 9): not rated."
+        evidence:
+          - ev-008
+          - ev-010
+          - ev-025
+          - ev-038
+    basis:
+      depth-slippage:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-030
+      - ev-032
+      - ev-039
+    sub_scores:
+      sepa: na
+      cards: null
+      local-rails: null
+    reasons:
+      sepa:
+        reason: Rated jurisdiction US is outside the SEPA area.
+      cards:
+        reason:
+          'Debit-card funding of the crypto account exists (ev-030), so the not-applicable case does not apply. The
+          fee sheet read in full (ev-039) gives no card fee figure, only that third-party or direct-funding fees are disclosed
+          before authorisation; the support-centre fee article still shows a human check. Neither 25 nor 50 is shown: not
+          rated.'
+        evidence:
+          - ev-030
+          - ev-001
+          - ev-039
+      local-rails:
+        reason:
+          'USD funding from a connected SoFi Checking or Savings account is free and instant (ev-032) and redemptions
+          go to a connected SoFi Bank account (ev-030); neither the fee sheet nor the agreement (5 Oct 2026, ev-039) names
+          ACH, RTP or another external domestic rail for the crypto account, and the support pages were not read. Whether
+          an internal transfer between SoFi Bank accounts counts as a domestic rail is not settled by the anchors: not rated.'
+        evidence:
+          - ev-032
+          - ev-030
+          - ev-039
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'

@@ -1,0 +1,510 @@
+product_id: exchanges/backpack
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 30
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-016
+      - ev-024
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+    sub_scores:
+      custody-model: 50
+      proof-of-reserves: null
+      incidents: 0
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          "Clause 11 of the Backpack Exchange User Agreement (version of 7 Sep 2026, ev-055, and of 4 Jan 2025, linked
+          from the EU help centre, ev-056) keeps title with the customer, holds assets for the customer outside the claims
+          of the platform's creditors, bars lending, pledging or transfer without instruction, and uses omnibus addresses
+          with per-user ledgers. The holding entity differs by document: Trek Labs Australia Pty Ltd for EEA residents (7
+          Sep 2026 version and EU web footer, ev-054), Trek Labs Technologies LLC (St Vincent and the Grenadines) in the Jan
+          2025 version, and an unnamed Depositing Group Entity in the EU Terms (ev-010). The score is 50 under each reading."
+        not_higher:
+          None of the named holding entities holds a custody authorisation for DE; the MiCA custody authorisation
+          sits with Trek Technologies SIA (ev-001, ev-059), which the agreements name only for residents of Latvia.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-053
+          - ev-054
+          - ev-001
+          - ev-055
+          - ev-056
+          - ev-059
+      proof-of-reserves:
+        reason:
+          Daily OtterSec-verified zero-knowledge proofs of the Backpack platform (latest 29 Oct 2026, ev-039) would
+          meet 75 for the global platform, but ev-039 does not state whether assets held for Backpack EU customers are covered,
+          and which entity holds them is open (ev-010, ev-054).
+        evidence:
+          - ev-039
+          - ev-040
+          - ev-041
+      incidents:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, incidents): the contracting entity named in the Terms, Trek
+          Labs Europe Ltd (formerly FTX (EU) Ltd), had its CIF licence suspended by CySEC from 11 Nov 2022, extended five
+          times up to 30 Oct 2024 and recalled by board decision of 23 Jun 2025 (CySEC board decisions, ev-057; CySEC register,
+          ev-058; CONSOB notice, ev-028), and former customers were paid only through the later claims process (ev-027): an
+          incident of the same legal entity within 60 months counts whoever controlled it at the time. The CySEC record now
+          replaces the press report of the recall (ev-029). No incident since the change of control in the dated searches.'
+        evidence:
+          - ev-028
+          - ev-027
+          - ev-029
+          - ev-042
+          - ev-043
+          - ev-009
+          - ev-057
+          - ev-058
+      protection-mechanisms:
+        reason:
+          An authenticator app is available for withdrawals and a withdrawal delay for new addresses and an address
+          book can be switched on (global help) - 50; 75 is not met because 2FA is only strongly advised, not stated as required
+          by default, and the allowlist/delay is optional; the Cyprus ICF covers investment services, not crypto custody.
+        evidence:
+          - ev-024
+          - ev-033
+          - ev-034
+          - ev-035
+          - ev-036
+          - ev-016
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 42
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-020
+      - ev-022
+      - ev-024
+      - ev-025
+      - ev-027
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 25
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The Backpack EU public API lists withdrawal networks for 14 of the 20 assets (XMR, USDS, RAIN, XLM, BCH, USDE
+          missing), which meets 75 but not the 18 needed for 100.
+        evidence:
+          - ev-022
+          - ev-024
+          - ev-027
+          - ev-001
+      limits:
+        reason:
+          No withdrawal limit figures are published after a recorded search of the full EU help centre, the Terms and
+          the web app; the terms set no ban on withdrawals at the first level, so 0 does not apply.
+        evidence:
+          - ev-012
+          - ev-020
+      waiting-times:
+        reason:
+          The help page read in full (ev-025) says pending withdrawals are under security review and to contact support
+          if pending more than one hour, but states neither a typical nor a maximum processing time.
+        evidence:
+          - ev-025
+      freeze-policy:
+        reason:
+          Clause 26.1 allows suspension or termination 'with immediate effect for any reason, including but not limited
+          to' listed events and no notice period for ordinary termination; a complaint route (Financial Ombudsman of Cyprus,
+          CySEC) is named, so 0 does not apply.
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-015
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-018
+      - ev-019
+      - ev-022
+      - ev-023
+      - ev-026
+      - ev-027
+      - ev-052
+      - ev-053
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: 0
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          The Backpack EU fee page read in full lists only perpetual-futures fees and the EU web app shows no spot fee
+          without an account; the global spot schedule (0.10 % taker) is not stated to apply to Backpack EU, so the fee of
+          the rated offer's buy flow is not disclosed and the sub-criterion is not rated.
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-052
+          - ev-053
+      deposit-withdrawal-fees:
+        reason:
+          No fiat withdrawal rail is offered to Backpack EU customers (fiat section 'Coming soon', recorded searches
+          of the help centre and web app), which is the 0 condition; claim payouts to former FTX EU customers are not a product
+          rail.
+        evidence:
+          - ev-026
+          - ev-027
+          - ev-022
+      spread:
+        reason:
+          The only spot buy flow in the EU web app places market or limit orders on the own book; the route 1 measurement
+          gives a median half-spread of 0.006 bp (0.00006 %) on BTC/USDC, at most 0.10 %; the measured book is a USDC pair,
+          not EUR, and the default flow is not confirmed with an account.
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-023
+          - ev-053
+          - ev-052
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-006
+      - ev-009
+      - ev-010
+      - ev-014
+      - ev-015
+      - ev-028
+      - ev-029
+      - ev-046
+      - ev-053
+      - ev-054
+      - ev-057
+    sub_scores:
+      licence: null
+      warnings: 0
+      jurisdiction: null
+    reasons:
+      licence:
+        reason:
+          The Terms name Trek Labs Europe Ltd, a CySEC investment firm for derivatives, with custody at an unnamed group
+          entity (50 example, ev-009, ev-010); the footer names Trek Labs Pty Ltd (AU, no EEA authorisation) for spot trading
+          and custody (0, ev-053); Trek Technologies SIA holds a MiCA authorisation passported to DE for custody, exchange,
+          execution and transfer (75 if it is the provider, ev-001, ev-006).
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-001
+          - ev-005
+          - ev-006
+          - ev-053
+          - ev-054
+      warnings:
+        reason:
+          'The DE offer is eu.backpack.exchange; its current Terms of Service (June 2026, live on the EU legal page
+          on 5 Nov 2026) contract with Trek Labs Europe Ltd, and every EU legal page names it as operator; the global User
+          Agreement (7 Sep 2026) names Trek Labs Australia Pty Ltd for EEA residents for spot and custody. On either reading
+          Trek Labs Europe Ltd is a contracting entity, and CySEC suspended its CIF licence with no new clients from 11 Nov
+          2022 to 23 Jun 2025 (ev-057, CONSOB notice ev-028), within 60 months: a ban on new customers, the 0 case of committee
+          ruling 6 (the weakest-entity reading gives the same). Census warning snapshots, I-SCAN and the ESMA non-compliant
+          file name no Backpack or Trek entity except an impostor alert for another domain (ev-046, ev-059).'
+        evidence:
+          - ev-028
+          - ev-029
+          - ev-046
+          - ev-057
+      jurisdiction:
+        reason:
+          The Terms of Trek Labs Europe Ltd apply Cypriot law with exclusive Cypriot courts and name the Financial Ombudsman
+          of Cyprus (ev-014, ev-015); on these Terms the home law is not preserved (the 50 condition, so not 75); but spot
+          trading and custody are said to be provided by Trek Labs Pty Ltd under an agreement that returned 404 (ev-054).
+        evidence:
+          - ev-014
+          - ev-015
+          - ev-009
+    basis:
+      licence:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-030
+      - ev-031
+      - ev-038
+      - ev-049
+      - ev-051
+    sub_scores:
+      kyc-scope: 25
+      data-use: 50
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Every customer must give source of income, occupation, economic profile, tax ID and source of funds/wealth
+          plus an appropriateness quiz at entry - data beyond ID and liveness for all customers.
+        evidence:
+          - ev-030
+          - ev-031
+      data-use:
+        reason:
+          The policy shares data with marketing partners only with consent and the App Store label declares no tracking;
+          75 is not met because the Google Play data-safety section declares app interactions and diagnostics shared for analytics,
+          and the Exodus report was not fetched.
+        evidence:
+          - ev-038
+          - ev-049
+          - ev-051
+      data-jurisdiction:
+        reason:
+          The controller Trek Labs Europe Ltd is in Cyprus with transfers under adequacy decisions, BCRs, codes or derogations,
+          but the storage location is not stated, which caps at 50.
+        evidence:
+          - ev-038
+          - ev-009
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-009
+      - ev-015
+      - ev-018
+      - ev-024
+      - ev-031
+      - ev-032
+      - ev-037
+      - ev-039
+      - ev-047
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 25
+    reasons:
+      onboarding:
+        reason:
+          No onboarding test; only a manual-review maximum of up to seven days 'during high demand' is stated, not a
+          review time for the default automated path, so no estimate is made.
+        evidence:
+          - ev-031
+          - ev-032
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-024
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-037
+          - ev-015
+      transparency:
+        reason:
+          Dated terms and policies are published, but the Backpack EU fee schedule covers only perpetual futures and
+          no spot or fiat fees, so fees are only partly published; no status page.
+        evidence:
+          - ev-009
+          - ev-018
+          - ev-047
+          - ev-039
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-017
+      - ev-021
+      - ev-053
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1: median slippage 0.08 bp (p90 0.33 bp) for a EUR 10,000 market buy on BTC/USDC over 3 snapshots on
+          2 days, filled in all - at most 5 bp; the measured book is a USDC pair of a venue rated for the EUR jurisdiction
+          DE (no BTC/EUR pair).'
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-021
+      execution-model:
+        reason:
+          Spot orders go to an own public order book, but no matching rules or execution policy for spot are published
+          (the order execution policy covers derivatives via PM MTF only), which is 50; no MiCA service b authorisation.
+        evidence:
+          - ev-017
+          - ev-001
+          - ev-021
+          - ev-053
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-008
+      - ev-012
+      - ev-026
+      - ev-027
+    sub_scores:
+      sepa: 0
+      cards: 0
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          DE is in the SEPA area and no SEPA deposit or withdrawal is offered (fiat section 'Coming soon', recorded
+          searches), which is the 0 anchor.
+        evidence:
+          - ev-026
+          - ev-005
+          - ev-027
+          - ev-012
+      cards:
+        reason: No card funding is documented after recorded searches of the EU help centre and web app.
+        evidence:
+          - ev-026
+          - ev-012
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+        evidence:
+          - ev-008
+    basis:
+      sepa:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

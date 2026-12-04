@@ -1,0 +1,58 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/coinsquare
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - insolvency
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - enforcement
+    from: '2020-07-21'
+    to: '2026-12-02'
+  - kinds:
+      - restriction
+    from: '2021-11-09'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2022-11-19'
+    to: '2026-12-02'
+events:
+  - id: evt-2020-enforcement
+    kind: enforcement
+    start: '2020-07-21'
+    amount: 1950000
+    currency: CAD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: Ontario Securities Commission
+      country: CA
+    subject: platform
+    summary:
+      Settlement over wash trades representing over 90 % of reported volume (Jul 2018 to Dec 2019); executives paid penalties
+      of CAD 1.95 m in total and resigned, CAD 300,000 costs, governance undertakings by Coinsquare.
+    evidence:
+      - ev-012
+  - id: evt-2022-data
+    kind: data
+    start: '2022-11-19'
+    subject: users
+    summary:
+      Coinsquare confirmed a breach after unusual activity was detected; names, e-mail and home addresses, phone numbers,
+      dates of birth, device IDs, wallet addresses, transaction history and balances exposed; no passwords; assets not affected
+      (secondary source).
+    evidence:
+      - ev-032
+  - id: evt-2022-outage
+    kind: outage
+    start: '2022-11-19'
+    subject: platform
+    summary: Unscheduled maintenance of about five days after the breach was detected (secondary source; exact end not established).
+    evidence:
+      - ev-032

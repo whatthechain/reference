@@ -1,0 +1,462 @@
+product_id: exchanges/swissborg
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-062
+      - ev-063
+      - ev-064
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 50
+      incidents: 0
+      protection-mechanisms: 75
+    reasons:
+      custody-model:
+        reason:
+          Terms state user ownership, segregation in the books and on separate addresses, no use for own account and
+          exclusion from the bankruptcy estate, with BlockNodes MiCA-authorised for custody; the contractual security interest
+          secures user debts and is not use of the assets.
+        not_higher: No cold-storage share (MPC custody).
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-018
+          - ev-019
+          - ev-020
+          - ev-009
+      proof-of-reserves:
+        reason:
+          Monthly Merkle-tree Proof of Liabilities with user self-verification (latest 1 Oct 2026) plus a published
+          wallet list, run without a named independent attestor.
+        evidence:
+          - ev-022
+          - ev-062
+          - ev-023
+      incidents:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, incidents): the SOL Earn loss of 8 Sep 2025 (about USD 41.5
+          m, within 36 months) was disclosed the same day, but completion of the pledged reimbursement is not documented in
+          any source read, so customers do not count as made whole.'
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-026
+          - ev-063
+          - ev-064
+          - ev-028
+      protection-mechanisms:
+        reason:
+          Withdrawals are signed by a device-bound key plus the passcode by default and go only to saved own-name addresses,
+          with 24-72 h holds after recovery or contact changes.
+        not_higher: Passkeys exist for recovery but no insurance or compensation fund is published.
+        evidence:
+          - ev-029
+          - ev-033
+          - ev-032
+          - ev-031
+          - ev-030
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 44
+    confidence: medium
+    evidence:
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-042
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'The Pricing Policy withdrawal table gives networks for 13 of the 20 run assets (ZEC, XLM, BCH listed without
+          a withdrawal row; XMR, USDS, RAIN, USDE absent): at least 10, not 14.'
+        evidence:
+          - ev-034
+          - ev-035
+          - ev-033
+      limits:
+        reason:
+          Limits per account level are published for fiat and crypto, but Level 1 allows only EUR 5,000 of withdrawals
+          cumulatively, less than EUR 10,000 a day.
+        evidence:
+          - ev-036
+      waiting-times:
+        reason:
+          Transfers are broadcast on submission with an 'average execution time' of 8 seconds, a typical time without
+          a maximum; the 30-day hold applies only to card-funded amounts, not the bank-transfer route.
+        evidence:
+          - ev-038
+          - ev-032
+          - ev-037
+      freeze-policy:
+        reason:
+          Blocking and freezing 'for any other reason in our sole and absolute discretion' without notice for suspensions,
+          and termination 'to anyone at any time without notice for any reason'; the AMF Ombudsman is named, so the 0 anchor's
+          no-complaint-route condition is not met.
+        evidence:
+          - ev-039
+          - ev-040
+          - ev-042
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-047
+      - ev-049
+      - ev-050
+      - ev-051
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 75
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The app's 'Confirm Exchange' flow charges 0.99 % at every rank on top of the displayed price, paid from a
+          free SEPA deposit.
+        evidence:
+          - ev-043
+          - ev-045
+          - ev-049
+      deposit-withdrawal-fees:
+        reason:
+          'Free SEPA deposit + EUR withdrawal EUR 1.50 (0.10 %, minimum EUR 1.50) + BTC withdrawal execution fee of
+          at least EUR 1.61, with gas passed through at cost = about EUR 3.11 plus the network fee: between EUR 2 and EUR
+          5 at ordinary network fees, as decided for coinhouse (platform fee plus pass-through network fee).'
+        evidence:
+          - ev-049
+          - ev-050
+          - ev-051
+      spread:
+        reason:
+          The displayed price includes an unquantified 'market-liquidity adjustment'; no figure, range, pre-login quote
+          or test is on file.
+        evidence:
+          - ev-044
+          - ev-047
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 68
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-013
+      - ev-015
+      - ev-027
+      - ev-041
+      - ev-042
+      - ev-045
+      - ev-047
+      - ev-065
+      - ev-066
+      - ev-067
+    sub_scores:
+      licence: 75
+      warnings: null
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          BlockNodes SAS is MiCA-authorised for custody, execution of orders and transfer, which covers the agency-execution
+          buy flow, passported to DE.
+        not_higher: It is not a bank, investment firm or EMI and does not operate a trading platform.
+        evidence:
+          - ev-009
+          - ev-045
+          - ev-047
+      warnings:
+        reason:
+          'Census warning lists, the ESMA non-compliant list and a web search found no action against BlockNodes, SBorg
+          SA or SwissBorg (ev-013, ev-027); the AMF black-list entry of 4 Sep 2026 names an impostor domain (ev-015); I-SCAN
+          has no warning (ev-067). The AMF Enforcement Committee decisions from 27 Jul 2023 to 23 Jul 2026 (ev-065) and approved
+          settlements from 2 Oct 2025 to 3 Nov 2026 (ev-066) name no BlockNodes, SwissBorg or SBorg entity, but the 60-month
+          window of 75 reaches back to Nov 2021 and the earlier AMF pages were not read, so the clean record of 75 is not
+          yet established (rule 3): not rated.'
+        evidence:
+          - ev-015
+          - ev-013
+          - ev-027
+          - ev-065
+          - ev-066
+          - ev-067
+      jurisdiction:
+        reason:
+          BlockNodes is established in France and names the AMF Ombudsman, but French law and the exclusive jurisdiction
+          of French courts apply without preserving the consumer's mandatory home law, which is the 50 anchor.
+        evidence:
+          - ev-041
+          - ev-042
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          Every user answers suitability questions on source of income and origin of funds at Tier 1, data beyond identity
+          verification at entry; the Terms also list geographical location.
+        evidence:
+          - ev-054
+          - ev-055
+      data-use:
+        reason:
+          Targeted marketing and advertising measurement on refusable consent, an App Store label declaring tracking
+          and e-mail use for third-party advertising.
+        evidence:
+          - ev-057
+          - ev-058
+          - ev-059
+      data-jurisdiction:
+        reason:
+          Controller BlockNodes SAS (FR) with a DPO, hosting on AWS Ireland, transfers outside the EEA under SCCs; SCC
+          transfers rule out 100.
+        evidence:
+          - ev-056
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-028
+      - ev-033
+      - ev-042
+      - ev-043
+      - ev-051
+      - ev-055
+      - ev-060
+      - ev-061
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-055
+      interface:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-033
+          - ev-051
+      support-quality:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-060
+          - ev-042
+      transparency:
+        reason:
+          Dated Pricing Policy (8 Oct 2026) and Terms (28 Oct 2026) plus a public status page with incidents from 6
+          Oct 2025 covering the last 12 months.
+        not_higher: The reserve proof is at 50 and no audited statements are published.
+        evidence:
+          - ev-043
+          - ev-001
+          - ev-061
+          - ev-028
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-044
+      - ev-045
+      - ev-047
+      - ev-061
+    sub_scores:
+      depth-slippage: null
+      execution-model: 75
+    reasons:
+      depth-slippage:
+        reason: No public book and no all-in pricing at EUR 100 and EUR 10,000 (fee 0.99 % plus an unquantified adjustment).
+        evidence:
+          - ev-044
+          - ev-047
+      execution-model:
+        reason:
+          Agency execution by the Smart Engine across listed venues (Bullish, Bitvavo, Kraken, Solana DEXs) under a
+          published Best Execution Policy with a conflicts policy.
+        not_higher: No trading-platform authorisation.
+        evidence:
+          - ev-045
+          - ev-047
+          - ev-061
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-049
+      - ev-050
+      - ev-052
+    sub_scores:
+      sepa: 50
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason: Free SEPA and Instant SEPA deposits and SEPA withdrawals at EUR 1.50 for EUR 1,000 (at most EUR 5).
+        not_higher: The withdrawal fee exceeds EUR 1.
+        evidence:
+          - ev-049
+          - ev-050
+          - ev-052
+      cards:
+        reason: EU card, Apple Pay and Google Pay deposits cost 2.25 % (minimum fee EUR 5), published, no card payouts.
+        evidence:
+          - ev-049
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

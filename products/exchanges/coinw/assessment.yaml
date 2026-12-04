@@ -1,0 +1,487 @@
+product_id: exchanges/coinw
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 39
+    confidence: low
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-011
+      - ev-013
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-024
+      - ev-029
+      - ev-030
+      - ev-036
+      - ev-037
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 50
+      incidents: null
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          A keyword search of the User Agreement (read in a browser 30 Oct 2026) found no clause on ownership, segregation
+          or lending, and no holding entity is named, the 25 anchor; the security page's cold-storage claims carry no share
+          or custodian.
+        evidence:
+          - ev-022
+          - ev-013
+          - ev-006
+          - ev-005
+      proof-of-reserves:
+        reason:
+          A self-run proof with a Merkle root of all user balances (liabilities included), snapshot 24 Oct 2026, reserve
+          ratio 111.79 %, with no named attestor, the 50 anchor.
+        evidence:
+          - ev-024
+          - ev-011
+      incidents:
+        reason:
+          "Secondary reports (Cyvers via BeInCrypto and Crypto News Australia, MEXC Blog) describe about USD 13 million
+          of suspicious outflows on 2 Oct 2023, about 37 months before the assessment date, and say CoinW did not comment;
+          cause unclear (ev-019, ev-037). SlowMist (no CoinW entry for Sep-Oct 2023, ev-036) and DefiLlama (ev-020) list no
+          CoinW loss. No CoinW statement on the event was found, but CoinW's own announcement archive was not searched. Whether
+          customer assets were lost and whether customers were made whole, which decides 0 against 50 or 75, still rests on
+          CoinW pages not read (rule 9): not rated."
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-021
+          - ev-036
+          - ev-037
+      protection-mechanisms:
+        reason:
+          SMS, e-mail or Google Authenticator or U2F are available for withdrawals and withdrawal whitelists can be
+          set (ev-013, Wayback capture of 23 Oct 2026), the 50 anchor. The live help article (5 Nov 2026) makes 2FA a setting
+          the user can enable and names an authenticator app as the preferred factor without requiring it (ev-030); withdrawals
+          are locked for 24 hours after a security-settings change (ev-029). A non-SMS factor is not required by default,
+          so 75 is not met.
+        evidence:
+          - ev-013
+          - ev-030
+          - ev-029
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 59
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-013
+      - ev-014
+      - ev-022
+      - ev-023
+      - ev-026
+      - ev-029
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The public API shows 17 of the 20 run-list assets withdrawal-enabled with chains (ZEC disabled; RAIN and USDE
+          not listed), at least 14 but under 18, the 75 anchor.
+        evidence:
+          - ev-014
+      limits:
+        reason:
+          "Daily crypto withdrawal limits per KYC level are published (10 BTC Primary, 100 BTC Advanced, ev-026), but
+          CoinW has no own fiat withdrawal rail and no fiat withdrawal limits; the OTC purchase/sale limit (USDT 20,000 a
+          day) is a trading limit, not a fiat withdrawal limit: 'not both'."
+        evidence:
+          - ev-026
+      waiting-times:
+        reason:
+          'The live help article (published 14 Aug 2025, read 5 Nov 2026) states that a withdrawal in review is typically
+          completed within 10 minutes and that support is to be contacted if processing shows no update after 20 minutes (ev-029):
+          a typical processing time without a stated maximum, the 50 anchor. The 24-hour lock after a security-settings change
+          is not a hold in normal operation. 75 needs a stated maximum of 24 hours or less, on which the page is silent (floor).'
+        evidence:
+          - ev-013
+          - ev-002
+          - ev-029
+      freeze-policy:
+        reason:
+          The User Agreement ties freezing to detected suspicious illegal transactions and sanctions, but names no notice,
+          reasons or external complaint route (HKIAC arbitration only), the 50 anchor; no sole-discretion clause is recorded.
+        evidence:
+          - ev-023
+          - ev-022
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: 100
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-010
+      - ev-015
+      - ev-016
+      - ev-025
+      - ev-026
+      - ev-031
+      - ev-032
+      - ev-depth-2026-11-04
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: null
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: spot taker 0.1 % at the entry tier, at most 0.10 %. Other flow:
+          Quick Buy (third-party/OTC), fees not read.'
+        evidence:
+          - ev-025
+          - ev-010
+          - ev-001
+          - ev-015
+      deposit-withdrawal-fees:
+        reason:
+          'CoinW states that its crypto withdrawal fee is the network miner fee and not a platform charge, and the public
+          currencies API lists BTC without a fee field (ev-032), so the BTC leg counts at zero under the anchor. No own fiat
+          rail was found: Quick Buy sends payment to P2P merchants or third-party providers (ev-031). The OTC desk, through
+          which an OTC sale route exists (ev-026), was not read, so the 0 fault (no fiat withdrawal offered) still rests on
+          a page not read (rule 9): not rated.'
+        evidence:
+          - ev-025
+          - ev-001
+          - ev-026
+          - ev-015
+          - ev-031
+          - ev-032
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the own order book is rated: route 1 median
+          half-spread of BTC/USDT 0.017 bp (ev-depth-2026-11-04), at most 0.10 %.'
+        evidence:
+          - ev-016
+          - ev-depth-2026-11-04
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 15
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-005
+      - ev-006
+      - ev-008
+      - ev-009
+      - ev-021
+      - ev-022
+      - ev-027
+      - ev-028
+      - ev-035
+      - ev-038
+      - ev-039
+      - ev-040
+    sub_scores:
+      licence: 0
+      warnings: 50
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          CoinW serves Germany (DE app storefront) with no MiCA authorisation in the ESMA register; the Polish VASP
+          entry RDWW-597 expressly does not authorise CASP services, the 0 anchor.
+        evidence:
+          - ev-006
+          - ev-005
+          - ev-003
+      warnings:
+        reason:
+          "I-SCAN (5 Nov 2026) shows two warnings by the Securities Commission Malaysia naming CoinW, www.coinw.com
+          and its App Store app, for operating a digital asset exchange without registration, published 17 Oct 2024 and 6
+          Jan 2026 (ev-038, ev-039, ev-040). Decision D1 (2026-11-05): a warning naming the platform by a regulator outside
+          the covered jurisdictions within 36 months scores 50 and blocks 75. No covered-jurisdiction item scores lower: the
+          KNF public warnings list has no CoinW entry (ev-035) and the census lists and CourtListener show no other action
+          (ev-008, ev-009, ev-021); BCSC 'CoinW Oceans' and SEC v. CoinW6 concern other parties."
+        evidence:
+          - ev-008
+          - ev-009
+          - ev-006
+          - ev-021
+          - ev-035
+          - ev-038
+          - ev-039
+          - ev-040
+      jurisdiction:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0): terms that do not identify the contracting entity are the
+          0 fault: the User Agreement names no legal entity ('the Platform'), with HKIAC arbitration under Hong Kong law
+          and no complaint route (ev-022, ev-028)."
+        evidence:
+          - ev-022
+          - ev-028
+          - ev-027
+          - ev-003
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  privacy:
+    score: 14
+    confidence: low
+    evidence:
+      - ev-017
+      - ev-018
+      - ev-026
+      - ev-027
+      - ev-033
+      - ev-034
+    sub_scores:
+      kyc-scope: null
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          'The Privacy Policy (read 5 Nov 2026) lists ID document, proof of address and selfies for facial verification
+          among KYC data and source-of-funds documentation among financial data, and derives only approximate location from
+          the IP address (ev-033); the KYC FAQ names two levels with ID and selfie matching (ev-026). No 25 fault is shown,
+          but at which level proof of address and source of funds are asked is not stated, so neither 50 (proof of address
+          from every customer at entry) nor 75 (only for higher limits or on risk triggers) is met in full: not rated.'
+        evidence:
+          - ev-026
+          - ev-018
+          - ev-033
+      data-use:
+        reason:
+          "The App Store label declares identifiers and usage data used to track the user across other companies' apps
+          and websites (ev-017), while Google Play declares no sharing (ev-018); the more data-using statement decides. The
+          Privacy Policy (read 5 Nov 2026) makes marketing communications and non-essential cookies consent-based through
+          an opt-in and a cookie banner, gives a right to object to direct marketing and names a privacy contact (ev-034,
+          ev-027): tracking with a way to refuse that CoinW itself offers, the 25 anchor. 50 needs store declarations without
+          tracking."
+        evidence:
+          - ev-017
+          - ev-018
+          - ev-034
+      data-jurisdiction:
+        reason:
+          The controller 'CoinW Co., Ltd.' has no stated seat and appoints an EU representative (in Anjouan, Comoros),
+          which shows a non-EEA controller, and it names no transfer safeguards, the 0 anchor.
+        evidence:
+          - ev-027
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-022
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-002
+          - ev-026
+      interface:
+        reason: No interface test on file (lead ruling).
+        evidence:
+          - ev-002
+      support-quality:
+        reason: No support test on file (lead ruling).
+        evidence:
+          - ev-003
+      transparency:
+        reason:
+          The fee schedule and the User Agreement open in a browser, with the dated Legal Statement (11 Feb / 1 Jun
+          2026) forming part of it, the 50 anchor.
+        not_higher: No status page was found.
+        evidence:
+          - ev-025
+          - ev-022
+          - ev-028
+          - ev-024
+          - ev-027
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 80
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-010
+      - ev-015
+      - ev-016
+      - ev-depth-2026-11-04
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement, 3 snapshots on 2 days (2026-11-03 to 2026-11-04), pair BTC/USDT: median slippage of
+          a EUR 10,000 market buy 0.07 bp, at most 0.05 % (ev-depth-2026-11-04). The measurement reads the visible public
+          book only.'
+        evidence:
+          - ev-016
+          - ev-015
+          - ev-depth-2026-11-04
+      execution-model:
+        reason:
+          Own spot order book with maker/taker fees and a public book API, with no matching rules or execution policy
+          on file, the 50 anchor (floor).
+        evidence:
+          - ev-010
+          - ev-016
+          - ev-015
+          - ev-001
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-015
+      - ev-031
+    sub_scores:
+      sepa: null
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          'The pre-login Quick Buy page offers USD purchases through P2P merchant ads or third-party providers, with
+          Bank Card, Google Pay, Apple Pay and Wire icons, and shows no SEPA rail of CoinW itself (ev-031). The currency list
+          was not opened and the help-centre Quick Buy category has no articles, so whether EUR by SEPA is accepted through
+          a third-party gateway (25) or not at all (0) is not established (rule 6): not rated.'
+        evidence:
+          - ev-001
+          - ev-015
+          - ev-002
+          - ev-031
+      cards:
+        reason:
+          'Card purchases are offered through third-party providers on Quick Buy (Bank Card, Google Pay, Apple Pay,
+          ev-031), so the 0 fault (no card funding) is not shown; no card fee is shown before an amount is entered, so the
+          25 fault (over 3.00 %) and the 50 condition both rest on a quote not read: not rated.'
+        evidence:
+          - ev-001
+          - ev-031
+      local-rails:
+        reason: DE uses EUR.
+        evidence:
+          - ev-015
+    basis:
+      sepa:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,493 @@
+product_id: exchanges/pionex
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 36
+    confidence: low
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-068
+      - ev-074
+      - ev-075
+      - ev-076
+      - ev-077
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: null
+      protection-mechanisms: 75
+    reasons:
+      custody-model:
+        reason:
+          The Terms state no customer ownership and no segregation and let Pionex place assets with third-party wallets
+          or external exchanges at its sole discretion without liability; staking is opt-in. No custody authorisation, so
+          50 and up are out.
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-008
+      proof-of-reserves:
+        reason:
+          The latest attested liabilities-inclusive proof (Elite Partners/Moore AUP) has a 13 Dec 2022 snapshot, older
+          than 12 months; the weekly Merkle tree said to sit behind login was not read, so 50 is not shown.
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-022
+      incidents:
+        reason:
+          "Dated searches of DefiLlama, SlowMist, rekt.news and news found nothing within 36 months (ev-068; DefiLlama
+          again on 5 Nov 2026, ev-077). The Mar 2022 attack (about 56 months ago, 37-60 month band: fewer than 50 users, 44.6
+          BTC and 230 ETH) rests on two secondary reports (ev-058, ev-075) that relay a statement of full reimbursement; Pionex's
+          own notices mention only a wallet update (ev-057), so completed compensation is not documented and neither 50 nor
+          75 is met in full. The 13 Feb 2025 platform-wide wallet suspension has no documented end (the resumption notice
+          is undated, ev-076), so the 0 fault (over 30 days) is neither shown nor excluded: not rated."
+        evidence:
+          - ev-057
+          - ev-058
+          - ev-059
+          - ev-056
+          - ev-068
+          - ev-074
+          - ev-075
+          - ev-076
+          - ev-077
+      protection-mechanisms:
+        reason:
+          Google Authenticator must be bound before any withdrawal and a 24-hour withdrawal freeze follows a password
+          change.
+        not_higher: A passkey is offered, but no insurance or compensation fund for breaches is published.
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-043
+          - ev-042
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-025
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-037
+      - ev-039
+      - ev-072
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 0
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The fee guide lists withdrawal networks for 15 of the 20 run assets (BTC, ETH, USDT, BNB, XRP, USDC, SOL,
+          TRX, HYPE, DOGE, LINK, ADA, NEAR, XLM, BCH), at least 14, not 18.
+        evidence:
+          - ev-025
+          - ev-072
+      limits:
+        reason:
+          Crypto withdrawal limits per level are published (LV.1 20,000 USDT, LV.2 1,000,000 USDT a day) but fiat withdrawal
+          limits are not (bank-transfer limits only on the deposit page), which is 50.
+        evidence:
+          - ev-072
+          - ev-033
+          - ev-035
+          - ev-037
+      waiting-times:
+        reason:
+          Crypto bought with a EUR bank transfer carries a stated T+10-day withdrawal restriction in normal operation,
+          a hold of more than 7 days.
+        evidence:
+          - ev-034
+          - ev-039
+      freeze-policy:
+        reason:
+          Suspension and freezing 'in our sole and absolute discretion', 'with or without notice', and termination 'for
+          any reason' with immediate effect, with only ICC arbitration in Belize; freezes are tied to (broad) listed grounds
+          and closed accounts can still withdraw on-chain, so I did not apply 0.
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-013
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 100
+    confidence: low
+    evidence:
+      - ev-027
+      - ev-029
+      - ev-030
+      - ev-034
+      - ev-037
+      - ev-072
+      - ev-depth-2026-11-04
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: null
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: spot taker 0.05 % at the entry tier, at most 0.10 %. Other flows:
+          EUR bank transfer via Alchemy Pay (unpublished processing fee deducted from the crypto credited) and Convert (no
+          fee).'
+        evidence:
+          - ev-034
+          - ev-029
+          - ev-030
+          - ev-072
+      deposit-withdrawal-fees:
+        reason:
+          SEPA deposit and payout fees of Alchemy Pay are not published (shown live only); only the BTC withdrawal fee
+          (0.000018 BTC) is known.
+        evidence:
+          - ev-034
+          - ev-037
+          - ev-072
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the own order book is rated: route 1 median
+          half-spread of BTC/USDT 0.001 bp (ev-depth-2026-11-04), at most 0.10 %.'
+        evidence:
+          - ev-027
+          - ev-030
+          - ev-depth-2026-11-04
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 5
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-013
+      - ev-060
+      - ev-061
+      - ev-062
+      - ev-063
+      - ev-081
+      - ev-082
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 25
+    reasons:
+      licence:
+        reason:
+          No authorisation of Pionex or Marketa Trading Inc. in BaFin, ESMA or other covered registers (live ESMA CASPS
+          and non-compliant files of 5 Nov 2026, ev-082), and BaFin states pionex.com offers crypto-asset services in Germany
+          without authorisation (ev-060).
+        evidence:
+          - ev-060
+          - ev-063
+          - ev-082
+      warnings:
+        reason:
+          A current BaFin warning (7 Jul 2025) in the rated jurisdiction says the platform offers services without authorisation;
+          the AMF black list entry (10 Apr 2025) and the CNMV warning (12 Feb 2024, confirmed by I-SCAN on 5 Nov 2026) add
+          to it. The two Securities Commission Malaysia entries of 28 Aug 2026 (I-SCAN, ev-081) are outside the covered jurisdictions
+          (ruling D1, 50) and are named here; the covered-jurisdiction warnings decide the score.
+        evidence:
+          - ev-060
+          - ev-061
+          - ev-062
+          - ev-081
+      jurisdiction:
+        reason:
+          English common law, ICC arbitration seated in Belize with a class-action waiver and no ombudsman, with the
+          contracting entity Marketa Trading Inc. named; its seat is not stated, so 'established outside the covered jurisdictions'
+          (0) is not shown.
+        evidence:
+          - ev-013
+          - ev-001
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 22
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-009
+      - ev-019
+      - ev-032
+      - ev-065
+      - ev-067
+      - ev-069
+      - ev-070
+      - ev-071
+      - ev-080
+    sub_scores:
+      kyc-scope: 75
+      data-use: 0
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          ID document and live face scan at LV.2, required for fiat; address, source of funds and purpose only on risk
+          grounds (ev-009), the 75 anchor. The policy's device IDs are Android ID, IDFV and advertising IDs (software identifiers),
+          the MAC address is no longer named and geo-location is not stated as precise, so the 25 fault is not shown in the
+          policy or the store declarations. The Exodus static analysis (ev-080) shows the Android app requests precise location
+          (ACCESS_FINE_LOCATION), which conflicts with the store label declaring no collection; a permission is not a statement
+          of collection.
+        not_higher: No retention period limited to the legal minimum and no marketing exclusion for verification data.
+        evidence:
+          - ev-069
+          - ev-032
+          - ev-009
+          - ev-071
+          - ev-080
+      data-use:
+        reason:
+          "The policy allows targeted ads, advertising cookies and pixels and marketing of unaffiliated businesses'
+          products, with refusal only by blocking cookies in the browser; the Exodus report (ev-080) finds AppsFlyer, Google
+          AdMob and Firebase Analytics signatures, which matches the policy, and the more data-using statement decides over
+          the store labels. Method 1.5.0: only a way to refuse that the platform itself offers counts (a consent choice, an
+          opt-out in the account or a stated contact); browser cookie settings do not. Third-party advertising without a way
+          to refuse: 0 (the earlier lead ruling giving 25 predates 1.5.0)."
+        evidence:
+          - ev-070
+          - ev-071
+          - ev-065
+          - ev-067
+          - ev-080
+      data-jurisdiction:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, single cases): the controller Marketa Trading Inc. is named
+          without seat or registration, which counts as a controller that cannot be identified.'
+        evidence:
+          - ev-019
+          - ev-071
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-014
+      - ev-024
+      - ev-028
+      - ev-031
+      - ev-032
+      - ev-039
+      - ev-044
+      - ev-052
+      - ev-053
+    sub_scores:
+      onboarding: 25
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "Estimate without a test: documented steps (register, LV.1 country and name, LV.2 ID and face scan for fiat)
+          with a stated review of 'most within 1 hour' and complex cases '1-3 business days' (ev-032); taking the stated
+          maximum, three business days are at least 72 elapsed hours and more over a weekend, so the at-most-72-hours condition
+          of 50 is not met. Confidence estimate."
+        evidence:
+          - ev-032
+          - ev-039
+          - ev-031
+      interface:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-014
+          - ev-044
+      support-quality:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-052
+          - ev-053
+      transparency:
+        reason: Dated Terms (effective 9 Jul 2024) and dated fee pages are public.
+        not_higher: No status page, and the reserve report dates from Jan 2023.
+        evidence:
+          - ev-001
+          - ev-028
+          - ev-024
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 80
+    confidence: low
+    evidence:
+      - ev-015
+      - ev-027
+      - ev-030
+      - ev-054
+      - ev-depth-2026-11-04
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement, 3 snapshots on 2 days (2026-11-03 to 2026-11-04), pair BTC/USDT: median slippage of
+          a EUR 10,000 market buy 0.0 bp, at most 0.05 % (ev-depth-2026-11-04). The measurement reads the visible public book
+          only.'
+        evidence:
+          - ev-027
+          - ev-depth-2026-11-04
+      execution-model:
+        reason:
+          Own spot order book matching users, without published matching rules or execution policy; Convert is off-book
+          with Pionex as counterparty.
+        evidence:
+          - ev-030
+          - ev-054
+          - ev-015
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-034
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+    sub_scores:
+      sepa: null
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA deposits and EUR payouts run through Alchemy Pay, but the payout fee is not published, so neither the
+          50 (at most EUR 5) nor the 25 condition can be decided.
+        evidence:
+          - ev-034
+          - ev-036
+          - ev-037
+      cards:
+        reason: EEA card purchases cost 1.2 % plus at most 0.5 USDT, published with limits.
+        not_higher: Above 1.00 %.
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-037
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

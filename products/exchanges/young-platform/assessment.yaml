@@ -1,0 +1,493 @@
+product_id: exchanges/young-platform
+method_version: 1.5.0
+rated_for: IT
+criteria:
+  security:
+    score: 30
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-013
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-077
+      - ev-078
+      - ev-079
+    sub_scores:
+      custody-model: 0
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          "Binding document: the customer Terms and Conditions (crypto services). Their art. 15 makes holdings 'a credit'
+          against Young Platform S.p.A. not subject to 'any form of asset segregation' (ev-015) and art. 3 owes only 'the
+          final value as reported' (ev-016): the customer has no ownership claim to the assets held, the 0 fault, which caps
+          the score although art. 5.7 and the custody policy summary describe segregated, insolvency-remote omnibus custody
+          by the MiCA custodian (otherwise 75)."
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-013
+          - ev-017
+          - ev-001
+      proof-of-reserves:
+        reason:
+          No proof of reserves or attestation published after a recorded search (legal documents, site pages, DefiLlama,
+          web search); the weekly proof of solvency is internal only.
+        evidence:
+          - ev-017
+          - ev-020
+      incidents:
+        reason:
+          Dated searches on 5 Nov 2026 of the DefiLlama hacks API, the rekt.news leaderboard and SlowMist Hacked (Exchange
+          pages 1-10) found no entry (ev-079), and dated news searches in English and Italian for hacks and data breaches
+          found nothing (ev-021, ev-022). Crypto deposits and withdrawals have been suspended platform-wide since 4 Nov 2026
+          19:24 CET because of an external service provider, still open on 5 Nov 2026 12:38 CET (ev-078); this is not a 0
+          fault while it lasts 30 days or less, but rules out 100, as does the status history starting 18 Nov 2025 (under
+          12 months).
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-078
+          - ev-079
+      protection-mechanisms:
+        reason:
+          Device-bound DeviceKey and authenticator 2FA are available for withdrawals and new addresses, with a 48-hour
+          withdrawal block after security changes and saved addresses; the Transfer Policy allows SMS OTP, so a non-SMS factor
+          is not shown as required by default for 75.
+        evidence:
+          - ev-077
+          - ev-024
+          - ev-025
+          - ev-026
+          - ev-027
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-027
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-059
+      - ev-060
+      - ev-075
+      - ev-076
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          12 of the 20 assets are withdrawable on-chain (BTC, ETH, XRP, SOL, TRX, DOGE, LINK, ADA, NEAR, XLM, BCH, HYPE);
+          USDC has no network and 7 are not listed; self-hosted wallets in the user's name are allowed.
+        not_higher: Fewer than 14.
+        evidence:
+          - ev-075
+          - ev-030
+          - ev-031
+          - ev-032
+          - ev-027
+      limits:
+        reason:
+          EUR deposit and withdrawal limits per account level are published, but no crypto withdrawal limits per level
+          (only a per-asset single limit of 500 BTC).
+        evidence:
+          - ev-035
+          - ev-076
+          - ev-036
+      waiting-times:
+        reason:
+          Crypto is returned 'within the first working day following the validation of the request' under ordinary conditions,
+          a stated time that can exceed 24 hours over weekends; not 75 (no maximum of 24 hours or less).
+        evidence:
+          - ev-037
+          - ev-038
+      freeze-policy:
+        reason:
+          Suspension and blocks tied to listed reasons (AML blocks without notice only where the law requires), complaint
+          routes to ADR and Consob, but ordinary termination by Young Platform needs only 30 days' notice, less than two months.
+        evidence:
+          - ev-039
+          - ev-040
+          - ev-041
+          - ev-059
+          - ev-060
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 39
+    confidence: medium
+    evidence:
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-051
+      - ev-054
+      - ev-073
+      - ev-074
+      - ev-075
+      - ev-076
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: 50
+      spread: 50
+    reasons:
+      trading-fees:
+        reason:
+          The app's homepage Buy uses the Base bilateral flow, whose disclosed fee for EUR 1,000 is 1.89 % (EUR 18.90),
+          between 1.00 % and 2.00 %; Pro (0.40 %) is an optional mode.
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-046
+          - ev-074
+      deposit-withdrawal-fees:
+        reason:
+          SEPA deposit EUR 0 + bank withdrawal EUR 1.99 + BTC withdrawal 0.0001 BTC (about EUR 7.2 at about EUR 72,000)
+          = about EUR 9.2, between EUR 5 and 15.
+        evidence:
+          - ev-076
+          - ev-075
+          - ev-051
+      spread:
+        reason:
+          Published Class A (BTC) spread range 0.40-0.80 %, counted at its midpoint 0.60 %; the desk check of 29 small
+          executed buys (median 0.87 %) is in the same band.
+        evidence:
+          - ev-073
+          - ev-047
+          - ev-054
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-007
+      - ev-008
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-080
+      - ev-081
+    sub_scores:
+      licence: 75
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Young Platform S.p.A., the contracting entity, holds a CONSOB/Banca d'Italia MiCA authorisation for custody,
+          exchange, execution, placing, advice, portfolio management and transfer, covering every service it provides (it
+          runs no trading platform).
+        not_higher: It is not a bank, investment firm or EMI and has no service b.
+        evidence:
+          - ev-001
+          - ev-004
+          - ev-007
+          - ev-008
+      warnings:
+        reason:
+          "The census warning lists (including the Consob blackout list) and the live ESMA non-compliant file show no
+          entry (ev-061), I-SCAN has no warning (ev-081), and Banca d'Italia's published sanction measures from 9 Dec 2021
+          to 27 Oct 2026 name no Young Platform or Young Group entity (ev-080); the Consob sanctions bulletin of the contracting
+          entity's other supervisor could not be read (CAPTCHA for scripts, sub-list did not open), so the clean record of
+          75 is not established: not rated."
+        evidence:
+          - ev-061
+          - ev-080
+          - ev-081
+      jurisdiction:
+        reason:
+          Italian entity, Italian law with the consumer forum preserved, and named ADR bodies and a Consob complaint
+          route.
+        not_higher: The ADR body is not named as free and binding on the platform.
+        evidence:
+          - ev-058
+          - ev-059
+          - ev-060
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-035
+      - ev-062
+      - ev-063
+      - ev-064
+      - ev-065
+      - ev-067
+      - ev-068
+      - ev-069
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          Level 1 needs ID front/back, selfie and purposes of use; proof of address, tax return and questionnaire only
+          for higher levels; no retention limit to the legal minimum or no-marketing statement for 100 (retention 10 years).
+        evidence:
+          - ev-063
+          - ev-035
+          - ev-062
+      data-use:
+        reason:
+          'App Store declares tracking and Google Play declares sharing of IDs for advertising, while the policy makes
+          marketing and profiling consent-based (ruling: EEA tracking with consent -> 25).'
+        evidence:
+          - ev-068
+          - ev-069
+          - ev-065
+      data-jurisdiction:
+        reason:
+          Controller Young Platform S.p.A. in Italy; data 'normally' stored in Europe; third-country transfers under
+          SCCs; SCC transfers rule out 100.
+        evidence:
+          - ev-064
+          - ev-067
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-007
+      - ev-023
+      - ev-038
+      - ev-050
+      - ev-060
+      - ev-063
+      - ev-070
+      - ev-073
+      - ev-074
+      - ev-077
+    sub_scores:
+      onboarding: 25
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: documented steps (name, phone with SMS code, e-mail, password, ID and selfie) with
+          stated review times of immediate automatic verification and 2-5 working days for manual review; taking the stated
+          maximum, five working days exceed 72 hours, so 50 is not met and the stated time places it above 72 hours. Confidence
+          estimate.'
+        evidence:
+          - ev-070
+          - ev-063
+      interface:
+        reason: No WhatTheChain interface test on file.
+        evidence:
+          - ev-050
+          - ev-038
+      support-quality:
+        reason: No WhatTheChain support test on file (lead ruling).
+        evidence:
+          - ev-060
+          - ev-077
+      transparency:
+        reason:
+          Dated terms with a fee annex and a live fee page are published; the status page history begins 18 Nov 2025,
+          under 12 months.
+        evidence:
+          - ev-007
+          - ev-073
+          - ev-074
+          - ev-023
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-008
+      - ev-045
+      - ev-046
+      - ev-049
+      - ev-054
+      - ev-073
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          No public book; published pricing fixes the fee but the spread only as a 0.40-0.80 % range with a size penalty,
+          so the all-in cost at EUR 100 and EUR 10,000 is not fixed.
+        evidence:
+          - ev-073
+          - ev-046
+          - ev-054
+      execution-model:
+        reason:
+          The default Base flow has Young Platform as disclosed counterparty at firm quotes; the published execution
+          policy covers only the Pro journey.
+        evidence:
+          - ev-045
+          - ev-008
+          - ev-049
+          - ev-073
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-051
+      - ev-056
+      - ev-076
+    sub_scores:
+      sepa: 50
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          Free SEPA deposits (instant from Italian banks, 15 minutes) and SEPA withdrawals at EUR 1.99, 2-5 working
+          days.
+        not_higher: The withdrawal fee exceeds EUR 1.
+        evidence:
+          - ev-076
+          - ev-056
+          - ev-051
+      cards:
+        reason:
+          Card deposits cost 2.2 % + EUR 0.25 (at most 3 %), and card payouts are offered (2.2 % + EUR 0.25, EUR 20-500);
+          not 100 (no card route at most 1 %).
+        evidence:
+          - ev-076
+          - ev-051
+      local-rails:
+        reason: Rated jurisdiction IT uses EUR.
+        evidence:
+          - ev-051
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,484 @@
+product_id: exchanges/biconomy
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 40
+    confidence: low
+    evidence:
+      - ev-033
+      - ev-035
+      - ev-037
+      - ev-039
+      - ev-042
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-054
+      - ev-056
+      - ev-057
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The full Terms (5 Mar 2025 and live version) were searched and are silent on ownership, segregation and use
+          of customer assets, which is the 25 anchor; 50 needs stated ownership and segregation.
+        evidence:
+          - ev-033
+          - ev-054
+          - ev-047
+          - ev-042
+      proof-of-reserves:
+        reason:
+          Only DefiLlama tracks about USD 100 million in attributed wallets (assets only, no liabilities, no audit),
+          which is the 25 anchor.
+        not_higher: No liability-inclusive proof.
+        evidence:
+          - ev-049
+          - ev-051
+      incidents:
+        reason:
+          Dated searches of SlowMist (all 125 list pages), DefiLlama hacks and rekt.news of 5 Nov 2026 (ev-056, also
+          ev-050) and of SEC EDGAR, CourtListener and web news (data incidents) found no hack, loss or data incident in 36
+          months. The Datavault AI withdrawal requested in June 2026 is still not completed, with no Biconomy statement and
+          no other customers reported (ev-047, ev-048, ev-057); it is a single-customer dispute, not shown as a platform loss.
+          Biconomy has no status page (ev-056), so 100 is not met.
+        evidence:
+          - ev-050
+          - ev-047
+          - ev-048
+          - ev-056
+          - ev-057
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): withdrawals may require an e-mail,
+          Google Authenticator or SMS code (ev-039); no default non-SMS/e-mail factor and no switchable allowlist or new-address
+          delay is documented (the 24-hour hold follows security changes only), so 50 is not met.'
+        evidence:
+          - ev-039
+          - ev-037
+          - ev-035
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 29
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-021
+      - ev-023
+      - ev-029
+      - ev-031
+      - ev-032
+      - ev-035
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-041
+      - ev-053
+      - ev-054
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 0
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, single cases): on-chain withdrawal exists (19 of 20 run assets
+          listed; withdrawability on file only for BTC, ETH and USDT), so the coverage of the list is not established and
+          25 is the floor.'
+        evidence:
+          - ev-053
+          - ev-021
+          - ev-039
+      limits:
+        reason:
+          Crypto withdrawal limits per KYC level are published (0.1 BTC/24 h Lv.1, 20 BTC Lv.2, unlimited Lv.3), but
+          there are no fiat rails and so no fiat limits, which caps at the 50 anchor.
+        evidence:
+          - ev-023
+          - ev-035
+      waiting-times:
+        reason:
+          A typical TxID time of 1 to 60 minutes is stated without a committed maximum (contact support after 6 h is
+          not a maximum), the 50 anchor.
+        evidence:
+          - ev-038
+          - ev-037
+      freeze-policy:
+        reason:
+          "The Terms let Biconomy restrict, suspend or terminate accounts for 'Other reasons deemed necessary by Biconomy'
+          with no notice period (notice only optional, ev-031), and the only dispute route is 'an arbitration institution
+          in Biconomy's jurisdiction' (ev-032), i.e. the BVI where BICONOMY PTE.LTD is registered (FinCEN, ev-041), outside
+          the covered jurisdictions with no complaint route: both 0 conditions."
+        evidence:
+          - ev-054
+          - ev-029
+          - ev-031
+          - ev-032
+          - ev-041
+          - ev-009
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  cost:
+    score: 80
+    confidence: low
+    evidence:
+      - ev-016
+      - ev-017
+      - ev-020
+      - ev-022
+      - ev-030
+      - ev-052
+      - ev-053
+      - ev-055
+      - ev-depth-2026-11-04
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 0
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: BTC/USDT taker 0.1 % at the entry tier (ev-052), at most 0.10
+          %. Other flow: the Buy & Sell card purchase via Alchemy Pay, fee shown only after login (ev-055).'
+        evidence:
+          - ev-052
+          - ev-016
+          - ev-055
+      deposit-withdrawal-fees:
+        reason: No fiat withdrawal is offered (crypto-only rails, card purchase via Alchemy Pay only), which is the 0 anchor.
+        evidence:
+          - ev-053
+          - ev-055
+          - ev-020
+          - ev-030
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the own order book is rated: route 1 median
+          half-spread of BTC/USDT 0.001 bp (ev-depth-2026-11-04), at most 0.10 %.'
+        evidence:
+          - ev-022
+          - ev-017
+          - ev-055
+          - ev-depth-2026-11-04
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 8
+    confidence: low
+    evidence:
+      - ev-002
+      - ev-005
+      - ev-006
+      - ev-032
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-049
+      - ev-054
+      - ev-058
+      - ev-059
+    sub_scores:
+      licence: 0
+      warnings: 25
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          'Biconomy serves Germany (DE App Store, German UI, no exclusion) with no MiCA or BaFin authorisation: the
+          ESMA CASPS and non-compliant files downloaded on 5 Nov 2026 have no Biconomy entry (ev-058) and the BaFin company
+          database returns no result for "Biconomy" (ev-059), as in the census snapshots (ev-042), the 0 anchor.'
+        evidence:
+          - ev-042
+          - ev-041
+          - ev-005
+          - ev-006
+          - ev-002
+          - ev-058
+          - ev-059
+      warnings:
+        reason:
+          "The Alberta Securities Commission caution list (added 1 Apr 2024) names Biconomy Ltd. at biconomy.com as
+          not registered to trade in Alberta, within 36 months; the warning does not state that the platform serves Alberta
+          customers without authorisation, so not 0 (lead: such 'not registered' warnings are graded by age); the OSC 2022
+          warning is older; the FCA/CNMV 'BICONOMY FX' entries are impostor warnings and do not count."
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-043
+          - ev-046
+      jurisdiction:
+        reason:
+          The contracting entity BICONOMY PTE.LTD appears as a BVI registrant (FinCEN, DefiLlama), outside the covered
+          jurisdictions, and the Terms name no law, forum or complaint route (arbitration in 'Biconomy's jurisdiction'), the
+          0 anchor.
+        evidence:
+          - ev-054
+          - ev-032
+          - ev-041
+          - ev-049
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  privacy:
+    score: 18
+    confidence: low
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-014
+      - ev-015
+      - ev-024
+      - ev-025
+      - ev-041
+      - ev-049
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          The privacy policy states collection of the advertising identifier, installed applications and running applications,
+          a 25-anchor fault.
+        evidence:
+          - ev-011
+          - ev-015
+          - ev-024
+          - ev-025
+      data-use:
+        reason:
+          The App Store label declares Device ID used for tracking and third-party advertising, and the policy shares
+          data with distributors and vendors for marketing; EEA marketing is by consent with an unsubscribe option, so advertising
+          use with a refusal option gives 25.
+        evidence:
+          - ev-014
+          - ev-012
+      data-jurisdiction:
+        reason:
+          "The policy names BICONOMY PTE.LTD as controller; the entity is registered in Road Town, BVI (FinCEN, ev-041;
+          DefiLlama, ev-049), outside the covered jurisdictions, and transfers rest only on the user's consent with no named
+          safeguard (ev-010): the 0 anchor."
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-041
+          - ev-049
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-006
+      - ev-013
+      - ev-027
+      - ev-028
+      - ev-037
+      - ev-039
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-054
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No onboarding test and no stated review time, so not rated.
+        evidence:
+          - ev-027
+          - ev-028
+      interface:
+        reason: No interface test on file (lead ruling).
+        evidence:
+          - ev-039
+      support-quality:
+        reason: No support test on file (lead ruling).
+        evidence:
+          - ev-006
+          - ev-037
+          - ev-013
+      transparency:
+        reason:
+          The fee schedule and the customer terms are published (live Terms marked as updated about 10 months ago, earlier
+          version dated 5 Mar 2025); a search found no status page or incident reports, so 75 is not met.
+        evidence:
+          - ev-052
+          - ev-053
+          - ev-054
+          - ev-001
+          - ev-051
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 80
+    confidence: low
+    evidence:
+      - ev-017
+      - ev-020
+      - ev-022
+      - ev-054
+      - ev-depth-2026-11-04
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement, 3 snapshots on 2 days (2026-11-03 to 2026-11-04), pair BTC/USDT: median slippage of
+          a EUR 10,000 market buy 0.0 bp, at most 0.05 % (ev-depth-2026-11-04). The measurement reads the visible public book
+          only.'
+        evidence:
+          - ev-022
+          - ev-020
+          - ev-depth-2026-11-04
+      execution-model:
+        reason:
+          Own order book with real-time matching, but a search of the Terms and help centre found no published matching
+          rules or execution policy, the 50 anchor.
+        evidence:
+          - ev-017
+          - ev-054
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  fiat-access:
+    score: 8
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-030
+      - ev-055
+    sub_scores:
+      sepa: 0
+      cards: 25
+      local-rails: na
+    reasons:
+      sepa:
+        reason: DE is in the SEPA area and the platform offers no SEPA deposits or withdrawals (recorded search), the 0 anchor.
+        evidence:
+          - ev-055
+          - ev-030
+          - ev-020
+      cards:
+        reason:
+          Card funding exists only as a USDT purchase through Alchemy Pay at a reference price of 1.05053 USD per USDT,
+          a cost of about 5 % over par (above 3 %), the 25 anchor.
+        evidence:
+          - ev-055
+      local-rails:
+        reason: Rated jurisdiction uses EUR; SEPA carries fiat access.
+    basis:
+      sepa:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-30'

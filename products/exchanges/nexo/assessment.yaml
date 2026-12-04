@@ -1,0 +1,486 @@
+product_id: exchanges/nexo
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 52
+    confidence: low
+    evidence:
+      - ev-002
+      - ev-004
+      - ev-005
+      - ev-011
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-055
+      - ev-057
+      - ev-058
+      - ev-060
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: null
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          EEA crypto-assets are held by Tangany GmbH, a MiCA CASP authorised for custody and passported into DE, in
+          segregated custody with individualised accounting; Earn lending only by the client's choice.
+        not_higher: No published cold-storage share or insolvency-remoteness statement.
+        evidence:
+          - ev-004
+          - ev-005
+          - ev-011
+          - ev-027
+          - ev-002
+          - ev-029
+      proof-of-reserves:
+        reason:
+          No proof including liabilities after a recorded search of nexo.com; only an asset-side DefiLlama wallet tracking
+          (USD 15.7 million vs USD 7+ billion AUM).
+        evidence:
+          - ev-030
+          - ev-028
+      incidents:
+        reason:
+          'SlowMist lists a 22 May 2025 sandwich attack on a Nexo contract (about USD 31,535 lost, ev-060), a loss within
+          36 months that rules out 75; whether customer assets were affected, whether customers were made whole and when it
+          was disclosed are not recorded, so neither 0, 25 nor 50 is shown in full; the Nov 2025 data-leak claim is unconfirmed.
+          Not rated; listed (loss through a third-party contract). Committee ruling of 2026-11-03: a loss in a Nexo product
+          counts, but whether customer or platform-held assets were lost in the May 2025 contract attack is not known; not
+          rated pending research.'
+        evidence:
+          - ev-060
+          - ev-052
+          - ev-051
+          - ev-053
+          - ev-050
+      protection-mechanisms:
+        reason:
+          Passkey and authenticator 2FA are available, 2FA is required for withdrawals, and optional whitelisting with
+          a delay for new addresses can be switched on; the default 2FA set at sign-up is e-mail, so 75 is not met; no insurance
+          published.
+        evidence:
+          - ev-057
+          - ev-058
+          - ev-055
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-017
+      - ev-023
+      - ev-024
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-054
+      - ev-055
+      - ev-056
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 75
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          '14 of the 20 assets are withdrawable on-chain with networks in the fee schedule (ZEC, HYPE, XMR, USDS, RAIN,
+          USDe not listed): at least 14, short of 18.'
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-056
+      limits:
+        reason:
+          'Published daily limits apply after identity verification: crypto USD 500,000, bank USD 100,000, raisable
+          via Client Care; the 24-hour withdrawal cool-off after a bank or card top-up within 24 h of verification is a holding
+          period, so 100 is not met.'
+        evidence:
+          - ev-054
+          - ev-055
+      waiting-times:
+        reason:
+          Transfers 'may be delayed for up to 24 hours', but a 24-hour cool-off applies after a top-up within 24 h of
+          verification - a hold of 24 h after a deposit in normal operation, which caps at 50.
+        evidence:
+          - ev-055
+      freeze-policy:
+        reason:
+          The EEA Terms allow freezing 'at any time and without liability' on open-ended grounds ('including but not
+          limited to'), notice is optional, and Nexo may terminate 'immediately and without notice'; 'reasonable steps to
+          notify' and recovery of assets after termination keep it off 0.
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-033
+          - ev-035
+          - ev-017
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-014
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-056
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          DLT's schedule has no trading fee above USD 250, but Nexo's fee schedule makes bank-transfer purchases subject
+          to fees 'as shown on the Platform' without a figure; the bank-transfer fee for EUR 1,000 is not disclosed, so not
+          rated.
+        evidence:
+          - ev-014
+          - ev-021
+          - ev-019
+      deposit-withdrawal-fees:
+        reason:
+          SEPA purchase and bank withdrawal fees are only shown on the Platform and the BTC fee is dynamic (example
+          0.0000549 BTC); the round trip cannot be computed.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-056
+      spread:
+        reason:
+          DLT includes an unquantified spread; no range, test purchase or size-dependent quote (the converter's '+0%'
+          has no amount).
+        evidence:
+          - ev-014
+          - ev-020
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 54
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-004
+      - ev-005
+      - ev-011
+      - ev-012
+      - ev-016
+      - ev-017
+      - ev-034
+      - ev-035
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+    sub_scores:
+      licence: 75
+      warnings: null
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          The terms name Tangany GmbH (MiCA CASP for custody and transfer, passported to DE) and DLT Securities GmbH
+          (BaFin investment firm with MiCA Art. 60 notification for exchange and execution in DE) for the crypto services;
+          the Nexo platform entity itself holds no authorisation, so 100 is not met.
+        evidence:
+          - ev-004
+          - ev-005
+          - ev-011
+          - ev-012
+          - ev-002
+          - ev-016
+      warnings:
+        reason:
+          The SEC (USD 22.5 million, 19 Jan 2023), the NYAG settlement (Jan 2023) and the DFPI penalty (Jan 2026) name
+          Nexo Capital Inc. and Nexo Inc. (ev-044 to ev-046), but the EEA Terms contract with an unnamed "entity belonging
+          to the Nexo group" (ev-001) and no evidence names Nexo Capital Inc. as the contracting entity or its parent; the
+          group-company cap needs crypto trading/custody or AML actions within 36 months (the Jan 2023 actions are 45 months
+          old, the DFPI action concerns lending); BaFin/FCA entries name impostor domains (ev-047). Not rated; listed.
+        evidence:
+          - ev-001
+          - ev-044
+          - ev-045
+          - ev-046
+          - ev-047
+      jurisdiction:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0): terms that do not identify the contracting entity are the
+          0 fault: the EEA Terms identify no contracting entity or seat (ev-001); Panama law and courts, no external complaint
+          route (ev-034, ev-035).'
+        evidence:
+          - ev-001
+          - ev-034
+          - ev-035
+          - ev-017
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 14
+    confidence: low
+    evidence:
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+    sub_scores:
+      kyc-scope: null
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          The policy lists biometrics, occupation, employment and source of funds among collected data, but when each
+          is asked (KYC levels) is in the help centre, not read; not rated.
+        evidence:
+          - ev-040
+          - ev-041
+      data-use:
+        reason:
+          Behavioural advertising via service providers and sharing with advertising platforms on consent, and the App
+          Store label declares tracking (25 under the ruling for consent-based tracking in the EEA).
+        evidence:
+          - ev-039
+          - ev-042
+          - ev-043
+      data-jurisdiction:
+        reason:
+          The controller is 'any holding company, subsidiary or entity' of the Nexo group, not identifiable from the
+          policy, although storage is stated as EU cloud.
+        evidence:
+          - ev-037
+          - ev-038
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-014
+      - ev-021
+      - ev-022
+      - ev-036
+      - ev-053
+      - ev-059
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 25
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-005
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-021
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-059
+          - ev-036
+      transparency:
+        reason:
+          Purchase and bank withdrawal fees are only 'shown on the Platform', so fees are only partly published, despite
+          dated Terms and a public status page.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-014
+          - ev-001
+          - ev-053
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-012
+      - ev-014
+      - ev-015
+      - ev-018
+      - ev-020
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason: No public book and no all-in pricing at EUR 100 and EUR 10,000 (spread unquantified).
+        evidence:
+          - ev-014
+          - ev-020
+      execution-model:
+        reason:
+          DLT Securities acts as counterparty at individually agreed prices or as principal broker via a Nexo affiliate
+          outside Europe, with a published MiCAR execution policy.
+        not_higher: Not agency execution or an own book.
+        evidence:
+          - ev-015
+          - ev-018
+          - ev-012
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-053
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      sepa: null
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA deposits and withdrawals exist (SEPA Instant appears on the status page), but the withdrawal fee is only
+          shown on the Platform, so the fee condition of 50 and the >EUR 5 fault cannot be checked.
+        evidence:
+          - ev-019
+          - ev-021
+          - ev-022
+          - ev-053
+      cards:
+        reason:
+          The Nexo help article on card purchases (read 5 Nov 2026) publishes a card processing fee of 1.99 % for cards
+          issued in the EEA (3.49 % for other cards, minimum USD 0.99), no conversion fee for EUR cards, and limits of USD
+          10 to 50,000 per transaction and per day and USD 1,500,000 per month (ev-061); the fee is shown again on the Preview
+          order screen (ev-062). An older blog gives 1.49 % for EU cards (ev-063); with no binding terms deciding, the higher
+          figure (1.99 %) counts. Withdrawals to personal cards are offered (ev-022). Card purchases at most 2.00 %, published
+          with limits, and card payouts; 100 needs a card fee of at most 1.00 %.
+        evidence:
+          - ev-019
+          - ev-021
+          - ev-022
+          - ev-061
+          - ev-062
+          - ev-063
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+        evidence:
+          - ev-021
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

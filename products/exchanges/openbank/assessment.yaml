@@ -1,0 +1,429 @@
+product_id: exchanges/openbank
+method_version: 1.5.0
+rated_for: ES
+criteria:
+  security:
+    score: null
+    confidence: null
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-015
+      - ev-024
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-033
+      - ev-034
+      - ev-038
+      - ev-044
+    sub_scores:
+      custody-model: null
+      proof-of-reserves: 0
+      incidents: null
+      protection-mechanisms: na
+    reasons:
+      custody-model:
+        reason:
+          Open Bank, S.A. is a bank with a MiCA custody notification and a BaFin-authorised sub-custodian (Crypto Finance),
+          and its custody policy extract applies Art. 75 MiCA (ev-008), but the crypto customer contract that would state
+          ownership, segregation and no use without consent is not public and was not read, so neither the 25 fault nor 50/75
+          can be decided (rule 6).
+        evidence:
+          - ev-008
+          - ev-009
+          - ev-003
+          - ev-015
+      proof-of-reserves:
+        reason: No proof of reserves or attestation after a recorded search of the crypto page and all MiCA information PDFs.
+      incidents:
+        reason:
+          'Dated searches of SlowMist, DefiLlama and rekt.news (5 Nov 2026) show no asset loss, and a dated news search
+          for customer-data incidents finds none naming Openbank (ev-034); the May 2024 incident at a third-party-hosted Banco
+          Santander database concerned customers of Santander Spain, Chile and Uruguay and does not name Openbank (ev-033).
+          Since 4 May 2026 the contracting Open Bank, SA is the former Santander Consumer Finance, SA (ev-038, ev-044); incidents
+          of that legal entity under its former name count, and no data-incident search for it is recorded, so the positive
+          source the 75 anchor needs is incomplete: not rated.'
+        evidence:
+          - ev-028
+          - ev-029
+          - ev-030
+          - ev-033
+          - ev-034
+          - ev-038
+          - ev-044
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets leave only through a
+          manual return procedure, so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain
+          withdrawal.'
+        evidence:
+          - ev-024
+          - ev-010
+          - ev-004
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  control:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-010
+      - ev-011
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: na
+      waiting-times: na
+      freeze-policy: null
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Crypto leaves only by manual return to a wallet in the client's own name at approved EU CASPs, and only 4
+          of the 20-asset list are offered.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-002
+          - ev-001
+      limits:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets leave only through a
+          manual return procedure, so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain
+          withdrawal.'
+        evidence:
+          - ev-010
+          - ev-001
+      waiting-times:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), no crypto withdrawals: crypto-assets leave only through a
+          manual return procedure, so this withdrawal sub-criterion is not applicable; the absence is rated once, under on-chain
+          withdrawal.'
+        evidence:
+          - ev-010
+      freeze-policy:
+        reason: Crypto customer contract with suspension and termination clauses is not public; not read.
+        evidence:
+          - ev-010
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-035
+      - ev-036
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: 100
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          '1.49 % of trade value (min EUR 1) debited from the current account: EUR 14.90 on EUR 1,000, within >1.00
+          % to 2.00 %.'
+        evidence:
+          - ev-004
+          - ev-005
+          - ev-006
+      deposit-withdrawal-fees:
+        reason:
+          The current-account fee document in force since 18 Jun 2026 sets SEPA standard and SEPA instant transfers
+          at EUR 0 and maintenance at EUR 0 (ev-035, ev-036). Crypto-assets leave only by the manual return procedure at the
+          published return fee of 4 % (ev-005); the anchor rates a platform without crypto withdrawals on the fiat part with
+          the BTC withdrawal set to zero, and minutes decision 2 rates the absence once, under control.on-chain-withdrawal
+          (25 for the manual return procedure), so the 4 % return fee is named here and not counted again. Round trip EUR
+          0 (SEPA 0, BTC leg set to zero).
+        evidence:
+          - ev-004
+          - ev-005
+          - ev-006
+          - ev-035
+          - ev-036
+      spread:
+        reason: Crypto Finance executes as principal at its own prices; no spread figure, quote or test on file.
+        evidence:
+          - ev-007
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-007
+      - ev-009
+      - ev-013
+      - ev-015
+      - ev-016
+      - ev-021
+      - ev-023
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+    sub_scores:
+      licence: 100
+      warnings: null
+      jurisdiction: null
+    reasons:
+      licence:
+        reason:
+          Open Bank, S.A. is a Spanish bank (prudentially supervised) with a CNMV Art. 60 MiCA notification for custody
+          and execution of orders in ES; principal execution and sub-custody sit with BaFin-authorised Crypto Finance, named
+          in the published policies.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-009
+          - ev-007
+      warnings:
+        reason:
+          "The reported Sepblac AML fine of over EUR 40 million on the parent Banco Santander SA over Openbank's Spanish
+          business rests on two press reports (ev-021, ev-042), the second calling it proposed; no primary record exists:
+          not on the Sepblac site (ev-030), not named in the Sepblac 2025 report (ev-040), not in Santander's 2025 Form 20-F
+          or 2026 EDGAR filings (ev-043), and the 2025 AML sanctions total of EUR 12.8 million (ev-041, secondary) excludes
+          it as a 2025 final sanction. The 25 fault is not shown, and no dated search of the enforcement pages for the parent
+          and for the contracting entity under its former name (Santander Consumer Finance, SA, ev-038) is on file, so the
+          clean record of 75 is not established either: not rated."
+        evidence:
+          - ev-021
+          - ev-030
+          - ev-040
+          - ev-041
+          - ev-042
+          - ev-043
+      jurisdiction:
+        reason:
+          'The contracting entity is Open Bank, SA, Boadilla del Monte, Madrid: since 4 May 2026 the former Santander
+          Consumer Finance, SA (NIF A28122570), which absorbed the old Open Bank, SA and took its name and code 0073 (BOE-A-2026-11394,
+          ev-038; GLEIF, ev-044; ESMA register, ev-039). It is established in a covered jurisdiction and the Bank of Spain
+          Complaints Service is named (ev-023), but the governing law and forum of the crypto contract are not public (ev-031,
+          ev-032), so a lower anchor (50) cannot be excluded: not rated (rule 9).'
+        evidence:
+          - ev-023
+          - ev-001
+          - ev-013
+          - ev-031
+          - ev-032
+          - ev-038
+          - ev-039
+          - ev-044
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: null
+    confidence: null
+    evidence:
+      - ev-013
+      - ev-014
+      - ev-026
+      - ev-027
+    sub_scores:
+      kyc-scope: null
+      data-use: null
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason: Account-opening and KYC documentation not read.
+      data-use:
+        reason:
+          'App Store label declares cross-app tracking and third-party advertising and the policy describes marketing
+          profiling and trackers, but neither a consent nor a refusal option is recorded (lead ruling: null).'
+        evidence:
+          - ev-026
+          - ev-027
+          - ev-014
+      data-jurisdiction:
+        reason:
+          Controller Open Bank, S.A. established in ES (floor 50); the transfer safeguards and storage region were not
+          established in the sections read, so 75 is not met.
+        evidence:
+          - ev-013
+          - ev-014
+    basis:
+      kyc-scope:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-006
+      - ev-011
+      - ev-022
+      - ev-023
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 25
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-001
+      interface:
+        reason: No interface test on file.
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-022
+          - ev-023
+      transparency:
+        reason: Fee schedule and MiCA policy extracts are public, but the crypto customer terms are not published.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-011
+    basis:
+      onboarding:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-005
+      - ev-007
+      - ev-015
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason: Fee fixed at 1.49 % at both sizes but Crypto Finance's principal price is not published; no quotes on file.
+        evidence:
+          - ev-005
+          - ev-007
+      execution-model:
+        reason: Orders go to Crypto Finance as principal under a published execution policy extract.
+        not_higher: No own book or agency execution.
+        evidence:
+          - ev-007
+          - ev-015
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: null
+    confidence: null
+    applicable: false
+    evidence:
+      - ev-001
+      - ev-006
+    sub_scores:
+      sepa: na
+      cards: na
+      local-rails: na
+    reasons:
+      sepa:
+        reason: Purchases debit the customer's Openbank current account directly; no platform account to fund.
+        evidence:
+          - ev-001
+          - ev-006
+      cards:
+        reason: Purchases debit the current account directly.
+        evidence:
+          - ev-001
+          - ev-006
+      local-rails:
+        reason: ES uses EUR.
+        evidence:
+          - ev-001
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

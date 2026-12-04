@@ -1,0 +1,512 @@
+product_id: exchanges/bitvavo
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 61
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-044
+      - ev-065
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-070
+      - ev-072
+      - ev-075
+      - ev-076
+      - ev-097
+      - ev-098
+      - ev-100
+      - ev-101
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 50
+      incidents: 50
+      protection-mechanisms: 75
+    reasons:
+      custody-model:
+        reason:
+          Assets held through bankruptcy-remote Stichting Bitvavo Payments, segregated, in omnibus wallets without Bitvavo
+          assets and not usable for Bitvavo's own account; Bitvavo B.V. is a MiCA CASP for custody passported to DE; lending
+          needs consent.
+        not_higher: No cold-storage share as a number.
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-034
+          - ev-044
+          - ev-001
+          - ev-072
+          - ev-070
+      proof-of-reserves:
+        reason:
+          The Network Firm attestation of assets against user liabilities with a Merkle tree, snapshot 31 Mar 2026 (within
+          12 months, but older than 6 months) and the report only after login, so 75 is not met.
+        not_higher: The attestation's snapshot (31 Mar 2026) is older than 6 months, and the report is shown only after login.
+        evidence:
+          - ev-075
+          - ev-076
+      incidents:
+        reason:
+          No entry in DefiLlama or SlowMist (all 2,336 events to 2 Nov 2026) and no I-SCAN warning (ev-016, ev-101).
+          The dated customer-data search (21 Oct 2026) found the 7 Sep 2022 caching misconfiguration that showed personal
+          data of eight users to other users for about 15 minutes (ev-097, disclosed the same day, AP notified). At 49 months
+          this is a customer-data incident within 37-60 months, which gives 50. The Oct 2025 report of broad internal management
+          access until spring 2024 (ev-098) reports no exposure or misuse, and the investigation outcome was not found, so
+          it is not counted as an incident within 36 months. The status history (ev-100) shows network-level suspensions and
+          an open deposit and withdrawal delay on 5 Nov 2026, none a loss of assets.
+        not_higher: A customer-data incident on 7 Sep 2022 (eight users' data shown to others), 49 months before the assessment.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-097
+          - ev-098
+          - ev-100
+          - ev-101
+      protection-mechanisms:
+        reason:
+          Authenticator-app 2FA is required for crypto withdrawals, withdrawals go only to e-mail-activated address-book
+          entries, and a 24 h block follows security changes.
+        not_higher: No passkey or FIDO key.
+        evidence:
+          - ev-065
+          - ev-066
+          - ev-067
+          - ev-068
+          - ev-018
+          - ev-070
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-20'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-055
+      - ev-068
+      - ev-077
+      - ev-078
+      - ev-079
+      - ev-080
+      - ev-081
+      - ev-085
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 75
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          14 run assets withdrawable with networks in the public assets endpoint; USDT, ZEC, XMR, USDS, RAIN, USDE not
+          listed, so not 18.
+        not_higher:
+          Only 14 assets of the 20-asset list are withdrawable (USDT, ZEC, XMR, USDS, RAIN and USDE not listed),
+          not 18.
+        evidence:
+          - ev-009
+          - ev-055
+          - ev-081
+      limits:
+        reason:
+          Standard limit of EUR 25,000 per 24 h for fiat and crypto for all verified users, with the source-of-funds
+          route to raise it published.
+        not_higher: Below EUR 100,000 and a 24-72 h cooldown applies.
+        evidence:
+          - ev-077
+          - ev-078
+          - ev-079
+      waiting-times:
+        reason:
+          Instructions are processed the same calendar day (a 24 h maximum), but a 24-72 h cooldown after a new account's
+          first deposit is a hold in normal operation, which caps at 50.
+        not_higher: A 24-72 h cooldown after a new account's first deposit holds withdrawals in normal operation.
+        evidence:
+          - ev-080
+          - ev-079
+          - ev-068
+      freeze-policy:
+        reason:
+          Art. 2.19 allows freezing 'at its sole discretion' on suspicions, with no notice clause and possible loss
+          of all rights to the assets; ordinary termination needs only one month; no external complaint route (AFM does not
+          resolve complaints); Dutch courts are available, so not 0.
+        not_higher: Freezing is allowed 'at its sole discretion' on suspicions, without a notice clause.
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-040
+          - ev-041
+          - ev-042
+          - ev-085
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  cost:
+    score: 89
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-020
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-depth-2026-10-21
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: 100
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          The app Buy places a market order on the CLOB at the 0.25 % entry taker fee for BTC/EUR; the opt-in price
+          guarantee carries the same trading fee plus a spread, so every candidate is in the 0.10-0.25 % band.
+        not_higher: The entry-tier taker fee on BTC/EUR is 0.25 %, above 0.10 %.
+        evidence:
+          - ev-050
+          - ev-052
+          - ev-053
+          - ev-049
+          - ev-048
+          - ev-046
+      deposit-withdrawal-fees:
+        reason:
+          'SEPA deposit free, euro withdrawal free, BTC withdrawal 0.000018 BTC (about EUR 1.3): round trip under EUR
+          2.'
+        evidence:
+          - ev-054
+          - ev-056
+          - ev-055
+          - ev-058
+          - ev-057
+          - ev-008
+      spread:
+        reason:
+          "The default app Buy places a market order on Bitvavo's BTC-EUR order book (ev-050), so the route 1 median
+          half-spread applies: 0.068 bp (0.00068 %) over 3 snapshots on 2 days, at most 0.10 %."
+        evidence:
+          - ev-050
+          - ev-020
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  regulatory:
+    score: 86
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-028
+      - ev-042
+      - ev-043
+      - ev-085
+      - ev-096
+    sub_scores:
+      licence: 100
+      warnings: null
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Contracting entity Bitvavo B.V. itself holds an AFM MiCA authorisation covering operation of a trading platform
+          and custody, passported to DE; staking, lending and price guarantee sit outside MiCA but are opt-in.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-028
+          - ev-096
+      warnings:
+        reason:
+          Census warning lists show no entry, but the AFM and DNB enforcement pages could not be searched (404 / access
+          denied), which 75 requires.
+      jurisdiction:
+        reason:
+          Dutch entity, Dutch law with mandatory home consumer law preserved and access to courts, but no external complaint
+          route (AFM copy only, no ombudsman).
+        not_higher: No external complaint route is named (the AFM does not resolve complaints; no ombudsman).
+        evidence:
+          - ev-042
+          - ev-043
+          - ev-085
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-20'
+      warnings:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  privacy:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-021
+      - ev-025
+      - ev-027
+      - ev-087
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-091
+      - ev-092
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          ID photo and video liveness at entry; source of funds on request or above the standard limit; no proof of
+          address at entry.
+        not_higher: The notice does not state retention limited to the legal minimum plus no marketing use.
+        evidence:
+          - ev-087
+          - ev-088
+          - ev-090
+          - ev-021
+      data-use:
+        reason:
+          Hashed identifiers and click IDs go to Meta, Google, TikTok and others; personalised advertising on cookie
+          consent, measurement on legitimate interest; Play declares sharing for advertising.
+        not_higher:
+          Hashed identifiers and click IDs go to Meta, Google, TikTok and others, and Google Play declares sharing
+          for advertising.
+        evidence:
+          - ev-091
+          - ev-021
+          - ev-027
+      data-jurisdiction:
+        reason: Controller Bitvavo B.V. (NL), hosting on AWS in Luxembourg, transfers on adequacy (UK, US DPF) or SCCs.
+        not_higher: SCCs mean transfers not only to adequacy countries.
+        evidence:
+          - ev-089
+          - ev-092
+          - ev-025
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-017
+      - ev-042
+      - ev-051
+      - ev-053
+      - ev-063
+      - ev-067
+      - ev-075
+      - ev-085
+      - ev-086
+      - ev-087
+      - ev-099
+      - ev-100
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-087
+          - ev-063
+      interface:
+        reason: No interface test.
+        evidence:
+          - ev-067
+          - ev-051
+      support-quality:
+        reason: Live chat with human agents daily 07:00-23:00.
+        not_higher: No external complaint route is named and complaints may take up to two months.
+        evidence:
+          - ev-086
+          - ev-085
+      transparency:
+        reason:
+          A fee schedule and a dated User Agreement are published (ev-042, ev-053), and the public status history is
+          browsable in periods back to at least Nov 2025 (Nov 2025 to Feb 2026 through Aug to Nov 2026, read on 5 Nov 2026,
+          ev-099, ev-100), so incident reports cover the last 12 months. The reserve report is below the 75 anchor of proof-of-reserves
+          (ev-075), and audited financial statements were not searched, so 100 is not shown.
+        evidence:
+          - ev-042
+          - ev-053
+          - ev-017
+          - ev-075
+          - ev-099
+          - ev-100
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  liquidity-execution:
+    score: 100
+    confidence: high
+    evidence:
+      - ev-001
+      - ev-020
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 100
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement on BTC/EUR: median slippage of a EUR 10,000 market buy is 0.11 bp (p90 0.29 bp) over
+          3 snapshots on 2 days, none unfilled (ev-depth-2026-10-21). That is at most 5 bp.'
+        evidence:
+          - ev-depth-2026-10-21
+          - ev-020
+      execution-model:
+        reason:
+          Own CLOB with published price-time priority (Trading Rules 7 May 2026) under the MiCA trading-platform authorisation;
+          the RfQ segment and its affiliated counterparty Inveniam B.V. are disclosed.
+        evidence:
+          - ev-047
+          - ev-046
+          - ev-048
+          - ev-001
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-20'
+  fiat-access:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-054
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+    sub_scores:
+      sepa: 75
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason: Free SEPA deposits and withdrawals, with some withdrawals over the instant payments network.
+        not_higher: Instant is not stated in both directions.
+        evidence:
+          - ev-054
+          - ev-056
+          - ev-057
+          - ev-058
+          - ev-059
+      cards:
+        reason: Card, Apple Pay and Google Pay deposits at 1.00 % with a EUR 10,000 limit published.
+        not_higher: No card payouts.
+        evidence:
+          - ev-054
+          - ev-060
+          - ev-059
+          - ev-012
+      local-rails:
+        reason: Rated jurisdiction uses EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'

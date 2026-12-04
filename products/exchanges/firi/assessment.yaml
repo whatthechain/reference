@@ -1,0 +1,457 @@
+product_id: exchanges/firi
+method_version: 1.5.0
+rated_for: 'NO'
+criteria:
+  security:
+    score: 44
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-032
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          "Crypto is held in omnibus wallets segregated legally and operationally and protected in insolvency, by Firi
+          AS itself (MiCA custody, service a), but the Terms let Firi stake customer assets 'without relocation' and credit
+          rewards only to opt-ins, i.e. staking applies regardless of consent: the 50 condition of no use without consent
+          fails and the staking-by-default fault of 25 is shown; not title transfer, lending or rehypothecation (0)."
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-001
+          - ev-002
+          - ev-017
+      proof-of-reserves:
+        reason:
+          Only cold-wallet addresses are published (asset side, no liabilities, attestor or snapshot date), which is
+          the 25 anchor.
+        evidence:
+          - ev-019
+          - ev-032
+      incidents:
+        reason:
+          Dated DefiLlama hacks search and dated web searches for hacks, data breaches and outages (2026-10-29) found
+          nothing within 36 months.
+        not_higher: No status page exists (status.firi.com does not resolve).
+        evidence:
+          - ev-032
+      protection-mechanisms:
+        reason:
+          Withdrawals require approval with the national eID (BankID/MitID) by default, a non-SMS factor; no address
+          allowlist or 24 h delay on new addresses is documented, so 75 is not met.
+        evidence:
+          - ev-018
+          - ev-017
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 44
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-020
+      - ev-021
+      - ev-022
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          10 of the 20-asset list are withdrawable (BTC, ETH, XRP, ADA, SOL, USDC, BNB, LINK, DOGE, XLM); the other
+          10 are not offered, so 14 for 75 is not reached.
+        evidence:
+          - ev-010
+      limits:
+        reason:
+          Withdrawal limit of NOK 300,000 per 24 h for fiat and crypto (above EUR 10,000) is published, but no verification
+          levels or way to raise the limits are published, so 75 is not met.
+        evidence:
+          - ev-011
+      waiting-times:
+        reason:
+          'The fee page states withdrawals are normally processed on confirmation and larger amounts may take up to
+          24 hours, but the Terms commit only to initiating a transfer by the end of the next business day, which can exceed
+          24 hours (weekends): a typical time with a contractual bound beyond 24 hours, so 50, not 75.'
+        evidence:
+          - ev-012
+      freeze-policy:
+        reason:
+          "Terms 2.6 let Firi terminate or restrict services, deposits and withdrawals 'without prior notice and at
+          its sole discretion' (on listed grounds) and state no ordinary-termination notice period: the 25 faults 'sole
+          discretion' and 'without notice where the law would allow notice' are shown; Finansklagenemnda is named and crypto
+          can be withdrawn after termination."
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-022
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-014
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 50
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The fee page documents that BTC is bought as a market order on Firi's BTCNOK book at 0.7 % per trade (bank
+          deposit free), above 0.25 % and at most 1.00 %.
+        evidence:
+          - ev-008
+          - ev-009
+      deposit-withdrawal-fees:
+        reason:
+          'NOK bank deposit free, NOK withdrawal NOK 69 (about EUR 6) and BTC withdrawal 0.0001 BTC (about EUR 7.2 at
+          BTC/USD 80,911, EUR/USD 1.118 on 29 Oct 2026): about EUR 13, within EUR 5–15.'
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-010
+      spread:
+        reason:
+          Default BTC flow is the own BTCNOK book, but there is no route 1 measurement in summary.csv; two point snapshots
+          (half-spread 0.49 % and 0.54 %) are not a median measurement.
+        evidence:
+          - ev-014
+          - ev-009
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 93
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-022
+      - ev-030
+      - ev-031
+      - ev-033
+      - ev-038
+    sub_scores:
+      licence: 100
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Firi AS, the contracting entity, holds a MiCA authorisation from Finanstilsynet covering custody (a), operating
+          a trading platform (b), exchange, execution and transfer, and is an e-money institution.
+        evidence:
+          - ev-001
+          - ev-002
+      warnings:
+        reason:
+          "The Danish FSA's 2024 AML inspection of Firi's Danish branch (same legal entity) issued orders and a reprimand
+          (ev-030); under the committee ruling of 2026-11-03 the reprimand counts as a penalty for AML failings (25), which
+          excludes 75. The home supervisor's site was searched on 5 Nov 2026 for 'Firi' and 'Miraiex' (ev-033): no inspection
+          report, sanction or warning naming Firi, only the CASP authorisation news, consultations and the MiCA page; I-SCAN,
+          the census warning lists and the FinCEN list name no Firi entity (ev-031, ev-038). The enforcement pages of the
+          Danish FSA, where the branch was supervised, have not been read for the last 60 months, so a lower fault (a bar)
+          cannot yet be excluded and the sub-criterion stays not rated (rule 9)."
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-033
+          - ev-038
+      jurisdiction:
+        reason:
+          Firi AS is established in NO, Norwegian courts and law apply (mandatory DK/SE law preserved), and Finansklagenemnda
+          is named; whether its decisions bind Firi and the route is free is not recorded, so 100 is not shown.
+        evidence:
+          - ev-003
+          - ev-022
+          - ev-001
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-034
+      - ev-035
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          "Committee ruling of 2026-11-03 (method 1.5.0, KYC scope): identity by BankID/MitID, a recognised national
+          electronic ID that counts as identity document and liveness check; source of funds, purpose and intended use 'may'
+          be collected (ev-025), not shown as asked of every customer; the device fingerprints and geolocation of ev-024 are
+          not hardware identifiers or precise location."
+        evidence:
+          - ev-024
+          - ev-025
+      data-use:
+        reason:
+          "The App Store label declares usage data used to track the user across other companies' apps and websites
+          and linked for third-party advertising (ev-026); it is more data-using than the policy and decides (25 band, advertising
+          tracking). Firi itself offers a way to refuse: the privacy policy, read in full, states that data are not shared
+          with third parties for marketing without consent and that marketing e-mails need consent (ev-035), and the cookie
+          policy runs statistics and marketing cookies only on explicit consent with the toggles off by default, adjustable
+          under 'Customize settings' (ev-034). The banner of 5 Nov 2026 has no first-layer reject button, but the consent
+          choice is the platform's own, so the 0 fault (no way to refuse) is not shown. The store label declares tracking,
+          so 50 is not met."
+        evidence:
+          - ev-024
+          - ev-026
+          - ev-034
+          - ev-035
+      data-jurisdiction:
+        reason:
+          "Controller Firi AS in NO (EEA), and the privacy policy states storage in the EU/EEA (ev-024, ev-035), but
+          the policy names no processors or transfer safeguards, and the cookie policy says that with consent Google, Meta
+          or Intercom may process data outside the EU/EEA under 'applicable legal mechanisms' it does not name (ev-034):
+          transfers to third countries without named safeguards. 75 needs transfers out of the region only under adequacy
+          decisions, standard contractual clauses or binding corporate rules."
+        evidence:
+          - ev-024
+          - ev-001
+          - ev-034
+          - ev-035
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-003
+      - ev-007
+      - ev-012
+      - ev-018
+      - ev-019
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-029
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-018
+          - ev-024
+      interface:
+        reason: No test result on file.
+        evidence:
+          - ev-029
+          - ev-012
+      support-quality:
+        reason: No test result on file.
+        evidence:
+          - ev-023
+          - ev-022
+      transparency:
+        reason:
+          Dated fee page (19 Aug 2026) and dated Terms (1 Jun 2026) are published; no status page or incident reports,
+          so 75 is not met.
+        evidence:
+          - ev-007
+          - ev-003
+          - ev-019
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-013
+      - ev-014
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-036
+      - ev-037
+    sub_scores:
+      depth-slippage: null
+      execution-model: 100
+    reasons:
+      depth-slippage:
+        reason: BTCNOK book has a public endpoint but no route 1 measurement is on file.
+        evidence:
+          - ev-014
+          - ev-013
+      execution-model:
+        reason:
+          Own central limit order book with published price-time priority (Trading Platform Operating Rules, ev-028);
+          Firi's MiCA art. 72 conflicts-of-interest disclosure (11 Jun 2026, ev-036) states that Firi is not a party to order-book
+          trades, discloses the principal roles in Direct Trade and Firi Black, the single OTC liquidity provider and the
+          conflict between operating the order book and custody, with the mitigation measures, and names no affiliated venue
+          (75). Firi AS operates the book under its MiCA authorisation for operating a trading platform (service b) from Finanstilsynet
+          in the rated jurisdiction NO (ESMA register, ev-037), with its operating rules published and the platform itself
+          as the venue of the default BTCNOK flow.
+        evidence:
+          - ev-028
+          - ev-027
+          - ev-029
+          - ev-001
+          - ev-036
+          - ev-037
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 15
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-011
+      - ev-013
+    sub_scores:
+      sepa: 0
+      cards: 25
+      local-rails: 25
+    reasons:
+      sepa:
+        reason:
+          NO is in the SEPA area and Firi offers no EUR/SEPA deposits or withdrawals (fiat only NOK, SEK, DKK by domestic
+          transfer).
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-013
+      cards:
+        reason: Card and Apple/Google Pay deposits or purchases cost 3.9 %, above 3.00 %; no card payouts.
+        evidence:
+          - ev-007
+          - ev-011
+      local-rails:
+        reason:
+          NOK by domestic bank transfer (deposit free), but the NOK withdrawal costs NOK 69, more than the equivalent
+          of EUR 5.
+        evidence:
+          - ev-007
+          - ev-008
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

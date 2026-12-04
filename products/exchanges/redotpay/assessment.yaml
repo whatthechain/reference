@@ -1,0 +1,483 @@
+product_id: exchanges/redotpay
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 26
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-022
+      - ev-029
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-040
+      - ev-043
+      - ev-047
+      - ev-055
+    sub_scores:
+      custody-model: 0
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The Custodian Account terms (read 30 Oct 2026) authorise the Group and custodian to place, pledge or otherwise
+          deploy pooled customer balances for settlement, liquidity and treasury purposes and to move them to third-party
+          exchanges, without consent to a named product, despite ring-fenced omnibus wallets.
+        evidence:
+          - ev-043
+          - ev-008
+          - ev-040
+      proof-of-reserves:
+        reason:
+          No proof of reserves, attestation or reserve disclosure after a recorded search of the help centre, terms,
+          redotpay.com pages and DefiLlama.
+      incidents:
+        reason:
+          'Dated searches on 5 Nov 2026 of the DefiLlama hacks API, the rekt.news leaderboard and SlowMist Hacked (Exchange
+          pages 1-10) found no entry for RedotPay or Red Dot (ev-055; earlier reads ev-035, ev-036, ev-047), and a dated news
+          search on 5 Nov 2026 for data breaches, data leaks, hacks and outages (query recorded in the research file) found
+          no RedotPay incident, only RedotPay security posts, unrelated payment-sector breaches and company news: both searches
+          the 75 anchor requires.'
+        not_higher: No status-page history is on file.
+        evidence:
+          - ev-035
+          - ev-036
+          - ev-047
+          - ev-037
+          - ev-055
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): passkey, Google Authenticator,
+          e-mail and phone factors can be linked and withdrawals need verification; no non-SMS factor required by default
+          and no allowlist or delay, so 50 is not met.'
+        evidence:
+          - ev-029
+          - ev-022
+          - ev-008
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-013
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-041
+      - ev-042
+    sub_scores:
+      on-chain-withdrawal: null
+      limits: null
+      waiting-times: 75
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          On-chain withdrawal exists; 9 of the 20 assets are named in help articles and announcements (BTC, ETH, USDT,
+          BNB, XRP, USDC, SOL, TRX, BCH), but the full list is shown only in the app, so neither the 25 fault (fewer than
+          10) nor 50 can be confirmed.
+        evidence:
+          - ev-013
+          - ev-022
+          - ev-025
+      limits:
+        reason:
+          Only card limits and per-asset minimums are published; no search for crypto or fiat withdrawal limits is recorded,
+          so the 25 anchor ('no figures after a recorded search') cannot be applied (rule 3).
+        evidence:
+          - ev-026
+          - ev-024
+      waiting-times:
+        reason:
+          'Help centre states processing within 1-2 hours on weekdays and up to 24 hours otherwise before network confirmation:
+          a stated maximum of 24 hours.'
+        not_higher: No WhatTheChain withdrawal test.
+        evidence:
+          - ev-023
+      freeze-policy:
+        reason:
+          The current terms (15 Oct 2026, ev-041) let the Group freeze or close accounts and refuse withdrawals without
+          notice in its sole and absolute discretion, with no compensation (25 faults); freezing is tied to listed Events
+          of Default and balances are refunded on termination (ev-005), so the 0 condition (freeze, liquidate or confiscate
+          for any reason) is not shown.
+        evidence:
+          - ev-041
+          - ev-042
+          - ev-004
+          - ev-005
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-009
+      - ev-014
+      - ev-015
+      - ev-017
+      - ev-020
+      - ev-021
+      - ev-024
+      - ev-027
+      - ev-044
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-051
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          "No published fee for a EUR 1,000 BTC purchase: swaps state the fee only in a quote, card Buy Coins states
+          no fee; the Buy button's flow is not documented."
+        evidence:
+          - ev-009
+          - ev-044
+          - ev-014
+          - ev-015
+          - ev-017
+      deposit-withdrawal-fees:
+        reason:
+          'EUR deposits are free (ev-048, ev-020). Whether EUR can be withdrawn to a linked bank account conflicts:
+          the article of 30 Jul 2026 says it can (ev-049), the Currency account FAQ of 4 Sep 2026 says withdrawals are not
+          yet available (ev-048); EUR payouts by SEPA from the crypto balance exist through International Transfer, with the
+          fee shown only on screen (ev-050). The 0 fault (no fiat withdrawal) is therefore not shown, and neither a payout
+          fee nor a BTC withdrawal fee is published (ev-051), so the round trip cannot be costed: not rated.'
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-024
+          - ev-048
+          - ev-049
+          - ev-050
+          - ev-051
+      spread:
+        reason: Principal OTC swaps with no published spread, no pre-login quote or test purchase on file.
+        evidence:
+          - ev-009
+          - ev-044
+          - ev-027
+    basis:
+      trading-fees:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 7
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-033
+      - ev-034
+      - ev-038
+      - ev-040
+      - ev-042
+      - ev-046
+      - ev-053
+      - ev-054
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      licence: 0
+      warnings: null
+      jurisdiction: 25
+    reasons:
+      licence:
+        reason:
+          RedotPay serves German customers (DE app store listing offering EUR deposits) with no MiCA or BaFin authorisation
+          of any group entity; a reverse-solicitation clause does not replace the authorisation.
+        evidence:
+          - ev-033
+          - ev-034
+          - ev-040
+          - ev-042
+          - ev-038
+      warnings:
+        reason:
+          "Dated searches name no action against a RedotPay entity: FinCEN enforcement actions and the SFC alert list
+          (ev-053, ev-054), census lists and I-SCAN (ev-033, ev-046), NMLS (ev-059), the Hong Kong TCSP register and disciplinary
+          highlights for Red Dot Trust Limited (ev-057, ev-058), the CNV PSAV register, sumarios, suspensions and warnings
+          (RedotX (Tango) Limited S.S.E. is no. 144, ev-060, ev-061), and the Panama SMV and SBP sanctions and alerts (ev-062).
+          Montana does not regulate money transmitters, so Red Dot Payment Inc. holds only a FinCEN MSB registration (ev-056,
+          ev-063). Still open: whether Red F. Technology Limited or Red Dot Technology Limited holds a Hong Kong licence,
+          and that supervisor's record; no Panama authorisation of RedotX Global (Panama) S.A. is on file. The dated search
+          the 75 anchor needs is not complete: not rated."
+        evidence:
+          - ev-033
+          - ev-046
+          - ev-053
+          - ev-054
+          - ev-059
+          - ev-060
+          - ev-061
+          - ev-062
+          - ev-063
+      jurisdiction:
+        reason:
+          Contracting entities identified (Hong Kong group, Panama, Montana), Hong Kong law and HKIAC arbitration seated
+          in Hong Kong, no out-of-court route in Germany; no class-action waiver shown, so not 0.
+        evidence:
+          - ev-042
+          - ev-040
+          - ev-006
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  privacy:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-028
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-045
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 25
+    reasons:
+      kyc-scope:
+        reason:
+          Every user must pass KYC with ID, face scan and residential address plus a 4-5 question questionnaire and
+          possibly a personal statement, i.e. data beyond identity verification with liveness at entry.
+        evidence:
+          - ev-028
+      data-use:
+        reason:
+          'App Store DE label declares tracking and third-party advertising; the policy shares data with advertising
+          partners only with consent (ruling: EEA tracking with consent -> 25).'
+        evidence:
+          - ev-038
+          - ev-010
+          - ev-039
+      data-jurisdiction:
+        reason:
+          Controller is the Hong Kong RedotPay Group, outside the covered jurisdictions; transfers rest on contractual
+          measures (EU SCCs).
+        evidence:
+          - ev-045
+          - ev-010
+          - ev-040
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-013
+      - ev-016
+      - ev-022
+      - ev-024
+      - ev-026
+      - ev-028
+      - ev-040
+      - ev-044
+      - ev-045
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 25
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-028
+      interface:
+        reason: No WhatTheChain interface test on file.
+        evidence:
+          - ev-024
+          - ev-022
+      support-quality:
+        reason: No WhatTheChain support test on file (lead ruling).
+        evidence:
+          - ev-013
+          - ev-016
+      transparency:
+        reason:
+          Dated terms and a card fee table are published, but swap and crypto withdrawal fees appear only in the app
+          or in quotes, so fees are only partly published.
+        evidence:
+          - ev-026
+          - ev-040
+          - ev-045
+          - ev-044
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-009
+      - ev-043
+      - ev-044
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason: No public order book, no pre-login quotes and no published all-in pricing at EUR 100 and EUR 10,000.
+        evidence:
+          - ev-009
+      execution-model:
+        reason:
+          Red Dot Payment acts as principal and counterparty with a disclosed material interest; no order execution
+          policy is published.
+        evidence:
+          - ev-044
+          - ev-009
+          - ev-043
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  fiat-access:
+    score: 25
+    confidence: low
+    evidence:
+      - ev-014
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-026
+      - ev-048
+      - ev-049
+      - ev-050
+    sub_scores:
+      sepa: 25
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          'SEPA deposits are free and take 1 to 3 business days (ev-048, ev-019), which meets the 25 anchor in full.
+          EUR withdrawals to a linked bank account: the provider statements conflict (available per the article of 30 Jul
+          2026, ev-049; not yet available per the FAQ of 4 Sep 2026, ev-048); SEPA payouts from crypto through International
+          Transfer exist with the fee shown only on screen (ev-050). Every reading of the conflict gives at least 25 and the
+          only lower anchor (0, no SEPA at all) is shown not to apply; the payout fee not published decides 50, so 25 (floor,
+          rule 9), with the conflict keeping confidence low.'
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-021
+          - ev-048
+          - ev-049
+          - ev-050
+      cards:
+        reason: Card purchases (Buy Coins) exist, fee not stated; no card payouts; no fee band applicable.
+        evidence:
+          - ev-014
+          - ev-026
+      local-rails:
+        reason: Rated jurisdiction DE uses EUR.
+        evidence:
+          - ev-019
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,455 @@
+product_id: exchanges/ourbit
+method_version: 1.5.0
+rated_for: GB
+criteria:
+  security:
+    score: 44
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-006
+      - ev-007
+      - ev-019
+      - ev-020
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-039
+      - ev-040
+      - ev-043
+      - ev-045
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          The Agreement, read in full, says only that 'Ourbit maintains full custody of the assets' and is silent on
+          customer ownership, segregation, lending and insolvency.
+        not_higher: No segregation or no-use terms.
+        evidence:
+          - ev-007
+          - ev-001
+          - ev-006
+      proof-of-reserves:
+        reason:
+          Ourbit publishes reserve wallets with addresses and a Merkle-tree check of user balances (ev-019) and DefiLlama
+          tracks assets only (ev-020), but the page gives no snapshot date, ratio or attestor (only block heights); the asset-side
+          disclosure meets 25 in full, while 50 needs a liability proof shown to be within 12 months, which no evidence item
+          dates (rule 9 floor, confidence low).
+        evidence:
+          - ev-019
+          - ev-020
+      incidents:
+        reason:
+          Dated searches of 5 Nov 2026 of SlowMist (all 118 pages), rekt.news and DefiLlama (ev-045), with the earlier
+          DefiLlama, CourtListener and announcement searches (ev-039, ev-040) and a news search, found no loss or data incident.
+        not_higher: The Network Status page shows the current state only, with no 12-month history (ev-043).
+        evidence:
+          - ev-039
+          - ev-040
+          - ev-043
+          - ev-045
+      protection-mechanisms:
+        reason:
+          Withdrawals are confirmed with an e-mail code plus a Google Authenticator code (non-SMS factor required by
+          default, 50); no address allowlist or delay after security changes found, so not 75, although passkeys are offered.
+        evidence:
+          - ev-024
+          - ev-023
+          - ev-022
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-017
+      - ev-018
+      - ev-021
+      - ev-025
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 0
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The Network Status JSON shows withdrawal enabled for 14 of the 20 assets with networks and fees per asset;
+          TRX and USDS disabled, ZEC status not shown, XMR/RAIN/USDE not listed, so fewer than 18.
+        evidence:
+          - ev-018
+          - ev-017
+      limits:
+        reason:
+          Crypto withdrawal limits per level are published (30 BTC per 24 h unverified, 200 BTC after Advanced Verification),
+          but Ourbit offers no fiat withdrawals and so no fiat limits, the 50 anchor.
+        evidence:
+          - ev-021
+          - ev-013
+          - ev-008
+      waiting-times:
+        reason:
+          A TxID is 'typically generated within 1-60 minutes', with support to be contacted after 6 hours, but no maximum
+          is stated, so 50.
+        evidence:
+          - ev-025
+      freeze-policy:
+        reason:
+          The Agreement allows suspension and permanent freezing 'in its sole and absolute discretion, without prior
+          notice ... for any reason', with post-closure withdrawal subject to Ourbit's eligibility determination, and names
+          only HKIAC arbitration in Hong Kong (outside the covered jurisdictions) with no external complaint route, the 0
+          anchor.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-011
+          - ev-012
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-026
+      - ev-041
+      - ev-depth-2026-11-04
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 0
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: BTC/USDT taker 0.000 % at the entry tier. Other flow: the Mercuryo
+          purchase, fee shown only after amount entry (ev-026).'
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-026
+      deposit-withdrawal-fees:
+        reason: Ourbit states that it provides no legal-tender deposit or withdrawal, so no fiat withdrawal is offered.
+        evidence:
+          - ev-008
+          - ev-017
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the own order book is rated: route 1 median
+          half-spread of BTC/USDT 0.001 bp (ev-depth-2026-11-04), at most 0.10 %.'
+        evidence:
+          - ev-041
+          - ev-026
+          - ev-depth-2026-11-04
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-012
+      - ev-033
+      - ev-034
+      - ev-036
+      - ev-038
+      - ev-044
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          Ourbit serves GB (not excluded) without FCA cryptoasset registration (FCA register searched), and the FCA
+          lists it as an unauthorised firm.
+        evidence:
+          - ev-038
+          - ev-033
+          - ev-034
+          - ev-002
+      warnings:
+        reason:
+          Arkansas ordered Ourbit Holdings, LTD, the contracting entity, on 1 Jul 2025 to cease money transmission in
+          Arkansas until licensed (ev-036), a bar by a supervisor within 60 months. The FCA warning list entry for Ourbit
+          at www.ourbit.com (14 May 2026, ev-033), still listed on I-SCAN on 5 Nov 2026 (ev-034, ev-044), is a current entry
+          on the rated jurisdiction's list of firms providing services without permission, also the 0 case under the committee
+          ruling of 2026-11-03. The AMF Quebec warning of 28 Dec 2023 (ev-035) concerns m.ourbit.vip, whose operator is not
+          established.
+        evidence:
+          - ev-033
+          - ev-034
+          - ev-036
+          - ev-044
+      jurisdiction:
+        reason:
+          Contracting entity Ourbit Holdings Ltd. is established in the BVI, outside the covered jurisdictions, and
+          the Agreement requires HKIAC arbitration in Hong Kong with a class-action waiver and no complaint route.
+        evidence:
+          - ev-001
+          - ev-012
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-30'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-021
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          The Privacy Policy states collection of IMEI, MAC address, SIM serial number and Advertising ID, a 25-anchor
+          fault.
+        evidence:
+          - ev-027
+          - ev-021
+      data-use:
+        reason:
+          'Targeted marketing, data from advertising partners and Google advertising cookies, with an opt-out by e-mail:
+          advertising use in GB with a refusal option, 25.'
+        evidence:
+          - ev-028
+          - ev-030
+          - ev-031
+      data-jurisdiction:
+        reason:
+          The Privacy Policy names no controller entity (only 'Ourbit Trading Platform'), so the controller cannot be
+          identified from it.
+        evidence:
+          - ev-029
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-015
+      - ev-021
+      - ev-024
+      - ev-026
+      - ev-029
+      - ev-032
+      - ev-043
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "Estimate without a test: stated verification result 'within 48 hours' (at most 72 h) and a first purchase
+          only through Mercuryo, with no instant rail of the platform shown, so 50."
+        evidence:
+          - ev-021
+          - ev-026
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-024
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-032
+      transparency:
+        reason: Public fee page and User Agreement dated 30 May 2026.
+        not_higher: The status page has no history and there are no incident reports.
+        evidence:
+          - ev-015
+          - ev-001
+          - ev-029
+          - ev-043
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-016
+      - ev-041
+      - ev-depth-2026-11-04
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement, 3 snapshots on 2 days (2026-11-03 to 2026-11-04), pair BTC/USDT: median slippage of
+          a EUR 10,000 market buy 0.0 bp, at most 0.05 % (ev-depth-2026-11-04). The measurement reads the visible public book
+          only.'
+        evidence:
+          - ev-041
+          - ev-depth-2026-11-04
+      execution-model:
+        reason:
+          Own order book ('matchmaker ... not a buyer or seller') without published matching rules or execution policy,
+          the 50 anchor.
+        evidence:
+          - ev-008
+          - ev-016
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-008
+      - ev-016
+      - ev-026
+      - ev-046
+      - ev-047
+    sub_scores:
+      sepa: 0
+      cards: null
+      local-rails: null
+    reasons:
+      sepa:
+        reason:
+          GB is in the SEPA area (lead ruling) and Ourbit states that it offers no fiat deposit or withdrawal, the 0
+          anchor.
+        evidence:
+          - ev-008
+          - ev-026
+      cards:
+        reason:
+          Card payments exist only through Mercuryo, whose fees Ourbit does not publish; card funding exists (not 0)
+          but no fee is on file to place it in a band.
+        evidence:
+          - ev-026
+          - ev-008
+      local-rails:
+        reason:
+          No GBP rail or pair on the platform; the Buy Crypto page read from the EEA (5 Nov 2026) lists VND, HKD, TWD,
+          USD, ISK, BRL and ARS through Mercuryo only, without GBP (ev-046). Mercuryo's own currency list includes GBP (ev-047),
+          but whether Ourbit offers GBP to a GB visitor was not read, so neither 0 (not supported) nor 25 (third-party service)
+          is shown.
+        evidence:
+          - ev-026
+          - ev-016
+          - ev-046
+          - ev-047
+    basis:
+      sepa:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'

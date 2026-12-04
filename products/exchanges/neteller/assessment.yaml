@@ -1,0 +1,479 @@
+product_id: exchanges/neteller
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 49
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-021
+      - ev-022
+      - ev-037
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-074
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          Crypto held absolutely on trust in segregated omnibus accounts at the named Coinbase Luxembourg S.A. (CSSF
+          MiCA custody), outside insolvency and not used for Neteller's account.
+        not_higher: No cold-storage share published.
+        evidence:
+          - ev-010
+          - ev-021
+          - ev-022
+          - ev-058
+      proof-of-reserves:
+        reason:
+          No proof of reserves or attestation after a recorded search of the crypto pages, terms, risk statement, help
+          centre and DefiLlama; daily reconciliation is stated without a report.
+        evidence:
+          - ev-022
+      incidents:
+        reason:
+          Dated searches of DefiLlama, rekt.news, SlowMist (ev-074), the 2025 20-F and the web found no loss or customer-data
+          incident within 60 months (the 2009-10 breach is older). The Paysafe status history read for Aug 2025 to Oct 2026
+          (ev-066) lists a critical 'Service Disruption - Neteller' (2 Aug 2025) and other disruptions without durations,
+          so it does not show that no platform-wide withdrawal suspension exceeded 24 hours; floor at 75.
+        evidence:
+          - ev-064
+          - ev-065
+          - ev-067
+          - ev-068
+          - ev-066
+          - ev-074
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): crypto withdrawals are confirmed
+          with the Secure ID PIN, which trusted devices can skip (ev-037, ev-055 to ev-057); no authenticator or device-bound
+          factor is shown as required and no allowlist or delay, so 50 is not met.'
+        evidence:
+          - ev-037
+          - ev-055
+          - ev-056
+          - ev-057
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 35
+    confidence: low
+    evidence:
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-041
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-075
+      - ev-076
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 25
+      waiting-times: 75
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Withdrawal to external addresses exists; 11 assets of the 20-asset list are listed (ev-014), but the provider
+          states that supported assets and networks are shown only at the first step of a withdrawal in the account and that
+          USDT is not available in the EEA (ev-075), and the public withdrawals page gives no per-asset list (ev-076), so
+          10 withdrawable assets are not established (floor 25).
+        evidence:
+          - ev-014
+          - ev-037
+          - ev-038
+          - ev-039
+          - ev-075
+          - ev-076
+      limits:
+        reason:
+          Limits per verification level are shown only in the account; only the EUR 1,000 per non-custodial withdrawal
+          is published.
+        evidence:
+          - ev-037
+          - ev-041
+          - ev-015
+      waiting-times:
+        reason:
+          'Help articles state crypto withdrawals take up to 24 hours to post on-chain (usually 5-60 minutes): a 24-hour
+          maximum.'
+        not_higher: No test.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-016
+      freeze-policy:
+        reason:
+          "Section 16.4 lets Neteller 'at our discretion' suspend, hold funds or close 'at any time without notice',
+          including for business or reputational risk (ev-049), and the closure help says Neteller may close 'with or without
+          notice' on 'valid grounds' (ev-046): suspension at its discretion without notice where the law would allow notice,
+          the 25 fault, despite three months' ordinary notice (ev-048) and the FSPO route (ev-051)."
+        evidence:
+          - ev-049
+          - ev-046
+          - ev-048
+          - ev-050
+          - ev-051
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 17
+    confidence: low
+    evidence:
+      - ev-009
+      - ev-024
+      - ev-026
+      - ev-027
+      - ev-030
+      - ev-034
+      - ev-040
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: 0
+      spread: null
+    reasons:
+      trading-fees:
+        reason: 'Instant order from the EUR balance: 1.50 % (EUR 15.00 on EUR 1,000).'
+        evidence:
+          - ev-034
+          - ev-024
+      deposit-withdrawal-fees:
+        reason:
+          "EUR 1,000 round trip: bank-transfer deposit 1 % (EUR 10; the bank-transfer page states 'only 1% fees',
+          ev-030, within the fee page's '0-1 %' for local bank deposit, ev-026) + bank withdrawal 1.75 % (EUR 17.50) +
+          BTC withdrawal from the crypto balance 1.5 % (EUR 15) plus network fee (ev-027) = over EUR 42.50, above EUR 40."
+        evidence:
+          - ev-026
+          - ev-030
+          - ev-027
+      spread:
+        reason: A spread exists but no figure or range is published; no quote or test.
+        evidence:
+          - ev-034
+          - ev-040
+          - ev-009
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 88
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-047
+      - ev-051
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-063
+      - ev-077
+      - ev-078
+      - ev-080
+      - ev-081
+      - ev-082
+      - ev-083
+      - ev-084
+    sub_scores:
+      licence: 100
+      warnings: 75
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Paysafe Payment Solutions Limited holds MiCA authorisation for custody, exchange and transfer passported to
+          DE and is itself a CBI-authorised e-money institution.
+        evidence:
+          - ev-058
+          - ev-059
+          - ev-020
+      warnings:
+        reason:
+          'Dated searches now cover every supervisor of the contracting entity Paysafe Payment Solutions Limited (Ireland)
+          and the Paysafe group (including the UK EMI Paysafe Financial Services Limited) for 60 months: Central Bank of Ireland
+          enforcement actions 2 Dec 2021 to Oct 2026 (ev-077, ev-080), FCA Register record with no disciplinary history (ev-081),
+          FCA publications search with no final, decision or supervisory notice naming Paysafe, Skrill or Neteller (ev-083)
+          and FinCEN (ev-082). None names the contracting entity, its parent or a group company; the only FCA notice is a
+          clone entry, which does not count.'
+        not_higher: The searches do not cover the entities' whole history.
+        evidence:
+          - ev-063
+          - ev-058
+          - ev-060
+          - ev-061
+          - ev-077
+          - ev-078
+          - ev-080
+          - ev-083
+          - ev-084
+          - ev-081
+          - ev-082
+      jurisdiction:
+        reason: IE entity, Irish law and courts, FSPO named.
+        not_higher: DE home courts and home law are not preserved in the terms.
+        evidence:
+          - ev-051
+          - ev-047
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-042
+      - ev-043
+      - ev-045
+      - ev-069
+      - ev-070
+      - ev-071
+      - ev-072
+      - ev-073
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Source of wealth and intent of use are collected from every customer at the start of verification, beyond
+          ID and selfie.
+        evidence:
+          - ev-042
+          - ev-045
+          - ev-043
+      data-use:
+        reason:
+          'Group notice: tailored-marketing profiling with opt-out, data from ad networks and brokers, third-party trackers
+          for interest-based ads; store labels declare tracking (EEA tracking with a refusal option).'
+        evidence:
+          - ev-070
+          - ev-072
+          - ev-073
+      data-jurisdiction:
+        reason: Controller in IE, processing outside the EEA under model clauses, storage location not stated.
+        evidence:
+          - ev-069
+          - ev-071
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-024
+      - ev-034
+      - ev-037
+      - ev-042
+      - ev-045
+      - ev-047
+      - ev-053
+      - ev-054
+      - ev-062
+      - ev-066
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 100
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-045
+          - ev-042
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-034
+          - ev-037
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-053
+          - ev-054
+      transparency:
+        reason:
+          Fee page and dated terms published, public status history over 12 months, and audited group financial statements
+          in the SEC 20-F.
+        evidence:
+          - ev-024
+          - ev-006
+          - ev-047
+          - ev-066
+          - ev-062
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-021
+      - ev-024
+      - ev-039
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason: Flat 1.50 % fee at both sizes but no stated spread and no size-dependent quote.
+        evidence:
+          - ev-024
+          - ev-039
+      execution-model:
+        reason:
+          Neteller sells to the customer and hedges with its exchange partner (disclosed); no order execution policy
+          after a recorded search.
+        evidence:
+          - ev-008
+          - ev-009
+          - ev-021
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-027
+      - ev-031
+      - ev-033
+    sub_scores:
+      sepa: 25
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason: Bank withdrawal 1.75 % (min USD 3.50; EUR 17.50 on EUR 1,000) costs more than EUR 5; SEPA Instant not stated.
+        evidence:
+          - ev-026
+          - ev-027
+          - ev-031
+      cards:
+        reason: Card deposits 2.5 % published (under 3 %) and card payouts offered (0-3.99 %).
+        evidence:
+          - ev-026
+          - ev-033
+          - ev-027
+      local-rails:
+        reason: DE uses EUR.
+        evidence:
+          - ev-026
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

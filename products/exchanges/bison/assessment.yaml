@@ -1,0 +1,474 @@
+product_id: exchanges/bison
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 59
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-026
+      - ev-043
+      - ev-045
+      - ev-069
+      - ev-078
+      - ev-079
+      - ev-080
+      - ev-082
+      - ev-083
+      - ev-085
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          BSDC holds customer crypto in collective trust custody (Treuhand) separate from its own assets, under a BaFin
+          MiCA custody authorisation, and EUWAX may not obtain ownership; the pledge in favour of EUWAX secures its own contract
+          claims and is not use of the assets.
+        not_higher: The cold share is not given as a number.
+        evidence:
+          - ev-014
+          - ev-026
+          - ev-069
+          - ev-013
+          - ev-012
+      proof-of-reserves:
+        reason: No reserve report or attestation after a recorded search; only a '1:1 trust custody' statement without figures.
+        evidence:
+          - ev-043
+          - ev-078
+      incidents:
+        reason:
+          Dated searches (DefiLlama, SlowMist, news incl. 'Datenleck', BaFin) found no asset loss or customer-data incident
+          in 60 months; the July 2024 login outage (about a day, custody unaffected) is not a loss.
+        not_higher: No status page.
+        evidence:
+          - ev-078
+          - ev-079
+          - ev-080
+          - ev-085
+      protection-mechanisms:
+        reason:
+          Crypto withdrawals need password, SMS code and authorisation from the one trusted device (other devices need
+          a 20-minute approval from it), a device-bound approval required by default.
+        not_higher: No address allowlist or 24-hour delay.
+        evidence:
+          - ev-045
+          - ev-083
+          - ev-082
+          - ev-043
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 62
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-017
+      - ev-019
+      - ev-020
+      - ev-024
+      - ev-037
+      - ev-038
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-064
+      - ev-081
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 100
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          '12 of the 20 run assets are listed and withdrawable on one network each (BTC, ETH, BNB, XRP, SOL, TRX, DOGE,
+          LINK, ADA, NEAR, XLM, BCH): at least 10, not 14.'
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-040
+          - ev-081
+      limits:
+        reason:
+          Fiat limits are published (EUR deposits EUR 20,000 per transfer and 200,000 a month; EUR withdrawals without
+          maximum), but no crypto withdrawal limit figures.
+        evidence:
+          - ev-046
+          - ev-048
+          - ev-049
+      waiting-times:
+        reason:
+          The custody terms state execution within 3 working days for EU transfers (5 outside the EU), a maximum above
+          24 hours, and help articles say several working days in individual cases.
+        evidence:
+          - ev-017
+          - ev-041
+          - ev-042
+      freeze-policy:
+        reason:
+          Blocks are tied to listed reasons with reasons given before or right after unless the law forbids, ordinary
+          termination needs two months' notice, Bundesbank/BaFin arbitration boards and BaFin are named (75), and after termination
+          the customer has two months to instruct an on-chain transfer before any sale, with no platform-wide withdrawal suspension
+          over 7 days found in 36 months.
+        evidence:
+          - ev-009
+          - ev-019
+          - ev-020
+          - ev-024
+          - ev-064
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 74
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-040
+      - ev-046
+      - ev-066
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 100
+      spread: 25
+    reasons:
+      trading-fees:
+        reason: The only buy flow (request-for-trade with EUWAX) charges no trading fee; the cost is the spread.
+        evidence:
+          - ev-031
+          - ev-002
+      deposit-withdrawal-fees:
+        reason:
+          'SEPA deposits and EUR withdrawals are free and crypto withdrawals are free (BSDC bears the network fee):
+          round trip EUR 0.'
+        evidence:
+          - ev-031
+          - ev-033
+          - ev-046
+          - ev-040
+      spread:
+        reason:
+          The fee page publishes an average spread of 1.25 % for BTC purchases (varying with market and size), between
+          1.00 % and 2.00 %.
+        evidence:
+          - ev-032
+          - ev-066
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 88
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-024
+      - ev-030
+      - ev-064
+      - ev-068
+      - ev-069
+      - ev-070
+      - ev-073
+      - ev-074
+      - ev-075
+      - ev-076
+      - ev-077
+      - ev-089
+      - ev-090
+      - ev-091
+    sub_scores:
+      licence: 100
+      warnings: 75
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          EUWAX AG (MiCA Art. 60 notification for exchange and execution) and BSDC (MiCA custody and transfer) cover
+          every service in DE (75), and EUWAX itself is a BaFin-supervised investment firm.
+        evidence:
+          - ev-068
+          - ev-069
+          - ev-070
+      warnings:
+        reason:
+          Dated searches of the covered warning lists and the ESMA non-compliant list found only impostor warnings (bisonstuttgart.com,
+          bisontradepro.com, euwax.ai, stuttgart-exchange.com), which do not count (ev-073 to ev-077). The BaFin measures
+          search of 6 Nov 2026 shows no measure or fine against EUWAX AG, BSDC or their parents (ev-089). The one group measure,
+          BaFin's AML order of 28 Oct 2021 against Baden-Württembergische Wertpapierbörse GmbH (ev-090), concerns a sister
+          company that is not a parent (ev-091) and was imposed more than 36 months before the assessment date, so it does
+          not cap the score. BaFin's published measures do not reach back to all time, so 100 is not shown.
+        evidence:
+          - ev-073
+          - ev-074
+          - ev-075
+          - ev-076
+          - ev-077
+          - ev-089
+          - ev-090
+          - ev-091
+      jurisdiction:
+        reason:
+          Contracting entity in Stuttgart, German law with the consumer's mandatory home law preserved, no forum agreement,
+          and Bundesbank and BaFin arbitration boards named.
+        not_higher: Their decisions do not bind the firm and EUWAX/BSDC do not take part in VSBG proceedings.
+        evidence:
+          - ev-011
+          - ev-030
+          - ev-024
+          - ev-064
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-051
+      - ev-052
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, KYC scope): the IDnow video identification is a legally recognised
+          identification method and counts as the identity check, and tax residence and FATCA status are required by CRS/FATCA;
+          but occupation is asked of every customer without a legal requirement on file, data beyond identity verification.'
+        evidence:
+          - ev-051
+          - ev-052
+      data-use:
+        reason:
+          'Adjust attribution with advertising IDs, consent-based ad pixels (Google Ads, Meta, Microsoft, Amazon, X,
+          Outbrain, Taboola), an App Store label declaring tracking and Google Play sharing for advertising: advertising tracking
+          with consent.'
+        evidence:
+          - ev-054
+          - ev-057
+          - ev-058
+          - ev-059
+      data-jurisdiction:
+        reason:
+          Controller EUWAX AG in Germany, transfers to the US under SCCs, but the storage location of customer data
+          is not stated.
+        evidence:
+          - ev-055
+          - ev-056
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-007
+      - ev-029
+      - ev-031
+      - ev-051
+      - ev-064
+      - ev-065
+      - ev-084
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No test and no stated KYC review time ('a few minutes' registration is a claim).
+        evidence:
+          - ev-007
+          - ev-051
+      interface:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-002
+          - ev-029
+      support-quality:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-064
+          - ev-084
+      transparency:
+        reason: Undated fee page with dated terms (1 June 2026) is published.
+        not_higher: No status page or incident reports were found.
+        evidence:
+          - ev-031
+          - ev-001
+          - ev-065
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-032
+      - ev-065
+      - ev-066
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          No public book or quotes by size; the published spread is an average that varies with trade size, so the all-in
+          cost at EUR 100 and EUR 10,000 is not fixed.
+        evidence:
+          - ev-066
+          - ev-032
+      execution-model:
+        reason:
+          EUWAX acts as disclosed counterparty in a request-for-trade system, but no order execution policy for crypto
+          was found after a recorded search.
+        evidence:
+          - ev-002
+          - ev-065
+          - ev-003
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 67
+    confidence: medium
+    evidence:
+      - ev-031
+      - ev-033
+      - ev-046
+      - ev-049
+      - ev-050
+    sub_scores:
+      sepa: 75
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason: Free SEPA and SEPA Instant deposits (10-20 s) and free standard EUR withdrawals.
+        not_higher: No SEPA Instant withdrawal.
+        evidence:
+          - ev-031
+          - ev-033
+          - ev-050
+          - ev-046
+      cards:
+        reason: Card, Apple Pay and Google Pay deposits cost 2.49 %, published with a EUR 5,000 monthly limit, no card payouts.
+        evidence:
+          - ev-033
+          - ev-049
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

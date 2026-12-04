@@ -1,0 +1,451 @@
+product_id: exchanges/lbank
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 40
+    confidence: low
+    evidence:
+      - ev-001
+      - ev-008
+      - ev-009
+      - ev-019
+      - ev-024
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-050
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The read User Agreement has no ownership, segregation or custody clause and names no holding entity (only
+          'LBK Exchange'), the 25 anchor; the help centre's hot/cold separation claim carries no share.
+        evidence:
+          - ev-008
+          - ev-001
+          - ev-009
+          - ev-034
+      proof-of-reserves:
+        reason:
+          No reserve report was found (recorded search; /proof-of-reserves and /por give 404); DefiLlama tracks about
+          USD 7.3 million in assets only, the 25 anchor.
+        evidence:
+          - ev-036
+          - ev-037
+      incidents:
+        reason:
+          Dated searches of 5 Nov 2026 of SlowMist (all 118 pages), rekt.news and DefiLlama (ev-050), and the earlier
+          DefiLlama and web news searches for hacks, data breaches and suspensions (ev-035, 29 Oct 2026) and a news search
+          of 5 Nov 2026 found nothing within 60 months, the 75 anchor.
+        not_higher: No public status page was found (status.lbank.com and status.lbank.info do not respond).
+        evidence:
+          - ev-035
+          - ev-019
+          - ev-050
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): Google Authenticator, passkeys
+          and SMS 2FA are offered (ev-038, ev-039); no default non-SMS factor for withdrawals and no switchable allowlist
+          or new-address delay, so 50 is not met.'
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-024
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 51
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-010
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-025
+      - ev-026
+      - ev-045
+      - ev-046
+    sub_scores:
+      on-chain-withdrawal: 100
+      limits: 25
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The public API shows 19 of the 20 run-list assets withdrawable with networks and fees per asset published
+          (XMR not listed), at least 18, the 100 anchor.
+        evidence:
+          - ev-020
+          - ev-021
+      limits:
+        reason:
+          No withdrawal limit figures per KYC level were found after a recorded search (KYC FAQ, User Agreement, Account
+          Security section in a browser), the 25 anchor.
+        evidence:
+          - ev-010
+      waiting-times:
+        reason:
+          'The withdrawal articles are now read (5 Nov 2026): a withdrawal passes platform review and blockchain confirmation
+          with no processing time stated (ev-045); the delays article gives an expected 8 to 24 hours only for node congestion
+          and wallet maintenance and tells users to contact support if nothing happens after 24 hours, with no time for normal
+          conditions (ev-046). No processing time for normal operation is stated after a recorded search, which is 25.'
+        evidence:
+          - ev-019
+          - ev-045
+          - ev-046
+      freeze-policy:
+        reason:
+          The Agreement allows immediate termination and account cancellation with no notice period and revocation of
+          assets for violations, and the abnormal-trading rules include 'any other behavior that goes against market trading
+          ethics' (reasons not listed), the 25 anchor; a named DIAC forum and listed core reasons keep it off 0.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-025
+          - ev-026
+          - ev-007
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-015
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-040
+      - ev-041
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The app home page 'Buy Crypto' leads to One-Click Buy by card, whose fee is not published; the alternative
+          own-book taker fee is 0.1 % (100 band), so no band can be fixed (cross-flow rule).
+        evidence:
+          - ev-017
+          - ev-040
+          - ev-015
+      deposit-withdrawal-fees:
+        reason:
+          SEPA EUR deposits exist, but fiat withdrawals and all fiat fees are shown only after login, so the round trip
+          cannot be costed (BTC withdrawal 0.00005 BTC).
+        evidence:
+          - ev-041
+          - ev-021
+          - ev-019
+      spread:
+        reason:
+          The own BTC/USDT book has a median half-spread of 0.001 bp, but the app's Buy Crypto entry leads to One-Click
+          Buy, whose markup is unpublished, so the default-flow spread is not rated.
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-017
+          - ev-018
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 5
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-007
+      - ev-027
+      - ev-028
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-041
+      - ev-049
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 25
+    reasons:
+      licence:
+        reason:
+          LBank serves Germany (DE storefront, EUR SEPA deposits) with no MiCA authorisation for LBK Exchange or LBANK
+          EXCHANGE UAB in the ESMA register (recorded search), the 0 anchor.
+        evidence:
+          - ev-034
+          - ev-027
+          - ev-028
+          - ev-041
+          - ev-002
+      warnings:
+        reason:
+          "Committee ruling of 2026-11-03: the CNMV (Spain, covered) lists LBANK and LBK Blockchain Co., Limited with
+          lbank.com/es among unauthorised entities (9 Sep 2024, read live 29 Oct 2026, ev-032; on I-SCAN on 5 Nov 2026, ev-049),
+          a current entry on a supervisor's list of firms without authorisation, the 0 case. The OSC (Ontario) warning of
+          27 Aug 2025 names LBank and LBK Exchange Limited at lbank.com as not registered in Ontario (ev-031). Outside the
+          covered jurisdictions, the Japan FSA warnings of 17 Jun 2024 and 24 Jun 2025 and the Securities Commission Malaysia
+          warning of 7 May 2024 (ev-049) give 50 under decision D1. Entries on look-alike domains do not count."
+        not_higher: No current warning naming the platform in a covered jurisdiction (CNMV, 9 Sep 2024).
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-034
+          - ev-049
+      jurisdiction:
+        reason:
+          The contracting party 'LBK Exchange' is named without a seat; BVI law and DIAC arbitration in Dubai apply
+          with no ombudsman or complaint route, the 25 anchor (a forum is named, so not 0).
+        evidence:
+          - ev-001
+          - ev-007
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-028
+      - ev-030
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason: Google Play declares collection of installed apps and the policy draws credit-bureau data, a 25-anchor fault.
+        evidence:
+          - ev-030
+          - ev-012
+          - ev-010
+      data-use:
+        reason:
+          "The policy combines social-media and third-party browsing data for targeted advertising 'according to the
+          user's marketing preferences', and the App Store label declares tracking and third-party advertising: advertising
+          use with a refusal option, the 25 anchor."
+        evidence:
+          - ev-013
+          - ev-028
+          - ev-030
+      data-jurisdiction:
+        reason:
+          The privacy policy names no controller entity or address ('LBank and its affiliates') and stores data in the
+          US or other countries with no safeguards, the 0 anchor.
+        evidence:
+          - ev-012
+          - ev-014
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-009
+      - ev-010
+      - ev-012
+      - ev-017
+      - ev-021
+      - ev-037
+      - ev-040
+      - ev-041
+    sub_scores:
+      onboarding: 25
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: documented steps (registration, ID plus selfie with handwritten note) with stated
+          review times of usually 5-30 minutes automated and 1-3 business days manual (ev-010); taking the stated maximum,
+          three business days are at least 72 elapsed hours and more over a weekend, so the at-most-72-hours condition of
+          50 is not met. Confidence estimate.'
+        evidence:
+          - ev-010
+          - ev-017
+          - ev-041
+      interface:
+        reason: No interface test on file (lead ruling).
+        evidence:
+          - ev-004
+      support-quality:
+        reason: No support test on file (lead ruling).
+        evidence:
+          - ev-010
+          - ev-009
+      transparency:
+        reason: The fee schedule (in a browser) and the dated User Agreement (22 Jul 2026) are public, the 50 anchor.
+        not_higher: No status page was found.
+        evidence:
+          - ev-040
+          - ev-001
+          - ev-021
+          - ev-037
+          - ev-012
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-023
+      - ev-034
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 on BTC/USDT, 3 snapshots on 2 days: median slippage 0.0 bp (p90 0.0 bp) for a EUR 10,000 buy, at
+          most 5 bp, the 100 anchor. The measured book is a USDT pair for a EUR jurisdiction (no BTC/EUR pair).'
+        evidence:
+          - ev-depth-2026-10-30
+      execution-model:
+        reason:
+          Own order book with automatic matching per the Agreement, but no published matching rules or execution policy,
+          the 50 anchor.
+        evidence:
+          - ev-004
+          - ev-023
+          - ev-034
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 25
+    confidence: low
+    evidence:
+      - ev-009
+      - ev-017
+      - ev-041
+    sub_scores:
+      sepa: 25
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          The fiat page offers EUR deposits by SEPA and SEPA Instant, but withdrawals and fees are not shown before
+          login, so only the deposit level is met (floor 25).
+        evidence:
+          - ev-041
+      cards:
+        reason: Card funding exists through One-Click Buy, but no fee is published, so no cost band is met.
+        evidence:
+          - ev-017
+          - ev-009
+      local-rails:
+        reason: DE uses EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

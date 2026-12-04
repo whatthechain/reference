@@ -1,0 +1,452 @@
+product_id: exchanges/coinhouse
+method_version: 1.5.0
+rated_for: FR
+criteria:
+  security:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-055
+      - ev-059
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: null
+      protection-mechanisms: 75
+    reasons:
+      custody-model:
+        reason:
+          Coinhouse SAS (MiCA custody, AMF) holds client crypto in omnibus wallets separate from its own, client ownership,
+          no use or lending, legal separation in insolvency.
+        not_higher: The 'over 70 % cold' figure is a provider statement not confirmed by an outside source.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-012
+          - ev-013
+          - ev-001
+      proof-of-reserves:
+        reason:
+          No proof of reserves or attestation after a recorded search of legal documents, FAQ, custody policy and DefiLlama
+          (/proof-of-reserves 404).
+        evidence:
+          - ev-014
+      incidents:
+        reason:
+          'DefiLlama, rekt.news and SlowMist (all 2,285 events read on 5 Nov 2026, ev-059) list no asset loss; their
+          only Coinhouse event, the Sep 2019 phishing, is older than 60 months. A Nov 2025 dark-web listing of 12,367 records
+          alleged to be Coinhouse customer data (names, birth dates, addresses, phones) is reported by a single secondary
+          source (Botcrawl, ev-017); dated web searches in French and English on 5 Nov 2026 found no second report and no
+          statement by Coinhouse or the CNIL (ev-059), and the seller denied a server breach. The 25 fault is not confirmed,
+          and a clean record for 75 cannot be established while the allegation stands: not rated.'
+        evidence:
+          - ev-017
+          - ev-015
+          - ev-016
+          - ev-055
+          - ev-059
+      protection-mechanisms:
+        reason:
+          Trusted-device PIN or biometric strong authentication is mandatory for every withdrawal and withdrawals go
+          to saved address-book addresses.
+        not_higher: No passkey/FIDO and no insurance or fund.
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-020
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 36
+    confidence: medium
+    evidence:
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-043
+      - ev-056
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 25
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason: Only 6 assets withdrawable on-chain, 5 of the 20-asset list (BTC, ETH, XRP, USDC, BCH).
+        evidence:
+          - ev-021
+          - ev-022
+      limits:
+        reason:
+          No crypto withdrawal limit figures are published (terms allow per-client daily or weekly limits); the limit
+          tables are investment/sale limits and did not render.
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-019
+          - ev-056
+      waiting-times:
+        reason:
+          'Purchased crypto is held up to 96 hours before it can be withdrawn and execution takes up to five business
+          days after validation: holds within 24 hours to 7 days.'
+        evidence:
+          - ev-026
+          - ev-027
+          - ev-025
+      freeze-policy:
+        reason: Suspension tied to listed reasons, but ordinary termination needs only 15 days' notice (under two months).
+        evidence:
+          - ev-028
+          - ev-029
+          - ev-030
+          - ev-043
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-039
+    sub_scores:
+      trading-fees: 25
+      deposit-withdrawal-fees: 75
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          "Bank-transfer purchase in the dated price list (18 Aug 2026): 0.99 % + EUR 0.12 = 1.002 % on EUR 1,000, just
+          above 1.00 %; the undated FAQ's 0.69 % conflicts and was not followed."
+        evidence:
+          - ev-031
+          - ev-037
+          - ev-035
+      deposit-withdrawal-fees:
+        reason:
+          'SEPA in and out EUR 0 (Euro Account), BTC withdrawal 0.29 % = EUR 2.90 plus the network fee: between EUR
+          2 and EUR 5 at ordinary network fees.'
+        evidence:
+          - ev-033
+          - ev-032
+          - ev-031
+      spread:
+        reason: Variable spread over liquidity-provider prices without a figure; no quote or test on file.
+        evidence:
+          - ev-036
+          - ev-039
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-003
+      - ev-006
+      - ev-042
+      - ev-043
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-057
+      - ev-058
+      - ev-060
+      - ev-061
+      - ev-062
+    sub_scores:
+      licence: 75
+      warnings: 75
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason: Coinhouse SAS holds AMF MiCA authorisation A2026-013 for custody, exchange, execution and transfer.
+        not_higher:
+          It is a payment institution at most, not a bank, investment firm or EMI, and holds no trading-platform
+          authorisation.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-003
+          - ev-006
+      warnings:
+        reason:
+          "Census warning snapshots, the live ESMA non-compliant file, FinCEN, I-SCAN and the FINMA warning list found
+          no warning or sanction naming Coinhouse SAS; AMF black-list domains and the FCA 'COIN HOUSE' warning concern impostors
+          (ev-045 to ev-047, ev-057, ev-058). The AMF Enforcement Committee decisions and the AMF approved settlements, read
+          in full on 6 Nov 2026 (ev-060, ev-061), and the ACPR sanctions list (ev-062) name no action against Coinhouse SAS
+          within 60 months; 100 is not shown: the AMF lists reach back to 2004 and the ACPR list to 2011, but the other legs
+          (census warning lists, ESMA file, I-SCAN) show only current entries."
+        evidence:
+          - ev-047
+          - ev-045
+          - ev-046
+          - ev-057
+          - ev-058
+          - ev-060
+          - ev-061
+          - ev-062
+      jurisdiction:
+        reason: FR entity, French law, Paris courts 'except as otherwise provided by law', free AMF Ombudsman and EU ODR named.
+        not_higher: The Ombudsman's opinions do not bind the platform.
+        evidence:
+          - ev-042
+          - ev-043
+    basis:
+      licence:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Terms require every individual to provide information verifying financial and asset situation (payslips, tax
+          notices, bank statements) and investment objectives.
+        evidence:
+          - ev-048
+          - ev-049
+      data-use:
+        reason:
+          App Store label declares identifiers used to track; policy bases sales operations on consent or legitimate
+          interest and shares with business introducers and market-research firms (EEA tracking with consent/objection).
+        evidence:
+          - ev-050
+          - ev-052
+          - ev-053
+      data-jurisdiction:
+        reason: FR controller, transfers under adequacy, SCC or BCR, but the storage region is not stated.
+        evidence:
+          - ev-050
+          - ev-051
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-031
+      - ev-036
+      - ev-037
+      - ev-043
+      - ev-044
+      - ev-049
+      - ev-054
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "Estimate without a test: stated validation 'a few minutes, sometimes several hours' and an instant card
+          purchase meet 75; 100 needs a test."
+        evidence:
+          - ev-049
+          - ev-037
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-036
+          - ev-037
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-043
+          - ev-044
+      transparency:
+        reason: Dated price list and terms published; no status page, incident reports or reserve report.
+        evidence:
+          - ev-031
+          - ev-054
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-031
+      - ev-036
+      - ev-039
+      - ev-040
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason: Fee fixed at both sizes but the spread is variable and unpublished.
+        evidence:
+          - ev-031
+          - ev-036
+      execution-model:
+        reason:
+          Coinhouse fills orders with liquidity providers (Keyrock, Uphold Europe) as counterparties under a published
+          execution policy (May 2026).
+        not_higher: No own book or agency model.
+        evidence:
+          - ev-039
+          - ev-040
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-031
+      - ev-033
+      - ev-037
+    sub_scores:
+      sepa: 50
+      cards: 50
+      local-rails: na
+    reasons:
+      sepa:
+        reason: SEPA purchases by transfer and free SEPA in and out of the Euro Account.
+        not_higher: SEPA Instant not documented.
+        evidence:
+          - ev-037
+          - ev-033
+          - ev-031
+      cards:
+        reason: Card purchases 1.99 % + EUR 0.12 published (at or just above 2 %), card limits not published, no card payouts.
+        evidence:
+          - ev-031
+          - ev-037
+      local-rails:
+        reason: FR uses EUR.
+        evidence:
+          - ev-033
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

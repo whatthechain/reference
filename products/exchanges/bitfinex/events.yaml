@@ -1,0 +1,122 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/bitfinex
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - insolvency
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - enforcement
+    from: '2021-02-23'
+    to: '2026-12-02'
+  - kinds:
+      - restriction
+    from: '2021-11-09'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2025-04-18'
+    to: '2026-12-02'
+events:
+  - id: evt-2015-theft
+    kind: theft
+    start: '2015-05-22'
+    amount_usd: 329000
+    amount_basis: tracker
+    compensation: unknown
+    subject: platform
+    summary: Hot-wallet compromise; about 1,460 BTC (about USD 0.33 m) stolen per DefiLlama.
+    evidence:
+      - ev-019
+  - id: evt-2016-suspension
+    kind: suspension
+    start: '2016-08-02'
+    subject: platform
+    summary:
+      Trading and withdrawals halted while the August 2016 theft was investigated (per DefiLlama); resumption date not
+      in the sources read.
+    evidence:
+      - ev-019
+  - id: evt-2016-theft
+    kind: theft
+    start: '2016-08-02'
+    amount_usd: 72000000
+    amount_basis: tracker
+    compensation: full
+    subject: platform
+    summary:
+      About 119,756 BTC (about USD 72 m) stolen from customer multisig hot wallets; Bitfinex applied a 36 % generalised
+      loss to all balances against BFX tokens, all bought back at face value in 2017.
+    evidence:
+      - ev-019
+      - ev-033
+      - ev-047
+  - id: evt-2018-theft
+    kind: theft
+    start: '2018'
+    end: '2019'
+    amount: 850000000
+    currency: USD
+    amount_basis: authority
+    compensation: unknown
+    subject: partner
+    summary:
+      About USD 850 m of Bitfinex funds held by the payment processor Crypto Capital became inaccessible (NYAG says Bitfinex
+      hid the losses); covered at the time by funds from Tether per the NYAG record. Disclosure date is the NYAG filing of Apr
+      2019 per SlowMist's date.
+    evidence:
+      - ev-022
+      - ev-033
+  - id: evt-2021-enforcement
+    kind: enforcement
+    start: '2021-02-23'
+    amount: 18500000
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: New York Attorney General
+      country: US
+    subject: platform
+    summary:
+      Settlement ending all trading with New Yorkers, with reporting duties and USD 18.5 m in penalties (shared with
+      Tether), after findings that Bitfinex hid about USD 850 m of Crypto Capital losses.
+    evidence:
+      - ev-022
+  - id: evt-2021-enforcement-2
+    kind: enforcement
+    start: '2021-10-15'
+    amount: 1500000
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: CFTC
+      country: US
+    subject: platform
+    summary:
+      Order with a USD 1.5 m civil penalty for illegal off-exchange retail commodity transactions and breach of a 2016
+      cease-and-desist order (Mar 2016 to Dec 2018).
+    evidence:
+      - ev-021
+  - id: evt-2025-outage
+    kind: outage
+    start: '2025-04-18'
+    end: '2025-04-19'
+    subject: platform
+    summary: Major status-page incident "Platform Outage", about 12 h.
+    evidence:
+      - ev-020
+  - id: evt-2025-outage-2
+    kind: outage
+    start: '2025-08-13'
+    end: '2025-08-14'
+    subject: platform
+    summary: Status-page "Platform Outage" of about 3 h (maintenance).
+    evidence:
+      - ev-020

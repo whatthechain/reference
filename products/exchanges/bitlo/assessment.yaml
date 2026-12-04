@@ -1,0 +1,443 @@
+product_id: exchanges/bitlo
+method_version: 1.5.0
+rated_for: TR
+criteria:
+  security:
+    score: 46
+    confidence: low
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-009
+      - ev-010
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-025
+      - ev-028
+    sub_scores:
+      custody-model: null
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The framework agreement (ev-019) keeps customers' crypto-assets separate from Bitlo's own with per-user records
+          and assets at contracted banks, but no statement that the platform does not use customer assets without consent
+          is on file, so 50 is not met in full; no 25 fault is shown (no recorded search finding the terms silent on ownership
+          or use); 75 would fail anyway, the group custody application being on the SPK not-continuing list (ev-003).
+        evidence:
+          - ev-019
+          - ev-018
+          - ev-017
+          - ev-002
+          - ev-003
+      proof-of-reserves:
+        reason:
+          No reserve report was found (recorded search of the site footer in a browser); DefiLlama tracks about USD
+          13.0 million in assets only, the 25 anchor.
+        evidence:
+          - ev-009
+          - ev-025
+      incidents:
+        reason:
+          Dated searches of DefiLlama hacks and Turkish-language web news for hacks, cyber incidents and sanctions (29
+          Oct 2026) found nothing in 60 months, confirmed by the DefiLlama hacks API on 5 Nov 2026 (ev-028), the 75 anchor.
+        not_higher: No status page.
+        evidence:
+          - ev-010
+          - ev-025
+          - ev-028
+      protection-mechanisms:
+        reason:
+          The security page (2018) makes SMS 2FA mandatory, with Google Authenticator optional and no allowlist or withdrawal
+          delay documented, the 25 anchor.
+        evidence:
+          - ev-018
+          - ev-017
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 54
+    confidence: low
+    evidence:
+      - ev-005
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-029
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 25
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The fee page (read 5 Nov 2026, ev-029) lists a crypto withdrawal fee and a daily withdrawal limit for 17 of
+          the 20 run-list assets (BTC, ETH, USDT, BNB, XRP, USDC, SOL, TRX, ZEC, HYPE, DOGE, XMR, LINK, ADA, NEAR, XLM, BCH);
+          USDS, RAIN and USDe are not listed and count as not withdrawable. At least 14 assets can be withdrawn on at least
+          one network. Whether each withdrawal is enabled today is not shown.
+        not_higher: 18 are not reached and networks per asset are not named.
+        evidence:
+          - ev-014
+          - ev-005
+          - ev-029
+      limits:
+        reason:
+          Daily withdrawal limits are published for TRY (5 m/day) and BTC (1 BTC/day, about EUR 69,000, above EUR 10,000)
+          (ev-016), but no way to raise the limits is published (limits set per user at Bitlo's discretion, ev-022), so 75
+          is not met; read as 50, as decided in wave 1.
+        evidence:
+          - ev-016
+          - ev-014
+          - ev-022
+      waiting-times:
+        reason:
+          No crypto withdrawal processing time is stated after a recorded search of the fee, membership and security
+          pages and the terms in a browser (30 Oct 2026), the 25 anchor.
+        evidence:
+          - ev-022
+          - ev-015
+      freeze-policy:
+        reason:
+          The framework agreement ties freezing, closure and termination to listed reasons (unlawful transactions, incomplete
+          or misleading KYC, unreturned over-credit), but names no external complaint route, the 50 anchor.
+        evidence:
+          - ev-020
+          - ev-021
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-023
+      - ev-029
+      - ev-030
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 75
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The Order Execution Policy (5 Nov 2026, ev-030) routes easy buy-sell (Kolay Al/Sat), advanced and chain orders
+          to the platform for matching against the order book, and the fee page gives one maker/taker schedule with no separate
+          easy-buy fee (ev-029, ev-012). Whichever flow the Buy button opens, the base taker fee on the own book is 0.35 %,
+          more than 0.25 % and at most 1.00 %.
+        evidence:
+          - ev-012
+          - ev-023
+          - ev-029
+          - ev-030
+      deposit-withdrawal-fees:
+        reason:
+          TRY havale/EFT deposits and withdrawals are free and a BTC withdrawal costs 0.00003 BTC (about EUR 2.1 at
+          about EUR 69,000/BTC), a round trip above EUR 2 and at most EUR 5, the 75 anchor.
+        evidence:
+          - ev-013
+          - ev-014
+      spread:
+        reason: No spread disclosure and no route 1 measurement (API returns 403).
+        evidence:
+          - ev-001
+          - ev-005
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 45
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-011
+      - ev-021
+      - ev-026
+      - ev-027
+    sub_scores:
+      licence: 25
+      warnings: 75
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          Bitlo is only on the SPK provisional list of providers continuing under the transitional regime, which SPK
+          says is no authorisation, the 25 anchor.
+        evidence:
+          - ev-002
+          - ev-011
+          - ev-003
+      warnings:
+        reason:
+          Dated searches on 5 Nov 2026 of the SPK administrative-sanctions web service (all 2,281 administrative fines
+          from 11 Nov 2016 to 20 Oct 2026 and the list of companies under trading bans, ev-026) and of IOSCO I-SCAN (four
+          look-alike names, none for Bitlo, ev-027), with the census warning lists (ev-011), found no warning, sanction or
+          enforcement action against Bitlo Kripto Varlik Alim Satim Platformu AS. The SPK service starts in Nov 2016, so a
+          record 'at any time' is not shown for 100.
+        evidence:
+          - ev-011
+          - ev-002
+          - ev-026
+          - ev-027
+      jurisdiction:
+        reason:
+          The contracting entity is established in TR, with Turkish law and the Istanbul courts, but no external complaint
+          route is named, the 50 anchor.
+        evidence:
+          - ev-021
+          - ev-002
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  privacy:
+    score: 22
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-008
+      - ev-015
+      - ev-024
+      - ev-031
+      - ev-032
+    sub_scores:
+      kyc-scope: 25
+      data-use: 0
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Every customer must do a live video call and upload an e-Devlet residence certificate at entry, beyond ID
+          plus liveness, the 25 anchor.
+        evidence:
+          - ev-015
+      data-use:
+        reason:
+          'The Cookie Policy (22 Feb 2018, read 5 Nov 2026, ev-032) uses own and third-party targeting and advertising
+          cookies, including ads to visitors who have not registered, with consent deemed given by closing the cookie notice
+          and refusal only in the browser, a Google opt-out or Your Online Choices; the App Store label declares usage data
+          used to track (ev-006). Method 1.5.0: only a way to refuse that the platform itself offers counts, and browser settings
+          or third-party opt-out tools do not; a policy read in full without one counts as none. Third-party advertising without
+          a way to refuse. The Privacy Policy (ev-031) shows no sale or data-broker sharing.'
+        evidence:
+          - ev-006
+          - ev-008
+          - ev-031
+          - ev-032
+      data-jurisdiction:
+        reason:
+          The KVKK notice of the TR controller transfers data abroad because servers are abroad (Google and Zendesk
+          named), with no countries or safeguards named, the 50 anchor.
+        evidence:
+          - ev-024
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-007
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-019
+      - ev-022
+      - ev-025
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: null
+      transparency: null
+    reasons:
+      onboarding:
+        reason:
+          Estimate from the documented steps (phone, NFC ID, face scan, e-Devlet PDF, live video call) and the stated
+          activation time (minutes, at most 24 h); with no screen count or instant first-purchase rail stated, I estimate
+          50.
+        evidence:
+          - ev-015
+          - ev-022
+      interface:
+        reason: No interface test on file (lead ruling).
+        evidence:
+          - ev-001
+      support-quality:
+        reason: No support test on file (lead ruling).
+        evidence:
+          - ev-007
+      transparency:
+        reason:
+          The fee schedule, terms of use, framework agreement and KVKK notice are public (after a passive security check,
+          ev-025), but no date of the customer terms is recorded, so the 'dated customer terms' condition of 50 is not shown
+          in full; no lower fault is shown; no status page or reserve report.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-019
+          - ev-022
+          - ev-025
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-023
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason: Order-book venue without a route 1 measurement (API returns 403).
+        evidence:
+          - ev-001
+          - ev-005
+      execution-model:
+        reason:
+          Own order book matching user orders, with a general best-result statement but no published matching rules
+          (price-time priority) or execution policy, and the Kolay Al/Sat counterparty is unstated, the 50 anchor.
+        evidence:
+          - ev-023
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  fiat-access:
+    score: 33
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-005
+      - ev-013
+      - ev-022
+    sub_scores:
+      sepa: na
+      cards: 0
+      local-rails: 50
+    reasons:
+      sepa:
+        reason: TR is outside the SEPA area.
+        evidence:
+          - ev-002
+      cards:
+        reason:
+          No card funding is described after a recorded search of the fee page, terms and membership page; TRY funding
+          is by bank transfer only, the 0 anchor.
+        evidence:
+          - ev-022
+          - ev-013
+      local-rails:
+        reason:
+          TRY by havale/EFT in both directions, free, with TRY pairs; no instant rail (FAST) or settlement time is stated,
+          so 50 rather than 75.
+        evidence:
+          - ev-022
+          - ev-013
+          - ev-005
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'

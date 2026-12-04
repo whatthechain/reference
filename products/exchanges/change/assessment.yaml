@@ -1,0 +1,454 @@
+product_id: exchanges/change
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 59
+    confidence: low
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-023
+      - ev-028
+      - ev-030
+      - ev-038
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-048
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          "Custody terms state client title through the bankruptcy-remote Stichting Change Custody, segregation from
+          Change's assets, omnibus wallets with an internal ledger and no use without instruction (ev-007, ev-008), the 50
+          conditions. The terms name BitGo Europe GmbH as sub-custodian holding the keys (ev-008), and BitGo Europe GmbH (Frankfurt)
+          holds a BaFin Art. 63 MiCA authorisation of 9 May 2025 for custody and administration, passported to DE and NL (ev-045):
+          the assets are held by a named custodian authorised for custody in the rated jurisdiction. Change Securities' own
+          Art. 60 custody notification shows no host country beyond NL (ev-046)."
+        not_higher: No cold-storage share is published.
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-030
+          - ev-023
+          - ev-045
+          - ev-046
+      proof-of-reserves:
+        reason:
+          Self-published reserve report with per-asset customer liabilities but no Merkle tree or attestor, latest snapshot
+          31 Mar 2025 (older than 12 months).
+        evidence:
+          - ev-028
+      incidents:
+        reason:
+          Dated searches of DefiLlama (29 Oct and 5 Nov 2026, ev-038, ev-048), SlowMist (30 Oct 2026, ev-044), rekt.news
+          and news for losses and customer-data incidents found nothing in 60 months.
+        not_higher: No public status page was found.
+        evidence:
+          - ev-038
+          - ev-044
+          - ev-048
+      protection-mechanisms:
+        reason: Withdrawals require the app passcode by default (device-bound PIN, 50).
+        not_higher:
+          TOTP 2FA is optional and off, and no allowlist or delay on new addresses is described (support articles
+          read 30 Oct 2026).
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-042
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 45
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-009
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-021
+      - ev-025
+      - ev-043
+    sub_scores:
+      on-chain-withdrawal: 50
+      limits: 25
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason: 11 of the 20-asset list withdrawable on-chain per the Crypto Fees table (10 Aug 2026).
+        not_higher: Fewer than 14.
+        evidence:
+          - ev-017
+          - ev-015
+      limits:
+        reason:
+          Only deposit limits and withdrawal minimums are published; a 'monthly total withdrawal limit' is named without
+          a figure after a recorded support-portal search.
+        evidence:
+          - ev-016
+          - ev-043
+      waiting-times:
+        reason: Typical time stated (10-30 minutes) without a maximum; terms allow delays for cold-storage retrieval and checks.
+        evidence:
+          - ev-025
+          - ev-009
+          - ev-012
+      freeze-policy:
+        reason:
+          Blocking tied to listed reasons (AML, misuse, orders), but ordinary closure needs only 14 days' notice (under
+          two months), with assets sold.
+        evidence:
+          - ev-003
+          - ev-004
+          - ev-013
+          - ev-021
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 77
+    confidence: medium
+    evidence:
+      - ev-015
+      - ev-022
+      - ev-026
+      - ev-042
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 25
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          Disclosed fee for BTC is 0.00 % in both candidate flows (Exchange and Execution Service), so the band is the
+          same; the variable spread counts under spread.
+        evidence:
+          - ev-015
+          - ev-022
+          - ev-026
+      deposit-withdrawal-fees:
+        reason:
+          SEPA deposit EUR 0 + SEPA withdrawal EUR 1.00 + BTC withdrawal 0.0003 BTC (about EUR 21.70 at 72,355 EUR/BTC)
+          plus network fee = over EUR 15 and under EUR 40.
+        evidence:
+          - ev-015
+          - ev-022
+          - ev-042
+      spread:
+        reason: Spot BTC 'variable spread' without a figure; the 0.72 % average applies to CFDs; no quote or test on file.
+        evidence:
+          - ev-015
+          - ev-022
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-006
+      - ev-021
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-039
+    sub_scores:
+      licence: null
+      warnings: null
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          'Change Securities B.V. holds an AFM Art. 60 notification for custody, exchange and execution (ev-030); the
+          ESMA cross-border field lists NL only, yet AMF, CNMV and FMA list host notifications for FR, ES and AT (ev-031 to
+          ev-033), so the register is visibly incomplete for this firm and the missing DE entry is no evidence that DE is
+          served without authorisation; no anchor can be fixed until the BaFin/AFM passport status for DE is read. Committee
+          ruling of 2026-11-03: the AMF, CNMV and FMA host lists are evidence for FR, ES and AT only; DE stays not rated until
+          BaFin or the ESMA field shows it.'
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-032
+          - ev-033
+          - ev-029
+          - ev-034
+      warnings:
+        reason:
+          Census warning snapshots (incl. the AFM warning list), the ESMA non-compliant file, FinCEN/NYDFS snapshots
+          and web searches ('Change Securities AFM boete OR maatregel', Finantsinspektsioon) found nothing, but the AFM enforcement
+          and sanctions pages of the contracting entity's own supervisor were not searched or read, so the clean record of
+          75 is not established.
+        evidence:
+          - ev-039
+          - ev-030
+      jurisdiction:
+        reason: NL entity, Dutch law with Amsterdam court but consumers may sue in their member state, Kifid named.
+        not_higher: Preservation of mandatory home law is not stated and Kifid is not free of charge.
+        evidence:
+          - ev-001
+          - ev-006
+          - ev-021
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-023
+      - ev-035
+      - ev-036
+    sub_scores:
+      kyc-scope: null
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          The policy lists ID, biometric liveness, source of funds and wealth, investment knowledge, and device information
+          and location for due diligence (ev-018) without saying whether all customers or only risk triggers are asked; 'device
+          information' is generic (not hardware identifiers) and the store label declares approximate, not precise, location
+          (ev-035), so no fault is shown and neither 50 nor 75 is met in full.
+        evidence:
+          - ev-018
+          - ev-023
+          - ev-035
+      data-use:
+        reason:
+          App Store label declares tracking and third-party advertising; policy bases promotional sharing on consent
+          (EEA tracking with consent).
+        evidence:
+          - ev-019
+          - ev-035
+          - ev-036
+      data-jurisdiction:
+        reason: NL controller; processing generally within the EEA with SCCs for third-country transfers.
+        not_higher: Not stated as EEA-only with adequacy transfers.
+        evidence:
+          - ev-018
+          - ev-020
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-005
+      - ev-015
+      - ev-021
+      - ev-023
+      - ev-025
+      - ev-027
+      - ev-028
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "No test on file and no review time stated in the evidence: the facts summary quotes Veriff verification 'in
+          a few minutes', but no evidence item records that statement (ev-023, ev-025, ev-011), and the desk records 'no
+          review time stated'."
+        evidence:
+          - ev-023
+          - ev-025
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-025
+          - ev-015
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-021
+          - ev-005
+          - ev-027
+      transparency:
+        reason: Dated terms and fee table published.
+        not_higher: No status page or incident reports after a recorded search.
+        evidence:
+          - ev-001
+          - ev-015
+          - ev-028
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-012
+      - ev-015
+      - ev-016
+      - ev-022
+      - ev-030
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          No public book; commission-free at both sizes but the spread is not fixed, so all-in cost at EUR 100 and EUR
+          10,000 is not published.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-022
+      execution-model:
+        reason:
+          Change deals as principal from own inventory (or back-to-back), disclosed in the terms; the only published
+          Best Execution Policy covers CFDs, none for crypto after a recorded search.
+        evidence:
+          - ev-012
+          - ev-030
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-015
+      - ev-016
+      - ev-026
+    sub_scores:
+      sepa: 50
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA deposits free and withdrawals EUR 1.00; SEPA Instant is not named (deposits 'most within 60 seconds'),
+          so 75 is not met in full.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-026
+      cards:
+        reason: Card Instant Deposit 0 % with published limits (EUR 5,000 per deposit and month).
+        not_higher: No card payouts.
+        evidence:
+          - ev-015
+          - ev-016
+      local-rails:
+        reason: DE uses EUR.
+        evidence:
+          - ev-011
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

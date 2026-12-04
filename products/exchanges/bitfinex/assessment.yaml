@@ -1,0 +1,450 @@
+product_id: exchanges/bitfinex
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-028
+      - ev-029
+      - ev-033
+      - ev-034
+    sub_scores:
+      custody-model: 0
+      proof-of-reserves: 25
+      incidents: 100
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          "The Terms (12 Aug 2026) state that account balances 'are not segregated assets held in your name or for
+          your benefit but reflected only in the books and records of Bitfinex' and add a lien: no ownership claim to the
+          assets held."
+        evidence:
+          - ev-029
+          - ev-028
+      proof-of-reserves:
+        reason:
+          'Only asset-side disclosures: wallet addresses and totals of Nov 2022 and DefiLlama balances (USD 14.8 bn),
+          no liabilities proof.'
+        evidence:
+          - ev-017
+          - ev-018
+      incidents:
+        reason:
+          Dated searches (DefiLlama, SlowMist all events, Bitfinex blog for hack/incident/security, news) show no loss
+          or data incident within 60 months (2016 hack, 2019 Crypto Capital and the Sep 2021 event are older than 60 months),
+          and the status-page incident history read in full shows nothing in the last 12 months.
+        evidence:
+          - ev-019
+          - ev-033
+          - ev-020
+          - ev-034
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): withdrawals require a 2FA code
+          and e-mail confirmation, factor type not read; 50 is not shown.'
+        evidence:
+          - ev-012
+          - ev-016
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 59
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-012
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-028
+      - ev-030
+      - ev-035
+      - ev-036
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: null
+      waiting-times: 75
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'Public API: 14 of the 20 assets withdrawable on at least one network (ZEC and DOGE disabled; BNB, USDS, RAIN,
+          USDE not listed).'
+        not_higher: Fewer than 18.
+        evidence:
+          - ev-014
+          - ev-015
+      limits:
+        reason:
+          No withdrawal limit amounts per level appear in the verification-levels article, but no search for limit figures
+          is recorded, so the 25 anchor ('after a recorded search') is not applied (rule 3).
+        evidence:
+          - ev-016
+          - ev-011
+      waiting-times:
+        reason:
+          'The help article on withdrawal processing (read 5 Nov 2026) states that crypto withdrawals can take up to
+          12 hours to fully process, most automatic withdrawals within minutes, with large or unusual withdrawals under administrative
+          approval (ev-036): a stated maximum of 24 hours or less in normal operation. The withdrawal holds whose length was
+          missing are now read: five days after a password or 2FA reset, a withdrawal-address change or a security change
+          through support, liftable early from Intermediate verification (ev-035); they follow a security change and are not
+          holds in normal operation (after a purchase, a deposit or a regulatory waiting period), so they do not give the
+          50 or 0 anchors. 100 needs a stated maximum of 1 hour or less, which the 12-hour statement does not meet.'
+        evidence:
+          - ev-012
+          - ev-016
+          - ev-036
+          - ev-035
+      freeze-policy:
+        reason:
+          Bitfinex may freeze or terminate accounts, wallets, fiat or tokens at its sole discretion on a determined
+          breach or 'exposure to risk', with no notice period, no external complaint route and individual arbitration; not
+          0 because the grounds are listed.
+        evidence:
+          - ev-030
+          - ev-028
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: 81
+    confidence: low
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-013
+      - ev-015
+      - ev-027
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 50
+      spread: 75
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: BTC/EUR taker 0 % at the entry tier. Other flow: card purchases
+          through Mercuryo/Simplex with unpublished processor fees.'
+        evidence:
+          - ev-009
+          - ev-013
+      deposit-withdrawal-fees:
+        reason:
+          OpenPayd EUR deposit EUR 5 + withdrawal EUR 5 + BTC withdrawal 0.00006 BTC (about EUR 4.3 at the EUR 71,900
+          mid of 29 Oct 2026) = about EUR 14.3, between EUR 5 and 15.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-015
+          - ev-027
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: route 1 median half-spread of BTC/EUR 22.9 bp (0.23 %, ev-depth-2026-10-30),
+          more than 0.10 % and at most 0.30 %. Card processors publish no markup.'
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-027
+          - ev-013
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 8
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-011
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-026
+      - ev-028
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+    sub_scores:
+      licence: 0
+      warnings: 25
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          Bitfinex serves Germany (EUR via OpenPayd, app in the DE store) with no MiCA, BaFin or other covered authorisation
+          of any Bitfinex entity.
+        evidence:
+          - ev-025
+          - ev-011
+          - ev-006
+      warnings:
+        reason:
+          "The FCA warning on Bitfinex (bitfinex.com and its social-media accounts), published 27 Oct 2023 and updated
+          15 Nov 2023, names the platform itself: read in Internet Archive captures of 2 Nov and 20 Dec 2023 (ev-040) and
+          confirmed by Bitfinex's blog of 27 Oct 2023 (ev-042). GB is covered and the warning falls within 36 months; it
+          is no longer published (ev-041), so it is not a current warning and not the 0 case. The BVI FSC enforcement list
+          (Jan 2022 to Sep 2026, ev-043) names no action against iFinex Inc. or BFXWW Inc.; the CFTC order (Oct 2021) and
+          the NYAG resolution (Feb 2021) are older than 60 months; other census hits concern impostor domains (ev-026)."
+        not_higher: No warning naming the platform in a covered jurisdiction within 36 months.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-026
+          - ev-023
+          - ev-040
+          - ev-041
+          - ev-042
+          - ev-043
+      jurisdiction:
+        reason:
+          BFXWW Inc. (BVI), BVI law and individual binding arbitration (a class-action waiver) with no ombudsman or
+          complaint route.
+        evidence:
+          - ev-028
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  privacy:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-016
+      - ev-031
+      - ev-039
+      - ev-046
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 25
+    reasons:
+      kyc-scope:
+        reason:
+          Basic Plus (the first trading level) needs photo ID, biometric selfie, phone and address; proof of address
+          and the financial questionnaire are asked only at Intermediate (ev-016), the 75 anchor. The App Store 'Device ID'
+          (ev-007, not linked) is a generic identifier, not a hardware identifier.
+        not_higher: No retention or no-marketing statement.
+        evidence:
+          - ev-016
+      data-use:
+        reason:
+          'The Privacy Statement (last updated 22 Sep 2025, read in full in a browser on 5 Nov 2026) names as a purpose
+          delivering personalised content, ads and promotions using trading data, KYC process steps, transaction data and
+          usage behaviour on a consent basis, sends that data to Amplitude if the user opts in to marketing cookies and shares
+          data with analytics and search-engine providers: targeted advertising with a way to refuse that Bitfinex itself
+          offers (consent withdrawal, cookie preferences, privacy@bitfinex.com), 25; not 0, as no sale is shown and refusal
+          is offered. Google Play (ev-039) and the App Store label (ev-007) declare no advertising tracking, but the more
+          data-using statement decides. ev-031 covers controllers and transfers only.'
+        evidence:
+          - ev-031
+          - ev-007
+          - ev-039
+          - ev-046
+      data-jurisdiction:
+        reason:
+          Controllers iFinex Inc. and BFXWW Inc. in the BVI, outside the covered jurisdictions; transfers rest on safeguards
+          available on request.
+        evidence:
+          - ev-031
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-005
+      - ev-009
+      - ev-012
+      - ev-016
+      - ev-020
+      - ev-028
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: null
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-016
+      interface:
+        reason: No WhatTheChain interface test on file.
+        evidence:
+          - ev-012
+      support-quality:
+        reason: No WhatTheChain support test on file (lead ruling).
+        evidence:
+          - ev-005
+      transparency:
+        reason: Fee page (undated) with dated Terms (12 Aug 2026) and a public status page with incident history since 2016.
+        not_higher: No reserve attestation or audited statements.
+        evidence:
+          - ev-009
+          - ev-028
+          - ev-020
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-025
+      - ev-032
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 50
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1, BTC/EUR, 3 snapshots on 2 days, 0 not filled: median slippage 23.04 bp (p90 83.32 bp) for a EUR
+          10,000 buy, between 15 and 50 bp.'
+        evidence:
+          - ev-depth-2026-10-30
+      execution-model:
+        reason:
+          Own order book with a Trading Rulebook on market conduct, but no published matching rules (price-time priority)
+          or execution and conflicts policy.
+        evidence:
+          - ev-009
+          - ev-032
+          - ev-025
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  fiat-access:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-013
+    sub_scores:
+      sepa: 50
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason: EUR deposits and withdrawals via OpenPayd at EUR 5 each up to EUR 10,000.
+        not_higher: SEPA Instant is not named and the withdrawal fee exceeds EUR 1.
+        evidence:
+          - ev-010
+          - ev-011
+      cards:
+        reason:
+          Card purchases via Mercuryo and Simplex exist, but fees are set by the processors and not published; no card
+          payouts; no band applicable.
+        evidence:
+          - ev-013
+      local-rails:
+        reason: Rated jurisdiction DE uses EUR.
+        evidence:
+          - ev-011
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

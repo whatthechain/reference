@@ -1,0 +1,406 @@
+product_id: exchanges/bitunix
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-006
+      - ev-012
+      - ev-013
+      - ev-024
+      - ev-029
+      - ev-030
+      - ev-034
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 50
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          User Agreement, Risk Disclosure and Legal Statement (read 29 Oct 2026) name no custody entity and contain
+          no ownership or segregation clause.
+        evidence:
+          - ev-001
+          - ev-006
+      proof-of-reserves:
+        reason:
+          Self-run Merkle-tree proof with platform funds against user funds, audit time 1 Oct 2026 (within 12 months),
+          user verification portal, no attestor named.
+        evidence:
+          - ev-030
+          - ev-024
+      incidents:
+        reason:
+          Dated searches of DefiLlama, SlowMist, rekt.news and news for hacks, breaches and suspensions found nothing
+          for Bitunix.
+        not_higher: No status page.
+        evidence:
+          - ev-029
+          - ev-034
+      protection-mechanisms:
+        reason:
+          Withdrawals need one security verification, which may be an e-mail or phone code (USD 10,000/day with one
+          method); Google Authenticator is optional and no allowlist, delay or passkey is documented.
+        evidence:
+          - ev-012
+          - ev-013
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 59
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-007
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'The public coin_network endpoint shows 16 of the 20 run assets withdrawable with networks and fees (ZEC and
+          XLM closed; XMR, RAIN not listed): at least 14, not 18.'
+        evidence:
+          - ev-015
+          - ev-014
+      limits:
+        reason:
+          Crypto withdrawal limits per KYC level are published (KYC 1 500,000 USDT/24 h) but no fiat withdrawal limits
+          (no EUR withdrawal route exists), which is 50.
+        evidence:
+          - ev-011
+          - ev-012
+      waiting-times:
+        reason: "On-chain withdrawals 'typically take 3-20 minutes': a typical time without a maximum."
+        evidence:
+          - ev-013
+      freeze-policy:
+        reason:
+          Suspension and freezing tied to listed reasons (reasonable suspicion of fraud/AML/sanctions, legal requirement,
+          breach) with notice 'where reasonably practicable' (above 25), but no notice period for termination and no external
+          complaint route.
+        evidence:
+          - ev-003
+          - ev-007
+          - ev-002
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 80
+    confidence: low
+    evidence:
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-031
+      - ev-032
+      - ev-depth-2026-11-04
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 0
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: BTC/USDT taker 0.10 % at the entry tier, at most 0.10 %. Other
+          flow: One-Click Buy from the EUR balance, no published fee.'
+        evidence:
+          - ev-018
+          - ev-020
+      deposit-withdrawal-fees:
+        reason:
+          No EUR withdrawal route is offered (SEPA help article and fee page read 30 Oct 2026; unconverted EUR becomes
+          USDT), which is 0 ('no fiat withdrawal is offered').
+        evidence:
+          - ev-032
+          - ev-031
+          - ev-019
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the own order book is rated: route 1 median
+          half-spread of BTC/USDT 0.001 bp (ev-depth-2026-11-04), at most 0.10 %.'
+        evidence:
+          - ev-017
+          - ev-020
+          - ev-depth-2026-11-04
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-026
+      - ev-027
+      - ev-033
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          'No MiCA or BaFin authorisation in the registers searched, while Germany is not excluded and the app is offered
+          in German: the platform serves DE customers without the required authorisation.'
+        evidence:
+          - ev-027
+      warnings:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, warnings): the AMF black list of websites offering crypto-asset
+          derivatives without authorisation (version of 28 Sep 2026) names www.bitunix.com since 12 Mar 2025, a current entry
+          that counts as a warning that the platform serves customers in France without authorisation.'
+        evidence:
+          - ev-026
+      jurisdiction:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0): terms that do not identify the contracting entity are the
+          0 fault: the User Agreement names no legal entity, seat or governing law (clause 12.7) and no complaint route.'
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-033
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+    sub_scores:
+      kyc-scope: 75
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          KYC 1 at entry is a government ID with a biometric selfie; proof of address only at KYC 2 for higher limits
+          (ev-011), the 75 anchor. The policy's "device identifiers" and "location data" name no hardware identifier and no
+          precise location, so the 25 fault is not shown.
+        not_higher: No retention period limited to the legal minimum is published.
+        evidence:
+          - ev-008
+          - ev-011
+      data-use:
+        reason:
+          Marketing of selected third parties' products and the AppsFlyer SDK, with express consent where required by
+          law and no sale of data (25 under the lead's ruling for EEA consent).
+        evidence:
+          - ev-010
+          - ev-008
+      data-jurisdiction:
+        reason: No controller entity is named; data are processed in various jurisdictions with 'reasonable measures' only.
+        evidence:
+          - ev-009
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-018
+      - ev-021
+      - ev-023
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          "Estimate from documented steps: stated KYC 1 review 'usually minutes' and an instant first purchase by
+          card meet 75; 100 needs a test; screen count not documented."
+        evidence:
+          - ev-011
+          - ev-021
+      interface:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-013
+          - ev-021
+      support-quality:
+        reason: No WhatTheChain test result on file (lead's ruling).
+        evidence:
+          - ev-023
+      transparency:
+        reason: Dated User Agreement (23 Jul 2026) and fee page are public.
+        not_higher: No status page or incident reports (and the PoR is at 50).
+        evidence:
+          - ev-001
+          - ev-018
+          - ev-014
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: 80
+    confidence: low
+    evidence:
+      - ev-016
+      - ev-017
+      - ev-020
+      - ev-depth-2026-11-04
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement, 3 snapshots on 2 days (2026-11-03 to 2026-11-04), pair BTC/USDT: median slippage of
+          a EUR 10,000 market buy 0.0 bp, at most 0.05 % (ev-depth-2026-11-04). The measurement reads the visible public book
+          only.'
+        evidence:
+          - ev-017
+          - ev-depth-2026-11-04
+      execution-model:
+        reason: Own spot order book without published matching rules or execution policy.
+        evidence:
+          - ev-016
+          - ev-020
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-019
+      - ev-021
+      - ev-032
+    sub_scores:
+      sepa: 25
+      cards: null
+      local-rails: na
+    reasons:
+      sepa:
+        reason: SEPA and SEPA Instant deposits only; no SEPA withdrawal is described.
+        evidence:
+          - ev-032
+          - ev-019
+      cards:
+        reason: Card purchases exist but the fee is shown only on the order page, not published.
+        evidence:
+          - ev-021
+      local-rails:
+        reason: Rated jurisdiction's currency is EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

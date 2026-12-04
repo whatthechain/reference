@@ -1,0 +1,461 @@
+product_id: exchanges/fidelity
+method_version: 1.5.0
+rated_for: US
+criteria:
+  security:
+    score: 38
+    confidence: medium
+    evidence:
+      - ev-015
+      - ev-016
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-030
+      - ev-038
+      - ev-040
+      - ev-041
+      - ev-045
+      - ev-046
+      - ev-063
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 0
+      incidents: 25
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          FDA, NA keeps client assets segregated at books-and-records level in omnibus wallets, does not lend, encumber
+          or use them without consent, and is itself an OCC-chartered national trust bank.
+        not_higher: Cold storage is 'nearly all', not a published number.
+        evidence:
+          - ev-040
+          - ev-015
+          - ev-026
+          - ev-027
+          - ev-038
+      proof-of-reserves:
+        reason: FDA, NA states that for security reasons it does not share proof of reserves.
+        evidence:
+          - ev-040
+          - ev-016
+      incidents:
+        reason:
+          The funding broker of the same accounts, Fidelity Brokerage Services, was sanctioned in Apr 2026 for a data
+          breach of Aug 2024 exposing customers' document images (Massachusetts consent order, ev-030; breach notice reported
+          by Security Affairs, ev-049), the 25 fault. Dated searches of 5 Nov 2026 of SlowMist (all pages), rekt.news and
+          DefiLlama show no asset loss (ev-063), so nothing points to the 0 level.
+        evidence:
+          - ev-030
+          - ev-025
+          - ev-063
+      protection-mechanisms:
+        reason:
+          An authenticator app is available for withdrawals and new withdrawal addresses activate only after 2-3 business
+          days.
+        not_higher:
+          The authenticator is required only for the higher limit, so a non-SMS factor is not shown as required
+          by default.
+        evidence:
+          - ev-046
+          - ev-045
+          - ev-041
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      proof-of-reserves:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      incidents:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 38
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-013
+      - ev-038
+      - ev-041
+      - ev-043
+      - ev-046
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 50
+      waiting-times: 50
+      freeze-policy: null
+    reasons:
+      on-chain-withdrawal:
+        reason: Only BTC, ETH and SOL of the 20-asset list can be withdrawn (plus LTC, FIDD), fewer than 10.
+        evidence:
+          - ev-046
+          - ev-038
+      limits:
+        reason:
+          Crypto withdrawal limits are published (USD 2,000 a day standard, 25,000 with an authenticator), but the first
+          level is below EUR 10,000 a day.
+        evidence:
+          - ev-046
+          - ev-013
+      waiting-times:
+        reason:
+          Confirmations take up to an hour, but new withdrawal addresses are activated only after 2-3 business days
+          and recent funding reduces the withdrawable balance, a hold of 24 h to 7 days in normal operation.
+        evidence:
+          - ev-046
+          - ev-012
+      freeze-policy:
+        reason:
+          The Customer Agreement with the freeze, notice and termination terms is shown only inside the account and
+          was not read; help pages mention only sole-discretion restriction for suspected illegal gambling.
+        evidence:
+          - ev-041
+          - ev-043
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-007
+      - ev-042
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason: A 1 % fee on the market value of executed buys (above 0.25 %, at most 1.00 %).
+        evidence:
+          - ev-048
+          - ev-042
+      deposit-withdrawal-fees:
+        reason:
+          EFT (ACH) in and out USD 0, but the BTC withdrawal fee is 'consistent with current network pricing' with no
+          amount published, so the round-trip total cannot be placed in a band.
+        evidence:
+          - ev-046
+          - ev-050
+          - ev-051
+          - ev-052
+          - ev-053
+      spread:
+        reason:
+          Since Dec 2025 the 1 % is a separate fee; no spread figure, maximum or range is published and displayed prices
+          are reference prices.
+        evidence:
+          - ev-007
+          - ev-047
+          - ev-048
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 75
+    confidence: low
+    evidence:
+      - ev-020
+      - ev-026
+      - ev-027
+      - ev-030
+      - ev-031
+      - ev-036
+      - ev-038
+      - ev-041
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-060
+      - ev-063
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          The contracting entity Fidelity Digital Assets, N.A. is on the OCC list of active national trust banks, which
+          covers custody and execution US-wide (75), and is itself a prudentially supervised trust company.
+        evidence:
+          - ev-026
+          - ev-020
+          - ev-038
+          - ev-027
+      warnings:
+        reason:
+          'California Attorney General settlement of USD 500,000 with the contracting entity (14 Oct 2026, commodity-law
+          withdrawal restrictions, no admission, ev-054, ev-055): a smaller settlement for other breaches within 60 months
+          gives 50. Dated searches of SEC, OCC and BrokerCheck found no AML or crypto action and nothing over EUR 10 m against
+          FDA, NA or FMR LLC (ev-056, ev-057, ev-058); I-SCAN (5 Nov 2026) has no warning on Fidelity Digital (ev-063); group
+          broker-dealer fines are neither crypto nor AML and do not count (ev-030, ev-031).'
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-054
+          - ev-055
+          - ev-056
+          - ev-057
+          - ev-058
+          - ev-063
+      jurisdiction:
+        reason:
+          FDA, NA is a US national trust bank (covered jurisdiction); the public complaints disclosure names only Fidelity
+          Customer Service and no external complaint route, so whatever the unpublished customer agreement says on forum,
+          the facts meet 50 and not 75 (rule 9 floor).
+        evidence:
+          - ev-036
+          - ev-041
+          - ev-060
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-20'
+      warnings:
+        status: found
+        independent_sources: 5
+        checked_on: '2026-10-21'
+      jurisdiction:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  privacy:
+    score: 36
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-024
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-045
+    sub_scores:
+      kyc-scope: null
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          ID scan and selfie are required for crypto transfers, but the data required at account opening (via the brokerage
+          account) and whether location is precise are not recorded.
+        evidence:
+          - ev-045
+          - ev-033
+          - ev-008
+      data-use:
+        reason:
+          Third-party advertising companies serve interest-based ads with an AdChoices/DAA/NAI opt-out, and the Play
+          label lists collection for advertising.
+        evidence:
+          - ev-034
+          - ev-024
+          - ev-032
+      data-jurisdiction:
+        reason: Controller FDA, N.A. is in the US (covered), but no storage location is stated.
+        evidence:
+          - ev-033
+          - ev-035
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-039
+      - ev-041
+      - ev-042
+      - ev-045
+      - ev-048
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 25
+    reasons:
+      onboarding:
+        reason: No onboarding test and no stated review time.
+        evidence:
+          - ev-042
+          - ev-045
+      interface:
+        reason: No interface test result.
+        evidence:
+          - ev-006
+      support-quality:
+        reason:
+          Phone 24/7 and chat on business days, complaint follow-up typically within 10 business days, but no external
+          complaint route is named.
+        evidence:
+          - ev-039
+      transparency:
+        reason: The fee page is public but the Customer Agreement is shown only after login.
+        evidence:
+          - ev-048
+          - ev-041
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-005
+      - ev-007
+      - ev-038
+      - ev-047
+      - ev-048
+      - ev-061
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          No order book; flat 1 % fee but unpublished spread and no size quote, so the effective cost at both sizes
+          is not fixed.
+        evidence:
+          - ev-005
+          - ev-047
+          - ev-048
+      execution-model:
+        reason:
+          "Fidelity's live help pages (20 Oct and 5 Nov 2026) describe execution through trusted liquidity providers
+          chosen by smart order routing for the best available price, possibly in several executions across providers, a fee
+          that does not affect the execution price, and a disclosed proprietary conflict (ev-047, ev-048, ev-061, ev-038):
+          a published execution description at the 50 level."
+        not_higher: No provider or venue is named and no execution policy document is published (dated search of 5 Nov 2026).
+        evidence:
+          - ev-047
+          - ev-048
+          - ev-007
+          - ev-038
+          - ev-061
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  fiat-access:
+    score: 33
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-019
+      - ev-044
+      - ev-050
+      - ev-051
+      - ev-052
+    sub_scores:
+      sepa: na
+      cards: 0
+      local-rails: 50
+    reasons:
+      sepa:
+        reason: US-only service; the rated jurisdiction is outside the SEPA area.
+        evidence:
+          - ev-009
+          - ev-052
+      cards:
+        reason:
+          Money reaches the crypto account's cash balance only from the linked brokerage account; no card funding is
+          offered.
+        evidence:
+          - ev-044
+          - ev-019
+      local-rails:
+        reason:
+          USD via the linked brokerage account by EFT (ACH) at USD 0 both ways, 1-3 business days, USD pairs; no instant
+          rail (RTP/FedNow) named, so 50 not 75.
+        evidence:
+          - ev-019
+          - ev-044
+          - ev-050
+          - ev-051
+          - ev-052
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      cards:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'

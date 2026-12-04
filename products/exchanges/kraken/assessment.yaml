@@ -1,0 +1,492 @@
+product_id: exchanges/kraken
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 56
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-045
+      - ev-046
+      - ev-076
+      - ev-077
+      - ev-078
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 75
+      incidents: 25
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          'EEA terms: separate ledgers, legal and operational segregation and assets held on trust for the client by
+          PESL, a MiCA CASP authorised for custody; lending (Opt-In Rewards) and Auto Earn are opt-in.'
+        not_higher: No cold-storage share is published.
+        evidence:
+          - ev-011
+          - ev-009
+          - ev-013
+          - ev-014
+          - ev-045
+          - ev-046
+      proof-of-reserves:
+        reason:
+          Merkle-tree proof including client liabilities, attested by The Network Firm with a published summary, snapshot
+          30 Jun 2026 within 6 months.
+        not_higher: The snapshot is 113 days before the assessment date (over 100) and frequency is only 'regular'
+        evidence:
+          - ev-017
+          - ev-018
+      incidents:
+        reason:
+          Both searches are recorded (DefiLlama 2026-10-19; customer-data search 2026-10-21). In Jun 2024, 28 months
+          back, nearly USD 3 million of Kraken treasury funds (platform-held assets) were withdrawn through a bug reported
+          on 9 Jun and then returned. Customers were unaffected, but Kraken's public confirmation came on 19-20 Jun, more
+          than 7 days after the event. Insider access to client-support data of about 2,000 accounts (found Feb 2025, disclosed
+          Apr 2026) is a further customer-data incident within 36 months, of unspecified data type. The 2019 entry is older
+          than 60 months.
+        evidence:
+          - ev-078
+          - ev-076
+          - ev-077
+          - ev-020
+          - ev-019
+      protection-mechanisms:
+        reason:
+          Passkeys, FIDO2 keys and authenticator apps are available for funding 2FA and the Global Settings Lock (24
+          h-30 d unlock delay) can be switched on.
+        not_higher: Funding 2FA is not shown as required by default.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-024
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  control:
+    score: 76
+    confidence: low
+    evidence:
+      - ev-002
+      - ev-026
+      - ev-028
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-057
+      - ev-085
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 75
+      freeze-policy: 100
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          All 20 assets are enabled in the Assets endpoint, but USDT, USDS, USDE and XMR are barred for EEA clients,
+          leaving 16 (at least 14, below 18).
+        evidence:
+          - ev-026
+          - ev-002
+      limits:
+        reason:
+          Cash limits per verification level are published (USD 100,000 per 24 h), but crypto withdrawal limits are
+          dynamic and not published.
+        evidence:
+          - ev-028
+          - ev-030
+          - ev-031
+      waiting-times:
+        reason:
+          Initiated and Pending stages take up to 10 minutes each before broadcast, a stated maximum well under 24 h;
+          holds of 72 h/7 days apply only to card, ACH or direct-debit purchases, not to the default SEPA-funded path; 100
+          needs a withdrawal test.
+        evidence:
+          - ev-032
+          - ev-031
+      freeze-policy:
+        reason:
+          'Suspension is tied to listed grounds (default, legal requirement, protection), with notice and reasons unless
+          unlawful or a security risk, two months'' notice for ordinary termination and the FSPO named (75); after termination
+          the customer has 15 days to withdraw (ev-033, ev-034, ev-057). The status history, now read for September 2023 to
+          5 Nov 2026 (39 months, pages 1-13), shows no platform-wide suspension of withdrawals: the longest spot funding incident
+          is "Funding Delays in several chains" of 11-12 Feb 2025 (about 19 hours) and "Account Access & Withdrawal Issues"
+          of 27 Jun 2025 lasted about 3.7 hours (ev-085). No suspension longer than 7 days in the last 36 months, so 100 is
+          met in full.'
+        evidence:
+          - ev-033
+          - ev-034
+          - ev-057
+          - ev-085
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-037
+      - ev-038
+      - ev-040
+      - ev-042
+      - ev-073
+      - ev-079
+      - ev-080
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 75
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          'The research does not record which flow the Buy button uses, but both candidates fall in the same band: instant
+          buy 1 % and Kraken Pro entry taker 0.80 % (above 0.25 %, at most 1.00 %).'
+        evidence:
+          - ev-038
+          - ev-037
+      deposit-withdrawal-fees:
+        reason:
+          SEPA deposit free, SEPA withdrawal EUR 1 (SEPA Instant EUR 0.90), BTC withdrawal 0.000015 BTC (about EUR 1.11);
+          round trip about EUR 2.01 to 2.11, more than EUR 2 and at most EUR 5.
+        evidence:
+          - ev-040
+          - ev-042
+          - ev-080
+      spread:
+        reason:
+          The Buy button in the Kraken app is an instant buy whose spread varies and is not published; the order-book
+          half-spread applies only to Kraken Pro, which is not the default flow.
+        evidence:
+          - ev-038
+          - ev-073
+          - ev-079
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-009
+      - ev-045
+      - ev-046
+      - ev-049
+      - ev-051
+      - ev-052
+      - ev-054
+      - ev-055
+      - ev-057
+      - ev-086
+      - ev-090
+    sub_scores:
+      licence: 75
+      warnings: 25
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          PESL holds MiCA authorisation for custody, exchange, execution, RTO, placing and transfer, passported to DE,
+          and Payward Ireland the e-money licence.
+        not_higher:
+          PESL itself is neither a prudentially supervised institution of the listed kinds nor authorised for a
+          trading platform (that is PGSL).
+        evidence:
+          - ev-045
+          - ev-046
+          - ev-009
+          - ev-001
+      warnings:
+        reason:
+          'The parent Payward, Inc. settled apparent Iran sanctions violations with OFAC on 28 Nov 2022, within 60 months
+          (ev-052), the 25 fault for sanctions failings. Actions against other group companies cap at 50 and do not lower
+          it further: the USD 30 million SEC staking settlement (Payward Ventures, Inc., Feb 2023, ev-049), the ASIC penalty
+          on Bit Trade Pty Ltd (2024, ev-054) and the DNB order subject to penalty on Payward International Markets Limited
+          (imposed 14 Jul 2023 for crypto services in the Netherlands without registration, EUR 4 million in penalties forfeited,
+          published 5 Apr 2024, ev-086). The I-SCAN census extract, the FinCEN enforcement page and DefiLlama name no further
+          action (ev-090); the FCA register shows no disciplinary history for Payward Ltd. (ev-047). Score unchanged.'
+        evidence:
+          - ev-052
+          - ev-049
+          - ev-054
+          - ev-051
+          - ev-086
+          - ev-090
+      jurisdiction:
+        reason: PESL is Irish, consumers go to the Irish courts and the FSPO is named.
+        not_higher: The terms give the Irish courts exclusive jurisdiction without stating home courts or home law.
+        evidence:
+          - ev-055
+          - ev-057
+    basis:
+      licence:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  privacy:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-046
+      - ev-058
+      - ev-061
+      - ev-062
+      - ev-063
+      - ev-064
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 75
+    reasons:
+      kyc-scope:
+        reason:
+          ID and proof of address at entry, face photo only where needed, but the Play declaration states collection
+          of precise location and installed apps.
+        evidence:
+          - ev-058
+          - ev-064
+      data-use:
+        reason:
+          EUIDs for advertisers on legitimate interest with a right to object, consent-based pixels and conversion APIs,
+          and Play lists precise location for advertising.
+        evidence:
+          - ev-063
+          - ev-064
+      data-jurisdiction:
+        reason:
+          Controller PESL in Ireland, data primarily hosted in European and UK data centres, transfers under adequacy
+          or SCCs.
+        not_higher: Transfers beyond adequacy countries exist.
+        evidence:
+          - ev-061
+          - ev-062
+          - ev-046
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  usability:
+    score: 68
+    confidence: estimate
+    evidence:
+      - ev-017
+      - ev-019
+      - ev-027
+      - ev-037
+      - ev-040
+      - ev-044
+      - ev-057
+      - ev-065
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-070
+      - ev-075
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: 75
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: stated verification instant or about 45 minutes (typically under 30) after e-mail
+          sign-up, first purchase fundable by free SEPA Instant; 100 needs a test confirming the stated time.'
+        evidence:
+          - ev-065
+          - ev-066
+          - ev-067
+          - ev-040
+      interface:
+        reason: No interface test result.
+        evidence:
+          - ev-044
+          - ev-027
+      support-quality:
+        reason:
+          Messaging support 24/7, complaints answered within 15 business days with FSPO/FIN-NET named, complaints accepted
+          in any EU language and the app in German; 100 needs a support test.
+        evidence:
+          - ev-068
+          - ev-069
+          - ev-057
+          - ev-070
+      transparency:
+        reason:
+          A fee schedule and dated EEA terms are published. The status history read covers only Sep to Oct 2026, so
+          12 months for 75 was not read. Under rule 9 the floor is the score, with confidence low.
+        evidence:
+          - ev-037
+          - ev-075
+          - ev-019
+          - ev-017
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: 90
+    confidence: medium
+    evidence:
+      - ev-038
+      - ev-045
+      - ev-072
+      - ev-073
+      - ev-081
+      - ev-082
+      - ev-087
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 75
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement on BTC/EUR: 3 snapshots on 2 days, all filled, median slippage 0.03 bp for a EUR 10,000
+          buy, at most 5 bp.'
+      execution-model:
+        reason:
+          The PESL Summary Order Execution Policy (read 5 Nov 2026) states that all EEA client spot orders are routed
+          to a single affiliated venue, Payward Global Solutions Limited, whose central limit order book uses price-time priority,
+          and that PESL receives no remuneration for routing (ev-081); the Article 72 MiCAR conflicts disclosure (15 Sep 2025)
+          names the intra-group execution and trading-venue conflict and its mitigation (ev-082). An own central limit order
+          book with published matching rules, with the affiliated venue and the conflict disclosed. ESMA lists PGSL for operating
+          a trading platform (service b, ev-087), but the register snapshot of 19 Oct 2026 shows that authorisation for CY
+          and IE only (ev-045), not for the rated jurisdiction DE, so 100 is not met.
+        evidence:
+          - ev-072
+          - ev-073
+          - ev-038
+          - ev-045
+          - ev-081
+          - ev-082
+          - ev-087
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-040
+      - ev-042
+      - ev-044
+      - ev-074
+    sub_scores:
+      sepa: 75
+      cards: 25
+      local-rails: na
+    reasons:
+      sepa:
+        reason: SEPA and SEPA Instant deposits free, SEPA Instant withdrawals EUR 0.90-1.
+        not_higher: Withdrawals are not free.
+        evidence:
+          - ev-040
+          - ev-042
+          - ev-074
+      cards:
+        reason: Card purchases cost EUR 0.25 + 3.75 %, above 3.00 %, and card payouts are not supported.
+        evidence:
+          - ev-040
+          - ev-044
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'

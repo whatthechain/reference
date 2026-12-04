@@ -1,0 +1,474 @@
+product_id: exchanges/mexc
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 56
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-022
+      - ev-029
+      - ev-032
+      - ev-033
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-049
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+      - ev-063
+      - ev-070
+      - ev-071
+      - ev-072
+      - ev-073
+      - ev-074
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 75
+      incidents: 75
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          The User Agreement says MEXC 'maintains full custody' but is silent on customer ownership and segregation
+          after a recorded read of terms and risk pages, and names no holding entity; nothing supports 50.
+        evidence:
+          - ev-011
+          - ev-046
+          - ev-022
+      proof-of-reserves:
+        reason:
+          "Hacken's Proof of Reserves Verification Report for MEXC (report date 12 Oct 2026, snapshot 9 Oct 2026, read
+          on the attestor's own site, ev-070) computes customer liabilities from MEXC's daily snapshot of all client balances
+          in scope, with Hacken's check of the Merkle-tree code and root hash, and verifies address ownership by send-to-self
+          transactions: a proof including customer liabilities by a named attestor whose report is published, with a snapshot
+          within 6 months. Hacken lists monthly reports from Jan to Oct 2026 (ev-071) and the snapshot is within 100 days,
+          but the scope is BTC, ETH, USDT and USDC only, and no source states that these are at least 90 % of customer balances
+          by value or every asset listed for withdrawal, so 100 is not met in full (rule 9 floor; the report was read and
+          is silent on that share). MEXC's press releases (ev-045, ev-063) give the same method."
+        evidence:
+          - ev-045
+          - ev-047
+          - ev-062
+          - ev-063
+          - ev-070
+          - ev-071
+      incidents:
+        reason:
+          Dated searches of SlowMist (all 2,336 events to 2 Nov 2026, ev-073), DefiLlama (5 Nov 2026, ev-074) and news
+          (2026-10-21, ev-059 to ev-061), and a read of MEXC's own News announcements from Jul to Nov 2026 (ev-072), found
+          no loss of platform-held assets, no customer-data incident and no platform-wide withdrawal suspension within 36
+          months; MEXC appears in SlowMist only as a venue where stolen funds were frozen. The Sep 2026 takeover of one account
+          through the customer's leftover API key, reimbursed per the CEO, is not a theft of platform-held assets (lead ruling).
+        not_higher: No status page with 12 months of history.
+        evidence:
+          - ev-049
+          - ev-059
+          - ev-060
+          - ev-061
+          - ev-072
+          - ev-073
+          - ev-074
+      protection-mechanisms:
+        reason:
+          Withdrawals are confirmed with e-mail plus Google Authenticator code, passkeys are available, and a whitelist
+          with optional 24-hour lock can be switched on.
+        not_higher: The whitelist is off by default and Fast Withdrawal can skip 2FA.
+        evidence:
+          - ev-029
+          - ev-032
+          - ev-033
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      proof-of-reserves:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-21'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  control:
+    score: 31
+    confidence: medium
+    evidence:
+      - ev-013
+      - ev-014
+      - ev-016
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-030
+      - ev-035
+      - ev-040
+      - ev-041
+    sub_scores:
+      on-chain-withdrawal: null
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 0
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          All 20 assets are listed, but withdrawability and networks per asset sit behind the authenticated config endpoint
+          (HTTP 400), so the count cannot be read.
+        evidence:
+          - ev-026
+          - ev-027
+          - ev-029
+      limits:
+        reason:
+          Crypto withdrawal limits per KYC level are published (80 BTC/day at Primary, 200 BTC at Advanced), but no
+          fiat withdrawal limit is published, so limits are published for crypto only.
+        evidence:
+          - ev-035
+          - ev-040
+          - ev-041
+      waiting-times:
+        reason:
+          A typical 1-60 minute TxID time is stated without a maximum, and fiat-funded crypto may be held 24 h or more
+          under T+N in Germany.
+        evidence:
+          - ev-030
+          - ev-041
+      freeze-policy:
+        reason:
+          MEXC may suspend, freeze or permanently freeze accounts 'for any reason' at its sole discretion without notice,
+          and the only route beyond its own ticket is HKIAC arbitration outside the covered jurisdictions.
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-016
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  cost:
+    score: 89
+    confidence: low
+    evidence:
+      - ev-023
+      - ev-024
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-depth-2026-10-21
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: null
+      spread: 75
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: spot BTCEUR taker 0 % at the entry tier. Other flows: Quick Buy
+          by card (0 or about 2 % per conflicting guides) and the fiat-balance purchase (fee not published).'
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-067
+          - ev-068
+          - ev-069
+      deposit-withdrawal-fees:
+        reason:
+          SEPA deposit has no MEXC fee, but the SEPA withdrawal fee is not stated and the BTC withdrawal fee is shown
+          only in the flow (fee page script-rendered, config endpoint needs a key).
+        evidence:
+          - ev-027
+          - ev-029
+          - ev-066
+          - ev-067
+      spread:
+        reason:
+          "Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: route 1 median half-spread of BTC/EUR 15.0 bp (0.15 %, ev-depth-2026-10-21),
+          more than 0.10 % and at most 0.30 %. Quick Buy includes 'a small spread' without a figure."
+        evidence:
+          - ev-028
+          - ev-068
+          - ev-depth-2026-10-21
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      deposit-withdrawal-fees:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 0
+    confidence: high
+    evidence:
+      - ev-008
+      - ev-016
+      - ev-040
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-056
+      - ev-057
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          MEXC (Comoros) Ltd serves Germany (SEPA list includes DE) with no MiCA authorisation, and is listed as non-compliant
+          in the ESMA register.
+        evidence:
+          - ev-051
+          - ev-050
+          - ev-053
+          - ev-040
+      warnings:
+        reason:
+          Current warnings in covered jurisdictions (AFM/ESMA 2025, AMF black list, CSSF 2026, CySEC 2026, BaFin) say
+          MEXC serves customers without authorisation.
+        evidence:
+          - ev-050
+          - ev-052
+          - ev-053
+          - ev-057
+          - ev-056
+      jurisdiction:
+        reason:
+          Contracting entity in the Comoros, HKIAC arbitration abroad with a class-action waiver and no external complaint
+          route.
+        evidence:
+          - ev-008
+          - ev-016
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  privacy:
+    score: 10
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-064
+      - ev-065
+    sub_scores:
+      kyc-scope: 0
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason:
+          The privacy policy lists as collected data installed and running apps and 'key and touch events', which I
+          read as the keystroke-logging fault, plus IMEI and MAC (25 fault).
+        evidence:
+          - ev-018
+      data-use:
+        reason:
+          The iOS label declares usage data used for tracking and the policy uses Google cookies to measure online advertising;
+          refusal exists (browser cookie rejection, iOS tracking permission, right to object to targeted marketing), so per
+          the lead's ruling 25; no sale to data brokers stated.
+        evidence:
+          - ev-005
+          - ev-019
+          - ev-021
+          - ev-064
+          - ev-065
+      data-jurisdiction:
+        reason: The privacy policy names no controller entity.
+        evidence:
+          - ev-020
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  usability:
+    score: 50
+    confidence: estimate
+    evidence:
+      - ev-004
+      - ev-008
+      - ev-023
+      - ev-024
+      - ev-029
+      - ev-036
+      - ev-038
+      - ev-040
+      - ev-044
+      - ev-045
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate from documented steps and the stated Advanced KYC review of up to 24 h (often 15 minutes): 72 h
+          and few steps are supported, but SEPA and SEPA Instant deposits need further verification after Advanced KYC with
+          no stated time, so a first purchase by an instant rail within 24 h (75) is not shown.'
+        evidence:
+          - ev-036
+          - ev-038
+          - ev-040
+      interface:
+        reason: No test or measurement; help pages alone do not rate it.
+        evidence:
+          - ev-029
+      support-quality:
+        reason: 24/7 online chat with representatives.
+        not_higher: No complaint procedure with deadline or external route.
+        evidence:
+          - ev-044
+          - ev-004
+      transparency:
+        reason:
+          'The User Agreement is dated (13 Oct 2026) and fees are published without login: the fee page opens publicly
+          and the per-symbol maker/taker rates are in the public exchangeInfo endpoint.'
+        not_higher: No status page or incident reports were found.
+        evidence:
+          - ev-008
+          - ev-023
+          - ev-024
+          - ev-045
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  liquidity-execution:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-024
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 50
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement on BTC/EUR, 3 snapshots on 2 days (19-21 Oct 2026), none unfilled: median slippage of
+          a EUR 10,000 buy 15.53 bp (p90 15.58 bp), above 15 bp, so 50 (over 15 and at most 50 bp).'
+      execution-model:
+        reason: Own order book with MEXC as matchmaker; no matching rules or execution policy published.
+        evidence:
+          - ev-012
+          - ev-024
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-040
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+    sub_scores:
+      sepa: null
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA and SEPA Instant deposits and standard SEPA withdrawals exist for Germany, but the withdrawal fee is
+          not stated and the fee page could not be read, so neither 50/75 nor the 25 fault (withdrawal over EUR 5) can be
+          confirmed.
+        evidence:
+          - ev-040
+          - ev-066
+          - ev-067
+      cards:
+        reason:
+          Card purchases via Quick Buy cost about 2 % (newer guide) or nothing (older guide); either way at most 2.00
+          %, published with limits (EUR 5,000 per transaction, EUR 10,000 per day).
+        not_higher: No card payouts.
+        evidence:
+          - ev-067
+          - ev-068
+          - ev-069
+      local-rails:
+        reason: DE uses EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'

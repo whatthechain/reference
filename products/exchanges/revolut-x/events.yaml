@@ -1,0 +1,127 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/revolut-x
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - insolvency
+    from: '2014-01-01'
+    to: '2026-12-02'
+  - kinds:
+      - restriction
+      - enforcement
+    from: '2021-11-09'
+    to: '2026-12-02'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-12-02'
+events:
+  - id: evt-2022-theft
+    kind: theft
+    start: '2022'
+    amount: 20000000
+    currency: USD
+    amount_basis: press
+    subject: group
+    summary:
+      Criminals exploited a flaw in Revolut's US payment systems; refunds of declined transactions came from Revolut's
+      own funds, net loss about USD 20 m; no customer assets reported lost (secondary source citing the FT).
+    evidence:
+      - ev-068
+  - id: evt-2022-enforcement
+    kind: enforcement
+    start: '2022-03-15'
+    amount: 200000
+    currency: EUR
+    amount_basis: authority
+    action: fine
+    authority:
+      name: Bank of Lithuania
+      country: LT
+    subject: group
+    summary:
+      Warnings and fines of EUR 50,000 (Revolut Bank UAB) and EUR 150,000 (Revolut Payments UAB) for AML deficiencies;
+      amount is the total of both.
+    evidence:
+      - ev-058
+  - id: evt-2022-data
+    kind: data
+    start: '2022-09'
+    subject: users
+    summary:
+      Unauthorised access by social engineering to details of 0.16 % of customers (50,150 per the notification to Lithuania's
+      inspectorate); no funds accessed per Revolut.
+    evidence:
+      - ev-064
+  - id: evt-2022-enforcement-2
+    kind: enforcement
+    start: '2022-11-10'
+    amount: 70000
+    currency: EUR
+    amount_basis: authority
+    action: fine
+    authority:
+      name: Bank of Lithuania
+      country: LT
+    subject: group
+    summary: Warning, EUR 70,000 fine and public disclosure.
+    evidence:
+      - ev-058
+  - id: evt-2024-enforcement
+    kind: enforcement
+    start: '2024-01-23'
+    amount: 200000
+    currency: EUR
+    amount_basis: authority
+    action: fine
+    authority:
+      name: Bank of Lithuania
+      country: LT
+    subject: group
+    summary: EUR 200,000 fine for breach of the large-exposure rule (Art. 395(1) CRR).
+    evidence:
+      - ev-058
+  - id: evt-2025-enforcement
+    kind: enforcement
+    start: '2025-04-04'
+    amount: 3500000
+    currency: EUR
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: Bank of Lithuania
+      country: LT
+    subject: group
+    summary: EUR 3.5 m fine for AML breaches by administrative arrangement.
+    evidence:
+      - ev-058
+  - id: evt-2026-data
+    kind: data
+    start: '2026-09'
+    subject: users
+    summary:
+      Information of a limited number of customers disclosed to impostors sending requests from a legitimate government
+      agency e-mail domain; systems and funds unaffected per Revolut.
+    evidence:
+      - ev-062
+      - ev-063
+  - id: evt-2026-enforcement
+    kind: enforcement
+    start: '2026-11'
+    ongoing: true
+    action: order
+    authority:
+      name: Tribunale di Milano
+      country: IT
+    subject: group
+    summary:
+      'In Italy, a Milan court put the Italian branch of Revolut Bank UAB under one year of preventive judicial administration
+      over anti-money-laundering failings (press of 16 Nov 2026): EUR 41.9m moved by persons under investigation from 2021 to
+      2026 without suspicious-transaction reports; a remediation plan is due within 60 days. Revolut itself is not under investigation.'
+    evidence:
+      - ev-075
+      - ev-076

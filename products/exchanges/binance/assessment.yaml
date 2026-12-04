@@ -1,0 +1,545 @@
+product_id: exchanges/binance
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 28
+    confidence: low
+    evidence:
+      - ev-016
+      - ev-018
+      - ev-019
+      - ev-031
+      - ev-035
+      - ev-037
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-070
+      - ev-139
+      - ev-140
+      - ev-141
+      - ev-146
+      - ev-147
+      - ev-148
+      - ev-149
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 50
+      incidents: 0
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          NCCL holds client assets on trust with ledger segregation and no use without consent (ev-047), but clause
+          8.4.1 lets on-chain omnibus wallets hold client assets together with NCCL's own assets, which is the pooling fault
+          of 25; 50 would in any case fail for lack of a custody authorisation valid in DE.
+        not_higher: The terms let omnibus wallets hold client assets together with NCCL's own assets.
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-046
+          - ev-047
+          - ev-070
+      proof-of-reserves:
+        reason:
+          Platform-run zk-SNARK/Merkle proof including customer liabilities with a new snapshot of 4 Nov 2026 (ratios
+          BTC 100.03 %, ETH 100.02 %, USDT 101.55 %, Merkle root still in progress, ev-139), within 12 months.
+        not_higher:
+          No independent auditor or attestor is named on the page and the report is a file download that was not
+          opened.
+        evidence:
+          - ev-050
+          - ev-051
+          - ev-016
+          - ev-035
+          - ev-139
+      incidents:
+        reason:
+          "On 29 Oct 2026 about USD 6.36 bn left Binance wallets on about ten chains without authorisation (DefiLlama,
+          key leaked via infrastructure, ev-146; BleepingComputer, ev-147); deposits and withdrawals were suspended and resumed
+          in phases from 1 Nov 2026 (TechCrunch, ev-148). Binance's Recovery Update #7 of 4 Nov 2026, an X article not shown
+          in the EEA announcement view (ev-140), says about 98 % of the impacted amount is replenished and the rest is being
+          bought (ev-149). No completed compensation to users is documented and a pledge does not count (committee ruling
+          7): the 0 fault. Also on file: about USD 283 million paid after the depegs of 10 Oct 2025 (ev-141), a compensation
+          for price dislocations, not a theft; the May 2019 theft is older than 60 months."
+        not_higher:
+          'Documented completed compensation of the users affected by the theft of 29 Oct 2026 (then 50: disclosed
+          within a day, about three days of suspension, phased restoration).'
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-031
+          - ev-146
+          - ev-147
+          - ev-148
+          - ev-149
+          - ev-141
+          - ev-140
+      protection-mechanisms:
+        reason:
+          Passkeys (incl. FIDO keys) and authenticator apps are offered for withdrawals and an address whitelist with
+          a 24-72 h delay can be switched on.
+        not_higher: Whitelist and delay are optional and the default factor may be SMS.
+        evidence:
+          - ev-037
+          - ev-052
+          - ev-053
+          - ev-054
+          - ev-055
+          - ev-049
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 42
+    confidence: low
+    evidence:
+      - ev-012
+      - ev-038
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-072
+      - ev-073
+      - ev-074
+      - ev-075
+      - ev-076
+      - ev-077
+      - ev-078
+      - ev-079
+      - ev-080
+      - ev-081
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 25
+      waiting-times: 25
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          Fee page lists withdrawal networks for 17 of the 20 run assets (>=14); ETH's row was not captured and XMR,
+          RAIN are not listed, so 18 is not established for 100.
+        evidence:
+          - ev-057
+          - ev-058
+          - ev-059
+          - ev-060
+          - ev-012
+      limits:
+        reason:
+          Terms say limits are shown only in the account and set at Binance's discretion; no limit figures published
+          after a recorded search; withdrawals are possible once verified, so not 0.
+        not_higher: No withdrawal limit figures per verification level are published for fiat or crypto-assets.
+        evidence:
+          - ev-079
+          - ev-081
+      waiting-times:
+        reason:
+          FAQs give network confirmation times and a 6-hour TxID threshold for contacting support, but no processing
+          time from request to broadcast is stated; read as no stated processing time.
+        not_higher: No typical processing time from request to broadcast is stated for crypto withdrawals.
+        evidence:
+          - ev-038
+          - ev-080
+          - ev-078
+      freeze-policy:
+        reason:
+          Terms allow suspension or termination 'for any reason' with a non-exhaustive list and 'any other valid reason',
+          notice only 'where appropriate', no termination notice period; FSRA escalation is named besides ADGM arbitration,
+          so the full 0 fault is not met.
+        not_higher:
+          Freezes and suspensions are not tied to listed reasons ('for any reason', 'any other valid reason'), and
+          ordinary termination has no notice period.
+        evidence:
+          - ev-075
+          - ev-076
+          - ev-077
+          - ev-072
+          - ev-074
+          - ev-073
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 84
+    confidence: low
+    evidence:
+      - ev-014
+      - ev-056
+      - ev-057
+      - ev-061
+      - ev-063
+      - ev-064
+      - ev-066
+      - ev-067
+      - ev-094
+      - ev-depth-2026-10-21
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: 75
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          Default flow is Binance Lite Buy Crypto; paid by bank transfer the disclosed fee is the SEPA EUR 1 (0.10 %
+          of EUR 1,000) and, if the 0.10 % spot taker of the EEA market order is added, 0.20 %; every candidate is at most
+          0.25 %, so 75 is met in full; 100 would need proof that no taker fee is added, which Binance does not publish (rule
+          9 floor).
+        not_higher:
+          No proof that the bank-transfer purchase carries only the SEPA fee without a taker fee, so a disclosed
+          fee of at most 0.10 % is not shown.
+        evidence:
+          - ev-061
+          - ev-063
+          - ev-066
+          - ev-067
+          - ev-094
+      deposit-withdrawal-fees:
+        reason:
+          'SEPA leg in EUR 1 (no SEPA deposit row; Buy via SEPA EUR 1 taken as the deposit leg), SEPA Instant withdrawal
+          EUR 1, BTC withdrawal 0.00002 BTC (about EUR 1.47): about EUR 3.47, inside EUR 2-5.'
+        not_higher:
+          The round trip costs about EUR 3.47, above EUR 2 (SEPA EUR 1 each way and a BTC withdrawal of 0.00002
+          BTC).
+        evidence:
+          - ev-063
+          - ev-064
+          - ev-057
+          - ev-056
+      spread:
+        reason:
+          "The EEA Buy-with-EUR flow is recorded as a market order executed in the spot market (ev-067), i.e. on the
+          platform's own BTC/EUR order book (ev-014). Under the lead's spread ruling the spread is the route 1 median half-spread:
+          0.001 bp (0.00001 %) over 3 snapshots on 2 days, at most 0.10 %."
+        evidence:
+          - ev-067
+          - ev-014
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-020
+      - ev-021
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-040
+      - ev-042
+      - ev-070
+      - ev-073
+      - ev-074
+      - ev-081
+      - ev-088
+      - ev-092
+      - ev-093
+    sub_scores:
+      licence: 0
+      warnings: 0
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          'No MiCA authorisation in the ESMA register, French registration lapsed 2 Jul 2026 and no European licence
+          listed, while the app is in the DE storefront and EEA verification and fiat services are offered: serving DE without
+          the required authorisation.'
+        not_higher:
+          'Binance serves Germany without the authorisation it needs: no MiCA authorisation in the ESMA register,
+          and its French registration lapsed on 2 Jul 2026.'
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-070
+          - ev-042
+          - ev-001
+          - ev-081
+          - ev-040
+      warnings:
+        reason:
+          Binance Holdings Limited pleaded guilty to BSA, unlicensed money transmitting and sanctions charges on 21
+          Nov 2023 (within 60 months), read as the group parent of the ADGM contracting entities.
+        not_higher:
+          The group parent pleaded guilty to BSA, money-transmitting and sanctions charges within 60 months (21
+          Nov 2023).
+        evidence:
+          - ev-088
+          - ev-026
+          - ev-027
+          - ev-028
+          - ev-029
+          - ev-092
+          - ev-093
+      jurisdiction:
+        reason:
+          Contracting entities in the ADGM (outside the covered jurisdictions); ADGM law, mandatory ICC arbitration
+          seated in the ADGM and a class-action waiver.
+        not_higher:
+          The contracting entities sit in the ADGM, outside the covered jurisdictions, and the terms require ICC
+          arbitration in the ADGM with a class-action waiver.
+        evidence:
+          - ev-040
+          - ev-074
+          - ev-073
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-039
+      - ev-043
+      - ev-081
+      - ev-082
+      - ev-083
+      - ev-084
+      - ev-085
+      - ev-087
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 25
+    reasons:
+      kyc-scope:
+        reason:
+          Every EEA user gives ID, liveness, address and compliance questions (with an EDD questionnaire on re-verification),
+          and the Play data-safety declaration states collection and sharing of precise location, a 25 fault.
+        not_higher: The Play data-safety declaration states collection and sharing of precise location.
+        evidence:
+          - ev-081
+          - ev-082
+          - ev-010
+          - ev-083
+      data-use:
+        reason:
+          Privacy Notice shares data with marketing partners for targeting and advertising via cookies, App Store label
+          declares tracking, Exodus finds Pangle; a right to object and consent for contact-data sharing are stated, so treated
+          as having an opt-out (not 0).
+        not_higher: Data are shared with marketing partners for targeting, and the store labels declare tracking.
+        evidence:
+          - ev-084
+          - ev-009
+          - ev-039
+      data-jurisdiction:
+        reason:
+          Controllers for Germany are the ADGM entities (outside the covered jurisdictions); worldwide transfers on
+          Standard Contractual Clauses; no storage location.
+        not_higher: The controllers for Germany are ADGM entities, outside the covered jurisdictions.
+        evidence:
+          - ev-043
+          - ev-085
+          - ev-087
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-007
+      - ev-040
+      - ev-050
+      - ev-055
+      - ev-061
+      - ev-063
+      - ev-064
+      - ev-072
+      - ev-081
+      - ev-091
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No onboarding test and no stated review time ('in a timely manner').
+        evidence:
+          - ev-081
+      interface:
+        reason: Withdrawal flow known only from a FAQ; no interface test.
+        evidence:
+          - ev-055
+      support-quality:
+        reason:
+          24/7 live chat with human agents (German listed); the complaint deadline is 30 to 60 business days, above
+          the 15 business days needed for 75.
+        not_higher: The complaint deadline is 30 to 60 business days, not at most 15.
+        evidence:
+          - ev-007
+          - ev-072
+          - ev-091
+      transparency:
+        reason: Fee schedule and dated Terms (21 Jul 2026) readable in a browser.
+        not_higher: No public status page found.
+        evidence:
+          - ev-061
+          - ev-063
+          - ev-040
+          - ev-050
+          - ev-064
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: 80
+    confidence: high
+    evidence:
+      - ev-014
+      - ev-040
+      - ev-067
+      - ev-071
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement on BTC/EUR: median slippage of a EUR 10,000 market buy is 1.55 bp (p90 1.6 bp) over 3
+          snapshots on 2 days, with no snapshot left unfilled. That is at most 5 bp.'
+      execution-model:
+        reason: Own central limit order book run by Nest Exchange (FSRA MTF).
+        not_higher: No matching rules or execution policy captured after the recorded search.
+        evidence:
+          - ev-014
+          - ev-040
+          - ev-071
+          - ev-067
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-063
+      - ev-064
+      - ev-067
+      - ev-068
+      - ev-069
+    sub_scores:
+      sepa: 75
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason: SEPA Instant withdrawal EUR 1 and SEPA funding of purchases (EUR 1).
+        not_higher: Deposits are not free instant both ways and settlement times are not stated.
+        evidence:
+          - ev-064
+          - ev-063
+          - ev-069
+          - ev-067
+      cards:
+        reason: Buy Crypto by card 2 % published and card payouts (sell to card) offered.
+        not_higher: Not at most 1 %.
+        evidence:
+          - ev-063
+          - ev-064
+          - ev-068
+      local-rails:
+        reason: Rated jurisdiction uses EUR.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

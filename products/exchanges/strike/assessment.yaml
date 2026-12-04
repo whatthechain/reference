@@ -1,0 +1,464 @@
+product_id: exchanges/strike
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-035
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-064
+      - ev-065
+      - ev-066
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 50
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          Terms and custody policy state customer title, segregation in omnibus multisig wallets and no rehypothecation,
+          held by Zap (Strike) Europe Limited, MiCA-authorised for custody and passported to DE.
+        not_higher: No cold-storage share is published as a number.
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-039
+          - ev-010
+      proof-of-reserves:
+        reason:
+          Only a 'full reserve' claim without figures (help page) after a recorded search of the sitemap, legal pages
+          and DefiLlama.
+        not_higher: No proof including liabilities.
+        evidence:
+          - ev-039
+      incidents:
+        reason:
+          Customer e-mail addresses (contact data only) exposed via a vendor around late October 2023, which is 50 whether
+          it falls just inside or just outside 36 months; DefiLlama, rekt.news and SlowMist searches show no asset loss.
+        evidence:
+          - ev-065
+          - ev-066
+          - ev-064
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): passkey, security key or authenticator
+          2FA for withdrawals is available but optional with the default not stated (ev-044, ev-045); no switchable allowlist
+          or new-address delay (ev-046), so 50 is not met.'
+        evidence:
+          - ev-043
+          - ev-044
+          - ev-045
+          - ev-046
+          - ev-035
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 35
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-020
+      - ev-029
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-054
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason: 'Bitcoin-only: on-chain withdrawal exists but for 1 of the 20-asset list (fewer than 10).'
+        evidence:
+          - ev-009
+          - ev-032
+          - ev-033
+      limits:
+        reason:
+          Fiat withdrawal limit published (EUR 25,000 every 3 days) and bitcoin stated as unlimited (full balance),
+          but no limits per verification level and no way to raise them are published and the Terms allow discretionary limits,
+          so 75 is not met.
+        evidence:
+          - ev-037
+          - ev-029
+          - ev-020
+          - ev-038
+      waiting-times:
+        reason:
+          Only indicative ETAs (10 min / 1 h / 24 h) without a stated maximum, and bitcoin bought with a bank deposit
+          is held until settlement plus possible holding days.
+        not_higher: No maximum of 24 h stated.
+        evidence:
+          - ev-033
+          - ev-036
+          - ev-037
+          - ev-035
+      freeze-policy:
+        reason:
+          Terms allow suspension or termination in Strike's sole discretion with or without notice or reason and without
+          a notice period; an external route (Malta Arbiter) is named, so the 0 fault does not apply.
+        evidence:
+          - ev-048
+          - ev-049
+          - ev-050
+          - ev-051
+          - ev-054
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 65
+    confidence: medium
+    evidence:
+      - ev-016
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-028
+      - ev-029
+      - ev-033
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 100
+      spread: null
+    reasons:
+      trading-fees:
+        reason: Default Instant buy fee 0.89 % at the entry tier (EUR 8.90 on EUR 1,000), within >0.25 % to 1.00 %.
+        evidence:
+          - ev-019
+          - ev-016
+          - ev-018
+      deposit-withdrawal-fees:
+        reason:
+          'SEPA deposit and withdrawal free and on-chain BTC withdrawal free at the Flexible speed (Strike covers the
+          network fee): EUR 0 round trip.'
+        evidence:
+          - ev-028
+          - ev-029
+          - ev-033
+      spread:
+        reason: The rate includes an unquantified spread or margin; no range, pre-login quote or test purchase on file.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-053
+      - ev-054
+      - ev-067
+    sub_scores:
+      licence: 75
+      warnings: 25
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          Contracting entity Zap (Strike) Europe Limited holds MiCA authorisation (MFSA, ESMA register) for custody,
+          exchange for funds, execution and transfer, passported to DE.
+        not_higher: It is not a prudentially supervised institution and not authorised to operate a trading platform.
+        evidence:
+          - ev-001
+          - ev-010
+          - ev-011
+          - ev-012
+      warnings:
+        reason:
+          The CNMV warning of 8 Jun 2026 names strike.me and STRIKE as not authorised for CASP services in Spain (ev-013),
+          within 36 months; it does not state that the platform serves Spanish customers without authorisation, so it is graded
+          by age, not 0. The MFSA enforcement pages of the contracting entity's own supervisor were not searched, which rules
+          out a clean record but not the shown 25 fault.
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-067
+      jurisdiction:
+        reason:
+          Contracting entity established in MT, proceedings in English courts with 'applicable law prevails', and the
+          Malta Arbiter for Financial Services named.
+        not_higher: DE home courts and mandatory home law are not expressly preserved.
+        evidence:
+          - ev-001
+          - ev-053
+          - ev-054
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Terms require every customer to state 'financial situation (including your income)' and place of birth at
+          account opening, beyond ID and liveness.
+        evidence:
+          - ev-057
+          - ev-058
+      data-use:
+        reason:
+          Privacy Notice states third-party targeted advertising via cookies, device identifiers and SDKs with an opt-out
+          (EEA tracking with a refusal option).
+        evidence:
+          - ev-061
+          - ev-062
+          - ev-063
+      data-jurisdiction:
+        reason:
+          Joint controller Zap (Strike) Europe Limited is established in MT, but transfers to the US, SV, KY and others
+          rest on unspecified 'steps' and the storage location is not stated.
+        evidence:
+          - ev-059
+          - ev-060
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-016
+      - ev-018
+      - ev-019
+      - ev-027
+      - ev-029
+      - ev-034
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-064
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: null
+      transparency: 75
+    reasons:
+      onboarding:
+        reason:
+          "Estimate without a test: documented app steps with a stated review time of 'seconds or minutes' and SEPA
+          Instant funding meet 75; 100 needs a test that matches the stated time."
+        evidence:
+          - ev-057
+          - ev-029
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-019
+          - ev-027
+          - ev-034
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-055
+          - ev-056
+      transparency:
+        reason: Fee table and dated Terms published, and a public status page with history since Feb 2025 (over 12 months).
+        not_higher: No reserve attestation or audited financial statements found.
+        evidence:
+          - ev-016
+          - ev-018
+          - ev-001
+          - ev-064
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-010
+      - ev-016
+      - ev-019
+      - ev-022
+      - ev-024
+      - ev-025
+      - ev-026
+    sub_scores:
+      depth-slippage: null
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason: No public book and no published all-in pricing or pre-login quotes at EUR 100 and EUR 10,000 (spread unquantified).
+        evidence:
+          - ev-019
+          - ev-022
+          - ev-016
+      execution-model:
+        reason: Strike Europe is matched-principal counterparty with a published Order Execution Policy and conflicts disclosure.
+        not_higher: No own order book or agency execution.
+        evidence:
+          - ev-024
+          - ev-025
+          - ev-026
+          - ev-010
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 67
+    confidence: medium
+    evidence:
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+    sub_scores:
+      sepa: 100
+      cards: 0
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA and SEPA Instant deposits and withdrawals, free, with stated times (seconds by Instant, otherwise up
+          to 2 business days).
+        evidence:
+          - ev-028
+          - ev-029
+          - ev-031
+      cards:
+        reason:
+          EU help centre states that only euros from an own European bank account can be deposited; no card funding
+          found after a recorded search.
+        evidence:
+          - ev-028
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+        evidence:
+          - ev-030
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

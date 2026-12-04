@@ -1,0 +1,479 @@
+product_id: exchanges/garanti-bbva-kripto
+method_version: 1.5.0
+rated_for: TR
+criteria:
+  security:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-011
+      - ev-014
+      - ev-017
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-035
+      - ev-041
+      - ev-043
+      - ev-050
+      - ev-055
+      - ev-058
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 75
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The framework agreement (read in full) keeps assets distinguishable per customer but does not state segregation
+          from the company's own assets or customer ownership, and the company owns the keys; the art. 19 pledge secures only
+          the customer's own debts, not lending to a third party, so not 0.
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-035
+          - ev-028
+          - ev-041
+      proof-of-reserves:
+        reason:
+          No proof or attestation after a recorded search; the parent's annual report gives only an asset-side figure
+          (USD 174 million in custody at year-end 2025) without liabilities.
+        evidence:
+          - ev-014
+          - ev-005
+      incidents:
+        reason:
+          "DefiLlama (19 Oct and 5 Nov 2026) and SlowMist (all 2,336 events to 2 Nov 2026) have no entry for Garanti
+          BBVA or Garanti BBVA Kripto (ev-011, ev-058). The dated customer-data search (2026-10-21: Turkish-language web search
+          and the home page) found no incident of the platform or its group since Oct 2021; the parent bank's May 2025 outage
+          was a technical fault without data risk, and the 25-minute trading interruption in two pairs on 4 Nov 2026 caused
+          by a third-party provider (ev-055) is neither a loss nor a withdrawal suspension."
+        not_higher: The home page shows only a current status table and maintenance notices, with no 12-month incident history.
+        evidence:
+          - ev-011
+          - ev-017
+          - ev-055
+          - ev-058
+      protection-mechanisms:
+        reason:
+          Only one-time SMS codes are documented as a second factor; a saved-address list exists but is not described
+          as an enforced allowlist, and no delay or authenticator is described.
+        evidence:
+          - ev-050
+          - ev-004
+          - ev-043
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 35
+    confidence: medium
+    evidence:
+      - ev-016
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-037
+      - ev-038
+      - ev-042
+      - ev-049
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          8 of 20 assets are withdrawable, and withdrawals go only to own-name accounts at crypto-asset service providers
+          (25 fault on both counts).
+        evidence:
+          - ev-021
+          - ev-016
+          - ev-020
+      limits:
+        reason:
+          Crypto (USD 500,000 a day) and USD fiat limits are published for the single level, above EUR 100,000, but
+          no way to raise them is published and the company may change limits at any time, so 75 is not met in full (floor
+          50).
+        evidence:
+          - ev-022
+          - ev-023
+          - ev-042
+      waiting-times:
+        reason:
+          Withdrawals after approval take 'a few minutes to a few days' with no maximum; transfers from cold storage
+          may take 2 business days and bought crypto waits for the next settlement time.
+        evidence:
+          - ev-021
+          - ev-049
+          - ev-038
+      freeze-policy:
+        reason:
+          The company may block access to assets or suspend all services under internal policies or without giving any
+          reason; notice-based termination (one month) and Istanbul courts keep it above 0.
+        evidence:
+          - ev-032
+          - ev-033
+          - ev-034
+          - ev-037
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-006
+      - ev-015
+      - ev-019
+      - ev-020
+      - ev-024
+      - ev-040
+      - ev-042
+      - ev-051
+      - ev-052
+      - ev-054
+    sub_scores:
+      trading-fees: 75
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          The disclosed fee for app orders is 0.2 % incl. VAT (above 0.10 %, at most 0.25 %); a 0 % promotion applies
+          only to TRY trades matched against the market maker.
+        evidence:
+          - ev-019
+          - ev-015
+      deposit-withdrawal-fees:
+        reason:
+          BTC withdrawal fee 0.00007 BTC per the FAQ (about EUR 5.2) but 0.00035 BTC per the risk form; no fee for TRY
+          bank transfers is published and no fee schedule covering the TRY rail was read, so the TRY leg cannot count as zero
+          and the total band is undecided.
+        evidence:
+          - ev-006
+          - ev-020
+          - ev-042
+          - ev-052
+          - ev-054
+      spread:
+        reason:
+          Default flow is the own order book with market makers quoting a set spread that is not published; no public
+          order book or measurement.
+        evidence:
+          - ev-004
+          - ev-024
+          - ev-040
+          - ev-051
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 38
+    confidence: low
+    evidence:
+      - ev-009
+      - ev-037
+      - ev-056
+      - ev-057
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      licence: 25
+      warnings: 50
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason: Only on SPK's provisional list of operating providers, which SPK states is not an authorisation.
+        evidence:
+          - ev-009
+      warnings:
+        reason:
+          "SPK fined the parent Türkiye Garanti Bankası AŞ TRY 4,435,027.79 (decision 31/925, 15 May 2026) for breaches
+          of its investment-services communiqués, with no court action recorded (ev-060): a smaller fine for other breaches
+          of financial-services law on the parent within 60 months. SPK's sanctions database, read in full on 6 Nov 2026,
+          names no measure on Garanti BBVA Kripto (ev-060, ev-061); Garanti Yatırım's SPK fines concern investment brokerage
+          and do not cap the score. MASAK and BDDK publish no names of the firms they fine and name no action against the
+          platform or the parent (ev-062, ev-063, ev-057): under decision D9 a gap, so confidence is low. The Competition
+          Board settlement of 21 Sep 2026 is not a financial supervisor's action (decision D5). The parent taken is the direct
+          parent; BBVA's record with the Spanish supervisors was not read."
+        not_higher: No fine on the parent for breaches of financial-services law within 60 months (SPK, 15 May 2026).
+        evidence:
+          - ev-009
+          - ev-056
+          - ev-057
+          - ev-059
+          - ev-060
+          - ev-061
+          - ev-062
+          - ev-063
+      jurisdiction:
+        reason: Turkish entity, Turkish law and Istanbul courts, but no external complaint route is named in the agreement.
+        evidence:
+          - ev-037
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      warnings:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  privacy:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-012
+      - ev-044
+      - ev-046
+      - ev-047
+      - ev-048
+    sub_scores:
+      kyc-scope: 75
+      data-use: 50
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          Chip ID and face/video verification at entry plus a TRY 1 own-account transfer, further documents only by
+          amount and profile; no retention limit or marketing exclusion is published.
+        evidence:
+          - ev-007
+          - ev-047
+          - ev-044
+      data-use:
+        reason:
+          Use for own campaigns and consent-based sharing with group and partners; Play declares sharing for analytics
+          but no advertising tracking; the declared sharing excludes 75.
+        evidence:
+          - ev-046
+          - ev-047
+          - ev-048
+          - ev-012
+      data-jurisdiction:
+        reason:
+          Controller is the Turkish company under KVKK with transfers abroad under KVKK art. 9, but the storage location
+          of personal data is not stated.
+        evidence:
+          - ev-047
+          - ev-048
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-007
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-019
+      - ev-025
+      - ev-026
+      - ev-034
+      - ev-040
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 50
+      transparency: 50
+    reasons:
+      onboarding:
+        reason: No review time stated and no test.
+        evidence:
+          - ev-007
+          - ev-015
+      interface:
+        reason: No interface test result.
+        evidence:
+          - ev-004
+      support-quality:
+        reason: Call centre with live representatives 24/7.
+        not_higher: No complaint procedure with a deadline and no external route.
+        evidence:
+          - ev-025
+          - ev-026
+      transparency:
+        reason: Dated agreement and policies with a fee table.
+        not_higher: The status table shows current state and maintenance notices but no 12-month incident history was found.
+        evidence:
+          - ev-019
+          - ev-034
+          - ev-040
+          - ev-016
+          - ev-017
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-010
+      - ev-024
+      - ev-038
+      - ev-040
+      - ev-051
+    sub_scores:
+      depth-slippage: null
+      execution-model: 75
+    reasons:
+      depth-slippage:
+        reason: Own order book but no public endpoint and no measurement or test purchase.
+        evidence:
+          - ev-004
+          - ev-040
+          - ev-051
+      execution-model:
+        reason:
+          The order execution policy publishes an own order book with price-time priority, contracted market makers,
+          named external liquidity providers without shareholding and the company as fallback counterparty. The 2025 risk
+          form contradicts the counterparty role; the newer policy is followed.
+        not_higher: No trading-platform authorisation.
+        evidence:
+          - ev-040
+          - ev-038
+          - ev-024
+          - ev-010
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  fiat-access:
+    score: null
+    confidence: null
+    evidence:
+      - ev-002
+      - ev-004
+      - ev-023
+      - ev-031
+      - ev-044
+      - ev-052
+      - ev-053
+    sub_scores:
+      sepa: na
+      cards: 0
+      local-rails: null
+    reasons:
+      sepa:
+        reason: TR is outside the SEPA area.
+        evidence:
+          - ev-004
+      cards:
+        reason: No card funding is offered (recorded search of the FAQ); funding is by bank transfer into a platform account.
+        evidence:
+          - ev-023
+          - ev-002
+      local-rails:
+        reason:
+          TRY and USD by havale/EFT from the customer's own account, TRY and USD pairs; fees and settlement times for
+          TRY transfers are not published and FAST is not named, so neither 50 (withdrawal at most EUR 5) nor the 25 fault
+          can be confirmed.
+        evidence:
+          - ev-004
+          - ev-023
+          - ev-031
+          - ev-044
+          - ev-052
+          - ev-053
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      cards:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'

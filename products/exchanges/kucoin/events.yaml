@@ -1,0 +1,109 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/kucoin
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-11-09'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-11-09'
+events:
+  - id: evt-2020-theft
+    kind: theft
+    start: '2020-09-26'
+    amount: 281000000
+    currency: USD
+    amount_usd: 281000000
+    amount_basis: tracker
+    compensation: unknown
+    subject: platform
+    summary:
+      Hot-wallet private keys stolen (attributed to the Lazarus Group); DefiLlama about USD 281 m, SlowMist USD 150 m;
+      DefiLlama states KuCoin recovered about USD 235 m (84 %). No KuCoin statement on customer compensation read.
+    evidence:
+      - ev-023
+      - ev-059
+      - ev-060
+  - id: evt-2023-theft
+    kind: theft
+    start: '2023-04-24'
+    amount: 22628
+    currency: USD
+    amount_usd: 22628
+    amount_basis: tracker
+    compensation: full
+    subject: users
+    summary:
+      The official X account was hijacked for about 45 minutes to promote a fake giveaway; users lost about USD 22,628,
+      which KuCoin announced it would reimburse for verified losses (per DefiLlama).
+    evidence:
+      - ev-023
+      - ev-059
+  - id: evt-2023-enforcement
+    kind: enforcement
+    start: '2023-12-12'
+    amount: 22000000
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: New York Attorney General
+      country: US
+    subject: platform
+    summary:
+      Consent order for trading securities and commodities with New Yorkers without registration (incl. KuCoin Earn);
+      refunds of USD 16.8 m to 177,800 investors and a penalty above USD 5.3 m; New York users blocked and withdraw-only.
+    evidence:
+      - ev-061
+  - id: evt-2025-enforcement
+    kind: enforcement
+    start: '2025-01-27'
+    amount: 297414000
+    currency: USD
+    amount_basis: court
+    action: guilty-plea
+    authority:
+      name: US Department of Justice
+      country: US
+    subject: platform
+    summary:
+      Guilty plea to operating an unlicensed money transmitting business; forfeiture USD 184.5 m and fine USD 112.9 m
+      (judgment 6 Feb 2025).
+    evidence:
+      - ev-028
+  - id: evt-2025-enforcement-2
+    kind: enforcement
+    start: '2025-07-28'
+    amount: 19552000
+    currency: CAD
+    amount_basis: authority
+    action: fine
+    authority:
+      name: FINTRAC
+      country: CA
+    subject: platform
+    summary:
+      Administrative monetary penalty of CAD 19,552,000 for failing to register as a foreign MSB, report large virtual
+      currency transactions and report suspicious transactions.
+    evidence:
+      - ev-030
+  - id: evt-2026-restriction
+    kind: restriction
+    start: '2026-02-19'
+    end: '2026-05-18'
+    subject: group
+    summary:
+      FMA ban on new business because AML and sanctions key functions were vacant; lifted 18 May 2026, but the start
+      of business operations remained inadmissible per the FMA notice.
+    evidence:
+      - ev-032
+      - ev-048

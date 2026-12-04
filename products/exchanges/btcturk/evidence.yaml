@@ -1,0 +1,522 @@
+# Research draft (WhatTheChain exchange research, Phase B, 2026-10-19). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: exchanges/btcturk
+items:
+  - id: ev-001
+    statement:
+      The Google Play listing of com.btcturk.pro ("BtcTurk | Kripto", developer BTCTURK KRIPTO VARLIK ALIM SATIM PLATFORMU
+      A.S., 5,000,000+ installs) shows version 2.51.0 updated 13 Oct 2026; the App Store lookup (TR storefront) shows version
+      2.52.0 released 13 Oct 2026 in English and Turkish.
+    sources:
+      - src-gplay-listing-com-btcturk-pro
+      - src-apple-app-store-lookup
+    retrieved_on: '2026-10-19'
+    url: https://play.google.com/store/apps/details?id=com.btcturk.pro
+  - id: ev-002
+    statement:
+      The SPK "Faaliyette Bulunanlar Listesi" (read 19 Oct 2026; the page shows no list date) lists Btcturk Kripto
+      Varlık Alım Satım Platformu AŞ (no. 10, formerly Eliptik Yazılım Ticaret AŞ) and Btcturk Dijital Saklama Yönetim AŞ with
+      a custody application (no. 9, formerly Eliptik Dijital Saklama Yönetim AŞ); SPK states that the list covers firms that
+      declared they operate under transitional article 11 of Law 6362 and that inclusion does not mean authorisation.
+    sources:
+      - src-spk-kvhs-faaliyette-bulunanlar
+    retrieved_on: '2026-10-19'
+    url: https://spk.gov.tr/kurumlar/kripto-varlik-hizmet-saglayicilar/faaliyette-bulunanlar-listesi
+  - id: ev-003
+    statement:
+      The BtcTurk article on the regulations of 13 Mar 2025 summarises SPK rules requiring crypto-asset service providers
+      to hold at least TRY 150 million paid-in capital (TRY 500 million for custodians) and to keep at most 10 % of user assets
+      in hot wallets.
+    sources:
+      - src-btcturk-bilgi-duzenlemeler-2025
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/kripto-okur-yazarlik/13-mart-2025-kripto-varlik-duzenlemeleri/
+  - id: ev-004
+    statement:
+      The public exchangeinfo endpoint (read 19 Oct 2026) lists 383 trading pairs (192 against TRY, 191 against USDT),
+      202 crypto currencies and TRY as the only fiat currency.
+    sources:
+      - src-btcturk-api-exchangeinfo
+    retrieved_on: '2026-10-19'
+    url: https://api.btcturk.com/api/v2/server/exchangeinfo
+  - id: ev-005
+    statement:
+      The exchangeinfo endpoint (19 Oct 2026) lists BTC, ETH, USDT, XRP, USDC, SOL, TRX, HYPE, DOGE, LINK, ADA, NEAR
+      and XLM with deposit and withdrawal not disabled and a minimum withdrawal per asset (e.g. BTC 0.0001, USDT 2.5, XRP 1);
+      BNB, ZEC, XMR, USDS, RAIN, BCH and USDE are not listed; withdrawal fees and networks are not included.
+    sources:
+      - src-btcturk-api-exchangeinfo
+    retrieved_on: '2026-10-19'
+    url: https://api.btcturk.com/api/v2/server/exchangeinfo
+  - id: ev-006
+    statement:
+      The public order-book endpoint returned on 19 Oct 2026 a BTCTRY book with best bid TRY 4,064,944 and best ask
+      TRY 4,066,455, and the API documentation describes the unauthenticated endpoint with up to 100 levels by default.
+    sources:
+      - src-btcturk-api-orderbook
+      - src-btcturk-api-docs
+    retrieved_on: '2026-10-19'
+    url: https://api.btcturk.com/api/v2/orderbook?pairSymbol=BTCTRY
+  - id: ev-007
+    statement:
+      'The API FAQ states that orders are charged maker or taker commission after execution: taker if matched immediately,
+      otherwise maker.'
+    sources:
+      - src-btcturk-api-docs
+    retrieved_on: '2026-10-19'
+    url: https://docs.btcturk.com/docs/faq-frequently-asked-questions
+  - id: ev-008
+    statement: The API documentation states that BtcTurk data centres are in Azure West Europe behind a Cloudflare proxy.
+    sources:
+      - src-btcturk-api-docs
+    retrieved_on: '2026-10-19'
+    url: https://docs.btcturk.com/docs/data-center
+  - id: ev-009
+    statement:
+      The announcement "Hacim Kademeleri ve Komisyon Oranlarında Güncelleme" sets from 1 Mar 2026 a 30-day volume schedule
+      starting at 0.10 % maker / 0.14 % taker for crypto/USDT and 0.12 % maker / 0.24 % taker for crypto/TRY (0 to TRY 5,000,000),
+      down to 0.01 %/0.02 % and 0.01 %/0.08 % above TRY 2,000,000,000, including 20 % VAT.
+    sources:
+      - src-btcturk-bilgi-komisyon-2026
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/duyurular/hacim-kademeleri-ve-komisyon-oranlarinda-guncelleme/
+  - id: ev-010
+    statement:
+      An announcement of 1 Jul 2024 set TRY deposit and withdrawal limits of TRY 25 million per day and TRY 100 million
+      per month.
+    sources:
+      - src-btcturk-bilgi-limitler-2024
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/duyurular/komisyon-kademeleri-ve-turk-lirasi-yatirma-cekme-limitlerinin-guncellenmesi/
+  - id: ev-011
+    statement:
+      The BtcTurk article (updated 3 Jul 2025) on the MASAK communiqué of 28 Jun 2025 states that crypto withdrawals
+      require a waiting period of at least 48 hours after a purchase, sale or deposit (72 hours for a first withdrawal), a description
+      of at least 20 characters, and limits of USD 3,000 per day and USD 50,000 per month for stablecoins, which can be doubled
+      when Travel Rule requirements are met.
+    sources:
+      - src-btcturk-bilgi-masak-transfer-2025
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/kripto-okur-yazarlik/kripto-varlik-transferlerindeki-yeni-duzenleme-neleri-degistiriyor/
+  - id: ev-012
+    statement:
+      A BtcTurk announcement of 2 Dec 2022 states that KPMG has performed weekly agreed-upon procedures since 20 Sep
+      2021 on whether selected user crypto-assets are held in BtcTurk cold wallets, extended on 29 Nov 2022 to BTC, ADA, AVAX,
+      DOGE, ETH, LUNC, SHIB, SOL, USDT and XRP, with summary reports on the platform's Reports page.
+    sources:
+      - src-btcturk-bilgi-kpmg-dogrulama-2022
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/duyurular/kpmg-10kriptovarlik-dogrulama/
+  - id: ev-013
+    statement:
+      The status-page incident of 14 Aug 2025 states that crypto deposits and withdrawals were disabled because of
+      unusual movements in hot wallets while trading and TRY transfers continued, and that deposit addresses were renewed and
+      transfers reopened per asset from 15 Aug 2025; the incident is shown as running to 5 Sep 2025.
+    sources:
+      - src-btcturk-status-incident-2025-08-14
+    retrieved_on: '2026-10-19'
+    url: https://status.btcturk.com/incidents/k4r1jzzvzxgt
+  - id: ev-014
+    statement:
+      'The DefiLlama hacks database (public API, read 19 Oct 2026) lists two BtcTurk entries classified as hot-wallet
+      key compromise: 22 Jun 2024, USD 54,000,000, and 14 Aug 2025, USD 48,000,000 on Ethereum, Avalanche, Arbitrum, Base, Optimism,
+      Mantle and Polygon.'
+    sources:
+      - src-defillama-hacks-api
+    retrieved_on: '2026-10-19'
+    url: https://api.llama.fi/hacks
+  - id: ev-015
+    statement:
+      "Secondary: Web3 is Going Just Great reports that in June 2024 BtcTurk acknowledged a hack affecting ten hot
+      wallets, halted deposits and withdrawals, and that about USD 55 million was taken; Binance's CEO stated that USD 5.3
+      million was frozen."
+    sources:
+      - src-web3isgoinggreat-btcturk-2024
+    retrieved_on: '2026-10-19'
+    url: https://www.web3isgoinggreat.com/?id=btcturk-exploited-for-at-least-55-million
+  - id: ev-016
+    statement:
+      'The BtcTurk status history (read 19 Oct 2026) lists 77 entries from Nov 2025 to Oct 2026: 63 maintenance, 2
+      minor, 9 major and 3 critical, the critical ones being an access problem (Apr 2026), SMS verification codes (Jun 2026)
+      and website and app access (Jul 2026).'
+    sources:
+      - src-btcturk-status-history
+    retrieved_on: '2026-10-19'
+    url: https://status.btcturk.com/history
+  - id: ev-017
+    statement:
+      'Secondary: Webtekno (17 Feb 2022, citing Anadolu Ajansı) reports that MASAK imposed administrative fines totalling
+      TRY 18.8 million on four exchanges for breaches of Law 5549 obligations, including TRY 2.45 million on Eliptik Yazılım
+      ve Ticaret AŞ (BtcTurk).'
+    sources:
+      - src-webtekno-masak-ceza-2022
+    retrieved_on: '2026-10-19'
+    url: https://www.webtekno.com/4-buyuk-kripto-para-borsasina-18-milyon-tl-para-cezasi-h120827.html
+  - id: ev-018
+    statement:
+      The help article (updated 15 Apr 2025) states that TRY deposits and withdrawals are free 24/7 with contracted
+      banks, other banks via FAST within FAST limits and via EFT during EFT hours above them, and withdrawals go to an IBAN
+      in the user's own name at any Turkish bank.
+    sources:
+      - src-btcturk-bilgi-try-yatirma-cekme
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/btcturk-kripto/btcturk-hesabiniz-ile-7-24-turk-lirasi-yatirma-ve-cekme-islemleri-ucretsiz/
+  - id: ev-019
+    statement:
+      The help article (updated 8 Sep 2026) describes USD deposits from an Akbank account in the user's name credited
+      as USDT, and USDT withdrawals paid out as USD to Akbank, each after a stated commission.
+    sources:
+      - src-btcturk-bilgi-usd-akbank
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/btcturk-kripto/btcturk-kriptoda-akbank-ile-dolar-usd-yatirma-ve-cekme-islemleri-nasil-yapilir/
+  - id: ev-020
+    statement:
+      The BtcTurk | Destek page states that users can reach support 24/7 via live support, social media, e-mail and
+      web form.
+    sources:
+      - src-btcturk-destek
+    retrieved_on: '2026-10-19'
+    url: https://destek.btcturk.com/
+  - id: ev-021
+    statement:
+      The Google Play data safety section of com.btcturk.pro (read 19 Oct 2026) declares no data shared with third
+      parties and collection of crash logs, diagnostics, app interactions and device IDs for analytics, and of name, e-mail,
+      address, phone number and payment info for app functionality and account management.
+    sources:
+      - src-gplay-datasafety-com-btcturk-pro
+    retrieved_on: '2026-10-19'
+    url: https://play.google.com/store/apps/datasafety?id=com.btcturk.pro&hl=en
+  - id: ev-022
+    statement:
+      'The guide "BtcTurk''e Nasıl Üye Olunur?" (updated 5 Jan 2026) describes account opening in the mobile app in
+      four stages: e-mail, phone number and password with codes sent to both; scan of the Turkish ID card front and back and
+      an NFC read of its chip; a liveness test; profile data including occupation and purpose of the account; address retrieved
+      from official records or by an e-Devlet residence document barcode; acceptance of the agreements; and a short video call
+      to verify identity.'
+    sources:
+      - src-btcturk-bilgi-nasil-uye-olunur
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/btcturk-kripto/btcturke-nasil-uye-olunur/
+  - id: ev-023
+    statement:
+      The guide on Authenticator (updated 17 Feb 2026) states that two-step verification codes are sent by SMS and
+      that users can switch the two-step verification preference to an authenticator app (6-digit codes) in Account > Security
+      > Security Centre, confirming with an SMS code.
+    sources:
+      - src-btcturk-bilgi-authenticator
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/btcturk-kripto/btcturk-kriptoda-authenticator-nasil-kurulur/
+  - id: ev-024
+    statement:
+      The passkey guide (updated 6 Nov 2024) states that users can add a passkey (face or fingerprint biometrics, confirmed
+      by an e-mail code) under Account > Security > Security Centre and then log in with it instead of the password.
+    sources:
+      - src-btcturk-bilgi-passkey
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/btcturk-kripto/gecis-anahtari-passkey-nedir-nasil-calisir/
+  - id: ev-025
+    statement:
+      The Bitcoin deposit and withdrawal guide (updated 7 Jun 2024, web interface) states that a withdrawal address
+      must first be defined with a label and confirmed with an SMS or authenticator code, that a withdrawal request requires
+      a 6-digit wallet password and confirmation via a link in an e-mail showing the address and amount, after which the request
+      is queued; deposits are credited after 1 blockchain confirmation.
+    sources:
+      - src-btcturk-bilgi-btc-yatirma-cekme
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/btcturk-kripto/btcturkte-bitcoin-yatirma-cekme-islemleri/
+  - id: ev-026
+    statement:
+      The Lightning guide (updated 21 Oct 2025) states that Bitcoin can be deposited and withdrawn over Lightning without
+      a network fee, that withdrawals require the recipient's name, the address type (personal wallet or named exchange) and
+      a purpose under the legal rules, and are completed by an e-mail confirmation link.
+    sources:
+      - src-btcturk-bilgi-lightning
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/btcturk-kripto/btcturk-kriptoda-lightning-network-nasil-kullanilir/
+  - id: ev-027
+    statement:
+      The article on Bitcoin withdrawal fees (updated 4 Aug 2024) states that the network fee of Bitcoin withdrawals
+      over Lightning Network is borne by BtcTurk and not charged to users, 24/7.
+    sources:
+      - src-btcturk-bilgi-btc-cekme-ucretsiz
+    retrieved_on: '2026-10-19'
+    url: https://bilgiplatformu.btcturk.com/btcturk-kripto/btcturkte-bitcoin-cekme-islemlerinden-neden-ucret-alinmiyor/
+  - id: ev-028
+    statement:
+      The εxodus report of 23 Feb 2026 on com.btcturk.pro version 2.37.0 finds code signatures of 6 trackers (Adjust,
+      Google CrashLytics, Google Firebase Analytics, Huawei Mobile Services Core, Insider, Sentry) and 33 permissions.
+    sources:
+      - src-exodus-report-com-btcturk-pro
+    retrieved_on: '2026-10-19'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.btcturk.pro/latest/
+  - id: ev-029
+    statement:
+      The BtcTurk | Kripto user agreement (read 20 Oct 2026, no version date shown) is concluded with BtcTurk Kripto
+      Varlık Alım Satım Platformu A.Ş. (Etiler, Beşiktaş, Istanbul), describes its core activity as limited to enabling crypto
+      trading, matching orders between users and transferring user funds, and has users accept that they act as investors and
+      are not consumers under Consumer Protection Law 6502, so that consumer courts are not competent (art. 12.7).
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-030
+    statement:
+      The risk statement in the user agreement (section 5) states that BtcTurk Kripto provides no wallet service and
+      no general custody service, that crypto-assets credited to user accounts "diğer kullanıcılarının kripto varlıkları ve/veya
+      BtcTurk Kripto’nun kendi kripto varlıklarıyla birlikte tutulabilir, karışabilir ve/veya misliyle iade edilebilir" (may
+      be held and commingled with other users' and BtcTurk Kripto's own crypto-assets and returned in kind), are held only as
+      transactions require and are moved to a licensed crypto custody institution within the legal deadlines; art. 3.3 names
+      BtcTurk Kripto Varlık Saklama A.Ş. as the custodian for assets left in accounts and asks users to withdraw to their own
+      wallets after trading.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-031
+    statement:
+      The user agreement states that users' cash is held at banks in pooled accounts opened in BtcTurk Kripto's name
+      and marked as belonging to users, that transfers are accepted only by EFT, havale or FAST from accounts in the user's
+      own name at domestic banks, and (art. 6.9) that BtcTurk Kripto may invest cash balances with the return kept by itself
+      unless the user asks in writing for interest above a minimum it sets.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-032
+    statement:
+      The risk statement (section d) states that BtcTurk Kripto may act as counterparty to any user purchase or sale
+      without informing the user in advance, notifying electronically where it does, and otherwise is not counterparty; the
+      order and transfer execution policy states that the company is not counterparty to user orders and takes no positions
+      against users, working with contracted market makers; the two texts differ.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-033
+    statement:
+      Art. 2.5 of the user agreement allows BtcTurk Kripto, temporarily or permanently, to suspend, freeze or close
+      an account, stop access to funds, refuse or cancel orders, limit or block crypto transfers, delay or return incoming transfers
+      and terminate the agreement immediately, also for related accounts and accounts at BtcTurk group companies, in listed
+      cases including breach or reasonable suspicion of breach, investigations or notices from authorities, risky or anomalous
+      activity, funds linked to risky addresses, insufficient Travel Rule data for unhosted wallets or foreign providers, suspected
+      third-party use, a negative balance or default, false information, rejection of amended terms, misleading or defamatory
+      statements about BtcTurk in any medium, abnormal trading or exploiting mispricing, market abuse and reasons arising from
+      OECD, FATCA or FATF rules; no notice period is stated.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-034
+    statement:
+      Art. 2.5 further states that BtcTurk Kripto may change, suspend or stop services without notice and may always
+      block crypto deposits or withdrawals, and that on account closure the user must name where balances go; fiat may be sent
+      to the registered bank account and, if the user does not supply a non-risky crypto address within the period notified,
+      BtcTurk Kripto may sell the crypto at its own prices at a time it chooses or take it as counterparty and pay the proceeds
+      to a linked bank account, possibly at a different commission rate.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-035
+    statement:
+      Art. 9.1 of the user agreement makes it indefinite; changes in the user's favour apply at once, unfavourable
+      changes are notified on the platform and the user may terminate in writing within 3 business days, failing which (or on
+      carrying out an affected transaction) the change counts as accepted; art. 6.6 announces fee changes at least 3 days in
+      advance.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-036
+    statement:
+      Art. 9.2 of the user agreement allows BtcTurk Kripto to terminate by notice through the fastest means of communication,
+      without a stated notice period, and immediately for listed just causes (failed identification, misuse, default, breach,
+      insolvency, breach of its policies or other just cause), using its pledge and retention rights when settling the account;
+      after termination users' crypto-assets are returned in kind.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-037
+    statement:
+      Art. 7 of the user agreement gives BtcTurk Kripto a pledge, set-off and retention right over all user deposits,
+      crypto and digital assets without notice, and allows an administrative hold on funds reported as stolen or not legally
+      held by the user until the dispute is resolved to BtcTurk's satisfaction.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-038
+    statement:
+      Art. 12.1 of the user agreement makes it subject exclusively to Turkish law with the courts and enforcement offices
+      of Istanbul (Çağlayan) competent, and says complaints about remotely provided services can first be sent to the BtcTurk
+      Kripto support team; no ombudsman, arbitration or other external complaint route is named.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-039
+    statement:
+      Art. 3.2 of the user agreement allows BtcTurk Kripto to delist assets or stop supporting transfer networks at
+      any time with or without reason, promises reasonable efforts to inform users before steps that prevent withdrawal, warns
+      that funds not moved before access ends may be irrevocably lost, reserves the right to convert crypto-assets in accounts
+      into another currency or crypto-asset at its discretion, and says staking is to be done by users in their own wallets.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-040
+    statement:
+      Art. 6.8 of the user agreement allows BtcTurk Kripto to set and change crypto deposit and withdrawal limits and
+      refuse transfers, requires Travel Rule data (counterparty name, whether it is a crypto-asset service provider, purpose;
+      for unhosted wallets the owner's name and one identifier), a description of at least 20 characters, a first fiat transaction
+      from an own-name bank account before the first crypto deposit, and accepts a waiting period of at least 48 hours (72 hours
+      for a first withdrawal) and daily and monthly limits for stablecoin withdrawals.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-041
+    statement:
+      Art. 2.2 and 2.3 of the user agreement require identification under MASAK rules with any further documents requested,
+      allow BtcTurk Kripto to refuse to open an account without giving reasons, require users with US, EU or other foreign citizenship
+      or tax ties to declare them for sharing with authorities under FATCA, CRS, EMIR and MiCA, exclude residents and citizens
+      of sanctioned countries, and allow user information to be shared and stored within the BtcTurk group.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-042
+    statement:
+      Art. 6.4.1 of the user agreement states that orders are entered in BtcTurk Kripto's order book and matched between
+      users by price and time priority, and (art. 3.1) that BtcTurk Kripto may impose amount and quantity limits on orders and
+      order books without prior notice for legal compliance, price formation or security.
+    sources:
+      - src-btcturk-kripto-user-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/kullanim-sozlesmesi
+  - id: ev-043
+    statement:
+      The order and transfer execution policy (read 20 Oct 2026) lists market, limit and stop orders matched by price
+      then time priority, requires an MKK registry number before orders, and allows BtcTurk Kripto to apply measures to users'
+      crypto and cash and to stop, cancel or suspend trades and transfers under the law, the framework agreement, authority
+      requests or its own policies, and to restrict or close accounts for transactions without a reasonable economic explanation.
+    sources:
+      - src-btcturk-kripto-order-transfer-policy
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/emir-ve-transfer-gerceklesme-politikasi
+  - id: ev-044
+    statement:
+      The same policy states that cash moves only to and from own-name accounts at accepted banks (cards, payment institutions,
+      credit accounts and SWIFT are not accepted and are returned), that cash withdrawals are executed as soon as possible and
+      in case of delay within 1 business day, that crypto withdrawals go only to addresses defined with 2FA and are confirmed
+      with multi-factor authentication under communiqué VII-128.10, that transfers within limits are approved automatically
+      while those above limits await approval at a time BtcTurk chooses, and that policy changes are notified at least 15 days
+      in advance.
+    sources:
+      - src-btcturk-kripto-order-transfer-policy
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/emir-ve-transfer-gerceklesme-politikasi
+  - id: ev-045
+    statement:
+      The risk notice (read 20 Oct 2026) states that crypto-assets are not covered by investor compensation under art.
+      82 of the Capital Markets Law, that transfers may be irreversible and that no guarantee on execution prices is possible;
+      the captured notice contains no clause on account or fund suspension.
+    sources:
+      - src-btcturk-kripto-risk-notice
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/risk-bildirimi
+  - id: ev-046
+    statement:
+      The privacy agreement (read 20 Oct 2026) states that personal data collected through BtcTurk's channels is used
+      to meet requests and improve services, that users in the approved database may receive promotional and marketing messages
+      with an opt-out link, and refers to a separate KVKK notice and cookie policy for details.
+    sources:
+      - src-btcturk-kripto-privacy-agreement
+    retrieved_on: '2026-10-20'
+    url: https://kripto.btcturk.com/yasal-bilgiler/gizlilik-sozlesmesi
+  - id: ev-depth-2026-10-21
+    statement:
+      "WhatTheChain order-book measurement (route 1), 3 public snapshots on 2 days (2026-10-19T1200Z to 2026-10-21T0800Z),
+      pair BTC/TRY: a market buy of EUR 10,000 equivalent had median slippage 2.04 bp against the venue's own mid; median half-spread
+      1.74 bp; median depth within +-1 % of mid EUR 274,320. Non-EUR quotes converted per snapshot from the Kraken BTC/EUR and
+      BTC/USD mids (USDT treated as USD) or BtcTurk BTC/TRY. The measurement week of 42 snapshots is still running."
+    sources:
+      - src-wtc-test-order-book-depth-btcturk-2026-10-19
+    retrieved_on: '2026-10-21'
+    url: https://github.com/ccxt/ccxt
+  - id: ev-047
+    statement:
+      'Hürriyet Daily News (23 Jun 2024): BtcTurk said it detected the attack on 22 Jun 2024, that "only some of the
+      balances in the hot wallets of 10 cryptocurrencies were affected", that "users'' assets will not be affected by these
+      losses" and that "BtcTurk''s financial strength far exceeds the amounts affected"; crypto deposits and withdrawals were
+      stopped as a precaution.'
+    sources:
+      - src-hurriyetdailynews-btcturk-cyberattack-2024-06-23
+    retrieved_on: '2026-10-21'
+    url: https://hurriyetdailynews.com/crypto-exchange-btcturk-hit-by-cyberattack-197716
+  - id: ev-048
+    statement:
+      'İstiklal (23 Jun 2024) quotes BtcTurk''s statement of that day: the company partners transferred additional
+      resources from their own assets to the Guarantee Fund ("Şirket ortaklarının kendi varlıklarından Fona bugün ek kaynak
+      da aktarılmıştır"), bringing it above users'' assets held on the platform; crypto deposits and withdrawals began to reopen
+      gradually, first for ERC-20 wallets; TRY transfers continued uninterrupted.'
+    sources:
+      - src-istiklal-btcturk-yeni-aciklama-2024-06-23
+    retrieved_on: '2026-10-21'
+    url: https://www.istiklal.com.tr/ekonomi/siber-saldiri-sonrasi-btcturkten-yeni-aciklama-840914h
+  - id: ev-049
+    statement:
+      'Decrypt (14 Aug 2025): BtcTurk said "Assets belonging to the majority of our users are being securely held in
+      our cold wallets" and "User assets will not be affected by this situation thanks to BtcTurk''s strong financial structure";
+      withdrawals were paused during the investigation.'
+    sources:
+      - src-decrypt-btcturk-hack-2025-08-14
+    retrieved_on: '2026-10-21'
+    url: https://decrypt.co/335251/hacked-again-turkish-exchange-btcturk-suspends-withdrawals-50m-moved
+  - id: ev-050
+    statement:
+      'BtcTurk | Kripto fee page "Komisyonlar" (read in a browser on 5 Nov 2026): BTC deposit 0 BTC; BTC withdrawal over the
+      Bitcoin network 0.00005 BTC, over Lightning 0 BTC; ETH (ERC20) withdrawal 0.00017934 ETH, USDT 0.54 (ERC20) or 5 (TRC20), USDC 0.43
+      (ERC20); Ethereum and ERC20 withdrawal fees are calculated dynamically; crypto/TRY trading commission at tier 1 (0 to TRY 5,000,000
+      30-day volume) 0.12 % maker / 0.24 % taker, crypto/crypto 0.10 % / 0.14 %.'
+    sources:
+      - src-btcturk-yardim-komisyonlar
+    retrieved_on: '2026-11-05'
+    url: https://kripto.btcturk.com/yardim/komisyonlar
+  - id: ev-051
+    statement:
+      'Capital (17 Feb 2022, citing Anadolu Ajansı; secondary): MASAK imposed administrative fines totalling TRY 18.8 million
+      on four crypto exchanges, including TRY 2,450,000 on BTC Türk (Eliptik Yazılım ve Ticaret AŞ); same agency origin as ev-017, so
+      not independent of it.'
+    sources:
+      - src-capital-masak-4-kripto-borsasi-2022-02-17
+    retrieved_on: '2026-11-05'
+    url: https://www.capital.com.tr/haberler/tum-haberler/masaktan-4-kripto-borsasina-para-cezasi
+  - id: ev-052
+    statement:
+      'Dated incident search of 5 Nov 2026 for "BtcTurk": SlowMist Hacked (125 list pages, events to 5 Nov 2026) lists BtcTurk
+      hacks of 22 Jun 2024 (deposits and withdrawals halted, working with law enforcement) and 14 Aug 2025 ("unusual activity" in hot
+      wallets, deposits and withdrawals suspended); DefiLlama hacks: 22 Jun 2024 USD 54 m and 14 Aug 2025 USD 48 m (key compromise); rekt.news
+      has BtcTurk mentions; no further incident.'
+    sources:
+      - src-slowmist-hacked
+      - src-defillama-hacks-api
+      - src-rekt-news-leaderboard
+    retrieved_on: '2026-11-05'
+    url: https://hacked.slowmist.io/
+  - id: ev-053
+    statement: 'I-SCAN keyword search "BtcTurk" (5 Nov 2026, read in a browser): "There are no warnings that match your search criteria."'
+    sources:
+      - src-iosco-iscan-search-btcturk
+    retrieved_on: '2026-11-05'
+    url: https://www.iosco.org/i-scan/?Keywords=BtcTurk
+  - id: ev-054
+    statement:
+      'Webtekno (18 May 2021): in an official statement BtcTurk accepted that data of 516,954 users registered before July 2018
+      had leaked (name, Turkish ID number, user ID, e-mail, address, date of birth, mobile number, last login date and IP, PBKDF2-hashed
+      passwords) after a breach of the storage environment holding a dataset removed from its systems in July 2018; selfies, balances
+      and bank data were not included and TRY and crypto balances were stated safe.'
+    sources:
+      - src-webtekno-btcturk-veri-sizintisi-2021-05-18
+    retrieved_on: '2026-11-09'
+    url: https://www.webtekno.com/btcturk-veri-sizintisi-kabul-etti-h110000.html

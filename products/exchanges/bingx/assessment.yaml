@@ -1,0 +1,478 @@
+product_id: exchanges/bingx
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 42
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-015
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-060
+      - ev-061
+      - ev-067
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 50
+      incidents: 50
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          The Customer Agreement says the Company 'maintains full custody of the funds' and is silent on ownership,
+          segregation and insolvency after a recorded search; cold storage is claimed without a figure.
+        evidence:
+          - ev-007
+          - ev-015
+      proof-of-reserves:
+        reason:
+          Self-run Merkle-tree proof of reserves against users' assets with a 14 Oct 2026 snapshot and per-user verification;
+          the current snapshot names no attestor (Mazars/Hacken reports undated, last named Dec 2022), so 75 is not met. DefiLlama
+          tracks about USD 569 million in BingX wallets (5 Nov 2026, ev-067), assets only.
+        evidence:
+          - ev-060
+          - ev-061
+          - ev-033
+          - ev-067
+      incidents:
+        reason:
+          '20 Sep 2024 hot-wallet theft (about USD 44 million) within 36 months, recorded by DefiLlama (live re-check
+          5 Nov 2026, ev-067), SlowMist and rekt.news: acknowledged within about an hour, losses covered from reserves with
+          user assets unaffected, major-asset withdrawals resumed in about 28 hours and deposits in 2 days; no newer entry.'
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-039
+          - ev-040
+          - ev-041
+          - ev-067
+      protection-mechanisms:
+        reason:
+          Google Authenticator and FIDO passkeys (app) are available for withdrawals and an address whitelist can be
+          switched on; defaults are not stated and whitelisted addresses can be 'verification-free', so 75 is not met; the
+          Shield Fund has no published terms.
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-031
+          - ev-032
+          - ev-015
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      proof-of-reserves:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 51
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-017
+      - ev-020
+      - ev-022
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-033
+      - ev-063
+      - ev-064
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 75
+      waiting-times: 50
+      freeze-policy: 0
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          '17 of the 20 assets trade on spot and the public fee schedule lists withdrawal networks per asset (XMR, RAIN,
+          USDE not listed): at least 14, short of 18.'
+        evidence:
+          - ev-022
+          - ev-063
+          - ev-064
+          - ev-024
+      limits:
+        reason:
+          'Published per level: 20,000 USDT per 24 h (about EUR 17,000) at basic verification, 5,000,000 USDT at advanced,
+          SEPA EUR 20,000 per day; raising via Advanced KYC is published; the first level is below EUR 100,000.'
+        evidence:
+          - ev-025
+          - ev-026
+          - ev-017
+      waiting-times:
+        reason:
+          The withdrawal tutorial states a typical completion of about 10-120 minutes without a maximum (ev-024), and
+          card purchases may carry a T+1 withdrawal hold (ev-020), both 50 conditions.
+        not_higher: No maximum to broadcast is stated.
+        evidence:
+          - ev-024
+          - ev-020
+          - ev-033
+      freeze-policy:
+        reason:
+          The agreement allows immediate freezing 'for any reason', forfeiture and set-off at the Company's sole discretion,
+          and the only dispute route is HKIAC arbitration in Hong Kong, outside the covered jurisdictions.
+        evidence:
+          - ev-008
+          - ev-010
+          - ev-009
+          - ev-011
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 95
+    confidence: low
+    evidence:
+      - ev-014
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-062
+      - ev-063
+      - ev-depth-2026-10-30
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 75
+      spread: 100
+    reasons:
+      trading-fees:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: BTC/USDT spot taker 0.10 % at the entry tier, at most 0.10 %.
+          Other flows: card Quick Buy of USDT at 1.50-3.50 % (ev-019, ev-020); bank transfer credited as USDT at a 0.2 % conversion
+          (ev-014, ev-016, ev-062); Convert Fiat EUR to BTC at 0.2 % (ev-018).'
+        evidence:
+          - ev-014
+          - ev-016
+          - ev-018
+          - ev-019
+          - ev-020
+          - ev-062
+      deposit-withdrawal-fees:
+        reason:
+          'SEPA deposit free, SEPA withdrawal 0.035 % + EUR 0.28 = EUR 0.63 on EUR 1,000, BTC withdrawal 0.00004 BTC
+          (about EUR 2.8): about EUR 3.4, in the EUR 2-5 band.'
+        evidence:
+          - ev-017
+          - ev-063
+      spread:
+        reason:
+          'Committee ruling of 2026-11-02 (method 1.5.0), default flow: the research does not record which flow the
+          Buy button opens, so the own order book is rated: route 1 median half-spread of BTC/USDT 0.001 bp (ev-depth-2026-10-30),
+          at most 0.10 %. The EUR-to-USDT conversion and Quick Buy rates are not quantified.'
+        evidence:
+          - ev-018
+          - ev-016
+          - ev-depth-2026-10-30
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 15
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-004
+      - ev-011
+      - ev-043
+      - ev-044
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-053
+      - ev-065
+      - ev-066
+    sub_scores:
+      licence: 0
+      warnings: 50
+      jurisdiction: 0
+    reasons:
+      licence:
+        reason:
+          The SEPA help article serves Germany while the contracting entity Nieve Cruz PA Corporation holds no MiCA
+          or BaFin authorisation (census snapshots ev-047; live ESMA register of 5 Nov 2026, ev-066); the group's MEGE zweite
+          GmbH (BingX EU) is FMA-authorised for custody, exchange and transfer services only and is a separate, unlaunched
+          offer.
+        evidence:
+          - ev-001
+          - ev-004
+          - ev-044
+          - ev-047
+          - ev-066
+      warnings:
+        reason:
+          'The Securities Commission Malaysia listed "BingX" on 7 May 2024 (IOSCO I-SCAN, read 5 Nov 2026, ev-065),
+          a warning naming the platform within 36 months from a regulator outside the covered jurisdictions (ruling D1; it
+          blocks 75). No covered-jurisdiction warning names the platform: the FSMA ''BingX (cloned firm)'' and BCSC ''X-Bingx''
+          entries name a clone and a look-alike (ev-048, ev-049, ev-065), and the liquidation of BingX TR is not an enforcement
+          record (ev-046). No supervisor authorises Nieve Cruz PA Corporation; for the group''s FMA-authorised MEGE zweite
+          GmbH, I-SCAN shows no FMA entry (ev-065, ev-066).'
+        evidence:
+          - ev-047
+          - ev-048
+          - ev-049
+          - ev-046
+          - ev-043
+          - ev-065
+          - ev-066
+      jurisdiction:
+        reason:
+          Nieve Cruz PA Corporation (no seat stated; seller in BVI) and HKIAC arbitration in Hong Kong with a class-action
+          waiver and no complaint route.
+        evidence:
+          - ev-001
+          - ev-011
+          - ev-053
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-027
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-054
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 0
+    reasons:
+      kyc-scope:
+        reason: The Privacy Policy lists device ID and 'a MAC number' among collected data.
+        evidence:
+          - ev-050
+          - ev-027
+      data-use:
+        reason:
+          The App Store label declares device ID used to track and for third-party advertising; marketing opt-out by
+          e-mail and cookies can be declined (25 under the ruling).
+        evidence:
+          - ev-052
+          - ev-053
+          - ev-054
+      data-jurisdiction:
+        reason: No controller entity, storage location or safeguards are named; transfers rest on consent by use.
+        evidence:
+          - ev-051
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-017
+      - ev-019
+      - ev-024
+      - ev-027
+      - ev-028
+      - ev-057
+      - ev-058
+      - ev-062
+      - ev-063
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: null
+      transparency: 50
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: documented Advanced KYC steps (ID and selfie with document) with a stated time of
+          2-10 minutes (ev-027, ev-028) and a first purchase by card (instant crediting, ev-019) or SEPA Instant (ev-017)
+          fit within 24 hours with an instant rail; screen counts are not documented and 100 needs a test. Confidence estimate.'
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-017
+          - ev-019
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-024
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-057
+      transparency:
+        reason: A dated Customer Agreement (2 Sep 2026) and a fee schedule are published; no status page (75 not met).
+        evidence:
+          - ev-001
+          - ev-062
+          - ev-063
+          - ev-058
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-018
+      - ev-021
+      - ev-depth-2026-10-30
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 on BTC/USDT: median slippage 0.35 bp (p90 0.4 bp) for EUR 10,000 over 3 snapshots on 2 days, all
+          filled - at most 5 bp; the measured book is a USDT pair of a venue rated for the EUR jurisdiction DE (no EUR pair).'
+        evidence:
+          - ev-depth-2026-10-30
+          - ev-021
+      execution-model:
+        reason: Own order book matching users' orders, but no published matching rules or execution policy.
+        evidence:
+          - ev-006
+          - ev-018
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  fiat-access:
+    score: 58
+    confidence: low
+    evidence:
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+    sub_scores:
+      sepa: 75
+      cards: 25
+      local-rails: na
+    reasons:
+      sepa:
+        reason:
+          SEPA and SEPA Instant deposits (free) and withdrawals; withdrawal fee 0.035 % + EUR 0.28 = EUR 0.63 on EUR
+          1,000, at most EUR 1.
+        not_higher: Not free.
+        evidence:
+          - ev-017
+          - ev-018
+      cards:
+        reason:
+          "The help-centre FAQ on card purchases (ev-019), which sets the service's limits and terms, states 3.50 %
+          for EU-issued cards (over 3 %, 25); the Learn guide (ev-020) states 1.50 % for EEA cards; no customer terms state
+          a card fee, so the FAQ is treated as the operative document; no card payouts. Committee ruling of 2026-11-03: without
+          binding terms the higher figure (3.50 %) counts, as applied."
+        evidence:
+          - ev-019
+          - ev-020
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+        evidence:
+          - ev-019
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      local-rails:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'

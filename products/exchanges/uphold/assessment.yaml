@@ -1,0 +1,431 @@
+product_id: exchanges/uphold
+method_version: 1.5.0
+rated_for: GB
+criteria:
+  security:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-016
+      - ev-017
+      - ev-047
+      - ev-048
+      - ev-054
+      - ev-055
+      - ev-058
+      - ev-059
+      - ev-065
+    sub_scores:
+      custody-model: 25
+      proof-of-reserves: 25
+      incidents: 50
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          The UK User Agreement (15 Oct 2026) keeps beneficial ownership with the customer and bars selling, lending
+          or hypothecation without instruction, but says only that assets are 'pooled in Uphold wallets' and states no segregation
+          from Uphold's own assets, the 25 fault; segregation appears only in the EEA agreement and help pages.
+        evidence:
+          - ev-013
+          - ev-012
+          - ev-055
+          - ev-005
+      proof-of-reserves:
+        reason:
+          A 100 %+ reserve claim with aggregate obligations and reserves in the Reserveledger, but no customer-verifiable
+          liability proof and no attestation.
+        evidence:
+          - ev-014
+          - ev-054
+          - ev-055
+      incidents:
+        reason:
+          "Both searches are recorded: DefiLlama and SlowMist (all 2,336 events to 2 Nov 2026, read 5 Nov 2026, ev-016,
+          ev-065) have no Uphold event, and the dated customer-data search (2026-10-21) found the 11 Jun 2022 breach at Uphold's
+          card processor exposing card and contact data of 150 people (notified 10 Aug 2022, unauthorised transactions refunded),
+          recorded by the Maine and Massachusetts breach registers (ev-058, ev-059). At 52 months before the assessment date
+          it is a customer-data incident in the 37-60 month window, which caps at 50; nothing within 36 months."
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-058
+          - ev-059
+          - ev-065
+      protection-mechanisms:
+        reason:
+          'The default second factor for UK customers is SMS, switched on automatically, with an authenticator app optional
+          (ev-047); no withdrawal allowlist or delay the customer can switch on is documented, so 25 (rule 2: the default
+          configuration is rated).'
+        evidence:
+          - ev-047
+          - ev-048
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      incidents:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 59
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-018
+      - ev-021
+      - ev-028
+      - ev-038
+      - ev-040
+      - ev-042
+      - ev-050
+      - ev-051
+    sub_scores:
+      on-chain-withdrawal: 75
+      limits: 50
+      waiting-times: 50
+      freeze-policy: 50
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          16 of 20 run assets are withdrawable with networks published in the help-centre fee table; ZEC, XMR, RAIN
+          and USDE are not listed, so not 18.
+        evidence:
+          - ev-018
+          - ev-040
+          - ev-042
+      limits:
+        reason: Fiat withdrawal limits are published (GBP bank 25,000/day, debit card), but no crypto withdrawal limit figures.
+        evidence:
+          - ev-038
+          - ev-021
+      waiting-times:
+        reason: Crypto withdrawals take 'a few seconds to several hours' with no maximum stated.
+        evidence:
+          - ev-042
+      freeze-policy:
+        reason:
+          Restrictions are tied to transaction review, unusual activity, legal requirements and breach, the customer
+          is always informed and funds are returned on closure, but no external complaint route exists in GB (no FOS).
+        evidence:
+          - ev-051
+          - ev-028
+          - ev-004
+          - ev-050
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  cost:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-019
+      - ev-020
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-041
+    sub_scores:
+      trading-fees: 100
+      deposit-withdrawal-fees: 75
+      spread: 0
+    reasons:
+      trading-fees:
+        reason:
+          The default Transact flow charges no separate fee for a EUR 1,000 purchase (the USD 0.99 small-trade fee applies
+          only below USD 500); the cost sits in the spread, rated there.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-041
+      deposit-withdrawal-fees:
+        reason:
+          GBP Faster Payments in and out are free, and BTC withdrawal costs 0.00004 BTC (about EUR 2.94 at EUR 73,500)
+          with no USD 0.99 fee, so the round trip is EUR 2-5.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-039
+      spread:
+        reason: The published BTC spread range is 2.05-2.2 %, midpoint about 2.13 %, which is above 2.00 %.
+        evidence:
+          - ev-019
+          - ev-020
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  regulatory:
+    score: 68
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-009
+    sub_scores:
+      licence: 75
+      warnings: null
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason: Uphold Europe Limited holds the FCA MLR cryptoasset registration GB requires, with e-money via Optimus Cards.
+        not_higher: It is not a prudentially supervised institution.
+        evidence:
+          - ev-005
+          - ev-004
+          - ev-009
+      warnings:
+        reason:
+          Census warning lists show only unrelated look-alike sites, but no search of FCA, US state or Bank of Portugal
+          enforcement pages for Uphold entities is recorded, which 75 requires.
+      jurisdiction:
+        reason:
+          GB entity, English law and courts subject to local mandatory law, but no FOS and no other external complaint
+          route.
+        evidence:
+          - ev-004
+    basis:
+      licence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-19'
+      warnings:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  privacy:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-053
+      - ev-063
+      - ev-064
+    sub_scores:
+      kyc-scope: 50
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          ID and live selfie, plus address verification for every customer (automatically or by a document); the Play
+          label's generic device IDs, approximate location and contacts are not listed 25 faults.
+        evidence:
+          - ev-053
+          - ev-021
+          - ev-022
+          - ev-025
+      data-use:
+        reason:
+          Uphold Europe Limited uses hashed e-mail identifiers for cross-device targeted advertising and retargeting
+          (AdRoll, Facebook, Google and others) only with opt-in consent through a banner with a reject option; Google Play
+          declares sharing of device IDs and location for advertising; advertising tracking with consent gives 25 per the
+          lead's ruling; no sale of personal data.
+        evidence:
+          - ev-023
+          - ev-025
+          - ev-063
+          - ev-064
+      data-jurisdiction:
+        reason: UK controller with IDTA/Addendum transfers, but no storage region stated.
+        evidence:
+          - ev-022
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-017
+      - ev-019
+      - ev-020
+      - ev-049
+      - ev-050
+      - ev-053
+    sub_scores:
+      onboarding: null
+      interface: null
+      support-quality: 25
+      transparency: 75
+    reasons:
+      onboarding:
+        reason: No test and no stated review time.
+        evidence:
+          - ev-053
+      interface:
+        reason: No test.
+        evidence:
+          - ev-020
+      support-quality:
+        reason:
+          Only written channels (in-app tickets, web forms) for GB, though with a 24-hour response commitment; phone
+          is California-only and there is no chat, so 50 is not met.
+        evidence:
+          - ev-049
+          - ev-050
+      transparency:
+        reason: Dated fee schedule and terms, and a public status page with incidents from Aug 2024 to Sep 2026.
+        not_higher: No attestation or published financial statements.
+        evidence:
+          - ev-019
+          - ev-004
+          - ev-017
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      interface:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-019
+      - ev-020
+      - ev-060
+      - ev-061
+      - ev-062
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          No order book; the BTC spread is published only as a range (2.05-2.2 %) that depends on trade size, and the
+          ticker has no size, so the all-in cost at EUR 100 and EUR 10,000 is not fixed as stated figures.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-060
+          - ev-061
+          - ev-062
+      execution-model:
+        reason:
+          Uphold quotes all-in prices and holds inventory risk as counterparty, disclosed, with no order execution policy
+          in the evidence.
+        evidence:
+          - ev-020
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+  fiat-access:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-018
+      - ev-037
+      - ev-038
+      - ev-044
+      - ev-045
+      - ev-046
+    sub_scores:
+      sepa: 50
+      cards: 100
+      local-rails: 100
+    reasons:
+      sepa:
+        reason: GB is in the SEPA area; EUR SEPA deposits and withdrawals are free at 1-3 business days, with no SEPA Instant.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-044
+      cards:
+        reason: UK card deposits are free with published limits (GBP 15,000/day) and debit-card payouts are offered.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-045
+          - ev-046
+      local-rails:
+        reason: GBP Faster Payments deposits and withdrawals are free and instant, and GBP is a tradable currency on the platform.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-044
+          - ev-018
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'

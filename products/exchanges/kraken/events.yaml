@@ -1,0 +1,134 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: exchanges/kraken
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+    from: '2014-01-01'
+    to: '2026-11-09'
+  - kinds:
+      - outage
+    from: '2025-11-09'
+    to: '2026-11-09'
+events:
+  - id: evt-2019-theft
+    kind: theft
+    start: '2019-06-02'
+    amount: 10450000
+    currency: USD
+    amount_usd: 10450000
+    amount_basis: tracker
+    compensation: unknown
+    subject: single-account
+    summary:
+      DefiLlama lists an access-control incident in which a compromised whale account holding 1,200 BTC was used to place
+      and fill orders at artificial prices, extracting about USD 10.45 m from other users' liquidations; no Kraken statement
+      read.
+    evidence:
+      - ev-020
+  - id: evt-2021-enforcement
+    kind: enforcement
+    start: '2021-09-28'
+    amount: 1250000
+    currency: USD
+    amount_basis: authority
+    action: fine
+    authority:
+      name: CFTC
+      country: US
+    subject: platform
+    summary:
+      USD 1.25 m penalty for offering margined retail commodity transactions in digital assets to non-eligible US customers
+      (about Jun 2020 to Jul 2021).
+    evidence:
+      - ev-051
+  - id: evt-2022-enforcement
+    kind: enforcement
+    start: '2022-11-28'
+    amount: 362159
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: OFAC
+      country: US
+    subject: platform
+    summary:
+      Settlement of USD 362,158.70 for apparent violations of Iran sanctions, plus USD 100,000 invested in sanctions
+      controls.
+    evidence:
+      - ev-052
+  - id: evt-2023-enforcement
+    kind: enforcement
+    start: '2023-02-09'
+    amount: 30000000
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: SEC
+      country: US
+    subject: platform
+    summary:
+      Settlement over the unregistered staking-as-a-service programme; USD 30 m in disgorgement, interest and penalties
+      and an end to the US staking programme.
+    evidence:
+      - ev-049
+  - id: evt-2023-enforcement-2
+    kind: enforcement
+    start: '2023-07-14'
+    action: order
+    authority:
+      name: DNB
+      country: NL
+    subject: platform
+    summary:
+      DNB order subject to penalty for providing crypto services in the Netherlands without the required registration
+      (published 5 Apr 2024).
+    evidence:
+      - ev-086
+  - id: evt-2024-enforcement
+    kind: enforcement
+    start: '2024'
+    amount: 8000000
+    currency: AUD
+    amount_basis: authority
+    action: fine
+    authority:
+      name: ASIC
+      country: AU
+    subject: group
+    summary:
+      Court found Bit Trade offered a margin extension product from 5 Oct 2021 without a target market determination
+      and ordered an AUD 8 m penalty (ASIC 24-186MR, 24-274MR; release dates not in the excerpts read).
+    evidence:
+      - ev-053
+      - ev-054
+  - id: evt-2024-theft
+    kind: theft
+    start: '2024-06-09'
+    amount: 3000000
+    currency: USD
+    amount_basis: press
+    subject: platform
+    summary:
+      A bug reported on 9 Jun 2024 let three accounts withdraw nearly USD 3 m from Kraken's treasuries (not client assets);
+      fixed within hours; funds returned minus fees per Kraken's CSO (CertiK, the party involved, disputed Kraken's account).
+    evidence:
+      - ev-078
+  - id: evt-2025-data
+    kind: data
+    start: '2025-02'
+    subject: users
+    summary:
+      Support employees recruited by a criminal group improperly accessed limited client-support data of about 2,000
+      accounts in two instances (first found Feb 2025); Kraken says client funds were not at risk and contacted those impacted.
+    evidence:
+      - ev-076
+      - ev-077

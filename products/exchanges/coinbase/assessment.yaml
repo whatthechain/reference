@@ -1,0 +1,471 @@
+product_id: exchanges/coinbase
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 44
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-012
+      - ev-018
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-036
+      - ev-050
+      - ev-051
+      - ev-061
+    sub_scores:
+      custody-model: 75
+      proof-of-reserves: 25
+      incidents: 25
+      protection-mechanisms: 50
+    reasons:
+      custody-model:
+        reason:
+          The EEA User Agreement states customer title, no lending or hypothecation without instruction and legal segregation,
+          and the holder CB Lux is a MiCA CASP authorised for custody.
+        not_higher:
+          The only cold-storage figure is the group's aim of at most about 2 % hot (10-K), not a published share
+          for customer assets.
+        evidence:
+          - ev-050
+          - ev-051
+          - ev-012
+          - ev-002
+          - ev-001
+      proof-of-reserves:
+        reason:
+          No proof of reserves after a recorded search; audited financial statements report customer crypto-assets and
+          a 1:1 claim is made.
+        evidence:
+          - ev-001
+          - ev-036
+      incidents:
+        reason:
+          The May 2025 data theft exposed government ID images and account data of customers; no platform-wide suspension
+          or unreimbursed loss is recorded for the 0 level, though the Aug 2025 USD 300,000 approval exploit is not described
+          further.
+        evidence:
+          - ev-007
+          - ev-006
+          - ev-018
+          - ev-008
+      protection-mechanisms:
+        reason:
+          Security keys, passkeys and TOTP are available and an address-book allowlist with a 48 h hold can be switched
+          on.
+        not_higher: SMS is the default 2-step method, so a non-SMS factor is not required by default.
+        evidence:
+          - ev-032
+          - ev-033
+          - ev-034
+          - ev-061
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-20'
+      proof-of-reserves:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-21'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  control:
+    score: 33
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-040
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-071
+    sub_scores:
+      on-chain-withdrawal: null
+      limits: 25
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          The Coinbase Exchange endpoint shows 16 of 20 with networks, but the retail asset range for Germany was not
+          verifiable and help pages state some assets and networks are not supported in some regions, so the DE count cannot
+          be fixed.
+        evidence:
+          - ev-020
+          - ev-052
+          - ev-071
+      limits:
+        reason:
+          Limit amounts are shown only on the Limits page after login; no EU withdrawal figures are published after
+          a recorded search.
+        evidence:
+          - ev-054
+          - ev-040
+      waiting-times:
+        reason:
+          No maximum time is stated; after an e-money purchase assets can be sent only once funds settle, usually one
+          business day (a hold in the 24 h-7 d range, 50).
+        evidence:
+          - ev-053
+          - ev-052
+          - ev-071
+      freeze-policy:
+        reason:
+          Suspension and termination are tied to listed reasons with two months' notice, a CSSF route and 90 days to
+          withdraw, but Coinbase may refuse, hold or block a transaction 'for any reason, including but not limited to' listed
+          cases, freezing for unlisted reasons.
+        evidence:
+          - ev-055
+          - ev-056
+          - ev-057
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-041
+      - ev-059
+      - ev-074
+    sub_scores:
+      trading-fees: null
+      deposit-withdrawal-fees: null
+      spread: null
+    reasons:
+      trading-fees:
+        reason:
+          'The "Pricing and Fees Disclosures" page that the EEA User Agreement links to (read 5 Nov 2026) states that
+          its fees are not applicable in all regions and that buy and sell fees are shown in the trade preview; it contains
+          no Conversion Fee table and no EEA or SEPA rate, only a 1 % limit-order fee and a fee of up to 1.875 % that "may"
+          apply by payment method (ev-074, ev-024). The disclosed fee of a EUR 1,000 BTC purchase by bank transfer is therefore
+          not known before login: not rated.'
+        evidence:
+          - ev-059
+          - ev-024
+          - ev-023
+          - ev-074
+      deposit-withdrawal-fees:
+        reason:
+          SEPA in and out are free, but the BTC send fee is an estimated network fee with no amount recorded, so the
+          round trip cannot be placed between 100 and 75.
+        evidence:
+          - ev-041
+          - ev-025
+      spread:
+        reason:
+          The default simple-buy flow is a quote with a spread retained by Coinbase, not an order on the book. The measured
+          order-book half-spread (0.81 bp) is therefore not that spread, and no published range or test purchase exists.
+        evidence:
+          - ev-023
+          - ev-059
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-21'
+      spread:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-21'
+  regulatory:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-049
+      - ev-057
+      - ev-058
+    sub_scores:
+      licence: 100
+      warnings: 50
+      jurisdiction: 75
+    reasons:
+      licence:
+        reason:
+          CB Lux is a MiCA CASP for custody, exchange, execution and transfer, passported to DE, and Coinbase Ireland
+          holds the e-money services (75); CB Lux itself is also an authorised e-money institution (W00000022), a prudentially
+          supervised institution.
+        evidence:
+          - ev-012
+          - ev-049
+          - ev-013
+      warnings:
+        reason:
+          The CBI fined group company Coinbase Europe Limited EUR 21.46 million for AML transaction monitoring (Nov
+          2025), an AML action against another group company within 36 months, which caps at 50; no fine on CB Lux or Coinbase
+          Global is in the evidence and the SEC case was dismissed.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-005
+          - ev-011
+      jurisdiction:
+        reason:
+          CB Lux is established in Luxembourg, consumers keep home courts and mandatory law, and the CSSF complaints
+          procedure is named.
+        not_higher: CSSF decisions do not bind the platform for crypto services.
+        evidence:
+          - ev-058
+          - ev-057
+          - ev-049
+    basis:
+      licence:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-20'
+      warnings:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-19'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-028
+      - ev-030
+      - ev-031
+      - ev-037
+      - ev-038
+      - ev-063
+      - ev-068
+      - ev-069
+      - ev-070
+    sub_scores:
+      kyc-scope: 25
+      data-use: 25
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          ID and live selfie at entry with proof of address on request would meet 75, but the User Agreement lists mobile
+          device identifiers (IMSI, IMEI) among verification data, the 25 fault.
+        evidence:
+          - ev-063
+          - ev-038
+          - ev-037
+      data-use:
+        reason:
+          Conversion data incl. IP are shared with Meta and AppLovin for custom audiences and Exodus finds AppsFlyer
+          and Facebook SDKs (targeted advertising); marketing can be refused in settings.
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-070
+      data-jurisdiction:
+        reason:
+          EEA controllers are in Ireland and storage countries are named, but transfers rest also on the Art. 49(1)(b)
+          derogation beyond adequacy, SCCs or BCRs, so 75 is not met in full.
+        evidence:
+          - ev-028
+          - ev-068
+          - ev-069
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      data-use:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-19'
+      data-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  usability:
+    score: 52
+    confidence: estimate
+    evidence:
+      - ev-001
+      - ev-017
+      - ev-023
+      - ev-037
+      - ev-038
+      - ev-042
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-057
+      - ev-074
+      - ev-075
+      - ev-076
+    sub_scores:
+      onboarding: 75
+      interface: null
+      support-quality: 50
+      transparency: 25
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: documented phone, ID, selfie and personal-data steps with a stated review notification
+          within 24 hours, and an instant card purchase; 100 needs a test.'
+        evidence:
+          - ev-038
+          - ev-037
+          - ev-042
+      interface:
+        reason: No interface test result.
+        evidence:
+          - ev-048
+          - ev-023
+      support-quality:
+        reason: Chat and phone during business hours.
+        not_higher: The complaint final-response deadline is two months, above 15 business days.
+        evidence:
+          - ev-047
+          - ev-057
+      transparency:
+        reason:
+          'Dated customer terms (ev-049), the EEA Order Execution Policy (ev-075) and a public status history from Sep
+          2025 to Nov 2026, more than 12 months (ev-076), are published. The fee schedule is not: the "Pricing and Fees Disclosures"
+          page the EEA User Agreement links to gives no Conversion Fee table and no EEA or SEPA rate, and the fee is shown
+          only in the trade preview after login (ev-074). Fees published only in part or only after login are the 25 fault,
+          which caps the score below the status-page level of 75.'
+        evidence:
+          - ev-017
+          - ev-001
+          - ev-049
+          - ev-023
+          - ev-074
+          - ev-075
+          - ev-076
+    basis:
+      onboarding:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      support-quality:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      transparency:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  liquidity-execution:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-046
+      - ev-059
+      - ev-060
+      - ev-075
+      - ev-depth-2026-10-21
+    sub_scores:
+      depth-slippage: 100
+      execution-model: 50
+    reasons:
+      depth-slippage:
+        reason:
+          'Route 1 measurement on BTC/EUR on the Coinbase Exchange book, to which CB Lux routes orders: 3 snapshots
+          on 2 days, all filled, median slippage 1.30 bp for a EUR 10,000 buy, at most 5 bp.'
+      execution-model:
+        reason:
+          'The EEA Order Execution Policy of CB Lux, read on 5 Nov 2026 (ev-075), is published: Simple Trade orders,
+          the default buy flow, are routed competitively between the Coinbase Exchange order book of the affiliate Coinbase,
+          Inc. and an RFQ auction among liquidity providers, fill-or-kill, with a disclosed spread and price improvement returned;
+          crypto for funds is generally executed on a matched principal basis; no remuneration from venues. The terms disclose
+          affiliate routing and that affiliates may act as principal (ev-059, ev-060). A counterparty or RFQ model with a
+          published order execution policy meets 50; matched principal execution with a spread is not agency execution, so
+          75 is not met.'
+        evidence:
+          - ev-059
+          - ev-060
+          - ev-046
+          - ev-026
+          - ev-075
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-19'
+      execution-model:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-20'
+  fiat-access:
+    score: 58
+    confidence: medium
+    evidence:
+      - ev-041
+      - ev-042
+    sub_scores:
+      sepa: 50
+      cards: 75
+      local-rails: na
+    reasons:
+      sepa:
+        reason: SEPA deposits and withdrawals in EUR, free, 1-3 business days; SEPA Instant not named.
+        evidence:
+          - ev-041
+          - ev-042
+      cards:
+        reason:
+          3D Secure card purchases and instant card cash-out (payouts) are offered in the EU; card fees appear only
+          in the order preview, so the published at-most-1.00 % for 100 is not shown.
+        evidence:
+          - ev-042
+      local-rails:
+        reason: DE uses EUR; SEPA carries fiat access.
+    basis:
+      sepa:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-20'
+      cards:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-19'

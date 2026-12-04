@@ -1,0 +1,519 @@
+product_id: exchanges/river
+method_version: 1.5.0
+rated_for: US
+criteria:
+  security:
+    score: 61
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-028
+      - ev-065
+      - ev-067
+    sub_scores:
+      custody-model: 50
+      proof-of-reserves: 50
+      incidents: 100
+      protection-mechanisms: 25
+    reasons:
+      custody-model:
+        reason:
+          Terms state customer ownership, full reserve, omnibus holding as a UCC Article 8 financial asset outside River's
+          estate and no lending or rehypothecation; River holds state money transmitter licences, not a trust charter or qualified-custodian
+          status, so the custody-authorisation condition of 75 is not met.
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-013
+          - ev-015
+      proof-of-reserves:
+        reason:
+          Monthly self-run proof with assets (a spend from the cold-storage address as proof of control) and liabilities
+          (an anonymised balance list checkable by account ID); the latest snapshot of 3 Nov 2026 shows 33,316.68 BTC of assets
+          against 33,163.52 BTC of liabilities (ev-067, ev-017).
+        not_higher: No named independent attestor.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-067
+      incidents:
+        reason:
+          Dated searches of DefiLlama hacks and rekt.news (no entry) and of River's announcements, news and court records
+          (no data incident; the 2026 ransomware report concerns the unrelated River Financial Corporation) give 75; the status-page
+          incident history read in full from Feb 2025 to Oct 2026 shows only a 3-hour website degradation and no withdrawal
+          suspension, so 100.
+        evidence:
+          - ev-022
+          - ev-024
+          - ev-023
+          - ev-065
+          - ev-020
+          - ev-021
+      protection-mechanisms:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, protection-mechanisms floor): 2FA is required for every send
+          with SMS as the default factor and an authenticator available (ev-025); no allowlist or new-address delay (ev-026),
+          so 50 is not met.'
+        evidence:
+          - ev-025
+          - ev-028
+          - ev-026
+          - ev-015
+    basis:
+      custody-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      proof-of-reserves:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      incidents:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      protection-mechanisms:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  control:
+    score: 40
+    confidence: low
+    evidence:
+      - ev-008
+      - ev-028
+      - ev-029
+      - ev-033
+      - ev-034
+      - ev-045
+      - ev-047
+      - ev-048
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-066
+    sub_scores:
+      on-chain-withdrawal: 25
+      limits: 75
+      waiting-times: 50
+      freeze-policy: 25
+    reasons:
+      on-chain-withdrawal:
+        reason:
+          'Bitcoin-only: on-chain (and Lightning) sends to external addresses exist, but for 1 of the 20-asset list
+          (fewer than 10).'
+        evidence:
+          - ev-033
+          - ev-034
+          - ev-028
+      limits:
+        reason:
+          'The limits article (read 5 Nov 2026) states no limit for cash withdrawals, including instant ones (capped
+          at the cash balance), unlimited sells and receives, and bitcoin sends without a stated limit once past the holding
+          period (ev-066); the Nov 2024 capture states sends as unlimited after ID verification (ev-047). River has one verified
+          level: limits are published for fiat and crypto, it allows more than EUR 10,000 a day in crypto-assets, and there
+          is no withdrawal limit to raise. ACH-funded buys and deposits carry daily and weekly limits shown only in the account;
+          they are not withdrawal limits. ForceField sets a customer-chosen weekly withdrawal limit (ev-026) and is named.'
+        not_higher:
+          Bank-funded bitcoin is held for a holding period of unstated length (ev-066, ev-029), so whether it goes
+          beyond settlement is not established.
+        evidence:
+          - ev-047
+          - ev-048
+          - ev-045
+          - ev-066
+      waiting-times:
+        reason:
+          Typical time only ('usually broadcast within a few hours', priority about 10 minutes) without a maximum, and
+          bank-funded bitcoin is held for a settlement period of unstated length.
+        not_higher: No 24-hour maximum stated.
+        evidence:
+          - ev-029
+          - ev-045
+      freeze-policy:
+        reason:
+          Terms allow limiting, suspending or terminating in River's sole discretion for a non-exhaustive list of reasons,
+          without reasons and without a notice period for ordinary termination; complaint route via JAMS (US) and state regulators
+          is named, so the 0 fault does not apply.
+        evidence:
+          - ev-050
+          - ev-051
+          - ev-052
+          - ev-053
+          - ev-054
+          - ev-008
+    basis:
+      on-chain-withdrawal:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      limits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      waiting-times:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      freeze-policy:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: 69
+    confidence: medium
+    evidence:
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-032
+      - ev-035
+      - ev-037
+      - ev-040
+      - ev-041
+    sub_scores:
+      trading-fees: 50
+      deposit-withdrawal-fees: 100
+      spread: 75
+    reasons:
+      trading-fees:
+        reason:
+          The Buy flow is not documented, but both candidate flows charge 1.00 % on a single USD purchase of EUR 1,000
+          equivalent (one-time buy 1.00 %; the initial recurring order carries the standard fee), so both fall in the >0.25
+          % to 1.00 % band (Nov 2025 fee-article capture).
+        evidence:
+          - ev-035
+          - ev-040
+          - ev-032
+      deposit-withdrawal-fees:
+        reason:
+          ACH deposit and withdrawal carry no River fee and River charges no fee on bitcoin sends (only the miner fee,
+          with one free send per month), so the round trip at the platform's fee is EUR 0.
+        evidence:
+          - ev-041
+          - ev-028
+          - ev-029
+          - ev-030
+      spread:
+        reason:
+          "Committee ruling of 2026-11-02 (method 1.5.0), a published typical spread counts as the median: buy spread
+          'typically around 0.25 %' (ev-037), more than 0.10 % and at most 0.30 %."
+        evidence:
+          - ev-037
+          - ev-040
+    basis:
+      trading-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      deposit-withdrawal-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      spread:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-024
+      - ev-054
+      - ev-069
+      - ev-070
+      - ev-071
+      - ev-072
+    sub_scores:
+      licence: 50
+      warnings: 50
+      jurisdiction: 50
+    reasons:
+      licence:
+        reason:
+          'Committee ruling of 2026-11-03 (method 1.5.0, licence): River Financial Inc. lists money-transmitter licences
+          in 42 states, DC and PR and a FinCEN MSB registration (ev-007, ev-009) but serves CA, HI, MA, MT and NJ too (ev-003),
+          which are not on its licence list: licences for some but not all states served are partial; 75 if counsel finds
+          that none of those states needs one (TODO(legal), backlog L3).'
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-009
+          - ev-003
+      warnings:
+        reason:
+          'The NMLS record of River Financial Inc. (ev-069) lists three consent orders against the contracting entity
+          within 60 months, all read in full: Texas Department of Banking, 5 May 2025, USD 56,544.68 for money transmission
+          without a licence (ev-071); New Hampshire Banking Department, 12 Dec 2025, USD 35,500 and a cease-and-desist for
+          holding fiat stored value without a licence (ev-072); Minnesota Department of Commerce, 16 Jul 2026, USD 50,000
+          civil penalty, 30,000 stayed, for unlicensed money transmission (ev-070). Each is a smaller penalty for breaches
+          of financial-services law, with no AML or sanctions finding, no bar and none above EUR 10 million. The two Nebraska
+          orders (2021, 2022) set and removed licence conditions and are not sanctions. Census lists, web search and CourtListener
+          show nothing else (ev-024, ev-010, ev-068).'
+        not_higher: No penalty on the contracting entity within 60 months (three state consent orders, 2025 and 2026).
+        evidence:
+          - ev-024
+          - ev-010
+          - ev-069
+          - ev-070
+          - ev-071
+          - ev-072
+      jurisdiction:
+        reason:
+          Contracting entity established in the US; disputes go to binding individual JAMS arbitration (small-claims
+          option only) under Delaware law, so 50.
+        not_higher: The customer cannot generally go to the courts.
+        evidence:
+          - ev-001
+          - ev-054
+          - ev-008
+    basis:
+      licence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      warnings:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+  privacy:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-061
+    sub_scores:
+      kyc-scope: null
+      data-use: null
+      data-jurisdiction: 50
+    reasons:
+      kyc-scope:
+        reason:
+          "The policy lists automatically collected 'device identifiers' and 'IP address or geo-location' (ev-057)
+          and Play declares 'device or other IDs' (ev-061): generic identifiers and unspecified (not precise) location,
+          so the 25 fault is not shown (lead ruling); KYC is name, address, SSN and date of birth at sign-up with ID and live
+          selfie required only before sending (ev-055, ev-056), so 75's 'ID and liveness at entry' is not met in full and
+          50 needs proof of address; no anchor is met."
+        evidence:
+          - ev-057
+          - ev-061
+          - ev-055
+          - ev-056
+      data-use:
+        reason:
+          "The policy lets third-party services 'deliver advertising' (ev-058), the more data-using statement against
+          the no-tracking store labels (ev-060, ev-061), but no refusal option or its absence is recorded for that advertising
+          (the opt-out covers marketing of River's own products), so neither 25 nor the 0 fault is shown. Committee ruling
+          of 2026-11-03: only a refusal River itself offers counts, and a policy read in full that offers none counts as none
+          (0); the policy has not yet been read in full for a refusal of third-party advertising, so this stays not rated
+          until it is."
+        evidence:
+          - ev-058
+          - ev-060
+          - ev-061
+      data-jurisdiction:
+        reason:
+          Controller River Financial Inc. is established in the US (covered), but no storage location or transfer safeguards
+          are stated, so 50.
+        not_higher: The US is not a GDPR-equivalent region.
+        evidence:
+          - ev-059
+          - ev-001
+    basis:
+      kyc-scope:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-use:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      data-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-030
+      - ev-035
+      - ev-037
+      - ev-041
+      - ev-049
+      - ev-055
+      - ev-056
+      - ev-063
+      - ev-064
+    sub_scores:
+      onboarding: 50
+      interface: null
+      support-quality: null
+      transparency: 75
+    reasons:
+      onboarding:
+        reason:
+          'Estimate without a test: short documented sign-up with automatic verification, manual follow-up within 1
+          business day and a first purchase allowed before ID review; funding by ACH or wire (FedNow only stated for receipts,
+          not as the purchase rail) gives at most 50 under the stated times.'
+        evidence:
+          - ev-055
+          - ev-049
+          - ev-056
+          - ev-041
+      interface:
+        reason: No interface test on file.
+        evidence:
+          - ev-037
+          - ev-030
+      support-quality:
+        reason: No support test on file.
+        evidence:
+          - ev-063
+          - ev-064
+      transparency:
+        reason:
+          Fee article (Nov 2025 capture) and dated Terms published, plus a public status page with history since Feb
+          2025.
+        not_higher: The proof of reserves is below the 75 anchor and the published 2025 statements name no auditor.
+        evidence:
+          - ev-001
+          - ev-035
+          - ev-020
+          - ev-018
+          - ev-019
+    basis:
+      onboarding:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      interface:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      support-quality:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      transparency:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  liquidity-execution:
+    score: null
+    confidence: null
+    evidence:
+      - ev-035
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+    sub_scores:
+      depth-slippage: null
+      execution-model: 25
+    reasons:
+      depth-slippage:
+        reason:
+          Broker without a public book; the fee is fixed (1.00 %) at both sizes but the spread only as 'typically around
+          0.25 %', and no pre-login quotes are on file.
+        evidence:
+          - ev-035
+          - ev-037
+          - ev-040
+      execution-model:
+        reason:
+          River is disclosed counterparty selling from its reserves at its own price, with no order execution policy
+          published after a recorded search of the Terms and legal pages, so 25.
+        evidence:
+          - ev-039
+          - ev-038
+          - ev-037
+    basis:
+      depth-slippage:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      execution-model:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  fiat-access:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+    sub_scores:
+      sepa: na
+      cards: 0
+      local-rails: 75
+    reasons:
+      sepa:
+        reason: US is outside the SEPA area.
+        evidence:
+          - ev-002
+      cards:
+        reason: Terms state that card purchases of bitcoin are not supported.
+        evidence:
+          - ev-043
+      local-rails:
+        reason:
+          USD via ACH without River fee and FedNow receipts in real time 24/7 without fee (domestic instant rail in
+          one direction, 75).
+        not_higher: Withdrawals are by ACH or wire, not instant.
+        evidence:
+          - ev-041
+          - ev-042
+          - ev-044
+          - ev-045
+    basis:
+      sepa:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      cards:
+        status: provider_states_none
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      local-rails:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
