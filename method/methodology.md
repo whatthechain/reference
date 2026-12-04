@@ -39,9 +39,9 @@ Hardware and mobile wallets share eight criteria:
 | Recovery options        | Ways to restore access after loss or failure                           |
 | Compatibility           | Supported assets, networks and software                                |
 
-### Exchanges, brokers and on-ramps
+### Exchanges, crypto brokers and on-ramps
 
-Exchanges and brokers (platforms with an account where customers buy, sell and hold assets) and
+Exchanges and crypto brokers (platforms with an account where customers buy, sell and hold assets) and
 on-ramps (services that convert a national currency into crypto assets, or back) share eight
 criteria:
 
@@ -61,9 +61,30 @@ supervisory warnings. It is not a rating: a register entry does not set a score 
 a product may serve a given country is shown next to the rating as availability, with the register
 reference and date, and never changes a score or the order of a list.
 
+### Securities brokers
+
+Securities brokers (securities accounts in which retail customers buy, sell and hold securities,
+including exchange-traded products on crypto-assets, through an investment firm or bank that
+executes their orders and keeps the securities in custody for them) share eight criteria:
+
+| Criterion               | What it measures                                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Security                | Custody of the securities, protection of uninvested cash, investor compensation, securities lending, incidents and account protection |
+| Control and sovereignty | Transfer of securities to another custodian, cash transfers on the domestic rail, and the freeze and termination policy               |
+| Cost                    | Order fees, the spread, account and custody fees, currency conversion and savings-plan fees                                           |
+| Regulatory status       | Authorisation of each entity the customer terms name, supervisory warnings and jurisdiction                                           |
+| Privacy and data        | Scope of identity and appropriateness checks, data use and data jurisdiction                                                          |
+| Usability and support   | Onboarding, the order ticket, support quality and transparency                                                                        |
+| Execution               | Venues and order routing, depth, order types and trading hours                                                                        |
+| Crypto-asset access     | The crypto-assets available as exchange-traded products, savings-plan eligibility and the information shown                           |
+
+Cash and securities are rated as separate layers (rule 21). A broker rating counts which
+exchange-traded products on crypto-assets are offered and never assesses a product, its issuer or
+its terms (rule 22); broker and exchange scores are never shown in one ranking (rule 24).
+
 The catalogue lists, for each criterion, what counts as evidence. Some criteria also list
 sub-criteria. They document how an assessor arrives at the criterion score; the published value is
-the criterion score. For hardware wallets, mobile wallets and exchanges the catalogue also fixes how the sub-criteria combine
+the criterion score. For hardware wallets, mobile wallets, exchanges, on-ramps and securities brokers the catalogue also fixes how the sub-criteria combine
 (see "Anchors and sub-scores").
 
 ## Scale
@@ -73,7 +94,7 @@ from 0 to 100. Finer numbers would suggest a precision that qualitative criteria
 
 ## Anchors and sub-scores
 
-For hardware wallets, mobile wallets and exchanges, every sub-criterion has five **anchors**: the scores 0, 25, 50, 75 and 100,
+For hardware wallets, mobile wallets, exchanges, on-ramps and securities brokers, every sub-criterion has five **anchors**: the scores 0, 25, 50, 75 and 100,
 each described by facts the evidence records, for example a certificate level, a published audit
 or a documented restore in another maker's wallet. Recovery and compatibility have no
 sub-criteria; their anchors apply to the criterion itself. Four rules decide the anchor:
@@ -108,20 +129,29 @@ For exchanges, brokers and other platforms in the `exchanges` catalogue, five fu
 7. **Bands are absolute.** Cost, depth and limit bands are fixed numbers in the catalogue, not
    relative to the other platforms, so a later run cannot move a score without a new method version.
 8. **Not applicable.** Where an anchor says a sub-criterion does not apply (SEPA outside the SEPA
-   area, local rails in the euro area), it is not rated and drops out of the mean.
+   area, local rails in the euro area), it is recorded as `na` and drops out of the mean and out of the
+   weight the minimum is measured against: the criterion is scored when the rated sub-criteria carry at
+   least the minimum share of the weight that applies. When no sub-criterion of a criterion applies,
+   the criterion is not applicable (from method 1.5.0).
 9. **The floor.** When an anchor is met in full and the facts that would decide the next level up
    are missing (the page was silent, was not read, or the fact needs a test), the anchor that is met
    is the score; if those facts were not read or not tested, the criterion's confidence is at most
    low. A fault caps the score only when it is shown; when a lower fault depends on a page that was
    not read, the sub-criterion is not rated.
 
-For mobile wallets, rules 5, 6, 8 and 9 apply as well; for an app, a country is served where the app
-is offered in that country's app stores. Three further rules apply to mobile wallets:
+For hardware wallets, rule 9 applies as well (from method 1.5.0). For mobile wallets, rules 5, 6, 8
+and 9 apply as well; for an app, a country is served where the app
+is offered in that country's app stores. What the app offers decides: a built-in service or partner
+counts as offered where the app offers it to a user in the reference jurisdiction, as the app, its
+code or its help pages show. A partner's own exclusion of that jurisdiction counts only where the app
+also does not offer the partner there; where it is not known whether the app hides it, the
+sub-criterion is not rated (rule 6). Five further rules apply to mobile wallets:
 
 10. **Custodial accounts.** A wallet is custodial when, in the default configuration, the provider
     (or a custodian or a provider-operated enclave acting for it) holds all the keys or shares, or
     can sign without the user (key-control 0). A wallet in which the user holds a share or a signing
-    key (two-party MPC, a key-management service authorised from the phone) is not custodial; this
+    key (two-party MPC, a key-management service authorised from the phone whose keys the user can
+    export in the app) is not custodial; this
     rule does not apply to it and every sub-criterion is rated. For a custodial wallet only:
     1. `secure-element` and `multisig-support` do not apply (rule 8);
     2. `recovery-flow` does not apply when the user holds no backup;
@@ -137,7 +167,9 @@ is offered in that country's app stores. Three further rules apply to mobile wal
     decides. An option that needs a separate device (a hardware wallet, card or ring, whether the
     provider's or another's) is skipped; the first option that works with the phone alone decides.
     Where the provider switches the setup remotely (a feature flag), the variant recorded by the
-    research on its date decides, and the other is named in the rationale. Where setup asks for a
+    research on its date decides, and the other is named in the rationale; if the research did not
+    record the variant, the path documented in the code or the help centre is rated and the flag is
+    named. Where setup asks for a
     network or currency, the first one listed decides which network features (for example a
     Lightning balance) belong to the default wallet; where several networks are chosen together, all
     of them belong to it. If setup creates a custodial account and a self-custody wallet together,
@@ -148,6 +180,126 @@ is offered in that country's app stores. Three further rules apply to mobile wal
     (no sending or receiving any more) is not assessed; its research stays as a record. An app that
     limits sending or receiving in the reference jurisdiction (for example to named partners) is
     assessed, and the limit is named under provider-dependence.
+13. **The provider.** The entity behind the app is the one named in the terms that govern the app.
+    Where they name none, the seller shown in the App Store or Google Play identifies it, and
+    `provider-jurisdiction` is at most 25. Where they name several, the entity that contracts with the
+    user for the wallet (the account holder or custodian, as the terms state) is rated; if the terms
+    do not say, the weakest named entity.
+14. **The weakest path decides.** Where the default setup has several unlock paths, the weakest
+    decides `secure-element`; where the default wallet has several networks, the weakest decides
+    `error-tolerance`.
+
+For on-ramps (services that convert a national currency into crypto-assets, or back, in the `on-ramps` catalogue), rules 5, 6, 7, 8
+and 9 apply as well. Three further rules apply to on-ramps:
+
+15. **The rated flow.** The rated jurisdiction follows rule 5. Where the evidence on whether the service serves a jurisdiction
+    conflicts, the dated customer terms decide over undated pages. The rated flow is the service's own checkout for consumers (its
+    website or app) where it offers one in the rated jurisdiction; otherwise its checkout as embedded in an integrating app. The
+    rated payment method is bank transfer (SEPA, or the domestic rail of the rated jurisdiction) where the rated flow offers it,
+    otherwise card; `fiat-access.cards` rates the card route, and `liquidity-execution.quote-reliability` the instant payment
+    method (card where offered). The reference purchase is EUR 1,000 of BTC (or the equivalent in the rated jurisdiction's
+    currency, converted at the assessment date); the rationale names the flow and the payment method.
+16. **Integrators and partners.** A partner fee that the integrating app adds is not the service's fee; the rationale names it
+    and its published range. The entity that delivers the crypto-assets, and the payment partner, count where the terms or the
+    checkout name them: for the licence, for incidents that affected the service's customers, and for warnings as the anchors
+    say. Support or disputes that the terms leave to the integrating app are not the service's support.
+17. **Delivery, not custody.** A service that sends purchased crypto-assets directly to the customer's address and keeps no
+    crypto balance is rated on delivery: `security.custody-model` at its 75 or 100 anchor, and `security.proof-of-reserves`
+    not applicable (rule 8). A service that credits purchases to an account first is rated at the custody-model anchors for a
+    held balance, and its transfers out are protected and limited as the anchors for account-based services say. A safeguarded fiat or e-money balance does not make proof of reserves applicable. A service that requires an account but sends the purchase to the customer's address by default is rated on delivery; the account is named in the rationale.
+
+For securities brokers (securities accounts in the `brokers` catalogue), rules 5, 6, 7, 8 and 9 apply as well, with rule 5 as rule
+18 changes it. Rule 9 applies to every broker sub-criterion: an anchor whose conditions are met in full stands when the facts that
+would decide the next rung up were not read or not tested, with confidence at most low; the sub-criterion is not rated only when a
+lower fault depends on a page that was not read. Eight further rules apply to securities brokers:
+
+18. **The rated offer.** The rating describes the offer to a consumer resident in the first of Germany, Great Britain,
+    Switzerland, the United States, Canada and Australia that the broker serves and in which access to crypto-asset ETPs is shown;
+    after these six, the other covered jurisdictions the broker serves in which access is shown, in the order of rule 5 (the seat
+    of the contracting entity, then the most customers by the broker's own statement). Access is shown when the broker's own
+    public pages, its instrument search or a WhatTheChain account read show at least one ETP, ETN or ETF on a crypto-asset that a
+    retail client resident there can buy; an access gate does not prevent it (rule 24), and an issuer's list of where its products
+    can be bought is discovery only. If access is shown in no covered jurisdiction that the broker serves, the rated jurisdiction
+    follows rule 5, crypto-access is not rated, and the product is marked as not fully rated (whether it is ranked follows rule
+    25); the rationale names any jurisdiction where access is shown. Where the evidence on whether the broker serves a
+    jurisdiction conflicts, the dated customer terms decide over undated pages.
+19. **The reference order.** Cost is rated on fixed amounts, converted into the rated jurisdiction's currency at the ECB reference
+    rate on the assessment date: buy orders of EUR 1,000 and EUR 10,000 of the run's reference instrument (the BTC ETP of the
+    run's fixture, a measurement device that is never shown as a choice); a reference holding of EUR 10,000 in it for one year,
+    with one deposit and one payout of EUR 1,000 by the domestic rail; a reference transfer of three positions; a savings-plan
+    execution of EUR 100; and a cash balance of EUR 10,000. The rated route is the venue or counterparty that the order ticket
+    presets for a new retail client; where the research did not record a preset or there is none, the cheapest venue offered for
+    the reference order (an over-the-counter route with an issuer or market maker that the ticket offers counts as a venue). The
+    fee is the standard fee: the fee schedule's row for the reference instrument's product type on the rated route, for a new
+    retail client at the entry tier of the default tariff. An order-fee waiver or reduction tied to a named issuer's products,
+    promotions, new-client campaigns, waivers with an end date, free orders per period and turnover tiers above the entry tier are
+    set aside and named in the rationale; where the price class is chosen or depends on the amount held, the class a new client
+    gets without choosing, at the reference holding, applies. A surcharge per order that the fee schedule states is part of the
+    order fee, also when the schedule calls it a spread surcharge. A plan or subscription that the default tariff needs to buy or
+    hold the reference instrument is part of the default tariff, and its fee counts under `cost.account-fees`, not in the order
+    fee. Where the broker does not offer the reference instrument, the row for the same product type applies; no product is chosen
+    for its price.
+20. **Tied agents and white labels.** The customer terms decide whose licence and custody count. For a tied agent, the liability
+    umbrella's authorisation counts under `regulatory.licence` (at most 75, because the agent itself is not a prudentially
+    supervised institution), and actions against the umbrella count under `regulatory.warnings` like actions against the
+    contracting entity's parent. Where a brand runs on another firm's licence or custody (a white label), each service is rated
+    with the entity the terms name for it: the contracting entity for licence, jurisdiction and privacy, the custodian for
+    `custody-chain` and, for the cash it holds, `cash-protection`, and the scheme member for `investor-compensation`. An incident
+    of the custodian or partner counts where it affected the brand's clients, and an action against the custodian counts under
+    `warnings` capped at 50. A venue operator's own retail brand (a venue-broker) is rated like any broker; its link to the venue
+    is rated under `execution.venues-routing`.
+21. **Cash and securities are separate layers.** Uninvested cash is rated under `security.cash-protection`; securities under
+    `security.custody-chain` and `security.investor-compensation`. No anchor, rationale or page adds the limits of the two layers
+    or gives one figure for both: each limit is named with its scheme and the layer it covers. Cash swept into money-market fund
+    units by default is rated as cash outside deposit cover; the units are securities, and the deposit guarantee does not apply to
+    them.
+22. **Crypto-asset access.** For a broker in the category, `crypto-access` is never not applicable: a broker that states that it
+    offers no crypto-asset ETP in any covered jurisdiction is out of the category (census `no-crypto-access`), not rated with
+    `na`. The criterion is not rated where rule 18 says so, and a sub-criterion is not rated where its facts are only in the app
+    or on a page that was not read (rule 6); where access is shown but the number of underlyings is not established,
+    `underlying-coverage` is 25 (rule 9). The anchors count underlyings of the run's 20-asset list (products that track one asset
+    alone), savings-plan eligibility and the information shown; the number of products per underlying is recorded and not scored.
+    No anchor, rationale or page compares, ranks or assesses an ETP, its issuer, its costs, its collateral, its tracking or its
+    terms. A direct crypto-asset offer of the same brand earns nothing here; it is rated in the exchange programme and
+    cross-referenced.
+23. **Spread and depth.** The spread is the half-spread or markup against the instrument's own mid that a EUR 1,000 buy on the
+    rated route pays on the quote of the market maker or venue (never a surcharge the fee schedule states, which is an order fee,
+    rule 19); depth is the effective cost of a EUR 10,000 buy minus that of a EUR 100 buy on the rated route, with the commission
+    and fixed fees left out. They are measured from: the venue-quote measurement of the rated route's venue (route 1, on venues
+    whose terms allow the capture); the broker's own quotes before login at the reference sizes in the same slot (route 2);
+    WhatTheChain test orders; for the spread, a figure the broker publishes for the quote spread of its market maker or venue (a
+    typical spread, or the spread in its ex-ante cost information for the reference order; a typical figure counts as the median
+    and a range at its midpoint); for depth, published pricing that fixes the all-in cost at both sizes, or quotes of a market
+    maker that states they are executable for the size shown. Where the broker does not offer the reference instrument, the spread
+    is measured on the largest crypto-asset ETP by assets under management on the same underlying that the broker offers on the
+    rated route (from the issuers' dated figures), and the choice is recorded; it is a measurement device, not a judgement of the
+    product. A measurement on a venue that is not the rated route's venue does not count for the broker. The premium or discount
+    of an instrument against its underlying is never a broker measurement; it appears only in the report's per-venue summary.
+    Without one of these sources the sub-criterion is not rated (`null`, never `na`).
+24. **Recorded, not scored.** In-kind redemption and access gates (appropriateness tests, product-governance target markets, plans
+    or advisers a product requires, residence rules, exclusions from tax wrappers) are recorded with the product's facts and named
+    in the rationale; they never raise or lower a score. Warnings and incidents that concern clones or firms that impersonate a
+    broker never count against the genuine firm. Broker scores and exchange scores are never shown in one ranking or list, and the
+    category states what a broker rating does not cover: the ongoing cost of a product, the issuer and collateral risk of a
+    product, and its tracking and premium or discount to the underlying.
+25. **Publication.** A broker is ranked only when crypto-asset access is rated and the criteria with a score carry at least 70 %
+    of the weight of the criteria that apply to it under the weighting in use (criteria that are not applicable leave that
+    weight). The other brokers are listed below the ranking as "not fully rated yet", with their rated criteria shown and no
+    overall position. For brokers this rule replaces `ranked_with_gap` below that threshold; above it, a criterion without a score
+    keeps its gap marker.
+
+For every category, one further rule applies (from method 1.5.0):
+
+26. **Verified LEI records.** Where an anchor needs an entity verified in an official register (the provider, the maker,
+    the contracting entity, or the provider of a built-in service), a record in the Global LEI System counts as a read of
+    that register when all of the following hold: (a) its corroboration level is "fully corroborated"; (b) its
+    registration authority is the official company register or the securities regulator's register of the entity's
+    jurisdiction, as named in GLEIF's list of registration authorities; (c) the LEI's registration status is "issued"
+    (not lapsed, retired or annulled) and the entity status is "active"; (d) its legal name and jurisdiction match the
+    entity the terms name, or the store seller under rule 13. The record is cited with its registration authority and
+    number. A record that does not meet (a) to (d), including a partially corroborated or entity-supplied record, is
+    named in the rationale as a pointer and verifies nothing. A verified LEI record verifies the entity's existence and
+    jurisdiction only: it is not a licence and not proof of good standing beyond its entity status.
 
 The rationale names the facts that decided each anchor.
 
@@ -160,8 +312,10 @@ criterion = round_half_even( Σ(wᵢ · sᵢ) / Σwᵢ )     over the rated sub-
 
 A sub-criterion that cannot be rated yet, for example because it needs a test that has not taken
 place, is not rated and drops out of the mean. The criterion is scored only when the rated
-sub-criteria carry at least the catalogue's minimum weight (60 of 100, or 50 for usability);
-otherwise it is not rated. While a sub-criterion is not rated, the criterion's confidence is at
+sub-criteria carry at least the catalogue's minimum share (60 %, or 50 % for usability) of the weight
+of the sub-criteria that apply; sub-criteria that do not apply (`na`, rule 8) leave both the mean and
+that weight, and a criterion none of whose sub-criteria apply is not applicable. Otherwise it is not
+rated. While a sub-criterion is not rated, the criterion's confidence is at
 most medium. Anyone can recompute a criterion score from the published sub-scores with a
 calculator, and the release check refuses a score that does not follow from them.
 
@@ -197,6 +351,22 @@ In version 1.1.0, a product with a weighted criterion that is not rated stays in
 visible gap marker on that criterion (rule `ranked_with_gap`). A product with no rated criterion
 under the current weighting is not ranked; it is listed below the ranking as not fully rated.
 
+From version 1.5.0, a criterion that is **not applicable** to a product (rule 8) is different from one
+that is not rated. It is recorded as `applicable: false`, with no score and no confidence, and shown
+as "not applicable" with its rationale. It is left out of the overall score like a criterion without
+a score, but it carries no gap marker and does not make the product "not fully rated".
+
+For on-ramps (from version 1.5.0), a product is ranked only when its rated criteria carry at least 70 % of the
+weight of the criteria that apply under the current weighting; otherwise it is listed below the ranking as not fully
+rated, with the criterion scores it has (catalogue key `publication: { min_rated_share: 70 }`; decided 2026-11-07, reviewed
+when the quote week and the test purchases have reported).
+
+For on-ramps (from version 1.5.0), a criterion whose rated sub-criteria carry less than its minimum share of the weight
+is still scored when every rated sub-score is 50 or lower (catalogue key `partial_low_scores_count_up_to: 50`): its
+score is the weighted mean of the rated sub-scores, its confidence is low and the assessment marks it `partial: true`. A shown weakness counts as soon as it is
+found, while a strong partial result still waits for the minimum share. The criterion counts towards the 70 % ranking
+threshold like any other scored criterion (decided 2026-11-08).
+
 ## Overall score and rounding
 
 The overall score is the weighted mean of the rated criteria:
@@ -225,12 +395,18 @@ The **default weighting** of version 1.1.0 for hardware and mobile wallets:
 | -------: | ------: | ---: | ---------: | ------: | --------: | -------: | ------------: |
 |       25 |      20 |   10 |         10 |      15 |        10 |        5 |             5 |
 
-For exchanges and brokers, and for on-ramps:
+For exchanges and crypto brokers, and for on-ramps:
 
-| Category              | Security | Control | Cost | Regulatory | Privacy | Usability | Liquidity | Fiat access |
-| --------------------- | -------: | ------: | ---: | ---------: | ------: | --------: | --------: | ----------: |
-| Exchanges and brokers |       25 |      20 |   15 |         15 |      10 |         5 |         5 |           5 |
-| On-ramps              |       20 |      15 |   20 |         15 |      10 |         5 |         5 |          10 |
+| Category                     | Security | Control | Cost | Regulatory | Privacy | Usability | Liquidity | Fiat access |
+| ---------------------------- | -------: | ------: | ---: | ---------: | ------: | --------: | --------: | ----------: |
+| Exchanges and crypto brokers |       25 |      20 |   15 |         15 |      10 |         5 |         5 |           5 |
+| On-ramps                     |       20 |      15 |   20 |         15 |      10 |         5 |         5 |          10 |
+
+For securities brokers (provisional, until the sensitivity report of the first assessment round):
+
+| Category           | Security | Control | Cost | Regulatory | Privacy | Usability | Execution | Crypto-asset access |
+| ------------------ | -------: | ------: | ---: | ---------: | ------: | --------: | --------: | ------------------: |
+| Securities brokers |       25 |      15 |   20 |         15 |      10 |         5 |         5 |                   5 |
 
 The reasoning behind each weighting is in the [changelog](CHANGELOG.md). With every method change,
 a sensitivity report shows on the test data how far each default weight has to move before the

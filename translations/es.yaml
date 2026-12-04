@@ -1,9 +1,16 @@
+# Staged overlay copy of reference/translations/es.yaml (method_version 1.2.0) with the
+# brokers catalogue added, written by brokers/runs/2026-11-04/anchors/translations/build_overlay.py.
+# method_version is 1.5.0 because the brokers catalogue exists only there; the English names and
+# descriptions of every criterion translated before are identical in 1.2.0 and 1.5.0
+# (checked by the tool). The brokers entries are drafts (2026-11-09, Claude), not reviewed. Rebuild
+# after any change to reference/translations/es.yaml: this file replaces it in a bundle.
+#
 # Spanish translations of the criterion names and descriptions of the rating method
 # (translations/es.yaml, ADR-167 of the platform). Drafts by Claude, 2026-11-02; the Spanish
 # reviewer sets `state: approved` in the pull request. LEGAL_REVIEW(method-v1): counsel reviews the
 # descriptions as it reviews the English.
 language: es
-method_version: 1.2.0
+method_version: 1.5.0
 catalogues:
   hardware-wallets:
     security:
@@ -363,4 +370,106 @@ catalogues:
         admitidos (SEPA y SEPA Instant, tarjetas, infraestructuras locales como los sistemas
         nacionales de pago inmediato), las monedas y los países admitidos, y los límites y plazos de
         liquidación publicados, por país cuando difieran.
+      state: draft
+  brokers:
+    security:
+      name: Seguridad
+      short_name: Seguridad
+      high_means: 'sus valores y su efectivo están mejor protegidos: cadena de custodia identificada, garantía de depósitos, indemnización de los inversores y ningún préstamo de valores sin su consentimiento.'
+      description: >-
+        Hasta qué punto el bróker protege los valores y el efectivo que mantiene por cuenta de sus
+        clientes. Evidencias: la cadena de custodia (quién mantiene los valores, su segregación de
+        los activos propios del bróker, la ley que los deja fuera de la insolvencia del bróker),
+        dónde se mantiene el efectivo no invertido y qué sistema de garantía de depósitos lo cubre,
+        la adhesión al sistema de indemnización de los inversores, si los valores de los clientes
+        pueden prestarse o pignorarse, el historial documentado de incidentes con la respuesta del
+        bróker y la protección de la cuenta. El efectivo y los valores se califican como niveles
+        separados (regla 21).
+      state: draft
+    control:
+      name: Control y soberanía
+      short_name: Control
+      high_means: 'puede llevar sus valores y su efectivo a otra entidad con más facilidad, y las condiciones limitan más lo que puede hacer el bróker.'
+      description: >-
+        Con qué facilidad los clientes pueden retirar sus valores y su efectivo del bróker, y lo que
+        las condiciones permiten hacer al bróker. Evidencias: el traspaso de valores a otro custodio
+        (si es posible, su comisión, el plazo indicado y el tratamiento de las fracciones), las vías
+        de ingreso y retirada de efectivo y las condiciones publicadas de bloqueo, resolución del
+        contrato y retirada de un instrumento de la oferta, incluido el cierre de cuentas inactivas.
+      state: draft
+    cost:
+      name: Coste
+      short_name: Coste
+      high_means: 'comprar, mantener y vender un producto cotizado le cuesta menos: comisiones de órdenes y de custodia más bajas, un diferencial más estrecho y planes de ahorro más baratos.'
+      description: >-
+        Lo que cuesta en el bróker comprar, mantener y deshacer una posición en un producto
+        cotizado. Evidencias: el coste total comunicado de las órdenes de referencia (regla 19), el
+        diferencial frente al precio medio del propio instrumento, las comisiones de cuenta, de
+        custodia y de efectivo sobre la posición de referencia, el cambio de divisa y la comisión
+        por cada ejecución de un plan de ahorro periódico, a partir de la tarifa de comisiones
+        fechada y de la información ex ante sobre costes. Los gastos corrientes de un producto son
+        un coste del instrumento, no del bróker, y no se califican.
+      state: draft
+    regulatory:
+      name: Situación regulatoria
+      short_name: Regulación
+      high_means: 'cada entidad con la que usted trata tiene la autorización necesaria, no hay advertencias de los supervisores y usted conserva sus derechos de consumidor.'
+      description: >-
+        La autorización de cada entidad que las condiciones del cliente indican para cada servicio
+        de inversión y bancario, y las advertencias y actuaciones de los supervisores. Evidencias:
+        las inscripciones en los registros nacionales (y en el registro de la ESMA cuando existe),
+        la inscripción registral de la entidad que responde de un agente vinculado, las
+        notificaciones de pasaporte y de sucursal, las listas de advertencias y las páginas de
+        actuaciones de los supervisores, y la jurisdicción de la entidad contratante. Una
+        inscripción registral es una evidencia solo para este criterio; no es una calificación. Las
+        licencias de criptoactivos de la misma marca se califican en el programa de exchanges, no
+        aquí.
+      state: draft
+    privacy:
+      name: Privacidad y datos
+      short_name: Privacidad
+      high_means: 'el bróker no recoge más de lo que exige la ley, usa y comparte menos y guarda sus datos donde están protegidos.'
+      description: >-
+        Lo que el bróker recopila sobre sus clientes y lo que hace con ello. Evidencias: las
+        categorías de datos que se piden en la apertura de la cuenta y en el cuestionario de
+        conveniencia o de idoneidad frente a lo que exige la ley de la jurisdicción calificada
+        (nunca una respuesta ni un valor de ejemplo), el uso y la cesión de datos descritos en la
+        política de privacidad, los plazos de conservación y la jurisdicción en la que se almacenan
+        y tratan los datos de los clientes.
+      state: draft
+    usability:
+      name: Usabilidad y atención al cliente
+      short_name: Usabilidad
+      high_means: 'abrir la cuenta y dar la primera orden es más rápido y claro, con los costes a la vista antes de confirmar y una atención al cliente que responde.'
+      description: >-
+        Con qué fiabilidad un principiante puede abrir una cuenta y dar una orden en un producto
+        cotizado sin errores costosos. Evidencias: los pasos y el tiempo de apertura, lo que muestra
+        la ventana de la orden antes de que el cliente confirme, la accesibilidad de la atención al
+        cliente y el procedimiento de reclamación en la lengua de la jurisdicción calificada, y la
+        transparencia: tarifas de comisiones y condiciones fechadas, páginas de estado e informes de
+        incidentes.
+      state: draft
+    execution:
+      name: Ejecución
+      short_name: Ejecución
+      high_means: 'sus órdenes se ejecutan de forma trazable en centros identificados, con elección del centro, pagos comunicados y poco coste adicional en importes mayores.'
+      description: >-
+        Cómo se ejecutan las órdenes en productos cotizados. Evidencias: los centros de ejecución
+        ofrecidos y el predeterminado, si el cliente puede elegir, un creador de mercado o
+        internalizador del grupo, los pagos por flujo de órdenes y las bonificaciones de los centros
+        de ejecución tal como los indican los documentos propios del bróker, la profundidad en el
+        centro de ejecución predeterminado (el coste adicional de una orden grande) y los tipos de
+        orden y horarios de negociación ofrecidos.
+      state: draft
+    crypto-access:
+      name: Acceso a criptoactivos
+      short_name: Cripto
+      high_means: 'el bróker ofrece productos cotizados sobre más criptoactivos, también en planes de ahorro periódico, y la oferta puede comprobarse antes de abrir una cuenta.'
+      description: >-
+        Qué productos cotizados sobre criptoactivos pone a disposición el bróker en la oferta
+        calificada, y si un lector puede comprobarlos antes de abrir una cuenta. Evidencias: los
+        subyacentes de la lista de 20 activos de la ronda disponibles como ETP, ETN o ETF, su
+        disponibilidad en planes de ahorro periódico y la información pública del instrumento (ISIN,
+        centro de ejecución, el documento de datos fundamentales del emisor). El criterio cuenta lo
+        que se ofrece; no evalúa ningún producto, emisor ni condiciones del producto (regla 22).
       state: draft
