@@ -1,0 +1,437 @@
+product_id: mobile-wallets/bitget-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 34
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-009
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-019
+      - ev-020
+      - ev-044
+      - ev-045
+      - ev-060
+      - ev-065
+      - ev-070
+      - ev-071
+      - ev-072
+      - ev-081
+      - ev-082
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 50
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          "Seed wallet (default): the provider states mnemonics and keys are stored locally and encrypted with its DESM
+          scheme (sha256+aes256) behind a passcode. The social-login wallet's TEE key is named."
+        not_higher: No source names Keystore or Secure Enclave for the protecting key.
+        evidence:
+          - ev-007
+          - ev-009
+          - ev-072
+      open-source:
+        reason:
+          'No app source is public (WalletScrutiny no source, ethereum.org Open Source: No); the only linked repository
+          holds a logo.'
+        not_higher: No part of the app's source (key library, SDK or older version) is public.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-014
+          - ev-070
+      audits:
+        reason:
+          No audit report on the app (the CertiK and SlowMist audits concern contracts); Coinspect publishes an independent
+          test of the app with its method and per-version results (Android 9.20.0, iOS 9.21.0).
+        not_higher: No report on the app by a named auditor with findings and their fix status is published.
+        evidence:
+          - ev-017
+          - ev-044
+          - ev-045
+          - ev-015
+          - ev-016
+      track-record:
+        reason:
+          "Positive source: Coinspect's research on the app, no CVE, critical or high flaw or wallet data incident
+          since 2023-10-30. Named, not scored: the Dec 2022 theft (USD 8m, reimbursed) via hijacked unofficial BitKeep 7.2.9
+          APKs from phishing sites (Halborn); store versions unaffected and no source shows BitKeep's own channel served
+          them (Q4, rule 9). The Sep 2026 exchange theft is another product."
+        not_higher: No public bug-bounty programme names the app.
+        evidence:
+          - ev-070
+          - ev-071
+          - ev-017
+          - ev-019
+          - ev-081
+          - ev-082
+          - ev-020
+      multisig-support:
+        reason:
+          No multisig, Safe, PSBT or co-signer support in the security page, terms, ethereum.org entry or Help Center
+          topics (recorded searches).
+        not_higher: No multisig of any kind (Safe, PSBT, co-signer or provider-coordinated) is documented.
+        evidence:
+          - ev-060
+          - ev-065
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      track-record:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-03'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 64
+    confidence: low
+    evidence:
+      - ev-007
+      - ev-009
+      - ev-023
+      - ev-026
+      - ev-028
+      - ev-056
+      - ev-061
+      - ev-065
+      - ev-072
+    sub_scores:
+      key-control: 75
+      exportability: null
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          "Seed wallet: keys generated and held on the device; the terms say Bitget Wallet does not store or retrieve
+          keys and the privacy policy that they are stored locally, accessible only to the user. The DESM description's 'cloud
+          verification' is unexplained, and the default rests on an undated article contradicted by store marketing, so confidence
+          low."
+        not_higher: No option to add or verify own entropy for the generated seed is documented.
+        evidence:
+          - ev-072
+          - ev-023
+          - ev-009
+          - ev-007
+      exportability:
+        reason:
+          The seed's standard (BIP-39), word count and derivation paths are not documented (Help Center, sitemap and
+          web search in the second pass) and there is no walletsrecovery.org entry, so even 50 cannot be confirmed.
+        evidence:
+          - ev-026
+          - ev-061
+      provider-dependence:
+        reason:
+          'Seed wallet: no account; networks come from a built-in list with no custom RPC or own-node setting. An APK
+          is offered on the provider site but without a published signature.'
+        not_higher: Networks come from a built-in list with no custom RPC or own-node setting.
+        evidence:
+          - ev-065
+          - ev-028
+          - ev-056
+          - ev-072
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-059
+      - ev-066
+      - ev-067
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free, no in-app purchases; the card's 0.1 USD activation fee concerns a payment card.
+        evidence:
+          - ev-031
+          - ev-059
+      in-app-fees:
+        reason:
+          Bitget Wallet sets its own dynamic swap fee, but no percentage is published in the swap FAQ, fee blog or terms
+          (searched) and no quote was read. The card's 1.7 % FX fee is a payment fee, named.
+        not_higher: No percentage for Bitget Wallet's own dynamic swap fee is published, and no quote was read.
+        evidence:
+          - ev-032
+          - ev-066
+          - ev-034
+          - ev-067
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-027
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-067
+      - ev-068
+      - ev-074
+      - ev-075
+      - ev-076
+      - ev-077
+      - ev-078
+      - ev-080
+    sub_scores:
+      provider-jurisdiction: null
+      built-in-services-compliance: 25
+    reasons:
+      provider-jurisdiction:
+        reason:
+          "The terms name BGW Technology Limited and Hong Kong law but give no company number; the Hong Kong register
+          (ICRIS) did not load in the second pass and OpenCorporates is only a pointer, so the register was not checked (lead's
+          ruling: null). iOS seller BitKeep Global Inc."
+        evidence:
+          - ev-035
+          - ev-036
+          - ev-037
+          - ev-074
+          - ev-075
+      built-in-services-compliance:
+        reason:
+          "The European card issuer ('issuing partners vary by region') and the on-ramp providers behind Onramper
+          are not named. No EU warning counts: FMA Austria's warning (8 Feb 2024) names the exchange group 'Bitget / BG
+          Limited', not BGW Technology or a built-in-service provider; BaFin (30 Oct, 2 Nov 2026) has none. Named: the SFC's
+          look-alike 'Bitget Pro' (2 Nov 2026) and a Thai SEC warning on the app."
+        not_higher: The card issuer for Europe and the on-ramp providers behind Onramper are not named.
+        evidence:
+          - ev-076
+          - ev-067
+          - ev-033
+          - ev-034
+          - ev-068
+          - ev-077
+          - ev-078
+          - ev-080
+          - ev-027
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-02'
+  privacy:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-058
+      - ev-061
+      - ev-065
+      - ev-079
+    sub_scores:
+      telemetry: 25
+      address-handling: null
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          Exodus (9.60.1) finds AppsFlyer, Firebase Analytics, Crashlytics and Sentry in a closed-source app, and the
+          App Store label ('Data Not Collected') contradicts the tracker report. No advertising sharing declared, so not 0.
+        not_higher:
+          AppsFlyer and Firebase Analytics are not shown off until consent or switchable, and the App Store label
+          ('Data Not Collected') contradicts the tracker report.
+        evidence:
+          - ev-058
+          - ev-039
+          - ev-040
+          - ev-041
+          - ev-079
+      address-handling:
+        reason:
+          'Seed wallet: whether Bitcoin receive addresses rotate and which backend serves balances is not documented
+          (Help Center searched in the second pass).'
+        evidence:
+          - ev-041
+          - ev-061
+      network-connections:
+        reason:
+          AppsFlyer, Firebase Analytics and Sentry are in the code while the privacy policy names categories, not these
+          recipients; no traffic test for 0.
+        not_higher: The privacy policy does not name AppsFlyer, Firebase Analytics or Sentry.
+        evidence:
+          - ev-058
+          - ev-041
+          - ev-065
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-051
+      - ev-059
+      - ev-060
+      - ev-064
+      - ev-072
+      - ev-073
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 0
+      documentation: 75
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-049
+      error-tolerance:
+        reason:
+          Coinspect shows simulation and clear approval dialogs but no phishing warning, yet no source shows the send
+          confirmation or whether the full address and amount are displayed, which every anchor from 25 up requires (lead's
+          ruling).
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-046
+          - ev-048
+      recovery-flow:
+        reason:
+          Setup is 'Create wallet', PIN, wallet created; the Wallet page then shows a 'Back up now' prompt that urges
+          a backup before trading, with no block on receiving.
+        not_higher: Setup has no backup step; the backup is a later prompt on the Wallet page.
+        evidence:
+          - ev-072
+          - ev-073
+          - ev-064
+      documentation:
+        reason: Help Center current with German and Spanish versions, app in English and German, e-mail support.
+        not_higher: The iOS app lacks Spanish.
+        evidence:
+          - ev-060
+          - ev-059
+          - ev-051
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: null
+    confidence: null
+    evidence:
+      - ev-023
+      - ev-026
+      - ev-072
+    reasons:
+      recovery:
+        reason:
+          The seed wallet recovers from its mnemonic, but its standard (BIP-39 or other) and any passphrase option are
+          not documented, so no anchor can be confirmed.
+        evidence:
+          - ev-023
+          - ev-026
+          - ev-072
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-048
+      - ev-053
+      - ev-054
+      - ev-059
+      - ev-060
+    reasons:
+      compatibility:
+        reason:
+          Bitcoin, EVM networks, Solana, Tron and more on Android and iOS 15+; Ledger connection documented in four
+          Help Center articles and WalletConnect requests recorded by Coinspect.
+        evidence:
+          - ev-059
+          - ev-060
+          - ev-048
+          - ev-053
+          - ev-054
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

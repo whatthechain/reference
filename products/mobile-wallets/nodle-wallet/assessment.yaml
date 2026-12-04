@@ -1,0 +1,402 @@
+product_id: mobile-wallets/nodle-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 7
+    confidence: low
+    evidence:
+      - ev-002
+      - ev-017
+      - ev-022
+      - ev-024
+      - ev-028
+      - ev-031
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-043
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 0
+      track-record: null
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          'No statement on key encryption, Keystore/Secure Enclave or app lock in the v4 page, docs, privacy policy
+          or store texts (recorded search): the provider makes no statement about how keys are stored; no fault is shown.'
+        not_higher: No documentation, source code or audit shows the keys kept in the phone's hardware-backed storage.
+        evidence:
+          - ev-031
+          - ev-024
+          - ev-037
+      open-source:
+        reason: None of the 67 NodleCode repositories holds the app; the EULA prohibits decompiling; contracts do not count.
+        not_higher: None of the 67 NodleCode repositories holds the app or a key-management library of it.
+        evidence:
+          - ev-034
+          - ev-024
+          - ev-022
+      audits:
+        reason:
+          Only contract audits (Nethermind NM-0286, Resonance, Matter Labs) exist; no app audit found after recorded
+          searches.
+        not_higher: No audit of the app is stated or published; only contract audits exist.
+        evidence:
+          - ev-017
+          - ev-028
+          - ev-037
+      track-record:
+        reason:
+          'No CVE or incident found, and the second pass confirms no positive source: Immunefi pages Not Found, no programme
+          on Bugcrowd, Intigriti, YesWeHack or HackenProof, no security.txt (ev-043); not rated (rule 4).'
+        evidence:
+          - ev-036
+          - ev-035
+          - ev-043
+      multisig-support:
+        reason: No multisig in docs, app page or store descriptions (searched).
+        not_higher: No multisig in the docs, the app page or the store texts.
+        evidence:
+          - ev-002
+          - ev-031
+    basis:
+      secure-element:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      open-source:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+  control:
+    score: null
+    confidence: null
+    evidence:
+      - ev-010
+      - ev-013
+      - ev-014
+      - ev-018
+      - ev-019
+      - ev-031
+      - ev-033
+      - ev-041
+    sub_scores:
+      key-control: 75
+      exportability: null
+      provider-dependence: null
+    reasons:
+      key-control:
+        reason:
+          The provider describes a self-custody wallet created on the phone ('the keys are yours'), the privacy policy
+          says the private key is not collected, and no server backup or key share is offered. No user entropy. The v4 account
+          type is undocumented; the rollup repository holds paymasters but no account factory (ev-041), so a provider signer
+          is not shown.
+        not_higher: No user-entropy option.
+        evidence:
+          - ev-010
+          - ev-031
+          - ev-019
+          - ev-013
+          - ev-041
+      exportability:
+        reason:
+          A 12-word phrase exists per the Polkadot-era docs, but its standard and derivation for the v4 ZKsync wallet
+          are undocumented and the wallet import/backup doc pages no longer exist (second pass); the MetaMask/Talisman note
+          concerns the NODL token. Not rated.
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-018
+      provider-dependence:
+        reason:
+          "No account is needed and no custom RPC setting is documented, but whether the seed restores in other wallets
+          is undocumented for v4, and no lower fault (account, server-dependent signing) is shown: not rated. The policy's
+          'may be blocked' for terms breaches is named."
+        evidence:
+          - ev-031
+          - ev-033
+          - ev-018
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: low
+    evidence:
+      - ev-002
+      - ev-005
+      - ev-007
+      - ev-010
+      - ev-033
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason:
+          Free; the only in-app purchases are NFT mints (USD 0.99-12.99), unrelated to holding, sending or protecting
+          funds.
+        evidence:
+          - ev-007
+          - ev-005
+      in-app-fees:
+        reason:
+          Swaps and bridges are offered 'with transparent slippage', but Nodle's own fee and the swap/bridge provider
+          were searched for (app page, docs, store texts, privacy policy) and not found, and no quote was read. Swipelux purchases
+          carry Swipelux's own fees.
+        not_higher: Nodle's own fee and the swap/bridge provider are not published, and no quote was read.
+        evidence:
+          - ev-010
+          - ev-002
+          - ev-033
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      in-app-fees:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-019
+      - ev-022
+      - ev-033
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-042
+      - ev-045
+    sub_scores:
+      provider-jurisdiction: null
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          "The EULA names Nodle International under Cayman law; the Cayman General Registry was not queried (paid),
+          so the named entity's register was not checked: not rated (lead's ruling). The store seller Noodle Technology,
+          Inc. is a Delaware company (5995756, OpenCorporates; the California corporation was dissolved in 2018), but it is
+          not the party the terms name. No EU representative."
+        evidence:
+          - ev-022
+          - ev-019
+          - ev-040
+          - ev-001
+          - ev-045
+      built-in-services-compliance:
+        reason:
+          No I-SCAN or BaFin warning (30 Oct and 2 Nov 2026) names Nodle, Swipelux or Mesh Connect. Swipelux OÜ states
+          an Estonian licence (FVT000540, register not read) and has no MiCA entry, nor has Mesh. The swap and bridge providers
+          are not named in the docs or terms, but the in-app swap screen was not observed, so that fault is not shown in full.
+          Not rated.
+        evidence:
+          - ev-033
+          - ev-042
+          - ev-038
+          - ev-039
+          - ev-003
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  privacy:
+    score: 21
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-019
+      - ev-020
+      - ev-027
+      - ev-032
+      - ev-044
+    sub_scores:
+      telemetry: 0
+      address-handling: 50
+      network-connections: null
+    reasons:
+      telemetry:
+        reason:
+          The App Store label declares identifiers and usage data 'used to track you' and data linked to the user for
+          third-party advertising; Exodus (3.60.0) found Adjust and Amplitude; Play's 'no data shared' contradicts the label.
+        not_higher: The App Store label declares data used to track and for third-party advertising.
+        evidence:
+          - ev-008
+          - ev-027
+          - ev-020
+          - ev-009
+          - ev-044
+      address-handling:
+        reason:
+          Account-based EVM address only, no own-RPC setting documented, so Nodle's or third-party servers learn it.
+          The policy collects wallet ID with IP and location and XMTP uses the wallet as messenger identity, but no source
+          shows the address linked to e-mail, phone or user name by default.
+        not_higher: No own node or RPC endpoint setting is documented.
+        evidence:
+          - ev-019
+          - ev-013
+          - ev-012
+      network-connections:
+        reason:
+          The only tracker report is for 3.60.0 (Adjust, Amplitude, Firebase); the analytics switch's default in v4
+          is undocumented and no traffic test exists; not rated.
+        evidence:
+          - ev-027
+          - ev-032
+          - ev-015
+          - ev-012
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-011
+      - ev-013
+      - ev-026
+      - ev-029
+      - ev-031
+      - ev-032
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 0
+      documentation: 25
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-011
+          - ev-031
+      error-tolerance:
+        reason: The documentation does not show the send confirmation screen (lead's ruling).
+        evidence:
+          - ev-013
+      recovery-flow:
+        reason:
+          V4 setup is one-tap creation then the network mission with no backup step, and the phrase is found later under
+          Settings; the wallet can be funded without a backup (floor on documentation).
+        not_higher: Setup has no backup step; the phrase is found later under Settings.
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-013
+      documentation:
+        reason:
+          The help documentation (footer 2024) is written for the Polkadot-era app with no update within 12 months covering
+          v4; app in 35 languages, e-mail support.
+        not_higher: No help documentation updated within 12 months or covering v4.
+        evidence:
+          - ev-032
+          - ev-026
+          - ev-029
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: null
+    confidence: null
+    evidence:
+      - ev-013
+      - ev-014
+    reasons:
+      recovery:
+        reason:
+          A 12-word phrase restores on a new device, but its standard for the v4 wallet, any passphrase and third-party
+          restore are undocumented (doc pages gone, second pass). Not rated.
+        evidence:
+          - ev-013
+          - ev-014
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  compatibility:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-006
+      - ev-016
+      - ev-029
+    reasons:
+      compatibility:
+        reason:
+          'ZKsync Era and Ethereum-compatible networks (Ethereum, Base, Polygon, Optimism, Arbitrum, Arc): one network
+          family, on Android and iOS.'
+        not_higher: One network family (Ethereum-compatible) only; no Bitcoin or second family.
+        evidence:
+          - ev-002
+          - ev-029
+          - ev-016
+          - ev-006
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

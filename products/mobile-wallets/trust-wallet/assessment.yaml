@@ -1,0 +1,433 @@
+product_id: mobile-wallets/trust-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 28
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-017
+      - ev-018
+      - ev-021
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-061
+      - ev-063
+      - ev-068
+      - ev-069
+      - ev-070
+      - ev-071
+    sub_scores:
+      secure-element: 25
+      open-source: 25
+      audits: 50
+      track-record: null
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          The maker states private keys are encrypted and stored on the device. Help-centre searches ('passcode', 'encrypted')
+          and the PIN and setup articles name no Keystore, StrongBox, Secure Enclave or device binding, and the app is closed.
+          Whether App Lock is on by default is contested (PIN and setup articles). CVE-2025-52294 (balance visible in v8.45)
+          exposes no keys, so no 0 fault.
+        not_higher: No source shows the protecting key kept in Android Keystore/StrongBox or the iOS Keychain/Secure Enclave.
+        evidence:
+          - ev-006
+          - ev-068
+          - ev-069
+          - ev-070
+          - ev-007
+      open-source:
+        reason: The app is closed (WalletScrutiny 'nosource'); only the key/signing library Wallet Core is public under Apache-2.0.
+        not_higher: The app's own source is not public; only the Wallet Core library is.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-012
+          - ev-053
+      audits:
+        reason:
+          The only public report (Kudelski, Sep 2023) covers a single component, Wallet Core's Starknet crates, with
+          findings; the five auditors the maker names have no public reports. ISO 27001/27701 named, not scored.
+        not_higher: No report on the app itself is public; the five auditors the maker names have published none.
+        evidence:
+          - ev-013
+          - ev-014
+      track-record:
+        reason:
+          'Positive source: the Binance Bugcrowd programme names the apps in scope; no customer-data incident since
+          2023-10-30. CVE-2025-66692 (CVSS 7.5) was fixed in Wallet Core 4.4.0 within 13 days with an advisory; under ruling
+          7e it is fixed with the app release shipping 4.4.0, not documented: not rated. CVE-2024-23660 is not shown as a
+          later-confirmed dispute. Named: the Dec 2025 extension theft.'
+        evidence:
+          - ev-063
+          - ev-054
+          - ev-071
+          - ev-055
+          - ev-017
+          - ev-018
+          - ev-021
+      multisig-support:
+        reason: Help-centre search for 'multisig' returns only a scam warning; sitemap and terms show no multisig or PSBT.
+        not_higher: No multisig of any kind is documented (help centre, sitemap, terms).
+        evidence:
+          - ev-061
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      audits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      track-record:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-023
+      - ev-025
+      - ev-027
+      - ev-028
+      - ev-030
+      - ev-053
+      - ev-056
+      - ev-057
+      - ev-059
+      - ev-060
+      - ev-062
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Seed generated and held on the device; the optional Encrypted Cloud Backup is encrypted with a user-set password
+          into the user's own Google Drive/iCloud.
+        not_higher: No user-entropy option documented.
+        evidence:
+          - ev-023
+          - ev-027
+          - ev-059
+          - ev-057
+      exportability:
+        reason: BIP-39 phrase with documented standard paths (ETH m/44'/60', BTC BIP84, BIP-44 for others).
+        not_higher:
+          No restore in another provider's wallet is documented (only the iancoleman tool), and there is no walletsrecovery.org
+          entry.
+        evidence:
+          - ev-025
+          - ev-060
+          - ev-053
+          - ev-056
+      provider-dependence:
+        reason:
+          No account; custom RPC only for EVM networks, non-EVM networks use Trust Wallet or third-party servers with
+          no setting. The download-page APK has no published signing fingerprint.
+        not_higher: Non-EVM networks (Bitcoin, Solana and others) have no custom node or RPC setting.
+        evidence:
+          - ev-028
+          - ev-030
+          - ev-062
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: low
+    evidence:
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-065
+      - ev-068
+      - ev-070
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free, no in-app purchases or subscription.
+        evidence:
+          - ev-032
+      in-app-fees:
+        reason:
+          The terms reserve that Trust Wallet 'may receive a revenue share' from partner fees, with no published size.
+          The swap page states it takes no fee or provider fees; for purchases the buy article says only that fees 'are not
+          charged by Trust Wallet itself' and are shown before confirmation, not that it takes no share, so the share counts
+          as not found (ruling 6b). No 0 fault is shown. Perps named.
+        not_higher:
+          Trust Wallet does not state that it takes no share of on-ramp fees, and publishes no size for the revenue
+          share its terms reserve.
+        evidence:
+          - ev-068
+          - ev-033
+          - ev-065
+          - ev-035
+          - ev-070
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-033
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-072
+      - ev-074
+    sub_scores:
+      provider-jurisdiction: 25
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          "The Terms (1 Jan 2024), which govern the app, are offered by 'Trust Wallet, and/or its affiliates', name
+          no legal entity and choose Hong Kong law. The store sellers identify the entity behind the app (rule 13, ruling
+          5a): DApps Platform Software Services Ltd. (App Store), DApps Platform, Inc. (Google Play). The privacy controller
+          is in the Bahrain register, not shown to contract with the reader."
+        not_higher: The terms do not name the contracting party.
+        evidence:
+          - ev-065
+          - ev-036
+          - ev-037
+          - ev-038
+          - ev-064
+          - ev-072
+          - ev-074
+      built-in-services-compliance:
+        reason:
+          "Not rated: which on-ramps a German user gets is 'by region' (ruling 1); I-SCAN was not searched for Banxa,
+          Transak, Alchemy Pay or Onramper, nor the home registers of the last two (not in ESMA). Swaps through THORChain
+          and other protocols name no operating entity (rulings 3, 4b): at most 25. The 'Simplex' warnings no longer bear
+          (ruling 2); no BaFin warning (30 Oct, 2 Nov 2026)."
+        evidence:
+          - ev-066
+          - ev-067
+          - ev-068
+          - ev-039
+          - ev-033
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-02'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 5
+        checked_on: '2026-11-02'
+  privacy:
+    score: 11
+    confidence: medium
+    evidence:
+      - ev-029
+      - ev-040
+      - ev-041
+      - ev-043
+      - ev-064
+      - ev-070
+      - ev-073
+    sub_scores:
+      telemetry: 0
+      address-handling: null
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          'The privacy notice states analytics service providers receive personal data such as public wallet addresses:
+          addresses shared for analytics. Exodus finds Adjust, Amplitude and Sentry (26.43.14, 31 Oct 2026, ev-073).'
+        not_higher: The privacy notice states that public wallet addresses go to analytics service providers.
+        evidence:
+          - ev-064
+          - ev-043
+          - ev-040
+          - ev-041
+          - ev-073
+      address-handling:
+        reason:
+          Help-centre search for 'bitcoin address' finds nothing on receive-address rotation or balance servers; 25
+          vs 50 needs a receive test. Addresses go to unnamed service providers but are not tied to an identity by default,
+          so not 0.
+        evidence:
+          - ev-043
+          - ev-029
+          - ev-070
+      network-connections:
+        reason:
+          Exodus finds Adjust, Amplitude and Sentry in the code (26.43.14, 31 Oct 2026), and the privacy notice names
+          only unnamed 'service providers'. Whether they can be disabled is not shown, so the 0 fault is not established.
+        not_higher: The privacy notice does not name Adjust, Amplitude and Sentry, which are in the code.
+        evidence:
+          - ev-040
+          - ev-064
+          - ev-073
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-009
+      - ev-045
+      - ev-048
+      - ev-051
+      - ev-052
+      - ev-058
+      - ev-061
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 0
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-058
+      error-tolerance:
+        reason:
+          "An address-poisoning warning (store screenshot) and a security scanner are documented, but no source shows
+          the send confirmation screen (lead's ruling: null); Coinspect's intent verification (17.5 %) is for old versions."
+        evidence:
+          - ev-045
+          - ev-052
+          - ev-009
+      recovery-flow:
+        reason:
+          "The wallet is created without showing the phrase; backup is done later from the wallet menu and the help
+          centre says it is 'not immediately required': setup offers no backup step and the wallet can be funded first."
+        not_higher: Setup has no backup step; the phrase is not shown at creation.
+        evidence:
+          - ev-058
+      documentation:
+        reason:
+          Help centre current (2026 articles) but English only (/de/ 404); app in 32 languages incl. German and Spanish;
+          support form and e-mail.
+        not_higher: The help centre is in English only (/de/ returns 404).
+        evidence:
+          - ev-061
+          - ev-051
+          - ev-048
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-025
+      - ev-056
+      - ev-059
+      - ev-060
+      - ev-061
+    reasons:
+      recovery:
+        reason: BIP-39 seed with an optional user-password cloud backup, restorable without the maker.
+        not_higher: No passphrase option (help search 0) and no third-party restore documented.
+        evidence:
+          - ev-025
+          - ev-060
+          - ev-059
+          - ev-061
+          - ev-056
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-030
+      - ev-045
+      - ev-049
+      - ev-061
+      - ev-070
+    reasons:
+      compatibility:
+        reason: Bitcoin, Ethereum-compatible networks, Solana and more on Android and iOS; WalletConnect documented for mobile.
+        not_higher: No hardware wallet signing is documented for the mobile app (help-centre 'ledger' search).
+        evidence:
+          - ev-049
+          - ev-030
+          - ev-061
+          - ev-045
+          - ev-004
+          - ev-070
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'

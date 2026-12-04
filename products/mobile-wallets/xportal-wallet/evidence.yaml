@@ -1,0 +1,611 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/xportal-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns xPortal (id 1519405832, bundle com.elrond.maiar.wallet), version 2.101.17 released 2026-09-23, seller MultiversX
+      Labs S.R.L., price 0, in each of the storefronts US, GB, DE, AT, CH and ES (title "xPortal: BTC & Crypto Wallet", "xPortal: BTC & Krypto-Wallet" in
+      DE/AT/CH, "xPortal: DeFi y Crypto Wallet" in ES); first release 2021-01-31; 29 listed language codes including DE and ES.'
+    sources:
+      - src-apple-lookup-xportal
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1519405832&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for com.elrond.maiar.wallet shows version 2.101.17 (3234), last updated 21 Sep 2026, developer xPortal Labs, 1,000,000+
+      installs, released 15 Jan 2021, no in-app purchases and no ads; no per-country availability is shown.
+    sources:
+      - src-gplay-listing-com-elrond-maiar-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.elrond.maiar.wallet
+  - id: ev-003
+    statement: App Store page (US) states the app requires iOS 15.1 or later and lists English and 29 more languages, including German and Spanish.
+    sources:
+      - src-apple-appstore-page-xportal
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/xportal-btc-crypto-wallet/id1519405832
+  - id: ev-004
+    statement:
+      The App Store description (2.101.17) describes a non-custodial wallet with an xGenie AI trading agent, swaps on MultiversX, Bitcoin, Ethereum,
+      Solana, Sui, Base, BNB Chain, Polygon and Berachain, the xPortal Card with up to 5% cashback, native staking, "On-chain 2FA or biometric login" and
+      "Encrypted iCloud or manual seed backup".
+    sources:
+      - src-apple-lookup-xportal
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1519405832&country=de
+  - id: ev-005
+    statement:
+      The xportal.com homepage (footer "© 2025 xPortal Labs") is headed "The Crypto Super App" ("Invest. Spend. Earn."), lists Bitcoin, Ethereum,
+      Solana, Sui, MultiversX, Berachain, Polygon, Base, BNB Smart Chain and Dogecoin, perpetuals, yield up to 10% APY and a crypto card, and names on-chain
+      2FA, guardian recovery, biometric unlock and encrypted backup.
+    sources:
+      - src-xportal-homepage
+    retrieved_on: '2026-10-09'
+    url: https://xportal.com/
+  - id: ev-006
+    statement:
+      Help article "Social login / Primary device" (21 Jul 2025) states the Primary Device stores a part of the wallet's encryption key in the device's
+      Secure Enclave or KeyStore, and that another part is protected by a "Juicebox PIN"; only one device can be Primary.
+    sources:
+      - src-xportal-help-social-login-primary-device
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/11767993-social-login-primary-device
+  - id: ev-007
+    statement:
+      Help article "Additional steps to secure your wallet" (19 Dec 2023) documents passcode and Touch/Face ID and states the app should not be installed
+      on a rooted device.
+    sources:
+      - src-xportal-help-additional-steps-to-secure-your-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038180-additional-steps-to-secure-your-wallet
+  - id: ev-008
+    statement: No public xPortal source was found to check how the secret phrase is stored on the device (see open-source).
+    sources:
+      - src-walletscrutiny-mobile-com-elrond-maiar-wallet
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/com.elrond.maiar.wallet/
+  - id: ev-009
+    statement:
+      'WalletScrutiny review of com.elrond.maiar.wallet (latest releases checked 2.101.17 (3234) Android / 2.92.0 iPhone; page dated 9 Oct 2026)
+      gives the verdict "nosource": passed 5 of 7 tests; its 2024-07-15 update states the closest public code is a Trust Wallet fork last updated in 2022
+      and that the app "does not really have its source code available".'
+    sources:
+      - src-walletscrutiny-mobile-com-elrond-maiar-wallet
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/com.elrond.maiar.wallet/
+  - id: ev-010
+    statement:
+      'NVD keyword searches on 9 Oct 2026: "xportal" returns 1 unrelated entry (CVE-2008-5562, ASPPortal), "maiar" 0; "multiversx" and "elrond" return
+      6 CVEs for the mx-chain-go/elrond-go node software and a multisig contract implementation (e.g. CVE-2023-33964, CVE-2022-36058, CVE-2026-106511), none
+      for the xPortal app.'
+    sources:
+      - src-nvd-search-xportal-multiversx
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=multiversx
+  - id: ev-011
+    statement:
+      The MultiversX Responsible Disclosure Policy (last updated 11 Jan 2023) takes reports at security@multiversx.com with a 2-business-day response
+      target; its scope lists the protocol, SDK, proxy, VM, web wallet, explorer and *.multiversx.com, and does not name the xPortal app; it mentions rewards
+      without amounts.
+    sources:
+      - src-multiversx-responsible-disclosure-policy
+    retrieved_on: '2026-10-09'
+    url: https://multiversx.com/legal/responsible-disclosure-policy
+  - id: ev-012
+    statement:
+      Help article "What are Invisible Guardians?" (14 Jul 2023) describes an optional guardian key stored encrypted on the device that co-signs
+      every transaction (MultiversX guarded account), activated by a blockchain transaction after a 20-day cooldown; secondary wallets cannot be guarded.
+    sources:
+      - src-xportal-help-what-are-invisible-guardians
+      - src-xportal-help-xportal-multi-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7936399-what-are-invisible-guardians
+  - id: ev-013
+    statement: Help article "2FA Guardian" (20 Dec 2023) describes a guardian based on Google Authenticator codes, set up in 4 steps including a 20-day cooldown.
+    sources:
+      - src-xportal-help-2fa-guardian
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/8420852-2fa-guardian
+  - id: ev-014
+    statement: None of the xPortal help articles read, the homepage or the store description mentions hardware-wallet support.
+    sources:
+      - src-xportal-help-supported-networks
+      - src-xportal-homepage
+      - src-apple-lookup-xportal
+    retrieved_on: '2026-10-09'
+    url: https://xportal.com/
+  - id: ev-015
+    statement:
+      Help article "Is xPortal a custodial or non-custodial Wallet?" (28 Feb 2023) states the user owns the private key and xPortal does not store
+      or have access to funds.
+    sources:
+      - src-xportal-help-is-xportal-a-custodial-or-non-custodial-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038171-is-xportal-a-custodial-or-non-custodial-wallet
+  - id: ev-016
+    statement:
+      The User Agreement and Terms state xPortal is operated by xPortal Equity A.G., is non-custodial, and that the Company does not collect, store,
+      access or have the technical ability to decrypt private keys; optional cloud backups are encrypted on the device with a user password and stored by
+      the user's cloud provider.
+    sources:
+      - src-xportal-terms
+    retrieved_on: '2026-10-09'
+    url: https://xportal.com/terms
+  - id: ev-017
+    statement:
+      Help article "Create a xPortal account" (23 Apr 2025) describes Create new wallet or Import existing wallet (secret phrase or iCloud/Google
+      Drive backup), passcode and Face ID/fingerprint, and optional identity verification for the Card section.
+    sources:
+      - src-xportal-help-create-a-xportal-account
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038000-create-a-xportal-account
+  - id: ev-018
+    statement:
+      Help article "How do I restore my xPortal account?" (23 Apr 2025) states that switching between iOS and Android requires the 24-word Secret
+      Phrase because cloud backups do not cross platforms.
+    sources:
+      - src-xportal-help-how-do-i-restore-my-xportal-account
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038349-how-do-i-restore-my-xportal-account
+  - id: ev-019
+    statement:
+      Help article "xPortal Multi-Wallet" (14 Mar 2024) states 12-word phrases from wallets such as MetaMask or Trust Wallet can be imported as secondary
+      wallets, showing ETH, BTC, BNB and other tokens.
+    sources:
+      - src-xportal-help-xportal-multi-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/9070535-xportal-multi-wallet
+  - id: ev-020
+    statement:
+      Help article on the Secret Phrase (28 Feb 2023) states the phrase can be viewed in Settings and offers manual backup, password-manager storage
+      and an encrypted iCloud/Google Drive backup.
+    sources:
+      - src-xportal-help-what-is-the-secret-phrase-and-how-to-backup-and-secure
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038176-what-is-the-secret-phrase-and-how-to-backup-and-secure-it
+  - id: ev-021
+    statement:
+      walletsrecovery.org's data file (last_updated 2026-06-09) contains no xPortal or Maiar entry; derivation paths are not stated in the xPortal
+      articles read.
+    sources:
+      - src-walletsrecovery-json
+      - src-xportal-help-xportal-multi-wallet
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-022
+    statement:
+      Help article "Can I recover my wallet without the secret phrase?" (28 Feb 2023) states a wallet can only be recovered with the secret phrase
+      or the iCloud/Google Drive backup and its password.
+    sources:
+      - src-xportal-help-can-i-recover-my-wallet-without-the-secret-phrase
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038164-can-i-recover-my-wallet-without-the-secret-phrase
+  - id: ev-023
+    statement:
+      Help article "Can I use xPortal on multiple devices?" (28 Feb 2023) states a wallet can be active on one device at a time and a new device
+      requires confirming the phone number used at account creation.
+    sources:
+      - src-xportal-help-can-i-use-xportal-on-multiple-devices
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038246-can-i-use-xportal-on-multiple-devices
+  - id: ev-024
+    statement:
+      The Terms state users may be asked to verify their phone number through an attestation process requiring a transaction fee, and that perps
+      access via xPortal can be withdrawn without affecting direct use of Hyperliquid with the user's keys.
+    sources:
+      - src-xportal-terms
+    retrieved_on: '2026-10-09'
+    url: https://xportal.com/terms
+  - id: ev-025
+    statement:
+      Help article "Importing a wallet into xPortal" (1 Apr 2025) states the main wallet is permanently associated with a hash of the user's phone
+      number once backed up, which makes the user visible to contacts unless toggled off.
+    sources:
+      - src-xportal-help-importing-a-wallet-into-xportal
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038344-importing-a-wallet-into-xportal
+  - id: ev-026
+    statement: Help article (28 Feb 2023) states xPortal is available in every country except those with specific restrictions against cryptocurrencies.
+    sources:
+      - src-xportal-help-xportal-not-available-in-my-country
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038234-xportal-not-available-in-my-country
+  - id: ev-027
+    statement:
+      Help article "Is xPortal free?" (24 Apr 2025) states xPortal is free to download and use; both stores list the app at price 0 with no in-app
+      purchases (9 Oct 2026).
+    sources:
+      - src-xportal-help-is-xportal-free-what-are-the-network-fees
+      - src-apple-lookup-xportal
+      - src-gplay-listing-com-elrond-maiar-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038267-is-xportal-free-what-are-the-network-fees
+  - id: ev-028
+    statement:
+      The Terms state access is offered without cost "for a limited period of time" (Free Access) determined by the Company, after which access or
+      new features might be subject to fees.
+    sources:
+      - src-xportal-terms
+    retrieved_on: '2026-10-09'
+    url: https://xportal.com/terms
+  - id: ev-029
+    statement:
+      Help article (27 Sep 2024) states the first physical card costs EUR 9.99 plus EUR 5.99 delivery (Romania) or EUR 12.99 (other EEA); the first
+      three virtual cards are free, then EUR 3 each.
+    sources:
+      - src-xportal-help-what-is-the-cost-of-ordering-a-card
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/8712197-what-is-the-cost-of-ordering-a-card
+  - id: ev-030
+    statement:
+      Help article "How to purchase crypto tokens?" (23 Apr 2025) names Transak (bank transfer 1.49%, card 3.4%), MoonPay (card 3.35%, bank 1.5%,
+      minimum fee 3.99 USD/EUR/GBP) and Ramp Network (card 3.9%, transfers 1.49-2.99%, minimum EUR 2.49) as purchase providers.
+    sources:
+      - src-xportal-help-how-to-purchase-crypto-tokens
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038039-how-to-purchase-crypto-tokens
+  - id: ev-031
+    statement:
+      Help article "How do swaps work?" (12 Sep 2024) lists network fees and liquidity-provider trading fees included in the estimate; no xPortal
+      swap fee percentage is stated; the homepage states "Zero hidden fees".
+    sources:
+      - src-xportal-help-how-do-swaps-work
+      - src-xportal-homepage
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7032350-how-do-swaps-work
+  - id: ev-032
+    statement:
+      Help article on perps fees (26 Nov 2025) states Hyperliquid charges 0.045% (market) or 0.015% (limit) and xPortal applies a builder fee of
+      0.1% per trade on the leveraged notional, plus hourly funding.
+    sources:
+      - src-xportal-help-understanding-fees-leverage-real-profit-on-xportal-perp
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/12942692-understanding-fees-leverage-real-profit-on-xportal-perpetuals
+  - id: ev-033
+    statement: Help article "ETH Staking" (24 Apr 2025) describes ETH staking with xPortal as staking provider (up to 4% APY, 1-4 days to withdraw).
+    sources:
+      - src-xportal-help-eth-staking
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/10026192-eth-staking
+  - id: ev-034
+    statement:
+      The Terms are a contract with xPortal Equity A.G., governed by the laws of Liechtenstein with exclusive jurisdiction of the courts of Liechtenstein;
+      they state intellectual property belongs to xPortal Labs A.G.
+    sources:
+      - src-xportal-terms
+    retrieved_on: '2026-10-09'
+    url: https://xportal.com/terms
+  - id: ev-035
+    statement:
+      The Privacy Policy is the statement of xPortal Labs S.R.L., a MultiversX group company, and states processing follows Romanian law; the App
+      Store seller is MultiversX Labs S.R.L. and the Google Play developer xPortal Labs.
+    sources:
+      - src-xportal-privacy-policy
+      - src-apple-lookup-xportal
+      - src-gplay-listing-com-elrond-maiar-wallet
+    retrieved_on: '2026-10-09'
+    url: https://xportal.com/privacy
+  - id: ev-036
+    statement:
+      Help articles on the card (15 Dec 2023) name Capital Financial Services SA as the account and card issuer, an electronic money institution
+      regulated by the National Bank of Romania that safeguards e-money funds.
+    sources:
+      - src-xportal-help-how-does-the-account-and-card-issuer-keep-my-money-secu
+      - src-xportal-help-is-my-money-safe
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/8711992-how-does-the-account-and-card-issuer-keep-my-money-secure
+  - id: ev-037
+    statement:
+      In the ESMA interim MiCA CASP register file (retrieved 9 Oct 2026), MoonPay (MoonPay Europe B.V., AFM) and Ramp (Ramp Swaps (Ireland) Limited,
+      CBI) appear; Transak, Hyperliquid, xPortal, MultiversX and Capital Financial Services do not appear.
+    sources:
+      - src-esma-mica-register
+      - src-xportal-help-how-to-purchase-crypto-tokens
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-038
+    statement:
+      Help article on perps (26 Nov 2025) states xPortal Perps are powered by Hyperliquid with up to 40x leverage; the Terms describe Hyperliquid
+      as a third-party protocol not operated by xPortal.
+    sources:
+      - src-xportal-help-trading-perps-in-xportal-powered-by-hyperliquid
+      - src-xportal-terms
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/12786103-trading-perps-in-xportal-powered-by-hyperliquid
+  - id: ev-039
+    statement: Help article "Using xPortal and crypto in the UK" (8 Nov 2023) carries the FCA high-risk cryptoasset warning text.
+    sources:
+      - src-xportal-help-using-xportal-and-crypto-in-the-uk
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/8564325-using-xportal-and-crypto-in-the-uk
+  - id: ev-040
+    statement:
+      Exodus Privacy report for com.elrond.maiar.wallet version 2.101.17 (3234) (report created 25 Sep 2026) finds 6 tracker signatures (Amplitude,
+      AppsFlyer, Branch, Google CrashLytics, MixPanel, Sentry) and 27 permissions, including READ_CONTACTS, ACCESS_FINE_LOCATION, RECORD_AUDIO, FOREGROUND_SERVICE_MEDIA_PROJECTION
+      and AD_ID.
+    sources:
+      - src-exodus-privacy-com-elrond-maiar-wallet
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.elrond.maiar.wallet/latest/
+  - id: ev-041
+    statement:
+      Google Play data safety section declares crash logs, diagnostics and device or other IDs shared for analytics, and collection of photos, name
+      and contacts (optional) for personalisation and app functionality; data encrypted in transit; deletion can be requested.
+    sources:
+      - src-gplay-datasafety-com-elrond-maiar-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.elrond.maiar.wallet&hl=en
+  - id: ev-042
+    statement:
+      'The App Store privacy label (US page, 9 Oct 2026) declares "Data Used to Track You: Usage Data", and data not linked to the user including
+      coarse location, product interaction, performance and crash data, phone number, contacts, photos, user ID and device ID.'
+    sources:
+      - src-apple-appstore-page-xportal
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/xportal-btc-crypto-wallet/id1519405832
+  - id: ev-043
+    statement:
+      The Privacy Policy states the company collects data identifying users directly (name, email) or indirectly (IP address, online identifiers)
+      and aggregated usage, navigation and device data.
+    sources:
+      - src-xportal-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://xportal.com/privacy
+  - id: ev-044
+    statement:
+      Help article (9 Apr 2025) states phone numbers and address books are processed locally and hashed with a per-number secret salt from the xPortal
+      API to derive the on-chain identifier; a "Friends visibility" toggle hides the account from contacts.
+    sources:
+      - src-xportal-help-will-xportal-expose-my-phone-number-or-my-address-book
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038188-will-xportal-expose-my-phone-number-or-my-address-book
+  - id: ev-045
+    statement:
+      Help article (23 Apr 2025) states wallet addresses cannot be deleted, wallets can be unlinked from the phone number, and data deletion is requested
+      through Intercom support chat.
+    sources:
+      - src-xportal-help-how-can-i-delete-my-xportal-account
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038292-how-can-i-delete-my-xportal-account
+  - id: ev-046
+    statement:
+      Help article "What is my wallet address" (23 Apr 2025) shows one address under Wallet > Receive; xPortal links the main address to a phone-number
+      hash and an optional @herotag.
+    sources:
+      - src-xportal-help-what-is-my-wallet-address-and-where-can-i-find-it
+      - src-xportal-help-importing-a-wallet-into-xportal
+      - src-xportal-help-what-is-xportal
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038280-what-is-my-wallet-address-and-where-can-i-find-it
+  - id: ev-047
+    statement: Help article "What is xPortal?" (23 Apr 2025) describes sending to anyone via a @herotag and states xPortal "does not keep any personal information".
+    sources:
+      - src-xportal-help-what-is-xportal
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7037987-what-is-xportal
+  - id: ev-048
+    statement:
+      The Secret Phrase article states users can test the phrase on the Secret phrase screen, where a wrong order produces an error; the account-creation
+      article lists no mandatory backup step, and unbacked wallets are not linked to the phone-number hash.
+    sources:
+      - src-xportal-help-what-is-the-secret-phrase-and-how-to-backup-and-secure
+      - src-xportal-help-create-a-xportal-account
+      - src-xportal-help-importing-a-wallet-into-xportal
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038176-what-is-the-secret-phrase-and-how-to-backup-and-secure-it
+  - id: ev-049
+    statement: The homepage states xPortal shows proactive alerts for risky apps and transactions.
+    sources:
+      - src-xportal-homepage
+    retrieved_on: '2026-10-09'
+    url: https://xportal.com/
+  - id: ev-050
+    statement:
+      Help article "What devices does xPortal support?" (28 May 2024) states Android 7.0 (API 24) or above and iPhones with iOS 15 or above; the
+      Terms state the app is for portrait mode and not optimised for tablets.
+    sources:
+      - src-xportal-help-what-devices-does-xportal-support
+      - src-xportal-terms
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038253-what-devices-does-xportal-support
+  - id: ev-051
+    statement:
+      The App Store description lists 24/7 in-app chat and email support (support@xportal.com); the deletion article routes requests through Intercom;
+      help articles read are in English.
+    sources:
+      - src-apple-lookup-xportal
+      - src-xportal-help-how-can-i-delete-my-xportal-account
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1519405832&country=de
+  - id: ev-052
+    statement:
+      Help article "Supported networks" (24 Apr 2025) lists Bitcoin, Ethereum, Solana, Sui, MultiversX, Polygon, Dogecoin, Base, Berachain and BNB
+      Smart Chain.
+    sources:
+      - src-xportal-help-supported-networks
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/7038178-supported-networks
+  - id: ev-053
+    statement: Help article "Cross-Chain Swaps" (24 Apr 2025) states cross-chain swaps need the source chain's native coin for fees and may take longer.
+    sources:
+      - src-xportal-help-cross-chain-swaps
+    retrieved_on: '2026-10-09'
+    url: https://help.xportal.com/en/articles/8727425-cross-chain-swaps
+  - id: ev-054
+    statement:
+      'App Store lookup (DE storefront, 29 Oct 2026) returns "xPortal: BTC & Krypto-Wallet" version 2.101.20, released 29 Oct 2026, seller MultiversX
+      Labs S.R.L., minimum iOS 15.1, 29 language codes, German description and release notes; Google Play queried for Germany shows version 2.101.20 (3269),
+      updated 28 Oct 2026, developer xPortal Labs, 1,000,000+ installs, no ads, no in-app purchases. Offered in Germany on both stores. Updates ev-001 and
+      ev-002.'
+    sources:
+      - src-apple-lookup-xportal
+      - src-gplay-listing-com-elrond-maiar-wallet
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1519405832&country=de
+  - id: ev-055
+    statement:
+      The setup article "Create a xPortal account" (23 Apr 2025, read 29 Oct 2026) names "Create new wallet" for new users and "Import existing wallet"
+      (secret phrase or iCloud/Google Drive backup), then passcode and Face ID/fingerprint, optional identity verification for the card; it does not mention
+      a social login. Social login is documented only in "Social login / Primary device" (21 Jul 2025), which describes a part of the wallet encryption key
+      stored in the primary device's Secure Enclave or KeyStore and another part protected by a Juicebox PIN, without saying where social login appears in
+      setup. The App Store screenshots of 2.101.20 show the home, buy and card screens, not the welcome screen.
+    sources:
+      - src-xportal-help-create-a-xportal-account
+      - src-xportal-help-social-login-primary-device
+      - src-apple-lookup-xportal
+    retrieved_on: '2026-10-29'
+    url: https://help.xportal.com/en/articles/7038000-create-a-xportal-account
+  - id: ev-056
+    statement:
+      A full-text search of the 187 English xPortal help articles in the help-centre sitemap (29 Oct 2026) finds no article on derivation paths,
+      a bug-bounty programme, an audit of the app, an own node or custom RPC endpoint, a Tor or proxy setting, or an analytics opt-out; the card articles
+      distinguish EEA and non-EEA users (separate non-EEA KYC guide).
+    sources:
+      - src-xportal-help-sitemap
+    retrieved_on: '2026-10-29'
+    url: https://help.xportal.com/sitemap.xml
+  - id: ev-057
+    statement:
+      WalletScrutiny (read 29 Oct 2026) still shows "No source code available" / "No source for current release found" for com.elrond.maiar.wallet
+      (last update note 2024-07-15). NVD keyword "xportal" returns only CVE-2008-5562 (unrelated) on 29 Oct 2026; a web search for an xPortal app audit or
+      bug bounty (29 Oct 2026) found none.
+    sources:
+      - src-walletscrutiny-mobile-com-elrond-maiar-wallet
+      - src-nvd-search-xportal-multiversx
+    retrieved_on: '2026-10-29'
+    url: https://walletscrutiny.com/mobile/com.elrond.maiar.wallet/
+  - id: ev-058
+    statement:
+      IOSCO I-SCAN (read in a browser 29 Oct 2026) returns no warnings for xPortal, MultiversX, Hyperliquid or Transak; the keyword search "Capital
+      Financial Services" returns 113 results matching the separate words, not reviewed one by one, so it is not conclusive. The Liechtenstein commercial
+      register (xPortal Equity A.G.), the Romanian trade register ONRC (xPortal Labs S.R.L., MultiversX Labs S.R.L.), the National Bank of Romania e-money
+      register (Capital Financial Services SA) and the FMA Liechtenstein warning list were not opened in this run and are not read.
+    sources:
+      - src-iosco-iscan-search-xportal
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=xPortal
+  - id: ev-059
+    statement:
+      The GLEIF LEI record 5299003YEJMG2BRSS193 (read 30 Oct 2026; fully corroborated, validated at the Liechtenstein commercial register RA000428)
+      shows xPortal Equity AG, registered as FL-0002.735.068-1, Schaanerstrasse 99, 9490 Vaduz, Liechtenstein, entity status ACTIVE, LEI issued since 13 Mar
+      2025 and next renewal 13 Mar 2027.
+    sources:
+      - src-gleif-lei-5299003yejmg2brss193
+    retrieved_on: '2026-10-30'
+    url: https://api.gleif.org/api/v1/lei-records/5299003YEJMG2BRSS193
+  - id: ev-060
+    statement:
+      'Secondary source: North Data (read 30 Oct 2026) shows Xportal Labs Srl, Sibiu, Romania, Romanian trade register number J2022001602324 (EUID
+      ROONRC.J2022001602324). The ONRC register itself was not read (account required).'
+    sources:
+      - src-northdata-xportal-labs-srl
+    retrieved_on: '2026-10-30'
+    url: https://www.northdata.com/xPortal%20Labs%20S.R.L.
+  - id: ev-061
+    statement:
+      The xPortal Terms (read 30 Oct 2026) define the "Company's Commission" in the referral programme as "a certain percent of the total purchase
+      commission" collected from the third-party purchase providers, "a variable amount that is established contractually with each of the Third Party Providers",
+      which can be 0; no percentage is published. For the Earn programme (staking) the Terms state xPortal "does not retain or charge you any commission or
+      fee", only network fees.
+    sources:
+      - src-xportal-terms
+    retrieved_on: '2026-10-30'
+    url: https://xportal.com/terms
+  - id: ev-062
+    statement:
+      Transak's Compliance Center (read 30 Oct 2026) states that Transak Limited is a registered cryptoasset firm with the UK FCA and that Transak
+      Limited and Transak USA LLC are FinCEN MSBs; it names no EU/MiCA authorisation. The FCA register (read 30 Oct 2026) shows Transak Limited, reference
+      928910, status Registered since 04/01/2022, type "MLD cryptoassets" (Money Laundering Regulations registration only). The ESMA interim MiCA register
+      file (last modified 30 Oct 2026) has no Transak entry.
+    sources:
+      - src-transak-compliance-page
+      - src-fca-register-transak-limited
+      - src-esma-mica-register
+    retrieved_on: '2026-10-30'
+    url: https://transak.com/compliance
+  - id: ev-063
+    statement:
+      Transak's page "How does Transak calculate prices and fees?" (read 30 Oct 2026) states a spread of 0% to 2.5% over the CoinGecko rate plus
+      a Transak fee that varies by payment method, fiat currency and asset, and third-party fees; it says nothing about a share paid to the integrating wallet.
+    sources:
+      - src-transak-fees-pricing-calculation
+    retrieved_on: '2026-10-30'
+    url: https://transak.com/fees-pricing-calculation
+  - id: ev-064
+    statement:
+      'The FMA Liechtenstein warnings page (read 30 Oct 2026) lists 51 indications; the first 12 shown (5 May to 8 Oct 2026: clone firms, fraud,
+      identity misuse, unauthorised deposit business) name neither xPortal nor MultiversX; the remaining entries were not paged through. IOSCO I-SCAN (29
+      Oct 2026) had no warning for xPortal or MultiversX (ev-058 context).'
+    sources:
+      - src-fma-li-warnings
+    retrieved_on: '2026-10-30'
+    url: https://www.fma-li.li/en/media-public/client-protection/warning-notices-and-indications/warnings
+  - id: ev-065
+    statement:
+      MultiversX's reference SDK (mx-sdk-js-core, src/wallet/mnemonic.ts, read 30 Oct 2026) generates 24-word BIP-39 mnemonics and derives Ed25519
+      keys on the path prefix m/44'/508'/0'/0'/{addressIndex}'; the MultiversX developer docs describe the same 24-word BIP-39 mnemonic and name the MultiversX
+      Web Wallet and Ledger app as the usual wallets. Neither source names xPortal; the xPortal help centre documents no derivation path and no restore of
+      the xPortal phrase in another wallet (29 Oct 2026 search).
+    sources:
+      - src-github-mx-sdk-js-core-mnemonic
+      - src-multiversx-docs-generate-mnemonic
+    retrieved_on: '2026-10-30'
+    url: https://raw.githubusercontent.com/multiversx/mx-sdk-js-core/main/src/wallet/mnemonic.ts
+  - id: ev-066
+    statement:
+      'The six DE App Store screenshots of xPortal 2.101.20 (read 30 Oct 2026) show the home screen ("Secured by Guardian"), buy, card, earn, a "Secret
+      Phrase" screen with "View secret phrase", "iCloud backup: Backed up" and "Manual backup: Backed up", and an award badge; none shows the first-run welcome
+      screen or the order of create options.'
+    sources:
+      - src-apple-lookup-xportal
+    retrieved_on: '2026-10-30'
+    url: https://itunes.apple.com/lookup?id=1519405832&country=de
+  - id: ev-067
+    statement:
+      'GLEIF LEI 9845007O0FZ4B9D80953: MULTIVERSX LABS S.R.L. (former name ELROND NETWORK S.R.L.), Romania, registered with the Romanian trade register
+      ONRC (GLEIF authority RA000497) as J2018000782327, created 30 May 2018, Sibiu; entity ACTIVE, LEI ISSUED, fully corroborated, last updated 7 Jan 2026.
+      No LEI was found for "xPortal Labs". GLEIF is an index, not the ONRC register.'
+    sources:
+      - src-gleif-lei-9845007o0fz4b9d80953
+    retrieved_on: '2026-10-30'
+    url: https://api.gleif.org/api/v1/lei-records/9845007O0FZ4B9D80953
+  - id: ev-068
+    statement:
+      'The latest Exodus Privacy report (version 2.101.20 (3269), 31 Oct 2026, Google Play APK) lists 27 permissions and these trackers: Amplitude
+      (analytics, profiling), AppsFlyer (analytics), Branch (analytics), Google CrashLytics (crash reporting), MixPanel (analytics), Sentry (crash reporting).
+      Updates ev-040 (version 2.101.17 (3234)); the tracker list and the permission count are unchanged.'
+    sources:
+      - src-exodus-privacy-com-elrond-maiar-wallet
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.elrond.maiar.wallet/latest/
+  - id: ev-069
+    statement:
+      'The National Bank of Romania register of electronic money institutions (section IV of https://www.bnr.ro/2349-registre-si-liste; data file
+      published 30 Sep 2026, 6 entities: 4 e-money institutions, 2 agents) lists "CAPITAL FINANCIAL SERVICES S.A.", type electronic money institution, entered
+      25 Apr 2013, Str. Grigore Alexandrescu 89-97, et. 6, Bucharest sector 1, authorisation number field 22170545, status Activ, services 1 (issuing electronic
+      money), 2b, 2c2, 2c3, 2e1 (issuing payment instruments) and 2e2 (acquiring payment transactions), per the register''s service nomenclature (BNR_REM_nom.json).'
+    sources:
+      - src-bnr-ieme-register-json
+    retrieved_on: '2026-11-02'
+    url: http://www.bnr.ro/uploads/RegistreBNR/JSON/BNR_REM_date.json
+  - id: ev-070
+    retrieved_on: '2026-11-06'
+    sources:
+      - src-hyperliquid-app-terms-xportal
+    statement:
+      Hyperliquid's Terms of Use (last updated 15 Jun 2026, app.hyperliquid.xyz/terms, read in a browser on 6 Nov 2026) state that the interface
+      at app.hyperliquid.xyz is made available by Hyperliquid Corp. (no jurisdiction, address or register given), which does not own, control or operate the
+      Hyperliquid blockchain; trades are executed by a decentralised validator set; neither the interface nor Hyperliquid is licensed or registered by any
+      authority; English law and LCIA arbitration; persons in the US and Ontario are excluded. The terms cover Hyperliquid Corp.'s own interface and say nothing
+      on xPortal Perps.
+    url: https://app.hyperliquid.xyz/terms
+  - id: ev-071
+    retrieved_on: '2026-11-06'
+    sources:
+      - src-multiversx-docs-wallet-extension-xportal
+    statement:
+      "MultiversX docs (last updated 2 Feb 2026, read in a browser on 6 Nov 2026; updates the 5 Nov 'no text' search): the MultiversX DeFi Wallet
+      extension imports an existing wallet from its 24-word secret phrase, stating the MultiversX wallet has a set of 24 words; the Web Wallet page offers
+      log-in by keystore file, the xPortal app (connection), Ledger or a PEM file. Neither page names a restore of an xPortal phrase or a derivation path;
+      same group as the provider, not independent."
+    url: https://docs.multiversx.com/wallet/wallet-extension/

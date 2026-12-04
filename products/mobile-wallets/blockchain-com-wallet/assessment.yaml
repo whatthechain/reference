@@ -1,0 +1,438 @@
+product_id: mobile-wallets/blockchain-com-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 24
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-010
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-017
+      - ev-036
+      - ev-046
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-067
+      - ev-070
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 0
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason: The provider states the wallet file, passwords and seeds stay AES-256 encrypted on the device.
+        not_higher:
+          No help article, source or audit shows the protecting key in Android Keystore or iOS Keychain/Secure Enclave
+          (searched 29 Oct 2026).
+        evidence:
+          - ev-052
+          - ev-010
+          - ev-053
+      open-source:
+        reason:
+          No source of the current iOS or Android app is public (GitHub org list; WalletScrutiny 'No source code available').
+          The archived web front end is another product, and wallet-core-bc (a Trust Wallet Core fork) is not shown to be
+          used by the apps; the help centre's 'open-source' claim is contradicted by the repository list.
+        not_higher: "No part of the apps' source is shown public: wallet-core-bc is not shown to be used by them."
+        evidence:
+          - ev-053
+          - ev-054
+          - ev-006
+          - ev-070
+      audits:
+        reason:
+          No app audit found (auditor indexes, Coinspect, maker site searched); the 2019 Trail of Bits row has no scope
+          or report. ISO 27001, SOC 2 and CCSS are company certifications, named only.
+        not_higher: No provider statement of an app audit was found; the 2019 Trail of Bits entry names no scope.
+        evidence:
+          - ev-046
+          - ev-011
+      track-record:
+        reason:
+          'Positive source: live HackenProof bounty with both apps in scope; no app CVE, critical/high flaw or customer-data
+          incident since 2023-10-30 found (NVD, web search). Randstorm concerns wallets generated 2011-2015.'
+        not_higher: No published advisory or disclosed report on the app.
+        evidence:
+          - ev-014
+          - ev-013
+          - ev-067
+          - ev-017
+      multisig-support:
+        reason:
+          No user multisig or PSBT (help centre 'multisig' 0 hits, walletsrecovery.org no PSBT); the multisig described
+          is Blockchain.com's own custodial cold storage.
+        not_higher: No user multisig of any kind, including through Blockchain.com's own service, is documented.
+        evidence:
+          - ev-036
+          - ev-010
+    basis:
+      secure-element:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  control:
+    score: 38
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-022
+      - ev-026
+      - ev-036
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-052
+      - ev-055
+      - ev-062
+      - ev-068
+      - ev-069
+      - ev-070
+    sub_scores:
+      key-control: null
+      exportability: 50
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          Keys are generated in the app and the provider says seeds are not on its servers, but the default-on cloud
+          backup restores with the PIN alone without stating which key encrypts it, and the archived web-wallet code uploads
+          the password-encrypted wallet file and keeps a server-side PIN store (ev-069); whether the mobile app does the same
+          is not public. 75 and 25 cannot be told apart.
+        evidence:
+          - ev-050
+          - ev-052
+          - ev-069
+          - ev-022
+          - ev-020
+      exportability:
+        reason:
+          12-word HD phrase (BIP44) that walletsrecovery.org and Coinomi document as restorable elsewhere; BIP39 is
+          stated only for pre-2016 wallets.
+        not_higher:
+          The provider documents no per-network derivation paths (the ETH path only in archived web code, the SOL
+          path nowhere).
+        evidence:
+          - ev-055
+          - ev-036
+          - ev-068
+          - ev-070
+      provider-dependence:
+        reason:
+          A Blockchain.com account (e-mail or Google/Apple) is required, even after importing a phrase. The provider
+          cannot freeze the self-custody balance, and the phrase restores elsewhere.
+        not_higher: A Blockchain.com account is required, even after importing a phrase.
+        evidence:
+          - ev-048
+          - ev-049
+          - ev-026
+          - ev-062
+          - ev-068
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      provider-dependence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  cost:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-023
+      - ev-042
+      - ev-047
+      - ev-058
+      - ev-059
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 50
+    reasons:
+      subscription-price:
+        reason: Free on both stores, no in-app purchases; no security or privacy function is paid.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-047
+      in-app-fees:
+        reason:
+          "Counted is the De-Fi Wallet's DEX swap through LI.FI: the terms state the DEX Aggregator fee is disclosed
+          at use, and the DEX articles describe a 'Blockchain.com service fee' of 'a small percentage of the input amount'
+          shown in the quote, with no published rate. The Trading Account's published spreads (3.00 % sell/swap, 1.50 % buy)
+          are named, not banded (rule 11)."
+        not_higher: No rate for the 'Blockchain.com service fee' on DEX swaps is published.
+        evidence:
+          - ev-042
+          - ev-058
+          - ev-059
+          - ev-023
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  regulatory:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-018
+      - ev-019
+      - ev-025
+      - ev-029
+      - ev-039
+      - ev-058
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-073
+      - ev-074
+      - ev-075
+      - ev-077
+    sub_scores:
+      provider-jurisdiction: null
+      built-in-services-compliance: 50
+    reasons:
+      provider-jurisdiction:
+        reason:
+          The terms name Blockchain.com (BVI) III Limited (BVI 2088862, BVI law) for the De-Fi Wallet; the BVI company
+          register (VIRRGIN) was not queried in either pass (GLEIF and OpenCorporates are not the register), so no anchor
+          can be verified.
+        evidence:
+          - ev-019
+          - ev-029
+          - ev-064
+          - ev-018
+          - ev-077
+      built-in-services-compliance:
+        reason:
+          'DEX swaps run through LI.FI Service GmbH (Berlin, named), not found in the ESMA MiCA files, the BaFin company
+          database or I-SCAN. Custody is by the MiCA-authorised Malta entity; the De-Fi entities state they are unlicensed.
+          No EU warning: I-SCAN shows only clones, and BaFin (30 Oct 2026) and the BVI FSC site search (2 Nov 2026) show nothing.'
+        not_higher: No licence or registration of LI.FI Service GmbH was found (ESMA MiCA files, BaFin database).
+        evidence:
+          - ev-058
+          - ev-073
+          - ev-074
+          - ev-075
+          - ev-065
+          - ev-039
+          - ev-025
+          - ev-066
+          - ev-019
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+  privacy:
+    score: 8
+    confidence: low
+    evidence:
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-048
+      - ev-060
+      - ev-064
+      - ev-069
+      - ev-076
+    sub_scores:
+      telemetry: 0
+      address-handling: 0
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          'The privacy policy shares device identifiers for cross-context behavioural advertising, Play declares device
+          IDs for advertising, the App Store label declares tracking: personal data shared for advertising.'
+        not_higher: The privacy policy and the Play declaration state that device identifiers are shared for advertising.
+        evidence:
+          - ev-031
+          - ev-030
+          - ev-033
+          - ev-034
+          - ev-032
+          - ev-076
+      address-handling:
+        reason:
+          The wallet is created under an e-mail account and the privacy policy lists wallet address and wallet ID among
+          collected account data; the web-wallet design inserts the wallet together with the e-mail at sign-up. Addresses
+          are linked to the account by default; the help article's 'not linked to an identity profile' conflicts, and the
+          value follows the privacy policy.
+        not_higher: The privacy policy lists wallet addresses among the data of the e-mail account the wallet is created under.
+        evidence:
+          - ev-048
+          - ev-030
+          - ev-060
+          - ev-069
+      network-connections:
+        reason:
+          Exodus finds AppsFlyer, Crashlytics and Firebase Analytics in the code, while the privacy policy names processors
+          by category only; neither the code nor a traffic test shows they cannot be disabled.
+        not_higher: The privacy policy does not name AppsFlyer, Crashlytics or Firebase Analytics.
+        evidence:
+          - ev-032
+          - ev-064
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      network-connections:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-024
+      - ev-035
+      - ev-047
+      - ev-048
+      - ev-050
+      - ev-051
+      - ev-062
+      - ev-063
+      - ev-071
+      - ev-072
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 25
+      documentation: 75
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-048
+      error-tolerance:
+        reason:
+          The send article (ev-072, second pass) says only 'double check transaction details'; it does not show the
+          confirmation screen or whether the full address is displayed, so no anchor (lead's ruling).
+        evidence:
+          - ev-072
+          - ev-062
+          - ev-024
+      recovery-flow:
+        reason:
+          The default-on encrypted cloud backup is a seed copy the app writes by default, so a backup exists, but sign-up
+          has no backup step and no check; the manual phrase backup with a word check is a later optional step. Timing against
+          the first receive address needs a test (floor, low).
+        not_higher: Sign-up offers no phrase backup step; the manual backup with its word check comes later and is optional.
+        evidence:
+          - ev-050
+          - ev-051
+      documentation:
+        reason:
+          Help centre current (October 2026) in English and Spanish, app in eight languages incl. German and Spanish,
+          support by in-app chat and tickets (ev-071).
+        not_higher: No German help centre.
+        evidence:
+          - ev-063
+          - ev-035
+          - ev-047
+          - ev-071
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  recovery:
+    score: 50
+    confidence: high
+    evidence:
+      - ev-036
+      - ev-050
+      - ev-056
+      - ev-068
+    reasons:
+      recovery:
+        reason:
+          12-word standard phrase restorable without the provider (walletsrecovery.org, Coinomi). The default cloud
+          backup is a provider scheme and adds no higher anchor.
+        not_higher: No BIP-39 passphrase option is recorded (walletsrecovery.org).
+        evidence:
+          - ev-056
+          - ev-036
+          - ev-050
+          - ev-068
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-057
+      - ev-061
+    reasons:
+      compatibility:
+        reason: BTC, EVM networks, Solana, Stellar, Stacks, Cardano and Tron on Android 12+ and iOS 17+.
+        not_higher: WalletConnect exists but no hardware wallet is documented.
+        evidence:
+          - ev-057
+          - ev-061
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

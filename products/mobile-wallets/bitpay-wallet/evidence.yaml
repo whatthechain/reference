@@ -1,0 +1,847 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-10). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/bitpay-wallet
+items:
+  - id: ev-001
+    statement:
+      'The App Store lookup API returns the BitPay app (id 1149581638, seller BitPay, Inc., free) at version
+      14.47.3, released 24 Sep 2026, minimum iOS 16.0, language EN, in each of the US, GB, DE, AT, CH and ES storefronts
+      on 10 Oct 2026, with titles "BitPay: Buy Bitcoin & Ethereum" (US, DE, AT, CH), "BitPay: Self-Custody Wallet"
+      (GB) and "BitPay: Trade Cryptocurrency" (ES); first release 24 Oct 2016.'
+    sources:
+      - src-apple-lookup-bitpay
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1149581638&country=de
+  - id: ev-002
+    statement:
+      Google Play lists "BitPay - Buy & Trade Bitcoin" (com.bitpay.wallet) by BitPay, Inc. at version 14.47.3,
+      updated 22 Sep 2026, 1,000,000+ installs, released 21 Oct 2016, no ads, no in-app purchases; no per-country
+      availability is shown.
+    sources:
+      - src-gplay-listing-com-bitpay-wallet
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/details?id=com.bitpay.wallet
+  - id: ev-003
+    statement:
+      The App Store description (14.47.3) calls BitPay a "self-custody crypto wallet" that "never holds or
+      controls your assets", lists Bitcoin, Ethereum, Solana, Polygon, Arbitrum, Optimism, Base and Litecoin, thousands
+      of ERC-20 and SPL tokens, imports from other wallets, buying via third-party providers, swaps, dApps, multi-signature
+      wallets and spending via gift cards.
+    sources:
+      - src-apple-lookup-bitpay
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1149581638&country=us
+  - id: ev-004
+    statement:
+      'The bitpay/bitpay-app repository is published under the MIT licence (Copyright 2014-2023 BitPay, Inc.);
+      on 10 Oct 2026 the default branch head was commit 8d7d45b (9 Oct 2026, "Merge pull request #2433 ... release/14.47.3"),
+      package.json version 14.47.3, and tag v14.47.3 exists.'
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitpay/bitpay-app
+  - id: ev-005
+    statement:
+      'WalletScrutiny (latest release seen 14.47.3; page updated 9 Oct 2026) records BitPay as "Self-custodial
+      - The user holds the keys" with source code "Public on github", passed all 7 review steps and lists it as FOSS
+      under MIT; the page shows no completed reproducible-build verification for a current version and links open
+      GitHub issues bitpay-app#1431 (Android) and #686 (iPhone).'
+    sources:
+      - src-walletscrutiny-mobile-com-bitpay-wallet
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/mobile/com.bitpay.wallet/
+  - id: ev-006
+    statement:
+      In bitpay-app 14.47.3, src/store/transforms/encrypt.ts encrypts the persisted key fields mnemonic,
+      mnemonicEncrypted, xPrivKey, xPrivKeyEncrypted, xPrivKeyEDDSA and xPrivKeyEDDSAEncrypted with AES (crypto-js)
+      before they are written to app storage.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitpay/bitpay-app/blob/master/src/store/transforms/encrypt.ts
+  - id: ev-007
+    statement:
+      In bitpay-app 14.47.3, src/store/index.ts getEncryptionKey() reads the storage encryption key from
+      the platform keychain via react-native-keychain (service "bitpay-app-encryption-key") and, if none exists, generates
+      one with getUniqueId() from react-native-device-info and stores it there; if the keychain call fails at start-up,
+      the code falls back to getUniqueId() as the key (line 468).
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitpay/bitpay-app/blob/master/src/store/index.ts
+  - id: ev-008
+    statement:
+      package.json of bitpay-app 14.47.3 includes react-native-biometrics and react-native-keychain, and
+      the app reducer has a biometric lock setting and a PIN lock method; no StrongBox-specific or Secure-Enclave-specific
+      key generation was found in the files read.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitpay/bitpay-app/blob/master/package.json
+  - id: ev-009
+    statement:
+      The help article "What Does an Encrypted Password Do?" (updated 9 Sep 2026) describes an optional per-key
+      encryption password, stored only on the device, required for sending, signing multisig transactions and viewing
+      the recovery phrase; it can be cleared with the recovery phrase.
+    sources:
+      - src-bitpay-help-encrypted-password
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/hc/en-us/articles/360000244506-What-Does-an-Encrypted-Password-Do
+  - id: ev-010
+    statement:
+      The Wallet Terms of Use (effective 31 Jul 2026) describe the software as "a free, open source, multi-signature
+      digital wallet", state BitPay has no access to or control over the user's cryptocurrency, private keys or backups,
+      that the wallet is stored locally on the device, and that funds become inaccessible if keys and backup are lost.
+    sources:
+      - src-bitpay-wallet-terms-of-use
+    retrieved_on: '2026-10-10'
+    url: https://www.bitpay.com/legal/terms-of-use
+  - id: ev-011
+    statement:
+      The help article "How to create a wallet using the BitPay app" (updated 14 Sep 2026) describes a self-custody
+      wallet protected by a 12-word recovery phrase that BitPay does not store, and gives the key-creation steps -
+      tap +, New Key, Backup your Recovery Phrase, write it down, Verify words, Confirm.
+    sources:
+      - src-bitpay-help-create-wallet
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/hc/en-us/articles/115005884803-How-to-create-a-wallet-using-the-BitPay-app
+  - id: ev-012
+    statement:
+      The same article lists wallet types - UTXO single-signer wallets (Bitcoin, Bitcoin Cash, Dogecoin,
+      Litecoin, XRP), EVM wallets (Ethereum, Polygon, Arbitrum, Optimism, Base), Solana wallets and multisig wallets
+      - and names app downloads for iOS, Android, Windows, macOS and Linux.
+    sources:
+      - src-bitpay-help-create-wallet
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/hc/en-us/articles/115005884803-How-to-create-a-wallet-using-the-BitPay-app
+  - id: ev-013
+    statement:
+      src/constants/defaultDerivationPath.ts in bitpay-app 14.47.3 sets BIP-44 default paths m/44'/0'/0'
+      (BTC), m/44'/145'/0' (BCH), m/44'/60'/0' (ETH and EVM chains), m/44'/144'/0' (XRP), m/44'/3'/0' (DOGE), m/44'/2'/0'
+      (LTC), m/44'/501'/0' (SOL), m/48'/coin'/0' for multisig, and m/84'/0'/0' for Ledger BTC; wallet creation sets
+      useNativeSegwit for segwit-capable coins.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitpay/bitpay-app/blob/master/src/constants/defaultDerivationPath.ts
+  - id: ev-014
+    statement:
+      Help articles (updated 9 and 30 Sep 2026) state recovery is only possible with the 12-word recovery
+      phrase (Import Key) or a password-protected JSON plain-text backup, and that BitPay wallets use no account login.
+    sources:
+      - src-bitpay-help-recover-wallet
+      - src-bitpay-help-no-online-account
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/hc/en-us/articles/115003004363-I-lost-access-to-my-wallet-or-device-How-do-I-recover-my-wallet
+  - id: ev-015
+    statement:
+      The help article on multisig (updated 7 Oct 2026) describes shared m-of-n wallets for Bitcoin, Bitcoin
+      Cash, Dogecoin and Litecoin created in the app, with each copayer holding its own 12-word recovery phrase and
+      joining by shared secret or QR code.
+    sources:
+      - src-bitpay-help-multisig
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/hc/en-us/articles/360032618692-What-is-a-Multisignature-Multisig-or-Shared-Wallet
+  - id: ev-016
+    statement:
+      The bitcore-wallet-service README (bitpay/bitcore, MIT) states private keys are never sent to BWS,
+      extended public keys are stored on BWS so it can check balances and notify copayers, and BWS coordinates multisig
+      copayers "with minimum server trust".
+    sources:
+      - src-github-bitpay-bitcore-bws-readme
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitpay/bitcore/tree/master/packages/bitcore-wallet-service
+  - id: ev-017
+    statement:
+      src/constants/config.ts in bitpay-app 14.47.3 hard-codes BASE_BWS_URL = https://bws.bitpay.com/bws/api,
+      used by the wallet client (src/lib/bwc.ts), portfolio and rate lookups and the Changelly and THORSwap swap modules;
+      no setting for a user-supplied BWS URL, own node or Tor was found in the source read.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitpay/bitpay-app/blob/master/src/constants/config.ts
+  - id: ev-018
+    statement:
+      The BitPay Privacy Notice (last updated 10 Jan 2026) lists data collected from wallet holders - email
+      address, wallet name, copayer name, wallet public key and extended public key, wallet coin, multisig setup,
+      transaction details, phone type, OS and app version, IP address, wallet ID, app token and API token - and states
+      device identifiers were shared with advertising networks and data analytics providers.
+    sources:
+      - src-bitpay-privacy-notice
+    retrieved_on: '2026-10-10'
+    url: https://www.bitpay.com/about/privacy
+  - id: ev-019
+    statement:
+      bitpay-app 14.47.3 depends on @braze/react-native-sdk, mixpanel-react-native, react-native-appsflyer
+      and @sentry/react-native; analytics.effects.ts initialises Braze, Mixpanel and AppsFlyer when APP_ANALYTICS_ENABLED
+      is set and then requests tracking authorisation, and src/lib/Mixpanel/index.ts initialises Mixpanel with optOutTrackingDefault
+      = false.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitpay/bitpay-app/blob/master/src/store/analytics/analytics.effects.ts
+  - id: ev-020
+    statement:
+      The Google Play data-safety section for com.bitpay.wallet (retrieved 10 Oct 2026) declares sharing
+      of device IDs, payment info, purchase history, app interactions, in-app search history, email address, user
+      IDs and crash logs, with purposes including analytics and advertising or marketing.
+    sources:
+      - src-gplay-datasafety-com-bitpay-wallet
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/datasafety?id=com.bitpay.wallet&hl=en
+  - id: ev-021
+    statement:
+      The App Store privacy label (US page, retrieved 10 Oct 2026) declares usage data used to track the
+      user and usage data (product interaction, advertising data) collected but not linked to identity for marketing,
+      analytics, personalisation and app functionality; the page lists English as the only language and requires iOS
+      16.0 or later.
+    sources:
+      - src-apple-appstore-page-bitpay
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/us/app/bitpay-buy-bitcoin-ethereum/id1149581638
+  - id: ev-022
+    statement:
+      The help article on buying (updated 18 Sep 2026) states purchases are made with partners Sardine, Simplex,
+      MoonPay, Banxa, Ramp and Transak after logging in or creating an account with the partner; the app pre-selects
+      a partner offer that the user can change.
+    sources:
+      - src-bitpay-help-buy-crypto
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/hc/en-us/articles/360041862091-How-do-I-buy-cryptocurrency-using-BitPay
+  - id: ev-023
+    statement:
+      The swap help article (updated 24 Feb 2026) names Changelly as swap partner; the 14.47.3 source contains
+      swap modules for Changelly and THORSwap and buy modules for Banxa, MoonPay, Ramp, Sardine, Simplex and Transak.
+    sources:
+      - src-bitpay-help-swap
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/hc/en-us/articles/360000254046-How-do-I-swap-or-exchange-cryptocurrency-using-the-BitPay-app
+  - id: ev-024
+    statement:
+      The Wallet Terms of Use state Buy Crypto and Swap Crypto are third-party content, that purchases and
+      swaps are solely between the user and the provider under the provider's terms, and that "BitPay is not an exchange".
+    sources:
+      - src-bitpay-wallet-terms-of-use
+    retrieved_on: '2026-10-10'
+    url: https://www.bitpay.com/legal/terms-of-use
+  - id: ev-025
+    statement:
+      The help article on fees (updated 24 Feb 2026) states network fees are estimated by Bitcore using Bitcoin
+      Core's estimatesmartfee; no BitPay fee for sending is stated, and no published fee or spread schedule for buy
+      or swap partners was found in the help centre.
+    sources:
+      - src-bitpay-help-fee-calculation
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/hc/en-us/articles/115005154446-How-does-the-BitPay-Wallet-calculate-transaction-fees
+  - id: ev-026
+    statement:
+      The ESMA interim MiCA register (retrieved 10 Oct 2026) lists BitPay B.V. (LEI 724500F2THLY5MHEIM78,
+      AFM), authorised 16 Jul 2026 for exchange of crypto-assets for funds (c) and transfer services (j); and the
+      buy partners MoonPay Europe B.V. (AFM, 30 Dec 2024), EU Internet Ventures B.V. (Banxa, AFM, 8 Oct 2025), Nuvei
+      Liquidity UAB (Simplex, Bank of Lithuania, 16 Dec 2025) and Ramp Swaps (Ireland) Limited (CBI, 2 Dec 2025).
+      No entry was found for Transak, Sardine, Changelly or THORSwap.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-10'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-027
+    statement:
+      The GLEIF record for LEI 724500F2THLY5MHEIM78 names BitPay B.V. (legal form code 54M6, Dutch B.V.),
+      registered with RA000463 (Dutch Chamber of Commerce) under 58655891, Keizersgracht 520 H, Amsterdam, status
+      active.
+    sources:
+      - src-gleif-lei-724500f2thly5mheim78
+    retrieved_on: '2026-10-10'
+    url: https://api.gleif.org/api/v1/lei-records/724500F2THLY5MHEIM78
+  - id: ev-028
+    statement:
+      The FinCEN MSB Registrant Search (10 Oct 2026) lists "BitPay, Inc." (Alpharetta, GA) with activity
+      code 409 (money transmitter) in all US states and territories listed, registration received 23 Jul 2025.
+    sources:
+      - src-fincen-msb-search-bitpay
+      - src-fincen-msb-activity-key
+    retrieved_on: '2026-10-10'
+    url: https://msb.fincen.gov/
+  - id: ev-029
+    statement:
+      The Wallet Terms of Use name the licensor as BitPay Software LLC (Delaware, Atlanta, GA), with Georgia
+      law and US federal arbitration law for that licence and Dutch law where the licence is from BitPay B.V.; the
+      general BitPay terms on the same page name BitPay B.V. (KvK 58655891) as contracting entity for users in the
+      EEA, Switzerland and the United Kingdom and BitPay, Inc. elsewhere.
+    sources:
+      - src-bitpay-wallet-terms-of-use
+    retrieved_on: '2026-10-10'
+    url: https://www.bitpay.com/legal/terms-of-use
+  - id: ev-030
+    statement:
+      The bug-bounty article (updated 9 Oct 2026) describes a responsible-disclosure programme with possible
+      bounty rewards via disclosure@bitpay.com; the BitPay mobile app, bws.bitpay.com and the pinned repositories
+      bitpay-app and bitcore (limited scope, critical bugs only) are in scope; no maximum payout is published.
+    sources:
+      - src-bitpay-help-bug-bounty
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/hc/en-us/articles/204229369-Does-BitPay-have-a-bug-bounty-program
+  - id: ev-031
+    statement:
+      An NVD keyword search for "bitpay" on 10 Oct 2026 returned two CVEs, CVE-2018-1000023 (insight-api
+      5.0.0 and earlier, path disclosure) and CVE-2023-41803 (BitPay Checkout for WooCommerce, missing authorisation);
+      neither concerns the wallet app.
+    sources:
+      - src-nvd-search-bitpay
+    retrieved_on: '2026-10-10'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=bitpay
+  - id: ev-032
+    statement:
+      npm's analysis of the event-stream incident (November 2018) states that the malicious flatmap-stream
+      dependency targeted the Copay wallet's release build to harvest keys from wallets above 100 BTC or 1,000 BCH,
+      and that Copay confirmed the code was deployed in versions 5.0.2 to 5.1.0; Copay was BitPay's earlier open-source
+      wallet, and the source does not state whether the BitPay-branded app of that time was affected.
+    sources:
+      - src-npm-blog-event-stream-incident-2018
+    retrieved_on: '2026-10-10'
+    url: https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident
+  - id: ev-033
+    statement:
+      The help article "How to Create a Testnet Wallet" (updated 8 Oct 2026) describes adding testnet wallets
+      via Show Advanced Options for BTC (Testnet4), BCH (Testnet4), DOGE (Testnet3), LTC (Testnet4) and XRP (Testnet).
+    sources:
+      - src-bitpay-help-testnet-wallet
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/hc/en-us/articles/360015463612-How-to-Create-a-Testnet-Wallet
+  - id: ev-034
+    statement:
+      The BitPay help centre (Zendesk) has a single locale, en-us, on 10 Oct 2026; support is via the BitBot
+      chat on the help centre and support@bitpay.com.
+    sources:
+      - src-bitpay-help-centre-locales
+      - src-bitpay-help-multisig
+      - src-bitpay-wallet-terms-of-use
+    retrieved_on: '2026-10-10'
+    url: https://support.bitpay.com/api/v2/help_center/locales.json
+  - id: ev-035
+    statement:
+      package.json of bitpay-app 14.47.3 includes @ledgerhq/hw-app-btc, hw-app-eth, hw-app-xrp, react-native-hid
+      and react-native-hw-transport-ble, and the source contains Ledger import screens (src/components/modal/import-ledger-wallet),
+      so Ledger devices can be connected by USB or Bluetooth.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitpay/bitpay-app/blob/master/package.json
+  - id: ev-036
+    statement:
+      'Exodus Privacy report for com.bitpay.wallet (the Android app), version 14.46.3, created Sept. 7, 2026,
+      6:28 a.m.: 4 tracker code signatures found (AppsFlyer, Google Firebase Analytics, MixPanel, Sentry) and 29 declared
+      permissions. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-bitpay-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.bitpay.wallet/latest/
+  - id: ev-037
+    statement:
+      'On 2026-10-12 no BitPay Android APK was found on an official channel other than Google Play: bitpay.com/wallet
+      links Google Play and github.com/bitpay, bitpay.com/download links the App Store and GitHub, and the asset names
+      tried under github.com/bitpay/bitpay-app/releases/download/v14.47.3/ answered 404; tag v14.47.3 (commit fdb1118e5aae3cef5a7c693bd9ebb66f3475c3d0)
+      documents only development builds and lists 25 release configuration keys in .env.template whose values are
+      not public, so no build-and-compare was run (run: test-runs/reproducible-build/bitpay-wallet/2026-10-12).'
+    sources:
+      - src-wtc-test-reproducible-build-bitpay-wallet-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-038
+    statement:
+      On 29 Oct 2026 the App Store lookup API returns BitPay (id 1149581638, seller BitPay, Inc.) at version
+      14.48.0, released 27 Oct 2026, minimum iOS 16.0, language EN, in the DE and US storefronts; the Google Play
+      listing (com.bitpay.wallet, queried with country=de) shows version 14.47.3 and an update date of 26 Oct 2026
+      (updates ev-001, ev-002).
+    sources:
+      - src-apple-lookup-bitpay
+      - src-gplay-listing-com-bitpay-wallet
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1149581638&country=de
+  - id: ev-039
+    statement:
+      'Tag v14.48.0 of bitpay/bitpay-app points to commit bcbb967 ("Release: 14.48.0", 27 Oct 2026), matching
+      the App Store version; tag v14.47.3 (commit fdb1118, release published 9 Oct 2026) matches the Google Play version.
+      The GitHub releases v14.48.0, v14.47.3 and v14.46.3 have no attached build assets (no APK).'
+    sources:
+      - src-github-bitpay-bitpay-app
+      - src-github-bitpay-bitpay-app-releases-api
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/releases/tag/v14.48.0
+  - id: ev-040
+    statement:
+      In bitpay-app v14.48.0, src/navigation/onboarding/screens/OnboardingStart.tsx shows a feature carousel
+      with a primary button "Get Started" that opens BitPay ID account creation (CreateAccount) and a link "Continue
+      without an account" that leads through notification and PIN prompts to the CreateKey screen, whose options are
+      "Create a Key" (primary) and "I already have a Key" (import). Creating a key generates a 12-word seed wallet
+      on the device (CreateKey.tsx, startCreateKey).
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/navigation/onboarding/screens/OnboardingStart.tsx
+  - id: ev-041
+    statement:
+      In bitpay-app v14.48.0, getEncryptionKey() in src/store/index.ts reads the storage encryption key from
+      the platform keychain (react-native-keychain getGenericPassword, service "bitpay-app-encryption-key"); when
+      none exists it uses getUniqueId() (the device identifier from react-native-device-info) as the key and stores
+      it with setGenericPassword without an accessible or accessControl option; if the keychain read fails, the store
+      falls back to getUniqueId() directly. No device-only or biometry-bound keychain option was found in the code
+      read (updates ev-007).
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/store/index.ts
+  - id: ev-042
+    statement:
+      In bitpay-app v14.48.0, the app reducer initialises pinLockActive and biometricLockActive to false
+      (src/store/app/app.reducer.ts), so the app lock is off until the user sets it; onboarding offers a PIN screen
+      before key creation. AndroidManifest.xml sets android:allowBackup="false", and the persisted-state backup file
+      is written to the cache directory, which the code comment says keeps it out of iCloud and Android Auto Backup
+      (src/store/backup/fs-backup.ts).
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/store/app/app.reducer.ts
+  - id: ev-043
+    statement:
+      WalletScrutiny (page read 29 Oct 2026) lists build verifications for 14.31.1, 14.39.15, 14.46.3 and
+      14.47.3; for 14.47.3 an automatic verification by the WalletScrutiny build server ("Installed from Play Store")
+      is recorded as "Failed to build from source", and the page states nobody managed to build 14.47.3 from source.
+      No verification of 14.48.0 is listed (updates ev-005).
+    sources:
+      - src-walletscrutiny-mobile-com-bitpay-wallet
+    retrieved_on: '2026-10-29'
+    url: https://walletscrutiny.com/mobile/com.bitpay.wallet/
+  - id: ev-044
+    statement:
+      The bug-bounty article (updated 9 Oct 2026) lists "BitPay Mobile App, Apple Store, Google Play Store,
+      Published by BitPay, Inc." and bws.bitpay.com in scope, pinned repositories (bitpay-app, bitcore) in limited
+      scope (critical bugs only) and the desktop application out of scope; reports go by e-mail to disclosure@bitpay.com,
+      bounties are paid in cryptocurrency by severity "and our payout amount thresholds" after the fix, with KYC required;
+      no maximum payout and no bounty platform are named.
+    sources:
+      - src-bitpay-help-bug-bounty
+    retrieved_on: '2026-10-29'
+    url: https://support.bitpay.com/hc/en-us/articles/204229369-Does-BitPay-have-a-bug-bounty-program
+  - id: ev-045
+    statement:
+      'NVD keyword searches on 29 Oct 2026: "bitpay" returns three CVEs (CVE-2018-1000023 insight-api; CVE-2023-41803
+      BitPay Checkout for WooCommerce; CVE-2026-103313, published 28 Oct 2026, BitPay Gateway for WooCommerce plugin
+      through 4.1.3), none naming the BitPay app; "copay" returns CVE-2018-1000851 (Copay 5.0.1 to 5.1.0, private-key
+      storage, the 2018 event-stream incident of the predecessor app); "bitcore" returns none. The GitHub security-advisories
+      API lists no advisory for bitpay/bitpay-app (updates ev-031).'
+    sources:
+      - src-nvd-search-bitpay
+      - src-nvd-search-copay
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=bitpay
+  - id: ev-046
+    statement:
+      'bitpay-app v14.48.0 contains threshold-signature (TSS) wallets alongside BWS multisig: a setting "Enable
+      TSS Wallets" described in the app text as "an experimental feature", screens to create or join a threshold wallet
+      by session ID, and app text stating that the private key is split into keyshares across co-signers who must
+      all be online at the same time; TSS co-signers join from the BitPay app (InviteCosigners, JoinTSSWallet). No
+      PSBT or output-descriptor export strings were found in the English locale file, and a help-centre search for
+      "psbt" returned no articles.'
+    sources:
+      - src-github-bitpay-bitpay-app
+      - src-bitpay-help-multisig
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/locales/en/translation.json
+  - id: ev-047
+    statement:
+      The Wallet Terms of Use (effective 28 Oct 2026, read on the BitPay B.V. legal page) are an agreement
+      with BitPay Software LLC, a Delaware limited liability company in Atlanta, Georgia; they describe the software
+      as a "self-custodial digital wallet" that may be single-signature, multi-signature or threshold signature, and
+      state that BitPay "has no ability to initiate, approve, block, freeze, reverse or redirect any transaction from
+      Your wallet". They also state that "Any cloud or other backup option available through the Software is provided
+      by third parties".
+    sources:
+      - src-bitpay-bv-terms-of-use-page
+    retrieved_on: '2026-10-29'
+    url: https://www.bitpay.com/bv/legal/terms-of-use#wallet-terms
+  - id: ev-048
+    statement:
+      Section 7 of the Wallet Terms (effective 28 Oct 2026) applies the laws of the State of Georgia, USA,
+      and US federal arbitration law; for users resident outside North America, disputes go to ICC arbitration seated
+      in Amsterdam in English, except where mandatory consumer-protection laws of the country of residence allow a
+      claim before its courts. This replaces the earlier reading of Dutch law for a licence from BitPay B.V. (updates
+      ev-029). The page footer states "BitPay Wallet provided by BitPay Software, LLC".
+    sources:
+      - src-bitpay-bv-terms-of-use-page
+    retrieved_on: '2026-10-29'
+    url: https://www.bitpay.com/bv/legal/terms-of-use#wallet-terms
+  - id: ev-049
+    statement:
+      The BitPay B.V. EU Privacy Notice (last updated 10 Jan 2026) names BitPay B.V. (Keizersgracht 520H,
+      Amsterdam) as controller, with the Dutch Autoriteit Persoonsgegevens as lead authority and a Data Protection
+      Officer; for wallet holders it lists e-mail, wallet and copayer names, public and extended public keys, multisig
+      setup, transaction details, phone type, OS and app version, IP address, wallet ID and tokens. It names recipients
+      by category only (cloud infrastructure, ID verification, website analytics, customer service, marketing automation)
+      and refers to Standard Contractual Clauses for transfers outside the EEA.
+    sources:
+      - src-bitpay-bv-eu-privacy-notice
+    retrieved_on: '2026-10-29'
+    url: https://www.bitpay.com/bv/legal/privacy
+  - id: ev-050
+    statement:
+      The help article on supported jurisdictions (updated 3 Oct 2026) lists blocked and restricted countries
+      (Germany is not among them), states that merchant onboarding in the EEA is paused, and names compliance with
+      OFAC, UK, Canadian, Dutch and EU sanctions. In bitpay-app v14.48.0 the gift-card shop shows a geo-blocked message
+      for EU locations (ShopHome.tsx, isEuCountry), and Simplex sell offers are shown only for EU locations (BuyAndSellRoot.tsx).
+    sources:
+      - src-bitpay-help-supported-countries
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://support.bitpay.com/hc/en-us/articles/360000123366-What-countries-or-jurisdictions-does-BitPay-support
+  - id: ev-051
+    statement:
+      In bitpay-app v14.48.0 the Changelly swap quote reads changellyFee and apiExtraFee from Changelly's
+      response, the code comment calling apiExtraFee the "Bitpay fee" in percent, and adds both into an "Exchange
+      Fee" shown on the swap screen before confirmation (SwapCryptoRoot.tsx); THORSwap quote requests carry an affiliate
+      address and affiliateBasisPoints from BitPay's remote configuration (code fallback 100, commented "100 = 1%").
+      Help-centre searches for "swap fee" and "buy fee" (29 Oct 2026) returned no article with a BitPay fee or spread
+      for swaps or purchases.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/navigation/services/swap-crypto/screens/SwapCryptoRoot.tsx
+  - id: ev-052
+    statement:
+      The ESMA interim MiCA register file (CASPS.csv, retrieved 29 Oct 2026) lists BitPay B.V. (NL, 16 Jul
+      2026), MoonPay Europe B.V. (NL, 30 Dec 2024), EU Internet Ventures B.V. (Banxa, NL, 8 Oct 2025), Nuvei Liquidity
+      UAB (Simplex, LT, 16 Dec 2025) and Ramp Swaps (Ireland) Limited (IE, 2 Dec 2025); it has no entry for Transak,
+      Sardine, Changelly or THORSwap/THORChain (updates ev-026).
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-053
+    statement:
+      'IOSCO I-SCAN searches on 29 Oct 2026: "Changelly" returns two warnings, by the Quebec Autorité des
+      marchés financiers (20 Apr 2026, "Changelly Pro", Alqentra LLC, pro.changelly.com) and the Securities Commission
+      Malaysia (1 Sep 2025, changelly.com); "Transak", "Sardine" and "THORSwap" return none; "BitPay" returns three
+      UK FCA warnings about clone websites (bitpay-crypto.com, bitpaypro.net, "bitpay fxminer"), not about BitPay''s
+      own domains. None of the results is a German or EU warning.'
+    sources:
+      - src-iosco-iscan-search-bitpay-partners
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Changelly
+  - id: ev-054
+    statement:
+      In bitpay-app v14.48.0, APP_ANALYTICS_ENABLED is set to !__DEV__ (on in release builds) in src/constants/config.ts,
+      Analytics.initialize starts Braze, Mixpanel and AppsFlyer before asking for iOS tracking authorisation, and
+      the Mixpanel wrapper initialises with optOutTrackingDefault = false; no in-app analytics opt-out setting was
+      found in the code read.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/store/analytics/analytics.effects.ts
+  - id: ev-055
+    statement:
+      In bitpay-app v14.48.0 the receive screen (src/navigation/wallet/components/ReceiveAddress.tsx) shows
+      the wallet's cached receive address and, for UTXO wallets that are not single-address, a refresh control that
+      asks BWS for a new address (createWalletAddress with newAddress=true); EVM and other account chains are configured
+      as single-address in src/constants/currencies.ts. Whether the address changes automatically after a receipt
+      is not shown in the code read.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/navigation/wallet/components/ReceiveAddress.tsx
+  - id: ev-056
+    statement:
+      bitpay-app v14.48.0 uses the WalletConnect Verify result to show "Scam Domain" and security-risk notices
+      for flagged dApp domains (WalletConnectConfirm.tsx, VerifyModalContext.tsx) and shows an "Unlimited token approval"
+      warning for approval requests; no transaction-simulation library and no network-mismatch warning were found
+      in package.json or the English locale. A help article (updated 19 Oct 2026) covers recovering tokens sent on
+      an unsupported network.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/navigation/wallet-connect/screens/WalletConnectConfirm.tsx
+  - id: ev-057
+    statement:
+      In bitpay-app v14.48.0 the backup screen after key creation has a "Skip" button; it opens a warning
+      "You will not be able to add funds to your wallet until you backup your recovery phrase" with the choices "BACKUP
+      YOUR KEY" and "LATER", and LATER continues onboarding (Backup.tsx). On the home screen a key's wallets open
+      only when backupComplete is set (or a TSS session is pending) (Crypto.tsx). The verification step asks for three
+      randomly chosen words of the 12 (VerifyPhrase.tsx).
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/navigation/wallet/screens/Backup.tsx
+  - id: ev-058
+    statement:
+      bitpay-app v14.48.0 offers nine interface languages in src/constants/LanguageSelectionList.tsx (English,
+      Spanish, French, Dutch, German, Japanese, Chinese simplified, Russian, Portuguese) with translation files of
+      similar length in locales/; the App Store lookup lists EN only as the listing language. The help centre had
+      a single locale, en-us (ev-034), and a help-centre search for "language" (29 Oct 2026) found only invoice-related
+      articles.
+    sources:
+      - src-github-bitpay-bitpay-app
+      - src-apple-lookup-bitpay
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/constants/LanguageSelectionList.tsx
+  - id: ev-059
+    statement:
+      package.json of bitpay-app v14.48.0 includes @reown/walletkit 1.2.10 and @walletconnect/react-native-compat
+      2.21.8 (WalletConnect) and the Ledger transports (hw-app-btc, hw-app-eth, hw-app-xrp, HID and BLE); the help
+      article "Using the BitPay app on Android" (updated 1 Jul 2026) requires Android 11 or higher and names App Store,
+      Windows, Mac and Linux downloads as alternatives; the App Store minimum is iOS 16.0.
+    sources:
+      - src-github-bitpay-bitpay-app
+      - src-bitpay-help-android-requirements
+      - src-apple-lookup-bitpay
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/package.json
+  - id: ev-060
+    statement:
+      In bitpay-app v14.48.0 the only "entropy" references concern the BitPay ID account password check (CreateAccount.tsx,
+      utils/password.ts); no option to add user entropy (dice, coin flips) to a newly generated recovery phrase was
+      found, and key creation (startCreateKey) takes no user entropy parameter.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-29'
+    url: https://github.com/bitpay/bitpay-app/tree/v14.48.0/src
+  - id: ev-061
+    statement:
+      Coinomi's help article "Migrating from other wallets into Coinomi" (read 29 Oct 2026) names Copay and
+      BitPay among wallets whose recovery phrase "should work without special steps" when restored in Coinomi, with
+      a possible exception for Ethereum-style coins, for which it gives the custom path M/44H/60H/0H/0; the restore
+      requires a BIP44-compliant phrase. This is restore documentation by another provider (Loksias SA).
+    sources:
+      - src-coinomi-support-migrating-from-other-wallets
+    retrieved_on: '2026-10-29'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000009716-migrating-from-other-wallets-into-coinomi
+  - id: ev-062
+    statement:
+      The FCA register (firm page read 30 Oct 2026) lists Transak Limited, FRN 928910, Companies House number
+      11539646, London, with status "Registered" since 4 Jan 2022 for certain cryptoasset activities under the UK
+      Money Laundering Regulations (type "MLD cryptoassets"); the page states the Financial Ombudsman Service and
+      FSCS do not cover the firm.
+    sources:
+      - src-fca-register-transak-limited
+    retrieved_on: '2026-10-30'
+    url: https://register.fca.org.uk/s/firm?id=0014G00002WMs6zQAD
+  - id: ev-063
+    statement:
+      Transak's Terms of Service - Rest of World (last updated 29 Oct 2026) state that users residing outside
+      India, the US, Australia and Canada, which includes Germany, are serviced by Transak Limited (UK company 11539646),
+      a cryptoasset firm registered with the FCA (FRN 928910) under the Money Laundering Regulations; the group also
+      includes Transak Sp. z o.o. Transak Limited is not in the ESMA interim MiCA register (CASPS.csv/NCASP.csv, update
+      of 28 Oct 2026, searched 30 Oct 2026).
+    sources:
+      - src-transak-terms-of-service-row
+      - src-esma-mica-search-gap2-g5
+    retrieved_on: '2026-10-30'
+    url: https://transak.com/terms-of-service
+  - id: ev-064
+    statement:
+      The FinCEN MSB Registrant Search (queried 30 Oct 2026) lists SardineAI Payments Inc. (Miami, Florida;
+      activity 409, money transmitter; all states; signed 15 Aug 2024), Transak Limited (London; 409; 31 Oct 2024),
+      Transak USA LLC (Miami; 409 and 499; 20 May 2025) and BitPay, Inc. (Alpharetta, Georgia; 409; 23 Jul 2025);
+      queries for THORSwap and Changelly return no record. FinCEN states registration is not an endorsement.
+    sources:
+      - src-fincen-msb-search-gap2-g5
+      - src-fincen-msb-activity-key
+    retrieved_on: '2026-10-30'
+    url: https://msb.fincen.gov/
+  - id: ev-065
+    statement:
+      Changelly's Terms of Use (last updated December 2024, read 30 Oct 2026) state the service is "operated
+      and maintained by Marella. and its affiliates" without a legal form, country or register number, apply the laws
+      of England and Wales with arbitration, and list Germany, Austria, the United Kingdom and the United States among
+      "Restricted Locations" whose residents may not use the services; the privacy policy (March 2021) names Marella
+      and Alqentra LLC as controllers without an address. No home register for Marella could therefore be searched.
+    sources:
+      - src-changelly-terms-of-use
+    retrieved_on: '2026-10-30'
+    url: https://changelly.com/terms-of-use
+  - id: ev-066
+    statement:
+      The BaFin company database (data as of 29 Oct 2026, searched 30 Oct 2026) lists BitPay B.V. as a cross-border
+      service provider under Art. 65 MiCAR ("Grenzüberschreitende Dienstleister (Art. 65 MiCA-R)"); searches for Transak,
+      Sardine, Changelly, Marella, THORSwap and THORChain return no result.
+    sources:
+      - src-bafin-unternehmensdatenbank-search-gap2-g5
+    retrieved_on: '2026-10-30'
+    url: https://portal.mvp.bafin.de/database/InstInfo/sucheForm.do
+  - id: ev-067
+    statement:
+      The BitPay Wallet Service configuration endpoint read by app v14.48.0 (bws.bitpay.com/bws/api/v1/services,
+      queried 30 Oct 2026 with location DE) enables the buy partners Banxa, MoonPay, Ramp, Sardine, Simplex and Transak,
+      the sell partners MoonPay and Simplex, and the swap partner Changelly; THORSwap is set "disabled" and "removed",
+      with affiliate address "bp" and affiliateBasisPoints 50 (0.5 %). Changelly is enabled for a DE location although
+      Changelly's own terms list Germany as a restricted location.
+    sources:
+      - src-bitpay-bws-services-config
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-30'
+    url: https://bws.bitpay.com/bws/api/v1/services
+  - id: ev-068
+    statement:
+      OpenCorporates (pointer to the Delaware register, read 30 Oct 2026) shows BITPAY SOFTWARE, LLC, Delaware
+      file number 10519978, domestic limited liability company, registered agent The Corporation Trust Company (Wilmington);
+      status and formation date are not shown without login. The Delaware Division of Corporations search (CAPTCHA)
+      and the Georgia Secretary of State business search (bot check on 30 Oct 2026) were not read.
+    sources:
+      - src-opencorporates-bitpay-software-llc
+    retrieved_on: '2026-10-30'
+    url: https://opencorporates.com/companies/us_de/10519978
+  - id: ev-069
+    statement:
+      In bitpay-app v14.48.0 the receive screen calls createWalletAddress with newAddress=false, which returns
+      the cached address or the latest main address from BWS (getMainAddresses, reverse, limit 1); a new address is
+      requested only from the refresh control or a BWS "NewAddress" notification. The "NewIncomingTx" notification
+      handler (app.effects.ts) updates wallet status and does not request a new address. No automatic rotation after
+      a receipt is shown in the app code.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-30'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/store/wallet/effects/address/address.ts
+  - id: ev-070
+    statement:
+      BitPay's help article "Why does my BitPay Wallet address keep changing?" (updated 24 Oct 2026) states
+      that the app "generates new addresses automatically" after a Bitcoin, Bitcoin Cash, Litecoin or Dogecoin address
+      is used, and that EVM account addresses do not change. This maker statement and the v14.48.0 code reading (no
+      rotation on an incoming transaction) differ; contested until observed in a receive test.
+    sources:
+      - src-bitpay-help-address-changing
+      - src-bitpay-help-centre-search-api
+    retrieved_on: '2026-10-30'
+    url: https://support.bitpay.com/hc/en-us/articles/115002989643-Why-does-my-BitPay-Wallet-address-keep-changing-Can-wallet-addresses-be-reused
+  - id: ev-071
+    statement:
+      The onboarding screens of bitpay-app v14.48.0 (src/navigation/onboarding/screens - OnboardingStart,
+      Notifications, Pin, CreateKey, TermsOfUse) contain no e-mail field; an e-mail is tied to the app only through
+      the optional BitPay ID sign-in.
+    sources:
+      - src-github-bitpay-bitpay-app
+    retrieved_on: '2026-10-30'
+    url: https://github.com/bitpay/bitpay-app/tree/v14.48.0/src/navigation/onboarding/screens
+  - id: ev-072
+    statement:
+      In bitpay-app v14.48.0 key creation passes no BIP-39 passphrase; the import screen (RecoveryPhrase.tsx)
+      has an advanced "Wallet password" field passed as the BIP-39 passphrase, with the note that it is only for users
+      who set a password to protect their recovery phrase in previous versions ("it's not supported anymore"). The
+      help-centre search for "passphrase" returns no article (30 Oct 2026).
+    sources:
+      - src-github-bitpay-bitpay-app
+      - src-bitpay-help-centre-search-api
+    retrieved_on: '2026-10-30'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/navigation/wallet/components/RecoveryPhrase.tsx
+  - id: ev-073
+    statement:
+      In bitpay-app v14.48.0 the send confirmation (send/confirm/Confirm.tsx and Shared.tsx) shows "Sending
+      to" with the contact name, e-mail or the address shortened to its first and last six characters (formatCryptoAddress),
+      the full address being copied on tap; it lists fee, SubTotal and Total amounts and is confirmed with a swipe
+      button. The help article on sending (updated 25 Oct 2026) says to "Review and confirm payment details" and "Slide
+      to send".
+    sources:
+      - src-github-bitpay-bitpay-app
+      - src-bitpay-help-send-receive
+    retrieved_on: '2026-10-30'
+    url: https://github.com/bitpay/bitpay-app/blob/v14.48.0/src/navigation/wallet/screens/send/confirm/Shared.tsx
+  - id: ev-074
+    statement:
+      The BitPay help-centre search (30 Oct 2026) for "ledger" returns 11 articles on merchant accounting,
+      fees and invoices and for "hardware wallet" a general article "How do I Secure my Bitcoin?" (20 Jun 2025) that
+      mentions hardware wallets without naming Ledger; no article documents connecting a Ledger to the BitPay app.
+    sources:
+      - src-bitpay-help-centre-search-api
+    retrieved_on: '2026-10-30'
+    url: https://support.bitpay.com/api/v2/help_center/articles/search.json
+  - id: ev-075
+    statement:
+      'The latest Exodus Privacy report (version 14.47.3, 13 Oct 2026, Google Play) lists 29 permissions
+      and these trackers: AppsFlyer (analytics); Google Firebase Analytics (analytics); MixPanel (analytics); Sentry
+      (crash reporting). Updates ev-036 (version and report date changed; tracker list unchanged).'
+    sources:
+      - src-exodus-privacy-com-bitpay-wallet
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.bitpay.wallet/latest/
+  - id: ev-076
+    statement:
+      'BaFin consumer warning of 14 Nov 2025 ("Changelly: BaFin warnt vor Website changelly(.)com", basis
+      § 10 Abs. 7 KMAG): BaFin states the suspicion that the unknown operators of changelly.com offer crypto-asset
+      services without the required authorisation, and that they advertise on the website an app of the same name
+      through which crypto-asset services are also offered.'
+    sources:
+      - src-bafin-changelly-warning-2025-11-14
+    retrieved_on: '2026-10-30'
+    url: https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Verbrauchermitteilung/unerlaubte/2025/meldung_2025_11_14_changelly_com.html
+  - id: ev-077
+    statement:
+      'St Vincent and the Grenadines FSA warning notice of 4 May 2026, "Marella LLC trading as Changelly":
+      Marella LLC, trading as Changelly, is not registered, licensed or authorised to conduct virtual asset business
+      in or from within St Vincent and the Grenadines; Marella LLC was cancelled on 25 Jul 2025 and has not been restored
+      to the Register of Limited Liability Companies; it is not registered as a virtual asset business and has not
+      applied; any representation that it is authorised there is false and misleading. The FSA Entity Name Search
+      shows Marella LLC, no. 3434, LLC, status Cancelled, incorporated 13 Feb 2024, registered agent EURO-CARIBBEAN
+      TRUSTEES LTD.'
+    sources:
+      - src-fsasvg-warning-marella-changelly-2026-05-04
+      - src-fsasvg-entity-name-search
+    retrieved_on: '2026-11-02'
+    url: https://fsasvg.com/warning-notice-marella-llc-trading-as-changelly/
+  - id: ev-078
+    statement:
+      The Delaware Division of Corporations entity search (read by the client by hand on 2 Nov 2026 after
+      a CAPTCHA) shows BITPAY SOFTWARE, LLC, file number 10519978, formed 24 Mar 2026, a domestic Delaware general
+      limited liability company, registered agent The Corporation Trust Company, Wilmington. The status was not retrieved
+      (fee-based), and the page states it is not a statement of good standing. Updates ev-068.
+    sources:
+      - src-delaware-icis-entity-search
+    retrieved_on: '2026-11-02'
+    url: https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx
+  - id: ev-079
+    statement:
+      "Partner fee pages read on 5 Nov 2026 for the DE-enabled partners (ev-067): Changelly's API FAQ says
+      a partner's extra fee (apiExtraFee, a percentage of amountTo) has no limit and recommends 0.2 %, without naming
+      partners; MoonPay Europe's pricing disclosure allows a partner-set ecosystem fee of at most 10 % (typically
+      0-2 %) shown as a line item; Banxa (EUIV) adds an optional partner spread of typically 0-1 %, at most 10 %;
+      Ramp lists an optional partner fee charged by some partners; Transak's fee page says nothing on an integrator's
+      share; Simplex's fees category and Sardine's pricing page (pricing on request) state nothing on partner shares.
+      None states BitPay's share."
+    sources:
+      - src-changelly-docs-faq-bitpay
+      - src-moonpay-europe-pricing-disclosure
+      - src-banxa-euiv-pricing
+      - src-ramp-help-buy-fees-bitpay
+      - src-transak-fees-pricing-calculation
+      - src-simplex-kb-fees-bitpay
+      - src-sardine-docs-pricing-bitpay
+    retrieved_on: '2026-11-05'
+    url: https://docs.changelly.com/faq
+  - id: ev-080
+    statement:
+      Changelly's page for wallet partners (read 5 Nov 2026) names Enjin, Ledger, Tonkeeper, OneKey, CoolWallet,
+      Trezor, ELLIPAL, NGrave and Trustee and states '840+ Partners' without a list; it does not name BitPay, so it
+      gives no independent confirmation that BitPay offers Changelly swaps.
+    sources:
+      - src-changelly-for-wallets-bitpay
+    retrieved_on: '2026-11-05'
+    url: https://changelly.com/for-wallets
+  - id: ev-081
+    retrieved_on: '2026-11-06'
+    sources:
+      - src-sardine-docs-pricing-bitpay
+      - src-ramp-help-buy-fees-bitpay
+    statement:
+      "Updates ev-079 (browser check, 6 Nov 2026). Sardine's pricing page, re-read in a browser, says pricing
+      is tailored to each client and given on request and states nothing on partner or integrator shares; Sardine
+      publishes no terms page (sardine.ai footer: privacy and cookie policies only; /terms returns 404). Ramp's terms
+      of service (24 Sep 2026) count help content among the Services and forbid data scraping or automating any part
+      of them, so Ramp's fee article was not re-read: the Ramp part of ev-079 rests on a curl read of 5 Nov 2026
+      made before those terms were read, and is left to the client."
+    url: https://docs.payments.sardine.ai/overview/pricing
+  - id: ev-082
+    statement:
+      OFAC's enforcement release of 18 Feb 2021 states that BitPay, Inc. agreed to pay USD 507,375 to settle
+      its potential civil liability for 2,102 apparent sanctions violations between about 10 Jun 2013 and 16 Sep 2018,
+      in which its merchant payment-processing service accepted payments from buyers located in sanctioned jurisdictions
+      whose location data BitPay held but did not screen.
+    sources:
+      - src-ofac-bitpay-settlement-2021
+    retrieved_on: '2026-11-09'
+    url: https://ofac.treasury.gov/media/54341/download

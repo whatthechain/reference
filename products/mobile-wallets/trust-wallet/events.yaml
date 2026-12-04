@@ -1,0 +1,84 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: mobile-wallets/trust-wallet
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+      - vulnerability
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+events:
+  - id: evt-2018-vulnerability
+    kind: vulnerability
+    start: '2018-03'
+    disclosed: '2024-02-08'
+    severity: high
+    subject: app
+    summary:
+      iOS app (early 2018 code, git tag 0.0.4) derived mnemonics from device time via trezor-crypto misuse (CVE-2024-23660,
+      CVSS 3.1 7.5 HIGH); maker says wallets created Mar-Jul 2018 were affected, fixed Jul 2018, users migrated, and disputes
+      the CVE link to a Jul 2023 exploit.
+    evidence:
+      - ev-017
+      - ev-018
+  - id: evt-2022-theft
+    kind: theft
+    start: '2022-12'
+    amount: 170000
+    currency: USD
+    amount_basis: press
+    compensation: pledged
+    subject: app
+    summary:
+      Wallet Core WASM in browser extension 0.0.172-0.0.182 generated mnemonics from a 32-bit seed (CVE-2023-31290, CVSS
+      5.9) for addresses made 14-23 Nov 2022; exploited Dec 2022 and Mar 2023, about USD 170,000 taken, reimbursement announced;
+      extension, not mobile app.
+    evidence:
+      - ev-016
+      - ev-075
+  - id: evt-2025-vulnerability
+    kind: vulnerability
+    start: '2025-07-01'
+    disclosed: '2025-07-01'
+    severity: medium
+    subject: app
+    summary:
+      Screen-lock validation flaw in Trust Wallet 8.45 reportedly lets a physically proximate attacker view the balance
+      (CVE-2025-52294, CVSS 3.1 5.7, NVD "Deferred"; only reference a pastebin post; platform not named); no maker statement
+      or fix found.
+    evidence:
+      - ev-019
+  - id: evt-2025-vulnerability-2
+    kind: vulnerability
+    start: '2025-11-14'
+    disclosed: '2026-01-20'
+    fixed: '2025-11-17'
+    severity: high
+    subject: app
+    summary:
+      Wallet Core PublicKey::verify() buffer over-read allowed denial of service (CVE-2025-66692, CVSS 3.1 7.5 by CNA);
+      reported 14 Nov 2025, library fix 4.4.0 on 17 Nov 2025 (3 days; reporter gives 27 Nov); app release with the fix not published.
+    evidence:
+      - ev-054
+      - ev-071
+  - id: evt-2025-theft
+    kind: theft
+    start: '2025-12-24'
+    end: '2025-12-26'
+    amount: 8500000
+    currency: USD
+    amount_basis: provider
+    compensation: pledged
+    subject: app
+    summary:
+      'Malicious browser extension 2.68 was published to the Chrome Web Store outside the release process; users logging
+      in 24-26 Dec 2025 were drained: 2,520 addresses, about USD 8.5M; maker reimburses; mobile app not affected per maker.'
+    evidence:
+      - ev-021

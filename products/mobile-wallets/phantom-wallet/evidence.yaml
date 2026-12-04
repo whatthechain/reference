@@ -1,0 +1,889 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/phantom-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns Phantom: Trading Wallet (id 1598432977, bundle app.phantom), version
+      26.32.0 released 2026-10-07, seller Phantom Technologies Incorporated, price 0, in each of the storefronts US,
+      GB, DE, AT, CH and ES; first release 2022-01-30; release notes "General improvements and bug fixes".'
+    sources:
+      - src-apple-lookup-phantom
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1598432977&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for app.phantom shows version 26.32.0, last updated 3 Oct 2026, developer Phantom
+      Technologies, Inc., 10,000,000+ installs, released 12 Apr 2022, no in-app purchases and no ads; no per-country
+      availability is shown.
+    sources:
+      - src-gplay-listing-app-phantom
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=app.phantom
+  - id: ev-003
+    statement:
+      'App Store page (US) states the app requires iOS 16.0 or later, size 199.4 MB, languages: English;
+      age rating 16+.'
+    sources:
+      - src-apple-appstore-page-phantom
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/phantom-trading-wallet/id1598432977
+  - id: ev-004
+    statement:
+      The App Store description (version 26.32.0) describes Phantom as where users "buy, trade, and hold
+      crypto", says a user can "Create an account with your email", lists swaps across Bitcoin, Ethereum, Solana,
+      Polygon, Base and HyperEVM, SOL staking, and states "Self-custody wallet — your keys, your crypto".
+    sources:
+      - src-apple-lookup-phantom
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1598432977&country=de
+  - id: ev-005
+    statement:
+      The phantom.com homepage (9 Oct 2026) is headed "Your home for trading crypto, predictions, perps,
+      and more" and lists trading, prediction markets, perps, a desktop Terminal, sending money and a prepaid Visa
+      card issued by Lead Bank with Bridge Ventures LLC as programme manager.
+    sources:
+      - src-phantom-homepage
+    retrieved_on: '2026-10-09'
+    url: https://phantom.com/
+  - id: ev-006
+    statement:
+      The help article "Get started with Phantom" describes Phantom as a self-custodial wallet where Phantom
+      "can't access your funds or recover your wallet for you" and lists spot tokens, perps and prediction markets
+      as the markets available after funding.
+    sources:
+      - src-phantom-help-get-started-with-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/get-started-with-phantom-36482144712083
+  - id: ev-007
+    statement:
+      Least Authority's final audit report (7 June 2024) states that for the mobile app (iOS and Android)
+      Phantom stores sensitive data with the React Native library expo-secure-store, and that the browser extension
+      uses its own wrapper with tweetnacl secretbox; no exploitable issues were found in storage.
+    sources:
+      - src-leastauthority-phantom-wallet-audit-2024
+      - src-github-phantom-audit-reports
+    retrieved_on: '2026-10-09'
+    url: https://github.com/phantom/audit-reports/blob/main/Least_Authority-2024.pdf
+  - id: ev-008
+    statement:
+      The same report's Suggestion 2 notes PBKDF2 with 10,000 iterations (SHA-256) for the storage encryption
+      key; status Resolved after Phantom introduced scrypt; Suggestion 1 (missing validation in the ed25519 BIP32
+      implementation) is also marked Resolved.
+    sources:
+      - src-leastauthority-phantom-wallet-audit-2024
+      - src-github-phantom-audit-reports
+    retrieved_on: '2026-10-09'
+    url: https://github.com/phantom/audit-reports/blob/main/Least_Authority-2024.pdf
+  - id: ev-009
+    statement:
+      Help article "Use Face ID in Phantom on mobile" documents optional Face ID or other biometric unlock
+      that relies on the device's security settings, and states "Phantom doesn't support 2FA at this time".
+    sources:
+      - src-phantom-help-use-face-id-in-phantom-on-mobile
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/use-face-id-in-phantom-on-mobile-28951321948179
+  - id: ev-010
+    statement:
+      Help article "Turn on auto-lock" documents a mobile Require-authentication timer from Immediately up
+      to 1 day (requires Face ID or another authentication method); there is no manual lock on mobile.
+    sources:
+      - src-phantom-help-turn-on-auto-lock-in-your-phantom-app
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/turn-on-auto-lock-in-your-phantom-app-28951350406803
+  - id: ev-011
+    statement:
+      Help article "How your funds are stored" states that Phantom stores keys locally on the device and
+      that "your keys never leave your device".
+    sources:
+      - src-phantom-help-how-your-funds-are-stored
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/how-your-funds-are-stored-49409366802067
+  - id: ev-012
+    statement:
+      Help article "Understanding Phantom KMS" states that Phantom's Key Management System stores wallet
+      keys "in secure enclaves instead of on your device", that new wallets created with Google or Apple accounts
+      and the Cash account use KMS, and that signing requests go to a KMS API where a Policy Engine enclave enforces
+      policies (such as spending limits) before a Signer enclave signs.
+    sources:
+      - src-phantom-help-understanding-phantom-kms
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/understanding-phantom-kms-50639521822227
+  - id: ev-013
+    statement:
+      "Coinspect's Wallet Security Ranking (Ethereum wallets) lists Phantom Android 25.40.0 at position
+      3 and Phantom iOS 25.38.0 at position 7; category results Android / iOS: dApp permissions 87.4% / 87.4%, intent
+      verification 91.6% / 91.6%, physical access 55.3% / 55.3%, threat prevention 78.7% / 27.8%. Tested versions
+      are older than 26.32.0."
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-014
+    statement:
+      Coinspect's Phantom Android report (v25.40.0, last updated 12 Dec 2025, overall 80.3) records failed
+      checks including manual wallet lock, robust authentication, clipboard seed-phrase leak prevention, mandatory
+      message review, mismatching SIWE domain detection, token approval management and trusted dApp detection.
+    sources:
+      - src-coinspect-phantom-android-report
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/phantom-android/
+  - id: ev-015
+    statement:
+      'WalletScrutiny review of app.phantom (latest release checked 26.31.1; page dated 9 Oct 2026) gives
+      the verdict "nosource": passed 5 of 7 tests; it states Phantom has a GitHub profile but no source code and the
+      wallet "is currently not verifiable".'
+    sources:
+      - src-walletscrutiny-mobile-app-phantom
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/app.phantom/
+  - id: ev-016
+    statement:
+      'A WhatTheChain check on 9 Oct 2026: anonymous git ls-remote of github.com/phantom/wallet (the repository
+      named in the 2024 Least Authority audit) requires authentication, i.e. it is not public; github.com/phantom/blocklist
+      is public.'
+    sources:
+      - src-github-phantom-wallet-repo-check
+    retrieved_on: '2026-10-09'
+    url: https://github.com/phantom/wallet
+  - id: ev-017
+    statement: The Phantom security page refers to an "open source blocklist" used to warn about phishing sites.
+    sources:
+      - src-phantom-security-page
+    retrieved_on: '2026-10-09'
+    url: https://phantom.com/security
+  - id: ev-018
+    statement:
+      'The phantom/audit-reports repository (last commit 5 Jul 2024) contains two reports: Kudelski Security
+      2021 and Least Authority 2024; the security page links "Read the reports" to it.'
+    sources:
+      - src-github-phantom-audit-reports
+      - src-phantom-security-page
+    retrieved_on: '2026-10-09'
+    url: https://github.com/phantom/audit-reports
+  - id: ev-019
+    statement:
+      Kudelski Security's Phantom Security Assessment v1.0 (7 May 2021; testing 15 Mar to 16 Apr 2021) reviewed
+      commit 008d3d4 of a private phantom-wallet repository and reports 0 High, 1 Medium (public key saved in local
+      storage), 13 Low and 23 Informational findings; finding statuses in the report include Open and Risk Accepted.
+      The report predates the mobile app (first App Store release 30 Jan 2022).
+    sources:
+      - src-kudelski-phantom-security-assessment-2021
+    retrieved_on: '2026-10-09'
+    url: https://github.com/phantom/audit-reports/blob/main/Kudelski-Security-2021.pdf
+  - id: ev-020
+    statement:
+      Least Authority's audit of the Phantom Wallet monorepo (initial review 19 Feb to 3 Apr 2024, verification
+      7 Jun 2024, revisions aea4d38 and 18c5d92) covered the mobile app and browser extension; it reports no issues
+      and two suggestions, both resolved. The auditor's own site announces the audit (8 Jul 2024).
+    sources:
+      - src-leastauthority-phantom-wallet-audit-2024
+    retrieved_on: '2026-10-09'
+    url: https://leastauthority.com/blog/phantom-wallet/
+  - id: ev-021
+    statement: NVD CVE API keyword search "phantom wallet" (9 Oct 2026) returns 0 CVE entries.
+    sources:
+      - src-nvd-search-phantom-wallet
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=phantom%20wallet
+  - id: ev-022
+    statement:
+      Halborn's disclosure of the "Demonic" vulnerability (CVE-2022-32969, announced 15 June 2022) states
+      Halborn worked with MetaMask, Phantom, Brave, xDefi and others to remediate it; the issue concerns browser-extension
+      wallets storing the recovery phrase in browser session-restore data, not the mobile app.
+    sources:
+      - src-halborn-demonic-disclosure
+      - src-nvd-cve-2022-32969
+    retrieved_on: '2026-10-09'
+    url: https://www.halborn.com/disclosures/demonic-vulnerability
+  - id: ev-023
+    statement:
+      Phantom's bug bounty page directs reports to its Cantina programme; the security page states rewards
+      "up to $50,000" for vulnerabilities that may result in loss of user funds.
+    sources:
+      - src-phantom-bug-bounty-page
+      - src-phantom-security-page
+    retrieved_on: '2026-10-09'
+    url: https://phantom.com/bug-bounty
+  - id: ev-024
+    statement:
+      The Cantina programme page for Phantom (live, Cantina-triaged, start date 1 Jul 2026) lists a maximum
+      reward of $100,000 (Critical $100,000, High $12,500, Medium $5,000, Low $500), KYC required to join, and 236
+      findings submitted; this maximum differs from the $50,000 on the maker's security page.
+    sources:
+      - src-cantina-phantom-bounty
+    retrieved_on: '2026-10-09'
+    url: https://cantina.xyz/bounties/5314819f-b0b2-4d39-b953-d02ec74cac1a
+  - id: ev-025
+    statement:
+      Help article "Supported hardware wallets" lists Ledger Nano X, Stax and Flex over Bluetooth for the
+      mobile app and Solana Saga Seed Vault (end of support); Ledger Nano Gen5, Trezor and Tangem are listed as unsupported.
+    sources:
+      - src-phantom-help-supported-hardware-wallets-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/supported-hardware-wallets-in-phantom-46593089236627
+  - id: ev-026
+    statement:
+      Help article "Use a Ledger wallet with the Phantom mobile app" states that some transactions may require
+      enabling blind signing in the Ledger Solana and Ethereum apps, and asks users to review details in Phantom and
+      on the Ledger before confirming.
+    sources:
+      - src-phantom-help-use-a-ledger-wallet-with-the-phantom-mobile-app
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/use-a-ledger-wallet-with-the-phantom-mobile-app-16519929034003
+  - id: ev-027
+    statement:
+      Help article "How your wallet is secured" states that Phantom-created recovery phrases are 12 words,
+      that wallets created with a Google or Apple account also have an exportable Secret Recovery Phrase, and that
+      on mobile access is protected by device authentication.
+    sources:
+      - src-phantom-help-how-your-wallet-is-secured
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/how-your-wallet-is-secured-49409417837843
+  - id: ev-028
+    statement:
+      Help article "Create a new Phantom wallet with a Secret Recovery Phrase" states that Phantom does not
+      keep a copy of the phrase, that Phantom wallets use 12-word phrases, and that 24-word BIP-39 phrases from other
+      apps can be imported.
+    sources:
+      - src-phantom-help-create-a-new-phantom-wallet-with-a-secret-recovery-phrase
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/create-a-new-phantom-wallet-with-a-secret-recovery-phrase-45135465489555
+  - id: ev-029
+    statement:
+      Help article "Create a new Phantom wallet with a Google or Apple account" states that the mobile welcome
+      screen offers Continue with Apple or Continue with Google; a four-digit PIN, where set, is used with the account
+      to restore the wallet; after seven incorrect PIN attempts the encrypted backup on the device is deleted; there
+      is one active wallet per Google or Apple account.
+    sources:
+      - src-phantom-help-create-a-new-phantom-wallet-with-a-google-or-apple-account
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/create-a-new-phantom-wallet-with-a-google-or-apple-account-32775281256851
+  - id: ev-030
+    statement:
+      Help article "Migrate your Phantom wallet to sign in without the PIN" states that wallets created with
+      Google or Apple login are being migrated to Phantom KMS, after which sign-in needs only the Google or Apple
+      account, and that multi-factor authentication "is on our roadmap".
+    sources:
+      - src-phantom-help-migrate-your-phantom-wallet-to-sign-in-without-the-pin
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/migrate-your-phantom-wallet-to-sign-in-without-the-pin-51798225254291
+  - id: ev-031
+    statement:
+      Phantom's Terms of Use (last updated 17 March 2026) describe the Wallet as enabling users to self-custody
+      Digital Assets and maintain control over private keys, and state "Phantom does not have the power to make any
+      transactions on your behalf".
+    sources:
+      - src-phantom-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://phantom.com/terms
+  - id: ev-032
+    statement:
+      Help article "View your recovery phrase or private keys" documents Show Recovery Phrase and per-account
+      Show Private Key; for KMS-backed accounts (Google or Apple wallets) Show Private Key is not available because
+      the key stays in the enclave, while the recovery phrase can be exported; Ledger phrases are not exposed.
+    sources:
+      - src-phantom-help-view-your-recovery-phrase-or-private-keys-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/view-your-recovery-phrase-or-private-keys-in-phantom-25334064171795
+  - id: ev-033
+    statement:
+      'Help article "Supported derivation paths" lists the default bip44Change grouping: Solana m/44''/501''/i''/0'',
+      EVM m/44''/60''/0''/0/i, Bitcoin Native SegWit m/84''/0''/0''/0/i and Taproot m/86''/0''/0''/0/i, plus bip44,
+      Ledger Live and deprecated paths scanned when activity exists.'
+    sources:
+      - src-phantom-help-supported-derivation-paths-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/supported-derivation-paths-in-phantom-12988493966227
+  - id: ev-034
+    statement:
+      Help article "Send Bitcoin using Sparrow wallet" documents exporting the 12-word phrase from Phantom
+      and importing it into Sparrow as a BIP39 seed to send Bitcoin.
+    sources:
+      - src-phantom-help-send-bitcoin-using-sparrow-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/send-bitcoin-using-sparrow-wallet-46238637141523
+  - id: ev-035
+    statement:
+      Help article "Import your Solflare wallet into Phantom" documents moving a Solflare wallet into Phantom
+      by importing its Secret Recovery Phrase.
+    sources:
+      - src-phantom-help-import-your-solflare-wallet-into-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/import-your-solflare-wallet-into-phantom-4431970571795
+  - id: ev-036
+    statement:
+      Help article "Can I manually add a network to Phantom?" states that custom or new networks cannot be
+      added manually; only networks integrated by Phantom are supported.
+    sources:
+      - src-phantom-help-can-i-manually-add-a-network-to-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/can-i-manually-add-a-network-to-phantom-46595961428627
+  - id: ev-037
+    statement:
+      Help article "Transactions Disabled" states that an address can be restricted from sending or swapping
+      in Phantom for a Terms of Use violation, without details given, and that users can export the recovery phrase
+      to another wallet to move funds.
+    sources:
+      - src-phantom-help-transactions-disabled
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/transactions-disabled-48667828879635
+  - id: ev-038
+    statement:
+      Help article "Feature availability by region" states perps are unavailable in the US and UK, tokenized
+      stocks are unavailable in France, Germany, the Netherlands, the UK and the US, and Cash funding via Stripe is
+      limited to the US (except New York) and the EU.
+    sources:
+      - src-phantom-help-feature-availability-by-region
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/feature-availability-by-region-48634486197651
+  - id: ev-039
+    statement:
+      Help article "Can I restore Phantom from iCloud or Google Drive?" states that device cloud backups
+      do not restore wallet access; restore needs the Google or Apple account (and PIN where used) or the recovery
+      phrase.
+    sources:
+      - src-phantom-help-can-i-restore-phantom-from-icloud-or-google-drive
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/can-i-restore-phantom-from-icloud-or-google-drive-48398730321811
+  - id: ev-040
+    statement:
+      Both store listings show the app as free (price 0 in all six App Store storefronts; Google Play shows
+      no in-app purchases, 9 Oct 2026).
+    sources:
+      - src-apple-lookup-phantom
+      - src-gplay-listing-app-phantom
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1598432977&country=de
+  - id: ev-041
+    statement:
+      Help article "Swap crypto in Phantom" states a Phantom fee of 0.85% on most swaps, plus network fees
+      and price impact; for cross-chain swaps the bridge provider fee is folded into the displayed price impact; swapping
+      supported stablecoins into the Cash account is free.
+    sources:
+      - src-phantom-help-swap-crypto-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/swap-crypto-in-phantom-5985106844435
+  - id: ev-042
+    statement:
+      Help article "Understanding cross-chain swaps" names LI.FI (integrating Mayan), Relay, deBridge and
+      Garden as bridge providers; the Terms of Use describe swaps executed on quotes from independent market makers
+      or third-party dapps.
+    sources:
+      - src-phantom-help-understanding-cross-chain-swaps-in-phantom
+      - src-phantom-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/understanding-cross-chain-swaps-in-phantom-51384804802195
+  - id: ev-043
+    statement:
+      Help article "Cash fees" lists 0.85% for swaps into or out of the Cash account (except listed stablecoins),
+      1.75% for debit-card and 3.50% for credit-card funding via Stripe (US and EU), 0.30% for ACH and 1.00% for wires
+      (US only), and fast ACH withdrawal $1.00 + 0.75% (min $1.50).
+    sources:
+      - src-phantom-help-cash-fees
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/cash-fees-44800531617939
+  - id: ev-044
+    statement:
+      'Help article "Third-party onramp providers" lists 19 purchase providers: Alchemy Pay, Banxa, Binance
+      Connect, Blockchain.com, Coinbase, Mercuryo, MoonPay, OnRamp Money, Paybis, PayPal, Revolut, Robinhood Connect,
+      Shift4, Stripe, Swapped, Topper, Transak, Unlimit and Yellow Card.'
+    sources:
+      - src-phantom-help-third-party-onramp-providers-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/third-party-onramp-providers-in-phantom-43288015890707
+  - id: ev-045
+    statement:
+      Help article "Stake SOL with Phantom liquid staking" describes staking SOL for Phantom Staked SOL (PSOL),
+      which accrues staking, MEV and priority-fee rewards.
+    sources:
+      - src-phantom-help-stake-sol-with-phantom-liquid-staking
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/stake-sol-with-phantom-liquid-staking-41210373532307
+  - id: ev-046
+    statement:
+      The Terms of Use name Phantom Technologies, Inc. as the contracting party and state they are governed
+      by the laws of the State of California, with the Federal Arbitration Act governing the arbitration clause; mandatory
+      individual arbitration applies to users in the United States and Canada.
+    sources:
+      - src-phantom-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://phantom.com/terms
+  - id: ev-047
+    statement:
+      SEC EDGAR lists Phantom Technologies, Inc. under CIK 0001868842, state of incorporation Delaware, business
+      address in San Francisco, California, with one Form D filing dated 8 Oct 2021.
+    sources:
+      - src-sec-edgar-cik-1868842
+    retrieved_on: '2026-10-09'
+    url: https://data.sec.gov/submissions/CIK0001868842.json
+  - id: ev-048
+    statement:
+      The Privacy Policy (last updated 7 July 2026) names Phantom Technologies, Inc. and states the Functionality
+      is offered from, and data are stored in, the United States, with contractual safeguards for transfers from the
+      EEA, UK and Switzerland.
+    sources:
+      - src-phantom-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://phantom.com/privacy
+  - id: ev-049
+    statement:
+      In the ESMA interim MiCA CASP register file (retrieved 9 Oct 2026), Phantom's listed onramp providers
+      MoonPay (MoonPay Europe B.V., AFM), Banxa (EU Internet Ventures B.V., AFM), Coinbase (Coinbase Luxembourg S.A.,
+      CSSF), Paybis (SIA Paybis Europe, Latvijas Banka), Revolut (Revolut Digital Assets (Europe) Ltd, CySEC), Robinhood
+      (Robinhood Europe UAB, Bank of Lithuania), Blockchain.com (Blockchain.com Operations (Malta) Limited, MFSA)
+      and Unlimit (Unlimit Crypto Ltd, CySEC) appear; Mercuryo, PayPal, Stripe, Topper, Transak, Alchemy Pay, Binance
+      Connect, OnRamp Money, Shift4, Swapped and Yellow Card do not appear. Phantom Technologies, Inc. does not appear.
+    sources:
+      - src-esma-mica-register
+      - src-phantom-help-third-party-onramp-providers-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-050
+    statement:
+      Help article "Understanding perp trading" states perps in Phantom are powered by Hyperliquid and the
+      perps balance is held on Hyperliquid tied to the user's Ethereum address; Hyperliquid does not appear in the
+      ESMA CASP register file.
+    sources:
+      - src-phantom-help-understanding-perp-trading-in-phantom
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/understanding-perp-trading-in-phantom-52933464501907
+  - id: ev-051
+    statement:
+      Help article "Understanding your Cash account" names Link (identity verification), Stripe (card funding
+      and issuing of the Phantom debit card) and Bridge (US bank deposits and withdrawals) as Cash partners; identity
+      verification is required for Stripe funding, US bank transfers and the card.
+    sources:
+      - src-phantom-help-understanding-your-cash-account
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/understanding-your-cash-account-44799497237395
+  - id: ev-052
+    statement:
+      Exodus Privacy report for app.phantom version 26.30.2 (report created 28 Sep 2026) finds 3 tracker
+      signatures (AppsFlyer, Google CrashLytics, Google Firebase Analytics) and 53 permissions, including ACCESS_FINE_LOCATION,
+      RECORD_AUDIO, CAMERA, SYSTEM_ALERT_WINDOW, AD_ID and ACCESS_ADSERVICES_AD_ID.
+    sources:
+      - src-exodus-privacy-app-phantom
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/app.phantom/latest/
+  - id: ev-053
+    statement:
+      Google Play data safety section for app.phantom declares data shared (app interactions; device or other
+      IDs; crash logs; approximate location) and data collected (app interactions, optional, for analytics and advertising
+      or marketing; device IDs; crash logs, diagnostics; optional email address and user IDs); data encrypted in transit;
+      deletion can be requested.
+    sources:
+      - src-gplay-datasafety-app-phantom
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=app.phantom&hl=en
+  - id: ev-054
+    statement:
+      'The App Store privacy label (US page, 9 Oct 2026) declares Data Not Linked to You: usage data (product
+      interaction) for analytics and app functionality, and diagnostics (crash data); no data linked to the user and
+      no tracking are declared.'
+    sources:
+      - src-apple-appstore-page-phantom
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/phantom-trading-wallet/id1598432977
+  - id: ev-055
+    statement:
+      Help article "Turn anonymous analytics on or off" documents a Share Anonymous Analytics toggle in Settings
+      > Security & Privacy; the article does not state the default.
+    sources:
+      - src-phantom-help-turn-anonymous-analytics-on-or-off
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/turn-anonymous-analytics-on-or-off-43442875159699
+  - id: ev-056
+    statement:
+      The Privacy Policy states Phantom collects usage data and unique device identifiers automatically,
+      processes IP addresses (for security, approximate location, sanctions compliance), uses public wallet addresses
+      to provide and improve the functionality, and may associate wallet addresses with account identifiers such as
+      email or username, with an in-app opt-out.
+    sources:
+      - src-phantom-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://phantom.com/privacy
+  - id: ev-057
+    statement:
+      The security page states "We never track any personally identifiable information or asset balances";
+      the Privacy Policy's statement that wallet addresses may be associated with email or username is a different,
+      more detailed description.
+    sources:
+      - src-phantom-security-page
+      - src-phantom-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://phantom.com/security
+  - id: ev-058
+    statement:
+      Help article "Receive crypto in Phantom" states the wallet has an address for each supported network,
+      shown with copy and QR options; it does not describe a new address per receipt.
+    sources:
+      - src-phantom-help-receive-crypto-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/receive-crypto-in-phantom-4406393831187
+  - id: ev-059
+    statement:
+      Help article "Supported Bitcoin addresses" states Phantom supports Native SegWit (default) and Taproot
+      addresses, and that swaps to Bitcoin default to the Taproot address even if it is not enabled.
+    sources:
+      - src-phantom-help-supported-bitcoin-addresses
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/supported-bitcoin-addresses-21872962238355
+  - id: ev-060
+    statement:
+      The Ledger help article notes that the Ledger desktop app may show different Bitcoin balances than
+      Phantom because Ledger generates new Bitcoin addresses automatically.
+    sources:
+      - src-phantom-help-use-a-ledger-wallet-with-the-phantom-mobile-app
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/use-a-ledger-wallet-with-the-phantom-mobile-app-16519929034003
+  - id: ev-061
+    statement:
+      Help article "Ordinals, rare sats, and BRC-20 tokens" states Phantom no longer supports or protects
+      these assets and that sending BTC may spend satoshis carrying them.
+    sources:
+      - src-phantom-help-ordinals-rare-sats-and-brc-20-tokens
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/ordinals-rare-sats-and-brc-20-tokens-22984230766483
+  - id: ev-062
+    statement:
+      Help article "Understanding Phantom Auth" describes a separate authentication key derived from the
+      recovery phrase that signs verification messages to Phantom's servers so that account names, avatars and usernames
+      sync across devices.
+    sources:
+      - src-phantom-help-understanding-phantom-auth
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/understanding-phantom-auth-32367778944403
+  - id: ev-063
+    statement:
+      Help article "How wallets sync across devices" states that accounts and custom details sync via Phantom
+      Auth; imported private keys do not sync.
+    sources:
+      - src-phantom-help-how-wallets-sync-across-devices-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/how-wallets-sync-across-devices-in-phantom-41898802028179
+  - id: ev-064
+    statement:
+      'The mobile steps in the recovery-phrase setup article are: open the app, More Options > Create Recovery
+      Phrase, write down the phrase, tap "OK, I Saved It" and confirm, create a username, optional referral code,
+      optional trader follows, optional device authentication; the article does not describe a word-check quiz.'
+    sources:
+      - src-phantom-help-create-a-new-phantom-wallet-with-a-secret-recovery-phrase
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/create-a-new-phantom-wallet-with-a-secret-recovery-phrase-45135465489555
+  - id: ev-065
+    statement:
+      Help article "Security tips for Phantom users" states Phantom simulates every transaction before signing
+      and shows a plain-language preview with warnings for suspicious activity.
+    sources:
+      - src-phantom-help-security-tips-for-phantom-users
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/security-tips-for-phantom-users-13515761228051
+  - id: ev-066
+    statement:
+      Help article "Let an app confirm transactions on your behalf" documents an opt-in Auto-Confirm for
+      supported dapps (up to ten transactions per minute for two hours), stopped when Phantom detects suspicious activity.
+    sources:
+      - src-phantom-help-let-an-app-confirm-transactions-on-your-behalf
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/let-an-app-confirm-transactions-on-your-behalf-19385761078547
+  - id: ev-067
+    statement:
+      Help article "What if I lost my recovery phrase, private key, or PIN?" states that Phantom cannot recover
+      these credentials and, if the user is logged out everywhere without a backup, there is no way to restore access.
+    sources:
+      - src-phantom-help-what-if-i-lost-my-recovery-phrase-private-key-or-pin
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/what-if-i-lost-my-recovery-phrase-private-key-or-pin-4406393755411
+  - id: ev-068
+    statement:
+      Help article "Contact Phantom Support" states support is available in English through an in-app chatbot
+      that can open a ticket, with follow-up by email; there is no support phone number or public email address.
+    sources:
+      - src-phantom-help-contact-phantom-support
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/contact-phantom-support-6953810233619
+  - id: ev-069
+    statement:
+      Help article "Supported display languages" documents a Display Language setting but does not list the
+      languages; the App Store lists English as the only app language.
+    sources:
+      - src-phantom-help-supported-display-languages-in-phantom
+      - src-apple-lookup-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/supported-display-languages-in-phantom-5969997960467
+  - id: ev-070
+    statement:
+      Help article "Supported networks (chains)" lists Solana, Ethereum, Robinhood Chain, Arc, HyperEVM,
+      Bitcoin (Native SegWit/Taproot), Base, Polygon and BNB Chain as supported, and Arbitrum, Optimism, Avalanche,
+      Unichain and Linea as unsupported.
+    sources:
+      - src-phantom-help-supported-networks-chains-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/supported-networks-chains-in-phantom-41372840389651
+  - id: ev-071
+    statement:
+      Help article "Use testnets in Phantom" lists test networks for Solana (Testnet, Devnet), Ethereum Sepolia,
+      Base Sepolia, Polygon Amoy, HyperEVM, Robinhood Chain and Arc; the Bitcoin row shows no test network.
+    sources:
+      - src-phantom-help-use-testnets-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/use-testnets-in-phantom-5997313271699
+  - id: ev-072
+    statement:
+      App Store lookup (DE storefront, 29 Oct 2026) returns Phantom (id 1598432977) version 26.35.0, released
+      26 Oct 2026, seller Phantom Technologies Incorporated, minimum iOS 16.0, languages EN; Google Play (country
+      de) lists app.phantom version 26.35.0, updated 28 Oct 2026, 10,000,000+ installs.
+    sources:
+      - src-apple-lookup-phantom
+      - src-gplay-listing-app-phantom
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1598432977&country=de
+  - id: ev-073
+    statement:
+      The six screenshots of the DE App Store listing (26.35.0, German captions, retrieved 29 Oct 2026) show
+      a home screen with a Cash line and token balances in euro, a SOL-to-ETH swap, token and perps lists (silver,
+      crude oil, platinum perps), a chat-style social feed and user profiles with followers; none shows the first-run
+      welcome screen.
+    sources:
+      - src-apple-lookup-phantom
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1598432977&country=de
+  - id: ev-074
+    statement: NVD keyword searches "phantom wallet" and "phantom.app" (29 Oct 2026) return 0 entries.
+    sources:
+      - src-nvd-search-phantom-wallet
+      - src-nvd-search-phantom-app
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=phantom%20wallet
+  - id: ev-075
+    statement:
+      The phantom/audit-reports repository holds two reports on 29 Oct 2026 (Kudelski-Security-2021.pdf,
+      Least_Authority-2024.pdf), no newer audit; the walletsrecovery.org data file (last updated 9 Jun 2026) has no
+      Phantom entry.
+    sources:
+      - src-github-phantom-audit-reports
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-29'
+    url: https://github.com/phantom/audit-reports
+  - id: ev-076
+    statement:
+      Phantom help article "Create a new Phantom wallet with Google or Apple" (read 29 Oct 2026) says to
+      tap "Continue with Apple" or "Continue with Google" on the welcome screen; the recovery-phrase article says
+      to tap "More Options > Create Recovery Phrase" on the welcome screen, so the seed wallet sits behind a secondary
+      option. The recovery-phrase flow ends with "OK, I Saved It" and a confirmation; no word check is described.
+    sources:
+      - src-phantom-help-create-a-new-phantom-wallet-with-a-google-or-apple-account
+      - src-phantom-help-create-a-new-phantom-wallet-with-a-secret-recovery-phrase
+    retrieved_on: '2026-10-29'
+    url: https://help.phantom.com/articles/create-a-new-phantom-wallet-with-a-recovery-phrase-45135465489555
+  - id: ev-077
+    statement:
+      Phantom help article "Understand Phantom KMS" states that new wallets created with Google or Apple
+      and the Cash account use KMS; keys are held in Phantom-operated secure enclaves; each signing request is signed
+      by an authenticator keypair stored in Phantom on the device, checked in a Policy Engine enclave that enforces
+      policies (such as spending limits) before a Signer enclave signs; the user "can export" the keys they control.
+    sources:
+      - src-phantom-help-understanding-phantom-kms
+    retrieved_on: '2026-10-29'
+    url: https://help.phantom.com/articles/understand-phantom-kms-50639521822227
+  - id: ev-078
+    statement:
+      'Phantom "Feature availability by region" (read 29 Oct 2026): adding Cash through Stripe is available
+      in the US (except New York) and the EU; the debit card, bank transfers and withdrawals to a bank are US-only;
+      perps are global except the US, the UK and US-sanctioned jurisdictions; World prediction markets and tokenized
+      stocks are not available in Germany.'
+    sources:
+      - src-phantom-help-feature-availability-by-region
+    retrieved_on: '2026-10-29'
+    url: https://help.phantom.com/articles/feature-availability-by-region-48634486197651
+  - id: ev-079
+    statement:
+      Phantom onramp article (read 29 Oct 2026) lists 19 providers (Alchemy Pay, Banxa, Binance Connect,
+      Blockchain.com, Coinbase, Mercuryo, MoonPay, OnRamp Money, Paybis, PayPal, Revolut, Robinhood Connect, Shift4,
+      Stripe, Swapped, Topper, Transak, Unlimit, Yellow Card) with no breakdown by country; the providers offered
+      to a German user are therefore not stated.
+    sources:
+      - src-phantom-help-third-party-onramp-providers-in-phantom
+    retrieved_on: '2026-10-29'
+    url: https://help.phantom.com/articles/third-party-onramp-providers-in-phantom-43288015890707
+  - id: ev-080
+    statement:
+      Phantom help article on anonymous analytics says Phantom does not use personal information for analytics
+      and that "Share Anonymous Analytics" can be toggled under Settings > Security & Privacy; it does not state the
+      default.
+    sources:
+      - src-phantom-help-turn-anonymous-analytics-on-or-off
+    retrieved_on: '2026-10-29'
+    url: https://help.phantom.com/articles/turn-anonymous-analytics-on-or-off-43442875159699
+  - id: ev-081
+    statement:
+      Phantom Privacy Policy (last updated 7 Jul 2026) names Phantom Technologies, Inc.; its section for
+      individuals in Europe covers transfers to the US with contractual safeguards; the policy names no EU or UK representative
+      and no EU entity, and does not name AppsFlyer, Firebase or other analytics vendors (it refers to service providers
+      in general).
+    sources:
+      - src-phantom-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://phantom.com/privacy
+  - id: ev-082
+    statement:
+      'Phantom bounty on Cantina (read 29 Oct 2026): live since 1 Jul 2026, Cantina-triaged, maximum reward
+      $100,000 (client-side applications up to $50,000 for critical); in-scope assets include the Chrome extension
+      and the mobile apps on iOS (App Store id 1598432977) and Android (app.phantom); 270 findings submitted. Updates
+      the bounty facts recorded on 9 Oct 2026.'
+    sources:
+      - src-cantina-phantom-bounty
+    retrieved_on: '2026-10-29'
+    url: https://cantina.xyz/bounties/5314819f-b0b2-4d39-b953-d02ec74cac1a
+  - id: ev-083
+    statement:
+      'Recorded searches (29 Oct 2026): the Phantom Help Center search returns no results for "passphrase"
+      and "walletconnect"; the derivation-path article does not mention a passphrase; the developer documentation
+      index (docs.phantom.com/llms.txt) describes mobile deep links via universal links "Currently Solana only" and
+      Phantom Connect SDKs, and does not mention WalletConnect or the Solana Mobile Wallet Adapter.'
+    sources:
+      - src-phantom-help-search-results
+      - src-phantom-help-supported-derivation-paths-in-phantom
+      - src-phantom-docs-llms-txt
+    retrieved_on: '2026-10-29'
+    url: https://docs.phantom.com/llms.txt
+  - id: ev-084
+    statement:
+      'Customer-data incident search (29 Oct 2026, web search "Phantom wallet data breach"): results concern
+      fund thefts, a lawsuit and address-poisoning warnings about Phantom Chat, not a customer-data incident at Phantom
+      or a processor; no Phantom notice of a data incident was found. The BaFin search for Hyperliquid returned HTTP
+      403 (not read).'
+    sources:
+      - src-bafin-search-hyperliquid
+    retrieved_on: '2026-10-29'
+    url: https://www.bafin.de/SiteGlobals/Forms/Suche/Expertensuche_Formular.html?templateQueryString=Hyperliquid
+  - id: ev-085
+    statement:
+      'Solflare help article (2 Apr 2026, read 29 Oct 2026) "Can I import a recovery phrase from other wallets
+      like MetaMask, Phantom, Jupiter, or Backpack?" answers yes: any Solana recovery phrase works regardless of the
+      wallet it was created in, with access to all wallets linked to that phrase.'
+    sources:
+      - src-solflare-help-can-i-import-a-recovery-phrase-from-other-wallets-like
+    retrieved_on: '2026-10-29'
+    url: https://help.solflare.com/en/articles/14430013-can-i-import-a-recovery-phrase-from-other-wallets-like-metamask-phantom-jupiter-or-backpack
+  - id: ev-086
+    statement:
+      'IOSCO I-SCAN keyword searches (30 Oct 2026, browser): "Phantom" returns 13 results, none naming Phantom
+      Technologies, Inc. or phantom.com (clone and look-alike sites; warning 41805 by the Thailand SEC of 14 Oct 2025
+      concerns an "APP Phantom" account without URL); no warnings for Hyperliquid, Transak, Mercuryo, Topper, Alchemy
+      Pay, Binance Connect, Swapped or Yellow Card; "Stripe" returns only "Stripemarkets" (Alberta SC, 2024). Uphold
+      is covered by CSSF warning 6751 (recorded earlier).'
+    sources:
+      - src-iosco-iscan-search-phantom-partners-gap2
+      - src-iosco-iscan-warning-6751-uphold
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=Phantom
+  - id: ev-087
+    statement:
+      The help article "Buy tokens instantly with Apple Pay or Google Pay" (read 30 Oct 2026) names Crossmint
+      as the provider of in-app token purchases on Solana (up to USD 1,000 per day, no identity verification; fees
+      shown on the review screen before payment). The ESMA MiCA register file (latest update 29 Oct 2026) lists CROSSMINT
+      EUROPE S.L. (CNMV, authorised 26 Jun 2026, custody, exchange for funds and transfer services, passported to
+      DE and the other EEA states); BaFin's company database has no entry for Crossmint (it does not list MiCA passports).
+      Crossmint is not in the 19-provider onramp list (ev-079).
+    sources:
+      - src-phantom-help-buy-tokens-apple-pay-google-pay
+      - src-esma-mica-search-gap2-g1
+      - src-bafin-unternehmensdatenbank-search-gap2-g1
+    retrieved_on: '2026-10-30'
+    url: https://help.phantom.com/articles/buy-tokens-instantly-with-apple-pay-or-google-pay-56465073439763
+  - id: ev-088
+    statement:
+      The ESMA MiCA files (CASPS.csv latest update 29 Oct 2026, NCASP.csv; downloaded 30 Oct 2026) still
+      contain no entry for Hyperliquid, Transak, Mercuryo, Alchemy Pay, Swapped, Yellow Card, Topper/Uphold, Stripe
+      or Binance; the BaFin Unternehmensdatenbank (30 Oct 2026) has no entry for Phantom or any of these names, nor
+      for the MiCA-passported MoonPay (absence there is not conclusive). The bafin.de warnings search returned HTTP
+      403 (nginx).
+    sources:
+      - src-esma-mica-search-gap2-g1
+      - src-bafin-unternehmensdatenbank-search-gap2-g1
+    retrieved_on: '2026-10-30'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-089
+    statement:
+      The help article "Understand Phantom KMS" (updated about 27 Oct 2026, read 30 Oct 2026) states that
+      each KMS signing request is signed with an "authenticator keypair that lives on your device", a key separate
+      from the wallet keys that "is stored in Phantom on your device"; it does not say whether it is kept in the iOS
+      Keychain/Android Keystore, bound to the device only or to biometrics.
+    sources:
+      - src-phantom-help-understanding-phantom-kms
+    retrieved_on: '2026-10-30'
+    url: https://help.phantom.com/articles/understand-phantom-kms-50639521822227
+  - id: ev-090
+    statement:
+      The help article "Create a new Phantom wallet with Google or Apple" (read 30 Oct 2026) lists device
+      authentication (Face ID or fingerprint) as an optional last setup step on mobile ("Optionally, turn on device
+      authentication ... This unlocks Phantom on your current device only"); a four-digit PIN, where a wallet uses
+      one, deletes the encrypted backup on that device after seven wrong attempts.
+    sources:
+      - src-phantom-help-create-a-new-phantom-wallet-with-a-google-or-apple-account
+    retrieved_on: '2026-10-30'
+    url: https://help.phantom.com/articles/create-a-new-phantom-wallet-with-google-or-apple-32775281256851
+  - id: ev-091
+    statement:
+      The help article "Send tokens from Phantom" (read 30 Oct 2026) describes a mobile review step showing
+      "the recipient, payment token, network fees, and amount" before confirmation, a possible warning when sending
+      to a new address, and an "Invalid format" error when the address format does not match the selected network
+      (e.g. a Solana token to a non-Solana address); whether the review shows the full address is not stated.
+    sources:
+      - src-phantom-help-send-tokens-from-phantom
+    retrieved_on: '2026-10-30'
+    url: https://help.phantom.com/articles/send-tokens-from-phantom-5530158379539
+  - id: ev-092
+    statement:
+      Coinspect's Phantom Android report (read 30 Oct 2026) still covers version 25.40.0 (a check last updated
+      21 Oct 2025); no Coinspect report on a 26.x version is published.
+    sources:
+      - src-coinspect-phantom-android-report
+    retrieved_on: '2026-10-30'
+    url: https://wallets.coinspect.com/reports/phantom-android/
+  - id: ev-093
+    statement:
+      'The Google Play data-safety section for app.phantom (read 30 Oct 2026, DE storefront) declares data
+      shared with other companies: device or other IDs (app functionality, analytics), crash logs (fraud prevention,
+      security and compliance), approximate location (app functionality, analytics) and app interactions (analytics);
+      collected app interactions are also used for "Advertising or marketing" (optional).'
+    sources:
+      - src-gplay-datasafety-app-phantom
+    retrieved_on: '2026-10-30'
+    url: https://play.google.com/store/apps/datasafety?id=app.phantom&hl=en
+  - id: ev-094
+    statement:
+      'The latest Exodus Privacy report (version 26.30.2, 28 Sep 2026, Google Play APK) lists 53 permissions
+      and these trackers: AppsFlyer (analytics), Google CrashLytics (crash reporting), Google Firebase Analytics (analytics).
+      Same version and trackers as ev-052; adds the Exodus categories (AppsFlyer: analytics). Exodus notes that static
+      analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-app-phantom
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/app.phantom/latest/
+  - id: ev-095
+    statement:
+      Trust Wallet's guide 'How to import your Phantom wallet to Trust Wallet' (published 16 Oct 2023, updated
+      17 Jul 2026) documents importing a Phantom secret phrase into Trust Wallet's multi-coin wallet; it does not
+      state which networks' accounts are restored (Solana, EVM or Bitcoin) and gives no derivation paths.
+    sources:
+      - src-trustwallet-guide-import-phantom-phantom-wallet
+    retrieved_on: '2026-11-05'
+    url: https://trustwallet.com/blog/guides/how-to-import-your-phantom-wallet-to-trust-wallet
+  - id: ev-096
+    statement:
+      The CSSF warning of 23 Feb 2018 (re-read 5 Nov 2026, still published) concerns the website www.uphold.com,
+      where an entity named Uphold claimed CSSF regulatory coverage; the CSSF states the entity Uphold is not regulated
+      by it and holds no authorisation to provide financial or payment services in or from Luxembourg.
+    sources:
+      - src-cssf-warning-uphold-2018
+    retrieved_on: '2026-11-05'
+    url: https://www.cssf.lu/en/2018/02/warning-concerning-the-website-www-uphold-com/
+  - id: ev-097
+    statement: The ESMA interim MiCA register file of CASPs (downloaded 5 Nov 2026) has no entry for Uphold or Topper.
+    sources:
+      - src-esma-mica-search-gap2-g7
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv

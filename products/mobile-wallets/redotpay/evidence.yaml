@@ -1,0 +1,476 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-10). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/redotpay
+items:
+  - id: ev-001
+    statement:
+      'The App Store lookup API returns "RedotPay: Crypto Card & Pay" (id 6449689356, seller Red Dot Technology
+      Limited, free) at version 3.14.3, released 28 Sep 2026, minimum iOS 15.0, in each of the US, GB, DE, AT, CH and ES
+      storefronts on 10 Oct 2026 (ES storefront title "RedotPay: Tarjeta Cripto & Pay"); first release 13 Jun 2023.'
+    sources:
+      - src-apple-lookup-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=6449689356&country=de
+  - id: ev-002
+    statement:
+      'Google Play lists "RedotPay: Crypto Card & Pay" (com.redotpay) by Red Dot Technology Limited at version
+      3.14.3, updated 5 Oct 2026, 5,000,000+ installs, released 9 Jun 2023, category Finance, no ads, no in-app purchases;
+      no per-country availability is shown.'
+    sources:
+      - src-gplay-listing-com-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/details?id=com.redotpay
+  - id: ev-003
+    statement:
+      The help article "Location-Based Access Restrictions" (dated 28 Aug 2026) states that RedotPay services
+      are unavailable in a list of 38 countries and regions, including the United States, Croatia, Slovenia, Russia and
+      Mainland China, and that users located there "will not be able to access the app". GB, DE, AT, CH and ES are not
+      on the list.
+    sources:
+      - src-redotpay-help-location-restrictions
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/14252906-location-based-access-restrictions
+  - id: ev-004
+    statement:
+      The help article "Unsupported Countries/Regions" (dated 28 Aug 2026) states that citizens of the listed
+      countries, including the United States, cannot complete identity verification or use RedotPay's services; GB, DE,
+      AT, CH and ES are not listed.
+    sources:
+      - src-redotpay-help-unsupported-countries
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10339263-unsupported-countries-regions
+  - id: ev-005
+    statement:
+      The App Store and Google Play descriptions (version 3.14.3) describe RedotPay as a "stablecoin-based card
+      and all-in-one payment app" with virtual and physical cards, ATM withdrawals, a crypto credit account, EUR and GBP
+      currency accounts, global payouts, a multi-currency wallet, internal transfers, gifts and a referral programme; the
+      Google Play text adds instant swap, a P2P marketplace and USDC/USDT "Earn" with daily interest.
+    sources:
+      - src-apple-lookup-redotpay
+      - src-gplay-listing-com-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=6449689356&country=us
+  - id: ev-006
+    statement:
+      WalletScrutiny (latest release seen 3.14.3; page updated 9 Oct 2026) gives RedotPay the verdict "Custodial
+      - The provider holds the keys" (passed 4 of 7 tests; source code not evaluated). Its analysis states that by default
+      balances are held in RedotPay-managed accounts and the platform controls private keys, citing the General Terms.
+    sources:
+      - src-walletscrutiny-mobile-com-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/mobile/com.redotpay/
+  - id: ev-007
+    statement:
+      WalletScrutiny's analysis reports that RedotPay also offers an optional self-custody wallet in which RedotPay
+      states it has no control over the assets, but that using the card requires locking "Acceptable Tokens" into a smart-contract
+      vault from which assets can be frozen, converted and deducted under RedotPay-defined terms, and that the self-custody
+      wallet is reached only after KYC; WalletScrutiny keeps the overall verdict custodial.
+    sources:
+      - src-walletscrutiny-mobile-com-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/mobile/com.redotpay/
+  - id: ev-008
+    statement: WalletScrutiny states that the RedotPay app is not source-available.
+    sources:
+      - src-walletscrutiny-mobile-com-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/mobile/com.redotpay/
+  - id: ev-009
+    statement:
+      The help article "What Is Know Your Transaction (KYT)?" (dated 4 Sep 2026) states that RedotPay screens
+      transactions in real time and, on suspected suspicious or unlawful activity, may hold a transaction for review, freeze
+      an account, decline funds, request further materials or report to authorities; it names sanctions breaches, links
+      to crime and "withdrawing funds immediately after a deposit with no clear reason" as triggers.
+    sources:
+      - src-redotpay-help-kyt
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10339287-what-is-know-your-transaction-kyt
+  - id: ev-010
+    statement:
+      A 2026 RedotPay announcement states that deposits and withdrawals to or from HTX-linked addresses are not
+      supported and that such transfers may be held for additional compliance or risk-control checks.
+    sources:
+      - src-redotpay-help-htx-transfers
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/17332256-important-update-on-transfers-involving-htx
+  - id: ev-011
+    statement:
+      The help article "How Do I Delete My Account?" (dated 26 Jul 2026) states that deleting an account cancels
+      all cards, deletes transaction records and treats any remaining assets as "voluntarily abandoned"; deletion becomes
+      permanent after 15 days, and a verified identity stays linked so a new account cannot be created.
+    sources:
+      - src-redotpay-help-delete-account
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10522092-how-do-i-delete-my-account
+  - id: ev-012
+    statement:
+      The help article on locked accounts (dated 26 Jul 2026) states that an account locks for 24 hours after
+      five consecutive wrong password attempts, with an email alert, while the card stays active.
+    sources:
+      - src-redotpay-help-account-locked
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10521677-what-should-i-do-if-my-account-is-locked
+  - id: ev-013
+    statement:
+      RedotPay help articles (dated 26 Jul 2026) list passkey, email, phone number and Google Authenticator as
+      account security methods and give six steps to create a passkey under Profile > Security > Passkey.
+    sources:
+      - src-redotpay-help-secure-account
+      - src-redotpay-help-passkey
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10339300-how-do-i-secure-my-redotpay-account
+  - id: ev-014
+    statement:
+      The App Store description (3.14.3) lists "2FA, passkeys, anti-phishing codes, and gesture passwords" as
+      account protection and states the app is "Authorized in multiple regions for money services, custody, and crypto
+      services", without naming the licences.
+    sources:
+      - src-apple-lookup-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=6449689356&country=us
+  - id: ev-015
+    statement:
+      The help article "How Do I Create a RedotPay Account?" (dated 26 Jul 2026) gives three sign-up steps - enter
+      an email address, enter the emailed verification code, create a password.
+    sources:
+      - src-redotpay-help-create-account
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10521757-how-do-i-create-a-redotpay-account
+  - id: ev-016
+    statement:
+      The help article "Identity Verification Requirements" (dated 4 Sep 2026) states that verification needs
+      personal details, a photo of an original ID, a face scan, a residential address and a 4-5 question questionnaire,
+      sometimes a personal statement; users must be 18 or older and only one verified account per person is allowed.
+    sources:
+      - src-redotpay-help-identity-verification
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10920717-identity-verification-requirements
+  - id: ev-017
+    statement:
+      The help article on withdrawals (dated 28 Jul 2026) describes on-chain withdrawal to an external wallet
+      or platform in seven steps (choose asset and network, paste the destination address, complete verification) and requires
+      the balance to exceed a minimum withdrawal amount.
+    sources:
+      - src-redotpay-help-withdraw-crypto
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10339292-how-do-i-withdraw-crypto-from-redotpay-to-another-wallet-or-platform
+  - id: ev-018
+    statement:
+      The help article "RedotPay Services and Features" (dated 24 Jul 2026) lists BTC, ETH, BNB, SOL, S, SUI,
+      TRX, XRP, USDT and USDC as supported assets for payments and deposits and states services are available in over 100
+      countries.
+    sources:
+      - src-redotpay-help-services-and-features
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/11070044-redotpay-services-and-features
+  - id: ev-019
+    statement:
+      The help article on supported cryptocurrencies (dated 21 Jul 2026) states each asset is accepted only on
+      specific networks shown in the app, that deposits below a minimum after network fees are not credited, and that supported
+      assets and networks may change.
+    sources:
+      - src-redotpay-help-supported-cryptocurrencies
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10693364-supported-cryptocurrencies-networks-minimum-deposits
+  - id: ev-020
+    statement:
+      The card fee table (article dated 24 Jul 2026, table effective 1 Dec 2025) lists a virtual card application
+      fee of USD 10.00, a physical card application fee of USD 100.00, virtual card replacement USD 5.00 (first) and USD
+      10.00 (each later), and account maintenance waived.
+    sources:
+      - src-redotpay-help-card-fees
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10339271-redotpay-card-limitations-fees
+  - id: ev-021
+    statement:
+      The same fee table lists a 1.00% transaction fee described as the cryptocurrency conversion fee, 1.20% for
+      non-default currency transactions, ATM withdrawal fees of 2.00% (HKD card) or 2%/3% depending on monthly volume (USD
+      card), USD 0.20 per small transaction after five free per month and USD 0.50 per declined transaction after three
+      free per month; deposits are free.
+    sources:
+      - src-redotpay-help-card-fees
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10339271-redotpay-card-limitations-fees
+  - id: ev-022
+    statement:
+      The help article on exchange rates (dated 23 Jul 2026) states that card transactions convert crypto to USD
+      at a weighted average rate of the top five global cryptocurrency exchanges; the exchanges are not named.
+    sources:
+      - src-redotpay-help-exchange-rate
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/10621392-how-is-the-cryptocurrency-exchange-rate-determined
+  - id: ev-023
+    statement:
+      The help article "Getting Started with RedotPay Earn" (dated 21 Jul 2026) describes Earn as "a feature from
+      RedotPay Panama" for USDC and USDT, minimum subscription 100 USDC/USDT, with daily rewards computed as confirmed
+      funds x annual rate / 365.
+    sources:
+      - src-redotpay-help-earn
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/11828476-getting-started-with-redotpay-earn
+  - id: ev-024
+    statement:
+      The help article on RedotPay Trade (beta perpetual futures; dated 4 Sep 2026) lists Austria, Germany, Spain,
+      the United Kingdom and the United States among the jurisdictions where opening new positions is restricted; Switzerland
+      is not listed.
+    sources:
+      - src-redotpay-help-trade-availability
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/16816231-where-is-redotpay-trade-beta-testing-available
+  - id: ev-025
+    statement:
+      A help article on the Personal Funding Account (dated 23 Jul 2026) states fiat funds are held with "licensed,
+      regulated financial partners" without naming them.
+    sources:
+      - src-redotpay-help-pfa-funds-held
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/articles/11990941-are-my-funds-safe-in-a-personal-funding-account
+  - id: ev-026
+    statement:
+      The ESMA interim MiCA register of authorised CASPs (CASPS.csv, retrieved 10 Oct 2026) contains no entry
+      for RedotPay, Red Dot Technology or a RedotPay-named entity.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-10'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-027
+    statement:
+      The App Store and Google Play descriptions cite "Money Lender's Licence No. [1550/2024]"; the Hong Kong
+      Companies Registry lists of existing, applied, expired and dismissed money lenders licences (as at 31 Aug 2026) contain
+      no licence numbered 1550/2024 and no licensee named RedotPay or Red Dot Technology, so the licence holder could not
+      be confirmed from the register.
+    sources:
+      - src-hk-cr-money-lenders-licensees-list
+    retrieved_on: '2026-10-10'
+    url: https://www.cr.gov.hk/en/statistics/docs/ml_licensees2.pdf
+  - id: ev-028
+    statement:
+      FinCEN MSB Registrant Search business-name queries "redotpay" and "redot" on 10 Oct 2026 returned no record;
+      "red dot" returned "Red Dot Payment Inc" (Kalispell, MT, registered 5 Aug 2025) and "Red Dot Payment (US), LLC" (Hoboken,
+      NJ, received 30 Sep 2026), whose link to RedotPay is not stated in the register.
+    sources:
+      - src-fincen-msb-search-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://msb.fincen.gov/
+  - id: ev-029
+    statement:
+      A trade-press report (13 Mar 2026, secondary) states RedotPay announced registration as a Money Services
+      Business with FinCEN and in Canada and a VASP licence in Argentina, and that under the FinCEN registration it does
+      not serve US citizens; these registrations were not confirmed in an official register in this pass.
+    sources:
+      - src-cfotech-redotpay-licences-2026-03
+    retrieved_on: '2026-10-10'
+    url: https://cfotech.co.uk/story/redotpay-expands-global-crypto-payments-with-new-licences
+  - id: ev-030
+    statement:
+      The Google Play data-safety section for com.redotpay (retrieved 10 Oct 2026) declares no data shared with
+      third parties and lists as collected only precise location (optional, analytics) and crash logs (analytics); data
+      is encrypted in transit and deletion can be requested.
+    sources:
+      - src-gplay-datasafety-com-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/datasafety?id=com.redotpay&hl=en
+  - id: ev-031
+    statement:
+      The App Store privacy label (US page, retrieved 10 Oct 2026) declares "Data Used to Track You" - usage data;
+      data linked to the user - identifiers (device ID) and usage data for third-party advertising, analytics and app functionality;
+      data not linked - coarse location, usage data and diagnostics.
+    sources:
+      - src-apple-appstore-page-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/us/app/redotpay-crypto-card-pay/id6449689356
+  - id: ev-032
+    statement:
+      The App Store page lists the app languages as English plus 14 others (Arabic, French, Hindi, Japanese, Korean,
+      Polish, Portuguese, Romanian, Simplified Chinese, Spanish, Thai, Traditional Chinese, Turkish, Urdu); German is not
+      listed. It requires iOS 15.0 or later and runs on Apple-silicon Macs and Vision Pro.
+    sources:
+      - src-apple-appstore-page-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/us/app/redotpay-crypto-card-pay/id6449689356
+  - id: ev-033
+    statement:
+      The RedotPay Help Center (Intercom) is offered in Arabic, Bengali, English, French, Portuguese, Simplified
+      Chinese and Spanish, with 261 English articles in 71 collections on 10 Oct 2026; the store listings name support@redotpay.com
+      and a complaints link, and the help articles state 24/7 support.
+    sources:
+      - src-redotpay-help-centre-index
+      - src-redotpay-help-services-and-features
+      - src-gplay-listing-com-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://helpcenter.redotpay.com/en/
+  - id: ev-034
+    statement: An NVD keyword search for "redotpay" on 10 Oct 2026 returned no CVE records.
+    sources:
+      - src-nvd-search-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=redotpay
+  - id: ev-035
+    statement:
+      The Google Play listing names the privacy policy at http://www.redotpay.com/privacy/ and the website www.redotpay.com;
+      both returned HTTP 403 (Akamai "Access Denied") to the research shell on 10 Oct 2026, as did www.redotpay.com/terms/general
+      and /terms/self-custody-wallet-etc, so the terms of service and privacy policy were not read.
+    sources:
+      - src-gplay-listing-com-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/details?id=com.redotpay
+  - id: ev-036
+    statement:
+      'Exodus Privacy report for com.redotpay (the Android app), version 3.0.2, created Jan. 26, 2026, 5:15 p.m.:
+      0 tracker code signatures found (none) and 49 declared permissions. Exodus notes that static analysis is not proof
+      of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-redotpay
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.redotpay/latest/
+  - id: ev-037
+    statement:
+      'App Store lookup (DE storefront, 29 Oct 2026) returns RedotPay: Crypto Card & Pay version 3.14.6, released
+      23 Oct 2026, seller Red Dot Technology Limited, free, minimum iOS 15.0, 15 declared languages without German; Google
+      Play queried for Germany shows version 3.14.6, updated 22 Oct 2026, 5,000,000+ installs, developer Red Dot Technology
+      Limited, no ads, no in-app purchases. Updates ev-001 and ev-002.'
+    sources:
+      - src-apple-lookup-redotpay
+      - src-gplay-listing-com-redotpay
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=6449689356&country=de
+  - id: ev-038
+    statement:
+      'RedotPay General Terms (last updated 15 Oct 2026, read in a browser 29 Oct 2026) name the providing group:
+      Red F. Technology Limited (HK BR 75073741, loans), Red Dot Technology Limited (HK BR 73323716), Red Dot Trust Limited
+      (HK BR 75771638, the Custodian of custodian accounts), RedotX (Tango) Limited Argentine Branch (CNV VASP register
+      no. 144), RedotX Global (Panama) S.A. (Earn, P2P, crypto transfers) and Red Dot Payment Inc. (Montana, MSB registration
+      31000307035339; swaps and fiat remittance).'
+    sources:
+      - src-redotpay-terms-general
+    retrieved_on: '2026-10-29'
+    url: https://www.redotpay.com/terms/general
+  - id: ev-039
+    statement:
+      'RedotPay General Terms clause 23 (15 Oct 2026): Hong Kong law governs unless a part states otherwise, with
+      HKIAC arbitration seated in Hong Kong; clause 4.4(a) has the user confirm that promotion outside Hong Kong may require
+      a licence and that the user registers on their own initiative without solicitation.'
+    sources:
+      - src-redotpay-terms-general
+    retrieved_on: '2026-10-29'
+    url: https://www.redotpay.com/terms/general
+  - id: ev-040
+    statement:
+      RedotPay General Terms clause 13.1 (15 Oct 2026) allow the group, "without notice and in its sole and absolute
+      discretion", to terminate, suspend or limit the account, including freezing or closing custodian accounts, the smart
+      contract vault or virtual account, for reasons including internal risk monitoring; clause 13.11 allows forfeiting
+      refunds not claimed within 3 years and clause 13.13 an account maintenance fee on balances of suspended accounts.
+    sources:
+      - src-redotpay-terms-general
+    retrieved_on: '2026-10-29'
+    url: https://www.redotpay.com/terms/general
+  - id: ev-041
+    statement:
+      'RedotPay Terms Part D (read 29 Oct 2026): with the optional self-custody wallet the group states it has
+      no control over the wallet, but tokens the user locks in the smart contract vault for card payments may be frozen,
+      converted and deducted by the smart contract at the group''s discretion, and the group may modify the smart contract;
+      release of locked tokens is subject to settlement of all balances and may be declined "for any reason whatsoever".
+      Part D does not describe the wallet''s key generation, seed phrase or backup.'
+    sources:
+      - src-redotpay-terms-self-custody
+    retrieved_on: '2026-10-29'
+    url: https://www.redotpay.com/en/terms/self-custody-wallet-etc
+  - id: ev-042
+    statement:
+      RedotPay About page (read 29 Oct 2026) states that assets are secured with Multi-party Computation (MPC)
+      infrastructure, that RedotPay holds Hong Kong Money Lender and Trust or Company Service Provider (TCSP) licences
+      used for asset custody and lending, is a VASP in Argentina, an MSB in Canada and a FinCEN-registered MSB in the US
+      (not serving US citizens), and is ISO/IEC 27001 certified, PCI DSS compliant and SOC 2 Type II certified; it mentions
+      "routine third-party audits" without naming an auditor or publishing a report.
+    sources:
+      - src-redotpay-about-us
+    retrieved_on: '2026-10-29'
+    url: https://www.redotpay.com/about-us
+  - id: ev-043
+    statement:
+      'RedotPay Terms Part C clause 34.2 (read 29 Oct 2026): swaps are provided exclusively by Red Dot Payment
+      Inc.; each quote states the price of the token, the expiry of the quote and the fee or commission before the user
+      accepts, and a confirmation follows. No swap fee or spread rate is published in the terms or the help centre (search
+      "swap fee" lists card, deposit, refund and Trade fee articles only).'
+    sources:
+      - src-redotpay-terms-swap
+      - src-redotpay-help-centre-index
+    retrieved_on: '2026-10-29'
+    url: https://www.redotpay.com/en/terms/swap
+  - id: ev-044
+    statement:
+      RedotPay Privacy Policy (last updated 29 Jan 2026, read 29 Oct 2026) names recipients by category only (KYC
+      and blockchain analytics providers, payment processors, IT, marketing and analytics partners "only if you have provided
+      consent"), states it does not respond to browser do-not-track signals and gives DPO@redotpay.com as contact; Appendix
+      2 (EEA Terms) lists GDPR rights but names no EU establishment or Art. 27 representative.
+    sources:
+      - src-redotpay-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://www.redotpay.com/privacy-policy
+  - id: ev-045
+    statement:
+      IOSCO I-SCAN keyword searches "RedotPay", "Red Dot" and "RedotX" (29 Oct 2026) return no warnings; the SFC
+      Alert List page (full list, read 29 Oct 2026) contains no entry for RedotPay, Red Dot or RedotX.
+    sources:
+      - src-iosco-iscan-search-redotpay
+      - src-sfc-alert-list
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=RedotPay
+  - id: ev-046
+    statement:
+      NVD keyword search "redotpay" (29 Oct 2026) returns 0 CVEs; the RedotPay help centre returns no article
+      for "bug bounty" or "MPC" (29 Oct 2026).
+    sources:
+      - src-nvd-search-redotpay
+      - src-redotpay-help-centre-index
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=redotpay
+  - id: ev-047
+    statement:
+      The help articles on buying and on selling stablecoins via RedotPay P2P (read 30 Oct 2026) describe placing
+      orders with the buttons "Buy with 0 fees" and "Sell with 0 fees", with the price set in the advertiser's ad and the
+      crypto held in RedotPay's escrow; fees charged to advertisers and any spread are not stated.
+    sources:
+      - src-redotpay-help-p2p-buy
+      - src-redotpay-help-p2p-sell
+    retrieved_on: '2026-10-30'
+    url: https://helpcenter.redotpay.com/en/articles/12041775-how-to-buy-stablecoins-via-redotpay-p2p
+  - id: ev-048
+    statement:
+      The help article "How Do I Withdraw Crypto From RedotPay to Another Wallet or Platform?" (read 30 Oct 2026)
+      lists the steps More > Withdraw > Withdraw on-chain, choose the asset and network, paste the destination address,
+      tap Withdraw and complete the verification; it does not describe the confirmation screen (full address, amount) or
+      any warning for a wrong network or flagged address.
+    sources:
+      - src-redotpay-help-withdraw-crypto
+    retrieved_on: '2026-10-30'
+    url: https://helpcenter.redotpay.com/en/articles/10339292-how-do-i-withdraw-crypto-from-redotpay-to-another-wallet-or-platform
+  - id: ev-049
+    statement:
+      'The BaFin company database (searched 30 Oct 2026) returns no entry for "RedotPay" or "Red Dot" (control
+      search Coinbase: Coinbase Financial Services Europe Ltd.); the BaFin warning search returned HTTP 403. IOSCO I-SCAN
+      "RedotPay" again returns no warnings (30 Oct 2026).'
+    sources:
+      - src-bafin-unternehmensdatenbank-search-gap2-g2
+      - src-iosco-iscan-search-gap2-g2
+    retrieved_on: '2026-10-30'
+    url: https://portal.mvp.bafin.de/database/InstInfo/sucheForm.do?institutName=RedotPay&sucheButtonInstitut=Suche
+  - id: ev-050
+    statement:
+      'The CNV (Comision Nacional de Valores, Argentina) register of virtual-asset service providers (PSAV), official
+      export of 30 Oct 2026 (82 legal persons), lists registration no. 144 of 28 Apr 2025: "RedotX (Tango) Limited S.S.E.",
+      CUIT 30719052254, website www.redotpay.com.ar, activities: exchange between virtual assets and fiat, exchange between
+      virtual assets, transfer, custody and/or administration of virtual assets, and services related to an issuer''s offer
+      or sale of a virtual asset. A PSAV registration is an AML registration, not a licence.'
+    sources:
+      - src-cnv-psav-register-export
+    retrieved_on: '2026-10-30'
+    url: https://www.cnv.gov.ar/SitioWeb/Reportes/ListadoRegistrosPsav
+  - id: ev-051
+    statement:
+      'The latest Exodus Privacy report (version 3.0.2, 26 Jan 2026, Google Play APK) lists 49 permissions and
+      these trackers: none. Same version and trackers as ev-036; no report of the current 3.14.x exists. Exodus notes that
+      static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-redotpay
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.redotpay/latest/

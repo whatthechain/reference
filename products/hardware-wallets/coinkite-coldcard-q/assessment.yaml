@@ -1,0 +1,299 @@
+product_id: hardware-wallets/coinkite-coldcard-q
+method_version: 1.5.0
+criteria:
+  security:
+    score: 51
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-020
+      - ev-021
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-070
+      - ev-071
+    sub_scores:
+      secure-element: 50
+      open-source: 75
+      audits: 25
+      track-record: 25
+      multisig-support: 100
+    reasons:
+      secure-element:
+        reason:
+          ATECC608B and DS28C36B secure elements hold parts of the secret. Donjon's partial DS28C36 readout extracted
+          no keys, so no 0 fault.
+        not_higher: No CC EAL5+ certificate named or matched.
+      open-source:
+        reason:
+          Firmware and Q bootloader public (MIT + Commons Clause, source-available), no maker companion software; reproducible
+          build via Q1-Makefile documented.
+        not_higher: No independent reproduction of the current Q firmware recorded.
+      audits:
+        reason:
+          Maker records a paid private review (2022, Mk4 code the Q shares) and an internal AI-assisted review (2026);
+          no report published.
+        not_higher: Neither review is public, even as a summary, and no other independent audit was found.
+      track-record:
+        reason:
+          All Q firmware before 1.5.0Q produced weak seeds (about 72 bits) and attackers stole funds (July 2026). Fixed
+          a day after disclosure with a published mitigation (new seed).
+        not_higher: Funds were stolen through the July 2026 weak-seed flaw, within the last 36 months.
+      multisig-support:
+        reason:
+          Bitcoin Safe, Bitcoin Keeper and BlueWallet name the Q for multisig, plus Sparrow, Nunchuk and HWI; registers
+          descriptors and verifies addresses and change on screen.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      track-record:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'
+  control:
+    score: 91
+    confidence: medium
+    evidence:
+      - ev-028
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-037
+      - ev-069
+    sub_scores:
+      key-control: 100
+      exportability: 75
+      provider-dependence: 100
+    reasons:
+      key-control:
+        reason:
+          Keys generated on the Q from TRNG and both SEs, with required user entropy; Key Teleport is a user-started,
+          end-to-end encrypted transfer between two Qs, and the helper site receives no data.
+      exportability:
+        reason: BIP-39 with standard paths; walletsrecovery.org marks external recovery documented.
+        not_higher: Restore is not documented in wallets of two other makers, each named.
+      provider-dependence:
+        reason:
+          No account or maker app; Bitcoin works with independent coordinators; signed firmware is verified and installed
+          from a file without a maker app or server.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-09'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-032
+      - ev-039
+      - ev-062
+      - ev-063
+    sub_scores:
+      device-price: 25
+      in-app-fees: 100
+    reasons:
+      device-price:
+        reason: USD 319 excluding tax on 14 Oct 2026 = EUR 285.13 at the ECB rate of 13 Oct 2026, EUR 339.30 with 19 % VAT.
+        not_higher: The price with VAT is EUR 339.30, above EUR 250.
+      in-app-fees:
+        reason: No maker app and no built-in purchase or swap.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  regulatory:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-032
+      - ev-039
+      - ev-049
+      - ev-064
+      - ev-066
+    sub_scores:
+      manufacturer-jurisdiction: 50
+      built-in-services-compliance: 100
+    reasons:
+      manufacturer-jurisdiction:
+        reason:
+          Coinkite Inc. verified Active (Ontario corporation 2276493, Canada's Business Registries); Ontario law; ships
+          EXW from Canada.
+        not_higher:
+          No EU, EEA or Swiss entity, appointed distributor or representative is named; the 'authorized resellers'
+          list is no longer published.
+      built-in-services-compliance:
+        reason: No built-in service needing a licence.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  privacy:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-067
+      - ev-068
+    sub_scores:
+      telemetry: 100
+      address-handling: 100
+      network-connections: 100
+    reasons:
+      telemetry:
+        reason:
+          No maker companion app; no Wi-Fi or Bluetooth (QR, NFC, USB, MicroSD only), so the 'no network interface and
+          no maker network software' clause applies.
+      address-handling:
+        reason:
+          The Q Quickstart names Nunchuk first and walks through Sparrow; both (libnunchuk, Sparrow) connect to the
+          user's own Bitcoin Core or Electrum server for Bitcoin, the only family.
+      network-connections:
+        reason: No network interface on the device and no maker network software; optional NFC Push Tx URL is user-configurable.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      network-connections:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  usability:
+    score: 62
+    confidence: medium
+    evidence:
+      - ev-048
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+    sub_scores:
+      setup: null
+      error-tolerance: 75
+      recovery-flow: 50
+      documentation: 50
+    reasons:
+      setup:
+        reason: Simulator test counted screens; no time, no first receipt.
+      error-tolerance:
+        reason:
+          "Emulator: full address, amount, fee and change on screen; Bitcoin only, so no contract blind signing; 'Big
+          Fee' warning from 5 % of the outputs."
+        not_higher: No warning before change to an address outside the wallet is documented or was seen in the emulator test.
+      recovery-flow:
+        reason: 'Emulator: full-word quiz by default, but skippable with the unlabelled key (6) after a warning.'
+        not_higher: The backup check can be skipped.
+      documentation:
+        reason: Current docs in English only (dated pages, 1 Oct 2026); support via contact page, Telegram and X.
+        not_higher: Documentation is in English only; no German or Spanish version.
+    basis:
+      setup:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  recovery:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. BIP-39 with passphrase from the maker's product page and firmware
+      docs (ev-052, ev-034); walletsrecovery.org independently records the passphrase and external recovery (ev-030). Score
+      unchanged."
+    evidence:
+      - ev-030
+      - ev-035
+      - ev-052
+    reasons:
+      recovery:
+        reason:
+          BIP-39 with passphrase and documented external recovery. Codex32/Shamir (1.5.3Q) splits word wallets into
+          COLDCARD-specific cw1.
+        not_higher: No other-maker implementation recorded.
+        evidence:
+          - ev-030
+          - ev-035
+          - ev-052
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. Bitcoin Safe, Bitcoin Keeper, BlueWallet, Electrum and Wasabi
+      name the Q in their own source or docs (ev-072); Bitcoin-only is the maker's statement (ev-051). Score unchanged."
+    evidence:
+      - ev-051
+      - ev-071
+      - ev-072
+    reasons:
+      compatibility:
+        reason: Bitcoin Safe, Bitcoin Keeper, BlueWallet, Electrum and Wasabi name the Q; Bitcoin only by design.
+        not_higher: The Q supports only Bitcoin, with no Ethereum-compatible or further network family.
+        evidence:
+          - ev-051
+          - ev-071
+          - ev-072
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'

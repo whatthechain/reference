@@ -1,0 +1,635 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-10). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/lobstr-wallet
+items:
+  - id: ev-001
+    statement:
+      'The App Store lookup API returns LOBSTR (id 1404357892, seller ULTRA STELLAR, LLC, free) at version 16.1.0,
+      released 5 Oct 2026, minimum iOS 15.1, in each of the US, GB, DE, AT, CH and ES storefronts on 10 Oct 2026 (localised
+      titles, e.g. "LOBSTR: XLM & XRP Wallet" in DE); first release 6 Aug 2018.'
+    sources:
+      - src-apple-lookup-lobstr
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1404357892&country=de
+  - id: ev-002
+    statement:
+      'Google Play lists "LOBSTR Wallet: Buy XLM & XRP" (com.lobstr.client) by developer "LOBSTR Stellar Wallet"
+      at version 16.0.0, updated 3 Oct 2026, 1,000,000+ installs, released 27 Apr 2015, no ads, in-app purchases (.99 per
+      item); no per-country availability is shown.'
+    sources:
+      - src-gplay-listing-com-lobstr-client
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/details?id=com.lobstr.client
+  - id: ev-003
+    statement:
+      The App Store description (16.1.0) describes LOBSTR as a non-custodial wallet for Stellar and the XRP Ledger
+      with buying through payment providers, swaps, WalletConnect, passcode, biometrics, two-factor authentication and
+      multisignature, and states feature and provider availability varies by country.
+    sources:
+      - src-apple-lookup-lobstr
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1404357892&country=us
+  - id: ev-004
+    statement:
+      The LOBSTR terms (last updated 9 Jan 2024) state the services are provided by Ultra Stellar OÜ, that LOBSTR
+      is not a custodian and has no access to tokens, secret keys or account passwords, that the wallet software generates
+      the Stellar key pair, and that the app communicates directly with the Horizon Stellar API.
+    sources:
+      - src-lobstr-terms
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.co/terms/
+  - id: ev-005
+    statement:
+      The terms require a LOBSTR account (valid e-mail and password) for certain services and reserve the right
+      to "immediately suspend, freeze, or terminate your Account" on suspected violations; they also state LOBSTR may change
+      the home_domain and inflation_destination of the user's Stellar account.
+    sources:
+      - src-lobstr-terms
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.co/terms/
+  - id: ev-006
+    statement:
+      The help article "How to create an account" (modified 17 Jun 2026) states mobile apps use passkey-based
+      accounts (username plus passkey saved in a password manager) and the web app uses e-mail accounts; the mobile flow
+      is Create Account, username, Add Passkey, Create Wallet, Confirm Backup, verify the recovery phrase, then fund with
+      at least 1 XLM.
+    sources:
+      - src-lobstr-help-create-account
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001052-how-to-create-an-account-on-lobstr-
+  - id: ev-007
+    statement:
+      The same article states a new wallet can be activated by a one-time in-app purchase of 10 XLM through the
+      App Store or Google Play ("Instant top-up"); the App Store page lists the in-app purchase "Account activation $4.99".
+    sources:
+      - src-lobstr-help-create-account
+      - src-apple-appstore-page-lobstr
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001052-how-to-create-an-account-on-lobstr-
+  - id: ev-008
+    statement:
+      The passkey article (modified 17 Jun 2026) states passkey accounts exist from app 15.0.0, need Android 10
+      or iOS 18.4 or later, are not linked to an e-mail address, and require a password manager supporting the WebAuthn
+      PRF extension to derive the account encryption key (Apple Passwords, Google Password Manager, 1Password supported;
+      Samsung Pass, Bitwarden, Dashlane, NordPass not); losing the passkey means the username alone cannot restore access.
+    sources:
+      - src-lobstr-help-passkey-accounts
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000231572-passkey-accounts-on-lobstr
+  - id: ev-009
+    statement:
+      The help article "Security of your wallet" (modified 26 Jun 2026) states the Stellar secret key is generated
+      on the device, encrypted client-side with a key derived from the password via scrypt and a per-key salt (tweetnacl
+      secretbox, xsalsa20-poly1305), and the encrypted secret key and recovery phrase are stored on LOBSTR's server to
+      sync accounts across web, iOS and Android; signing happens on the device.
+    sources:
+      - src-lobstr-help-wallet-security
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000169419-security-of-your-wallet-on-lobstr
+  - id: ev-010
+    statement:
+      The same article states the encrypted key can be downloaded only after password and (if enabled) 2FA authentication,
+      account passwords are stored with PBKDF2 and random salt, IP address confirmation by e-mail is enabled for all users
+      and cannot be disabled, and PIN or biometric app lock is the user's responsibility to enable.
+    sources:
+      - src-lobstr-help-wallet-security
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000169419-security-of-your-wallet-on-lobstr
+  - id: ev-011
+    statement:
+      The migration article (modified 6 Jul 2026) states that for wallets connected before 1 Sep 2020, keys were
+      stored "inside our platform in encrypted form" (server-side), that this storage is deprecated, and that unmigrated
+      wallets stop working in LOBSTR after 10 Jul 2026; migration adds a new device-generated signer (0.5 XLM extra reserve)
+      and replaces the 10-word Recovery Code with a 12-word Recovery Phrase.
+    sources:
+      - src-lobstr-help-on-device-key-storage-migration
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001273-switching-to-on-device-key-storage-migration-process-overview
+  - id: ev-012
+    statement:
+      The mobile migration guide (modified 6 Jul 2026) states that migrated wallets are seen as multisig-enabled
+      by other Stellar services, so transactions outside LOBSTR may need both the old and the new secret key, and that
+      old-storage secret keys can be revealed only on the LOBSTR website.
+    sources:
+      - src-lobstr-help-on-device-key-storage-mobile-guide
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000232917--mobile-switching-to-on-device-key-storage-step-by-step-guide
+  - id: ev-013
+    statement:
+      The help article "Wallet vs Account" (modified 14 Jun 2024) states a LOBSTR account gives access to one
+      or more Stellar wallets, needs no identity verification, and that no one including LOBSTR can access the recovery
+      phrase, secret key, password or funds.
+    sources:
+      - src-lobstr-help-wallet-vs-account
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000192748-what-s-the-difference-between-a-wallet-and-an-account-
+  - id: ev-014
+    statement:
+      The recovery-phrase article (modified 23 Jun 2026) states the Recovery Phrase has 12 or 24 words, generates
+      the Stellar keys of all wallets derived from it, can connect the same wallet to several LOBSTR accounts, and is distinct
+      from the older Recovery Code, which cannot reveal the private key.
+    sources:
+      - src-lobstr-help-recovery-phrase
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001252-what-is-a-recovery-phrase-on-lobstr-
+  - id: ev-015
+    statement:
+      The backup article (modified 26 Jun 2026) states a 12-word phrase is shown at account creation and that
+      the 56-character Stellar secret key (S...) can be revealed in the app under Wallets, Manage wallets, Reveal secret
+      key.
+    sources:
+      - src-lobstr-help-back-up-wallet
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001289-how-can-i-back-up-my-stellar-wallet-
+  - id: ev-016
+    statement:
+      The create-account article states that existing wallets can be imported in the mobile onboarding only by
+      recovery phrase; import by public address and secret key is possible afterwards in Settings, and on the website a
+      wallet added without the secret key is view-only.
+    sources:
+      - src-lobstr-help-create-account
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001052-how-to-create-an-account-on-lobstr-
+  - id: ev-017
+    statement:
+      The Lobstrco GitHub organisation publishes LOBSTR Vault for iOS (GPL-3.0 LICENSE, latest tag 1.3.2) and
+      for Android, and the LOBSTR browser extension; the help centre calls Vault open source. No public repository of the
+      LOBSTR wallet app was found (github.com/Lobstrco returned HTTP 403 to the shell; probed repository names required
+      credentials).
+    sources:
+      - src-github-lobstrco-vault-ios
+      - src-lobstr-help-wallet-security
+    retrieved_on: '2026-10-10'
+    url: https://github.com/Lobstrco/Vault-iOS
+  - id: ev-018
+    statement: The NVD keyword search "lobstr" returns no CVE on 10 Oct 2026.
+    sources:
+      - src-nvd-search-lobstr
+    retrieved_on: '2026-10-10'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=lobstr
+  - id: ev-019
+    statement:
+      The multisig article (modified 30 Apr 2024) describes enabling Stellar native multisignature by adding a
+      LOBSTR Vault account as signer from the LOBSTR app ("Enable Multisig"); each additional signer raises the base reserve
+      by 0.5 XLM; Vault keys stay on the device and are recovered from a 12-word phrase.
+    sources:
+      - src-lobstr-help-enable-multisig
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001582-add-a-signer-in-lobstr-app-enable-multisig-for-my-stellar-wallet-
+  - id: ev-020
+    statement:
+      The help-centre index lists a "Multisig and LOBSTR Vault" category with video tutorials for multisig with
+      the mobile and web app, a Vault Signer Card, and articles on adding a transaction XDR manually.
+    sources:
+      - src-lobstr-help-centre-index
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions
+  - id: ev-021
+    statement:
+      The fees article (modified 20 Dec 2024) states LOBSTR adds no fee to on-chain transactions beyond the Stellar
+      network fee (LOBSTR sets a max bid of 0.01 XLM per operation), and charges 1% (min 1 USDC) on off-chain withdrawals
+      and 0.5% (min 0.5 USDC) on off-chain deposits via the Deposit/Withdraw interface.
+    sources:
+      - src-lobstr-help-transaction-fees
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001264-what-are-the-fees-for-a-transaction-
+  - id: ev-022
+    statement:
+      The Stellar swap article (modified 24 Jul 2026) states a fee is included in the exchange rate of swaps and
+      market trades by asset category - 15% for assets flagged by the wider Stellar community, 1% unknown, 0.8% known,
+      0.6% curated, 0.5% featured (incl. XLM) - shown before confirmation; limit orders carry no LOBSTR fee; routes use
+      Stellar path payments and Aquarius AMM pools.
+    sources:
+      - src-lobstr-help-stellar-swap
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001165-how-do-i-quickly-swap-one-stellar-asset-to-another-with-lobstr-
+  - id: ev-023
+    statement:
+      The Smart Swap article (modified 1 Nov 2024) states Smart Swap splits swaps over $20 when the regular route
+      has a price impact of -0.2% or worse, and that its quote includes a 35% fee on the savings compared with a regular
+      swap.
+    sources:
+      - src-lobstr-help-smart-swap
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000171346-what-is-smart-swap-
+  - id: ev-024
+    statement:
+      The XRP Ledger swap article (modified 26 Aug 2026) states a fee is included in the rate - 0.6% for curated
+      assets including XRP, 1% for others - shown on the confirm screen, and that cross-chain swaps from XRP are offered.
+    sources:
+      - src-lobstr-help-xrpl-swap
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000233723-how-to-swap-assets-on-the-xrp-ledger-or-across-chains-with-lobstr
+  - id: ev-025
+    statement:
+      The NEAR Intents article (modified 7 Jul 2026) states cross-chain deposits into XLM or USDC on Stellar run
+      through the partner NEAR Intents, with service fees up to 1% per transaction plus a partner-set network fee.
+    sources:
+      - src-lobstr-help-near-intents-deposit
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000227418-near-intents-partnership-deposit-crypto-from-another-chain-to-stellar-with-lobstr
+  - id: ev-026
+    statement:
+      The MoonPay article (modified 16 Feb 2026) states card and Apple/Google Pay purchases run through MoonPay
+      after MoonPay's KYC (min 20, max 30,000 USD/EUR/GBP per transaction), the shown rate is approximate, and MoonPay
+      buying and selling are "temporarily disabled in LOBSTR for the UK due to UK FCA regulatory changes".
+    sources:
+      - src-lobstr-help-moonpay
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001053-moonpay-partnership-buying-lumens-and-other-crypto-with-lobstr
+  - id: ev-027
+    statement:
+      The Coindisco article (modified 4 Nov 2025) states Coindisco compares 10+ on-ramp providers; for Stellar
+      assets other than XLM/USDC it buys USDC into a Coindisco smart-contract wallet and swaps it to the chosen asset.
+      The create-account article names MoonPay, Mercuryo, NEAR Intents, Coindisco, Stripe and MoneyGram as funding routes.
+    sources:
+      - src-lobstr-help-coindisco
+      - src-lobstr-help-create-account
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000211785-buying-crypto-with-coindisco
+  - id: ev-028
+    statement:
+      The loyalty article (modified 26 Jun 2026) states Silver (5-20% AQUA/ICE share, at least 100,000 tokens)
+      and Gold (over 20%, at least 500,000) tiers give 50% or 100% swap-fee discounts, sponsored network fees and no deposit/withdrawal
+      fees.
+    sources:
+      - src-lobstr-help-loyalty-program
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000195339-lobstr-loyalty-program-and-how-it-benefits-you
+  - id: ev-029
+    statement:
+      The Estonian e-Business Register lists Ultra Stellar OÜ, registry code 16197178, private limited company,
+      entered into the register, registered 1 Apr 2021, share capital EUR 5,000, address Vesivärava tn 50-201, 10152 Tallinn;
+      annual report for 2025 submitted 25 May 2026.
+    sources:
+      - src-ariregister-16197178
+    retrieved_on: '2026-10-10'
+    url: https://ariregister.rik.ee/eng/company/16197178/Ultra-Stellar-O%C3%9C
+  - id: ev-030
+    statement:
+      The terms choose the laws of Estonia and the courts of Estonia. The App Store names the seller "ULTRA STELLAR,
+      LLC" while the page copyright and the terms name Ultra Stellar OÜ; no register entry for an Ultra Stellar LLC was
+      checked.
+    sources:
+      - src-lobstr-terms
+      - src-apple-appstore-page-lobstr
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.co/terms/
+  - id: ev-031
+    statement:
+      The ESMA interim MiCA CASP register (downloaded 10 Oct 2026) lists MoonPay Europe B.V. (AFM, NL); no entry
+      matches Mercuryo, Coindisco, Stripe, MoneyGram or NEAR Intents. LOBSTR does not state which provider entity serves
+      which jurisdiction.
+    sources:
+      - src-esma-mica-search-lobstr-partners
+      - src-esma-mica-register
+    retrieved_on: '2026-10-10'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-032
+    statement:
+      The Google Play data-safety section (10 Oct 2026) declares sharing of app interactions (analytics, advertising
+      or marketing), user payment info, approximate and precise location, name, e-mail, address and phone number for app
+      functionality or account management, and collection of e-mail, user IDs, optional phone number, app interactions
+      and crash logs; data encrypted in transit; deletion can be requested.
+    sources:
+      - src-gplay-datasafety-com-lobstr-client
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/datasafety?id=com.lobstr.client&hl=en
+  - id: ev-033
+    statement:
+      'The App Store privacy label (US) of ULTRA STELLAR, LLC declares "Data Not Linked to You": contact info,
+      identifiers, usage data and diagnostics, with identifiers among the data used for analytics.'
+    sources:
+      - src-apple-appstore-page-lobstr
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/us/app/lobstr-wallet-buy-xlm-xrp/id1404357892
+  - id: ev-034
+    statement:
+      The LOBSTR privacy policy names Ultra Stellar OÜ, states browser domain and Internet address are collected
+      in access logs, that personal data are not sold or shared with non-affiliated parties, and may be transferred across
+      borders to partners; it names no analytics SDK and shows no last-updated date.
+    sources:
+      - src-lobstr-privacy
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.co/privacy/
+  - id: ev-035
+    statement:
+      The e-mail account article (modified 17 Jun 2026) states e-mail accounts receive notifications on incoming
+      and outgoing payments and price changes, that no other personal information than e-mail is collected and no identity
+      verification is required, and that 2FA (TOTP) and access history are available.
+    sources:
+      - src-lobstr-help-email-account
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000051877-lobstr-website-why-do-we-need-your-email-to-create-an-account-on-lobstr-
+  - id: ev-036
+    statement:
+      Stellar wallets in LOBSTR use one public address (G...) per wallet plus an optional federation address (username*lobstr.co);
+      the terms state the app talks to the Horizon API. No documentation names which Horizon or XRPL servers are used or
+      offers a custom server or Tor setting.
+    sources:
+      - src-lobstr-help-back-up-wallet
+      - src-lobstr-terms
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001289-how-can-i-back-up-my-stellar-wallet-
+  - id: ev-037
+    statement:
+      The security article states the account syncs "the info and the wallet attached to the account" across platforms
+      through LOBSTR's server, and the e-mail article states LOBSTR notifies users of incoming and outgoing payments; together
+      these mean the backend links wallet addresses to each account (WhatTheChain reading of the two maker statements).
+    sources:
+      - src-lobstr-help-wallet-security
+      - src-lobstr-help-email-account
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000169419-security-of-your-wallet-on-lobstr
+  - id: ev-038
+    statement:
+      The create-account article states the recovery phrase must be verified ("Verify your Recovery Phrase - tap
+      Confirm") during mobile wallet creation and warns that the LOBSTR team cannot view or recover phrases.
+    sources:
+      - src-lobstr-help-create-account
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001052-how-to-create-an-account-on-lobstr-
+  - id: ev-039
+    statement:
+      The swap article states swaps fail if the amount moves more than the slippage tolerance (default 1%) and
+      that a 15% fee category applies to assets flagged by the wider Stellar community; the terms state asset listings
+      are not endorsements.
+    sources:
+      - src-lobstr-help-stellar-swap
+      - src-lobstr-terms
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001165-how-do-i-quickly-swap-one-stellar-asset-to-another-with-lobstr-
+  - id: ev-040
+    statement:
+      The LOBSTR help centre (Freshdesk, English) lists about 140 articles in categories incl. Getting Started,
+      Buy & Sell, MoneyGram, Account and Wallet, Privacy and Security, Troubleshooting, WalletConnect, Signer Extension
+      and LOBSTR Vault; several articles were modified in June-August 2026.
+    sources:
+      - src-lobstr-help-centre-index
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions
+  - id: ev-041
+    statement:
+      The contact article states support is by ticket form (lobstr.freshdesk.com/support/tickets/new) or e-mail
+      support@lobstr.co; no phone or chat channel is named.
+    sources:
+      - src-lobstr-help-contact
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000166994-how-can-i-contact-you-
+  - id: ev-042
+    statement: The App Store lookup lists 29 app languages incl. EN, DE and ES.
+    sources:
+      - src-apple-lookup-lobstr
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1404357892&country=us
+  - id: ev-043
+    statement:
+      Recovery on LOBSTR is documented via the recovery phrase (or the revealed secret key) on a new LOBSTR account;
+      for passkey accounts the encrypted account data is unlocked by the passkey, which the user must keep in a supported
+      password manager. No documented restore in a third-party Stellar wallet was found.
+    sources:
+      - src-lobstr-help-recovery-phrase
+      - src-lobstr-help-passkey-accounts
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001252-what-is-a-recovery-phrase-on-lobstr-
+  - id: ev-044
+    statement:
+      The LOBSTR website lists the wallet apps (iOS, Android, web), LOBSTR Vault, the LOBSTR Signer Extension
+      and WalletConnect support; the help centre has four WalletConnect articles.
+    sources:
+      - src-lobstr-home
+      - src-lobstr-help-centre-index
+    retrieved_on: '2026-10-10'
+    url: https://lobstr.co/
+  - id: ev-045
+    statement:
+      The App Store page states the app requires iOS 15.1 or later (iPadOS 15.1, macOS 12.0 on Apple silicon),
+      size 142.4 MB.
+    sources:
+      - src-apple-appstore-page-lobstr
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/us/app/lobstr-wallet-buy-xlm-xrp/id1404357892
+  - id: ev-046
+    statement:
+      'Exodus Privacy report for com.lobstr.client (the Android app), version 14.0.1, created April 30, 2026,
+      5:31 a.m.: 2 tracker code signatures found (Google CrashLytics, Google Firebase Analytics) and 24 declared permissions.
+      Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-lobstr-client
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.lobstr.client/latest/
+  - id: ev-047
+    statement:
+      The App Store lookup (DE storefront, 29 Oct 2026) returns LOBSTR at version 16.2.0, released 26 Oct 2026,
+      minimum iOS 15.1, seller ULTRA STELLAR, LLC; the release notes name WalletConnect Pay, wallet-name sync across devices,
+      choosing networks when creating or restoring a wallet, and "stronger key protection" without further detail. Updates
+      ev-001.
+    sources:
+      - src-apple-lookup-lobstr
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1404357892&country=de
+  - id: ev-048
+    statement:
+      'Google Play (German storefront, 29 Oct 2026) lists com.lobstr.client as "LOBSTR: XLM & XRP Wallet" at version
+      16.0.0, updated 24 Oct 2026. Updates ev-002.'
+    sources:
+      - src-gplay-listing-com-lobstr-client
+    retrieved_on: '2026-10-29'
+    url: https://play.google.com/store/apps/details?id=com.lobstr.client
+  - id: ev-049
+    statement:
+      The help article "How to create an account on LOBSTR?" (modified 28 Oct 2026) gives the mobile first-run
+      path as Create Account, choose a username, save a passkey in a password manager, Create Wallet, back up the recovery
+      phrase (Confirm Backup), verify the recovery phrase (Confirm), then transfer at least 1 XLM; the onboarding screen
+      also offers Import Wallet by recovery phrase. The default configuration is therefore a passkey account with one Stellar
+      wallet generated in the app.
+    sources:
+      - src-lobstr-help-create-account
+    retrieved_on: '2026-10-29'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001052-how-to-create-an-account-on-lobstr-
+  - id: ev-050
+    statement:
+      The passkey article (modified 28 Oct 2026) states passkey accounts exist in the web and mobile apps from
+      version 15.0.0, that the passkey PRF extension generates the account's encryption key, that LOBSTR's servers store
+      only public keys, that e-mail recovery is not available for passkey accounts, and that a deleted or unsupported passkey
+      means permanent loss of access to the encrypted account data. Updates ev-008.
+    sources:
+      - src-lobstr-help-passkey-accounts
+    retrieved_on: '2026-10-29'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000231572-passkey-accounts-on-lobstr
+  - id: ev-051
+    statement:
+      The help article "Security of your wallet on LOBSTR" (modified 26 Jun 2026, read 29 Oct 2026) states the
+      encrypted recovery phrase and secret key are stored on LOBSTR's server and downloaded to each device the user signs
+      in on, and that the user is responsible for enabling PIN or biometric protection; it does not mention the iOS Keychain,
+      Secure Enclave or Android Keystore. A help-centre search for "keychain" returns only the passkey article.
+    sources:
+      - src-lobstr-help-wallet-security
+    retrieved_on: '2026-10-29'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000169419-security-of-your-wallet-on-lobstr
+  - id: ev-052
+    statement:
+      The help article "How to enable multisig for my Stellar wallet on LOBSTR?" (modified 26 Jun 2026) states
+      the mobile app's Multisig screen offers "Enter Signer Key" for a signer on another device or "another multisig service",
+      and that a non-Vault public key can be assigned to a provider such as StellarGuard; the web app accepts the public
+      key of a signer from LOBSTR Vault "or your other multisig provider". This is Stellar native multisig.
+    sources:
+      - src-lobstr-help-enable-multisig-signer-key
+    retrieved_on: '2026-10-29'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001278-how-to-enable-multisig-for-my-stellar-wallet-on-lobstr-
+  - id: ev-053
+    statement:
+      The help article "How to add missing wallets after connecting with the Recovery phrase?" (modified 23 Jun
+      2026) states that wallet addresses are derived from the recovery phrase and come back in the order they were created;
+      it names no derivation path or standard.
+    sources:
+      - src-lobstr-help-add-missing-wallets
+    retrieved_on: '2026-10-29'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000192749-how-to-add-missing-wallets-after-connecting-with-the-recovery-phrase-
+  - id: ev-054
+    statement:
+      The WalletConnect signing article (modified 10 Jul 2026) states a signature request appears in a "Signature
+      request" modal with a "View Transaction Details" button and is confirmed or rejected by the user; it does not describe
+      decoding, simulation or warnings about malicious services.
+    sources:
+      - src-lobstr-help-walletconnect-signing
+    retrieved_on: '2026-10-29'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001590-walletconnect-how-to-sign-outgoing-transactions-from-connected-services
+  - id: ev-055
+    statement:
+      The LOBSTR privacy policy (Ultra Stellar OÜ, undated, read 29 Oct 2026) names no processors, analytics or
+      crash-reporting providers and no endpoints; it states personal information may go to third-party service providers,
+      partners or affiliates across borders and that cookies may be used for site visitor statistics.
+    sources:
+      - src-lobstr-privacy
+    retrieved_on: '2026-10-29'
+    url: https://lobstr.co/privacy/
+  - id: ev-056
+    statement:
+      The GitHub API lists seven public repositories of the Lobstrco organisation on 29 Oct 2026 (vault-ios, vault-android,
+      stellar-identicon-py, stellar-identicon-js, stellar-core-parallel-catchup-py, fraudulent-assets, signer-extension-api);
+      none holds the LOBSTR wallet app.
+    sources:
+      - src-github-api-lobstrco-repos
+    retrieved_on: '2026-10-29'
+    url: https://api.github.com/orgs/Lobstrco/repos
+  - id: ev-057
+    statement: The NVD keyword search "lobstr" returns no CVE on 29 Oct 2026.
+    sources:
+      - src-nvd-search-lobstr
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=lobstr
+  - id: ev-058
+    statement: Coinspect's Wallet Security Reports list (77 reports, 35 wallets, read 29 Oct 2026) has no LOBSTR report.
+    sources:
+      - src-coinspect-wallet-reports-list
+    retrieved_on: '2026-10-29'
+    url: https://wallets.coinspect.com/reports
+  - id: ev-059
+    statement:
+      The ESMA interim MiCA register file (downloaded 29 Oct 2026, 455 entries) lists MoonPay Europe B.V. (AFM,
+      NL, authorised 30 Dec 2024) and has no entry for Mercuryo, Coindisco, Stripe, MoneyGram, NEAR Intents or Ultra Stellar.
+      Updates ev-031.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-060
+    statement:
+      IOSCO I-SCAN keyword searches on 29 Oct 2026 return no warning for "LOBSTR"; "Ultra Stellar" returns one
+      unrelated entry (QFS Ledger, Quebec AMF, 11 Mar 2024).
+    sources:
+      - src-iosco-iscan-search-lobstr
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=LOBSTR
+  - id: ev-061
+    statement:
+      IOSCO I-SCAN keyword searches on 29 Oct 2026 return no warning for "MoonPay", "Mercuryo", "Coindisco", "MoneyGram"
+      or "NEAR Intents"; "Stripe" returns one entry for a different firm (Stripemarkets, Alberta Securities Commission,
+      6 Dec 2024).
+    sources:
+      - src-iosco-iscan-search-lobstr-partners
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=MoonPay
+  - id: ev-062
+    statement:
+      "A member of the Solar wallet project wrote on GitHub (issue #1137, 14 Sep 2020) that LOBSTR wallet and
+      LOBSTR Vault mnemonic phrases 'work with stellar-hd-wallet package' and that both use the first key pair derived
+      from the phrase; stellar-hd-wallet implements SEP-0005 (BIP-39, m/44'/148'/n'). This is a 2020 third-party observation,
+      not a current import guide. LOBSTR's help (23 Jun 2026) states additional wallets are 'cryptographically derived
+      from your Recovery Phrase' in creation order, without naming SEP-0005 or a path."
+    sources:
+      - src-github-satoshipay-solar-issue-1137
+      - src-lobstr-help-add-missing-wallets
+    retrieved_on: '2026-10-30'
+    url: https://github.com/satoshipay/solar/issues/1137
+  - id: ev-063
+    statement:
+      The App Store release notes of version 16.2.0 (DE storefront, 26 Oct 2026) say only that 'a stronger protection
+      of your keys' completes the update, alongside WalletConnect Pay, synced wallet names and network choice at wallet
+      creation or restore; the on-device key storage articles (6 Jul 2026) state keys are generated, stored and used for
+      signing on the authorised device, without naming Keychain, Secure Enclave or Android Keystore.
+    sources:
+      - src-apple-lookup-lobstr
+      - src-lobstr-help-on-device-key-storage-migration
+    retrieved_on: '2026-10-30'
+    url: https://itunes.apple.com/lookup?id=1404357892&country=de
+  - id: ev-064
+    statement:
+      LOBSTR's help states the recipient's identicon is shown when making a payment so the user can check the
+      destination (24 Jun 2026), that LOBSTR blacklists some assets so users cannot buy known scam assets and points users to
+      its curated asset list (11 Aug 2026), and that a memo is not needed to receive on LOBSTR; no help article describes
+      the send confirmation screen (full address, amount) or a missing-memo or wrong-network warning.
+    sources:
+      - src-lobstr-help-identicons
+      - src-lobstr-help-managing-assets
+    retrieved_on: '2026-10-30'
+    url: https://lobstr.freshdesk.com/support/solutions/articles/151000001263-identicons-for-stellar-addresses
+  - id: ev-065
+    statement:
+      "Partner home-state status from the partners' own terms (read 30 Oct 2026): Mercuryo's EEA crypto exchange
+      services are provided by Criptan Trade, S.L., which the ESMA interim MiCA register lists as a CNMV-authorised CASP
+      (26 Jun 2026, passported incl. DE); outside the EEA by MONEYMAPLE TECH LTD (FINTRAC MSB M21565803). Coindisco's
+      terms name Coindisco Limited, Hong Kong, as a non-custodial platform routing to partner services, with no licence
+      stated. Stripe's onramp terms (8 Nov 2022) name Stripe Payments Company as funds transmitter and an unnamed exchange
+      provider. MoneyGram's licensing page returned HTTP 504; NEAR Intents names no operating entity in the material read."
+    sources:
+      - src-mercuryo-legal-terms-gap2-g7
+      - src-esma-mica-search-gap2-g7
+      - src-coindisco-terms
+      - src-stripe-fiat-to-crypto-onramp-terms
+    retrieved_on: '2026-10-30'
+    url: https://mercuryo.io/legal/terms/
+  - id: ev-066
+    statement:
+      "Bug-bounty directories read 30 Oct 2026 list no LOBSTR or Ultra Stellar programme: Immunefi (152 programme
+      slugs; Stellar-related entries are OpenZeppelin-Stellar only), Bugcrowd (297 public engagements), Intigriti (193),
+      YesWeHack (56) and HackenProof (programme pages 1 to 10); the help centre search for 'vulnerability' and 'bug'
+      returns no article."
+    sources:
+      - src-immunefi-bug-bounty-list
+      - src-bugcrowd-engagements-list-gap2-g7
+      - src-intigriti-public-programs-gap2-g7
+      - src-yeswehack-public-programs-gap2-g7
+      - src-hackenproof-programs-list-gap2-g7
+    retrieved_on: '2026-10-30'
+    url: https://immunefi.com/bug-bounty/
+  - id: ev-067
+    statement:
+      The Stellar Development Foundation's HackerOne programme (hackerone.com/stellar, open, 483 resolved reports)
+      covers SDF-maintained repositories, services and the Stellar protocol; "Vulnerabilities affecting third-party applications
+      that consume Stellar APIs" are out of scope. Since 7 May 2026 SDF has consolidated its bounty programmes into this
+      HackerOne programme (the Immunefi Stellar programme is deprecated). LOBSTR is not named; the programme does not cover
+      the app.
+    sources:
+      - src-hackerone-programs-search-gap3-blocked
+    retrieved_on: '2026-10-30'
+    url: https://hackerone.com/stellar
+  - id: ev-068
+    statement:
+      'The latest Exodus Privacy report (version 16.2.0, 30 Oct 2026, Google Play) lists 23 permissions and these
+      trackers: Google CrashLytics (crash reporting); Google Firebase Analytics (analytics). Updates ev-046 (version 14.0.1);
+      the tracker list is unchanged.'
+    sources:
+      - src-exodus-privacy-com-lobstr-client
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.lobstr.client/latest/

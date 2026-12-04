@@ -1,0 +1,848 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-10). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/tangem-app
+items:
+  - id: ev-001
+    statement:
+      The App Store lookup API returns "Tangem - Crypto wallet" (id 1354868448, seller Tangem AG, free) at
+      version 6.3.3, released 25 Sep 2026, minimum iOS 16.4, in each of the US, GB, DE, AT, CH and ES storefronts
+      on 10 Oct 2026.
+    sources:
+      - src-apple-lookup-tangem
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1354868448&country=de
+  - id: ev-002
+    statement:
+      Google Play lists "Tangem - Hardware Wallet" (com.tangem.wallet) by Tangem at version 6.3.4, updated
+      24 Sep 2026, 500,000+ installs, released 24 Oct 2018, no ads and no in-app purchases; the listing shows no per-country
+      availability.
+    sources:
+      - src-gplay-listing-com-tangem-wallet
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/details?id=com.tangem.wallet
+  - id: ev-003
+    statement:
+      The shallow clone of tangem/tangem-app-android on 10 Oct 2026 has HEAD commit e4cbef9 dated 25 Sep
+      2026; tangem/tangem-app-ios has HEAD commit 0f74960 dated 30 Sep 2026.
+    sources:
+      - src-github-tangem-app-android
+      - src-github-tangem-app-ios
+    retrieved_on: '2026-10-10'
+    url: https://github.com/tangem/tangem-app-android
+  - id: ev-004
+    statement:
+      The Tangem terms (last amended 14 Sep 2026) define a "Software Wallet" as a wallet created within the
+      official mobile app in which the private key and recovery phrase are generated and stored on the user's own
+      mobile device without a Tangem card or ring, and state that the app can be used either with a Tangem Wallet
+      over NFC or to create and use a Software Wallet.
+    sources:
+      - src-tangem-terms-of-service
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/docs/en/terms-of-service.pdf
+  - id: ev-005
+    statement:
+      The help article "How to Create a Mobile Wallet" lists three steps (Get started, Start with Mobile
+      Wallet, Create wallet), states the wallet is created on the device without a Tangem device, and that the app
+      generates the wallet, encrypts its keys and stores it on the phone "without initially requiring a backup".
+    sources:
+      - src-tangem-help-how-to-create-a-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/getting-started-with-mobile-wallet/how-to-create-a-mobile-wallet/
+  - id: ev-006
+    statement:
+      The same article states the Mobile Wallet needs iOS 18.0 or later or Android 10.0 or later; NFC is
+      not needed for the Mobile Wallet itself, but the store listing requires NFC because the app also serves the
+      hardware wallets.
+    sources:
+      - src-tangem-help-how-to-create-a-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/getting-started-with-mobile-wallet/how-to-create-a-mobile-wallet/
+  - id: ev-007
+    statement:
+      'The help article "Wallet Types: Mobile vs Hardware" states that the app generates entropy and encrypts
+      the wallet data using the Secure Enclave (iOS) or StrongBox (Android), stores the encrypted data in Keychain
+      (iOS) or Keystore (Android), and decrypts the keys only for signing, erasing them from memory afterwards; its
+      comparison table lists key storage "On your phone (encrypted)" and recovery method "Seed phrase".'
+    sources:
+      - src-tangem-help-wallet-types-mobile-vs-hardware
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/introduction-to-tangem-wallet/wallet-types-mobile-vs-hardware/
+  - id: ev-008
+    statement:
+      The Mobile Wallet Security FAQ states that keys are generated locally and stored in the phone's secure
+      environment, that Tangem "cannot access, recover, or freeze" assets, that a Mobile Wallet cannot be created
+      without a recovery phrase, and that the access code is stored only on the device.
+    sources:
+      - src-tangem-help-mobile-wallet-security
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/mobile-wallet-security/
+  - id: ev-009
+    statement:
+      'WhatTheChain code reading of tangem/tangem-hot-sdk-kotlin (commit 7c74267, 23 Jul 2026), android/.../PrivateInfoStorage.kt:
+      the wallet secret is encrypted with a random 32-byte AES key; that key is stored in the SDK secure storage unprotected
+      by user input (NoAuth), encrypted with the access code (Password), or in Keystore-backed authenticated storage
+      (Biometry). AESEncryptionProtocol stretches the password with PBKDF2WithHmacSHA256 at 600,000 iterations by
+      default.'
+    sources:
+      - src-github-tangem-hot-sdk-kotlin
+    retrieved_on: '2026-10-10'
+    url: https://github.com/tangem/tangem-hot-sdk-kotlin/blob/main/android/src/main/java/com/tangem/hot/sdk/android/PrivateInfoStorage.kt
+  - id: ev-010
+    statement:
+      'WhatTheChain code reading of tangem/tangem-sdk-android (commit 3eb79da, 13 Sep 2026): AndroidSecureStorageV2
+      generates an AES-GCM key in AndroidKeyStore and sets setIsStrongBoxBacked(true) when StrongBox is present (Android
+      9+); AndroidKeystoreManager creates keys with setUserAuthenticationRequired(true) and setInvalidatedByBiometricEnrollment(true).'
+    sources:
+      - src-github-tangem-sdk-android
+    retrieved_on: '2026-10-10'
+    url: https://github.com/tangem/tangem-sdk-android/blob/master/tangem-sdk-android/src/main/java/com/tangem/sdk/storage/AndroidSecureStorageV2.kt
+  - id: ev-011
+    statement:
+      The Android app's dependency catalogue (commit e4cbef9) pulls the Mobile Wallet SDK as com.tangem.tangem-hot-sdk-kotlin
+      version "develop-553" from GitHub Package Registry; the public tangem-hot-sdk-kotlin HEAD (23 Jul 2026) is not
+      tied to that version label in any published tag found.
+    sources:
+      - src-github-tangem-app-android
+    retrieved_on: '2026-10-10'
+    url: https://github.com/tangem/tangem-app-android/blob/master/gradle/tangem_dependencies.toml
+  - id: ev-012
+    statement:
+      The tangem/tangem-app-ios tree (commit 0f74960, 30 Sep 2026) contains Modules/TangemMobileWalletSdk
+      with MobileWalletSecureEnclaveService.swift and SecureEnclaveHelper.swift (EC secp256r1 key queries, LAContext);
+      a separate tangem-hot-sdk-ios repository was not publicly reachable (git asked for credentials).
+    sources:
+      - src-github-tangem-app-ios
+    retrieved_on: '2026-10-10'
+    url: https://github.com/tangem/tangem-app-ios
+  - id: ev-013
+    statement:
+      The LICENSE of tangem-hot-sdk-kotlin is headed "Tangem Proprietary and Confidential" and states "THIS
+      IS NOT AN OPEN SOURCE LICENSE"; the app repository licence uses the same wording (no SPDX licence id).
+    sources:
+      - src-github-tangem-hot-sdk-kotlin
+      - src-github-tangem-app-android
+    retrieved_on: '2026-10-10'
+    url: https://github.com/tangem/tangem-hot-sdk-kotlin/blob/main/LICENSE
+  - id: ev-014
+    statement:
+      The help-centre privacy article states "The Tangem app is open source and available on GitHub", and
+      the bug-bounty blog post calls the mobile app's code open source; this maker description differs from the repository
+      licence text, which states it is not an open-source licence.
+    sources:
+      - src-tangem-help-privacy
+      - src-tangem-blog-bug-bounty-program
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/security/privacy/
+  - id: ev-015
+    statement:
+      'WalletScrutiny''s review of com.tangem.wallet (update 2025-10-28) gives the verdict "source available":
+      the repository ships without private submodules, but the build needs a GitHub token for registry packages and
+      the Google release task stalls on missing google-services.json; no reproducible-build result is published.'
+    sources:
+      - src-walletscrutiny-android-com-tangem-wallet
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/mobile/com.tangem.wallet/
+  - id: ev-016
+    statement:
+      'Cure53''s summary report on its own site, "Independent Security Audit of the Tangem Mobile Wallet"
+      (10 Feb 2026), covers a white-box penetration test, code audit and cryptography review of the Tangem Android
+      and iOS SDKs in November 2025 (CW45-46, 23 days, six testers): 12 findings, three vulnerabilities and seven
+      lesser findings fixed and verified by Cure53, two low-impact items left open, none Critical or High. App versions
+      are not named.'
+    sources:
+      - src-cure53-tangem-mobile-sdk-summary-2026
+    retrieved_on: '2026-10-10'
+    url: https://cure53.de/summary-report_tangem-crypto.pdf
+  - id: ev-017
+    statement:
+      Tangem's blog post of 1 Mar 2026 presents the Cure53 work as an audit of the "new Tangem Mobile wallet"
+      and links the summary; the full report is not published.
+    sources:
+      - src-tangem-blog-mobile-wallet-audit-2026
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/blog/post/mobile-wallet-audit/
+  - id: ev-018
+    statement:
+      The NVD keyword search "tangem" returns one CVE on 10 Oct 2026, CVE-2025-27839 (Tangem SDK for Android
+      before 5.18.3 disregarded offline attestation results on the first card scan; CVSS 3.1 3.2 LOW); it concerns
+      the card genuineness check, not the Mobile Wallet key storage.
+    sources:
+      - src-nvd-search-tangem
+      - src-nvd-cve-2025-27839
+    retrieved_on: '2026-10-10'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=tangem
+  - id: ev-019
+    statement:
+      "Ledger Donjon's write-up (15 May 2025) states the genuine-check bypass was reported via Tangem's
+      bug bounty on 27 Nov 2024 and fixed by commit on 28 Nov 2024 (Android app 5.18.3), with a USD 15,000 bounty
+      paid; days from report to fix commit: 1."
+    sources:
+      - src-ledger-blog-tangem-genuine-check-bypass-2025
+    retrieved_on: '2026-10-10'
+    url: https://www.ledger.com/tangem-genuine-check-bypass-on-android-application
+  - id: ev-020
+    statement:
+      Tangem's post (31 Dec 2024) states that for wallets activated with a generated or imported seed phrase
+      the private key was written to the app logs, which were sent when users contacted support from the app within
+      7 days of activation; seedless card wallets were not affected. The incident predates the Mobile Wallet but concerns
+      app-side key handling.
+    sources:
+      - src-tangem-blog-log-issue-2024
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/blog/post/tangem-resolves-log-issue/
+  - id: ev-021
+    statement:
+      Tangem's bug-bounty post (12 Dec 2024) announces a private programme with reports to bugbounty@tangem.com;
+      no public scope, platform or maximum payout was found.
+    sources:
+      - src-tangem-blog-bug-bounty-program
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/blog/post/tangem-bug-bounty-program/
+  - id: ev-022
+    statement:
+      walletsrecovery.org has an entry only for "Tangem Wallet 2.0" (card-based, PSBT "No", output descriptors
+      "No", last verified 2026-06-02); no entry for the Tangem Mobile Wallet.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-10'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-023
+    statement:
+      The Mobile Wallet backup article states the Mobile Wallet generates a 12-word seed phrase; backup is
+      started from a home-screen notification or settings, the user writes the phrase down, enters the 2nd, 7th and
+      11th words to confirm, then creates a 6-digit access code.
+    sources:
+      - src-tangem-help-how-to-back-up-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/getting-started-with-mobile-wallet/how-to-back-up-mobile-wallet/
+  - id: ev-024
+    statement:
+      The import article states a Mobile Wallet can be imported from a 12-, 15-, 18-, 21- or 24-word recovery
+      phrase with an optional passphrase, or restored from an iCloud (iOS only) or Google Drive (Android only) backup;
+      after import the app scans supported networks and adds non-zero balances.
+    sources:
+      - src-tangem-help-how-to-import-a-wallet
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/getting-started-with-mobile-wallet/how-to-import-a-wallet/
+  - id: ev-025
+    statement:
+      The Mobile Wallet Security FAQ states the recovery phrase can be viewed again in the app (Backup, Recovery
+      phrase) after confirming with biometrics or the access code.
+    sources:
+      - src-tangem-help-mobile-wallet-security
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/mobile-wallet-security/
+  - id: ev-026
+    statement:
+      The upgrade article states a Mobile Wallet can be moved onto 2 or 3 Tangem cards or rings without changing
+      addresses; the keys are migrated to the cards' secure element and erased from the phone, the Mobile Wallet and
+      its cloud backup are removed, the recovery phrase can no longer be viewed in the app, and the step cannot be
+      reversed.
+    sources:
+      - src-tangem-help-how-to-upgrade-to-a-hardware-wallet
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/getting-started-with-mobile-wallet/how-to-upgrade-to-a-hardware-wallet/
+  - id: ev-027
+    statement:
+      The Tangem Mobile Wallet product page (10 Oct 2026) states no registration is required (no e-mail,
+      phone or personal data), 80+ networks, NFTs on 13+ blockchains, staking and Yield Mode, custom tokens and up
+      to 20 accounts per wallet; it states the Mobile Wallet "connects directly to blockchain networks" and that Tangem
+      does not track balances or store on-chain activity.
+    sources:
+      - src-tangem-crypto-hot-wallet-page
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/crypto-hot-wallet/
+  - id: ev-028
+    statement:
+      The help-centre privacy article states Tangem has no servers connected to blockchains and does no user
+      registration; the Android source (commit e4cbef9) references Tangem endpoints (api.tangem.com, express.tangem.com)
+      and third-party blockchain API providers such as NowNodes, GetBlock, Blockchair, BlockCypher, Infura, Alchemy
+      and QuickNode (WhatTheChain code reading, shared by both wallet types).
+    sources:
+      - src-tangem-help-privacy
+      - src-github-tangem-app-android
+    retrieved_on: '2026-10-10'
+    url: https://github.com/tangem/tangem-app-android
+  - id: ev-029
+    statement:
+      The terms (14 Sep 2026) state that Tangem may modify, suspend, block or remove access to any third-party
+      service in the app at its discretion, and (clause 9.1.6) that Tangem may charge a fee, receive a commission
+      or rebate, or share revenue with a provider, with the fee possibly reflected in the quoted rate rather than
+      itemised.
+    sources:
+      - src-tangem-terms-of-service
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/docs/en/terms-of-service.pdf
+  - id: ev-030
+    statement:
+      The help article on buying names the in-app on-ramp services Mercuryo, MoonPay, Simplex and Unlimit
+      and states the user confirms the country of residence and is redirected to the chosen provider; it publishes
+      no fee figures.
+    sources:
+      - src-tangem-help-buying-crypto
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/buying-crypto/
+  - id: ev-031
+    statement:
+      The swap article states swaps run through third-party services, the app shows the provider with the
+      highest quoted output first and lists all providers' rates, CEX swap providers may require KYC under their own
+      terms, and dApps such as Uniswap can be reached via WalletConnect.
+    sources:
+      - src-tangem-help-swap
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/swap/
+  - id: ev-032
+    statement: The Yield Mode article states the displayed APY (Aave) is gross, before a 15% Tangem service fee.
+    sources:
+      - src-tangem-help-yield-mode
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/yield-mode/
+  - id: ev-033
+    statement:
+      The Using Mobile Wallet FAQ states Tangem Pay can be used with a Mobile Wallet where available in the
+      region once the wallet is backed up, and that buy, sell and swap limits are set by the third-party providers,
+      not by the wallet type.
+    sources:
+      - src-tangem-help-using-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/using-mobile-wallet/
+  - id: ev-034
+    statement:
+      The Zefix REST search for "Tangem AG" (10 Oct 2026) returns Tangem AG, UID CHE-390.112.525, CH-ID CH-170-3041481-0,
+      legal form AG, seat Zug, status EXISTIEREND, last SOGC publication 5 Jan 2026; the App Store names Tangem AG
+      as seller.
+    sources:
+      - src-zefix-tangem-ag
+    retrieved_on: '2026-10-10'
+    url: https://www.zefix.ch/ZefixREST/api/v1/firm/search.json
+  - id: ev-035
+    statement:
+      The terms identify Tangem AG (CHE-390.112.525, Baarerstrasse 10, CH-6300 Zug) and (clause 10) choose
+      Swiss law with exclusive jurisdiction of the courts of the Canton of Zug; the help-centre footer names the same
+      entity and registration number.
+    sources:
+      - src-tangem-terms-of-service
+      - src-tangem-contacts
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/docs/en/terms-of-service.pdf
+  - id: ev-036
+    statement:
+      The site footer (10 Oct 2026) states that Tangem AG is not regulated as a financial services provider
+      or cryptocurrency exchange, does not hold or control users' assets, and that crypto transaction services are
+      provided by third parties.
+    sources:
+      - src-tangem-help-how-to-create-a-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/getting-started-with-mobile-wallet/how-to-create-a-mobile-wallet/
+  - id: ev-037
+    statement:
+      The ESMA interim MiCA CASP register (downloaded 10 Oct 2026) lists MoonPay Europe B.V. (AFM, NL), Nuvei
+      Liquidity UAB trading as Simplex (Bank of Lithuania), Unlimit Crypto Ltd (CySEC) and OKX Europe Limited (MFSA);
+      no entry matches Mercuryo or ChangeHero. Tangem does not state which provider entity serves each jurisdiction.
+    sources:
+      - src-esma-mica-search-tangem-partners
+      - src-esma-mica-register
+    retrieved_on: '2026-10-10'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-038
+    statement:
+      The Android app build (commit e4cbef9) includes Firebase Analytics, Crashlytics, Messaging and Performance,
+      and the dependency catalogue adds AppsFlyer and Amplitude (WhatTheChain code reading); the same binary serves
+      the Mobile Wallet and the card wallets.
+    sources:
+      - src-github-tangem-app-android
+    retrieved_on: '2026-10-10'
+    url: https://github.com/tangem/tangem-app-android/blob/master/app/build.gradle.kts
+  - id: ev-039
+    statement:
+      The Google Play data-safety section (10 Oct 2026) declares collection and sharing of crash logs, diagnostics,
+      device or other IDs and app interactions for analytics; data encrypted in transit; "Data can't be deleted" (no
+      deletion request offered).
+    sources:
+      - src-gplay-datasafety-com-tangem-wallet
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/datasafety?id=com.tangem.wallet&hl=en
+  - id: ev-040
+    statement:
+      'The App Store privacy label (DE storefront) declares "Data Not Linked to You": usage data for analytics
+      and app functionality and diagnostics (crash data).'
+    sources:
+      - src-apple-appstore-page-tangem
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/de/app/tangem-crypto-wallet/id1354868448
+  - id: ev-041
+    statement:
+      The Tangem privacy policy (last updated 11 Apr 2025) names Google Analytics and Firebase as analytics
+      providers collecting usage data; it does not mention the Mobile Wallet or cloud backup.
+    sources:
+      - src-tangem-privacy-policy
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/docs/en/privacy-policy.pdf
+  - id: ev-042
+    statement:
+      The help-centre privacy article states Tangem does not collect wallet addresses or track transactions,
+      could hypothetically see the user's IP address and points to VPN use; no own-node, custom RPC or Tor option
+      is described in the help-centre articles checked.
+    sources:
+      - src-tangem-help-privacy
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/security/privacy/
+  - id: ev-043
+    statement:
+      The Dynamic Addresses article states that for BTC (Native SegWit), BCH, DASH, DOGE, LTC and RVN a new
+      receive address can be generated after each transaction; the feature is off by default and enabled per token
+      and account (article does not limit it to card wallets).
+    sources:
+      - src-tangem-help-dynamic-addresses
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/fund-transfers/dynamic-addresses/
+  - id: ev-044
+    statement:
+      The cloud-backup article states the recovery phrase is encrypted with a user password (at least 8 characters
+      with upper and lower case, digits and symbols) before upload to the user's own iCloud or Google Drive; Tangem
+      cannot access or recover the password; restore works only within the same platform.
+    sources:
+      - src-tangem-help-how-to-back-up-to-icloud-google-drive
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/getting-started-with-mobile-wallet/how-to-back-up-to-icloud-google-drive/
+  - id: ev-045
+    statement:
+      The cloud-backup troubleshooting article states that Google Drive backup needs Google Services on Android,
+      that the backup password cannot be reset or recovered, and that without it the backup cannot be restored.
+    sources:
+      - src-tangem-help-cloud-backup-issues
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/troubleshooting/cloud-backup-issues/
+  - id: ev-046
+    statement:
+      The Using Mobile Wallet FAQ states that one Mobile Wallet per app is supported, the access code is
+      6 digits, and transactions are confirmed by access code or biometrics, or, if no access code is set, by tapping
+      and holding the Send button.
+    sources:
+      - src-tangem-help-using-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/using-mobile-wallet/
+  - id: ev-047
+    statement:
+      The wallet-types article states a Mobile Wallet cannot be created in an app that already holds a Hardware
+      Wallet; an app can hold one Mobile Wallet and several Hardware Wallets if the Mobile Wallet came first.
+    sources:
+      - src-tangem-help-wallet-types-mobile-vs-hardware
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/introduction-to-tangem-wallet/wallet-types-mobile-vs-hardware/
+  - id: ev-048
+    statement:
+      The changelog lists WalletConnect with transaction simulation and Blockaid screening (5.27), long-press
+      to confirm signing, and destination-tag reminders; the swap article shows "High price impact" and "Trade too
+      large" warnings for low-liquidity swaps.
+    sources:
+      - src-tangem-help-swap
+      - src-tangem-security-changelog
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/security/changelog/
+  - id: ev-049
+    statement:
+      The coins article (10 Oct 2026) lists 98 networks (incl. Bitcoin, Ethereum, Solana, Cardano, TRON,
+      XRP Ledger, Stellar, TON, many EVM chains) and notes that Hedera is available only for Hardware Wallets and
+      not in the Mobile Wallet; NFTs on 13 networks (ERC-721/1155 on EVM, Solana).
+    sources:
+      - src-tangem-help-coinstokens
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/coinstokens/
+  - id: ev-050
+    statement:
+      The support article lists e-mail (support@tangem.com) and a request form with a 24-hour response aim
+      and states there is no phone support.
+    sources:
+      - src-tangem-help-contact-support-and-community
+    retrieved_on: '2026-10-10'
+    url: https://tangem.com/en/help-center/support-and-community/contact-support-and-community/
+  - id: ev-051
+    statement:
+      The App Store lookup lists app languages EN, FR, DE, IT, JA, PT, RU, ZH, ES and UK; the Mobile Wallet
+      product page offers English, German, French, Spanish, Portuguese, Turkish, Japanese, Chinese, Korean and Ukrainian.
+    sources:
+      - src-apple-lookup-tangem
+      - src-tangem-crypto-hot-wallet-page
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1354868448&country=us
+  - id: ev-052
+    statement:
+      The App Store description of version 6.3.3 describes the app as a hardware-wallet companion (keys generated
+      and stored on the Tangem card or ring) and does not mention the Mobile Wallet; the release notes read "we've
+      made some tweaks".
+    sources:
+      - src-apple-lookup-tangem
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1354868448&country=us
+  - id: ev-053
+    statement:
+      'Exodus Privacy report for com.tangem.wallet (the Android app), version 6.1, created Aug. 12, 2026,
+      10:43 a.m.: 5 tracker code signatures found (Amplitude, AppsFlyer, Google CrashLytics, Google Firebase Analytics,
+      Segment) and 23 declared permissions. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-tangem-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.tangem.wallet/latest/
+  - id: ev-054
+    statement:
+      App Store lookup (DE storefront, 29 Oct 2026) returns "Tangem - Crypto wallet" version 6.5.1, released
+      27 Oct 2026, seller Tangem AG, free, minimum iOS 16.4, interface languages incl. EN, DE and ES; Google Play
+      queried for Germany (de) shows "Tangem - Hardware Wallet" version 6.5.1, updated 27 Oct 2026, 500,000+ installs,
+      no ads, no in-app purchases. The app is offered in Germany on both stores. Updates ev-001 and ev-002.
+    sources:
+      - src-apple-lookup-tangem
+      - src-gplay-listing-com-tangem-wallet
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1354868448&country=de
+  - id: ev-055
+    statement:
+      'WhatTheChain code reading of tangem/tangem-app-ios at tag 6.5.1-public (commit 6e45024, 28 Oct 2026),
+      Welcome/WelcomeView.swift and WelcomeCreateWalletActionFactory.swift: the first-run welcome screen shows "Create
+      wallet" (primary, highlighted button) and "I have a wallet" (secondary); "Create wallet" opens a sheet listing
+      first "Tangem Card or Ring" ("If you already have a Tangem Wallet", leads to the hardware-wallet flow) and second
+      "Create seed phrase wallet" ("Start without a hardware wallet", the Mobile Wallet). No social-login or account
+      option is offered on the sheet. The seed-phrase option shows an alert and stops below iOS 18.0 (MobileWalletFeatureProvider).'
+    sources:
+      - src-github-tangem-app-ios
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tangem/tangem-app-ios/blob/6.5.1-public/Tangem/Features/Welcome/ActionSheet/Factories/WelcomeCreateWalletActionFactory.swift
+  - id: ev-056
+    statement:
+      'WhatTheChain code reading of tangem-app-ios tag 6.5.1-public, WelcomeCoordinator.swift (performMobileWalletShortcut):
+      choosing "Create seed phrase wallet" creates the Mobile Wallet, registers it as an "unprotected" mobile wallet
+      and opens the main screen directly; no backup step, backup check or access code is required before the main
+      wallet screen (with its receive addresses) is shown. Backup is started later from a home-screen notice or settings
+      (ev-023).'
+    sources:
+      - src-github-tangem-app-ios
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tangem/tangem-app-ios/blob/6.5.1-public/Tangem/Features/Welcome/WelcomeCoordinator.swift
+  - id: ev-057
+    statement:
+      'WhatTheChain code reading of tangem-app-ios tag 6.5.1-public (Modules/TangemMobileWalletSdk, EncryptedSecureStorage.swift)
+      and tangem/tangem-sdk-ios (HEAD bad388a, 22 Oct 2026; the app tag vendors this SDK without pinning a version
+      in the repository): wallet secrets are encrypted with a Secure Enclave P-256 key created with kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly
+      and the flag .privateKeyUsage only (no user-presence or biometry flag); when the user has set an access code,
+      the result is additionally encrypted with a key derived from the access code; Keychain items use kSecAttrAccessibleWhenUnlockedThisDeviceOnly;
+      the optional biometric unlock uses a separate Secure Enclave key with .biometryCurrentSet. Without an access
+      code (the state after creation, see the shortcut item) the secret can be decrypted on the unlocked device without
+      user authentication.'
+    sources:
+      - src-github-tangem-app-ios
+      - src-github-tangem-sdk-ios
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tangem/tangem-sdk-ios/blob/master/TangemSdk/TangemSdk/Common/Secure/SecureEnvlave/SecureEnclaveKey.swift
+  - id: ev-058
+    statement:
+      The Android tag v6.5.1 (commit 9473f25, 26 Oct 2026) pulls the Mobile Wallet SDK as com.tangem.tangem-hot-sdk-kotlin
+      "develop-555" from GitHub Package Registry; the public tangem/tangem-hot-sdk-kotlin repository still has HEAD
+      7c74267 (23 Jul 2026) and no tags, so the Android key-storage code of the store version cannot be matched to
+      public source (ev-009 describes the public July 2026 code). Updates ev-011.
+    sources:
+      - src-github-tangem-app-android
+      - src-github-tangem-hot-sdk-kotlin
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tangem/tangem-app-android/blob/v6.5.1/gradle/tangem_dependencies.toml
+  - id: ev-059
+    statement:
+      'git ls-remote (29 Oct 2026): tangem-app-android has tag v6.5.1 (commit 9473f25, 26 Oct 2026) and tangem-app-ios
+      has tag 6.5.1-public (commit 6e45024, 28 Oct 2026), both matching store version 6.5.1; both repositories carry
+      the "Tangem Proprietary and Confidential ... NOT AN OPEN SOURCE LICENSE" text (source-available, no SPDX id).
+      The GitHub release v6.5.1 (28 Oct 2026) offers app-release-protected-1880-6.5.1.apk with a published SHA-256
+      hash (d4d23217...); no signing-certificate fingerprint and no reproducible-build documentation are published.
+      WalletScrutiny (page read 29 Oct 2026) still gives Android "source available" (update 2025-10-28, not reproduced)
+      and for iPhone "No source code available". Updates ev-003 and ev-015.'
+    sources:
+      - src-github-tangem-app-android-release-v6-5-1
+      - src-github-tangem-app-ios
+      - src-walletscrutiny-android-com-tangem-wallet
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tangem/tangem-app-android/releases/tag/v6.5.1
+  - id: ev-060
+    statement:
+      "WhatTheChain code reading of tangem-app-ios tag 6.5.1-public: MobileUserWalletConfig uses derivation
+      style v3 (DerivationConfigV3): Bitcoin m/84'/0'/0'/0/0 (native SegWit), Ethereum and EVM networks m/44'/60'/0'/0/0,
+      Solana m/44'/501'/0', TON m/44'/607'/0', TRON m/44'/195'/0'/0/0, XRP m/44'/144'/0'/0/0, Cardano
+      m/1852'/1815'/0'/0/0, Stellar m/44'/148'/0', Litecoin m/84'/2'/0'/0/0, Dogecoin m/44'/3'/0'/0/0.
+      No help-centre article lists derivation paths for the Mobile Wallet (search of the 94 English help articles,
+      29 Oct 2026)."
+    sources:
+      - src-github-tangem-app-ios
+      - src-tangem-sitemap-help-center
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tangem/tangem-app-ios/blob/6.5.1-public/Modules/BlockchainSdk/Common/Derivation/DerivationConfig/DerivationConfigV3.swift
+  - id: ev-061
+    statement:
+      The help article "Using Tangem without Tangem" (read 29 Oct 2026) states that the app sends signed
+      transactions through publicly available API services, connects to several public APIs per blockchain and switches
+      automatically if one is unavailable, and that if the app is removed from the stores it can be downloaded from
+      Tangem's GitHub, which holds the Android APK for direct installation. No setting for an own node, server or
+      RPC endpoint is described.
+    sources:
+      - src-tangem-help-using-tangem-without-tangem
+    retrieved_on: '2026-10-29'
+    url: https://tangem.com/en/help-center/introduction-to-tangem-wallet/using-tangem-without-tangem/
+  - id: ev-062
+    statement:
+      A full-text search of the 94 English help-centre articles listed in the Tangem help-centre sitemap
+      (29 Oct 2026) finds no article on multisig, PSBT, output descriptors, an own node or custom RPC endpoint, Tor
+      or a proxy setting, or user-supplied entropy; the Mobile Wallet articles state that the app generates the entropy.
+      Help-centre pages carry hreflang versions in German, English, Spanish, French and Japanese, and the Mobile Wallet
+      Security page shows content updated in October 2026.
+    sources:
+      - src-tangem-sitemap-help-center
+      - src-tangem-help-mobile-wallet-security
+    retrieved_on: '2026-10-29'
+    url: https://tangem.com/sitemap-help-center.xml
+  - id: ev-063
+    statement:
+      Tangem's bug-bounty post (read 29 Oct 2026) says a private programme ran in 2024 and a public programme
+      was planned for 2025, targeting "mobile app code vulnerabilities, API integrations, and other systems", with
+      rewards by severity and reports to a Tangem e-mail address; it names no platform, scope page or maximum payout.
+      tangem.com/.well-known/security.txt and /security.txt return 404, and immunefi.com/bug-bounty/tangem, hackerone.com/tangem,
+      bugcrowd.com/tangem and hackenproof.com/tangem return 404 (29 Oct 2026). Updates ev-021.
+    sources:
+      - src-tangem-blog-bug-bounty-program
+    retrieved_on: '2026-10-29'
+    url: https://tangem.com/en/blog/post/tangem-bug-bounty-program/
+  - id: ev-064
+    statement:
+      The NVD keyword search "tangem" (29 Oct 2026) still returns one CVE, CVE-2025-27839 (card attestation,
+      LOW); a web search for Tangem data breaches or customer-data incidents (29 Oct 2026) found only the December
+      2024 log issue (ev-020), within the last 36 months.
+    sources:
+      - src-nvd-search-tangem
+      - src-tangem-blog-log-issue-2024
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=tangem
+  - id: ev-065
+    statement:
+      Coinspect's Wallet Security Reports list (read in a browser 29 Oct 2026) has 77 reports on 35 wallets
+      and no report on Tangem.
+    sources:
+      - src-coinspect-wallet-reports-list
+    retrieved_on: '2026-10-29'
+    url: https://wallets.coinspect.com/reports/
+  - id: ev-066
+    statement:
+      The swap help article (read 29 Oct 2026) lists the swap providers OKX, 1inch, Li.Fi, Jupiter, MoonPay
+      Trade, SwapKit, ChangeNOW, Changelly, ChangeHero and SimpleSwap with default slippage 2-5 %, states that CEX
+      swap providers do not disclose their fee level and that the DEX provider fee and network fee are shown in the
+      swap window; the sell article states that MoonPay, not Tangem, sets the commission. No Tangem fee or spread
+      figure is published in the swap, buy and sell articles, the 94 help articles or the terms (which allow a Tangem
+      fee or revenue share inside quoted rates, ev-029).
+    sources:
+      - src-tangem-help-swap
+      - src-tangem-help-selling-crypto
+      - src-tangem-help-buying-crypto
+      - src-tangem-terms-of-service
+    retrieved_on: '2026-10-29'
+    url: https://tangem.com/en/help-center/swap/
+  - id: ev-067
+    statement:
+      Mercuryo's legal page (read 29 Oct 2026) states that crypto-asset exchange services in the EEA are
+      provided by Criptan Trade, S.L., a CASP authorised by the Spanish CNMV under MiCA, with MONEYCHURROS S.L. (Spain)
+      providing the technology platform; outside the EEA crypto buy and sell is provided by Moneymaple Tech Ltd (Canada,
+      FINTRAC MSB M21565803) and e-money by Monetley Ltd (FCA EMI 900921).
+    sources:
+      - src-mercuryo-legal
+    retrieved_on: '2026-10-29'
+    url: https://mercuryo.io/legal/
+  - id: ev-068
+    statement:
+      The ESMA interim MiCA CASP register file (searched 29 Oct 2026) lists CRIPTAN TRADE S.L. (CNMV, authorised
+      26 Jun 2026) besides MoonPay Europe B.V., Nuvei Liquidity UAB (Simplex), Unlimit Crypto Ltd and OKX Europe Limited;
+      it has no entry for ChangeNOW or CHN Group LLC, Changelly, SimpleSwap or ChangeHero. Updates ev-037.
+    sources:
+      - src-esma-mica-search-tangem-swap-partners
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-069
+    statement:
+      ChangeHero's Terms of Use (read in a browser 29 Oct 2026) require users to confirm that they are "NOT
+      established, resident, or located in the European Union", name no legal entity, and refer disputes to arbitration
+      in Costa Rica under Costa Rican law.
+    sources:
+      - src-changehero-terms-of-use
+    retrieved_on: '2026-10-29'
+    url: https://changehero.io/legal/terms-of-use
+  - id: ev-070
+    statement:
+      Changelly's Terms of Use (last updated December 2024, read 29 Oct 2026) list Germany and Austria among
+      the jurisdictions whose residents may not use the services and choose the laws of England and Wales.
+    sources:
+      - src-changelly-terms-of-use
+    retrieved_on: '2026-10-29'
+    url: https://changelly.com/terms-of-use
+  - id: ev-071
+    statement:
+      SimpleSwap's Terms of Service (read 29 Oct 2026), clause 4.3 "Restricted Locations", list Germany,
+      Austria and the other EU member states among the locations where the services may be restricted.
+    sources:
+      - src-simpleswap-terms-of-service
+    retrieved_on: '2026-10-29'
+    url: https://simpleswap.io/terms-of-service
+  - id: ev-072
+    statement:
+      The ChangeNOW Terms (last updated 17 Sep 2026, read 29 Oct 2026) name CHN Group LLC, organised under
+      the laws of Saint Vincent and the Grenadines, choose Saint Vincent and the Grenadines law, and require users
+      resident in the EU to pass KYC before using the services.
+    sources:
+      - src-changenow-terms-changenow-terms
+    retrieved_on: '2026-10-29'
+    url: https://changenow.io/terms-of-use/changenow-terms
+  - id: ev-073
+    statement:
+      'IOSCO I-SCAN searches (read in a browser 29 Oct 2026) return no warnings for Tangem, Mercuryo, ChangeHero,
+      ChangeNOW, SimpleSwap, MoonPay or Paera. "Changelly" returns two: Quebec AMF (2026-04-20, "Changelly Pro", Alqentra
+      LLC, pro.changelly.com) and Malaysia SC (2025-09-01, changelly.com). "OKX" returns a Spanish CNMV warning on
+      okx.com (2022-04-04) and clone/imposter warnings (MFSA, FMA NZ, FCA, ASC). "Simplex" and "Unlimit" return warnings
+      on unrelated or clone websites and one Malaysia SC entry "Simplex" (2024-05-07) without URL or corporate name.
+      None is issued by a German authority. The FINMA warning list (Tangem AG''s home country) shows its search only
+      through a form; it was not read.'
+    sources:
+      - src-iosco-iscan-search-tangem-app-partners
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Tangem
+  - id: ev-074
+    statement:
+      WhatTheChain code reading of tangem-app-ios tag 6.5.1-public finds imports of AppsFlyerLib, AmplitudeSwift,
+      FirebaseAnalytics and FirebaseCrashlytics; a search of both app repositories at the 6.5.1 tags for an analytics
+      opt-out or consent setting (setAnalyticsCollectionEnabled, optOut, analytics consent) found none. The privacy
+      policy (last updated 11 Apr 2025, read 29 Oct 2026) lists processors by category and names Google Analytics
+      and Firebase as analytics providers, but not AppsFlyer or Amplitude; it offers opt-out "via device settings
+      or Google's instructions" for Firebase.
+    sources:
+      - src-github-tangem-app-ios
+      - src-github-tangem-app-android
+      - src-tangem-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://tangem.com/docs/en/privacy-policy.pdf
+  - id: ev-075
+    statement:
+      The Tangem Pay help articles (read 29 Oct 2026) state that the Tangem Pay Visa card is issued through
+      Rain, delivered by Paera LLC (a U.S. company) to users from eligible countries, with KYC by Sumsub, and that
+      eligibility by country is decided during KYC; no list of supported countries is published.
+    sources:
+      - src-tangem-help-partners-roadmap
+    retrieved_on: '2026-10-29'
+    url: https://tangem.com/en/help-center/partners-roadmap/
+  - id: ev-076
+    statement:
+      The help article "Sending crypto" (read 29 Oct 2026) tells users to double-check the recipient address,
+      network, amount and memo before sending, offers an address book, and states that the transaction is confirmed
+      (access code, biometrics or long press, ev-046) to sign it; it does not describe whether the confirmation screen
+      shows the full address, and no warning against known-malicious addresses for plain sends is described.
+    sources:
+      - src-tangem-help-sending-crypto
+    retrieved_on: '2026-10-29'
+    url: https://tangem.com/en/help-center/fund-transfers/sending-crypto/
+  - id: ev-077
+    statement:
+      In tangem-app-ios tag 6.5.1-public (commit 6e45024, 28 Oct 2026) the send summary screen (SendSummaryView)
+      shows the amount section, the recipient section and the fee section; the recipient section (SendDestinationCompactView)
+      renders the destination address in a multi-line text view without a line limit (a resolved name, if any, is
+      shown truncated in the middle below it), so the full address is displayed.
+    sources:
+      - src-github-tangem-app-ios-6-5-1-send-code
+    retrieved_on: '2026-10-30'
+    url: https://github.com/tangem/tangem-app-ios/tree/6.5.1-public/Tangem/Features/Send
+  - id: ev-078
+    statement:
+      In the same code, destination validation for plain sends (SendDestinationValidator) rejects an empty
+      address, an address equal to the own wallet address and an address invalid for the selected network; summary
+      notifications (SendNotificationEvent, ValidationErrorEvent) cover fees, balances, dust and rent limits, a required
+      destination memo, a missing trustline and a burn address. No malicious-address screening or separate wrong-network
+      warning is defined for plain sends (Blockaid appears only in the joint-account and WalletConnect code paths).
+    sources:
+      - src-github-tangem-app-ios-6-5-1-send-code
+    retrieved_on: '2026-10-30'
+    url: https://github.com/tangem/tangem-app-ios/blob/6.5.1-public/Tangem/Features/Send/UI/Steps/Destination/Helpers/SendDestinationValidator.swift
+  - id: ev-079
+    statement:
+      In the same code, swap and on-ramp providers, including their terms-of-use and privacy-policy links,
+      are delivered at runtime by Tangem's Express API (production base URL https://express.tangem.com/v1/); the app
+      contains no provider fee or referrer-fee constant, only referral codes ("ring", "partner", "ChangeNow"). Which
+      OKX service or entity serves a German user, and any Tangem share, are therefore not visible in the app code.
+      The help-centre swap page lists OKX among the providers (with 1inch, Li.Fi, Jupiter, MoonPay Trade, SwapKit,
+      ChangeNOW, Changelly, ChangeHero, SimpleSwap) with a 2 % default slippage tolerance, without naming an OKX entity.
+    sources:
+      - src-github-tangem-app-ios-6-5-1-send-code
+      - src-tangem-help-swap
+    retrieved_on: '2026-10-30'
+    url: https://github.com/tangem/tangem-app-ios/blob/6.5.1-public/TangemExpress/Services/ExpressAPIService/Types/ExpressAPITarget.swift
+  - id: ev-080
+    statement:
+      git ls-remote of github.com/tangem/tangem-hot-sdk-kotlin on 30 Oct 2026 shows only the master branch
+      (commit 7c742672) and two pull-request refs, no tags; a tag or release "develop-555" matching the Android store
+      build is not published.
+    sources:
+      - src-github-tangem-hot-sdk-kotlin
+    retrieved_on: '2026-10-30'
+    url: https://github.com/tangem/tangem-hot-sdk-kotlin
+  - id: ev-081
+    statement:
+      The FINMA warning list (2,401 entries, newest dated 30 Oct 2026, retrieved through the warning-list
+      search) contains no entry for Tangem, ChangeNOW, CHN Group or OKX. The BaFin company database (data as of 29
+      Oct 2026) has no entry for Tangem, ChangeNOW or CHN Group and lists OKX Europe Markets Limited as a cross-border
+      investment firm (§ 74 WpIG).
+    sources:
+      - src-finma-warning-list-search-gap2-g3
+      - src-bafin-unternehmensdatenbank-search-gap2-g3
+    retrieved_on: '2026-10-30'
+    url: https://www.finma.ch/en/finma-public/warning-list/
+  - id: ev-082
+    statement:
+      'The latest Exodus Privacy report (version 6.1, 12 Aug 2026, Google Play) lists 23 permissions and
+      these trackers: Amplitude (analytics, profiling), AppsFlyer (analytics), Google CrashLytics (crash reporting),
+      Google Firebase Analytics (analytics), Segment (analytics, profiling). Same version and trackers as ev-053.'
+    sources:
+      - src-exodus-privacy-com-tangem-wallet
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.tangem.wallet/latest/
+  - id: ev-083
+    statement:
+      'BaFin site search of 30 Oct 2026 (Servicesuche format Meldung and Expertensuche, OR queries): no BaFin
+      warning names Tangem, MoonPay, Simplex, Mercuryo, OKX, 1inch, Li.Fi, Jupiter or ChangeNOW; the only hit on a
+      Tangem partner is the Changelly warning of 14 Nov 2025 (ev-084). Unlimit, SimpleSwap, ChangeHero, SwapKit, Criptan
+      and Paera/Rain were not among the search terms.'
+    sources:
+      - src-bafin-servicesuche-meldung-2026-10-30
+    retrieved_on: '2026-10-30'
+    url: https://www.bafin.de/SiteGlobals/Forms/Suche/Expertensuche/Servicesuche_Formular.html?pageLocale=de&cl2Categories_Format=meldung
+  - id: ev-084
+    statement:
+      'BaFin consumer notice of 14 Nov 2025 ("Changelly: BaFin warnt vor Website changelly(.)com", § 10 Abs.
+      7 KMAG): BaFin warns against offers of Changelly; it suspects that the unknown operators offer crypto-asset
+      services without the required authorisation, and states that the operators also advertise on the website the
+      app of the same name, through which crypto-asset services are offered as well.'
+    sources:
+      - src-bafin-changelly-warning-2025-11-14
+    retrieved_on: '2026-10-30'
+    url: https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Verbrauchermitteilung/unerlaubte/2025/meldung_2025_11_14_changelly_com.html
+  - id: ev-085
+    statement:
+      The St Vincent and the Grenadines FSA Entity Name Search (register extract updated weekly, last updated
+      1 Nov 2026) shows "CHN Group LLC", registration no. 3010, LLC-Limited Liability Company, status Active, incorporated
+      11 Apr 2023, registered agent EURO-CARIBBEAN TRUSTEES LTD. This is the company register; the FSA public warning
+      notice of 29 Apr 2026 states that "as at the date of this Notice, NO entity is registered, licensed, or authorised
+      by the FSA to operate as a VASP in St. Vincent and the Grenadines".
+    sources:
+      - src-fsasvg-entity-name-search
+      - src-fsasvg-unauthorised-vasps-notice-2026-04-29
+    retrieved_on: '2026-11-02'
+    url: https://fsasvg.com/entity-name-search/
+  - id: ev-086
+    statement:
+      'St Vincent and the Grenadines FSA warning notice of 4 May 2026, "Marella LLC trading as Changelly":
+      Marella LLC, trading as Changelly, is not registered, licensed or authorised to conduct virtual asset business
+      in or from within St Vincent and the Grenadines; Marella LLC was cancelled on 25 Jul 2025 and has not been restored
+      to the Register of Limited Liability Companies; it is not registered as a virtual asset business and has not
+      applied; any representation that it is authorised there is false and misleading. The FSA Entity Name Search
+      shows Marella LLC, no. 3434, LLC, status Cancelled, incorporated 13 Feb 2024, registered agent EURO-CARIBBEAN
+      TRUSTEES LTD.'
+    sources:
+      - src-fsasvg-warning-marella-changelly-2026-05-04
+      - src-fsasvg-entity-name-search
+    retrieved_on: '2026-11-02'
+    url: https://fsasvg.com/warning-notice-marella-llc-trading-as-changelly/

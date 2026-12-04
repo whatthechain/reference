@@ -1,0 +1,76 @@
+product_id: hardware-wallets/cypherock-x1
+app:
+  platform: desktop
+  version: 2.4.8
+captured_on: '2026-10-12'
+phases:
+  - id: p1-startup
+    name:
+      fresh profile, USB-permission screen ('Press run the following command on your terminal to allow the application to
+      access usb port')
+    evidence:
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-053
+    hosts:
+      - host: api.cypherock.com
+        kind: maker
+        requests: 3
+        bytes: 1592
+      - host: api.mixpanel.com
+        kind: vendor
+        vendor: Mixpanel
+        requests: 1
+        bytes: 2828
+      - host: r1---sn-qja5m5-5h.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 516
+      - host: r4---sn-2op5q5-5n.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 616
+      - host: redirector.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 344
+  - id: p1b-after-usb-screen
+    name: "'I have already run the command' + Continue"
+    evidence:
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-053
+    hosts:
+      - host: api.cypherock.com
+        kind: maker
+        requests: 3
+        bytes: 1592
+      - host: api.mixpanel.com
+        kind: vendor
+        vendor: Mixpanel
+        requests: 2
+        bytes: 4943
+  - id: p2-onboarding-settings
+    name:
+      Continue → first-time use → Terms accepted → password 'Skip' → e-mail 'Skip' → 'Connect your X1 Vault to your PC to
+      proceed'
+    evidence:
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-053
+    hosts:
+      - host: api.cypherock.com
+        kind: maker
+        requests: 3
+        bytes: 1592
+      - host: api.mixpanel.com
+        kind: vendor
+        vendor: Mixpanel
+        requests: 6
+        bytes: 15785

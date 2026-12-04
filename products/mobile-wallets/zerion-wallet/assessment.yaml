@@ -1,0 +1,430 @@
+product_id: mobile-wallets/zerion-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 20
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-017
+      - ev-050
+      - ev-052
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 50
+      track-record: null
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          The phrase is 'stored locally' behind a 6-digit passcode with optional biometrics; the security page's encryption
+          answer covers only cloud backups, and the second pass found no statement on on-device encryption, Keychain/Secure
+          Enclave or Keystore (91 help articles, Coinspect physical-access checks). No fault shown.
+        not_higher:
+          No statement or code shows the keys, or the key protecting them, kept in the Keychain/Secure Enclave or
+          Android Keystore.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-058
+          - ev-059
+          - ev-052
+      open-source:
+        reason: Only the browser extension (another product) is public; no mobile-app repository.
+        not_higher: No part of the mobile app's source is public; only the browser extension is.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-011
+      audits:
+        reason:
+          Coinspect's independent test of the app with a published method and per-version results (Android 4.5.2, iOS
+          4.4.1) exists; the named audits (Cure53, SlowMist, Zokyo, Secfault) have no public report and are attributed to
+          the extension.
+        not_higher:
+          No audit report on the mobile app is public; the named audits have no public report and are attributed
+          to the extension.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-007
+          - ev-008
+          - ev-059
+      track-record:
+        reason:
+          "No CVE. In April 2026 a DPRK-linked attack took about USD 100,000 from Zerion's company hot wallets; Zerion
+          states no user funds or apps were affected, so it is named, not scored (ruling 7f), but whether customer data was
+          exposed rests on its post-mortem on X, not opened (rule 9): not rated. Positive source: Coinspect's published test
+          of the app; the Immunefi programme is 'Paused' (21 Sep 2026)."
+        evidence:
+          - ev-015
+          - ev-050
+          - ev-055
+          - ev-056
+          - ev-057
+          - ev-013
+          - ev-017
+      multisig-support:
+        reason: No multisig creation or participation in 102 help articles, the security page or terms.
+        not_higher: No multisig of any kind is documented (help articles, security page, terms).
+        evidence:
+          - ev-052
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-038
+      - ev-051
+      - ev-052
+      - ev-067
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Seed generated and kept on the device; the optional cloud backup is encrypted with a user password (14+ characters)
+          into the user's own iCloud/Google Drive.
+        not_higher: There is no option to add the user's own entropy to the seed.
+        evidence:
+          - ev-005
+          - ev-018
+          - ev-019
+          - ev-038
+      exportability:
+        reason:
+          A 12-word phrase the maker says restores in 'any other compatible wallet' and that imports MetaMask/Phantom
+          phrases (a standard seed by inference).
+        not_higher: Derivation paths not documented (second pass searched again) and no named restore elsewhere.
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-020
+          - ev-067
+      provider-dependence:
+        reason:
+          No account; custom EVM RPC networks can be added but Solana has no RPC setting and portfolios come from Zerion's
+          backend.
+        not_higher: Solana has no RPC setting, and portfolios come only from Zerion's backend.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-051
+          - ev-052
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-061
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: null
+    reasons:
+      subscription-price:
+        reason: Free; Premium (USD 99/yr) gives a lower swap fee, P&L and CSV export, none a security or privacy function.
+        evidence:
+          - ev-025
+          - ev-026
+      in-app-fees:
+        reason:
+          The fees article states the only Zerion fees are the 0.67 % swap and bridge fee, which settles purchases (no
+          Zerion share). Whether the 0.67 % is shown before confirmation is not documented and no quote was read, so no anchor
+          is met in full.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-061
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-053
+      - ev-054
+      - ev-062
+      - ev-063
+      - ev-064
+      - ev-065
+      - ev-069
+    sub_scores:
+      provider-jurisdiction: 50
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Zerion Inc (Delaware) verified in SEC EDGAR; terms name it and California law; the privacy policy (Zerion
+          Inc., San Francisco) names no EU entity or representative. Zerion AG (Zug) exists, its relation to the app is not
+          stated.
+        not_higher: No EU entity or GDPR Art. 27 representative is named; Zerion AG (Zug) is not stated to provide the app.
+        evidence:
+          - ev-030
+          - ev-029
+          - ev-053
+          - ev-065
+      built-in-services-compliance:
+        reason:
+          'Purchase partners are given only as examples (Transak, MoonPay), so which partners the app offers a German
+          user is not known (ruling 1): not rated. MoonPay is MiCA-listed; Transak serves German users through Transak Limited
+          (UK), FCA-registered (FRN 928910), outside the EU only, which counts at the 75 level (ruling 4a). No I-SCAN or BaFin
+          warning (30 Oct 2026) names Zerion or a partner.'
+        evidence:
+          - ev-028
+          - ev-031
+          - ev-054
+          - ev-062
+          - ev-063
+          - ev-064
+          - ev-069
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+  privacy:
+    score: 15
+    confidence: medium
+    evidence:
+      - ev-022
+      - ev-035
+      - ev-044
+      - ev-047
+      - ev-053
+      - ev-065
+      - ev-068
+    sub_scores:
+      telemetry: 0
+      address-handling: 50
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          "The privacy policy names Branch Metrics to provide personalised advertisements and services that 'help deliver
+          targeted ads': personal data shared with third parties for advertising. The in-app opt-out covers only Firebase/Mixpanel."
+        not_higher: The privacy policy names Branch Metrics for targeted advertising; the in-app opt-out covers only Firebase/Mixpanel.
+        evidence:
+          - ev-053
+          - ev-065
+          - ev-047
+          - ev-068
+      address-handling:
+        reason:
+          Account-based networks only; Zerion's backend learns all addresses for portfolios and push notifications and
+          no setting replaces it for the default networks.
+        not_higher: No setting replaces Zerion's backend for the default networks.
+        evidence:
+          - ev-035
+          - ev-044
+          - ev-022
+      network-connections:
+        reason:
+          The privacy policy names Branch Metrics as an advertising partner the app sends data to (legitimate interest),
+          and the recorded search of the policy found an in-app opt-out only for Firebase/Mixpanel, none for Branch (ruling
+          12e). Exodus (4.3.1) also found Adjust, which the policy does not name.
+        not_higher: No in-app or self-service opt-out from Branch Metrics was found.
+        evidence:
+          - ev-065
+          - ev-053
+          - ev-047
+          - ev-068
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-037
+      - ev-039
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-049
+      - ev-059
+      - ev-060
+      - ev-066
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 50
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-037
+          - ev-049
+      error-tolerance:
+        reason:
+          "The send article (Jul 2025) describes a simulation and a review before Confirm but not whether the full address
+          is shown; Coinspect has no full-address check (lead's ruling: null). Coinspect records simulation and malicious-address
+          detection."
+        evidence:
+          - ev-060
+          - ev-059
+          - ev-039
+          - ev-041
+      recovery-flow:
+        reason:
+          Setup offers backup with phrase verification, but 'I'll Take the Risk' skips it, so the wallet can be funded
+          unchecked.
+        not_higher: "'I'll Take the Risk' skips the phrase verification, so funding is not blocked before a check."
+        evidence:
+          - ev-049
+          - ev-037
+      documentation:
+        reason:
+          Current English help centre with chat support; app in EN/DE/ES, but the German and Spanish help-centre locales
+          are empty.
+        not_higher: The German and Spanish help-centre locales are empty.
+        evidence:
+          - ev-043
+          - ev-042
+          - ev-066
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-018
+      - ev-019
+      - ev-038
+      - ev-067
+    reasons:
+      recovery:
+        reason: 12-word standard seed plus an optional user-password cloud backup.
+        not_higher: No passphrase option (searched) and no restore in a third-party wallet is documented.
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-038
+          - ev-067
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  compatibility:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-044
+      - ev-045
+    reasons:
+      compatibility:
+        reason: Ethereum-compatible networks and Solana (two families) on Android and iOS; no Bitcoin.
+        not_higher: Bitcoin is not supported.
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-003
+          - ev-004
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'

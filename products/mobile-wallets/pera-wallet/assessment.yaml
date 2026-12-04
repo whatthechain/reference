@@ -1,0 +1,441 @@
+product_id: mobile-wallets/pera-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 66
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-051
+      - ev-053
+      - ev-054
+      - ev-056
+      - ev-057
+    sub_scores:
+      secure-element: 50
+      open-source: 50
+      audits: 100
+      track-record: 75
+      multisig-support: 50
+    reasons:
+      secure-element:
+        reason:
+          Code at the store tag v7.2.1 seals keys with AES-256-GCM under a master key held in the iOS Keychain / Android
+          Keystore (TEE).
+        not_higher:
+          The app passes no authentication option, so the master key is neither bound to biometrics/passcode nor
+          limited to the device by WHEN_UNLOCKED_THIS_DEVICE_ONLY.
+        evidence:
+          - ev-053
+          - ev-054
+          - ev-006
+          - ev-056
+      open-source:
+        reason: Pera-react-native (Apache-2.0) has tags v7.1.6 and v7.2.1 matching the iOS and Android store versions.
+        not_higher: No reproducible build documented or verified.
+        evidence:
+          - ev-051
+          - ev-004
+          - ev-011
+      audits:
+        reason:
+          Hacken's white-box code review of pera-react-native and the key-management libraries, on Hacken's site (published
+          29 Sep 2026, final 19 Oct 2026), lists 21 findings with fix status (16 resolved, 4 accepted, 1 mitigated) on the
+          current major version 7, within 24 months.
+        evidence:
+          - ev-056
+      track-record:
+        reason:
+          "Positive sources: a published security policy accepting reports for the mobile apps and Hacken's 2026 independent
+          review, whose one high finding was fixed and published; no CVE, advisory or customer-data incident since 2023-10-30."
+        not_higher: No bug-bounty programme (no reward) and no handled report outside the audit.
+        evidence:
+          - ev-057
+          - ev-056
+          - ev-012
+      multisig-support:
+        reason:
+          Shared Accounts use Algorand's native multisig (threshold, ordered participants), which signers with other
+          Algorand wallets can join.
+        not_higher: Export/import with two other named wallets is not documented.
+        evidence:
+          - ev-013
+          - ev-005
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      open-source:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  control:
+    score: 65
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-016
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-052
+      - ev-054
+      - ev-070
+    sub_scores:
+      key-control: 50
+      exportability: 75
+      provider-dependence: 75
+    reasons:
+      key-control:
+        reason:
+          "Keys generated and held on the phone by default, but the optional Cloud Backup uploads the accounts, locally
+          encrypted, to Pera's backup servers: an optional provider service receives encrypted key material."
+        not_higher: The optional Cloud Backup sends the encrypted accounts to Pera's backup servers.
+        evidence:
+          - ev-052
+          - ev-054
+          - ev-006
+          - ev-016
+      exportability:
+        reason:
+          24-word BIP-39/BIP-44 phrase on the standard Algorand path (the app's only family), restore in Lute Wallet
+          documented.
+        not_higher: Restore is documented only in Lute Wallet; no second named provider's wallet.
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-022
+          - ev-052
+          - ev-070
+      provider-dependence:
+        reason:
+          No account; Pera's algod/indexer hosts are the default, but Developer Mode lets the user set own Algod and
+          Indexer URLs for the only network family. The terms allow ending access to services, not freezing funds.
+        not_higher: No F-Droid build or published APK signature.
+        evidence:
+          - ev-054
+          - ev-023
+          - ev-025
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-050
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free on both stores, no in-app purchases or paid tier.
+        evidence:
+          - ev-028
+          - ev-050
+      in-app-fees:
+        reason:
+          Swaps carry Pera's published 1 % fee, shown as 'Pera Fee' in the quote. The app also offers Meld purchases
+          and Exodus XO Swap conversions in Pera Fund (no German exclusion shown); for them the privacy policy reserves provider
+          compensation without a size, the client ignores partnerFee and Meld's terms keep rates confidential, so Pera's share
+          is not found. The lowest counted band decides.
+        not_higher:
+          Pera's share on Meld purchases and XO Swap conversions has no published size, and no quote showing it
+          was read.
+        evidence:
+          - ev-029
+          - ev-062
+          - ev-030
+          - ev-060
+          - ev-061
+          - ev-063
+          - ev-059
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-029
+      - ev-030
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-058
+      - ev-059
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-067
+      - ev-068
+    sub_scores:
+      provider-jurisdiction: null
+      built-in-services-compliance: 50
+    reasons:
+      provider-jurisdiction:
+        reason:
+          'The terms name Pera Wallet, Lda. (Lisbon, NIPC 516751557) and Delaware law; Racius and eInforma (tier 3 pointers)
+          show the company, but the official Registo Comercial entry was not read (access code) and GLEIF has no LEI, so the
+          register was not checked: not rated (anchor 25 last sentence). App Store seller: Algorand llc.'
+        evidence:
+          - ev-034
+          - ev-035
+          - ev-036
+          - ev-064
+          - ev-065
+      built-in-services-compliance:
+        reason:
+          The providers are named (Meld, Exodus XO Swap, Pera's own swaps); Exodus Movement and Meld, Inc. were searched
+          for and not found in the ESMA MiCA or FinCEN MSB registers. No EU/EEA warning names Pera, Meld, Exodus or the Meld
+          providers in I-SCAN, BaFin (30 Oct 2026) or Banco de Portugal's unauthorised-activity list (home supervisor, 2 Nov
+          2026). FCA warning 27295 on Exodus named.
+        not_higher:
+          No licence or registration of Exodus Movement or Meld, Inc. was found in the ESMA MiCA or FinCEN MSB registers;
+          Pera's own BdP VASP entry was not read.
+        evidence:
+          - ev-068
+          - ev-067
+          - ev-066
+          - ev-058
+          - ev-030
+          - ev-059
+          - ev-029
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+  privacy:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-023
+      - ev-038
+      - ev-041
+      - ev-043
+      - ev-054
+      - ev-055
+      - ev-061
+      - ev-069
+      - ev-072
+    sub_scores:
+      telemetry: 25
+      address-handling: 75
+      network-connections: null
+    reasons:
+      telemetry:
+        reason:
+          "Firebase Analytics stays off until consent (code v7.2.1), but Crashlytics is enabled in release builds regardless
+          of consent with no switch (Exodus 7.2.1 of 1 Nov 2026, ev-072, still finds both): a crash reporter that the code
+          does not show off until consent (lead's ruling)."
+        not_higher: Crashlytics is enabled in release builds regardless of consent, with no switch.
+        evidence:
+          - ev-055
+          - ev-041
+          - ev-038
+          - ev-072
+      address-handling:
+        reason:
+          Account-based Algorand (one address per account); Pera's and Nodely's node and indexer learn addresses by
+          default, but the user can configure own Algod and Indexer URLs.
+        not_higher: Pera's API host stays in use (ev-069), so Pera's servers may still learn addresses.
+        evidence:
+          - ev-043
+          - ev-054
+          - ev-023
+          - ev-069
+      network-connections:
+        reason:
+          The code contacts Pera hosts, Nodely/AlgoNode nodes, Firebase, WalletConnect, nf.domains, Bidali and Baanx;
+          the privacy policy names Firebase and states it does not name Meld, Exodus or swap routers, reached through Pera's
+          API. Whether the other third-party hosts are named is not recorded and no traffic test exists; no Tor or proxy setting.
+          Not rated.
+        evidence:
+          - ev-069
+          - ev-061
+          - ev-023
+          - ev-054
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-005
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-050
+      - ev-052
+      - ev-054
+      - ev-071
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 0
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-044
+          - ev-052
+      error-tolerance:
+        reason:
+          Code at v7.2.1 shows a simulated balance impact, raw app-call fields and warnings for close, rekey, freeze
+          and high fees, but no known-malicious dApp check; neither the code reading nor the documentation records whether
+          the confirmation shows the full address and amount. Null (lead's ruling).
+        evidence:
+          - ev-071
+          - ev-046
+          - ev-047
+      recovery-flow:
+        reason:
+          Code at v7.2.1 creates and names the account without a backup step; a home banner later leads to the backup
+          and a 3-word check, and the wallet can be funded before backup. The help article's 'prompted during creation' is
+          overruled by the code of the current version.
+        not_higher: Setup has no backup step; the backup comes later from a home banner.
+        evidence:
+          - ev-052
+          - ev-054
+          - ev-045
+      documentation:
+        reason:
+          Current English knowledgebase (2026 updates), in-app chat and e-mail support; the app is English only (the
+          website has DE and ES).
+        not_higher: The app interface and the knowledgebase are in English only.
+        evidence:
+          - ev-047
+          - ev-005
+          - ev-050
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-054
+      - ev-070
+    reasons:
+      recovery:
+        reason:
+          24-word BIP-39 Universal phrase (and 25-word Algorand mnemonics) plus optional encrypted Cloud Backup, restorable
+          in Lute.
+        not_higher: No BIP-39 passphrase option (strings and FAQ, ev-070).
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-022
+          - ev-054
+          - ev-070
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-004
+      - ev-048
+      - ev-049
+      - ev-050
+    reasons:
+      compatibility:
+        reason:
+          Algorand only on Android and iOS; Pera Fund bridges other chains into Algorand but the app holds no other
+          network.
+        not_higher: Algorand is the only network family; no Bitcoin or EVM network.
+        evidence:
+          - ev-004
+          - ev-049
+          - ev-050
+          - ev-003
+          - ev-048
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

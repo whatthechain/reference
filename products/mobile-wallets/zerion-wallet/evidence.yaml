@@ -1,0 +1,601 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/zerion-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns the Zerion app (id 1456732565; title "Zerion: Crypto Wallet & DeFi" in US, GB and ES, a different title in AT,
+      CH and DE), version 5.2.0 released 2026-10-07, seller Zerion LLC, price 0, in each of the storefronts US, GB, DE, AT, CH and ES; first release 2019-08-27.'
+    sources:
+      - src-apple-lookup-zerion
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1456732565&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for io.zerion.android shows version 4.17.1, last updated 5 Oct 2026, developer Zerion Inc, 500,000+ installs, released
+      15 Nov 2019, no in-app purchases and no ads flag; the description gives Zerion Inc., 50 California Street, Suite 1500, San Francisco; the listing does
+      not state per-country availability.
+    sources:
+      - src-gplay-listing-io-zerion-android
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=io.zerion.android
+  - id: ev-003
+    statement:
+      App Store lookup states minimum iOS 15.0 and lists 14 language codes (HR, NL, EN, FR, DE, ID, IT, JA, KO, PT, RU, ZH, ES, TR); app size 332.8
+      MB (version 5.2.0).
+    sources:
+      - src-apple-lookup-zerion
+      - src-apple-appstore-page-zerion
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1456732565&country=de
+  - id: ev-004
+    statement:
+      The Google Play description (retrieved 9 Oct 2026) claims support for Solana, Ethereum and 50+ chains, card purchases, swaps, portfolio tracking,
+      XP rewards and Ledger connection, and states Zerion never has access to assets or private keys.
+    sources:
+      - src-gplay-listing-io-zerion-android
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=io.zerion.android
+  - id: ev-005
+    statement:
+      Zerion security page FAQ (retrieved 9 Oct 2026) states the recovery phrase is generated and stored locally on the device and Zerion has no
+      access to it; optional cloud backups use Apple's or Google's encryption on top of a user password of at least 14 characters mixing numbers, symbols
+      and upper- and lower-case letters.
+    sources:
+      - src-zerion-security-page
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/security
+  - id: ev-006
+    statement:
+      Zerion setup guide states the mobile app is unlocked with a 6-digit passcode set at onboarding; the security page and help centre do not name
+      Android Keystore/StrongBox or the iOS Secure Enclave for key storage.
+    sources:
+      - src-zerion-help-create-wallet
+      - src-zerion-security-page
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/9657118-create-your-first-wallet-in-zerion
+  - id: ev-007
+    statement:
+      "Coinspect's report for Zerion Android v4.5.2 (last updated 12 Dec 2025) scores Physical Access 12.3/20: authentication required to show mnemonics,
+      weak passwords rejected and biometrics supported, screenshots and copying blocked; no manual lock button and no automatic lock after 1 minute, on backgrounding
+      or device lock."
+    sources:
+      - src-coinspect-report-zerion-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/zerion-android/
+  - id: ev-008
+    statement:
+      "Coinspect's report for Zerion iOS v4.4.1 (last updated 3 Dec 2025) scores Physical Access 10.5/20: password required to show the recovery
+      phrase, rate-limited login and 6+ character passwords, biometrics off by default; no manual lock, default lock time over one minute, copying the mnemonic
+      to the clipboard possible without warning (screenshots blocked)."
+    sources:
+      - src-coinspect-report-zerion-ios
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/zerion-ios/
+  - id: ev-009
+    statement: Zerion security page states the browser extension's code is public on GitHub; it does not state that the mobile app source is public.
+    sources:
+      - src-zerion-security-page
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/security
+  - id: ev-010
+    statement:
+      GitHub repository zeriontech/zerion-wallet-extension (cloned 9 Oct 2026) is GPL-3.0 licensed, version 1.45.2, last commit 2026-09-29; it covers
+      the browser extension, not the iOS or Android app.
+    sources:
+      - src-github-zeriontech-zerion-wallet-extension
+    retrieved_on: '2026-10-09'
+    url: https://github.com/zeriontech/zerion-wallet-extension
+  - id: ev-011
+    statement:
+      "ethereum.org's directory entry for Zerion (info updated 26 Sep 2024) lists Open Source: Yes, Self Custody: Yes, Hardware Wallet Support:
+      Yes and code repository github.com/zeriontech; no public repository for the mobile app was found (WalletScrutiny pages for io.zerion.android returned
+      HTTP 404)."
+    sources:
+      - src-ethereum-org-wallet-zerion
+    retrieved_on: '2026-10-09'
+    url: https://ethereum.org/wallets/find-wallet/zerion-wallet/
+  - id: ev-012
+    statement:
+      Zerion security page states Zerion Wallet is audited by Cure53, SlowMist, Zokyo and Secfault Security; the extension README names the same
+      four firms as having audited the Zerion Extension; no report links, dates or audited versions are given.
+    sources:
+      - src-zerion-security-page
+      - src-github-zeriontech-zerion-wallet-extension
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/security
+  - id: ev-013
+    statement:
+      Coinspect's Wallet Security Ranking (last updated 1 Sep 2026) lists Zerion with 67.9/100 on Android 4.5.2 (position 7), 68.4/100 on iOS 4.4.1
+      (position 9) and 67.0/100 for the Chrome extension 1.38.4; this is a published-checklist test, not a code audit.
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-014
+    statement:
+      The Immunefi Zerion page references a Trail of Bits audit report of the Zerion DeFi SDK contracts (github.com/zeriontech/defi-sdk) as known
+      issues; this concerns smart contracts, not the mobile app.
+    sources:
+      - src-immunefi-zerion-bounty
+    retrieved_on: '2026-10-09'
+    url: https://immunefi.com/bug-bounty/zerion/information/
+  - id: ev-015
+    statement: NVD CVE API keyword search for 'zerion' returned 0 results on 9 Oct 2026.
+    sources:
+      - src-nvd-search-zerion
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=zerion
+  - id: ev-016
+    statement:
+      Immunefi's Zerion bug bounty (live since 29 Mar 2022, last updated 21 Sep 2026) offers up to USD 25,000 for critical, USD 7,500 for high and
+      USD 1,000 for lower-severity findings; PoC and KYC are required for payout.
+    sources:
+      - src-immunefi-zerion-bounty
+      - src-zerion-help-bug-bounty
+    retrieved_on: '2026-10-09'
+    url: https://immunefi.com/bug-bounty/zerion/information/
+  - id: ev-017
+    statement:
+      Zerion help article (May 2026) states the Android app's signing key is being changed as a preventive measure; users who installed the APK outside
+      Google Play must back up the recovery phrase, uninstall and reinstall; Google Play installs update automatically.
+    sources:
+      - src-zerion-help-android-update-required
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/15101087-update-required-on-android-what-you-need-to-know
+  - id: ev-018
+    statement:
+      Zerion Terms and Conditions (last updated 26 Nov 2025) state Zerion Wallet is unhosted (non-custodial), private keys are stored on the user's
+      device, Zerion does not maintain control over the wallet, and the wallet generates a 12-word recovery phrase only the user can access.
+    sources:
+      - src-zerion-terms-conditions
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/terms-conditions
+  - id: ev-019
+    statement:
+      Zerion security page states Zerion cannot read the recovery phrase, move funds or freeze the wallet, and that if Zerion goes offline the recovery
+      phrase restores the wallet in Zerion 'or any other compatible wallet'.
+    sources:
+      - src-zerion-security-page
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/security
+  - id: ev-020
+    statement:
+      Zerion help articles describe viewing the 12-word recovery phrase and importing Ethereum-compatible wallets (e.g. MetaMask, Rabby, OKX, Phantom)
+      by recovery phrase or private key; derivation paths and BIP-39 conformity are not stated.
+    sources:
+      - src-zerion-help-import-wallet
+      - src-zerion-help-create-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/8186414-import-an-existing-wallet-into-zerion
+  - id: ev-021
+    statement:
+      Zerion security page states there is no account to create and no identity to verify, and that any address can be followed as a watch address
+      without importing a key.
+    sources:
+      - src-zerion-security-page
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/security
+  - id: ev-022
+    statement:
+      Zerion help article states custom EVM networks can be added manually with RPC URL and chain ID, and testnets can be enabled (article dated
+      11 Aug 2023, extension and mobile).
+    sources:
+      - src-zerion-help-custom-network
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/8245267-add-custom-network-and-testnet
+  - id: ev-023
+    statement:
+      Zerion help article states swaps aggregate quotes from DEXs and aggregators (Uniswap, Curve, Balancer, Sushi, 1inch, 0x, DODO and others) and
+      route through the Zerion Router contract except on Ethereum.
+    sources:
+      - src-zerion-help-best-prices
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/5351162-how-zerion-finds-the-best-prices-for-your-trades
+  - id: ev-024
+    statement:
+      Zerion Terms exclude residents of sanctioned jurisdictions (Cuba, Iran, North Korea, Syria, Crimea, Donetsk, Luhansk) and use where it would
+      be illegal; none of US, GB, DE, AT, CH or ES is named.
+    sources:
+      - src-zerion-terms-conditions
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/terms-conditions
+  - id: ev-025
+    statement:
+      Zerion Premium page states Premium costs USD 99 a year; the help centre states it is a 12-month plan that does not auto-renew, purchased on-chain
+      with an EOA wallet and limited to EVM wallets; Premium perks include a lower swap fee, P&L tracking and CSV export.
+    sources:
+      - src-zerion-premium-page
+      - src-zerion-help-premium
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/premium
+  - id: ev-026
+    statement: App Store and Google Play list the app as free; Google Play shows no in-app purchases (Premium is bought on-chain via app.zerion.io).
+    sources:
+      - src-apple-lookup-zerion
+      - src-gplay-listing-io-zerion-android
+      - src-zerion-help-premium
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=io.zerion.android
+  - id: ev-027
+    statement:
+      Zerion fee article (dateModified 20 Feb 2026) states a 0.67% service fee on built-in swaps and bridges (0.25% for Premium, 0% for Zerion Gold
+      DNA holders), no fee for sending or receiving, and that fees go to multisig wallets 0x7d20…a5c7 (Avalanche, Optimism) and 0x4a18…9E54 (other networks).
+    sources:
+      - src-zerion-help-fees
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/4813752-understanding-fees-on-zerion
+  - id: ev-028
+    statement:
+      "Zerion buy guide (dateModified 11 Jun 2026) states card purchases open the provider's own payment page (examples: Transak, MoonPay); currencies,
+      methods and limits depend on provider and country."
+    sources:
+      - src-zerion-help-buying-crypto
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/8193436-buying-crypto-on-zerion
+  - id: ev-029
+    statement:
+      SEC EDGAR lists Zerion Inc, CIK 0001943148, state of incorporation Delaware, business address 50 California Street, Suite 1500, San Francisco,
+      CA, with a Form D filing (accession 0001943148-22-000002).
+    sources:
+      - src-sec-edgar-cik-1943148
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001943148
+  - id: ev-030
+    statement:
+      Zerion Terms name Zerion Inc as contracting party, are governed by the laws of the State of California, and provide individual binding arbitration
+      with a class-action and jury-trial waiver; the App Store seller is Zerion LLC; Zefix lists a Zerion AG (UID CHE-424.647.329, Zug, active), whose relation
+      to the app is not stated.
+    sources:
+      - src-zerion-terms-conditions
+      - src-apple-lookup-zerion
+      - src-zefix-zerion-ag
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/terms-conditions
+  - id: ev-031
+    statement: The ESMA interim MiCA CASP register file (retrieved 9 Oct 2026) lists MoonPay Europe B.V. (AFM, NL); it has no entry for Zerion or Transak.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-032
+    statement:
+      'Google Play data safety section declares data shared with third parties: crash logs and diagnostics, app interactions, in-app search history
+      and other actions, other financial info, in-app messages and device IDs; data collected: other actions (optional) and other financial info; encrypted
+      in transit; deletion can be requested.'
+    sources:
+      - src-gplay-datasafety-io-zerion-android
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=io.zerion.android
+  - id: ev-033
+    statement:
+      The App Store privacy label (Zerion LLC) declares usage data (product interaction) and diagnostics (crash data) collected, not linked to identity,
+      for analytics and app functionality.
+    sources:
+      - src-apple-appstore-page-zerion
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/zerion-crypto-wallet-defi/id1456732565
+  - id: ev-034
+    statement:
+      Zerion Privacy Policy (last updated 26 Nov 2025) states behavioural data are processed with Metabase (Zerion AWS), Firebase and Mixpanel; device
+      information and IP addresses are collected (IPs stored hashed for up to 14 days where possible); users can opt out via Settings > Privacy > 'Share app
+      usage analytics'.
+    sources:
+      - src-zerion-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/privacy-policy
+  - id: ev-035
+    statement:
+      Zerion Privacy Policy states that for push notifications it stores device tokens with the list of wallet addresses subscribed from that device,
+      and that it collects public blockchain data and the wallet addresses provided to show portfolios.
+    sources:
+      - src-zerion-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://zerion.io/privacy-policy
+  - id: ev-036
+    statement:
+      The Exodus Privacy report URL for io.zerion.android returned an anti-scraper filler page instead of a report on 9 Oct 2026, so no tracker or
+      permission list could be recorded.
+    sources:
+      - src-gplay-datasafety-io-zerion-android
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.zerion.android/latest/
+  - id: ev-037
+    statement:
+      "Zerion mobile setup guide (dateModified 25 Jun 2025): create wallet, set 6-digit passcode, choose Ethereum and/or Solana ecosystem, wait for
+      generation, then back up via encrypted cloud backup and/or manual 12-word phrase with verification; the backup can be skipped with 'I'll Take the
+      Risk'."
+    sources:
+      - src-zerion-help-create-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/9657118-create-your-first-wallet-in-zerion
+  - id: ev-038
+    statement:
+      Zerion help article states encrypted cloud backup to iCloud or Google Drive is available only in the mobile app, not in the extension; the
+      backup password cannot be recovered by Zerion, Apple or Google.
+    sources:
+      - src-zerion-help-cloud-backup
+      - src-zerion-help-create-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/8386672-back-up-your-recovery-phrase-to-icloud-or-google-drive
+  - id: ev-039
+    statement:
+      Coinspect (Zerion Android 4.5.2) scores Threat Prevention 13.9/20 with warnings and blocking for a known phishing dApp and a known phishing
+      address, and transaction simulation shown; Intent Verification 14.6/25.
+    sources:
+      - src-coinspect-report-zerion-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/zerion-android/
+  - id: ev-040
+    statement: Coinspect (Zerion iOS 4.4.1) scores Intent Verification 18.3/25 and Threat Prevention 12.4/20, with alerts for known phishing dApps and addresses.
+    sources:
+      - src-coinspect-report-zerion-ios
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/zerion-ios/
+  - id: ev-041
+    statement:
+      Zerion describes plain-language transaction previews, Blockaid-based real-time phishing detection in the mobile dApp browser, spam filtering,
+      editable token allowances and approval revocation (maker claims).
+    sources:
+      - src-zerion-security-page
+      - src-zerion-help-phishing-defense
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/8361035-how-does-zerion-help-you-stay-protected-from-phishing-websites
+  - id: ev-042
+    statement:
+      Zerion help article lists mobile app languages English, Russian, Spanish, German, Dutch, Turkish, Chinese, Korean, Croatian, Portuguese, Japanese,
+      French and Italian; the extension is English only.
+    sources:
+      - src-zerion-help-languages
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/5083516-languages-available-in-zerion-and-how-to-change-them
+  - id: ev-043
+    statement:
+      Zerion help centre (Intercom) had 11 collections and 88 English articles on 9 Oct 2026, with dateModified values up to Sep 2026; support via
+      in-app and web chat (article updated Dec 2025).
+    sources:
+      - src-zerion-help-centre-index
+      - src-zerion-help-contact-support
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/
+  - id: ev-044
+    statement:
+      Zerion supported-networks article (dateModified 8 Jul 2026) lists full support for Solana, Ethereum and 36 further EVM networks incl. Arbitrum,
+      Base, BNB Chain, Optimism, Polygon, Tron and ZKsync Era, lite support for 21 more, and custom EVM networks; Bitcoin is not listed.
+    sources:
+      - src-zerion-help-supported-networks
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/8186606-supported-networks-on-zerion
+  - id: ev-045
+    statement: Zerion Ledger guide (dateModified 25 Feb 2026) states Ledger devices can be used on the extension and mobile app for Solana and EVM networks.
+    sources:
+      - src-zerion-help-ledger
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/9630805-connect-your-ledger-device-to-zerion
+  - id: ev-046
+    statement: Zerion help article (2022) states wallet data are stored only on the device.
+    sources:
+      - src-zerion-help-wallet-data-stored
+    retrieved_on: '2026-10-09'
+    url: https://help.zerion.io/en/articles/6251864-where-is-my-wallet-data-stored
+  - id: ev-047
+    statement:
+      'Exodus Privacy report for io.zerion.android (the Android app), version 4.3.1, created Sept. 17, 2025, 9:15 a.m.: 7 tracker code signatures
+      found (Adjust, Branch, Google CrashLytics, Google Firebase Analytics, MixPanel, OpenTelemetry (OpenCensus, OpenTracing), Sentry) and 23 declared permissions.
+      Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-io-zerion-android
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.zerion.android/latest/
+  - id: ev-048
+    statement:
+      'App Store lookup (DE storefront, 29 Oct 2026) returns "Zerion Wallet: Crypto & Web3" version 5.4.0, released 21 Oct 2026, seller Zerion LLC,
+      minimum iOS 15.0; Google Play queried for Germany shows "Zerion: Crypto Wallet" version 4.17.1, updated 5 Oct 2026, developer Zerion Inc, 500,000+ installs,
+      no ads, no in-app purchases. Offered in Germany on both stores. Updates ev-001 and ev-002.'
+    sources:
+      - src-apple-lookup-zerion
+      - src-gplay-listing-io-zerion-android
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1456732565&country=de
+  - id: ev-049
+    statement:
+      The "Install Zerion" article (read 29 Oct 2026) states the mobile app prompts to "Create a new wallet" or "Add an existing wallet" after installation;
+      "Create Your First Wallet in Zerion" (dateModified 25 Jun 2025) describes, on mobile, a 6-digit passcode, then a choice of a wallet for "the Ethereum
+      ecosystem, the Solana ecosystem, or both", generation, then a backup prompt with "Back Up Now" or "I'll Take the Risk" (skip); manual backup reveals
+      the 12-word phrase and asks to verify it. No social-login or account option is documented.
+    sources:
+      - src-zerion-help-install
+      - src-zerion-help-create-wallet
+    retrieved_on: '2026-10-29'
+    url: https://help.zerion.io/en/articles/9657118-create-your-first-wallet-in-zerion
+  - id: ev-050
+    statement:
+      The Immunefi Zerion scope page (read in a browser 29 Oct 2026, last updated 21 Sep 2026) shows the programme status "Paused"; it lists the
+      Zerion Apple App and Zerion Android App (added 13 May 2022), the extension and the web app as assets in scope, maximum bounty USD 25,000, KYC and PoC
+      required. Updates ev-016.
+    sources:
+      - src-immunefi-zerion-scope
+    retrieved_on: '2026-10-29'
+    url: https://immunefi.com/bug-bounty/zerion/scope/
+  - id: ev-051
+    statement:
+      zerion.io/download (29 Oct 2026) links an Android APK on s3.amazonaws.com (apk_19.05.2026..._4.12_412000-bitrise-signed.apk, last modified
+      19 May 2026, version 4.12, older than Google Play 4.17.1), and the "Install Zerion" article still links a 3.17.2 APK of April 2025; no hash or signing-certificate
+      fingerprint is published. The May 2026 article on the Android signing-key change asks APK users to reinstall from zerion.io/download.
+    sources:
+      - src-zerion-download-page
+      - src-zerion-help-install
+      - src-zerion-help-android-update-required
+    retrieved_on: '2026-10-29'
+    url: https://zerion.io/download
+  - id: ev-052
+    statement:
+      A full-text search of the 102 English Zerion help articles in the sitemap (29 Oct 2026) finds no statement on Android Keystore, iOS Keychain
+      or Secure Enclave storage, no list of derivation paths, no Tor or proxy setting, no multisig creation and no audit report; custom EVM networks with
+      an own RPC URL are documented (ev-022), not for Solana. Cure53's website list of published reports (29 Oct 2026) has no Zerion entry, and NVD "zerion"
+      returns 0 CVEs.
+    sources:
+      - src-zerion-help-sitemap
+      - src-cure53-homepage-publications
+      - src-nvd-search-zerion
+    retrieved_on: '2026-10-29'
+    url: https://help.zerion.io/sitemap.xml
+  - id: ev-053
+    statement:
+      The Zerion Privacy Policy (last updated 26 Nov 2025, read 29 Oct 2026) lists named processors per purpose, incl. Amazon Web Services, UAB Euronitas
+      (Epoch8), Google Firebase Analytics and Mixpanel (optional, opt-out via Settings > Privacy > "Share app usage analytics"), Storyly, Branch Metrics ("provide
+      personalized advertisements"), Refiner and Braze; its CCPA section states that Zerion uses services "that help deliver targeted ads"; push notifications
+      store device tokens with the subscribed wallet addresses. The contact is a designated representative in San Francisco; no EU representative is named.
+    sources:
+      - src-zerion-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://zerion.io/privacy-policy
+  - id: ev-054
+    statement:
+      IOSCO I-SCAN (read in a browser 29 Oct 2026) returns no warnings for Zerion; for Transak and MoonPay the searches recorded for the other products
+      of this batch return none.
+    sources:
+      - src-iosco-iscan-search-zerion
+      - src-iosco-iscan-search-xportal
+      - src-iosco-iscan-search-tangem-app-partners
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Zerion
+  - id: ev-055
+    statement:
+      The Immunefi Zerion bug-bounty page (read in a browser 30 Oct 2026) still shows the programme as "Paused", maximum bounty $25,000, last updated
+      21 September 2026; the programme slug remains in the Immunefi programme list. Zerion's security page (zerion.io/security, read 30 Oct 2026) refers to
+      "an active bug bounty on Immunefi".
+    sources:
+      - src-immunefi-zerion-bounty
+      - src-immunefi-bug-bounty-list
+      - src-zerion-security-page
+    retrieved_on: '2026-10-30'
+    url: https://immunefi.com/bug-bounty/zerion/information/
+  - id: ev-056
+    statement:
+      'Cointelegraph (15 Apr 2026) reports Zerion''s post-mortem (posted on X) on an "AI-enabled social engineering attack linked to a DPRK threat
+      actor" in early April 2026: attackers gained team members'' sessions, credentials and private keys of company hot wallets and took about $100,000 from
+      the company''s hot wallets; Zerion disabled its web app as a precaution and stated that no user funds, Zerion apps or infrastructure were affected.
+      The report says nothing about customer data.'
+    sources:
+      - src-cointelegraph-zerion-dprk-social-engineering-2026
+    retrieved_on: '2026-10-30'
+    url: https://cointelegraph.com/news/north-korean-hackers-use-ai-enabled-social-engineering-latest-attack
+  - id: ev-057
+    statement:
+      Live Bitcoin News (11 Apr 2026) reports that Zerion took app.zerion.io offline after "abnormal activity" and quotes Zerion on X that "The iOS
+      and Android Apps, Web Extension are SAFE and are not affected".
+    sources:
+      - src-livebitcoinnews-zerion-web-app-offline-2026
+    retrieved_on: '2026-10-30'
+    url: https://www.livebitcoinnews.com/zerion-goes-dark-online-heres-what-users-need-to-know-now
+  - id: ev-058
+    statement:
+      Zerion's security page (read 30 Oct 2026) states that the recovery phrase "is stored locally on your device" and, under "Which encryption does
+      Zerion use?", only describes cloud backups ("Apple's or Google's own encryption, on top of a password you set", at least 14 characters); it does not
+      say how the phrase or keys are encrypted on the device or whether the iOS Keychain/Secure Enclave or Android Keystore is used.
+    sources:
+      - src-zerion-security-page
+    retrieved_on: '2026-10-30'
+    url: https://zerion.io/security
+  - id: ev-059
+    statement:
+      'Coinspect reports (re-read 30 Oct 2026; checks dated Oct-Nov 2025): Physical Access 12.3/20 (Android) and 10.5/20 (iOS) with seed-phrase access
+      control and robust authentication passed and manual and automatic wallet lock failed; the reports contain no check of key encryption at rest. Intent
+      Verification 14.6/25 (Android) and 18.3/25 (iOS): transaction simulation, clear token-approval dialog and links to explorers passed; invalid address
+      checksum detection, EIP-712 parsing and mandatory message review failed; malicious address detection passed. No check covers display of the full recipient
+      address or a wrong-network warning.'
+    sources:
+      - src-coinspect-report-zerion-android
+      - src-coinspect-report-zerion-ios
+    retrieved_on: '2026-10-30'
+    url: https://www.coinspect.com/wallets/reports/zerion-android
+  - id: ev-060
+    statement:
+      The Zerion help article "Send Crypto with Zerion" (8 Jul 2025) describes selecting the network, pasting the recipient address, choosing asset,
+      amount and fee ("Fast" by default), a transaction simulation, then "review the details carefully" and Confirm; it does not say whether the review shows
+      the full address and mentions no wrong-network warning.
+    sources:
+      - src-zerion-help-send-crypto
+    retrieved_on: '2026-10-30'
+    url: https://help.zerion.io/en/articles/9720603-send-crypto-with-zerion
+  - id: ev-061
+    statement:
+      The Zerion help articles "Buying Crypto on Zerion" (11 Jun 2026) and "Understanding Fees on Zerion" (20 Feb 2026) name Transak and MoonPay
+      as example providers whose payment page opens for card entry, state that currencies, methods and limits depend on provider and country, and state that
+      the only Zerion fees are the 0.67 % swap and bridge fee; neither article mentions a Zerion share of purchase fees. The swap article (8 Jul 2025) does
+      not say whether the 0.67 % fee is shown before confirmation.
+    sources:
+      - src-zerion-help-buying-crypto
+      - src-zerion-help-fees
+      - src-zerion-help-swap-crypto
+    retrieved_on: '2026-10-30'
+    url: https://help.zerion.io/en/articles/8193436-buying-crypto-on-zerion
+  - id: ev-062
+    statement:
+      'Transak''s Terms of Service - Rest of World (last updated 29 Oct 2026) state that users in countries not specifically named (Germany is not
+      named) are serviced by Transak Limited, UK company 11539646, "a registered cryptoasset firm with the UK Financial Conduct Authority (FRN: 928910)" under
+      the Money Laundering Regulations 2017; Transak Sp. z o.o. is named as a group company but not as the contracting entity for EU users. Companies House
+      lists TRANSAK LIMITED (11539646) as active, incorporated 28 Aug 2018, formerly Light Technology Limited.'
+    sources:
+      - src-transak-terms-of-service-row
+      - src-companies-house-transak-limited
+    retrieved_on: '2026-10-30'
+    url: https://transak.com/terms-of-service
+  - id: ev-063
+    statement: IOSCO I-SCAN keyword searches on 30 Oct 2026 return no warning for "Transak" or "MoonPay".
+    sources:
+      - src-iosco-iscan-search-zerion-partners
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=Transak
+  - id: ev-064
+    statement: ESMA interim MiCA register file CASPS.csv (downloaded 30 Oct 2026) lists MoonPay Europe B.V. (AFM, 30 Dec 2024) and has no entry for Transak.
+    sources:
+      - src-esma-mica-search-gap2-g4
+    retrieved_on: '2026-10-30'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-065
+    statement:
+      The Zerion privacy policy (last updated 26 Nov 2025, read 30 Oct 2026) is issued by "Zerion Inc." with a San Francisco address and names no
+      EU representative and no Zerion AG; it states that location data and data shared with Firebase, Mixpanel "and other analytical tools" can be stopped
+      in the app under Settings > Privacy by opting out of "Share app usage analytics", while Branch Metrics is listed for personalised advertisements and
+      links on the basis of legitimate interest without an in-app opt-out; it names no Adjust SDK.
+    sources:
+      - src-zerion-privacy-policy
+    retrieved_on: '2026-10-30'
+    url: https://zerion.io/privacy-policy
+  - id: ev-066
+    statement:
+      The Zerion help centre's German and Spanish locales (help.zerion.io/de/ and /es/, read 30 Oct 2026) both show "Empty Help Center. This Help
+      Center doesn't have any articles or collections yet."; the help centre is available in English only.
+    sources:
+      - src-zerion-help-de-es-empty
+    retrieved_on: '2026-10-30'
+    url: https://help.zerion.io/de/
+  - id: ev-067
+    statement:
+      A full-text search of the 91 English Zerion help articles (sitemap, 30 Oct 2026) for "passphrase", "derivation" and "m/44" returns no statement
+      on BIP-39 passphrase support or derivation paths; the create-wallet article describes a 12-word recovery phrase.
+    sources:
+      - src-zerion-help-sitemap
+      - src-zerion-help-create-wallet
+    retrieved_on: '2026-10-30'
+    url: https://help.zerion.io/sitemap.xml
+  - id: ev-068
+    statement:
+      'The latest Exodus Privacy report (version 4.3.1, 17 Sep 2025, Google Play APK) lists 23 permissions and these trackers: Adjust (analytics),
+      Branch (analytics), Google CrashLytics (crash reporting), Google Firebase Analytics (analytics), MixPanel (analytics), OpenTelemetry (OpenCensus, OpenTracing)
+      (analytics), Sentry (crash reporting). Same version and tracker list as ev-047; no newer report.'
+    sources:
+      - src-exodus-privacy-io-zerion-android
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.zerion.android/latest/
+  - id: ev-069
+    statement:
+      The FCA Financial Services Register firm page for Transak Limited (read by the client by hand, 2 Nov 2026) shows FRN 928910, Companies House
+      11539646, 52 Grosvenor Gardens, London; status Registered since 04/01/2022, type "MLD cryptoassets", MLRs Registered since 04/01/2022; trading name
+      Transak since 4 Jan 2022; previous name Light Technology Limited (4 Jan 2022 to 18 Oct 2023). The register states that for cryptoasset firms it shows
+      only the Money Laundering Regulations registration, with no FOS or FSCS protection.
+    sources:
+      - src-fca-register-transak-limited
+    retrieved_on: '2026-11-02'
+    url: https://register.fca.org.uk/s/firm?id=0014G00002WMs6zQAD

@@ -1,0 +1,879 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/keepkey-keepkey
+items:
+  - id: ev-001
+    statement:
+      'git tags of keepkey/keepkey-firmware: v7.14.1 tagged 12 May 2026 (tagger highlander@keepkey.com)
+      and v7.14.0 tagged 5 Apr 2026; master branch last commit 4 Apr 2026.'
+    sources:
+      - src-github-keepkey-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/keepkey/keepkey-firmware
+  - id: ev-002
+    statement: KeepKey page "Is KeepKey still supported in 2026?" (checked September 2026) states
+      firmware 7.14.1 was released on 5 June 2026 and KeepKey Desktop 1.5.8 on 17 September 2026, and
+      that KeepKey "is actively maintained and sold"; it lists 7.14.0 (5 Apr 2026, adds Solana, TRON,
+      TON, Zcash) and 7.10.0 (12 Feb 2025, Taproot outputs).
+    sources:
+      - src-keepkey-is-keepkey-still-supported
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/is-keepkey-still-supported
+  - id: ev-003
+    statement: KeepKey Docs release-status page (reviewed 24 Sep 2026) lists 7.14.1 as the published
+      firmware and 7.14.2, 7.14.3 (Bitcoin-only product), 7.15 and 7.16 as unreleased candidates.
+    sources:
+      - src-keepkey-docs-release-status
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/firmware/release-status
+  - id: ev-004
+    statement:
+      keepkey/keepkey-vault (KeepKey Desktop) has tags v1.5.8 (17 Sep 2026) and v1.6.1 (6 Oct
+      2026); last commit 6 Oct 2026.
+    sources:
+      - src-github-keepkey-vault
+    retrieved_on: '2026-10-09'
+    url: https://github.com/keepkey/keepkey-vault
+  - id: ev-005
+    statement:
+      'keepkey.com/store (9 Oct 2026) shows KeepKey at 59.95 USD with "free US shipping" and an
+      IN STOCK label; box contents: device, USB cable, two recovery cards, quick-start guide.'
+    sources:
+      - src-keepkey-store
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/store
+  - id: ev-006
+    statement: The KeepKey Shopify store (keepkey.myshopify.com, shop id 16723421, whose image files
+      keepkey.com/store loads) lists one product "KeepKey" with variants Classic 59.95, Red 62.95,
+      Green 62.95 and Gold 64.95 USD, all available; store currency USD, store address city Sheridan,
+      Wyoming.
+    sources:
+      - src-shopify-keepkey-store-meta
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.myshopify.com/products.json
+  - id: ev-007
+    statement: The Shopify store metadata (meta.json, 9 Oct 2026) lists 239 ships-to countries,
+      including US, GB, DE, AT, CH and ES.
+    sources:
+      - src-shopify-keepkey-store-meta
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.myshopify.com/meta.json
+  - id: ev-008
+    statement:
+      'KeepKey Shipping Policy (last updated May 2025): orders ship within 5 business days by USPS
+      or DHL; international orders are generally subject to local import duties and VAT; only Washington
+      sales tax is collected; a COVID-19 note says some countries were temporarily removed from ordering.'
+    sources:
+      - src-keepkey-shipping-policy
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/shipping-policy
+  - id: ev-009
+    statement:
+      'KeepKey Refund Policy: refunds only for sealed devices returned within 10 days; return address
+      Key Hodlers, LLC, 1550 Larimer St., Denver, CO; the Limited Warranty (issued by "KeepKey, LLC") is
+      one year from purchase.'
+    sources:
+      - src-keepkey-refund-policy
+      - src-keepkey-limited-warranty
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/refund-policy
+  - id: ev-010
+    statement:
+      The previously listed shop URL shapeshift.com/keepkey returned HTTP 404 on 9 Oct 2026;
+      keepkey.com states ShapeShift acquired KeepKey in 2017 and that KeepKey "has been independent of
+      ShapeShift for several years".
+    sources:
+      - src-keepkey-shapeshift
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/shapeshift
+  - id: ev-011
+    statement: KeepKey Docs Security page states the production design uses an STM32F205
+      general-purpose microcontroller rather than a dedicated secure element, and that the trade-off
+      includes physical-access risks.
+    sources:
+      - src-keepkey-docs-security
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/security
+  - id: ev-012
+    statement: The firmware CMake configuration defines STM32F2 as the target platform.
+    sources:
+      - src-github-keepkey-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/keepkey/keepkey-firmware/blob/master/CMakeLists.txt
+  - id: ev-013
+    statement:
+      Kraken Security Labs (10 Dec 2019) reports extracting the encrypted seed from a KeepKey
+      by voltage glitching with about 15 minutes of physical access, then brute-forcing the PIN; it
+      states the flaw is in the microcontroller and hard to fix without a hardware redesign; it names
+      a BIP-39 passphrase as not affected; disclosed to KeepKey on 11 Sep 2019.
+    sources:
+      - src-kraken-blog-keepkey-flaw-2019
+    retrieved_on: '2026-10-09'
+    url: https://blog.kraken.com/product/security/flaw-found-in-keepkey-crypto-hardware-wallet
+  - id: ev-014
+    statement: The Common Criteria portal certified-products list (9 Oct 2026) has no KeepKey entry.
+    sources:
+      - src-ccportal-certified-products-csv
+    retrieved_on: '2026-10-09'
+    url: https://www.commoncriteriaportal.org/products/certified_products.csv
+  - id: ev-015
+    statement: keepkey/keepkey-firmware ships COPYING with the GNU LGPL v3 and its README says files
+      without a licence header are LGPLv3; the maker firmware page lists the licence as "GPLv3" (the
+      two differ). KeepKey Desktop (keepkey-vault) declares MIT in package.json.
+    sources:
+      - src-github-keepkey-firmware-repo
+      - src-keepkey-keepkey-firmware
+      - src-github-keepkey-vault
+    retrieved_on: '2026-10-09'
+    url: https://github.com/keepkey/keepkey-firmware
+  - id: ev-016
+    statement: The firmware README documents a Docker build (scripts/build/docker/device/release.sh)
+      and comparing the sha256 of the binary after the 256-byte header with the signed release; it
+      notes v6.2.2 and v6.3.0 had a reproducibility issue (#212).
+    sources:
+      - src-github-keepkey-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/keepkey/keepkey-firmware
+  - id: ev-017
+    statement:
+      'keepkey.com/keepkey-firmware states latest release v7.14.1, "Reproducible: Yes", published
+      PCB schematics and fabrication files, and that the device shows the firmware hash on screen during
+      updates.'
+    sources:
+      - src-keepkey-keepkey-firmware
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/keepkey-firmware
+  - id: ev-018
+    statement:
+      'WalletScrutiny review of KeepKey (published 10 May 2024, last updated 9 Oct 2026) gives
+      the verdict "sourceavailable"; it says KeepKey answered its reproducibility questions and provided
+      instructions (issue #342) and lists no verified reproduction of the current release.'
+    sources:
+      - src-walletscrutiny-hw-keepkey
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/keepKey/
+  - id: ev-019
+    statement:
+      KeepKey Docs Security page refers to "independent research" and a vulnerability history
+      but links no third-party audit report; the firmware repository has no audit report.
+    sources:
+      - src-keepkey-docs-security
+      - src-github-keepkey-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/security
+  - id: ev-020
+    statement:
+      'NVD keyword search "keepkey" (9 Oct 2026) returns 7 CVEs: CVE-2018-6875 (7.5 HIGH, format
+      string in 4.0.0), CVE-2019-14355 (2.4 LOW, OLED side channel), CVE-2019-18671 (9.8 CRITICAL, USB packet
+      out-of-bounds write, before 6.2.2), CVE-2019-18672 (7.5 HIGH, partial secret reset, before 6.2.2),
+      CVE-2021-31616 (8.8 HIGH, stack overflow in THORChain swap parsing, before 7.1.0), CVE-2022-30330
+      (6.6 MEDIUM, supervisor interface, before 7.3.2), CVE-2023-27892 (3.8 LOW, global buffer overflow,
+      before 7.7.0); "key hodlers" returns 0.'
+    sources:
+      - src-nvd-search-keepkey
+      - src-nvd-search-key-hodlers
+      - src-nvd-cve-2023-27892
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=keepkey
+  - id: ev-021
+    statement:
+      'Reitter (11 Jan 2020): receive-buffer issue VULN-1814 disclosed to ShapeShift on 6 Jun 2018,
+      patched bootloader v1.1.0 and firmware v5.5.0 released 25 Jun 2018 (19 days).'
+    sources:
+      - src-inhq-keepkey-rx-buffer-overflow
+    retrieved_on: '2026-10-09'
+    url: https://blog.inhq.net/posts/keepkey-rx-buffer-overflow/
+  - id: ev-022
+    statement:
+      'Reitter (11 Feb 2020): CVE-2019-18671 disclosed 1 Sep 2019, firmware v6.2.2 released 19
+      Sep 2019 (18 days); CVE-2019-18672 (23 Feb 2020 post) disclosed 11 Sep 2019, fixed in the same v6.2.2
+      (8 days).'
+    sources:
+      - src-inhq-keepkey-cve-2019-18671
+      - src-inhq-keepkey-cve-2019-18672
+    retrieved_on: '2026-10-09'
+    url: https://blog.inhq.net/posts/keepkey-CVE-2019-18671/
+  - id: ev-023
+    statement:
+      'Reitter (30 Apr 2021): CVE-2021-31616 introduced in v7.0.3 (24 Mar 2021), disclosed 8 Apr
+      2021, patched firmware 7.1.0 released 12 Apr 2021 (4 days).'
+    sources:
+      - src-inhq-keepkey-cve-2021-31616
+    retrieved_on: '2026-10-09'
+    url: https://blog.inhq.net/posts/keepkey-CVE-2021-31616/
+  - id: ev-024
+    statement:
+      'Reitter (20 Jul 2021): fault-injection bypass VULN-21020 disclosed with proof of concept
+      on 26 May 2021, patched firmware 7.1.5 released 8 Jul 2021 (43 days), security advisory 9 Jul 2021,
+      7.1.7 on 13 Jul 2021.'
+    sources:
+      - src-inhq-keepkey-glitching-vuln-21020
+    retrieved_on: '2026-10-09'
+    url: https://blog.inhq.net/posts/keepkey-glitching-vuln-21020/
+  - id: ev-025
+    statement:
+      'Reitter: VULN-22003 disclosed 9 Feb 2022 and CVE-2022-30330 disclosed 23 Feb 2022; patched
+      firmware v7.3.2 and bootloader released 26 Apr 2022 (76 and 62 days).'
+    sources:
+      - src-inhq-keepkey-vuln-22003
+      - src-inhq-keepkey-cve-2022-30330
+    retrieved_on: '2026-10-09'
+    url: https://blog.inhq.net/posts/keepkey-CVE-2022-30330/
+  - id: ev-026
+    statement:
+      'Reitter (17 Apr 2023): CVE-2023-27892 disclosed to KeepKey on 17 Jan 2023, patch merged
+      22 Feb 2023, firmware released 7 Mar 2023 (49 days).'
+    sources:
+      - src-inhq-keepkey-cve-2023-27892
+    retrieved_on: '2026-10-09'
+    url: https://blog.inhq.net/posts/keepkey-CVE-2023-27892/
+  - id: ev-027
+    statement: Reitter's OLED side-channel summary (29 Oct 2019) lists CVE-2019-14355 for ShapeShift
+      KeepKey; KeepKey hardware was received on 29 Apr 2019 and the issue disclosed on 2 May 2019; the
+      page gives no fix date.
+    sources:
+      - src-inhq-oled-side-channel-summary
+    retrieved_on: '2026-10-09'
+    url: https://blog.inhq.net/posts/oled-side-channel-status-summary/
+  - id: ev-028
+    statement: keepkey.com/security asks for vulnerability reports by email to security@keepkey.com
+      with a PGP key; no bug-bounty payout is published; SECURITY.md in the repository points to the
+      same page.
+    sources:
+      - src-keepkey-security
+      - src-github-keepkey-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/security
+  - id: ev-029
+    statement:
+      HWI device-support table lists KeepKey with P2SH, P2SH-P2WSH and P2WSH multisig inputs
+      supported, Taproot inputs not supported by the firmware, device setup/wipe/recovery via HWI, and
+      display on device screen supported.
+    sources:
+      - src-github-hwi-device-support-table
+      - src-github-hwi-keepkey-module
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitcoin-core/HWI/blob/master/docs/devices/index.rst
+  - id: ev-030
+    statement: The Electrum plugins directory has a keepkey plugin, Specter Desktop has keepkey.py,
+      and Sparrow's WalletModel includes KEEPKEY with USB support, host-side PIN prompt and external
+      passphrase entry.
+    sources:
+      - src-github-electrum-plugins
+      - src-github-specter-desktop-devices
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-09'
+    url: https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/wallet/WalletModel.java
+  - id: ev-031
+    statement: walletsrecovery.org (last updated 9 Jun 2026) lists KeepKey with BIP-44 only (49, 84,
+      48, 86 not ticked), output descriptors No, PSBT No, BIP-39 passphrase Optional, external
+      recovery documented (links to keepkey.zendesk.com); a separate "Electrum (KeepKey)" entry lists
+      BIP-44, 49 and 84.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-032
+    statement: KeepKey Docs (setup and creating-wallet pages, updated Sep 2026) state the device
+      generates the recovery phrase and shows the words only on the device screen once; the home page
+      states private keys never leave the device.
+    sources:
+      - src-keepkey-docs-creating-wallet
+      - src-keepkey-home
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/desktop/setup/creating-wallet
+  - id: ev-033
+    statement: WalletScrutiny records KeepKey custody as "Private keys generated and held by the
+      user".
+    sources:
+      - src-walletscrutiny-hw-keepkey
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/keepKey/
+  - id: ev-034
+    statement: KeepKey Docs state the recovery phrase is 12 or 24 words (recovery-phrase page) and
+      that recovery accepts 12, 18 or 24 words (setup page); a recovery phrase restores on any
+      BIP-39-compatible device (verify-backup page, updated 25 Sep 2026).
+    sources:
+      - src-keepkey-docs-recovery-phrase
+      - src-keepkey-docs-setup
+      - src-keepkey-docs-verify-backup
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/desktop/recovery-phrase
+  - id: ev-035
+    statement:
+      'Recovery on KeepKey uses scrambled cipher entry: the device shows a scrambled alphabet and
+      the user types the mapped letters on the computer (KeepKey Docs, recorded on emulator firmware 7.14.1).'
+    sources:
+      - src-keepkey-docs-cipher-recovery
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/desktop/setup/cipher-recovery
+  - id: ev-036
+    statement:
+      KeepKey Docs "Hidden Wallets" states a BIP-39 passphrase toggle must be decided during
+      setup (on or off, reversible); the passphrase is never stored on the device; Sparrow models
+      KeepKey passphrase entry as external (host-side).
+    sources:
+      - src-keepkey-docs-hidden-wallets
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/desktop/setup/hidden-wallets
+  - id: ev-037
+    statement:
+      KeepKey Docs BIP85 page states BIP-85 child seeds need firmware 7.16.0, "which has not
+      been released yet"; the latest released firmware is 7.14.1.
+    sources:
+      - src-keepkey-docs-bip85
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/desktop/bip85
+  - id: ev-038
+    statement: KeepKey Desktop source uses https://api.keepkey.info (Pioneer) as default backend for
+      balances, transaction building and all swap data; source comments state Pioneer/Blockbook
+      queries use xpub-based descriptors.
+    sources:
+      - src-github-keepkey-vault
+    retrieved_on: '2026-10-09'
+    url: https://github.com/keepkey/keepkey-vault
+  - id: ev-039
+    statement:
+      KeepKey Desktop source exposes setBtcNode/testBtcNode settings for a user Bitcoin node
+      of type Blockbook or Bitcoin Core (URL, optional RPC credentials).
+    sources:
+      - src-github-keepkey-vault
+    retrieved_on: '2026-10-09'
+    url: https://github.com/keepkey/keepkey-vault/blob/master/projects/keepkey-vault/src/shared/rpc-schema.ts
+  - id: ev-040
+    statement: keepkey.com/about states "No accounts, no email, no KYC"; the get-started page states
+      "No Registration Required".
+    sources:
+      - src-keepkey-about
+      - src-keepkey-get-started
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/about
+  - id: ev-041
+    statement:
+      'KeepKey Docs Settings: KeepKey Desktop runs an optional local REST API on http://localhost:1646
+      for dApps and SDKs, a WalletConnect feature flag, and mobile pairing that shares public keys only.'
+    sources:
+      - src-keepkey-docs-settings
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/desktop/settings
+  - id: ev-042
+    statement:
+      'KeepKey price on keepkey.com/product and /store on 9 Oct 2026: 59.95 USD (Classic finish);
+      the Shopify store lists colour variants at 62.95-64.95 USD; the store uses USD only; local VAT and
+      duties are charged at import per the shipping policy.'
+    sources:
+      - src-keepkey-product
+      - src-keepkey-store
+      - src-shopify-keepkey-store-meta
+      - src-keepkey-shipping-policy
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/product
+  - id: ev-043
+    statement:
+      KeepKey Desktop swaps query six providers - THORChain, Mayachain, Relay, 0x, ChainFlip
+      and ShapeShift (which aggregates LI.FI, Squid and Across on EVM) - and show rate, slippage,
+      network fees and provider fees before signing (KeepKey Docs Swap).
+    sources:
+      - src-keepkey-docs-swap
+      - src-keepkey-swap
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/desktop/swap
+  - id: ev-044
+    statement: KeepKey Desktop source parses an affiliate fee field from swap quotes delivered by
+      api.keepkey.info; no affiliate fee level is published on the swap pages.
+    sources:
+      - src-github-keepkey-vault
+      - src-keepkey-swap
+    retrieved_on: '2026-10-09'
+    url: https://github.com/keepkey/keepkey-vault
+  - id: ev-045
+    statement:
+      'KeepKey Terms of Use: keepkey.com is "owned and operated by Key Hodlers, LLC"; the terms
+      are governed by Delaware law with binding arbitration in Delaware. Site footers read "© 2026 KEEPKEY
+      LLC"; the warranty names "KeepKey, LLC"; the App Store seller is KEY HODLERS LLC.'
+    sources:
+      - src-keepkey-terms-of-use
+      - src-keepkey-store
+      - src-keepkey-limited-warranty
+      - src-apple-lookup-keepkey-mobile
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/terms-of-use
+  - id: ev-046
+    statement:
+      'Colorado Secretary of State business-entity data: Key Hodlers LLC, entity id 20171562251,
+      foreign LLC formed in Delaware, Colorado form date 24 Jul 2017, status Withdrawn ("Colorado Authority
+      Relinquished October 4, 2022"), principal address Denver.'
+    sources:
+      - src-colorado-sos-key-hodlers-llc
+    retrieved_on: '2026-10-09'
+    url: https://data.colorado.gov/resource/4ykn-tg5h.json
+  - id: ev-047
+    statement:
+      OpenCorporates (pointer only, tier 3) lists KEY HODLERS LLC in Delaware (inactive) and
+      a Key Hodlers LLC in Wyoming (Sheridan); the Wyoming record was not opened in the official
+      register.
+    sources:
+      - src-opencorporates-search-key-hodlers
+    retrieved_on: '2026-10-09'
+    url: https://opencorporates.com/companies?q=key+hodlers
+  - id: ev-048
+    statement: KeepKey describes its swap routes as non-custodial, decentralised protocols with no
+      account and no KYC (swap page); ShapeShift is one of the routes.
+    sources:
+      - src-keepkey-swap
+      - src-keepkey-shapeshift
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/swap
+  - id: ev-049
+    statement: The ESMA interim MiCA register (9 Oct 2026) was searched for THORChain, Mayachain,
+      Relay, 0x, ChainFlip and ShapeShift; no matching CASP entry was found.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-050
+    statement: keepkey.com/desktop states "No hidden update servers, no telemetry you didn't agree
+      to"; a search of the KeepKey Desktop source for common analytics SDKs (PostHog, Sentry,
+      Mixpanel, Amplitude, Segment, gtag) found none.
+    sources:
+      - src-keepkey-desktop
+      - src-github-keepkey-vault
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/desktop
+  - id: ev-051
+    statement:
+      'App Store privacy label of KeepKey Mobile (id 6755204956, seller KEY HODLERS LLC, version
+      1.0 of 13 Jan 2026, minimum iOS 15.1, English): "Data Not Collected".'
+    sources:
+      - src-apple-appstore-page-keepkey-mobile
+      - src-apple-lookup-keepkey-mobile
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/keepkey-mobile/id6755204956
+  - id: ev-052
+    statement: KeepKey's Online Privacy Notice (Key Hodlers, LLC) covers the website and store and
+      names Google Analytics with IP anonymisation, Google Ads conversion tracking, Google Fonts and
+      Cloudflare; it does not describe KeepKey Desktop telemetry.
+    sources:
+      - src-keepkey-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/privacy-policy
+  - id: ev-053
+    statement:
+      KeepKey Mobile is iOS only; the mobile page labels Google Play "SOON" (9 Oct 2026), so
+      no Google Play data-safety section or Exodus report exists for a KeepKey companion app.
+    sources:
+      - src-keepkey-mobile
+      - src-keepkey-docs-mobile
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/mobile
+  - id: ev-054
+    statement:
+      'KeepKey get-started page lists 8 steps: download Desktop, unbox, connect by USB, enter updater
+      mode (hold button while plugging in), update bootloader, update firmware, create wallet on the device,
+      optional restore with cipher entry.'
+    sources:
+      - src-keepkey-get-started
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/get-started
+  - id: ev-055
+    statement:
+      'KeepKey Docs setup flow (updated Sep 2026): firmware update, three skippable intro cards,
+      create or recover and word count, PIN on scrambled grid, write words, optional device name, recovery-phrase
+      verification ("Don''t skip it"), tips cards and a mandatory passphrase decision.'
+    sources:
+      - src-keepkey-docs-setup
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/desktop/setup
+  - id: ev-056
+    statement:
+      KeepKey Docs "Verify Your Recovery Phrase" (updated 25 Sep 2026) states the device asks
+      for some words entered with scrambled entry, and offers "Skip - I'll verify later" after which
+      "The wizard won't remind you".
+    sources:
+      - src-keepkey-docs-verify-backup
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/desktop/setup/verify-backup
+  - id: ev-057
+    statement:
+      'KeepKey Docs: the PIN is entered on a blank 3x3 grid on the computer matching a scrambled
+      digit layout shown only on the device; the FAQ says wrong PINs never wipe the device but impose increasing
+      delays.'
+    sources:
+      - src-keepkey-docs-pin-scrambled
+      - src-keepkey-faq
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/desktop/setup/pin-scrambled
+  - id: ev-058
+    statement:
+      'KeepKey Docs Device Display Reference: OLED 256x64 pixels; confirmation screens show operation
+      type and address/amount, confirmed with a single button; derived from the firmware 7.14.1 test report.'
+    sources:
+      - src-keepkey-docs-device-display
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/firmware/device-display
+  - id: ev-059
+    statement: KeepKey Docs "Signing and approvals" distinguishes native interpretation, provider
+      context (7.15 contract), KeepKey-approved interpretation (7.16) and raw or unverified review
+      where the device "cannot fully explain the request"; the product page claims clear signing that
+      "auto-detects contract calls from public ABIs".
+    sources:
+      - src-keepkey-docs-clear-signing
+      - src-keepkey-product
+    retrieved_on: '2026-10-09'
+    url: https://docs.keepkey.com/docs/learn/clear-signing
+  - id: ev-060
+    statement:
+      'KeepKey support: ticket via keepkey.com/support (AI assistant first, team replies by email)
+      or support@keepkey.com; no phone support; documentation at docs.keepkey.com in English; support.keepkey.com
+      returned a session-check page only.'
+    sources:
+      - src-keepkey-support
+      - src-keepkey-faq
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/support
+  - id: ev-061
+    statement: The firmware repository documents building an emulator (docs/Build.md, KK_EMULATOR
+      option), and KeepKey Desktop has an Emulator feature flag (macOS only).
+    sources:
+      - src-github-keepkey-firmware-repo
+      - src-keepkey-docs-settings
+    retrieved_on: '2026-10-09'
+    url: https://github.com/keepkey/keepkey-firmware/blob/master/docs/Build.md
+  - id: ev-062
+    statement: keepkey.com/coin-support states native signing of 11 chains (incl. Bitcoin, Ethereum,
+      Solana, XRP, Cosmos, THORChain, Maya, TON, TRON, Litecoin) plus any ERC-20 token and EVM chain
+      via EIP-155; it lists BTC, LTC, BCH, DOGE, DASH, ZEC, DGB among UTXO chains.
+    sources:
+      - src-keepkey-coin-support
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/coin-support
+  - id: ev-063
+    statement:
+      'KeepKey FAQ: KeepKey Desktop needs Windows 10 or later (64-bit), macOS 13 or later, or 64-bit
+      Linux; KeepKey Mobile requires iOS 15.1 and is in all six App Store storefronts checked.'
+    sources:
+      - src-keepkey-faq
+      - src-apple-lookup-keepkey-mobile
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/faq
+  - id: ev-064
+    statement: KeepKey offers a Chrome browser extension that connects web apps to KeepKey Desktop,
+      with every transaction confirmed on the device.
+    sources:
+      - src-keepkey-is-keepkey-still-supported
+    retrieved_on: '2026-10-09'
+    url: https://keepkey.com/keepkey-browser-extension
+  - id: ev-065
+    statement: Exodus Privacy has no report for com.keepkey.mobile (the companion app); the report
+      page returned HTTP 404 on 2026-10-10.
+    sources:
+      - src-exodus-privacy-com-keepkey-mobile
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.keepkey.mobile/latest/
+  - id: ev-066
+    statement:
+      "On the official emulator (not a physical device; KeepKey emulator built from keepkey-firmware
+      tag v7.14.1, commit 5482e73, with the repository's scripts/emulator Dockerfile), ResetDevice for
+      a 12-word seed (no PIN) showed 4 screens, each confirmed with the button: 'RECOVERY SEED BACKUP /
+      This recovery seed will only be shown ONCE. Please write it down carefully, and DO NOT share it with
+      anyone.' and three word pages 'BACKUP 1/3' to 'BACKUP 3/3'; the firmware flow ends there without
+      a word check (the check is a separate dry-run recovery started by the host); rejecting the first screen
+      ended with 'Reset cancelled' and an uninitialized device (run: test-runs/emulator-usability/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-067
+    statement:
+      "On the official emulator (not a physical device; KeepKey emulator built from keepkey-firmware
+      tag v7.14.1, commit 5482e73, with the repository's scripts/emulator Dockerfile), the testnet address
+      m/84'/1'/0'/0/0 was shown in full on one screen with a QR code, labelled 'Testnet Account #0 /
+      Address #0' (run: test-runs/emulator-usability/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-068
+    statement:
+      "On the official emulator (not a physical device; KeepKey emulator built from keepkey-firmware
+      tag v7.14.1, commit 5482e73, with the repository's scripts/emulator Dockerfile), a testnet transaction
+      with one recipient and change showed 'Send 0.0005 TEST to' with the full recipient address, then
+      'TRANSACTION / Do you want to send 0.00051 TEST from your wallet? This includes a transaction fee
+      of 0.00001 TEST.'; the change output to m/84'/1'/0'/1/0 was not shown (run: test-runs/emulator-usability/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-069
+    statement:
+      "On the official emulator (not a physical device; KeepKey emulator built from keepkey-firmware
+      tag v7.14.1, commit 5482e73, with the repository's scripts/emulator Dockerfile), fees of 20,000 sat
+      and 650,000 sat (about 4,600 sat/vB) produced no warning; a fee of 2,000,000 sat produced 'CONFIRM
+      FEE / Really spend 0.02 TEST on fees? Except in times of high network congestion, fees should be less
+      than 10000 sat/byte.'; a mainnet bc1 recipient in a testnet transaction was refused with 'Failed
+      to compile output' (run: test-runs/emulator-usability/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-070
+    statement:
+      "On the official emulator (not a physical device; KeepKey emulator built from keepkey-firmware
+      tag v7.14.1, commit 5482e73, with the repository's scripts/emulator Dockerfile), a Sepolia (chain
+      id 11155111) ETH transfer showed 'Send 0.01 to 0x1111…' and 'TRANSACTION / Send 0.01 from your
+      wallet, paying up to 0.000651 for gas?' (no currency unit for this chain id); an ERC-20 transfer
+      on a Sepolia token not in the firmware token list showed 'Send Unknown token value to 0x1111…' and
+      'Send the tokens from your wallet, paying up to … for gas?'; USDT with chain id 1 showed 'Send
+      5 USDT to 0x1111…' (run: test-runs/emulator-usability/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-071
+    statement:
+      "On the official emulator (not a physical device; KeepKey emulator built from keepkey-firmware
+      tag v7.14.1, commit 5482e73, with the repository's scripts/emulator Dockerfile), a call with an unknown
+      selector showed 'SEND / Send message to 0x2222…', then 'WARNING / Signing of arbitrary ETH contract
+      data is recommended only for experienced users. Enable 'AdvancedMode' policy to dismiss…', 'CONFIRM
+      ETHEREUM DATA' with the start of the hex data and '68 bytes', and the gas screen; signing was possible
+      with the default policies ('AdvancedMode' disabled) (run: test-runs/emulator-usability/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-072
+    statement:
+      "On the official emulator (not a physical device; KeepKey emulator built from keepkey-firmware
+      tag v7.14.1, commit 5482e73, with the repository's scripts/emulator Dockerfile), wipe took 1 confirmation
+      ('WIPE DEVICE / Do you want to erase your private keys and settings?'); restore of the 12-word test
+      phrase took 15 device screens: 'RECOVERY / When entering your recovery seed, use the substitution
+      cipher and check that each word shows up correctly on the screen', 12 cipher screens ('Recovery
+      Cipher:' with a scrambled alphabet), a final screen and a blank result screen, with the host receiving
+      'Device recovered'; 37 characters were typed on the host (words auto-complete after 3–4 letters);
+      the first testnet and EVM addresses matched the values before the wipe and an independent embit 0.8.0
+      / eth-account 0.14.0 derivation (run: test-runs/recovery-restore/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-073
+    statement:
+      "On the official emulator (not a physical device; KeepKey emulator built from keepkey-firmware
+      tag v7.14.1, commit 5482e73, with the repository's scripts/emulator Dockerfile), the dry-run check
+      ('RECOVERY DRY RUN') with the correct phrase ended with 'The seed is valid and MATCHES the one
+      in the device.'; with word 3 replaced it showed 'The seed is INVALID, and DOES NOT MATCH the one
+      in the device.'; each check took 16 screens and 37 typed characters (run: test-runs/recovery-restore/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-074
+    statement:
+      "On the official emulator (not a physical device; KeepKey emulator built from keepkey-firmware
+      tag v7.14.1, commit 5482e73, with the repository's scripts/emulator Dockerfile), enabling the passphrase
+      showed 'ENABLE PASSPHRASE / Do you want to enable BIP39 passphrases?'; a passphrase typed on the
+      host was shown as 'PASSPHRASE CONFIRMATION / If this is wrong, unplug/replug Keepkey: WTC-tesT';
+      the mistyped passphrase opened a different wallet (first address tb1q4cgd… instead of tb1qqqxz…) without
+      a further warning (run: test-runs/recovery-restore/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-075
+    statement:
+      "In KeepKey Vault 1.6.1 (the desktop app linked from keepkey.com/desktop; Linux AppImage,
+      hash equals the release SHA256SUMS.txt), with a fresh profile and no device ('Connect your KeepKey'),
+      start-up contacted 5 hosts in 120 s: raw.githubusercontent.com (firmware releases list), api.keepkey.info
+      (supported chains, API spec, POST /api/v1/user/register with a random 'vault:<UUID>' query key,
+      HEAD / about every 15 s), api.github.com (release check), fonts.googleapis.com and fonts.gstatic.com
+      (from the app's WebKit view) (run: test-runs/traffic/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-076
+    statement:
+      'In KeepKey Vault 1.6.1 (the desktop app linked from keepkey.com/desktop; Linux AppImage,
+      hash equals the release SHA256SUMS.txt), with the setting offline_mode on, the main process sent no
+      request in 120 s; the WebKit view still connected to fonts.googleapis.com, fonts.gstatic.com and api.keepkey.info
+      (TLS not decrypted) (run: test-runs/traffic/keepkey-keepkey/2026-10-12).'
+    sources:
+      - src-wtc-test-traffic-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-077
+    statement:
+      "In KeepKey Vault 1.6.1 (the desktop app linked from keepkey.com/desktop; Linux AppImage,
+      hash equals the release SHA256SUMS.txt), the fresh profile lists one Pioneer server https://api.keepkey.info
+      ('KeepKey Official'), offline_mode off and btc_node_enabled off (own node type 'core' or 'blockbook'
+      configurable); the app code posts performance telemetry records to <pioneer>/api/v1/telemetry/vault
+      every 60 s when records exist, with offline mode as the only switch; no Tor or proxy setting; the
+      built-in emulator is disabled on Linux, so no account sync was possible (run: test-runs/traffic/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-078
+    statement:
+      "Building KeepKey firmware tag v7.14.1 (commit 5482e7366a36e81336074f53a9defb6cff45ed72)
+      with the maker's Docker build (scripts/build/docker/device/release.sh, image kktech/firmware:v15)
+      on x86_64 produced firmware.keepkey.bin with SHA-256 7aa7ec417635cb22e6203bedcf553be80a2f5b53ba90aaf04f7d9f5906ff7135;
+      after removing the 256-byte metadata and signature header (tail -c +257, as in the README) it equals
+      the released firmware.keepkey.bin of GitHub release v7.14.1 (SHA-256 f40fe1b74949a9e091269536b27cd53bbb8a5c1c428a6c36ff7d5c6bf6845f46;
+      both 73a880682d00c725cf9b38347ed0f08f4c2214c2c0f54559739f9d939f6275ae after removal) (run: test-runs/reproducible-build/keepkey-keepkey/2026-10-12)."
+    sources:
+      - src-wtc-test-reproducible-build-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-079
+    statement:
+      The KeepKey Shopify store (products.json, 14 Oct 2026) lists the KeepKey at 59.95 USD (Classic;
+      Red and Green 62.95, Gold and Silver 64.95 USD), all available, in USD only with no country storefront;
+      the device comes with two recovery cards (ev-005). The shipping policy (recorded 9 Oct 2026, ev-008)
+      says international orders are subject to local import duties and VAT and only Washington sales tax
+      is collected, so the price excludes German VAT. The shipping-policy page returned a client-side error
+      on 14 Oct 2026. Confirms ev-042.
+    sources:
+      - src-shopify-keepkey-products-json
+      - src-keepkey-shipping-policy
+    retrieved_on: '2026-10-14'
+    url: https://keepkey.myshopify.com/products.json
+  - id: ev-080
+    statement:
+      'Conversion for Germany: ECB euro reference rate of 13 Oct 2026 (last published before retrieval
+      on 14 Oct 2026), 1 EUR = 1.1188 USD: 59.95 USD = EUR 53.58; with 19 % German VAT EUR 63.77 (import
+      duties and shipping not included).'
+    sources:
+      - src-ecb-euro-reference-rates
+    retrieved_on: '2026-10-14'
+    url: https://data.ecb.europa.eu/data/datasets/EXR
+  - id: ev-081
+    statement:
+      'docs.keepkey.com is served with lang="en" and no language selector or hreflang links; a
+      /de/ path returns 404 (14 Oct 2026): the documentation is English only. KeepKey Vault (desktop, commit
+      fab22c4 of 6 Oct 2026) ships interface locales de, en, es, fr, it, ja, ko, nl, pl, pt, ru, th, tr,
+      vi and zh.'
+    sources:
+      - src-keepkey-docs-home
+      - src-github-keepkey-vault-i18n-locales
+    retrieved_on: '2026-10-14'
+    url: https://docs.keepkey.com/
+  - id: ev-082
+    statement:
+      'No KeepKey feature that moves key material off the device was found: KeepKey Docs state
+      the phrase is shown only on the device, mobile pairing shares public keys only, and the privacy notice
+      and Vault settings describe no cloud or maker backup (search of 14 Oct 2026).'
+    sources:
+      - src-keepkey-docs-creating-wallet
+      - src-keepkey-docs-settings
+      - src-keepkey-privacy-policy
+    retrieved_on: '2026-10-14'
+    url: https://docs.keepkey.com/
+  - id: ev-083
+    statement:
+      'keepkey-firmware reset.c (commit 6b04006): the device draws 32 bytes from its random generator,
+      asks the host for external entropy (EntropyRequest) and hashes both with SHA-256 to make the seed;
+      a display_random option shows the internal entropy on the screen before mixing, which lets a user
+      recompute the seed from both parts. KeepKey Vault does not set display_random in its source; no dice-roll
+      input exists. The firmware also has a no_backup mode guarded by two warnings.'
+    sources:
+      - src-github-keepkey-firmware-reset
+      - src-github-keepkey-vault
+    retrieved_on: '2026-10-14'
+    url: https://github.com/keepkey/keepkey-firmware/blob/master/lib/firmware/reset.c
+  - id: ev-084
+    statement:
+      "KeepKey's firmware page states that every release is signed, the device verifies the signature
+      before accepting the image, and the device shows the firmware hash for comparison with the published
+      hash; keepkey-firmware signatures.c checks three signature indexes against KeepKey's public keys.
+      KeepKey Vault fetches the releases list from GitHub (traffic test: raw.githubusercontent.com), and
+      the maker's keepkeyctl tool installs a firmware file ('firmware_update -f <file>') in bootloader
+      mode without KeepKey's servers."
+    sources:
+      - src-keepkey-keepkey-firmware
+      - src-github-keepkey-firmware-signatures
+      - src-github-python-keepkey-keepkeyctl
+      - src-wtc-test-traffic-keepkey-keepkey-2026-10-12
+    retrieved_on: '2026-10-14'
+    url: https://keepkey.com/keepkey-firmware
+  - id: ev-085
+    statement:
+      "Official registers for Key Hodlers, LLC (14 Oct 2026): the Wyoming Secretary of State filing
+      search served a CAPTCHA ('What code is in the image?') and the Delaware Division of Corporations
+      entity search carries a CAPTCHA, so neither was queried; SEC EDGAR company search returns no entity
+      for 'Key Hodlers' or 'KeepKey'. The Colorado record (ev-046) remains the only official-register
+      entry opened."
+    sources:
+      - src-colorado-sos-key-hodlers-llc
+    retrieved_on: '2026-10-14'
+    url: https://data.colorado.gov/resource/4ykn-tg5h.json
+  - id: ev-086
+    statement:
+      KeepKey sells from its US Shopify store in USD (seller Key Hodlers, LLC, Delaware law per
+      the terms); its retailers page lists an 'authorized retailers' network with Cointrust ('Reseller in
+      Sweden'), The Crypto Merchant (South America) and Kriptologic (Turkey). No EU entity, appointed distributor
+      or EU representative is named on the retailers, terms or store pages (14 Oct 2026).
+    sources:
+      - src-keepkey-retailers
+      - src-keepkey-terms-of-use
+      - src-shopify-keepkey-store-meta
+    retrieved_on: '2026-10-14'
+    url: https://keepkey.com/retailers
+  - id: ev-087
+    statement:
+      "Hosts in the WhatTheChain traffic test of KeepKey Vault 1.6.1 (run test-runs/traffic/keepkey-keepkey/2026-10-12)
+      against the maker's documents: api.keepkey.info (KeepKey Pioneer API; named in KeepKey docs and source
+      as the default backend), raw.githubusercontent.com and api.github.com (GitHub; the firmware page says
+      the app checks releases on GitHub), fonts.googleapis.com and fonts.gstatic.com (Google Fonts, named
+      in the Online Privacy Notice for the website). The privacy notice covers the website and store only
+      and does not describe the Vault's connections; no host without a named operator was seen in the partial
+      test (no device sync)."
+    sources:
+      - src-wtc-test-traffic-keepkey-keepkey-2026-10-12
+      - src-keepkey-privacy-policy
+      - src-keepkey-keepkey-firmware
+      - src-github-keepkey-vault
+    retrieved_on: '2026-10-14'
+    url: https://keepkey.com/privacy-policy
+  - id: ev-088
+    statement:
+      "Severity check (14 Oct 2026) for track-record items without NVD scores: Reitter rates VULN-22003
+      CVSS 3.1 3.3 (Low) on his disclosure page; no CVSS, maker or researcher rating was found for the receive-buffer
+      issue VULN-1814 (2018), the fault-injection bypass VULN-21020 (2021) or Kraken's 2019 voltage-glitching
+      seed extraction. The seven NVD CVEs carry NVD scores (ev-020)."
+    sources:
+      - src-inhq-keepkey-vuln-22003
+      - src-inhq-keepkey-rx-buffer-overflow
+      - src-inhq-keepkey-glitching-vuln-21020
+      - src-kraken-blog-keepkey-flaw-2019
+    retrieved_on: '2026-10-14'
+    url: https://blog.inhq.net/posts/keepkey-VULN-22003/
+  - id: ev-089
+    statement:
+      "Multisig with KeepKey (14 Oct 2026): HWI's KeepKey module raises 'The KeepKey does not
+      support registering descriptors' and does not support BIP388 policies, while its support table marks
+      P2SH, P2SH-P2WSH and P2WSH multisig inputs and display on the device screen; HWI describes KeepKeys
+      as clones of the Trezor One, whose protocol sends all cosigner xpubs with each request. Coordinators
+      naming the KeepKey: Sparrow (WalletModel KEEPKEY), Electrum (keepkey plugin), Specter Desktop (keepkey
+      device class) and Nunchuk (signer tag KEEPKEY, shown as other hardware)."
+    sources:
+      - src-github-hwi-keepkey-module
+      - src-github-hwi-device-support-table
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-electrum-keepkey-plugin
+      - src-github-specter-desktop-devices
+      - src-github-nunchuk-android-signer-strings
+    retrieved_on: '2026-10-14'
+    url: https://github.com/bitcoin-core/HWI/blob/master/hwilib/devices/keepkey.py
+  - id: ev-090
+    statement:
+      "Independent programs whose own source names the KeepKey (14 Oct 2026): Bitcoin: Sparrow,
+      Electrum, Specter Desktop, Wasabi (FriendlyName 'KeepKey'), Nunchuk (signer tag). Ethereum-compatible:
+      none found; the MetaMask, Rabby and Rainbow sources list no KeepKey. Others: none found among Keplr,
+      Phantom and Solflare. Library: HWI."
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-electrum-keepkey-plugin
+      - src-github-specter-desktop-devices
+      - src-github-wasabi-hardwarewalletmodels
+      - src-github-metamask-extension-hardware-constants
+      - src-github-rabby-constants
+      - src-phantom-help-supported-hardware-wallets-in-phantom
+    retrieved_on: '2026-10-14'
+    url: https://github.com/zkSNACKs/WalletWasabi/blob/master/WalletWasabi/Hwi/Models/HardwareWalletModels.cs
+  - id: ev-091
+    statement:
+      'NVD CVE-2018-6875 (published 14 Mar 2018): format string vulnerability in KeepKey 4.0.0 allowing display
+      of information that should not be accessible; the record references a KeepKey post of 9 Mar 2018 on security
+      updates and responsible disclosure.'
+    sources:
+      - src-nvd-cve-2018-6875
+    retrieved_on: '2026-11-09'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2018-6875

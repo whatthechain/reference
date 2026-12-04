@@ -1,0 +1,784 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/bitget-wallet
+items:
+  - id: ev-001
+    statement:
+      App Store lookup API returns Bitget Wallet (id 1395301115), version 9.65.1 released 2026-09-26, seller
+      BitKeep Global Inc., price 0, in each of the storefronts US, GB, DE, AT, CH and ES; first release 2018-09-26.
+    sources:
+      - src-apple-lookup-bitget-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1395301115&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for com.bitkeep.wallet shows version 9.65.1, last updated 24 Sep 2026, developer
+      Bitget Wallet, 10,000,000+ installs, released 11 Feb 2020, no in-app purchases and no ads flag; the listing
+      does not state per-country availability.
+    sources:
+      - src-gplay-listing-com-bitkeep-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bitkeep.wallet
+  - id: ev-003
+    statement:
+      App Store page states the iOS app requires iOS 13.0 or later (iPhone), iPadOS 13.0 or later; app size
+      317.7 MB; category Finance (version 9.65.1).
+    sources:
+      - src-apple-appstore-page-bitget-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/bitget-wallet-crypto-payfi/id1395301115
+  - id: ev-004
+    statement:
+      'App Store lookup lists 7 language codes for the iOS app: EN, DE, JA, KO, ZH (two variants) and VI;
+      Spanish is not listed.'
+    sources:
+      - src-apple-lookup-bitget-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1395301115&country=de
+  - id: ev-005
+    statement:
+      The Google Play description (retrieved 9 Oct 2026) states that users can sign up with email without
+      a seed phrase, claims 130+ blockchains and 1 million+ assets, a Bitget Wallet Card (Visa/Mastercard), tokenized
+      real-world assets trading where supported, and a USD 300M+ user protection fund; it states that features vary
+      by region.
+    sources:
+      - src-gplay-listing-com-bitkeep-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bitkeep.wallet
+  - id: ev-006
+    statement:
+      The maker's footer and app listings use the brand Bitget Wallet; the Play package id com.bitkeep.wallet,
+      the iOS seller BitKeep Global Inc. and the 2022 BitKeep incident reporting show the app was previously named
+      BitKeep.
+    sources:
+      - src-gplay-listing-com-bitkeep-wallet
+      - src-apple-lookup-bitget-wallet
+      - src-cointelegraph-bitkeep-apk-compensation-2023
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bitkeep.wallet
+  - id: ev-007
+    statement:
+      Bitget Wallet security page states that mnemonic phrases and private keys are encrypted and stored
+      with a proprietary 'DESM' algorithm described as sha256+aes256+cloud verification, and that all wallet activities
+      require a passcode; it does not name Android Keystore, StrongBox or the iOS Secure Enclave.
+    sources:
+      - src-bitget-wallet-security-technology
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/about/security-technology
+  - id: ev-008
+    statement:
+      Bitget Wallet security page describes a social login wallet (Google, Apple ID or email, no seed phrase)
+      whose keys are protected by 'TEE technology'; the Play description says key encryption is 'hardware-level' and
+      tied to the Google or Apple ID with biometric recovery.
+    sources:
+      - src-bitget-wallet-security-technology
+      - src-gplay-listing-com-bitkeep-wallet
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/about/security-technology
+  - id: ev-009
+    statement:
+      Bitget Wallet Privacy Policy (last updated 16 Jul 2026) states that the private key, password and mnemonics
+      are stored locally on the device and accessible only to the user, and that the app offers fingerprint/face unlock;
+      users can disable 'Unlock required' at launch and biometric confirmation for transactions.
+    sources:
+      - src-bitget-wallet-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/resource/policy.html
+  - id: ev-010
+    statement:
+      "Coinspect's report for Bitget Android v9.20.0 (last updated 12 Dec 2025) scores Physical Access 12.3/20:
+      authentication required to show the mnemonic, six-digit PIN with weak PINs rejected plus biometrics, copying
+      the mnemonic blocked and screenshots prevented; no manual lock button and no auto-lock by default."
+    sources:
+      - src-coinspect-report-bitget-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/bitget-android/
+  - id: ev-011
+    statement:
+      "Coinspect's report for Bitget iOS v9.21.0 (last updated 3 Dec 2025) scores Physical Access 12.3/20:
+      Face ID required before the recovery phrase is shown, screen captures blocked, no manual lock option and no
+      auto-lock within one minute."
+    sources:
+      - src-coinspect-report-bitget-ios
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/bitget-ios/
+  - id: ev-012
+    statement:
+      "WalletScrutiny lists Bitget Wallet (Android and iPhone, latest release 9.65.1; page last updated 9
+      Oct 2026) as self-custodial with the verdict that no source code was found (update 2024-07-15: a GitHub search
+      for com.bitkeep.wallet returned no Android app), so the app is 'not verifiable'."
+    sources:
+      - src-walletscrutiny-mobile-com-bitkeep-wallet
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/com.bitkeep.wallet/
+  - id: ev-013
+    statement:
+      "ethereum.org's wallet directory entry for Bitget wallet (info updated 20 Nov 2024) lists Open Source:
+      No, Self Custody: Yes, Hardware Wallet Support: Yes, Layer 2 Support: Yes, and points to https://github.com/bitgetwallet
+      as code repository."
+    sources:
+      - src-ethereum-org-wallet-bitget-wallet
+    retrieved_on: '2026-10-09'
+    url: https://ethereum.org/wallets/find-wallet/bitget-wallet/
+  - id: ev-014
+    statement:
+      Bitget Wallet security page states 'Swap base code developed in open source' but links no repository;
+      the only GitHub link on the page (github.com/bitgetwallet/download, cloned 9 Oct 2026) contains a single logo
+      directory and no app code.
+    sources:
+      - src-bitget-wallet-security-technology
+      - src-github-bitgetwallet-download
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitgetwallet/download
+  - id: ev-015
+    statement:
+      Bitget Wallet security page states that CertiK and SlowMist audited the core code of Bitget Swap and
+      the Bitget NFT marketplace (contracts); no report links, dates or audited versions are given and the wallet
+      app itself is not named as audited.
+    sources:
+      - src-bitget-wallet-security-technology
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/about/security-technology
+  - id: ev-016
+    statement:
+      The Google Play description states 'CertiK-audited, AA Skynet score'; CertiK Skynet returned HTTP 404
+      for the project slugs bitget-wallet and bitkeep on 9 Oct 2026, so no CertiK report could be opened.
+    sources:
+      - src-gplay-listing-com-bitkeep-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bitkeep.wallet
+  - id: ev-017
+    statement:
+      Coinspect's Wallet Security Ranking (last updated 1 Sep 2026) lists Bitget with overall scores of 59.1/100
+      (Android 9.20.0, position 15), 57.6/100 (iOS 9.21.0, position 14) and 52.8/100 (Chrome extension 2.20.0); this
+      is a published-checklist test, not a code audit.
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-018
+    statement: NVD CVE API keyword searches for 'bitget' and 'bitkeep' returned 0 results on 9 Oct 2026.
+    sources:
+      - src-nvd-search-bitget
+      - src-nvd-search-bitkeep
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=bitkeep
+  - id: ev-019
+    statement:
+      Cointelegraph (secondary, March 2023) reports that on 26 Dec 2022 the BitKeep Android installation
+      package APK 7.2.9 was hijacked, users who installed it had private keys compromised, about USD 8 million was
+      stolen from 6,731 addresses, and BitKeep stated it would reimburse 100% of losses by March 2023 from company
+      funds; a maker primary statement was not opened.
+    sources:
+      - src-cointelegraph-bitkeep-apk-compensation-2023
+    retrieved_on: '2026-10-09'
+    url: https://cointelegraph.com/news/bitkeep-remains-on-track-to-fully-compensate-victims-of-8m-apk-exploit
+  - id: ev-020
+    statement:
+      Bitget Wallet blog statement (25 Sep 2026) on the Bitget Exchange security incident states that its
+      checks found no impact on Bitget Wallet's systems or self-custodied assets and that wallet and exchange run
+      separate system architectures and wallet infrastructure (maker claim).
+    sources:
+      - src-bitget-wallet-blog-self-custody-security-statement
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/en/blog/articles/self-custody-security-statement
+  - id: ev-021
+    statement:
+      Bitget Wallet Protection Fund page states a USD 300 million protection fund shared with Bitget (6,500
+      BTC shown) for user losses caused by issues originating from the Bitget Wallet platform itself, claimed by e-mail
+      to support.web3@bitget.com within 30 days of the incident.
+    sources:
+      - src-bitget-wallet-protection-fund
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/about/safety-commitment
+  - id: ev-022
+    statement:
+      No public bug bounty programme page for Bitget Wallet was found; the security page offers a 200-character
+      feedback form for 'suggestions or anti-fraud techniques'.
+    sources:
+      - src-bitget-wallet-security-technology
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/about/security-technology
+  - id: ev-023
+    statement:
+      Bitget Wallet Terms of Use (last update 22 Sep 2026) §2.16 state that Bitget Wallet does not store
+      or retrieve private keys or mnemonics, cannot freeze or restore a wallet and cannot reverse transactions.
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-024
+    statement:
+      "Terms of Use §2.8–2.9 describe an optional private key sharing service: an in-house algorithm splits
+      the private key into three key shares, signatures are computed with a multi-party computation protocol, one
+      share is bound to the user's e-mail account, one is stored on the device and one is backed up to iCloud or
+      Google Drive."
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-025
+    statement:
+      Terms of Use §2.9 state that if the user's iCloud, Google, e-mail or social account is compromised,
+      suspended or closed, the user may permanently lose access to the user key share and the assets may become unrecoverable.
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-026
+    statement:
+      Terms of Use §2.1 state that users can create a new wallet or import a compatible wallet generated
+      by other wallet tools of the relevant blockchain.
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-027
+    statement:
+      Terms of Use §2.7 describe swaps as performed through third-party smart contracts or DEXs, with Bitget
+      Wallet acting as an interface; §2.14–2.15 state that staking is performed by third-party validators.
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-028
+    statement:
+      Terms of Use §3.11–3.12 allow Bitget Wallet to suspend, cancel or terminate the Services at its discretion
+      without prior notice, and §1(d) exclude persons in Prohibited Jurisdictions.
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-029
+    statement:
+      Terms of Use list Prohibited Jurisdictions including Crimea, Donetsk and Luhansk, Cuba, North Korea,
+      Iran, Sudan, Syria, Iraq, Libya, Yemen, Afghanistan and the Republic of Singapore; none of US, GB, DE, AT, CH
+      or ES is listed.
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-030
+    statement:
+      Terms of Use §3.3 state that after a new version is released the old version may no longer be available
+      and that security of older versions is not guaranteed; §3.12 lists not accepting a forced update as a ground
+      for suspension.
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-031
+    statement:
+      App Store and Google Play list the app as free; Google Play shows no in-app purchases (retrieved 9
+      Oct 2026).
+    sources:
+      - src-apple-lookup-bitget-wallet
+      - src-gplay-listing-com-bitkeep-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bitkeep.wallet
+  - id: ev-032
+    statement:
+      Bitget Wallet blog (17 Nov 2025) announces dynamic swap fees that 'adjust to real-time market conditions
+      and liquidity', 0 fees for native-to-wrapped swaps, reduced stablecoin and cross-chain fees, and gas-free swaps
+      on Solana, Base, Morph, Polygon, Arbitrum and Tron; no fee percentages are published.
+    sources:
+      - src-bitget-wallet-blog-dynamic-swap-fees
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/en/blog/articles/dynamic-swap-fees
+  - id: ev-033
+    statement:
+      Bitget Wallet's buy guide for BTC (retrieved 9 Oct 2026) describes buying through the Bitget Wallet
+      Card, which requires KYC with government ID and selfie, and states that standard card fees apply by region,
+      typically from 1%; card transaction data are shared with 'licensed payment partners' who are not named.
+    sources:
+      - src-bitget-wallet-how-to-buy-btc
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/how-to-buy/btc-btc
+  - id: ev-034
+    statement:
+      The Bitget Wallet website footer links a buy-crypto widget hosted by Onramper (buy.onramper.com) and
+      the buy pages mention PayPal as a payment option; the individual on-ramp providers behind the widget are not
+      named on the pages opened.
+    sources:
+      - src-bitget-wallet-security-technology
+      - src-bitget-wallet-how-to-buy-btc
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/about/security-technology
+  - id: ev-035
+    statement:
+      Bitget Wallet Terms of Use (22 Sep 2026) name BGW Technology Limited as operator of the platform and
+      contracting party; the terms do not state its country of incorporation or register number.
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-036
+    statement:
+      Terms of Use §9 state that the agreement is governed by the laws of Hong Kong, with disputes resolved
+      by HKIAC arbitration seated in Hong Kong; legal notices go to legal@bitgetwallet.io.
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-037
+    statement:
+      Bitget Wallet Privacy Policy names BGW Technology Limited as data controller; the policy page ends
+      with the name BitKeep Global Inc., which is also the App Store seller.
+    sources:
+      - src-bitget-wallet-privacy-policy
+      - src-apple-lookup-bitget-wallet
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/resource/policy.html
+  - id: ev-038
+    statement:
+      The ESMA interim MiCA CASP register file (retrieved 9 Oct 2026) contains no entry for Bitget, BitKeep,
+      BGW or Onramper; MoonPay Europe B.V., Banxa (EU Internet Ventures B.V.), Ramp Swaps (Ireland) Limited and Nuvei
+      Liquidity UAB (Simplex) appear, but none of these is named by Bitget Wallet on the pages opened.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-039
+    statement:
+      'Google Play data safety section declares no data shared with third parties; data collected: crash
+      logs, diagnostics and other performance data (analytics, other performance data optional), device or other IDs
+      (analytics), photos (optional, app functionality) and e-mail address (optional, app functionality and account
+      management); data encrypted in transit; deletion can be requested.'
+    sources:
+      - src-gplay-datasafety-com-bitkeep-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.bitkeep.wallet
+  - id: ev-040
+    statement:
+      "The App Store privacy label for Bitget Wallet (seller BitKeep Global Inc.) states 'Data Not Collected:
+      The developer does not collect any data from this app', which differs from the Google Play declaration of crash
+      logs, device IDs and e-mail collection."
+    sources:
+      - src-apple-appstore-page-bitget-wallet
+      - src-gplay-datasafety-com-bitkeep-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/bitget-wallet-crypto-payfi/id1395301115
+  - id: ev-041
+    statement:
+      Bitget Wallet Privacy Policy lists data categories including identity documents and biometric face
+      images (for KYC), wallet address and transaction data, IP address, device and location data, usage and behavioural
+      data (pages visited, features used, engagement), and data from identity and sanctions screening providers.
+    sources:
+      - src-bitget-wallet-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/resource/policy.html
+  - id: ev-042
+    statement:
+      Bitget Wallet Privacy Policy states that data may be used for analytics, personalised offers and direct
+      marketing based on legitimate interest, including language, location and wallet balance to tailor offers; direct-marketing
+      notifications can be changed in settings.
+    sources:
+      - src-bitget-wallet-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/resource/policy.html
+  - id: ev-043
+    statement:
+      The Exodus Privacy report URL for com.bitkeep.wallet returned an anti-scraper filler page instead of
+      a report on 9 Oct 2026, so no tracker or permission list could be recorded.
+    sources:
+      - src-gplay-datasafety-com-bitkeep-wallet
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.bitkeep.wallet/latest/
+  - id: ev-044
+    statement:
+      'Coinspect (Bitget Android 9.20.0) scores Intent Verification 14.6/25: transaction simulation shown
+      and clear token-approval dialog, but EIP-712 data shown unparsed without the verifying contract, no warning
+      on a mismatched EIP-712 chainId, no warning for invalid checksums supplied by a dApp, and the sign button always
+      enabled.'
+    sources:
+      - src-coinspect-report-bitget-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/bitget-android/
+  - id: ev-045
+    statement:
+      'Coinspect (Bitget Android 9.20.0) scores Threat Prevention 2.5/20: the tested phishing dApp URL was
+      not blocked or warned, no warning when sending to a known phishing address, no spam NFT filtering; the full
+      dApp URL is shown in the connection dialog.'
+    sources:
+      - src-coinspect-report-bitget-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/bitget-android/
+  - id: ev-046
+    statement:
+      Coinspect (Bitget iOS 9.21.0) scores Threat Prevention 1.0/20, with no alert for known phishing dApps
+      or known phishing addresses in the test.
+    sources:
+      - src-coinspect-report-bitget-ios
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/bitget-ios/
+  - id: ev-047
+    statement:
+      Bitget Wallet security page states that it uses the GoPlus (Go+) address library to flag malicious
+      addresses and DApps, adds risk prompts for eth_sign, and offers an authorization detection and revocation tool
+      (maker claim; see Coinspect results for test outcomes).
+    sources:
+      - src-bitget-wallet-security-technology
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/about/security-technology
+  - id: ev-048
+    statement:
+      Coinspect (Bitget Android 9.20.0) records that eth_sign is disabled by default, connected dApps and
+      token approvals can be listed and revoked, and user confirmation is required for WalletConnect and embedded-browser
+      requests.
+    sources:
+      - src-coinspect-report-bitget-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/bitget-android/
+  - id: ev-049
+    statement:
+      Bitget Wallet Terms of Use §12.4 advise against electronic backups of the mnemonic (screenshots, e-mail,
+      notepads, messages) and suggest writing it on paper; no step-by-step setup or backup verification guide was
+      readable on the maker's help centre, which redirects to the download page.
+    sources:
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/BitgetWallet_Terms_of_Use.pdf
+  - id: ev-050
+    statement:
+      Coinspect (Bitget Android 9.20.0) records that the wallet shows clear warnings about the risks of revealing
+      the mnemonic before displaying it.
+    sources:
+      - src-coinspect-report-bitget-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/bitget-android/
+  - id: ev-051
+    statement:
+      The Bitget Wallet website offers 20 language versions including Deutsch, Español and Español (Latinoamérica);
+      support is offered via support.web3@bitget.com (privacy policy and protection fund page), Telegram groups and
+      a help centre link in the Play listing.
+    sources:
+      - src-bitget-wallet-security-technology
+      - src-bitget-wallet-privacy-policy
+      - src-gplay-listing-com-bitkeep-wallet
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/about/security-technology
+  - id: ev-052
+    statement:
+      ethereum.org's directory lists Bitget wallet languages as English, Chinese, Chinese (Taiwan), Korean,
+      Japanese, Vietnamese, Turkish, Spanish, Indonesian, Hindi, Arabic and Portuguese (info updated 20 Nov 2024),
+      which differs from the 7 languages in the current App Store listing.
+    sources:
+      - src-ethereum-org-wallet-bitget-wallet
+      - src-apple-lookup-bitget-wallet
+    retrieved_on: '2026-10-09'
+    url: https://ethereum.org/wallets/find-wallet/bitget-wallet/
+  - id: ev-053
+    statement:
+      Bitget Wallet's supported networks page headline claims '130+ blockchain networks', while its counter
+      shows 82 mainnets (listed alphabetically from AI Coin Chain, Aptos, Arbitrum, Arweave, Avalanche, Bitcoin, BNB
+      Chain, Cosmos, Dogecoin, EOS, Ethereum and others).
+    sources:
+      - src-bitget-wallet-mainnets-page
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/wallet/mainnets
+  - id: ev-054
+    statement:
+      Bitget Wallet blog (17 Nov 2025) names Ethereum, BNB Chain, Polygon, Arbitrum, Optimism, Avalanche,
+      Base, zkSync Era, Morph, Solana, Tron, Sei, Kaia, Core, Linea, opBNB, Sonic, Berachain and HyperEVM as swap-supported
+      chains.
+    sources:
+      - src-bitget-wallet-blog-dynamic-swap-fees
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/en/blog/articles/dynamic-swap-fees
+  - id: ev-055
+    statement:
+      "ethereum.org's directory states Hardware Wallet Support: Yes and lists platforms iOS, Android and
+      Chromium extension for Bitget wallet; the maker pages opened do not name which hardware wallets are supported."
+    sources:
+      - src-ethereum-org-wallet-bitget-wallet
+    retrieved_on: '2026-10-09'
+    url: https://ethereum.org/wallets/find-wallet/bitget-wallet/
+  - id: ev-056
+    statement:
+      The Bitget Wallet website links an Android APK download from the official site, a Chrome extension
+      and an iOS TestFlight beta in addition to the store listings; the download box tells users they may ignore operating-system
+      'risky app' or 'malware' warnings when installing the APK (maker statement).
+    sources:
+      - src-bitget-wallet-security-technology
+    retrieved_on: '2026-10-09'
+    url: https://web3.bitget.com/about/security-technology
+  - id: ev-057
+    statement:
+      Coinspect (Bitget Android 9.20.0) records that the full dApp origin URL is shown in the connection
+      dialog and that the wallet informs users that connecting lets the dApp view balance and activity.
+    sources:
+      - src-coinspect-report-bitget-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/bitget-android/
+  - id: ev-058
+    statement:
+      'Exodus Privacy report for com.bitkeep.wallet (the Android app), version 9.60.1, created Aug. 25, 2026,
+      3:35 p.m.: 5 tracker code signatures found (AppsFlyer, Google CrashLytics, Google Firebase Analytics, OpenTelemetry
+      (OpenCensus, OpenTracing), Sentry) and 40 declared permissions. Exodus notes that static analysis is not proof
+      of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-bitkeep-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.bitkeep.wallet/latest/
+  - id: ev-059
+    statement:
+      'App Store lookup in the DE storefront (29 Oct 2026) returns "Bitget Wallet: Krypto und BTC" version
+      9.68.0, released 29 Oct 2026, seller BitKeep Global Inc., minimum iOS 15.0, languages EN, DE, JA, KO, ZH, VI;
+      Google Play queried for Germany shows com.bitkeep.wallet 9.67.0, updated 28 Oct 2026, no ads, no in-app purchases;
+      the Play description states "Sign up with your email; no seed phrases or gas tokens required", "Hardware-level
+      key encryption, tied to your Google or Apple ID, biometric recovery" and "Features vary by region". Updates
+      ev-001, ev-002 and ev-005.'
+    sources:
+      - src-apple-lookup-bitget-wallet
+      - src-gplay-listing-com-bitkeep-wallet
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1395301115&country=de
+  - id: ev-060
+    statement:
+      The Help Center (read in a browser 29 Oct 2026) lists set-up topics "Create a seed phrase wallet" and
+      "Create a social login wallet", a "Connect a hardware wallet" section with four Ledger articles, card sections
+      by region (including "Europe, Africa, and LATAM"), and language versions including Deutsch, Español and Español
+      (España); the order or highlighting of the two wallet types on the app's first-run screen is not stated.
+    sources:
+      - src-bitget-wallet-help-centre-index
+    retrieved_on: '2026-10-29'
+    url: https://web3.bitget.com/helpCenter
+  - id: ev-061
+    statement:
+      The Help Center article comparing social-login and seed-phrase wallets (read 29 Oct 2026) states a
+      social-login wallet is set up by signing in with e-mail, Google or Apple without a seed phrase, that its private
+      key "stays inside your device's secure chip area (TEE) and is used only to sign, then wiped", that on a new
+      device the user logs in with the same social account to access the assets, and that it can be converted by exporting
+      a seed phrase.
+    sources:
+      - src-bitget-wallet-help-social-vs-seed
+    retrieved_on: '2026-10-29'
+    url: https://web3.bitget.com/helpCenter/506
+  - id: ev-062
+    statement:
+      'The Help Center article "How is this different from keyless (MPC) wallets?" (read 29 Oct 2026) states
+      the social-login wallet''s private key is stored in a TEE and "only temporarily reconstructed when needed and
+      wiped immediately after use", is protected by on-device hardware isolation, recovers by signing in on any new
+      device with the same social account without manual backup, and can be converted to a seed-phrase wallet; MPC
+      wallets "can''t export seed phrase or private key". The Terms of Use (22 Sep 2026, ev-024) describe the optional
+      social service as three MPC key shares (contested: the documents describe the scheme differently).'
+    sources:
+      - src-bitget-wallet-help-social-vs-mpc
+      - src-bitget-wallet-terms-of-use
+    retrieved_on: '2026-10-29'
+    url: https://web3.bitget.com/helpCenter/507
+  - id: ev-063
+    statement:
+      The Help Center article "Create your wallet with social login" (read 29 Oct 2026) states a social-login
+      account can be used on several devices, with the previous device logged out on each new log-in, and that several
+      social accounts reach the same wallet if they share the log-in e-mail.
+    sources:
+      - src-bitget-wallet-help-social-login-create
+    retrieved_on: '2026-10-29'
+    url: https://web3.bitget.com/helpCenter/503
+  - id: ev-064
+    statement:
+      The Help Center article "How to back up seed phrase" (read 29 Oct 2026) states the seed phrase is backed
+      up after wallet creation by tapping "Back up now" on Home, and verified by selecting the words that match the
+      shown numbers; the article does not state that funding is blocked before the backup.
+    sources:
+      - src-bitget-wallet-help-backup-seed
+    retrieved_on: '2026-10-29'
+    url: https://web3.bitget.com/helpCenter/360
+  - id: ev-065
+    statement:
+      The Help Center article "How to add a network" (read 29 Oct 2026) describes adding networks from a
+      built-in list ("Select network", "Add Network", "+"); no custom RPC, own node or server setting is described.
+    sources:
+      - src-bitget-wallet-help-add-network
+    retrieved_on: '2026-10-29'
+    url: https://web3.bitget.com/helpCenter/86
+  - id: ev-066
+    statement:
+      The Help Center Swap FAQ (read 29 Oct 2026) covers failed transactions, refunds and slippage and publishes
+      no swap fee or provider; the dynamic swap fee blog (17 Nov 2025, ev-032) likewise publishes no percentage.
+    sources:
+      - src-bitget-wallet-help-swap-faq
+      - src-bitget-wallet-blog-dynamic-swap-fees
+    retrieved_on: '2026-10-29'
+    url: https://web3.bitget.com/helpCenter/511
+  - id: ev-067
+    statement:
+      The Help Center card fees article for Europe, Africa and LATAM (read 29 Oct 2026) states no monthly,
+      annual or top-up fees, an activation fee of 0.1 USD within 72 hours of KYC approval (higher later), no fee for
+      spending in USD and a 1.7% conversion fee for spending in other currencies at Mastercard rates; the card issuer
+      is not named.
+    sources:
+      - src-bitget-wallet-help-card-fees-europe
+    retrieved_on: '2026-10-29'
+    url: https://web3.bitget.com/helpCenter/283
+  - id: ev-068
+    statement:
+      IOSCO I-SCAN (searched 29 Oct 2026, "Bitget") lists 11 warnings, among them Thailand SEC, 20 Aug 2025,
+      "แอพ Bitget Wallet" (app Bitget Wallet), and, for the Bitget exchange group, Austria FMA, 8 Feb 2024, "Bitget
+      / BG Limited", Singapore MAS (30 Mar 2026), Japan FSA (2024, 2025), Malaysia SC, Hong Kong SFC and Alberta ASC;
+      no BaFin warning appears; "BitKeep" returns none.
+    sources:
+      - src-iosco-iscan-search-bitget
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Bitget
+  - id: ev-069
+    statement:
+      The ESMA interim MiCA register file (29 Oct 2026) has no entry for Bitget, BitKeep, BGW, Fiat24 or
+      Onramper. Updates ev-038.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-070
+    statement:
+      NVD keyword searches "bitget" and "bitkeep" on 29 Oct 2026 return 0 CVE records; WalletScrutiny (page
+      updated 28 Oct 2026) keeps the status "No source code available". Updates ev-012 and ev-018.
+    sources:
+      - src-nvd-search-bitget
+      - src-nvd-search-bitkeep
+      - src-walletscrutiny-mobile-com-bitkeep-wallet
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=bitget
+  - id: ev-071
+    statement:
+      "No bug-bounty programme naming the Bitget Wallet app was found (29 Oct 2026): web3.bitget.com has
+      no security.txt (404); the only Bitget bounty found is the exchange's fund tracing and recovery bounty of 25
+      Sep 2026 after about USD 387.5 million left the exchange's hot wallets, which concerns the exchange, not the
+      wallet app."
+    sources:
+      - src-bitget-support-recovery-bounty-2026
+    retrieved_on: '2026-10-29'
+    url: https://www.bitget.com/support/articles/12560603896108
+  - id: ev-072
+    statement:
+      The Help Center article "How to create a wallet" (section "Create a seed phrase wallet", article 358,
+      read 30 Oct 2026; the article names no date or app version) states that on first launch the user taps "Create
+      wallet", sets a wallet PIN, and that "After the PIN is confirmed, your first seed-phrase wallet is created".
+      Further wallets are added via "Add Wallet", where the article describes first a new seed phrase wallet and second
+      a keyless (MPC) wallet with Google or Apple, "the keys are managed securely in the cloud", and adds "For beginners,
+      we recommend starting with a seed-phrase wallet."
+    sources:
+      - src-bitget-wallet-help-create-wallet
+    retrieved_on: '2026-10-30'
+    url: https://web3.bitget.com/helpCenter/358
+  - id: ev-073
+    statement:
+      The same set-up article (article 358, read 30 Oct 2026) states that after creation the user lands on
+      the "Wallet" page, that the seed phrase is backed up via "Back up now" or "Back up", and that "Before you start
+      trading officially, we strongly recommend that you back up your seed phrase"; it does not state that receiving
+      or trading is blocked before the backup. The PIN must be entered to back up the seed.
+    sources:
+      - src-bitget-wallet-help-create-wallet
+    retrieved_on: '2026-10-30'
+    url: https://web3.bitget.com/helpCenter/358
+  - id: ev-074
+    statement:
+      'The App Store page in the German storefront (read 30 Oct 2026) shows "Bitget Wallet: Krypto und BTC"
+      version 9.68.0, developer and seller BitKeep Global Inc., privacy label "Keine Daten erfasst"; the description
+      lists "Registrieren Sie sich mit Ihrer E-Mail-Adresse; keine Seed-Phrasen oder Gas-Token erforderlich" and "Key-Verschlüsselung
+      auf Hardware-Ebene, verknüpft mit Ihrer Google- oder Apple-ID". The page shows no trader address, company number
+      or country of incorporation for the seller.'
+    sources:
+      - src-apple-appstore-page-bitget-wallet-de
+    retrieved_on: '2026-10-30'
+    url: https://apps.apple.com/de/app/bitget-wallet-krypto-und-btc/id1395301115
+  - id: ev-075
+    statement:
+      'OpenCorporates (pointer only, read 30 Oct 2026) returns 0 companies for "BGW Technology Limited" and
+      two inactive entries for "BitKeep Global Inc.": a California out-of-state stock corporation (no. 5044380, status
+      Terminated, address 92 Corporate Park, Irvine CA) registered as a branch of BitKeep Global Inc. (Alabama, no.
+      001-013-356). Whether this entity is the App Store seller is not established; the Alabama register page did
+      not load (TLS error) and the California register was not queried.'
+    sources:
+      - src-opencorporates-search-bitkeep-global
+    retrieved_on: '2026-10-30'
+    url: https://opencorporates.com/companies/us_ca/5044380
+  - id: ev-076
+    statement:
+      The Bitget Wallet Card page (read 30 Oct 2026) states the card "is issued by Bitget Wallet" and that
+      "Card issuing partners vary by region"; it names no issuer. The Europe, Africa and LATAM card articles on activation
+      (0.1 USDC within 72 hours of KYC approval, 10 USDC after), top-up (daily spending limit 5,000 USD, annual 100,000
+      USD) and fees (ev-067) refer to "the card provider" without naming it.
+    sources:
+      - src-bitget-wallet-card-page
+      - src-bitget-wallet-help-card-activation
+      - src-bitget-wallet-help-card-topup-europe
+      - src-bitget-wallet-help-card-fees-europe
+    retrieved_on: '2026-10-30'
+    url: https://web3.bitget.com/card
+  - id: ev-077
+    statement:
+      'IOSCO I-SCAN (searched in a browser 30 Oct 2026): "BGW" returns one warning concerning an unrelated
+      firm (BG Wealth Sharing Ltd., Ontario Securities Commission, 4 Jun 2026); "Fiat24" and "Onramper" return no
+      warnings.'
+    sources:
+      - src-iosco-iscan-search-gap2-g2
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=BGW
+  - id: ev-078
+    statement:
+      The BaFin company database (Unternehmensdatenbank, searched 30 Oct 2026) returns no entry for BitKeep,
+      BGW Technology, Fiat24 or Onramper (control search Coinbase returns Coinbase Financial Services Europe Ltd.);
+      the database does not list MiCA-passported CASPs, so absence is not a finding of no licence. The BaFin warning
+      search returned HTTP 403.
+    sources:
+      - src-bafin-unternehmensdatenbank-search-gap2-g2
+    retrieved_on: '2026-10-30'
+    url: https://portal.mvp.bafin.de/database/InstInfo/sucheForm.do?institutName=Fiat24&sucheButtonInstitut=Suche
+  - id: ev-079
+    statement:
+      'The latest Exodus Privacy report (version 9.60.1, 25 Aug 2026, Google Play) lists 40 permissions and
+      these trackers: AppsFlyer (analytics); Google CrashLytics (crash reporting); Google Firebase Analytics (analytics);
+      OpenTelemetry (OpenCensus, OpenTracing) (analytics); Sentry (crash reporting). Same version and tracker list
+      as ev-058.'
+    sources:
+      - src-exodus-privacy-com-bitkeep-wallet
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.bitkeep.wallet/latest/
+  - id: ev-080
+    statement:
+      'The Hong Kong SFC Alert List has one entry matching "Bitget": "Bitget Pro", type "Suspicious virtual
+      asset trading platforms", added 23 Apr 2024, websites bitgetprokl.com and bitgetpromc.com; the SFC remarks that
+      the entity purported to be a virtual asset trading platform at those websites, is suspected of fraudulent activities
+      and of deceiving investors with fake withdrawal records. The entry names look-alike websites, not Bitget Wallet,
+      BGW Technology Limited or BitKeep; no entry for BitKeep, BGW, Fiat24 or Onramper.'
+    sources:
+      - src-sfc-alert-list
+    retrieved_on: '2026-11-02'
+    url: https://www.sfc.hk/en/alert-list/3025
+  - id: ev-081
+    statement:
+      Decrypt and The Block (secondary, 26 Dec 2022) quote BitKeep that the theft "is mainly due to the hijacking
+      of 7.2.9 APK", that "the application you download or update may be an unknown version (unofficial release version)"
+      and "If you are using the APK version, it is very likely that it is not the official version", and that the App Store
+      and Google Play versions had "no problem"; users were told to move funds to the Chrome extension or a store-installed
+      app with a new address. The Block's headline says thieves created an "unofficial" Android app. Decrypt notes that
+      some Twitter users reported thefts from officially downloaded wallets (claims, not substantiated in the article).
+      Neither says BitKeep's own website or download channel served the modified APK.
+    sources:
+      - src-decrypt-bitkeep-malicious-apk-2022
+      - src-theblock-bitkeep-unofficial-apk-2022
+    retrieved_on: '2026-11-03'
+    url: https://decrypt.co/117920/crypto-wallet-bitkeep-points-malicious-apk-packages-8m-exploit
+  - id: ev-082
+    statement:
+      'Halborn''s explainer on the December 2022 BitKeep hack states that attackers "had hijacked downloads of
+      unofficial versions of the project''s Android apps", that these were "downloaded from phishing sites", that the inserted
+      code stole private keys (over USD 8 million taken) and that "Official versions of the BitKeep app downloaded from
+      the Google Play Store were unaffected". No provider post-mortem with a cause and a fix was found; BitKeep''s statements
+      cover compensation only (ev-019: 100 % reimbursed from company funds by March 2023). Updates ev-019.'
+    sources:
+      - src-halborn-bitkeep-hack-explained
+      - src-cointelegraph-bitkeep-apk-compensation-2023
+    retrieved_on: '2026-11-03'
+    url: https://www.halborn.com/blog/post/explained-the-bitkeep-hack-december-2022
+  - id: ev-083
+    statement:
+      The Block (18 Oct 2022) reports that an attacker exploited a logic error (missing input validation)
+      in BitKeep's swap router to make unauthorised swaps with tokens users had approved, on BNB Chain and Polygon;
+      BitKeep put the BNB Chain loss at about USD 1 million and said it would refund all victims through a compensation
+      portal.
+    sources:
+      - src-theblock-bitkeep-swap-exploit-2022
+    retrieved_on: '2026-11-09'
+    url: https://www.theblock.co/news/defi/2022-10-18-hacker-steals-1-million-from-bitkeeps-token-swap-service-177923

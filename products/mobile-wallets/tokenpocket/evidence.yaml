@@ -1,0 +1,728 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/tokenpocket
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns TokenPocket: Crypto & Bitcoin (id 6444625622), version 2.30.0 released
+      2026-09-25, seller TP Global Ltd, price 0, in each of the storefronts US, GB, DE, AT, CH and ES; first release
+      2023-01-04.'
+    sources:
+      - src-apple-lookup-tokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=6444625622&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for vip.mytokenpocket shows version 2.29.0, last updated 24 Sep 2026, developer
+      TP Global Ltd, 5,000,000+ installs, released 29 Jun 2018, no in-app purchases and no ads flag; the listing does
+      not state per-country availability.
+    sources:
+      - src-gplay-listing-vip-mytokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=vip.mytokenpocket
+  - id: ev-003
+    statement:
+      App Store page states the iOS app requires iOS 14.0 or later (iPhone), iPadOS 14.0 or later, macOS
+      12.0 with Apple M1 or later and visionOS 1.0; size 209.6 MB; category Utilities (version 2.30.0).
+    sources:
+      - src-apple-appstore-page-tokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/tokenpocket-crypto-bitcoin/id6444625622
+  - id: ev-004
+    statement:
+      WalletScrutiny (update 2026-07-23) records that the original iPhone app com.tp.ios (id 1436028697)
+      was removed from the App Store and replaced by the current listing id 6444625622 (bundle com.global.wallet.ios)
+      of the same developer, and that the official download page links this iOS app and vip.mytokenpocket.
+    sources:
+      - src-walletscrutiny-mobile-vip-mytokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/vip.mytokenpocket/
+  - id: ev-005
+    statement:
+      TokenPocket help article states a wallet password of at least 8 characters is set when creating a wallet
+      and is used to transfer funds; the create guide calls it a master password that protects the app on the device
+      and that TokenPocket cannot view or reset; Keystore/StrongBox or Secure Enclave use is not documented.
+    sources:
+      - src-tokenpocket-help-key-mnemonic-password
+      - src-tokenpocket-help-create-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-management/wallet-management/how-to-create-a-wallet
+  - id: ev-006
+    statement:
+      TokenPocket Privacy Policy (last updated 5 Apr 2024) states that the wallet password, private key,
+      mnemonic words and keystore are not stored or synchronized on TP Global Ltd's servers and that TGL does not
+      offer a service to restore them.
+    sources:
+      - src-tokenpocket-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://www.tokenpocket.pro/privacy-en/index.html
+  - id: ev-007
+    statement:
+      "Coinspect's report for TokenPocket Android v2.11.0 (last updated 12 Dec 2025) scores Physical Access
+      9.0/20: authentication required to reveal mnemonics, screenshots blocked with a warning on copy, but easy-to-guess
+      eight-digit passwords allowed without rate limiting, no manual lock and no auto-lock by default (5-minute timeout
+      when enabled)."
+    sources:
+      - src-coinspect-report-token-pocket-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/token-pocket-android/
+  - id: ev-008
+    statement:
+      "Coinspect's report for TokenPocket iOS v2.11.1 (last updated 3 Dec 2025) scores Physical Access 9.0/20:
+      weak passwords such as 12345678 accepted and further attempts allowed after five failures, Face ID optional
+      and disabled by default, no automatic lock."
+    sources:
+      - src-coinspect-report-token-pocket-ios
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/token-pocket-ios/
+  - id: ev-009
+    statement:
+      "WalletScrutiny rates TokenPocket 'obfuscated' (verdict re-validated 2026-07-23; latest releases
+      2.29.0 Android / 2.30.0 iOS): the Android build is minified, the repository's applicationId 'com.tokenbank'
+      matches neither shipped app, the README describes an early SWTC-only version, and the binaries cannot be reproduced
+      from the public code."
+    sources:
+      - src-walletscrutiny-mobile-vip-mytokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/vip.mytokenpocket/
+  - id: ev-010
+    statement:
+      GitHub repositories TP-Lab/tp-android and TP-Lab/tp-ios (cloned 9 Oct 2026) are MIT-licensed; their
+      READMEs describe 'a wallet tool based on TokenPocket early version' supporting only SWTC; the default branches'
+      last commits are dated 2019-01-05 and the Android applicationId is com.tokenbank.
+    sources:
+      - src-github-tp-lab-tp-android
+      - src-github-tp-lab-tp-ios
+    retrieved_on: '2026-10-09'
+    url: https://github.com/TP-Lab/tp-android
+  - id: ev-011
+    statement:
+      Coinspect's Wallet Security Ranking (last updated 1 Sep 2026) lists TokenPocket with 59.2/100 on Android
+      2.11.0 (position 14) and iOS 2.11.1 (position 13) and 50.7/100 for the Chrome extension 2.13.1; this is a published-checklist
+      test, not a code audit.
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-012
+    statement:
+      CertiK Skynet's TokenPocket (TPT) page states 'Not Audited By CertiK'; no third-party audit report
+      of the TokenPocket app was found in the help centre index or on the website.
+    sources:
+      - src-certik-skynet-tokenpocket
+      - src-tokenpocket-llms-index
+    retrieved_on: '2026-10-09'
+    url: https://skynet.certik.com/projects/tokenpocket
+  - id: ev-013
+    statement: NVD CVE API keyword search for 'tokenpocket' returned 0 results on 9 Oct 2026.
+    sources:
+      - src-nvd-search-tokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=tokenpocket
+  - id: ev-014
+    statement:
+      Web3 is Going Just Great (secondary, Oct 2022) reports that Transit Swap, the DEX aggregator built
+      into TokenPocket, was exploited for about USD 21 million via a contract bug allowing arbitrary external calls
+      against users' token approvals, and that about 70% was returned; the investigation named SlowMist, Bitrace,
+      PeckShield and the TokenPocket team.
+    sources:
+      - src-web3isgoinggreat-transit-swap-2022
+      - src-tokenpocket-help-why-tokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://www.web3isgoinggreat.com/single/transit-swap-hacked-for-21-million-hacker-returns-large-portion
+  - id: ev-015
+    statement:
+      The TokenPocket website links a bug bounty listing on BugRap (bugrap.io/bounties/TokenPocket); the
+      page is a JavaScript application whose scope and payouts could not be read.
+    sources:
+      - src-tokenpocket-homepage
+    retrieved_on: '2026-10-09'
+    url: https://www.tokenpocket.pro/
+  - id: ev-016
+    statement:
+      TokenPocket describes itself as a self-custodial wallet; the help centre lists hot wallets, privacy
+      wallets, passphrase-hidden wallets, multisig wallets, cold (watch/offline) wallets and the KeyPal hardware wallet
+      as options.
+    sources:
+      - src-tokenpocket-help-why-tokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/blockchain-basics/why-tokenpocket
+  - id: ev-017
+    statement:
+      The TokenPocket create-wallet guide states that if both wallet access and the recovery phrase are lost,
+      TokenPocket cannot restore the wallet or recover assets.
+    sources:
+      - src-tokenpocket-help-create-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-management/wallet-management/how-to-create-a-wallet
+  - id: ev-018
+    statement:
+      TokenPocket help article describes the mnemonic as 12 words; the import guide accepts recovery phrase,
+      private key or keystore, and a separate article explains custom derivation paths at import.
+    sources:
+      - src-tokenpocket-help-key-mnemonic-password
+      - src-tokenpocket-help-import-wallet
+      - src-tokenpocket-help-btc-path
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-management/wallet-management/how-to-import-a-wallet
+  - id: ev-019
+    statement:
+      TokenPocket Extension Term of Use §7.3 (effective 8 Apr 2022) state users may export their wallets
+      within a reasonable time if TokenPocket changes, suspends or terminates its services.
+    sources:
+      - src-tokenpocket-extension-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/extension-wallet/term-of-use
+  - id: ev-020
+    statement:
+      TokenPocket offers encrypted wallet data migration via dynamic QR code with Face ID, wallet password
+      and a migration password, available iOS-to-iOS, extension-to-extension and iOS-to-extension; Android support
+      is 'coming soon'.
+    sources:
+      - src-tokenpocket-help-data-migration
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-operation/data-migration
+  - id: ev-021
+    statement:
+      TokenPocket help article states the wallet connects by default to official nodes or trusted third-party
+      nodes and offers a custom node feature, with warnings about malicious custom RPC nodes.
+    sources:
+      - src-tokenpocket-help-custom-nodes
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/security-knowledge/security-measure/node
+  - id: ev-022
+    statement:
+      TokenPocket Extension Term of Use §7.2 allow TokenPocket to suspend or terminate all or part of the
+      functions unilaterally in listed circumstances; §5.4 state no service fees are charged 'for the time being'.
+    sources:
+      - src-tokenpocket-extension-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/extension-wallet/term-of-use
+  - id: ev-023
+    statement:
+      TokenPocket announced on 29 Sep 2021 that it removes DEX swaps, staking and liquidity mining, lending
+      and derivatives DApps and the DeFi data section for users in China.
+    sources:
+      - src-tokenpocket-help-china-policy-2021
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/announcement/tokenpocket-product-policy-adjustment-instructions
+  - id: ev-024
+    statement:
+      App Store and Google Play list the app as free; Google Play shows no in-app purchases (retrieved 9
+      Oct 2026).
+    sources:
+      - src-apple-lookup-tokenpocket
+      - src-gplay-listing-vip-mytokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=vip.mytokenpocket
+  - id: ev-025
+    statement:
+      Transit docs state the base aggregation trading fee on Transit Swap is 0.3%, with discount tiers based
+      on TPT/xTPT holdings; TokenPocket's swap guide shows the service fee in the swap details before confirmation.
+    sources:
+      - src-transit-finance-docs-trading-fees
+      - src-tokenpocket-help-transit-swap
+    retrieved_on: '2026-10-09'
+    url: https://docs.transit.finance/start-to-use/quick-start-guide/trading-fees-and-discounts
+  - id: ev-026
+    statement:
+      "TokenPocket's buy guide describes Transit Buy, where the user picks a payment method and a provider
+      (example: Transak) and completes the provider's e-mail login and KYC."
+    sources:
+      - src-tokenpocket-help-transit-buy
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-management/token-management/transit-buy
+  - id: ev-027
+    statement:
+      TP Card fee page lists a minting fee of 0.002 ETH on Arbitrum One, top-up fee 0.5–1%, no transaction
+      or annual fee, and a USD 100,000 monthly limit for regular users.
+    sources:
+      - src-tokenpocket-help-tp-card-fees
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-operation/tp-card/detailed-tp-card-fees
+  - id: ev-028
+    statement:
+      The multisig guide states creating an EVM multisig (a smart contract) requires gas, which TokenPocket
+      does not charge.
+    sources:
+      - src-tokenpocket-help-multisig-create
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-faq-en/multisig-wallet/create
+  - id: ev-029
+    statement:
+      The App Store seller and Google Play developer is TP Global Ltd; the privacy policy names TP Global
+      Ltd. ('TGL') as the operator; neither states a country of incorporation or register number.
+    sources:
+      - src-apple-lookup-tokenpocket
+      - src-tokenpocket-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://www.tokenpocket.pro/privacy-en/index.html
+  - id: ev-030
+    statement:
+      TokenPocket Extension Term of Use §XIV state the agreement is governed by 'TokenPocket's national laws'
+      without naming a country, and §15.1 and privacy policy §9.2 address users 'outside of Singapore'.
+    sources:
+      - src-tokenpocket-extension-terms-of-use
+      - src-tokenpocket-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/extension-wallet/term-of-use
+  - id: ev-031
+    statement:
+      The ESMA interim MiCA CASP register file (retrieved 9 Oct 2026) has no entry for TokenPocket, TP Global,
+      Transit Finance or Transak.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-032
+    statement:
+      'Google Play data safety section declares no data shared; data collected: other personal info (analytics),
+      approximate location (analytics), other in-app messages (analytics, fraud prevention), device or other IDs (app
+      functionality, analytics, fraud prevention) and crash logs; data encrypted in transit; data cannot be deleted
+      on request.'
+    sources:
+      - src-gplay-datasafety-vip-mytokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=vip.mytokenpocket
+  - id: ev-033
+    statement:
+      The App Store privacy label for TokenPocket (seller TP Global Ltd) states 'Data Not Collected', which
+      differs from the Google Play declaration of location, device ID and crash-log collection.
+    sources:
+      - src-apple-appstore-page-tokenpocket
+      - src-gplay-datasafety-vip-mytokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/tokenpocket-crypto-bitcoin/id6444625622
+  - id: ev-034
+    statement:
+      TokenPocket Privacy Policy names the Umeng SDK (analysis; device information such as Android ID/OpenUDID,
+      collected after authorization) and third-party web analytics, and states that it may collect mobile device information,
+      operation records, transaction records, wallet addresses and, for location services, GPS location.
+    sources:
+      - src-tokenpocket-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://www.tokenpocket.pro/privacy-en/index.html
+  - id: ev-035
+    statement:
+      TokenPocket Privacy Policy §2.1 states TGL may associate the user with the wallet by the unique serial
+      number of the mobile device.
+    sources:
+      - src-tokenpocket-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://www.tokenpocket.pro/privacy-en/index.html
+  - id: ev-036
+    statement:
+      The Exodus Privacy report URL for vip.mytokenpocket returned an anti-scraper filler page instead of
+      a report on 9 Oct 2026, so no tracker or permission list could be recorded.
+    sources:
+      - src-gplay-datasafety-vip-mytokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/vip.mytokenpocket/latest/
+  - id: ev-037
+    statement:
+      TokenPocket help articles state Bitcoin wallets are HD wallets that use change sub-addresses for privacy,
+      that users can create as many BTC addresses as they want, and that Legacy, P2SH, Native SegWit and Taproot address
+      types are supported.
+    sources:
+      - src-tokenpocket-help-btc-change-address
+      - src-tokenpocket-help-btc-address-types
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-faq-en/btc-wallet/change-address
+  - id: ev-038
+    statement:
+      'TokenPocket help article states multisig wallets can be created on more than 10 chains: on EVM chains
+      as a smart contract with up to 30 owners, and on TRON/EOS using native permissions with weights.'
+    sources:
+      - src-tokenpocket-help-multisig-create
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-faq-en/multisig-wallet/create
+  - id: ev-039
+    statement:
+      TokenPocket's BTC multisig tutorial describes creating a Bitcoin multisig wallet with P2WSH as default
+      address type, adding manager public keys by entry, QR scan or from existing wallets, and setting an m-of-n threshold;
+      a separate article explains PSBT; no named external coordinator is documented.
+    sources:
+      - src-tokenpocket-help-btc-multisig
+      - src-tokenpocket-help-btc-psbt
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-faq-en/btc-wallet/btc-multi-signature-wallet-creation-tutorial
+  - id: ev-040
+    statement:
+      "TokenPocket's create-wallet guide lists six steps: start creation, set an 8+ character master password,
+      select network, name the wallet, generate, write down and verify the recovery phrase, then confirm the asset
+      page; it advises turning off screen recording and mirroring before backup."
+    sources:
+      - src-tokenpocket-help-create-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-management/wallet-management/how-to-create-a-wallet
+  - id: ev-041
+    statement:
+      Coinspect (TokenPocket Android 2.11.0) scores Intent Verification 13.4/25 with no transaction simulation,
+      and Threat Prevention 5.3/20 with no alert for known phishing dApps or phishing addresses in the test.
+    sources:
+      - src-coinspect-report-token-pocket-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/token-pocket-android/
+  - id: ev-042
+    statement:
+      Coinspect (TokenPocket iOS 2.11.1) records no transaction simulation and no phishing dApp or address
+      alerts; dApp Permissions score 31.5/35.
+    sources:
+      - src-coinspect-report-token-pocket-ios
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/token-pocket-ios/
+  - id: ev-043
+    statement:
+      TokenPocket describes token security checks, approval risk monitoring, Permit authorization alerts,
+      high-risk signature warnings and transfer risk notifications (maker claims).
+    sources:
+      - src-tokenpocket-help-why-tokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/blockchain-basics/why-tokenpocket
+  - id: ev-044
+    statement:
+      TokenPocket help centre (GitBook) indexes several hundred English pages in llms.txt, including security
+      guides, per-chain FAQs, update logs and policies; contact by e-mail service@tokenpocket.pro, Telegram and social
+      channels.
+    sources:
+      - src-tokenpocket-llms-index
+      - src-tokenpocket-help-contact-methods
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/contact-us/contact-methods
+  - id: ev-045
+    statement: App Store lookup lists 23 language codes for the iOS app, including EN, DE and ES.
+    sources:
+      - src-apple-lookup-tokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=6444625622&country=de
+  - id: ev-046
+    statement:
+      TokenPocket help centre documents Ledger hardware wallet use (Ledger app installation guide) and names
+      KeyPal as TokenPocket's own hardware wallet.
+    sources:
+      - src-tokenpocket-help-hardware-wallet
+      - src-tokenpocket-help-why-tokenpocket
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/wallet-operation/hardware-wallet
+  - id: ev-047
+    statement:
+      TokenPocket help centre has per-chain wallet FAQs for BTC, ETH, BSC, TRON, Polygon, TON, Fantom, Solana,
+      Sui, EOS, Aptos, Polkadot and others, plus AA (account abstraction) and inherited wallets.
+    sources:
+      - src-tokenpocket-llms-index
+    retrieved_on: '2026-10-09'
+    url: https://help.tokenpocket.pro/en/llms.txt
+  - id: ev-048
+    statement:
+      Coinspect (TokenPocket Android 2.11.0) scores dApp Permissions 31.5/35 for WalletConnect and embedded-browser
+      request handling.
+    sources:
+      - src-coinspect-report-token-pocket-android
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/reports/token-pocket-android/
+  - id: ev-049
+    statement:
+      'Exodus Privacy report for vip.mytokenpocket (the Android app), version 2.16.1, created Feb. 26, 2026,
+      3:08 a.m.: 0 tracker code signatures found (none) and 39 declared permissions. Exodus notes that static analysis
+      is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-vip-mytokenpocket
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/vip.mytokenpocket/latest/
+  - id: ev-050
+    statement:
+      'App Store lookup (DE storefront, 29 Oct 2026) returns "TokenPocket: Crypto & Bitcoin" version 2.31.1,
+      released 26 Oct 2026, seller TP Global Ltd, minimum iOS 14.0, 23 interface languages, German release notes;
+      Google Play queried for Germany shows version 2.30.1, updated 25 Oct 2026, 5,000,000+ installs, developer TP
+      Global Ltd, no ads, no in-app purchases. The app is offered in Germany on both stores. Updates ev-001 and ev-002.'
+    sources:
+      - src-apple-lookup-tokenpocket
+      - src-gplay-listing-vip-mytokenpocket
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=6444625622&country=de
+  - id: ev-051
+    statement:
+      'The help article "How to Create Wallet" (read 29 Oct 2026, current GitBook version) describes the
+      first-run path: "No accounts - Create Now", a master password of at least 8 characters with acceptance of the
+      Service Agreement, a "Select A Network" screen with a "SingleNetwork" section (the guide uses Ethereum as its
+      example), a wallet name, "Generate Mnemonic", writing the phrase down and completing the verification, after
+      which the asset page opens. The order of the networks on the selection screen and any multi-network option are
+      not described; no social-login or account option is mentioned.'
+    sources:
+      - src-tokenpocket-help-create-wallet
+    retrieved_on: '2026-10-29'
+    url: https://help.tokenpocket.pro/en/wallet-management/wallet-management/how-to-create-a-wallet
+  - id: ev-052
+    statement:
+      The TokenPocket Service Agreement (effective 11 Nov 2024, read 29 Oct 2026) is concluded with TP Global
+      Ltd.; it defines the mnemonic as 12-24 words "compliant with the blockchain BIP39 standard", states that keys
+      and mnemonics are stored only on the user's device, that the Company does not freeze wallets but "reserves the
+      right to suspend or limit specific user operations within TokenPocket", that it may suspend or terminate access
+      to functions unilaterally in listed cases while the user keeps the right to export wallet information, that
+      TokenPocket "does not charge service or handling fees" (third-party services may), and that the agreement is
+      governed by the laws of the Cayman Islands with courts at the Company's place of registration; the Chinese version
+      prevails. No register number or registered address is given.
+    sources:
+      - src-tokenpocket-terms-of-service
+    retrieved_on: '2026-10-29'
+    url: https://www.tokenpocket.pro/terms-en/index.html
+  - id: ev-053
+    statement:
+      The TokenPocket download page (read 29 Oct 2026) links an Android APK outside the stores at dl.tpstatic.net/apk/TokenPocket-pro.apk
+      (about 132 MB, last modified 25 Oct 2026); no hash or signing-certificate fingerprint is published on the page,
+      and the help article "How to verify the wallet app" warns against third-party APKs without giving a verification
+      value.
+    sources:
+      - src-tokenpocket-download-app
+      - src-tokenpocket-help-verify-wallet
+    retrieved_on: '2026-10-29'
+    url: https://www.tokenpocket.pro/en/download/app
+  - id: ev-054
+    statement:
+      'The BugRap programme page "TokenPocket" (read in a browser 29 Oct 2026) lists in scope "iOS: App Store
+      TokenPocket for IOS" and "Android: Play Store TokenPocket for Android", rates findings by CVSS 3.1 with rewards
+      of 5,000-10,000 USDC (critical), 1,000-5,000 (high), 200-1,000 (medium) and 0-200 (low), shows 51 reports and
+      a "Submit a Report" button. Updates ev-015.'
+    sources:
+      - src-bugrap-tokenpocket-bounty
+    retrieved_on: '2026-10-29'
+    url: https://bugrap.io/bounties/TokenPocket
+  - id: ev-055
+    statement:
+      The NVD keyword search "tokenpocket" returns 0 CVEs on 29 Oct 2026. A web search for TokenPocket data
+      or security incidents (29 Oct 2026) found a ChainCatcher report (20 Feb 2025) that TokenPocket attributed thefts
+      from users on 14 Feb 2025 to a third-party mining tool "Bom" that accessed and uploaded users' photo albums,
+      leading to leaked data (as reported); no customer-data incident at TokenPocket or a processor was found.
+    sources:
+      - src-nvd-search-tokenpocket
+      - src-chaincatcher-tokenpocket-bom-2025
+    retrieved_on: '2026-10-29'
+    url: https://chaincatcher.com/en/article/2168616
+  - id: ev-056
+    statement:
+      WalletScrutiny (read 29 Oct 2026) keeps the verdict "obfuscated" (re-validated 2026-07-23); no public
+      repository builds the current app (ev-010). A full-text search of the 617 English help-centre pages in llms.txt
+      (29 Oct 2026) finds no statement that keys or their encryption key are held in Android Keystore, the iOS Keychain
+      or Secure Enclave, and no audit report of the app; key protection is described only as the 8+ character wallet
+      password with optional biometrics.
+    sources:
+      - src-walletscrutiny-mobile-vip-mytokenpocket
+      - src-tokenpocket-llms-index
+    retrieved_on: '2026-10-29'
+    url: https://help.tokenpocket.pro/en/llms.txt
+  - id: ev-057
+    statement:
+      The help article "About sub-wallets" names the EVM path m/44'/60'/0'/0/X (sub-wallets by the last index,
+      custom path at import); the BTC "What's the path" article explains custom paths without naming the default;
+      no article lists the default paths for Bitcoin, Solana, TRON or other networks (search of 617 help pages, 29
+      Oct 2026).
+    sources:
+      - src-tokenpocket-help-sub-wallets
+      - src-tokenpocket-help-btc-path
+      - src-tokenpocket-llms-index
+    retrieved_on: '2026-10-29'
+    url: https://help.tokenpocket.pro/en/wallet-faq-en/multichain-wallet/sub-wallets
+  - id: ev-058
+    statement:
+      The BTC multisig tutorial (read 29 Oct 2026) builds a P2WSH m-of-n wallet from manager public keys
+      entered by hand, scanned as QR codes or taken from BTC wallets in TokenPocket; the PSBT article explains the
+      format in general terms. No help page documents output-descriptor export or import, PSBT exchange with a named
+      external coordinator, or co-signing an EVM or TRON multisig from another provider's wallet (search for "descriptor",
+      "PSBT", "Sparrow", "Electrum", "Nunchuk", "Safe" in 617 pages).
+    sources:
+      - src-tokenpocket-help-btc-multisig
+      - src-tokenpocket-help-btc-psbt
+      - src-tokenpocket-llms-index
+    retrieved_on: '2026-10-29'
+    url: https://help.tokenpocket.pro/en/wallet-faq-en/btc-wallet/btc-multi-signature-wallet-creation-tutorial
+  - id: ev-059
+    statement:
+      The TP Card FAQ (read 29 Oct 2026) lists Germany among the eligible countries for individual clients
+      with the Visa debit card (with other EEA states), describes the card as a Fiat24 account linked to an on-chain
+      wallet via an account NFT, with card details and identity verification on Fiat24 pages; no card issuer or licence
+      is named in the FAQ.
+    sources:
+      - src-tokenpocket-help-tp-card-faq
+    retrieved_on: '2026-10-29'
+    url: https://help.tokenpocket.pro/en/wallet-operation/tp-card/faq
+  - id: ev-060
+    statement:
+      The ESMA interim MiCA CASP register file (searched 29 Oct 2026) has no entry for TokenPocket, TP Global,
+      Transit Finance, Transak or Fiat24. Updates ev-031.
+    sources:
+      - src-esma-mica-search-tokenpocket-partners
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-061
+    statement:
+      'IOSCO I-SCAN (read in a browser 29 Oct 2026): "TokenPocket" returns warning 40757 by the Securities
+      and Exchange Commission of Thailand (8 Sep 2025), commercial name "APP : TokenPocket", category Other, "This
+      account is not affiliated with any businesses licensed or regulated by the SEC Thailand"; "TP Global" returns
+      three warnings on unrelated firms (FMA NZ 2024, BCSC 2021, FSMA 2017); "Transit Finance" returns one warning
+      on ion-ag.eu (FINMA, 2025) unrelated by name; "Transak" and "Fiat24" return none. No warning by a German authority.
+      The Cayman Islands Monetary Authority entity search and the Cayman General Registry need a form or an account
+      and were not read.'
+    sources:
+      - src-iosco-iscan-search-tokenpocket
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?id=40757
+  - id: ev-062
+    statement:
+      The GitBook help centre is published in English (617 pages in llms.txt), Spanish, Chinese and Russian
+      (llms.txt per language returns 200 for en, es, cn and ru on 29 Oct 2026); no German help centre exists (the
+      /de path redirects to English). The iOS app lists 23 interface languages incl. German and Spanish.
+    sources:
+      - src-tokenpocket-llms-index
+      - src-apple-lookup-tokenpocket
+    retrieved_on: '2026-10-29'
+    url: https://help.tokenpocket.pro/es/llms.txt
+  - id: ev-063
+    statement:
+      The maker's "How to Create Wallet" article (page updated 28 Oct 2026) shows, on Android, a first-run
+      screen with "I have an account" (Import Wallet, KeyPal, MultiSig Wallet) listed first and "No accounts - Create
+      Now" second, and a "Select A Network" screen listing "HD Wallet", "MultiSig Wallet" and "Hardware wallet" at
+      the top, then a "SingleNetwork" section with a search box and Bitcoin, Ethereum, BNB Chain, Tron, Solana, Polygon
+      and Arbitrum One in that order; the guide marks Ethereum as its example. The app version in the screenshots
+      is not stated.
+    sources:
+      - src-tokenpocket-help-create-wallet-screenshots
+    retrieved_on: '2026-10-30'
+    url: https://help.tokenpocket.pro/en/wallet-management/wallet-management/how-to-create-a-wallet
+  - id: ev-064
+    statement:
+      "Coinspect's TokenPocket Android report (v2.11.0, last updated 12 Dec 2025; re-read 30 Oct 2026, no
+      newer run) records under Intent Verification (13.4/25): no transaction simulation (fail), clear ERC-20 approval
+      dialog showing token, amount, effect and spender (pass), clear message signing incl. EIP-712 verifying contract
+      (pass), EIP-712 parsing of token permits but not OpenSea objects (pass), no EIP-55 checksum warning (fail),
+      sign buttons always enabled (fail); it has no check on whether the send confirmation shows the full address.
+      Under Threat Prevention it records a warning for manual sends to an unknown address but no phishing dApp or
+      malicious address alerts."
+    sources:
+      - src-coinspect-report-token-pocket-android
+    retrieved_on: '2026-10-30'
+    url: https://www.coinspect.com/wallets/reports/token-pocket-android/
+  - id: ev-065
+    statement:
+      Coinspect's TokenPocket Android report (v2.11.0) Physical Access checks (9.0/20) cover authentication
+      before revealing the seed (pass), no manual lock and no auto-lock by default (fail), weak eight-character passwords
+      without rate limiting (fail) and clipboard/screenshot protection (pass); the report does not test or state whether
+      keys are protected by Android Keystore or a hardware-backed key.
+    sources:
+      - src-coinspect-report-token-pocket-android
+    retrieved_on: '2026-10-30'
+    url: https://www.coinspect.com/wallets/reports/token-pocket-android/
+  - id: ev-066
+    statement:
+      The help article "How to Safely Use Custom Nodes" (read 30 Oct 2026) says the wallet connects by default
+      to "official nodes or trusted third-party nodes" and that custom nodes can be added; it names no node operator,
+      does not say which networks (including Bitcoin) support custom nodes, and warns that malicious nodes may log
+      wallet addresses and transaction data.
+    sources:
+      - src-tokenpocket-help-custom-nodes
+      - src-tokenpocket-llms-index
+    retrieved_on: '2026-10-30'
+    url: https://help.tokenpocket.pro/en/security-knowledge/security-measure/node.md
+  - id: ev-067
+    statement:
+      The Transit Buy help article (read 30 Oct 2026) shows a provider list with Banxa, MoonPay, Transak
+      and Simplex for a USD purchase (example screenshot, locale not German); the full list offered to a German user
+      is not documented.
+    sources:
+      - src-tokenpocket-help-transit-buy-screenshot
+      - src-tokenpocket-help-transit-buy
+    retrieved_on: '2026-10-30'
+    url: https://help.tokenpocket.pro/en/wallet-management/token-management/transit-buy.md
+  - id: ev-068
+    statement:
+      "Register checks on 30 Oct 2026: Transak Limited is FCA-registered under the Money Laundering Regulations
+      only (FRN 928910, since 4 Jan 2022) and serves EU users under Transak's Rest-of-World terms (29 Oct 2026);
+      SR Saphirstein AG (Fiat24, TP Card account provider) holds a FINMA FinTech licence (Art. 1b Banking Act) and
+      is in Zefix as CHE-256.014.995; Banxa (EU Internet Ventures B.V.), MoonPay Europe B.V. and Nuvei Liquidity UAB
+      (Simplex) are in the ESMA MiCA register; TokenPocket, TP Global, Transit Finance, Transak and Fiat24 are not.
+      The BaFin company database has no entry for TokenPocket, TP Global, Transit Finance, Transak or Fiat24."
+    sources:
+      - src-fca-register-transak-limited
+      - src-transak-terms-of-service-row
+      - src-finma-fintech-licence-list
+      - src-zefix-sr-saphirstein-ag
+      - src-esma-mica-search-gap2-g5
+      - src-bafin-unternehmensdatenbank-search-gap2-g5
+    retrieved_on: '2026-10-30'
+    url: https://register.fca.org.uk/s/firm?id=0014G00002WMs6zQAD
+  - id: ev-069
+    statement:
+      'The latest Exodus Privacy report (version 2.16.1, 26 Feb 2026, Google Play) lists 39 permissions and
+      these trackers: none. Same version and trackers as ev-049.'
+    sources:
+      - src-exodus-privacy-vip-mytokenpocket
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/vip.mytokenpocket/latest/
+  - id: ev-070
+    statement:
+      'BaFin site search of 30 Oct 2026 (Servicesuche format Meldung and Expertensuche, OR queries): no BaFin
+      warning names TokenPocket, Transak, MoonPay, Banxa, Simplex or Fiat24. Transit Finance and TP Global were not
+      among the search terms.'
+    sources:
+      - src-bafin-servicesuche-meldung-2026-10-30
+    retrieved_on: '2026-10-30'
+    url: https://www.bafin.de/SiteGlobals/Forms/Suche/Expertensuche/Servicesuche_Formular.html?pageLocale=de&cl2Categories_Format=meldung
+  - id: ev-071
+    statement:
+      'Cointelegraph (secondary, 2 Oct 2022) reports that Transit Swap lost an estimated USD 21 million when
+      a hacker exploited a bug in its swap contract (PeckShield: a compatibility issue or misplaced trust in that
+      contract); Transit Swap apologised to users ("We are deeply sorry") and said it aims to help everyone recover
+      their losses; TokenPocket joined PeckShield, SlowMist and Bitrace in tracking the hacker. Numen Cyber Labs''
+      analysis (2 Oct 2022) names the flaw: claimTokens in contract 0xed1afc8c...c428 calls transferFrom on behalf
+      of the caller-supplied data, so the contract''s token approvals were used to move funds to the hacker; it advises
+      users to revoke approvals. Updates ev-014.'
+    sources:
+      - src-cointelegraph-transit-swap-hack-2022
+      - src-numen-transit-swap-analysis-2022
+    retrieved_on: '2026-11-03'
+    url: https://cointelegraph.com/news/transit-swap-loses-over-21m-due-to-internal-bug-hack-issues-apology
+  - id: ev-072
+    statement:
+      The Record (secondary, 4 Oct 2022) reports that one hacker returned just under USD 19 million of the
+      funds taken from Transit Swap (USD 28.9 million as reported there; about 70 % of the USD 21 million in ev-071)
+      and quotes Transit Swap hoping other hackers "will return the users' assets as soon as possible" and collecting
+      user data "to formulate a specific return plan". The Transit Swap post "Transit Swap is officially re-launch!"
+      (medium.com/@TransitSwap/transit-swap-is-officially-re-launch-abe58f242d28) could not be read, so no Transit
+      post-mortem with cause and fix is on record.
+    sources:
+      - src-therecord-transit-swap-return-2022
+    retrieved_on: '2026-11-03'
+    url: https://therecord.media/hacker-returns-nearly-19-million-stolen-on-transit-swap-defi-platform
+  - id: ev-073
+    statement:
+      Cryptic Daily (secondary, 18 May 2026, updated 19 May, citing PeckShield, which flagged the theft)
+      reports that Transit Finance was exploited for about USD 1.88 million in DAI through historical vulnerabilities
+      in an early TRON smart contract deployed in 2022 and later deprecated; the exploit affected "a limited number
+      of users"; Transit said it completed investigation, isolation, fixes and further audit work on 12 May, that
+      the current contract version "remained unaffected" and that affected users receive full compensation, with details
+      through official channels. The article does not name the vulnerability class or mention TokenPocket. A BSC News
+      post on X (status 2054613633460777265) was seen as a headline only.
+    sources:
+      - src-crypticdaily-transit-finance-tron-exploit-2026
+    retrieved_on: '2026-11-03'
+    url: https://www.crypticdaily.com/news/transit-finance-exploit-tron-bug
+  - id: ev-074
+    statement:
+      "Transit Finance Terms & Conditions (last modified 1 Jan 2023; text read in the site's app bundle
+      on 5 Nov 2026): the terms are entered into by 'Transit and its affiliates or related companies' and name no
+      legal entity, address or register; they are governed by Singapore law with Singapore courts. The Privacy Policy
+      (2 Feb 2024) refers to 'Transit.Finance' as 'the Company', again without a legal entity. So the operator
+      of Transit Swap and Bridge is not named (brand only)."
+    sources:
+      - src-transit-finance-terms-tokenpocket
+    retrieved_on: '2026-11-05'
+    url: https://www.transit.finance/terms
+  - id: ev-075
+    retrieved_on: '2026-11-06'
+    sources:
+      - src-transit-finance-terms-tokenpocket
+    statement:
+      "Updates ev-074 (browser read, 6 Nov 2026, replaces the read of the site bundle). Transit's Terms
+      & Conditions page (footer Legal, last modified 1 Jan 2023, effective 6 Jul 2021) has the same text: entered
+      into by 'Transit and its affiliates or related companies', with no legal entity, address or register; Singapore
+      law and Singapore courts. The statement of ev-074 is confirmed: the operator of Transit Swap and Bridge is not
+      named."
+    url: https://www.transit.finance/terms

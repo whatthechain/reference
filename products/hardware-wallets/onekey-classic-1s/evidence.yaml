@@ -1,0 +1,828 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/onekey-classic-1s
+items:
+  - id: ev-001
+    statement:
+      OneKey's Classic 1S firmware changelog lists v3.20.0 (and v3.20.0 BTC-Only) with release
+      date 27 Jul 2026 and v3.19.0 on 13 Apr 2026; the git tag v3.20.0 in OneKeyHQ/firmware-classic1s points
+      to a commit dated 22 Jul 2026.
+    sources:
+      - src-onekey-help-classic-1s-changelog
+      - src-github-onekey-firmware-classic1s
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461398-onekey-classic-1s-firmware-changelog
+  - id: ev-002
+    statement:
+      The OneKey Classic 1S product page (9 Oct 2026) carries a schema.org offer with availability
+      InStock and price 99.00 USD (validFrom 1 Jan 2026, priceValidUntil 31 Dec 2026), and lists the battery-free
+      Classic 1S Pure and Pure BTC-Only variants at 79 USD.
+    sources:
+      - src-onekey-classic-1s-product-page
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/products/onekey-classic-1s/
+  - id: ev-003
+    statement:
+      The offer's shippingDetails on the OneKey Classic 1S page list 37 destination countries including
+      US, GB, DE, ES, AT and CH, with free shipping, 1-3 days handling and 5-15 days transit.
+    sources:
+      - src-onekey-classic-1s-product-page
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/products/onekey-classic-1s/
+  - id: ev-004
+    statement:
+      The OneKey shop's country selector lists Austria, Germany, Spain, Switzerland, the United
+      Kingdom and the United States, all priced in USD; the shop terms are operated by ONEKEY LIMITED.
+    sources:
+      - src-onekey-shop-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://shop.onekey.so/policies/terms-of-service
+  - id: ev-005
+    statement:
+      OneKey's shipping policy states free standard shipping for orders of 89 USD or more (fixed
+      fees for listed regions such as Norway, Cyprus, Las Palmas and Santa Cruz de Tenerife) and that customs
+      duties and import taxes are the recipient's responsibility.
+    sources:
+      - src-onekey-shop-shipping-policy
+    retrieved_on: '2026-10-09'
+    url: https://shop.onekey.so/policies/shipping-policy
+  - id: ev-006
+    statement:
+      The Classic 1S page states the device is built with one EAL 6+ secure element ('1 x EAL 6+
+      Chips'), a 1.54-inch 128 x 64 monochrome OLED, buttons, USB-C and Bluetooth, a 110 mAh battery and
+      20.5 g weight.
+    sources:
+      - src-onekey-classic-1s-product-page
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/products/onekey-classic-1s/
+  - id: ev-007
+    statement:
+      OneKey's security page states that the Classic 1S and Pro use the EAL 6+ THD89 security chip
+      from TMC and that the private key is stored in the secure element, not in the MCU; a help article
+      states signing happens inside the secure element (maker statements).
+    sources:
+      - src-onekey-security-page
+      - src-onekey-help-how-wallets-secure
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/security/
+  - id: ev-008
+    statement:
+      Spain's CCN certification report 2023-33 INF-4571 (15 Jul 2025) certifies 'THD89 Secure Microcontroller
+      version 1.0' by Tongxin Microelectronics at CC 3.1 R5 EAL6+ (ASE_TSS.2, ALC_FLR.1), evaluated by Applus
+      Laboratories, expiry 16 Jul 2030. The certificate covers the chip; OneKey's pages cite no certificate
+      id, so the match to the chip revision in the device is not confirmed.
+    sources:
+      - src-ccn-thd89-certification-report
+      - src-ccportal-certified-products-csv
+    retrieved_on: '2026-10-09'
+    url: https://www.commoncriteriaportal.org/files/epfiles/2023-33_INF-4571.pdf
+  - id: ev-009
+    statement:
+      SlowMist's Classic 1s audit report names the main components as a GD32F470VKH6 MCU, a THD89
+      secure element and an nRF52832 Bluetooth chip, and audited firmware-classic1s commit 17da65e and OneKeyHQ/THD89
+      commit 66e7fee.
+    sources:
+      - src-slowmist-audit-onekey-classic-1s
+    retrieved_on: '2026-10-09'
+    url: https://github.com/slowmist/Knowledge-Base/blob/master/open-report-V2/blockchain-application/SlowMist%20Audit%20Report%20-%20OneKey%20Classic%201s_en-us.pdf
+  - id: ev-010
+    statement:
+      The secure element firmware repository OneKeyHQ/THD89 named in the SlowMist reports could
+      not be read publicly on 9 Oct 2026 (git asked for credentials), and the Pro release images contain
+      secure-element firmware alongside the MCU firmware, according to OneKey's Pro verification article.
+    sources:
+      - src-slowmist-audit-onekey-classic-1s
+      - src-onekey-help-pro-firmware-verification
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/12025839-verifying-onekey-pro-firmware-with-open-source-code
+  - id: ev-011
+    statement:
+      OneKeyHQ/firmware-classic1s is public, with LICENSE.md giving GPL-3.0/LGPL-3.0 per directory
+      (crypto mostly MIT). It has the Trezor One-derived 'legacy' layout, and its README gives emulator
+      build steps (EMULATOR=1); the latest commit is dated 9 Oct 2026.
+    sources:
+      - src-github-onekey-firmware-classic1s
+    retrieved_on: '2026-10-09'
+    url: https://github.com/OneKeyHQ/firmware-classic1s
+  - id: ev-012
+    statement:
+      The OneKey Classic 1S page states 'Firmware and apps are fully open source and reproducible
+      on GitHub, with reproducible builds and independent audits by SlowMist' (maker claim).
+    sources:
+      - src-onekey-classic-1s-product-page
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/products/onekey-classic-1s/
+  - id: ev-013
+    statement:
+      OneKey's firmware-verification article (9 Mar 2026) describes comparing the checksum prefix
+      shown on the device ('About Device') with the SHA-256 of the GitHub release binary; it does not describe
+      building the firmware from source.
+    sources:
+      - src-onekey-help-firmware-verification
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461221-open-source-code-verification-for-firmware-installed-on-onekey-hardware-wallet-devices
+  - id: ev-014
+    statement:
+      WalletScrutiny's OneKey Classic 1S page (last updated 9 Oct 2026) shows the verdict 'sourceavailable'
+      and quotes a OneKey developer that Classic 1S and Classic Pure share code; no version is marked reproducible.
+    sources:
+      - src-walletscrutiny-hw-onekey-classic-1s
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/onekey.classic.1s/
+  - id: ev-015
+    statement:
+      WalletScrutiny's Classic 1S page describes a 1.3-inch OLED, while the maker's page lists
+      1.54 inches (third-party statement differs).
+    sources:
+      - src-walletscrutiny-hw-onekey-classic-1s
+      - src-onekey-classic-1s-product-page
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/onekey.classic.1s/
+  - id: ev-016
+    statement:
+      The OneKey App repository (app-monorepo, tags up to v6.6.1) is licensed under the OneKey
+      Standard Source License (O-SSL) v1.1 (Feb 2025), which permits read-only reference use and excludes
+      distribution; it is not an OSI-approved licence.
+    sources:
+      - src-github-onekey-app-monorepo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/OneKeyHQ/app-monorepo
+  - id: ev-017
+    statement:
+      "SlowMist audit 0X002401150001 of OneKey Classic 1s firmware and THD89 code (28 Dec 2023
+      - 15 Jan 2024, published in SlowMist's repository) rates the result 'Low Risk' with 2 medium, 4
+      low and 9 suggestion findings. Fixed: both mediums (N5 AES IV sent unencrypted, N9 exposed SWD interface)
+      and N6. Acknowledged: the rest, including N1 firmware downgrade and N4 MCU SPC downgrade risk."
+    sources:
+      - src-slowmist-audit-onekey-classic-1s
+    retrieved_on: '2026-10-09'
+    url: https://github.com/slowmist/Knowledge-Base/blob/master/open-report-V2/blockchain-application/SlowMist%20Audit%20Report%20-%20OneKey%20Classic%201s_en-us.pdf
+  - id: ev-018
+    statement:
+      OneKey's blog (updated 26 Jan 2026) states that after the SlowMist audit it restricted downgrades
+      to firmware with known issues and changed Bluetooth pairing to require an unlocked device, and links
+      reports for Pro, Classic 1s and the SDK.
+    sources:
+      - src-onekey-blog-slowmist-audit
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/blog/updates/one-key-has-passed-a-security-audit-by-slow-mist/
+  - id: ev-019
+    statement:
+      The SECURITY.md of the OneKey firmware repositories defines a bug bounty (email security@onekey.so
+      or BugRap) covering the app, Pro and Classic 1S firmware, hardware SDK and *.onekey.so; firmware rewards
+      range from 0-100 USD (low) to 3,000-5,000 USD (critical), app rewards up to 3,000 USD (revised 12
+      May 2026).
+    sources:
+      - src-github-onekey-firmware-classic1s
+    retrieved_on: '2026-10-09'
+    url: https://github.com/OneKeyHQ/firmware-classic1s
+  - id: ev-020
+    statement:
+      "NVD keyword searches on 9 Oct 2026: 'onekey' returns 11 CVEs, one about OneKey hardware
+      (CVE-2023-25758: OneKey Touch through 4.0.0 and Mini through 2.10.0, seed obtainable after disassembly,
+      CVSS 3.1 4.2; vendor says patched); the others concern an unrelated 'onekeyadmin' CMS. 'onekey
+      pro', 'onekey classic' and 'bixin' return none."
+    sources:
+      - src-nvd-search-onekey
+      - src-nvd-cve-2023-25758
+      - src-nvd-search-onekey-pro
+      - src-nvd-search-onekey-classic
+      - src-nvd-search-bixin
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=onekey
+  - id: ev-021
+    statement:
+      A search of the firmware-classic1s commit messages since 1 Jun 2025 for security terms (security,
+      vulnerability, CVE, bypass, leak, downgrade, side channel, fault) found only the SECURITY.md revision
+      of 12 May 2026; no public security advisory list was found in the repository.
+    sources:
+      - src-github-onekey-firmware-classic1s
+    retrieved_on: '2026-10-09'
+    url: https://github.com/OneKeyHQ/firmware-classic1s
+  - id: ev-022
+    statement:
+      Sparrow's drongo WalletModel.java lists ONEKEY_CLASSIC_1S with USB support and flags it for
+      PIN prompt and external passphrase entry handled by Sparrow.
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-09'
+    url: https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/wallet/WalletModel.java
+  - id: ev-023
+    statement:
+      The HWI device support table and HWI's device module list (trezor, ledger, keepkey, digitalbitbox,
+      coldcard, bitbox02, jade) contain no OneKey entry on 9 Oct 2026.
+    sources:
+      - src-github-hwi-device-support-table
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitcoin-core/HWI/blob/master/docs/devices/index.rst
+  - id: ev-024
+    statement:
+      OneKey's help article (17 Mar 2026) describes connecting a OneKey hardware wallet to Sparrow
+      Wallet by USB and importing the keystore for single-signature Bitcoin wallets.
+    sources:
+      - src-onekey-help-sparrow
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461107-using-onekey-hardware-wallet-on-sparrow-wallet
+  - id: ev-025
+    statement:
+      OneKey's help article states that 'Trezor Compatibility Mode', enabled by default on OneKey
+      Pro and Classic 1S, lets the device connect to third-party wallets and dApps through the Trezor connection
+      interface.
+    sources:
+      - src-onekey-help-trezor-compat
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/12058029-introduction-to-trezor-compatibility-mode-features
+  - id: ev-026
+    statement: walletsrecovery.org's data file (last updated 9 Jun 2026) has no OneKey entry.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-027
+    statement:
+      The official Classic 1S setup guide (3 Jan 2026) has the user power on, create the wallet
+      on the device, choose the word count (e.g. 12), write the recovery phrase, check the words on the
+      device until 'Your backup is complete', set a 4-9 digit PIN (digits 1-9) and then connect to the OneKey
+      App (USB on desktop and extension, Bluetooth on mobile) for an authenticity check; ten wrong PINs
+      reset the device.
+    sources:
+      - src-onekey-help-get-started-classic-1s
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461092-get-started-with-onekey-classic-1s
+  - id: ev-028
+    statement:
+      The OneKey Classic 1S page states setup is 'fully offline onboarding' and gives 'Security
+      in 6 Minutes'.
+    sources:
+      - src-onekey-classic-1s-product-page
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/products/onekey-classic-1s/
+  - id: ev-029
+    statement:
+      OneKey's supply-chain article states that the authenticity check sends a random challenge
+      from the OneKey App to the device and the signed result to OneKey's server, which validates the device
+      certificate.
+    sources:
+      - src-onekey-help-supply-chain
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461341-how-onekey-prevents-supply-chain-attacks
+  - id: ev-030
+    statement:
+      The OneKey App User Service Agreement (15 Dec 2025) states the company does not store or
+      recover users' passwords, private keys or recovery phrases and cannot freeze wallets, but may suspend
+      or limit app functions for particular users.
+    sources:
+      - src-onekey-help-user-service-agreement
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461297-user-service-agreement
+  - id: ev-031
+    statement:
+      The Classic 1S page lists 12- or 24-word recovery phrases for backup and recovery; SLIP-39
+      shares are listed only for the Pro models in the same comparison table.
+    sources:
+      - src-onekey-classic-1s-product-page
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/products/onekey-classic-1s/
+  - id: ev-032
+    statement:
+      OneKey's passphrase article (15 Mar 2026) describes BIP-39 passphrase hidden wallets on OneKey
+      devices and notes that access through other software depends on that software's passphrase support.
+    sources:
+      - src-onekey-help-passphrase
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461220-passphrases-and-hidden-wallets
+  - id: ev-033
+    statement:
+      The User Service Agreement defines the recovery phrase as BIP-39 mnemonic words of 12, 15,
+      18, 21 or 24 words.
+    sources:
+      - src-onekey-help-user-service-agreement
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461297-user-service-agreement
+  - id: ev-034
+    statement:
+      OneKey's custom-RPC article states users can add a custom RPC per network in OneKey App settings,
+      which replaces OneKey's default node.
+    sources:
+      - src-onekey-help-custom-rpc
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461158-add-custom-rpc-in-onekey-app
+  - id: ev-035
+    statement:
+      The OneKey App source builds its service endpoints as https://<service>.onekeycn.com for
+      wallet, swap, utility, lightning, earn, notification, prime, transfer and rebate services (packages/shared/src/config/appConfig.ts
+      line 74, endpointsMap.ts).
+    sources:
+      - src-github-onekey-app-monorepo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/OneKeyHQ/app-monorepo/blob/3bc643ac867107342232a0c72a3d09297ea9e35e/packages/shared/src/config/appConfig.ts
+  - id: ev-036
+    statement:
+      The OneKey App source sets swapServiceFeeDefault = 0.3 (packages/shared/types/swap/SwapProvider.constants.ts
+      line 20) and defines a OneKey fee field in swap quotes (types.ts lines 529-532, 686); the help article
+      on swaps names no fee.
+    sources:
+      - src-github-onekey-app-monorepo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/OneKeyHQ/app-monorepo/blob/3bc643ac867107342232a0c72a3d09297ea9e35e/packages/shared/types/swap/SwapProvider.constants.ts
+  - id: ev-037
+    statement:
+      The User Service Agreement states that third-party smart contracts may charge fees for IEX/DEX
+      exchanges and that 'the Company does not charge you any service fees or handling fees for the time
+      being'; this conflicts with the 0.3 default swap service fee in the app code (contested; not tested).
+    sources:
+      - src-onekey-help-user-service-agreement
+      - src-github-onekey-app-monorepo
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461297-user-service-agreement
+  - id: ev-038
+    statement:
+      OneKey's on-/off-ramp article (2 Sep 2026) states that purchases and sales are completed
+      by third-party providers (Banxa named as an example) who perform KYC and set limits; the provider
+      is shown in the payment page menu.
+    sources:
+      - src-onekey-help-on-off-ramp
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461142-buy-and-sell-cryptos-in-onekey-app-on-off-ramp
+  - id: ev-039
+    statement:
+      OneKey's Earn article lists Everstake (PoS staking), Lido (liquid staking), Babylon (BTC
+      staking), Morpho and Aave as integrated providers and states that staking and lending run in the providers'
+      contracts.
+    sources:
+      - src-onekey-help-earn
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461138-introduction-to-defi-earn-in-onekey-app
+  - id: ev-040
+    statement:
+      "Google Play lists the OneKey app (so.onekey.app.wallet, 'OneKey: Bitcoin & Stocks', developer
+      ONEKEY LIMITED) version 6.6.0 updated 23 Sep 2026, 100,000+ installs, with in-app purchases."
+    sources:
+      - src-gplay-listing-so-onekey-app-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=so.onekey.app.wallet
+  - id: ev-041
+    statement:
+      The OneKey shop terms state the site is operated by ONEKEY LIMITED, Entrepreneurship Centre,
+      Level 5, Core F, Cyberport 3, 100 Cyberport Road, Hong Kong, and that the terms are governed by the
+      laws of Hong Kong.
+    sources:
+      - src-onekey-shop-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://shop.onekey.so/policies/terms-of-service
+  - id: ev-042
+    statement:
+      OneKey's privacy policy (2 Jul 2026) is issued by ONEKEY LIMITED (registered number 73618989),
+      Cyberport 3, Pok Fu Lam, Hong Kong, as data controller.
+    sources:
+      - src-onekey-help-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461298-privacy-policy
+  - id: ev-043
+    statement:
+      OpenCorporates (pointer only, not the official register) lists 'Onekey Limited', Hong Kong
+      company number 2733612, status Live, private company limited by shares; the Hong Kong Companies Registry
+      search requires login and payment and was not used.
+    sources:
+      - src-opencorporates-hk-2733612
+    retrieved_on: '2026-10-09'
+    url: https://opencorporates.com/companies/hk/2733612
+  - id: ev-044
+    statement:
+      OneKey's 'About the company' article (15 Dec 2025) states it has local entities in multiple
+      jurisdictions and gives registration details only on request.
+    sources:
+      - src-onekey-help-about-company
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461294-about-the-company
+  - id: ev-045
+    statement:
+      ESMA's interim MiCA CASP register (9 Oct 2026) lists EU Internet Ventures B.V. (Banxa brand,
+      AFM, 8 Oct 2025); no entry was found for ONEKEY LIMITED, Everstake, Lido, Babylon, Morpho or Aave.
+    sources:
+      - src-esma-mica-register
+      - src-onekey-help-on-off-ramp
+      - src-onekey-help-earn
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-046
+    statement:
+      The App Store lookup returns the OneKey app (id 1609559473) with seller ONEKEY LIMITED, version
+      6.6.0 of 25 Sep 2026, minimum iOS 16.4, in the US, GB, DE, AT, CH and ES storefronts.
+    sources:
+      - src-apple-lookup-onekey-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1609559473&country=de
+  - id: ev-047
+    statement:
+      The OneKey App source initialises analytics at bootstrap with an instance id, sending events
+      to the utility service path /utility/v1/track (packages/kit-bg/src/services/ServiceDevSetting.ts lines
+      596-608; packages/shared/src/analytics/index.ts line 20), plus PostHog with api_host https://onekey.so/ph,
+      autocapture of links and buttons, text masking and session recording disabled (packages/shared/src/modules3rdParty/posthog/index.ts
+      lines 18-31); Sentry SDKs are dependencies. A keyword search found no user opt-out setting (WhatTheChain
+      code reading, not conclusive).
+    sources:
+      - src-github-onekey-app-monorepo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/OneKeyHQ/app-monorepo/blob/3bc643ac867107342232a0c72a3d09297ea9e35e/packages/shared/src/modules3rdParty/posthog/index.ts
+  - id: ev-048
+    statement:
+      OneKey's user-data article (21 Aug 2026) states that wallet addresses and xpubs are transmitted
+      to the backend in real time during use, most data are stored locally, and anonymous data collection,
+      if chosen, is used for development.
+    sources:
+      - src-onekey-help-user-data-protection
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461237-user-data-protection
+  - id: ev-049
+    statement:
+      The Google Play data-safety section for so.onekey.app.wallet declares device or other IDs
+      as collected and shared with other companies for app functionality, analytics, and fraud prevention,
+      security and compliance; data encrypted in transit.
+    sources:
+      - src-gplay-datasafety-so-onekey-app-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=so.onekey.app.wallet&hl=en
+  - id: ev-050
+    statement:
+      'The App Store privacy label of the OneKey app (DE storefront, seller ONEKEY LIMITED) declares
+      data not linked to the user: identifiers (device ID), usage data (product interaction) and diagnostics
+      (crash, performance) for analytics and app functionality.'
+    sources:
+      - src-apple-appstore-page-onekey-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/de/app/onekey-wallet-bitcoin-web3/id1609559473
+  - id: ev-051
+    statement:
+      The OneKey Classic 1S page comparison table marks 'Coin Control for greater privacy' and
+      'Tor for identity protection' as 'Coming soon' for all OneKey models.
+    sources:
+      - src-onekey-classic-1s-product-page
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/products/onekey-classic-1s/
+  - id: ev-052
+    statement:
+      OneKey's privacy policy lists collection of device fingerprint data, IP address and geolocation
+      information and use of personal data for analytics and bug fixing.
+    sources:
+      - src-onekey-help-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461298-privacy-policy
+  - id: ev-053
+    statement:
+      The OneKey Classic 1S page lists 'Clear Signing' ('Review offline. Confirm with buttons.')
+      and SignGuard risk detection; OneKey's SignGuard article describes app-side risk alerts working with
+      on-device clear signing.
+    sources:
+      - src-onekey-classic-1s-product-page
+      - src-onekey-help-signguard
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/products/onekey-classic-1s/
+  - id: ev-054
+    statement:
+      The firmware-classic1s README gives steps to build and start a firmware emulator (legacy,
+      EMULATOR=1); no official prebuilt emulator was found.
+    sources:
+      - src-github-onekey-firmware-classic1s
+    retrieved_on: '2026-10-09'
+    url: https://github.com/OneKeyHQ/firmware-classic1s
+  - id: ev-055
+    statement:
+      The App Store lookup lists 17 languages for the OneKey app, including English, German and
+      Spanish.
+    sources:
+      - src-apple-lookup-onekey-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1609559473&country=de
+  - id: ev-056
+    statement:
+      The OneKey Help Center offers 16 interface languages including English, German and Spanish;
+      articles show update dates (e.g. Contact Us 14 Mar 2026).
+    sources:
+      - src-onekey-help-about-company
+      - src-onekey-help-contact
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461294-about-the-company
+  - id: ev-057
+    statement:
+      OneKey's Contact Us article (14 Mar 2026) names live chat on the website and email support;
+      the product page advertises 24/7 customer support.
+    sources:
+      - src-onekey-help-contact
+      - src-onekey-classic-1s-product-page
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11536900-contact-us
+  - id: ev-058
+    statement:
+      The OneKey Classic 1S page lists desktop support for Windows 10+, macOS 10.11+ and Linux
+      (Ubuntu 12.04+, Fedora 21+, Debian 8+), mobile iOS 14.0+ and Android 8.0+, and '30,000+' coins and
+      tokens; the App Store lists iOS 16.4 as the app's minimum (sources differ).
+    sources:
+      - src-onekey-classic-1s-product-page
+      - src-apple-lookup-onekey-wallet
+    retrieved_on: '2026-10-09'
+    url: https://onekey.so/products/onekey-classic-1s/
+  - id: ev-059
+    statement:
+      The OneKey Classic 1S firmware changelog lists a BTC-Only build alongside the multi-coin
+      build for each recent release.
+    sources:
+      - src-onekey-help-classic-1s-changelog
+    retrieved_on: '2026-10-09'
+    url: https://help.onekey.so/en/articles/11461398-onekey-classic-1s-firmware-changelog
+  - id: ev-060
+    statement:
+      'Exodus Privacy report for so.onekey.app.wallet (the companion app), version 5.13.0, created
+      Oct. 6, 2025, 7:46 p.m.: 3 tracker code signatures found (Google AdMob, JiGuang Aurora Mobile JPush,
+      Sentry) and 49 declared permissions. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-so-onekey-app-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/so.onekey.app.wallet/latest/
+  - id: ev-061
+    statement:
+      'A WhatTheChain build of the OneKey Classic 1S emulator from OneKeyHQ/firmware-classic1s
+      tag v3.20.0 (commit 885e51d) on 2026-10-12 failed: after two environment fixes (missing libopencm3
+      submodule; the include guard `__TIMER_H__` of legacy/timer.h renamed locally because TIMER_NAME_*
+      was undefined in layout.c), the build stops in legacy/firmware: config_emu.h declares `config_unlock(const
+      char *pin, pin_type_t pin_type)`, but `pin_type_t` is defined in se_chip.h only for non-emulator builds
+      (`#if !EMULATOR`), and `config_getFidoSwitch` is not declared for the emulator; a minimal local patch
+      (including se_chip.h and declaring the missing function) did not help because se_chip.h excludes emulator
+      builds; deeper changes would alter firmware behaviour and were not made. The CI workflows (build-classic1s.yml,
+      prebuild.yml) do not build the emulator; no emulator run was possible (run: test-runs/emulator-usability/onekey-classic-1s/2026-10-12).'
+    sources:
+      - src-wtc-test-emulator-usability-onekey-classic-1s-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-062
+    statement:
+      'In OneKey desktop 6.6.1 (build 2026100821, Linux AppImage; the same companion software for
+      OneKey Pro and OneKey Classic 1S), with a fresh profile, start-up to the welcome screen (no consent
+      screen) contacted 19 hosts in 120 s: OneKey utility, wallet, notification, config and swap hosts (onekeycn.com),
+      Stripe (js.stripe.com, m.stripe.network, m.stripe.com), Intercom (widget.intercom.io, js.intercomcdn.com,
+      api-iam.intercom.io, nexus-websocket-a.intercom.io) and the Chromium dictionary (gvt1.com); utility.onekeycn.com
+      received 13 analytics events (/utility/v1/track/event: appStart, pageView, uiVisibleTime …) with a
+      device id, time zone, OS and kernel version and screen size (run: test-runs/traffic/onekey-pro/2026-10-12).'
+    sources:
+      - src-wtc-test-traffic-onekey-classic-1s-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-063
+    statement:
+      'In OneKey desktop 6.6.1 (build 2026100821, Linux AppImage; the same companion software for
+      OneKey Pro and OneKey Classic 1S), after adding a watch-only Bitcoin account by its zpub (published
+      test seed), wallet.onekeycn.com received the zpub and the first address in the JSON body of /wallet/v1/account/token/list
+      and /wallet/v1/account/history/list (22 requests), and notification.onekeycn.com received them in
+      /notification/v1/account/register; 35 analytics events (incl. walletAdded with importType address)
+      went to utility.onekeycn.com without address or xpub (run: test-runs/traffic/onekey-pro/2026-10-12).'
+    sources:
+      - src-wtc-test-traffic-onekey-classic-1s-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-064
+    statement:
+      "In OneKey desktop 6.6.1 (build 2026100821, Linux AppImage; the same companion software for
+      OneKey Pro and OneKey Classic 1S), the settings sections Wallet, Security, Networks ('Add custom
+      network', 'Custom RPC'), Preferences, App data and About showed no analytics switch and no Tor
+      or proxy setting; 'BTC multiple addresses' is on by default (run: test-runs/traffic/onekey-pro/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-onekey-classic-1s-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-065
+    statement:
+      On onekey.so/de/products/onekey-classic-1s/ (14 Oct 2026) the OneKey Classic 1S is offered
+      at $99 ('Buy for $99'; schema.org offer 99.00 USD); the German locale path serves the same English
+      page and USD price as the global page, the shop's country selector lists Germany (USD $), and the
+      page does not say whether VAT is included. The battery-free Classic 1S Pure ($79) is a separate product.
+      Confirms the price of ev-002 and ev-004.
+    sources:
+      - src-onekey-classic-1s-product-page-de
+      - src-onekey-shop-terms-of-service
+    retrieved_on: '2026-10-14'
+    url: https://onekey.so/de/products/onekey-classic-1s/
+  - id: ev-066
+    statement:
+      'Conversion for Germany: ECB euro reference rate of 13 Oct 2026 (last published before retrieval
+      on 14 Oct 2026), 1 EUR = 1.1188 USD: 99 USD = EUR 88.49; adding 19 % German VAT gives EUR 105.30 (the
+      shop does not state whether its USD price includes VAT).'
+    sources:
+      - src-ecb-euro-reference-rates
+    retrieved_on: '2026-10-14'
+    url: https://data.ecb.europa.eu/data/datasets/EXR
+  - id: ev-067
+    statement:
+      OneKey's Shipping & Returns Policy (4 Sep 2026) states free standard shipping for orders
+      of $99 or more (fixed $28 fee for listed regions such as Norway, Cyprus and Las Palmas) and that orders
+      fulfilled from a OneKey local warehouse, currently in the European Union, the United States and mainland
+      China, ship domestically without import duties, taxes or clearance fees; for cross-border shipments
+      the recipient pays duties and taxes. The shop's own shipping-policy banner still says free shipping
+      over $89 (sources differ). Updates ev-005.
+    sources:
+      - src-onekey-help-shipping-returns-policy
+      - src-onekey-shop-shipping-policy
+    retrieved_on: '2026-10-14'
+    url: https://help.onekey.so/en/articles/11461245-shipping-returns-policy
+  - id: ev-068
+    statement:
+      'How OneKey reaches EU buyers (14 Oct 2026): sales by ONEKEY LIMITED (Hong Kong) through
+      onekey.so, shipped from an EU warehouse where stock allows; the Purchase Reminder article (16 Jun
+      2026) names official OneKey stores on Amazon in Germany, France, Spain and Italy as official sales
+      channels; the reseller-network page (updated 14 Oct 2026) lists one authorised reseller, Pro Hash
+      in Brazil, and none in the EU. No EU entity, EU distributor or EU representative is named in the shop
+      terms, the privacy policy or these pages.'
+    sources:
+      - src-onekey-help-purchase-reminder
+      - src-onekey-help-reseller-network
+      - src-onekey-help-shipping-returns-policy
+      - src-onekey-shop-terms-of-service
+      - src-onekey-help-privacy-policy
+    retrieved_on: '2026-10-14'
+    url: https://help.onekey.so/en/articles/11461238-purchase-reminder
+  - id: ev-069
+    statement:
+      "Hong Kong Companies Registry list 'Mapping of CRN and BRN for local companies (CRN 2096003
+      to 3144003)' (retrieved 14 Oct 2026): business registration number 73618989, the number in OneKey's
+      privacy policy, belongs to company number 3110648, 'ONEKEY LIMITED' (壹匙有限公司), a local company registered
+      before 27 Dec 2023. The OpenCorporates pointer of ev-043 (company 2733612) is a different company,
+      'Onekey Limited' with BRN 69752260. The list gives no status; the Registry's e-Search (company
+      particulars) is a paid JavaScript service and was not used."
+    sources:
+      - src-hk-cr-crn-brn-mapping-local-companies-2096003-3144003
+      - src-onekey-help-privacy-policy
+      - src-opencorporates-hk-2733612
+    retrieved_on: '2026-10-14'
+    url: https://cr.gov.hk/datagovhk/brn/Mapping%20of%20CRN%20and%20BRN%20for%20local%20companies%20(CRN%202096003%20to%203144003).xlsx
+  - id: ev-070
+    statement:
+      "OneKey's help centre (Intercom) offers each article in 15 locales: ar, de, en, es, ja,
+      ko, ms, pt, pt-BR, ru, th, tr, vi, zh-CN, zh-TW (language links on the OneKey Classic 1S setup guide,
+      14 Oct 2026); the 9 Oct item ev-056 counted 16. The German and Spanish setup guides are translated
+      in full (DE dated 3 Jan 2026, ES 3 Jan 2026)."
+    sources:
+      - src-onekey-help-get-started-classic-1s-de
+      - src-onekey-help-get-started-classic-1s-es
+      - src-onekey-help-get-started-classic-1s
+    retrieved_on: '2026-10-14'
+    url: https://help.onekey.so/de/articles/11461092-erste-schritte-mit-onekey-classic-1s
+  - id: ev-071
+    statement:
+      The Classic 1S firmware changelog in English, German and Spanish (DE and ES updated 18 Sep
+      2026) covers the current firmware v3.20.0 (27 Jul 2026, the latest tag in OneKeyHQ/firmware-classic1s
+      on 14 Oct 2026). Support is by live chat on the website and e-mail (Contact Us, 14 Mar 2026).
+    sources:
+      - src-onekey-help-classic-1s-changelog
+      - src-onekey-help-classic-1s-changelog-de
+      - src-onekey-help-classic-1s-changelog-es
+      - src-onekey-help-contact
+    retrieved_on: '2026-10-14'
+    url: https://help.onekey.so/de/articles/11461398-onekey-classic-1s-firmware-changelog
+  - id: ev-072
+    statement:
+      "No feature that moves Classic 1S key material off the device was found: OneKey Lite works
+      only with the OneKey App (software wallets) and the OneKey Pro, per the Lite articles; recovery phrases
+      of hardware wallets cannot be viewed or exported in the OneKey App; the app's cloud-based Keyless
+      Wallet (seed ciphertext and one key share stored on OneKey's backend) is described for wallets created
+      in the app, not for hardware wallets (search of 14 Oct 2026)."
+    sources:
+      - src-onekey-help-what-is-onekey-lite
+      - src-onekey-help-how-to-use-onekey-lite
+      - src-onekey-help-view-backup-recovery-phrases
+      - src-onekey-help-keyless-wallet
+    retrieved_on: '2026-10-14'
+    url: https://help.onekey.so/en/articles/11461217-what-is-onekey-lite
+  - id: ev-073
+    statement:
+      "Firmware-classic1s (commit a9fd633, 13 Oct 2026): on-device wallet creation shows the words,
+      then checks every word one by one (three choices each); a wrong word offers retry, and leaving the
+      check returns to the word display or aborts the whole creation ('all progress will be lost'), so
+      the on-device flow cannot finish without the full check. A computer program can still create a wallet
+      with backup skipped through the Trezor-style ResetDevice message (skip_backup / no_backup); the OneKey
+      setup guide does not use this."
+    sources:
+      - src-github-onekey-firmware-classic1s-reset
+      - src-onekey-help-get-started-classic-1s
+    retrieved_on: '2026-10-14'
+    url: https://github.com/OneKeyHQ/firmware-classic1s/blob/a9fd633/legacy/firmware/reset.c
+  - id: ev-074
+    statement:
+      'No user-entropy input (dice) or entropy check is documented or found in firmware-classic1s:
+      on-device creation takes randomness from the secure element (se_random_encrypted); a host-initiated
+      ResetDevice mixes in host entropy (Trezor protocol). A user-chosen phrase is possible only by importing
+      one.'
+    sources:
+      - src-github-onekey-firmware-classic1s-reset
+    retrieved_on: '2026-10-14'
+    url: https://github.com/OneKeyHQ/firmware-classic1s/blob/a9fd633/legacy/firmware/reset.c
+  - id: ev-075
+    statement:
+      Firmware updates for the Classic 1S are installed through the OneKey App or OneKey's firmware
+      update website (firmware.onekey.so). The bootloader refuses firmware whose OneKey signatures do not
+      match ('Unofficial firmware aborted') and checks the firmware hashes; release files are built by GitHub
+      CI and multi-signed by the OneKey team. No independent update tool is documented.
+    sources:
+      - src-onekey-help-update-firmware
+      - src-github-onekey-firmware-classic1s-bootloader
+      - src-onekey-help-firmware-consistency
+      - src-onekey-help-firmware-update-security
+    retrieved_on: '2026-10-14'
+    url: https://github.com/OneKeyHQ/firmware-classic1s/blob/a9fd633/legacy/bootloader/bootloader.c
+  - id: ev-076
+    statement:
+      "Multisig on the Classic 1S (firmware-classic1s, Trezor One-derived): the host passes all
+      cosigner keys with each request; the device shows a multisig receive address titled 'Multisig address
+      (m-n)' and checks a multisig fingerprint for change outputs. The device stores no multisig wallet
+      (no descriptor or wallet-policy registration). OneKey's Sparrow multisig guide (17 Mar 2026) describes
+      2-of-3 setups with OneKey devices but no on-device address check."
+    sources:
+      - src-github-onekey-firmware-classic1s-fsm-msg-coin
+      - src-onekey-help-sparrow-multisig
+    retrieved_on: '2026-10-14'
+    url: https://github.com/OneKeyHQ/firmware-classic1s/blob/a9fd633/legacy/firmware/fsm_msg_coin.h
+  - id: ev-077
+    statement:
+      "Independent programs whose own source or docs name the OneKey Classic 1S (14 Oct 2026):
+      Bitcoin: Sparrow (drongo WalletModel ONEKEY_CLASSIC_1S, USB; Sparrow is also the multisig coordinator).
+      Ethereum-compatible: none by model; MetaMask ('OneKey') and Rabby ('OneKey') support the brand
+      without naming the Classic 1S. Not naming OneKey: Electrum, Specter Desktop, Nunchuk, Wasabi, Rainbow
+      and Phantom's supported-hardware article. Others: none found. Library: HWI does not list OneKey."
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-metamask-extension-hardware-constants
+      - src-github-rabby-constants
+      - src-github-electrum-plugins
+      - src-github-specter-desktop-devices
+      - src-github-nunchuk-android-signer-strings
+      - src-github-wasabi-hardwarewalletmodels
+      - src-github-hwi-device-support-table
+      - src-phantom-help-supported-hardware-wallets-in-phantom
+      - src-github-rainbow-en-strings
+    retrieved_on: '2026-10-14'
+    url: https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/wallet/WalletModel.java
+  - id: ev-078
+    statement:
+      "Severity check (14 Oct 2026): no CVE concerns the OneKey Classic 1S (NVD keyword 'onekey'
+      returns 11 CVEs: CVE-2023-25758 for OneKey Touch and Mini, CVSS 3.1 4.2, and ten for the unrelated
+      onekeyadmin CMS); the only findings in its track record are the SlowMist audit findings, which carry
+      SlowMist's own ratings (2 medium, 4 low, 9 suggestions); no CVSS scores exist for them."
+    sources:
+      - src-nvd-search-onekey
+      - src-slowmist-audit-onekey-classic-1s
+    retrieved_on: '2026-10-14'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=onekey
+  - id: ev-079
+    statement:
+      "Hosts in the WhatTheChain traffic test of OneKey desktop 6.6.1 (run test-runs/traffic/onekey-pro/2026-10-12)
+      against OneKey's documentation and privacy policy (2 Jul 2026, which lists processors only by category:
+      payment, cloud, communication, network and security providers). Named by operator: utility, wallet,
+      notification, config, swap and earn hosts on onekeycn.com (OneKey's own backend; the user-data article
+      says addresses and xpubs go to the backend, the custom-RPC article names OneKey's default node).
+      Not named: js.stripe.com, m.stripe.com, m.stripe.network (Stripe); widget.intercom.io, js.intercomcdn.com,
+      api-iam.intercom.io, nexus-websocket-a.intercom.io (Intercom; only the help centre footer says 'We
+      run on Intercom'); redirector.gvt1.com and *.gvt1.com (Google, Chromium spell-check download); uni.onekey-asset.com
+      (OneKey-branded asset CDN, not named in the docs)."
+    sources:
+      - src-wtc-test-traffic-onekey-classic-1s-2026-10-12
+      - src-onekey-help-privacy-policy
+      - src-onekey-help-user-data-protection
+      - src-onekey-help-custom-rpc
+    retrieved_on: '2026-10-14'
+    url: https://help.onekey.so/en/articles/11461298-privacy-policy
+  - id: ev-080
+    statement:
+      'Tracker report recency: the latest Exodus Privacy report on record for so.onekey.app.wallet
+      is for version 5.13.0, created 6 Oct 2025 (ev-060), more than 12 months before 14 Oct 2026 (current
+      Android app 6.6.0); a scripted request of 14 Oct 2026 got no response from reports.exodus-privacy.eu.org.'
+    sources:
+      - src-exodus-privacy-so-onekey-app-wallet
+    retrieved_on: '2026-10-14'
+    url: https://reports.exodus-privacy.eu.org/en/reports/so.onekey.app.wallet/latest/
+  - id: ev-081
+    statement:
+      "OneKey App v6.6.4 (tag of 30 Oct 2026): the swap quote list item (packages/kit/src/views/Swap/components/SwapProviderListItem.tsx)
+      renders each quote's providerName, so the app names the swap provider of every quote; SwapProvider.constants.ts
+      still sets swapServiceFeeDefault = 0.3. The on-/off-ramp article states that the ramp provider is
+      shown in the payment page menu."
+    sources:
+      - src-github-onekey-app-monorepo
+      - src-onekey-help-on-off-ramp
+    retrieved_on: '2026-11-05'
+    url: https://github.com/OneKeyHQ/app-monorepo/blob/v6.6.4/packages/kit/src/views/Swap/components/SwapProviderListItem.tsx
+  - id: ev-082
+    statement:
+      "ESMA's interim MiCA CASP register (CASPS.csv, file last modified 30 Oct 2026, 392 entries)
+      re-read on 5 Nov 2026: EU Internet Ventures B.V. (Banxa) are still listed; no entry for ONEKEY LIMITED,
+      Everstake, Lido, Babylon, Morpho or Aave."
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-083
+    statement:
+      'OneKey notice of 17 Nov 2026: a third-party (Optimizely) incident affected its official website; the malicious code was removed
+      and remediation is complete; private keys remain on devices.'
+    sources:
+      - src-onekey-blog-third-party-incident-2026-11-17
+    retrieved_on: '2026-12-02'
+    url: https://onekey.so/blog/ecosystem/third-party-security-incident-affects-hardware-wallet-providers-website-malicious-code-removed-71f898d379b1/
+  - id: ev-084
+    statement: Decrypt (17 Nov 2026) dates the Optimizely script injection to 16 Nov 2026 (used for the start date only).
+    sources:
+      - src-decrypt-optimizely-hack-ledger-2026-11-17
+    retrieved_on: '2026-12-02'
+    url: https://decrypt.co/383414/optimizely-hack-hijacked-ledger-bbc-and-176-other-sites-to-swap-crypto-wallet-addresses

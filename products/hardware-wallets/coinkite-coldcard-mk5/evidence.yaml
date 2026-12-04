@@ -1,0 +1,764 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/coinkite-coldcard-mk5
+items:
+  - id: ev-001
+    statement:
+      Coldcard/firmware ChangeLog.md lists Mk release 5.6.3 dated 2026-09-30 (git tag 2026-09-30T2026-v5.6.3);
+      History-Mk.md lists 5.6.2 (2026-09-03), 5.6.1 (2026-08-20), 5.5.1 (2026-07-01) and 5.5.0, the first
+      release that "supports both the newer Mk5 hardware and existing Mk4" (heading misprinted 2065-03-05;
+      git tag 2026-03-05T2052-v5.5.0). Tag 2026-07-31T0519-v5.6.0 has no own History entry.
+    sources:
+      - src-github-coldcard-firmware-changelog
+      - src-github-coldcard-firmware-tags
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware/blob/master/releases/ChangeLog.md
+  - id: ev-002
+    statement:
+      Coinkite Store Mk5 page (9 Oct 2026) shows the COLDCARD Mk5 as IN-STOCK in nine colour variants
+      with the note "New units ship with corrected firmware. Remember to always upgrade on receipt." and
+      "High demand, expect some delays"; USB cable not included.
+    sources:
+      - src-coinkite-store-mk5
+    retrieved_on: '2026-10-09'
+    url: https://store.coinkite.com/store/category/mk5
+  - id: ev-003
+    statement:
+      WalletScrutiny (page published 7 Aug 2026, updated 9 Oct 2026) gives the Mk5 release date
+      as 10 March 2026 and describes it as the successor to the Mk4 that runs the same firmware image.
+    sources:
+      - src-walletscrutiny-hw-coldcardmk5
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/coldcardMk5/
+  - id: ev-004
+    statement:
+      Coinkite Terms of Sale (v. 3.3, last revised 2024-11-27) state that products are shipped
+      EXW (Incoterms 2020) from Coinkite or service-provider facilities "as determined by the shipping destination",
+      that products are not offered to persons domiciled in Quebec, and that all sales are final; the terms
+      do not list shipping countries.
+    sources:
+      - src-coinkite-terms-of-sale
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/terms
+  - id: ev-005
+    statement:
+      'Coinkite publishes no shipping-country list: the store has no shipping-policy page (store.coinkite.com/store/shipping
+      returns the store index), and coinkite.com/shipping returns 404 on 9 Oct 2026; checkout country options
+      are only shown after an order is started, which was not done.'
+    sources:
+      - src-coinkite-store-mk5
+      - src-coinkite-terms-of-sale
+    retrieved_on: '2026-10-09'
+    url: https://store.coinkite.com/store/category/mk5
+  - id: ev-006
+    statement:
+      The Coinkite resellers page (9 Oct 2026) lists 19 resellers, including four in the United
+      States, COPIARO in Germany and bitConsult in Switzerland; none is listed for the United Kingdom, Austria
+      or Spain. The page does not say which products each reseller carries.
+    sources:
+      - src-coinkite-resellers
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/resellers
+  - id: ev-007
+    statement:
+      coldcard.com/mk5 (9 Oct 2026) shows the Mk5 at "$219 USD"; the Coinkite Store shows $219
+      with a struck-through $269 for each colour variant. The store shows one USD price only, with no country
+      storefronts.
+    sources:
+      - src-coldcard-mk5-product-page
+      - src-coinkite-store-mk5
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/mk5
+  - id: ev-008
+    statement:
+      Coinkite Terms of Sale state that prices on the price list are exclusive of applicable taxes,
+      that the buyer pays all taxes, duties and levies, and that shipping and taxes are prepaid with the
+      order; amounts paid are non-refundable.
+    sources:
+      - src-coinkite-terms-of-sale
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/terms
+  - id: ev-009
+    statement:
+      The Mk5 product page states that COLDCARD uses two secure elements from different vendors,
+      Microchip ATECC608 and Maxim DS28C36B, "to store the critical master secret", and that firmware signature
+      is checked at boot with green/red Genuine/Caution lights.
+    sources:
+      - src-coldcard-mk5-product-page
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/mk5
+  - id: ev-010
+    statement:
+      The Mk5 rev F bill of materials in Coldcard/firmware (hardware/bom-mark5f.xlsx) lists STM32L4S5VIT6
+      (main MCU), ATECC608C-MAHCZ-S (secure element), DS28C36BQ+T and ST25DV54KC/ST25DV64KC (NFC-V tag).
+    sources:
+      - src-github-coldcard-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware/tree/master/hardware
+  - id: ev-011
+    statement:
+      Coldcard/firmware docs/secure-elements.md states that the Mk4 design (shared by Mk5) splits
+      secrets across the main MCU, SE1 (ATECC608) and SE2 (DS28C36B) so that "all three must be fully compromised
+      to access the seed words", with pairing secrets authenticating each SE to the MCU; it names no certification
+      for either chip.
+    sources:
+      - src-github-coldcard-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware/blob/master/docs/secure-elements.md
+  - id: ev-012
+    statement:
+      Ledger Donjon paper "DeepCover DS28C36 ..." (IACR ePrint 2023/1375, approved 15 Sep 2023,
+      FDTC 2023) reports double laser fault injection that bypassed read protection of the DS28C36 EEPROM;
+      Coinkite's disclosure history records that this exposed part of SE2-held material in Mk4 and that
+      a complete master-seed compromise was not demonstrated.
+    sources:
+      - src-iacr-eprint-2023-1375
+      - src-coinkite-historical-disclosures
+    retrieved_on: '2026-10-09'
+    url: https://eprint.iacr.org/2023/1375
+  - id: ev-013
+    statement:
+      WalletScrutiny (Mk5 page) states that the Mk5 retains the Mk4 security architecture with
+      ATECC608 and DS28C36B secure elements and that the secure element permanently disables the device
+      after 13 failed PIN attempts.
+    sources:
+      - src-walletscrutiny-hw-coldcardmk5
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/coldcardMk5/
+  - id: ev-014
+    statement:
+      Coldcard/firmware LICENSE is the MIT licence text with the "Commons Clause" License Condition
+      v1.0, which withholds the right to sell the software; README documents a Docker-based reproducible
+      build ("make -f MK4-Makefile repro") that compares the rebuilt image with the released .dfu file,
+      and states that firmware built for the Mk5 supports the Mk4.
+    sources:
+      - src-github-coldcard-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware
+  - id: ev-015
+    statement:
+      WalletScrutiny verdict for the Mk5 is "sourceavailable" (Commons Clause, not free software);
+      it states that Coinkite ships one signed *-mk-coldcard.dfu for Mk4 and Mk5 (hw_compat 0x28), that
+      local reproducibility reports found the firmware payload byte-identical outside the 128-byte header,
+      and that 5.5.0 was the first shared Mk4/Mk5 release.
+    sources:
+      - src-walletscrutiny-hw-coldcardmk5
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/coldcardMk5/
+  - id: ev-016
+    statement:
+      Coldcard/firmware publishes the bootloader sources (stm32/), the desktop simulator (unix/),
+      schematics and bills of materials for Mk3, Mk4, Mk5 and Q (hardware/); the HEAD commit on 9 Oct 2026
+      is dated 2026-10-09.
+    sources:
+      - src-github-coldcard-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware
+  - id: ev-017
+    statement:
+      'Coinkite''s Security Disclosure History lists one "Professional audit": a paid private review
+      (1-14 Mar 2022, reviewer Lazy Ninja) of Mk4 pre-release PIN derivation, rate limiting, MCU firewall
+      and RNG seeding, whose key suggestions were adopted before firmware 5.0.0; the report itself is not
+      published.'
+    sources:
+      - src-coinkite-historical-disclosures
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/historical-disclosures
+  - id: ev-018
+    statement:
+      Coinkite's Security Disclosure History records an AI-assisted firmware review (1 May-26 Jun
+      2026) with 85 candidate findings (8 high, 37 medium, 20 low, 20 informational), manually triaged by
+      Coinkite; the private findings are not published.
+    sources:
+      - src-coinkite-historical-disclosures
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/historical-disclosures
+  - id: ev-019
+    statement:
+      Coinkite Security Advisory (published 30 Jul 2026, updated 1 and 14 Aug 2026) states that
+      seeds generated on Mk4 and Mk5 before standard firmware 5.6.0 (Edge 6.6.0X) have about 72 bits of
+      entropy instead of 128, that attackers exploited weak seeds offline and stole funds, that updating
+      does not repair an existing seed, and that affected users must generate a new seed and move funds
+      unless at least 50 private dice rolls were added.
+    sources:
+      - src-coinkite-blog-coldcard-security-advisory-2026
+    retrieved_on: '2026-10-09'
+    url: https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/
+  - id: ev-020
+    statement:
+      Coinkite's technical backgrounder (30 Jul 2026) attributes the weakness to a build/link error
+      in the March 2021 libNgU migration that resolved rng_get() to MicroPython's Yasmarang PRNG instead
+      of the hardware TRNG; secure-element entropy added for Mk4 only partially reduced the impact.
+    sources:
+      - src-coinkite-blog-entropy-technical-backgrounder
+    retrieved_on: '2026-10-09'
+    url: https://blog.coinkite.com/entropy-technical-backgrounder/
+  - id: ev-021
+    statement:
+      Block Engineering (30 Jul 2026, with anonymous researchers) reports that on Mk4/Q/Mk5 boot-time
+      secure-element entropy was truncated to four bytes and replaced one 32-bit Yasmarang state word, leaving
+      at most 2^32 output streams for a fixed fallback state, and lists Mk5 "All production firmware" as
+      affected at that date.
+    sources:
+      - src-block-engineering-coldcard-rng-2026
+    retrieved_on: '2026-10-09'
+    url: https://engineering.block.xyz/blog/predictable-rng-fallback-and-32-bit-reseed-in-coldcard-firmware
+  - id: ev-022
+    statement:
+      'Fix timing for the seed weakness: the advisory and Block analysis are dated 30 Jul 2026
+      and git tag 2026-07-31T0519-v5.6.0 (Mk4/Mk5) is dated 31 Jul 2026, about one day after public disclosure;
+      Mk5 firmware was affected from its first release 5.5.0 (5 Mar 2026). 5.6.1 (20 Aug 2026) combines
+      fresh STM32 TRNG, SE1 and SE2 entropy per seed and replaces the PRNG with SHA-256 Hash_DRBG.'
+    sources:
+      - src-github-coldcard-firmware-tags
+      - src-github-coldcard-firmware-changelog
+      - src-coinkite-blog-coldcard-security-advisory-2026
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware/blob/master/releases/History-Mk.md
+  - id: ev-023
+    statement:
+      NVD keyword searches "coldcard" and "coinkite" (9 Oct 2026) return one CVE, CVE-2019-14356
+      (OLED power side channel, Mk1/Mk2 only, CVSS 3.1 5.3 MEDIUM); no CVE was found for the 2026 seed-generation
+      weakness.
+    sources:
+      - src-nvd-search-coldcard
+      - src-nvd-search-coinkite
+      - src-nvd-cve-2019-14356
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=coldcard
+  - id: ev-024
+    statement:
+      Karma-X disclosed (30 Sep 2025) that the Delta PIN feature allowed full private-key recovery
+      from two transaction signatures; Coinkite's disclosure history records private report on 29 Sep 2025
+      and a same-day patch in Mk4/Mk5 firmware 5.4.4 (2025-09-30), i.e. before Mk5 shipped.
+    sources:
+      - src-karma-x-coldcard-delta-pin-2025
+      - src-coinkite-historical-disclosures
+    retrieved_on: '2026-10-09'
+    url: https://karma-x.io/blog/post/42/
+  - id: ev-025
+    statement:
+      Coinkite's Security Disclosure History (coverage through 20 Aug 2026) lists 30 events for
+      COLDCARD 2019-2026; those affecting Mk4/Mk5 firmware in 2026 include legacy input-amount spoofing
+      (fixed 5.5.1), callgate bounds (Karma-X), RNG seed-error recovery, SIGHASH_SINGLE defaults, BIP-322
+      text validation, four coordinated reports by @drk1wi and staged-PSBT substitution by a compromised
+      USB host, all fixed in 5.6.1 (20 Aug 2026).
+    sources:
+      - src-coinkite-historical-disclosures
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/historical-disclosures
+  - id: ev-026
+    statement:
+      Coinkite's responsible-disclosure page directs reports to security@coinkite.com, covers hardware,
+      firmware, bootloaders and Coinkite services, and states rewards are case by case at Coinkite's discretion
+      (Bitcoin bounty, Bugmug, credit or hardware); no maximum payout or bounty platform is named.
+    sources:
+      - src-coinkite-responsible-disclosure
+      - src-github-coldcard-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/responsible-disclosure
+  - id: ev-027
+    statement:
+      Coinkite notice (7 Aug 2026) states that, because of legal obligations after the July 2026
+      incident, the automated blanking of customer records after 120 days is suspended and records are retained
+      until further notice unless the customer opts out.
+    sources:
+      - src-coinkite-blog-customer-data-retention
+    retrieved_on: '2026-10-09'
+    url: https://blog.coinkite.com/update-on-customer-data-retention/
+  - id: ev-028
+    statement:
+      COLDCARD multisig documentation states support for M-of-N wallets with up to 15 co-signers
+      (P2SH, P2WSH, P2SH-P2WSH), import of the wallet setup from file, QR or NFC or a BIP-380 descriptor,
+      and that the device needs all co-signer xpubs to display addresses and verify change outputs.
+    sources:
+      - src-coldcard-docs-multisig
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/docs/multisig/
+  - id: ev-029
+    statement:
+      HWI device support table lists "Coldcard" with P2SH, P2SH-P2WSH and P2WSH multisig inputs
+      and "Display on device screen" supported, Taproot inputs not supported in HWI; HWI's coldcard.py enumerates
+      devices by Coinkite USB VID/PID with model "coldcard" (no Mk4/Mk5 distinction).
+    sources:
+      - src-github-hwi-device-support-table
+      - src-github-hwi-coldcard-module
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitcoin-core/HWI/blob/master/docs/devices/index.rst
+  - id: ev-030
+    statement:
+      Sparrow's drongo WalletModel.java lists COLDCARD as a supported model with USB (hasUsb) and
+      BBQr QR support (showBbqr, selectBbqr).
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-09'
+    url: https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/wallet/WalletModel.java
+  - id: ev-031
+    statement:
+      'walletsrecovery.org entry "COLDCARD Mk5" (last_verified 2026-06-02): derivation BIP44, BIP84,
+      BIP48, BIP86 and custom; output descriptors yes; BIP-39 passphrase optional; PSBT (BIP-174) yes; external
+      recovery documented.'
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-032
+    statement:
+      COLDCARD Compatible Wallets page (last update 1 Oct 2026) lists Nunchuk, Sparrow, Bitcoin
+      Core, Electrum, BlueWallet, Casa, Cove, Fully Noded, Specter Desktop, Unchained, Wasabi Wallet, Coldcore
+      and Theya, and states that wallets following BIP-174 (PSBT) should also work.
+    sources:
+      - src-coldcard-docs-compatible-wallets
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/docs/compatible-wallets/
+  - id: ev-033
+    statement:
+      'The Mk5 product page states "No COLDCARD account or required companion app" and that every
+      new seed combines fresh device entropy with one required user method: 65 key presses with unpredictable
+      timing, 50 dice rolls or 128 coin flips; 5.6.2 adds "View TRNG Words" and offline verification with
+      verify_seed_mix.py.'
+    sources:
+      - src-coldcard-mk5-product-page
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/mk5
+  - id: ev-034
+    statement:
+      The COLDCARD Quick Start guide (last update 1 Oct 2026) states that the device generates
+      entropy from its STM32 TRNG and both secure elements, mixes the user entropy, shows 12 or 24 words
+      and then quizzes the words in random order before saving; no one can recover a forgotten PIN ("There
+      is no back door").
+    sources:
+      - src-coldcard-docs-quick-start
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/docs/quick/
+  - id: ev-035
+    statement:
+      'Coldcard/firmware docs/limitations.md: BIP-39 import requires 12, 18 or 24 words (English
+      word list only) with BIP-39 passphrase support; XPRV import (incl. SLIP-132 yprv/zprv) is supported;
+      PIN codes are 2-2 to 6-6 digits.'
+    sources:
+      - src-github-coldcard-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware/blob/master/docs/limitations.md
+  - id: ev-036
+    statement:
+      ChangeLog for 5.6.3 (2026-09-30, shared Mk and Q) adds Codex32 (BIP-93) secrets and Shamir
+      secret sharing (Shamir Split into two to nine shares, Shamir Recover); word wallets split as cw1,
+      raw master seeds as ms1 and extended keys as cx1, and cw1/cx1 are COLDCARD extensions that need explicit
+      support in recovery software.
+    sources:
+      - src-github-coldcard-firmware-changelog
+      - src-coldcard-docs-codex32
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware/blob/master/releases/ChangeLog.md
+  - id: ev-037
+    statement:
+      The Mk5 product page lists BIP-85 derived entropy, Seed XOR, temporary seeds and Seed Vault
+      (AES-256-CTR encrypted with the master seed key) and encrypted MicroSD backups.
+    sources:
+      - src-coldcard-mk5-product-page
+      - src-walletscrutiny-hw-coldcardmk5
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/mk5
+  - id: ev-038
+    statement:
+      COLDCARD can be used fully air-gapped from a USB power source with PSBT files on MicroSD,
+      or via NFC and USB (Virtual Disk); firmware upgrades are installed from a signed file via MicroSD
+      or USB after download verification.
+    sources:
+      - src-coldcard-docs-quick-start
+      - src-coldcard-docs-upgrade
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/docs/upgrade/
+  - id: ev-039
+    statement:
+      NFC Push Tx (docs/nfc-pushtx.md) sends a signed transaction in a URL to the phone browser;
+      Coinkite operates the default backend https://coldcard.com/pushtx# (data after "#" so it is not in
+      server logs), and the user can enter another URL; Key Teleport uses the keyteleport.com helper website
+      optionally.
+    sources:
+      - src-github-coldcard-firmware-repo
+      - src-coldcard-docs-key-teleport
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware/blob/master/docs/nfc-pushtx.md
+  - id: ev-040
+    statement:
+      Coinkite privacy policy (updated 11 Sep 2026) covers personal information collected for purchases,
+      accounts, licensing and use of products and services (e.g. shipping address); Coinkite publishes no
+      maker companion app for the Mk5, and the product page names no COLDCARD account.
+    sources:
+      - src-coinkite-privacy-policy
+      - src-coldcard-mk5-product-page
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/privacy
+  - id: ev-041
+    statement:
+      WalletScrutiny states the Mk5 has no Wi-Fi, Bluetooth, battery or camera; it can display
+      QR codes but not scan them; NFC and USB data are optional interfaces.
+    sources:
+      - src-walletscrutiny-hw-coldcardmk5
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/coldcardMk5/
+  - id: ev-042
+    statement:
+      COLDCARD Address Explorer documentation describes on-device display of receive addresses
+      derived from the seed, for checking against the coordinator; address generation and blockchain queries
+      are done by the user-chosen coordinator software (e.g. Sparrow with own Bitcoin Core or Electrum server,
+      per the compatible-wallets page).
+    sources:
+      - src-coldcard-docs-address-explorer
+      - src-coldcard-docs-compatible-wallets
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/docs/address-explorer/
+  - id: ev-043
+    statement:
+      'Mk5 hardware per maker docs: 1.54-inch display under Gorilla Glass, redesigned tactile numeric
+      keypad, USB-C at the bottom, improved NFC; specs: 87 x 52 x 10.3 mm with cover, about 55 g, 65 mA
+      at 5 V, USB-C and MicroSD.'
+    sources:
+      - src-coldcard-docs-mk5-vs-mk4
+      - src-coldcard-docs-specs
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/docs/coldcard-mk5/
+  - id: ev-044
+    statement:
+      5.6.2 (2026-09-03) release notes add a warning for nLockTime more than ten years ahead, reject
+      malformed P2SH-P2WSH PSBTs with unknown fee, and abort signing if a Virtual Disk import overwrites
+      the reviewed PSBT; 5.6.3 warns before installing contributor-signed or downgraded firmware.
+    sources:
+      - src-github-coldcard-firmware-changelog
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware/blob/master/releases/History-Mk.md
+  - id: ev-045
+    statement:
+      'Trick PINs on the Mk5 per product page: duress PIN (separate wallet), Countdown to Brick,
+      Brick Me PIN (destroys the secure elements), Login Countdown; the PIN is entered in two parts with
+      two anti-phishing words shown after the prefix.'
+    sources:
+      - src-coldcard-mk5-product-page
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/mk5
+  - id: ev-046
+    statement:
+      'The Mk5 product page requires a firmware update before wallet setup: inspect the tamper-evident
+      bag, set the PIN, stop at the main menu, install and verify current firmware, and only then generate
+      or import a seed.'
+    sources:
+      - src-coldcard-mk5-product-page
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/mk5
+  - id: ev-047
+    statement:
+      'The COLDCARD Quick Start guide documents these steps: power via USB-C, accept the terms
+      of sale on screen, choose and confirm a two-part PIN (anti-phishing words), choose New Seed Words
+      (12 or 24), complete user entropy, write down the words, pass the word quiz, optionally apply a BIP-39
+      passphrase; transactions then go through a coordinator (Sparrow, Electrum) via MicroSD or USB.'
+    sources:
+      - src-coldcard-docs-quick-start
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/docs/quick/
+  - id: ev-048
+    statement:
+      The Quick Start guide states that after showing the words the COLDCARD asks for each word
+      in random order to verify the backup and saves the words only after a successful quiz; the passphrase
+      documentation describes checking the passphrase wallet by its XFP fingerprint.
+    sources:
+      - src-coldcard-docs-quick-start
+      - src-coldcard-docs-passphrase
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/docs/quick/
+  - id: ev-049
+    statement:
+      coldcard.com/docs is published in English (html lang="en"; no other language versions found,
+      /de/docs returns 404); pages carry "Last update" dates, e.g. 1 Oct 2026; the device word list is English
+      only (limitations.md); support is via coinkite.com/contact ("Contact support"), Telegram t.me/coldcard
+      and X @COLDCARDwallet.
+    sources:
+      - src-coldcard-docs-index
+      - src-github-coldcard-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/docs/
+  - id: ev-050
+    statement:
+      Coinkite Terms of Sale name the seller Coinkite Inc., notice address 3219 Yonge St., Unit
+      376, Toronto, ON M4N 3S1, Canada, and state that the terms are governed by the laws of the Province
+      of Ontario, with disputes settled by arbitration at Coinkite's option.
+    sources:
+      - src-coinkite-terms-of-sale
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/terms
+  - id: ev-051
+    statement:
+      Corporations Canada federal corporation search for "coinkite" returned 0 results on 9 Oct
+      2026; OpenCorporates (pointer only) lists COINKITE INC., Ontario Business Corporation number 2276493,
+      status Active, Toronto. The Ontario Business Registry entry was not opened.
+    sources:
+      - src-ised-federal-corporation-search-coinkite
+      - src-opencorporates-ca-on-2276493
+    retrieved_on: '2026-10-09'
+    url: https://opencorporates.com/companies/ca_on/2276493
+  - id: ev-052
+    statement:
+      COLDCARD FAQ states that Bitcoin and Bitcoin Testnet are supported and that COLDCARD does
+      not support altcoins.
+    sources:
+      - src-coldcard-docs-faq
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/docs/faq/
+  - id: ev-053
+    statement:
+      The Mk5 product page and FAQ describe BIP-39 seed words with optional passphrase; walletsrecovery.org
+      lists external recovery as documented for the Mk5; Coinkite states there is no factory reset or back
+      door if the PIN is forgotten, so recovery uses the seed backup.
+    sources:
+      - src-coldcard-mk5-product-page
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://coldcard.com/mk5
+  - id: ev-054
+    statement:
+      Coldcard/firmware unix/README.md documents a desktop simulator (./simulator.py) with options
+      --mk4 and --mk5 (Mk5 is the default) and --q1; it runs the shared firmware UI on a PC.
+    sources:
+      - src-github-coldcard-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Coldcard/firmware/blob/master/unix/README.md
+  - id: ev-055
+    statement:
+      'Exodus Privacy report for io.nunchuk.android (the companion app), version 2.5.3, created
+      June 3, 2026, 9:28 a.m.: 2 tracker code signatures found (Branch, Google CrashLytics) and 17 declared
+      permissions. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-io-nunchuk-android
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.nunchuk.android/latest/
+  - id: ev-056
+    statement:
+      "On the official simulator (not a physical device; Coldcard/firmware unix simulator, COLDCARD
+      Mk5, tag 2026-09-30T2026-v5.6.3), setup to a verified backup took 29 screens with input for 12 words
+      (11 for terms and the two-part PIN, the rest for seed creation and a quiz of every word in random
+      order) and 42 for 24 words; seed creation requires one user entropy source (default 'Mash Keys',
+      at least 65 presses) and the quiz shows three choices per word; no account or e-mail is asked (run:
+      test-runs/emulator-usability/coinkite-coldcard-mk5/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-coinkite-coldcard-mk5-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-057
+    statement:
+      "On the official simulator (not a physical device; Coldcard/firmware unix simulator, COLDCARD
+      Mk5, tag 2026-09-30T2026-v5.6.3), the word quiz can be skipped: key (6) on the word-list screen, which
+      the screen does not mention, shows 'Are you SURE ?!? Skipping the quiz means you might have recorded
+      the seed wrong and will be crying later.' and OK saves the seed without the quiz; a wrong quiz answer
+      shows 'Wrong!' for 2 s and repeats the question (run: test-runs/emulator-usability/coinkite-coldcard-mk5/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-coinkite-coldcard-mk5-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-058
+    statement:
+      "On the official simulator (not a physical device; Coldcard/firmware unix simulator, COLDCARD
+      Mk5, tag 2026-09-30T2026-v5.6.3), a host address request showed 'Address:' with the full testnet
+      address in groups of four characters on four lines, the path '= m/84h/1h/0h/0/0' and 'Compare this
+      payment address to the one shown on your other, less-trusted, software.'; key (4) shows a QR code
+      (run: test-runs/emulator-usability/coinkite-coldcard-mk5/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-coinkite-coldcard-mk5-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-059
+    statement:
+      "On the official simulator (not a physical device; Coldcard/firmware unix simulator, COLDCARD
+      Mk5, tag 2026-09-30T2026-v5.6.3), a testnet PSBT with one recipient and change showed one 'OK TO
+      SEND?' screen with amount, 'Network fee 0.00001000 XTN', input and output counts, the full recipient
+      address and the change under 'Change back:' with amount and full address (run: test-runs/emulator-usability/coinkite-coldcard-mk5/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-coinkite-coldcard-mk5-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-060
+    statement:
+      "On the official simulator (not a physical device; Coldcard/firmware unix simulator, COLDCARD
+      Mk5, tag 2026-09-30T2026-v5.6.3), a fee of 6.4 % of the outputs produced '(1 warning below)' and
+      'Big Fee: Network fee is more than 5% of total value (6.4%).'; a fee of 25 % was refused with 'Network
+      fee bigger than 10% of total amount (it is 25%).'; P2TR and P2PKH recipients and inputs on the mainnet
+      path m/84'/0'/… were signed without a warning (run: test-runs/emulator-usability/coinkite-coldcard-mk5/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-coinkite-coldcard-mk5-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-061
+    statement:
+      "On the official simulator (not a physical device; Coldcard/firmware unix simulator, COLDCARD
+      Mk5, tag 2026-09-30T2026-v5.6.3), restore from the 12-word test phrase took 38 screens (each word
+      picked from nested letter menus, 'a-' → 'ab-' → 'abandon') and from a 24-word BIP-39 test vector
+      82 screens and 261 key presses; for the last word the menu lists only checksum-valid words; the first
+      address m/84'/1'/0'/0/0 matched an independent derivation with embit 0.8.0 (run: test-runs/recovery-restore/coinkite-coldcard-mk5/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-coinkite-coldcard-mk5-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-062
+    statement:
+      "On the official simulator (not a physical device; Coldcard/firmware unix simulator, COLDCARD
+      Mk5, tag 2026-09-30T2026-v5.6.3), a host-sent passphrase is confirmed on the device ('BIP-39 passphrase
+      (8 chars long) has been provided over USB connection. Should we switch to that wallet now?') and
+      then the fingerprint is shown ('[427EF2D0] / Above is the master key fingerprint of the current wallet.');
+      the mistyped passphrase showed '[17A683C6]' with no warning and a different first address; no BIP-39
+      word check after setup was found (run: test-runs/recovery-restore/coinkite-coldcard-mk5/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-coinkite-coldcard-mk5-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-063
+    statement:
+      Coinkite Store page for the COLDCARD Mk5 (retrieved 14 Oct 2026, the shop's only storefront,
+      prices in USD with no country or currency selector) shows $219 (struck-through $269); the Terms of
+      Sale state that prices exclude applicable taxes, which the buyer pays. Unchanged from 9 Oct 2026.
+    sources:
+      - src-coinkite-store-mk5
+      - src-coinkite-terms-of-sale
+    retrieved_on: '2026-10-14'
+    url: https://store.coinkite.com/store/category/mk5
+  - id: ev-064
+    statement:
+      'Conversion for Germany: ECB euro reference rate of 13 Oct 2026 (last published before retrieval
+      on 14 Oct), 1 EUR = USD 1.1188; USD 219 excluding VAT = EUR 195.75, plus 19 % VAT = EUR 232.94.'
+    sources:
+      - src-ecb-euro-reference-rates
+    retrieved_on: '2026-10-14'
+    url: https://data.ecb.europa.eu/data/datasets/EXR
+  - id: ev-065
+    statement:
+      Canada's Business Registries search (ISED, Government of Canada; data from the Ontario register,
+      retrieved 14 Oct 2026) lists COINKITE INC., Ontario business corporation no. 2276493, business number
+      823331202, status Active (status date 9 Jun 2025), incorporated 3 Mar 2011, registered office Toronto,
+      Ontario.
+    sources:
+      - src-ised-cbr-search-coinkite
+    retrieved_on: '2026-10-14'
+    url: https://ised-isde.canada.ca/cbr/srch/api/v1/search?fq=keyword:%7Bcoinkite%7D&lang=en&queryaction=fieldquery&sortfield=score&sortorder=desc
+  - id: ev-066
+    statement:
+      The Ontario Business Registry search page served a CAPTCHA (Radware Bot Manager, 'Access
+      Verification Required') to scripted access on 14 Oct 2026; it was not bypassed and the register entry
+      was not opened directly.
+    sources:
+      - src-ontario-business-registry-search
+    retrieved_on: '2026-10-14'
+    url: https://www.appmybizaccount.gov.on.ca/onbis/master/entry.pub?applicationCode=onbis-master&businessService=registerItemSearch
+  - id: ev-067
+    statement:
+      "EU sales route (14 Oct 2026): the Terms of Sale (v. 3.3, 27 Nov 2024) name only Coinkite
+      Inc., Toronto, as seller, ship EXW from Coinkite's or its service providers' facilities 'as determined
+      by the shipping destination', and state that a Reseller, 'such as one of our authorized resellers',
+      is solely responsible for its orders and support; no Coinkite entity, appointed distributor or representative
+      in the EU, EEA or Switzerland is named in the terms or the store. The COLDCARD support page 'Orders
+      and Shipping' links to 'Authorized Resellers' at coinkite.com/resellers, which now answers with
+      HTTP 301 to the store index (no reseller list shown)."
+    sources:
+      - src-coinkite-terms-of-sale
+      - src-coldcard-support-orders-shipping
+      - src-coinkite-resellers
+    retrieved_on: '2026-10-14'
+    url: https://coldcard.com/support/orders/orders-and-shipping
+  - id: ev-068
+    statement:
+      The COLDCARD Quick Start guide (covers Mk and Q, last update 1 Oct 2026), the setup guide
+      for the Mk5, names 'a desktop wallet, such as Electrum or Sparrow' to pair with the device, and its
+      first worked section is 'Using Coldcard Offline with Sparrow', followed by Electrum.
+    sources:
+      - src-coldcard-docs-quick-start
+    retrieved_on: '2026-10-14'
+    url: https://coldcard.com/docs/quick/
+  - id: ev-069
+    statement:
+      "Own node in the named coordinators: Sparrow documents connecting to the user's own Bitcoin
+      Core node or a private Electrum server; Electrum's FAQ says anyone can run a server and suggests
+      running one's own Electrum server."
+    sources:
+      - src-sparrow-docs-connect-node
+      - src-electrum-docs-faq
+    retrieved_on: '2026-10-14'
+    url: https://sparrowwallet.com/docs/connect-node.html
+  - id: ev-070
+    statement:
+      "Key Teleport is documented as 'Requires Q' (docs, last update 1 Oct 2026), so it is not
+      available on the Mk5. Features of the Mk5 that touch a maker website carry no key material: NFC Push
+      Tx sends a signed transaction in the URL fragment to coldcard.com/pushtx or a user-set URL (ev-039);
+      encrypted backups and Seed Vault stay on MicroSD or the device."
+    sources:
+      - src-coldcard-docs-key-teleport
+      - src-github-coldcard-firmware-repo
+    retrieved_on: '2026-10-14'
+    url: https://coldcard.com/docs/key-teleport/
+  - id: ev-071
+    statement:
+      "Severity of the track-record items within 36 months (14 Oct 2026): no CVE and no CVSS score
+      exists for any of them (NVD keyword 'coldcard' returns only CVE-2019-14356, Mk1/Mk2). The 2026 seed-generation
+      weakness has no CVSS or rating in Coinkite's advisory or Block's analysis; the Delta PIN key recovery
+      (Sep 2025, fixed in 5.4.4 before the Mk5 shipped) is rated 'critical' by the researcher (Karma-X);
+      the Base58Check out-of-bounds read (Aug 2026) is rated low by its reporter; Coinkite's AI-assisted
+      review classed 8 candidate findings as high, mostly false positives; the other 2026 fixes (input-amount
+      spoofing, callgate bounds, SIGHASH_SINGLE defaults, BIP-322 validation, four @drk1wi reports, staged-PSBT
+      substitution) carry no rating."
+    sources:
+      - src-nvd-search-coldcard
+      - src-coinkite-historical-disclosures
+      - src-karma-x-coldcard-delta-pin-2025
+      - src-block-engineering-coldcard-rng-2026
+    retrieved_on: '2026-10-14'
+    url: https://coinkite.com/historical-disclosures
+  - id: ev-072
+    statement:
+      "Coordinators that name the Mk5 itself (14 Oct 2026): Bitcoin Safe (README 'Full support
+      for ... Coldcard Mk5', hardware_signers.py 'Coldcard-Mk5') supports multisig with it; Bitcoin Keeper
+      names 'COLDCARD Mk4' and 'COLDCARD Q' but not the Mk5; Sparrow (WalletModel COLDCARD), HWI (model
+      'coldcard', no Mk4/Mk5 distinction), Specter, Nunchuk, BlueWallet and Liana's async-hwi list 'Coldcard'
+      without model, in versions dated Aug-Oct 2026, after the Mk5's release (Mar 2026). The Mk5 registers
+      multisig wallets from descriptors and verifies addresses and change on its screen (ev-028)."
+    sources:
+      - src-github-bitcoin-safe-readme
+      - src-github-bitcoin-keeper-source
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-hwi-device-support-table
+      - src-github-specter-desktop-devices
+      - src-nunchuk-home
+      - src-github-bluewallet-multisig-cosigner
+      - src-github-async-hwi
+    retrieved_on: '2026-10-14'
+    url: https://github.com/andreasgriffin/bitcoin-safe
+  - id: ev-073
+    statement:
+      "Independent programs naming the Mk5 (Bitcoin is its only network family): Bitcoin Safe (source
+      and README), Electrum (Coldcard plugin README security notice naming Mk4/Mk5/Q, Oct 2026) and Wasabi
+      (ColdWasabi doc advisory naming Mk4/Mk5/Q); generic 'Coldcard' in Sparrow, Specter, Nunchuk, BlueWallet,
+      Bitcoin Keeper and Liana; HWI (library) lists 'Coldcard'."
+    sources:
+      - src-github-bitcoin-safe-readme
+      - src-github-electrum-coldcard-plugin-readme
+      - src-wasabi-docs-cold-wasabi
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-specter-desktop-devices
+      - src-nunchuk-home
+      - src-github-bluewallet-multisig-cosigner
+      - src-github-bitcoin-keeper-source
+      - src-github-async-hwi
+      - src-github-hwi-device-support-table
+    retrieved_on: '2026-10-14'
+    url: https://github.com/spesmilo/electrum/blob/master/electrum/plugins/coldcard/README.md
+  - id: ev-074
+    statement:
+      TRM Labs (5 Aug 2026) estimates, from Galaxy Research's running tally, about 1,816 BTC (roughly USD
+      116 million) taken from weak COLDCARD seeds in waves starting 30 Jul 2026, with over 5,200 addresses drained;
+      it calls the figure preliminary, does not attribute the theft and gives no per-model split.
+    sources:
+      - src-trmlabs-coldcard-hack-2026
+    retrieved_on: '2026-11-09'
+    url: https://www.trmlabs.com/resources/blog/the-largest-hardware-wallet-exploit-of-2026-inside-the-usd-116-million-coldcard-hack
+  - id: ev-075
+    statement:
+      "Coinkite's Security Disclosure History (coverage through 20 Aug 2026) dates the 2026 entries: legacy
+      input-amount spoofing (credited fix, 1 Jul 2026, fixed in 5.5.1 / 1.4.1Q); seed-generation RNG weakness and
+      theft incident (30 Jul 2026, fixed in 5.6.0 / 1.5.0Q, existing seeds need migration); callgate bounds (2-20
+      Aug); RNG seed-error recovery (3-20 Aug); SIGHASH_SINGLE defaults and SE1 check-nonce (5-20 Aug); BIP-322 text
+      validation (6-20 Aug); four coordinated @drk1wi reports (12-20 Aug, one Q-specific); staged-PSBT substitution
+      by a compromised USB host (12-20 Aug); Base58Check bounds, rated low by its reporter (16-20 Aug); all later
+      fixes in 5.6.1 / 1.5.1Q. It also lists the Delta PIN key recovery (29-30 Sep 2025, patched in 5.4.4 and 1.3.4Q)
+      and an Edge Miniscript policy deserialization bug (18 Dec 2024, Edge 6.3.3QX among others, funds not endangered)."
+    sources:
+      - src-coinkite-historical-disclosures
+    retrieved_on: '2026-11-09'
+    url: https://coinkite.com/historical-disclosures

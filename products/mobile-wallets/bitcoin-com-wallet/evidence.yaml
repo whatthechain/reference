@@ -1,0 +1,640 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/bitcoin-com-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns the Bitcoin.com wallet app (id 1252903728; title "Bitcoin.com: Crypto
+      Wallet" in US and GB, translated or reworded titles in AT, CH, DE and ES) in each of the storefronts US, GB,
+      DE, AT, CH and ES: version 9.40.0 released 2026-10-06, seller Saint Bitts LLC, price 0, minimum iOS 16.0, first
+      released 2017-07-11.'
+    sources:
+      - src-apple-lookup-bitcoin-com-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1252903728&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for com.bitcoin.mwallet shows version 9.40.0, last updated 5 Oct 2026, developer
+      "Bitcoin.com Developer", 10,000,000+ installs, released 19 Jun 2017, no in-app purchases, and the "contains
+      ads" flag set; the listing does not state per-country availability.
+    sources:
+      - src-gplay-listing-com-bitcoin-mwallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bitcoin.mwallet
+  - id: ev-003
+    statement:
+      The Google Play description (version 9.40.0) names BTC, BCH, ETH, AVAX, Polygon, BNB Smart Chain, ZANO
+      and fUSD, states "You control your private keys and assets — not even Bitcoin.com can access them", and lists
+      cloud backup with a master password or manual seed phrases, fingerprint/Face ID/PIN, custom network fees, WalletConnect
+      dApp connections and multisig wallets.
+    sources:
+      - src-gplay-listing-com-bitcoin-mwallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bitcoin.mwallet
+  - id: ev-004
+    statement:
+      WalletScrutiny (page last updated 9 Oct 2026, latest release checked 9.39.1) classifies the app as
+      self-custodial and fails it at "Is the source code publicly available?" (verdict nosource, 5 of 7 tests passed),
+      citing the owner's statement of 2020-04-12 that the wallet is closed source until further notice and that repository
+      updates ended at 5.4-hotfix.
+    sources:
+      - src-walletscrutiny-mobile-com-bitcoin-mwallet
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/com.bitcoin.mwallet/
+  - id: ev-005
+    statement:
+      WalletScrutiny lists hierarchical deterministic backup, unlimited accounts, multi-signature and transaction
+      batching for the app, each sourced from the legacy GitHub README, and fingerprint authentication on iPhone.
+    sources:
+      - src-walletscrutiny-mobile-com-bitcoin-mwallet
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/com.bitcoin.mwallet/
+  - id: ev-006
+    statement:
+      The public repository Bitcoin-com/Wallet (MIT licence, copyright BitPay, Inc. 2014-2016, i.e. a Copay
+      fork) has its last commit on 19 Nov 2019; its latest tag is 5.6-rc3, while the store apps are at version 9.40.0.
+    sources:
+      - src-github-bitcoin-com-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Bitcoin-com/Wallet
+  - id: ev-007
+    statement:
+      The legacy repository's baseDerivation.md and backupRecovery.md (Copay notes) document derivation paths
+      m/44' and m/48' (multisig) and a 12-word BIP39 recovery phrase with optional passphrase; these notes describe
+      the v5 code base and are not confirmed for the current closed-source app.
+    sources:
+      - src-github-bitcoin-com-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Bitcoin-com/Wallet/blob/master/baseDerivation.md
+  - id: ev-008
+    statement: NVD keyword search "bitcoin.com" returned 0 CVE records on 9 Oct 2026.
+    sources:
+      - src-nvd-search-bitcoin-com
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=bitcoin.com
+  - id: ev-009
+    statement:
+      "Secondary source (press): Coin Bureau reports that Cheetah Mobile's blockchain research arm (SafeWallet)
+      found that the Bitcoin.com Android wallet stored mnemonic seed phrases unencrypted, exploitable by a malicious
+      app with root access; the article gives no app version or fix date, and no maker or researcher disclosure was
+      found to confirm it."
+    sources:
+      - src-coinbureau-jaxx-bitcoin-com-vulnerabilities
+    retrieved_on: '2026-10-09'
+    url: https://coinbureau.com/news/jaxx-bitcoin-com-wallet-vulnerabilities-discovered-researchers
+  - id: ev-010
+    statement:
+      The help article "Bitcoin.com Wallet app Security Features" (13 Nov 2023) describes an optional app
+      lock (PIN, fingerprint or face ID on each opening) and optional per-wallet spending authentication required
+      to sign a transaction, export the wallet or view the backup phrase.
+    sources:
+      - src-bitcoin-com-help-security-features
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/3542809-bitcoin-com-wallet-app-security-features
+  - id: ev-011
+    statement:
+      The help article "Backing up your wallet" (18 Mar 2026) states that each wallet (e.g. Bitcoin, Ethereum)
+      has its own 12-word recovery phrase, that an optional cloud backup encrypts all phrases with a user-chosen master
+      password and stores the file in Google Drive or Apple iCloud, and that Bitcoin.com does not store the master
+      password or recovery phrases.
+    sources:
+      - src-bitcoin-com-help-backing-up-your-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/5344009-backing-up-your-wallet
+  - id: ev-012
+    statement:
+      'The same article gives the cloud-backup steps: Settings, "Backup & security", sign in with Apple or
+      Google, create a master password (at least 8 characters, upper and lower case and a number), "Create Recovery
+      File and Sync"; it states the master password is non-recoverable.'
+    sources:
+      - src-bitcoin-com-help-backing-up-your-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/5344009-backing-up-your-wallet
+  - id: ev-013
+    statement:
+      The iOS cloud backup article (29 Jun 2023, app v7.28 and up) describes enabling the Cloud Backup toggle
+      with iCloud or Google Drive, entering the master password twice and ticking confirmation boxes; restore is via
+      "Import From Cloud Backup" and the master password.
+    sources:
+      - src-bitcoin-com-help-cloud-backup-ios
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/7439519-how-to-use-the-automated-cloud-backup-service-on-ios-bitcoin-com-wallet-app-v-7-28-and-up
+  - id: ev-014
+    statement:
+      The help article "I lost my cloud backup password" (30 Jun 2023) states that the maker cannot recover
+      the cloud backup password because the wallet is self-custodial.
+    sources:
+      - src-bitcoin-com-help-lost-cloud-backup-password
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/4437459-i-lost-my-cloud-backup-password
+  - id: ev-015
+    statement:
+      The help article "How to recover (import) cryptocurrency wallets" (22 Jul 2025) describes restore from
+      the cloud backup or from the 12-word phrase per asset type, starting from a "Sign in to Bitcoin.com" screen
+      (Sign in with Google), and notes BTC, BCH, ETH, AVAX-C, POLY and BSC wallets may need to be restored individually
+      unless created from the same phrase.
+    sources:
+      - src-bitcoin-com-help-recover-import-wallets
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/5344011-how-to-recover-import-cryptocurrency-wallets
+  - id: ev-016
+    statement:
+      The same article describes manually retrieving and decrypting the wallet.data backup file from the
+      cloud provider or from e-mail, and states that Bitcoin.com cannot restore wallets.
+    sources:
+      - src-bitcoin-com-help-recover-import-wallets
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/5344011-how-to-recover-import-cryptocurrency-wallets
+  - id: ev-017
+    statement:
+      The help article on signing in (9 Nov 2023) describes creating a Bitcoin.com account in the app settings
+      by e-mail link or Sign in with Google or Apple.
+    sources:
+      - src-bitcoin-com-help-sign-in
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/7063551-how-to-sign-in-to-the-bitcoin-com-wallet-mobile-app
+  - id: ev-018
+    statement:
+      The help article "What is a shared (multisig) wallet?" (14 Aug 2025) states shared wallets are available
+      for BTC and BCH, with 2 to 6 participants and 1 to 6 required approvals (1-of-2 up to 6-of-6), each participant
+      holding its own key, transactions proposed as "transaction requests" approved by other participants, and set-up
+      cannot be modified afterwards.
+    sources:
+      - src-bitcoin-com-help-shared-multisig-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/5713038-what-is-a-shared-multisig-wallet
+  - id: ev-019
+    statement:
+      The same article states shared wallets must be backed up manually by writing down the wallet's recovery
+      phrase; it does not mention PSBT, output descriptors or third-party coordinators.
+    sources:
+      - src-bitcoin-com-help-shared-multisig-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/5713038-what-is-a-shared-multisig-wallet
+  - id: ev-020
+    statement:
+      The help article on supported networks (29 Aug 2026) lists Bitcoin, Bitcoin Cash, Ethereum (ERC-20),
+      Avalanche C-chain, Polygon, BNB Smart Chain, Zano, Base, Arbitrum One, Solana (SPL and Token-2022), Tron (TRC-20)
+      and Concordium (CIS-2, PLT), plus a "Multichain" wallet type covering BTC, BCH, ETH, AVAX, MATIC and BNB.
+    sources:
+      - src-bitcoin-com-help-supported-networks
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/10071956-supported-cryptocurrencies-and-networks-in-the-bitcoin-com-wallet
+  - id: ev-021
+    statement:
+      The help article on receiving addresses (9 Nov 2023) states that a fresh address can be generated from
+      the receive screen and that turning off the "Re-use deposit address" toggle in Privacy settings generates a
+      new address on every receipt; old addresses remain valid.
+    sources:
+      - src-bitcoin-com-help-new-receiving-addresses
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/3542822-how-do-i-generate-new-receiving-addresses
+  - id: ev-022
+    statement:
+      The help article (22 Jul 2026) describes copying the extended public key of each BTC, BCH, ETH or other
+      wallet under Wallet Information.
+    sources:
+      - src-bitcoin-com-help-extended-public-key
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/3680135-how-to-find-my-extended-public-key
+  - id: ev-023
+    statement:
+      The help article on high-risk address warnings (10 Nov 2023) states the app checks addresses and dApp
+      sites against the HAPI protocol database and warns before a transaction; the maker states no user data is shared
+      with HAPI.
+    sources:
+      - src-bitcoin-com-help-high-risk-address-warning
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/6617955-i-have-been-warned-that-an-address-has-a-high-level-of-risk-and-marked-as-a-scam
+  - id: ev-024
+    statement:
+      The help article "Buying cryptocurrency" (21 Jul 2025) describes in-app purchases from 20 USD with
+      Visa/Mastercard, Apple Pay or Google Pay (bank transfer in the UK and EU), a one-time identity verification,
+      and delivery to the self-custody wallet within up to 2 hours.
+    sources:
+      - src-bitcoin-com-help-buying-cryptocurrency
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/5344051-buying-cryptocurrency
+  - id: ev-025
+    statement:
+      The help article on Onramper (11 Jul 2025) states that Onramper aggregates third-party providers for
+      purchases from more than 190 countries, and that the user registers and completes KYC with the provider.
+    sources:
+      - src-bitcoin-com-help-onramper
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/10071688-how-to-buy-cryptocurrency-using-onramper-on-bitcoin-com
+  - id: ev-026
+    statement:
+      The help article "List of restricted countries" (14 Aug 2025) lists countries excluded from buy/sell
+      features, including Russia, Iran, China, Malaysia and the US states of Louisiana and New York; none of GB, DE,
+      AT, CH or ES is listed.
+    sources:
+      - src-bitcoin-com-help-restricted-countries
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/3559914-list-of-restricted-countries
+  - id: ev-027
+    statement:
+      The help article on Verse DEX fees (10 Jul 2025) states a 0.3% fee per swap, of which 0.25% goes to
+      liquidity providers and 0.05% to the protocol.
+    sources:
+      - src-bitcoin-com-help-verse-dex-fees
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/6635183-verse-dex-trading-fee-structure
+  - id: ev-028
+    statement:
+      The help article on swaps (14 Aug 2025) describes swapping from the "Trade" tab and lists support by
+      in-app chat, help-centre chat and e-mail, stated as available 24/7; it names no swap provider or fee.
+    sources:
+      - src-bitcoin-com-help-swap
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/5344050-quickly-swap-between-cryptocurrencies
+  - id: ev-029
+    statement:
+      The Wallet Service Terms (last updated 10 Mar 2021) state the Wallet is published by Saint Bitts LLC,
+      that Bitcoin.com never takes custody of virtual currency in a Wallet, and that the Wallet software generates
+      the key pair and the user must keep backups outside the services.
+    sources:
+      - src-bitcoin-com-wallet-service-terms
+    retrieved_on: '2026-10-09'
+    url: https://www.bitcoin.com/legal/wallet-service-terms/
+  - id: ev-030
+    statement:
+      Section 5.1 of the Wallet Service Terms states that Bitcoin.com does not receive or store the Wallet
+      password, keys, network addresses or transaction history and cannot help retrieve the password.
+    sources:
+      - src-bitcoin-com-wallet-service-terms
+    retrieved_on: '2026-10-09'
+    url: https://www.bitcoin.com/legal/wallet-service-terms/
+  - id: ev-031
+    statement:
+      Section 6.1 of the Wallet Service Terms states that no fee is currently charged for receiving, sending
+      or controlling virtual currency, that fees may be introduced and would be shown before they are incurred, and
+      that network fees apply.
+    sources:
+      - src-bitcoin-com-wallet-service-terms
+    retrieved_on: '2026-10-09'
+    url: https://www.bitcoin.com/legal/wallet-service-terms/
+  - id: ev-032
+    statement:
+      The Bitcoin.com User Agreement (last updated 30 Jan 2025) is between Saint Bitts LLC and the user,
+      contains an arbitration clause with jury-trial and class-action waivers, and names support@bitcoin.com as contact;
+      the opened text names no governing law, registered address or company number.
+    sources:
+      - src-bitcoin-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.bitcoin.com/legal/user-agreement/
+  - id: ev-033
+    statement:
+      Section 7 of the User Agreement states that on-ramp, off-ramp and exchange transactions are handled
+      exclusively by third-party providers under their own terms, which may require identity documents for KYC/AML,
+      and that some services require a Bitcoin.com account and its Compliance Program.
+    sources:
+      - src-bitcoin-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.bitcoin.com/legal/user-agreement/
+  - id: ev-034
+    statement:
+      The Wallet Privacy Policy (published 10 Mar 2021, page modified 6 Aug 2026) states Saint Bitts LLC
+      operates the app as data controller, collects device type, unique device ID, IP address and operating system
+      automatically, and names Leanplum (usage tracking) and ActiveCampaign (marketing) as service providers.
+    sources:
+      - src-bitcoin-com-wallet-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://www.bitcoin.com/legal/wallet-privacy-policy/
+  - id: ev-035
+    statement:
+      The latest Exodus Privacy report for com.bitcoin.mwallet is for version 9.5.2 (created 24 Jan 2026)
+      and finds 8 tracker signatures (Amplitude, Branch, Bugsnag, Google AdMob, Google Firebase Analytics, Huawei
+      Mobile Services Core, OneSignal, OpenTelemetry) and 43 permissions, including READ_CONTACTS, RECORD_AUDIO, CAMERA
+      and the advertising ID and attribution permissions.
+    sources:
+      - src-exodus-privacy-com-bitcoin-mwallet
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.bitcoin.mwallet/latest/
+  - id: ev-036
+    statement:
+      The Google Play data safety section declares data shared with third parties (purchase history, name,
+      e-mail, user IDs, address, phone number, for fraud prevention, compliance and account management) and data collected
+      (crash logs, diagnostics, e-mail, user IDs used also for advertising or marketing, optional device IDs); encrypted
+      in transit; deletion can be requested.
+    sources:
+      - src-gplay-datasafety-com-bitcoin-mwallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.bitcoin.mwallet
+  - id: ev-037
+    statement:
+      'The App Store privacy label declares data not linked to the user: identifiers (user ID, device ID),
+      usage data (product interaction) and diagnostics, used for analytics and app functionality; no "Data Used to
+      Track You" category is declared.'
+    sources:
+      - src-apple-appstore-page-bitcoin-com-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/id1252903728
+  - id: ev-038
+    statement:
+      The App Store page lists English and 23 more languages including German and Spanish, requires iOS 16.0
+      or later, size 325.3 MB, seller Saint Bitts LLC.
+    sources:
+      - src-apple-appstore-page-bitcoin-com-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/id1252903728
+  - id: ev-039
+    statement:
+      The ESMA interim MiCA register lists MoonPay Europe B.V. (AFM, Netherlands) as an authorised CASP;
+      it lists no entry for Saint Bitts LLC, Bitcoin.com or Onramper.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-040
+    statement: The Coinspect Wallet Security Ranking page (retrieved 9 Oct 2026) does not list the Bitcoin.com Wallet.
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-041
+    statement: The walletsrecovery.org data file (last updated 2026-06-09) contains no entry for the Bitcoin.com Wallet.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-042
+    statement:
+      The help article "Sell crypto using MoonPay FAQ" (2 Sep 2026) states that in-app selling is provided
+      by MoonPay in the US (by state), EU countries, the UK and other regions, requires KYC and a linked bank account,
+      and that the network fee and MoonPay fee are shown before confirmation.
+    sources:
+      - src-bitcoin-com-help-sell-moonpay
+    retrieved_on: '2026-10-09'
+    url: https://support.bitcoin.com/en/articles/4531370-sell-crypto-using-moonpay-faq
+  - id: ev-043
+    statement: SEC EDGAR company search for "saint bitts" returned "No matching companies" on 9 Oct 2026.
+    sources:
+      - src-sec-edgar-search-saint-bitts
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/cgi-bin/browse-edgar?company=saint+bitts&type=&dateb=&owner=include&count=40&action=getcompany
+  - id: ev-044
+    statement:
+      App Store lookup in the DE storefront (29 Oct 2026) returns "Bitcoin.com Crypto Wallet" version 9.43.0,
+      released 26 Oct 2026, seller Saint Bitts LLC, minimum iOS 16.0, 24 language codes; Google Play queried for Germany
+      shows com.bitcoin.mwallet 9.43.1, updated 28 Oct 2026, developer "Bitcoin.com Developer", contains ads, no in-app
+      purchases. The restricted-countries article (14 Aug 2025) excludes no EU state from buy and sell; MoonPay provides
+      selling in EU countries (ev-042). Updates ev-001 and ev-002.
+    sources:
+      - src-apple-lookup-bitcoin-com-wallet
+      - src-gplay-listing-com-bitcoin-mwallet
+      - src-bitcoin-com-help-restricted-countries
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1252903728&country=de
+  - id: ev-045
+    statement:
+      The help centre (226 English articles, 29 Oct 2026) has no article on the first-run welcome screen;
+      set-up is covered only by tutorial videos (cloud backup, new personal wallet, shared wallet); a Bitcoin.com
+      account (e-mail, Google or Apple) is created in settings (ev-017) and the multiple-devices article (22 Jul 2026)
+      imports each BTC or BCH wallet by its 12-word phrase. The order and highlighting of the first-run options in
+      9.43 are not documented.
+    sources:
+      - src-bitcoin-com-support-sitemap
+      - src-bitcoin-com-help-multiple-devices
+    retrieved_on: '2026-10-29'
+    url: https://support.bitcoin.com/en/articles/3680126-how-do-i-setup-my-wallet-on-multiple-devices
+  - id: ev-046
+    statement:
+      The help article "How to Import MultiSig Wallets to Desktop" (22 Jul 2026) shows a "Wallet Service
+      URL" under advanced import options and requires https://bws.bitcoin.com/bws/api for BTC and https://bwscash.bitcoin.com/bws/api
+      for BCH multisig wallets, i.e. shared wallets are coordinated through the provider's wallet service.
+    sources:
+      - src-bitcoin-com-help-import-multisig-desktop
+    retrieved_on: '2026-10-29'
+    url: https://support.bitcoin.com/en/articles/3730191-how-to-import-multisig-wallets-to-desktop
+  - id: ev-047
+    statement:
+      The help article "Send Multisig via Electron Cash" (30 Jun 2023) describes, for use when the provider's
+      desktop wallet is down, re-creating a BCH multisig wallet in Electron Cash from the exported BIP39 seed (derivation
+      changed from 145 to 0) and the other copayers' extended public keys, and passing partially signed transaction
+      files between cosigners; no PSBT or descriptor export for BTC multisig is documented.
+    sources:
+      - src-bitcoin-com-help-multisig-electron-cash
+    retrieved_on: '2026-10-29'
+    url: https://support.bitcoin.com/en/articles/4954773-send-multisig-via-electron-cash
+  - id: ev-048
+    statement:
+      The help article "Reusing Addresses" (3 Jul 2023) states the app can create new addresses in a few
+      taps and can be set up to generate a new address on every receipt; together with ev-021 (turning off "Re-use
+      deposit address"), address reuse is a setting whose default is not stated.
+    sources:
+      - src-bitcoin-com-help-reusing-addresses
+    retrieved_on: '2026-10-29'
+    url: https://support.bitcoin.com/en/articles/3542797-reusing-addresses
+  - id: ev-049
+    statement:
+      The help article "How do I delete my wallet/account?" (14 Dec 2023) states anonymous usage data sharing
+      is disabled under Settings > App preferences > Privacy by ensuring "Share anonymous usage data" is deselected
+      (default not stated), and names Alchemy, Banxa, Mercuryo, MoonPay, Ramp, Simplex and Transak as third-party
+      on-ramp providers that may hold KYC data.
+    sources:
+      - src-bitcoin-com-help-delete-wallet-account
+    retrieved_on: '2026-10-29'
+    url: https://support.bitcoin.com/en/articles/3680120-how-do-i-delete-my-wallet-account
+  - id: ev-050
+    statement:
+      The help article on WalletConnect (10 Nov 2023) states the wallet connects to external dApps via WalletConnect
+      from mobile and desktop browsers and approves or denies their transaction requests in the app.
+    sources:
+      - src-bitcoin-com-help-walletconnect
+    retrieved_on: '2026-10-29'
+    url: https://support.bitcoin.com/en/articles/6533439-how-to-use-walletconnect-in-the-bitcoin-com-wallet
+  - id: ev-051
+    statement:
+      The swap article (updated 31 Jul 2026) describes swapping in the Trade tab without naming the swap
+      provider or any fee; apart from the Verse DEX (0.3%, ev-027) no swap fee or provider is published in the 226
+      English help articles.
+    sources:
+      - src-bitcoin-com-help-swap-trade
+      - src-bitcoin-com-support-sitemap
+    retrieved_on: '2026-10-29'
+    url: https://support.bitcoin.com/en/articles/3954100-how-to-swap-between-cryptocurrencies-in-the-bitcoin-com-wallet
+  - id: ev-052
+    statement:
+      The User Agreement (last updated 30 Jan 2025, unchanged 29 Oct 2026) is with Saint Bitts LLC and states
+      in 3.5 "We may close, terminate, enable, or disable any or all of the Services or your access to the Services
+      at any time and for any reason"; neither it nor the Wallet Service Terms (10 Mar 2021) state a governing law,
+      address or company number, or a clause on freezing balances; the Wallet Privacy Policy names no EU representative.
+    sources:
+      - src-bitcoin-com-user-agreement
+      - src-bitcoin-com-wallet-service-terms
+      - src-bitcoin-com-wallet-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://www.bitcoin.com/legal/user-agreement/
+  - id: ev-053
+    statement:
+      bitcoin.com publishes an RFC 9116 security.txt (29 Oct 2026) with contact security@bitcoin.com, expiring
+      21 Oct 2027; no bug-bounty programme, reward or scope naming the wallet app is published (bitcoin.com/bug-bounty
+      and /security return 404; WebSearch found none).
+    sources:
+      - src-bitcoin-com-security-txt
+    retrieved_on: '2026-10-29'
+    url: https://www.bitcoin.com/.well-known/security.txt
+  - id: ev-054
+    statement:
+      The Support Center sitemap (29 Oct 2026) lists 226 English help articles and 116 each in German and
+      Spanish (also French, Russian, Chinese); the App Store listing declares 24 languages.
+    sources:
+      - src-bitcoin-com-support-sitemap
+      - src-apple-lookup-bitcoin-com-wallet
+    retrieved_on: '2026-10-29'
+    url: https://support.bitcoin.com/sitemap.xml
+  - id: ev-055
+    statement:
+      WalletScrutiny (page last updated 28 Oct 2026) keeps the verdict "no source" for com.bitcoin.mwallet.
+      Updates ev-004.
+    sources:
+      - src-walletscrutiny-mobile-com-bitcoin-mwallet
+    retrieved_on: '2026-10-29'
+    url: https://walletscrutiny.com/mobile/com.bitcoin.mwallet/
+  - id: ev-056
+    statement: NVD keyword search "bitcoin.com" on 29 Oct 2026 returns 0 CVE records. Updates ev-008.
+    sources:
+      - src-nvd-search-bitcoin-com
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=bitcoin.com
+  - id: ev-057
+    statement:
+      IOSCO I-SCAN (searched 29 Oct 2026) has no warning for "Saint Bitts"; "bitcoin.com" returns 34 keyword
+      matches, none of the 33 shown naming Saint Bitts LLC or bitcoin.com as the warned firm (they concern other bitcoin-named
+      sites).
+    sources:
+      - src-iosco-iscan-search-bitcoin-com
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Saint%20Bitts
+  - id: ev-058
+    statement:
+      The ESMA interim MiCA register file (29 Oct 2026) lists MoonPay Europe B.V. (AFM), Nuvei Liquidity
+      UAB (Simplex, Bank of Lithuania), Ramp Swaps (Ireland) Limited (CBI) and EU Internet Ventures B.V. (BNXA, AFM);
+      it has no entry for Saint Bitts LLC, Bitcoin.com, Onramper, Alchemy, Mercuryo or Transak. Updates ev-039.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-059
+    statement:
+      The Coinspect Wallet Security Reports list (77 reports, 35 wallets; read 29 Oct 2026) has no report
+      on the Bitcoin.com Wallet. Updates ev-040.
+    sources:
+      - src-coinspect-wallet-reports-list
+    retrieved_on: '2026-10-29'
+    url: https://wallets.coinspect.com/reports/
+  - id: ev-060
+    statement:
+      Help article "How do I generate new receiving addresses?" (9 Nov 2023, re-read 30 Oct 2026) tells users
+      who want a new address on every receipt to go to Settings > Privacy settings and "Turn the Re-use deposit address
+      toggle off"; it does not state the toggle's default state, and the instruction is consistent with re-use being
+      on by default. The "Reusing Addresses" article (3 Jul 2023) calls automatic generation an option the user can
+      set up. Updates ev-021.
+    sources:
+      - src-bitcoin-com-help-new-receiving-addresses
+      - src-bitcoin-com-help-reusing-addresses
+    retrieved_on: '2026-10-30'
+    url: https://support.bitcoin.com/en/articles/3542822-how-do-i-generate-new-receiving-addresses
+  - id: ev-061
+    statement:
+      'Help article "Bitcoin.com Wallet app Security Features" (13 Nov 2023, re-read 30 Oct 2026): "You can
+      turn on App lock in Settings > App preferences"; spending authentication is a per-wallet toggle the user turns
+      on; the article says nothing about encryption at rest, Keystore/Keychain or device binding. Updates ev-010.'
+    sources:
+      - src-bitcoin-com-help-security-features
+    retrieved_on: '2026-10-30'
+    url: https://support.bitcoin.com/en/articles/3542809-bitcoin-com-wallet-app-security-features
+  - id: ev-062
+    statement:
+      'German App Store page of the app (read in Chrome 30 Oct 2026, version 9.43.0) names "Anbieter: Saint
+      Bitts LLC" and "Copyright © 2026 Bitcoin.com"; the page text shows no trader address, registration number or
+      country for the provider.'
+    sources:
+      - src-apple-appstore-page-de-bitcoin-com-wallet
+    retrieved_on: '2026-10-30'
+    url: https://apps.apple.com/de/app/bitcoin-com-crypto-wallet/id1252903728
+  - id: ev-063
+    statement:
+      'GLEIF LEI search (API, 30 Oct 2026) for the legal name "Saint Bitts LLC" and fuzzy "Saint Bitts":
+      no record. The websites of the St Kitts FSRC (fsrc.kn) and the Nevis FSRC (nevisfsrc.com) offer no public online
+      company search.'
+    sources:
+      - src-gleif-search-gap2-g8
+    retrieved_on: '2026-10-30'
+    url: https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Saint%20Bitts%20LLC
+  - id: ev-064
+    statement:
+      'IOSCO I-SCAN keyword searches of 30 Oct 2026: no warning for "Transak", "Mercuryo" or "Alchemy Pay".
+      ESMA CASPS.csv (392 entries, update 29 Oct 2026) and NCASP.csv: no entry for Transak, Mercuryo, Alchemy Pay
+      or Onramper; MoonPay Europe B.V. (AFM) and EU Internet Ventures B.V. (Banxa, AFM) are listed.'
+    sources:
+      - src-iosco-iscan-search-gap2-g8
+      - src-esma-mica-search-gap2-g8
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=Transak
+  - id: ev-065
+    statement:
+      'Help tutorials "Swap" and "Send & Receive" and the article "Sending cryptocurrencies" (14 May 2024),
+      re-read 30 Oct 2026: the swap flow ends with "REVIEW SWAP" and names no swap provider; the send flow ends with
+      "Confirm the details and slide the arrow to complete your send"; the text does not list what the confirmation
+      shows (the example is an image). The "Connect to a DApp" tutorial only describes approving the connection request,
+      not how signing requests are displayed.'
+    sources:
+      - src-bitcoin-com-help-tutorial-swap
+      - src-bitcoin-com-help-tutorial-send-receive
+      - src-bitcoin-com-help-sending-cryptocurrencies
+      - src-bitcoin-com-help-tutorial-connect-dapp
+    retrieved_on: '2026-10-30'
+    url: https://support.bitcoin.com/en/articles/6614750-sending-cryptocurrencies
+  - id: ev-066
+    statement:
+      'Help article "How to recover/import cryptocurrency wallets" (re-read 30 Oct 2026): manual restore
+      by choosing "Import from 12 word passphrase", the asset type and the 12 recovery words (or a recovery QR code);
+      no BIP-39 passphrase or advanced option is mentioned. The "Wallets, Add/Import" tutorial creates a wallet by
+      asset type and name only.'
+    sources:
+      - src-bitcoin-com-help-recover-import-wallets
+      - src-bitcoin-com-help-tutorial-wallets-add-import
+    retrieved_on: '2026-10-30'
+    url: https://support.bitcoin.com/en/articles/5344011-how-to-recover-import-cryptocurrency-wallets
+  - id: ev-067
+    statement:
+      'The help page "Bitcoin.com Wallet Tutorial Videos" embeds official YouTube videos "How to create a
+      new personal wallet" (13 Dec 2022, 29 s) and "Bitcoin.com Wallet: How to manually back up your wallets" (16
+      Feb 2022, 35 s); their descriptions contain no narration or step list, and the videos were not viewed, so the
+      phrase-backup and word-check steps are not established from them.'
+    sources:
+      - src-bitcoin-com-help-tutorial-videos
+    retrieved_on: '2026-10-30'
+    url: https://support.bitcoin.com/en/articles/6549563-bitcoin-com-wallet-tutorial-videos
+  - id: ev-068
+    statement:
+      bitcoin.com security.txt (retrieved 30 Oct 2026) contains only Contact (security@bitcoin.com), Expires
+      (21 Oct 2027), Preferred-Languages and Canonical; it has no Policy, Acknowledgments or bounty link. bugcrowd.com/engagements/bitcoin-com
+      returns HTTP 404; Immunefi pages are client-rendered and were not read; the HackerOne directory was not queried
+      (bot check).
+    sources:
+      - src-bitcoin-com-security-txt
+    retrieved_on: '2026-10-30'
+    url: https://www.bitcoin.com/.well-known/security.txt
+  - id: ev-069
+    statement:
+      'MoonPay Europe Pricing Disclosure (retrieved 30 Oct 2026): for users referred by a partner the MoonPay
+      fee is up to 4.5%; a partner-set "ecosystem fee" (at most 10%, typically 0-2%) may be charged on the partner''s
+      behalf and is shown as a line item before confirmation; MoonPay pays partners affiliate fees. Bitcoin.com''s
+      own share is not stated.'
+    sources:
+      - src-moonpay-europe-pricing-disclosure
+    retrieved_on: '2026-10-30'
+    url: https://www.moonpay.com/legal/europe_pricing_disclosure
+  - id: ev-070
+    statement:
+      'The latest Exodus Privacy report (version 9.5.2, 24 Jan 2026, Google Play) lists 43 permissions and
+      these trackers: Amplitude (analytics, profiling); Branch (analytics); Bugsnag (crash reporting); Google AdMob
+      (advertisement); Google Firebase Analytics (analytics); Huawei Mobile Services (HMS) Core (analytics, advertisement,
+      location); OneSignal (no category shown); OpenTelemetry (OpenCensus, OpenTracing) (analytics). Same version
+      and tracker list as ev-035.'
+    sources:
+      - src-exodus-privacy-com-bitcoin-mwallet
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.bitcoin.mwallet/latest/

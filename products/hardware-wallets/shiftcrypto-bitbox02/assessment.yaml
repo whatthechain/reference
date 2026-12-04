@@ -1,0 +1,364 @@
+product_id: hardware-wallets/shiftcrypto-bitbox02
+method_version: 1.5.0
+criteria:
+  security:
+    score: 72
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-018
+      - ev-019
+      - ev-022
+      - ev-023
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-087
+      - ev-093
+      - ev-096
+    sub_scores:
+      secure-element: 50
+      open-source: 100
+      audits: 0
+      track-record: 100
+      multisig-support: 100
+    reasons:
+      secure-element:
+        reason:
+          'A secure chip (ATECC608B per README; firmware also supports 608A and OPTIGA Trust M) takes part in unlocking
+          the encrypted seed and limits attempts: it gates access.'
+        not_higher: No CC certificate exists in the portal for these chips or the device.
+      open-source:
+        reason:
+          Firmware and BitBoxApp are Apache-2.0, and WhatTheChain reproduced the current firmware v9.27.1 (Multi and
+          Bitcoin-only) byte-for-byte with the maker's Docker build.
+      audits:
+        reason: No third-party audit report found after a recorded search; the 2026 AI-assisted review was internal.
+        not_higher:
+          No statement or report of a third-party audit of the BitBox02 or its firmware was found in the recorded
+          search; the maker's security-features page returned 403 and was not read.
+      track-record:
+        reason:
+          Within 36 months the only recorded flaws are the 2026 issues found in the maker's internal review, called
+          severe, fixed in v9.26.3/9.26.5 and disclosed with 'no reports of stolen funds'. SECURITY.md routes disclosures
+          to a bug-bounty programme covering the firmware, and the maker states researchers are rewarded. CVE-2019-18673 is
+          older.
+      multisig-support:
+        reason:
+          Multisig with Electrum, Specter, Sparrow, Nunchuk and Bitcoin Safe; the firmware registers wallet policies
+          (incl. Miniscript, Taproot) and shows multisig addresses on the device.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-12'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'
+  control:
+    score: 69
+    confidence: low
+    rationale:
+      "Confidence pass 2026-11-05: Electrum-LTC's BitBox02 plugin (ev-104) is independent Litecoin software, the
+      family whose absence kept provider dependence below 75; whether it still works with current firmware needs a test, so
+      the floor 50 stands and confidence is at most low (rule 9). Key control and exportability are confirmed by WalletScrutiny
+      and walletsrecovery.org."
+    evidence:
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-040
+      - ev-041
+      - ev-044
+      - ev-045
+      - ev-062
+      - ev-064
+      - ev-071
+      - ev-094
+      - ev-095
+      - ev-096
+      - ev-104
+      - ev-106
+    sub_scores:
+      key-control: 75
+      exportability: 75
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys generated from on-device entropy and held on the device; no service receives key material. The Lightning
+          hot wallet is separate.
+        not_higher: No dice or user-entropy option per recorded changelog search.
+      exportability:
+        reason:
+          The default setup writes BitBox's own microSD backup file, but the device can show the BIP-39 words of its
+          one seed at any time (Manage device, Show recovery words), which counts as a standard-seed backup (score review
+          2026-11-10, as mobile ruling 9a); walletsrecovery.org lists standard BIP-49/84/48/86 paths and marks external recovery
+          documented (one).
+        not_higher: Restore is not documented in wallets of two other makers, each named.
+        evidence:
+          - ev-106
+          - ev-034
+      provider-dependence:
+        reason:
+          No account. Independent software covers Bitcoin (HWI, Sparrow, Electrum and others), Ethereum (Rabby, MyEtherWallet)
+          and Cardano (NuFi, AdaLite per maker), but none is shown for Litecoin, which the Multi edition supports in the BitBoxApp.
+        not_higher: No independent Litecoin software is shown working with current firmware; Electrum-LTC's plugin is untested.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-05'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-048
+      - ev-049
+      - ev-088
+      - ev-097
+    sub_scores:
+      device-price: 75
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason: 'German storefront 14 Oct 2026: EUR 149.00 incl. 19 % VAT (both editions).'
+        not_higher: EUR 149.00, above EUR 80.
+      in-app-fees:
+        reason:
+          SwapKit swaps carry a stated 1.5 % fee, but for the purchase partners (MoonPay, BTC Direct, Pocket Bitcoin,
+          Bittr) the maker states no fee and does not publish whether it takes a share.
+        not_higher:
+          The maker does not publish whether it takes a share of purchases through MoonPay, BTC Direct, Pocket Bitcoin
+          or Bittr.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 70
+    confidence: medium
+    rationale:
+      "Confidence pass 2026-11-05: confidence medium (app code read, the app screens not observed; Bittr's licence
+      not checked)."
+    evidence:
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-052
+      - ev-053
+      - ev-098
+      - ev-102
+      - ev-103
+    sub_scores:
+      manufacturer-jurisdiction: 100
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason: Shift Crypto AG verified in Zefix (CHE-498.818.196); terms name it and Swiss law.
+      built-in-services-compliance:
+        reason:
+          MoonPay, BTC Direct, Coinfinity and Relai are in the MiCA register; the app code at the store version (read
+          2026-11-05) names the swap providers in the quote flow; SwapKit, its DeFi providers and Pocket Bitcoin are not in
+          the MiCA register; Bittr's licence not checked.
+        not_higher:
+          SwapKit, its DeFi providers and Pocket Bitcoin were not found in the MiCA register; Bittr's licence was
+          not checked.
+        evidence:
+          - ev-102
+          - ev-103
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 92
+    confidence: high
+    evidence:
+      - ev-045
+      - ev-056
+      - ev-061
+      - ev-062
+      - ev-063
+      - ev-076
+      - ev-077
+      - ev-079
+      - ev-080
+      - ev-092
+      - ev-099
+      - ev-100
+    sub_scores:
+      telemetry: 100
+      address-handling: 75
+      network-connections: 100
+    reasons:
+      telemetry:
+        reason:
+          'No telemetry: Exodus finds 0 trackers in the current app 4.52.0, the traffic test saw no analytics or crash
+          host, and the privacy policy states none are embedded.'
+      address-handling:
+        reason:
+          Fresh address per receive (verified on device); Shift Crypto Electrum servers learn scripthashes by default;
+          own Electrum server configurable for Bitcoin.
+        not_higher: Ethereum goes through the Etherscan proxy without an own-node option, so not every family.
+      network-connections:
+        reason:
+          Privacy policy names Shift Crypto back-end, Etherscan and partner services; Tor/SOCKS proxy setting confirmed
+          to route all back-end traffic; traffic test found only shiftcrypto.io hosts, no unnamed operator.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      address-handling:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: 54
+    confidence: medium
+    evidence:
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-067
+      - ev-070
+      - ev-081
+      - ev-083
+      - ev-084
+      - ev-085
+      - ev-091
+    sub_scores:
+      setup: null
+      error-tolerance: 50
+      recovery-flow: 25
+      documentation: 100
+    reasons:
+      setup:
+        reason: Simulator counted screens; no time, no first receipt.
+      error-tolerance:
+        reason:
+          'Full address and amount on the device, but unknown EVM contract calls are signable after warnings as raw
+          hex with no setting to enable: blind signing on by default for contract transactions.'
+        not_higher: Unknown EVM contract calls are signable as raw hex by default, without an opt-in setting.
+      recovery-flow:
+        reason:
+          Default setup writes a microSD backup and finishes without a check ('Check backup' is optional later). The
+          advanced recovery-words path quizzes every word but is not the default.
+        not_higher: The default microSD setup has no backup check, not even a skippable one.
+      documentation:
+        reason: Help centre in DE, EN and ES with 2026 updates; app has DE and ES; contact-form support in EN/DE/ES.
+    basis:
+      setup:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  recovery:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: passphrase option and recovery without the maker rest on the maker's
+      documents and are confirmed by walletsrecovery.org (re-read today, unchanged); no multi-share standard, as before."
+    evidence:
+      - ev-034
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-044
+      - ev-101
+    reasons:
+      recovery:
+        reason:
+          BIP-39 with passphrase; external recovery documented on walletsrecovery.org; microSD backup readable with
+          an open-source tool.
+        not_higher: No SLIP-39 or codex32 multi-share backup.
+        evidence:
+          - ev-034
+          - ev-040
+          - ev-041
+          - ev-042
+          - ev-044
+          - ev-101
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: the deciding facts rest on the maker's own documentation and
+      are confirmed by the independent programs' own source or docs recorded in the evidence (the independent party for this
+      criterion)."
+    evidence:
+      - ev-073
+      - ev-096
+    reasons:
+      compatibility:
+        reason:
+          Many independent programs name the BitBox02 (Sparrow, Specter, Electrum, Bitcoin Safe, Keeper, Nunchuk, Liana,
+          Rabby).
+        not_higher: Not supported on iOS.
+        evidence:
+          - ev-073
+          - ev-096
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-11-05'

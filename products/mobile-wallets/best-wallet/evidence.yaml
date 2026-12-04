@@ -1,0 +1,530 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/best-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns Best: Bitcoin & Crypto Wallet (id 6451312105), version 2.22.1 released 2026-09-30, seller BEST WEB3 EOOD, developer name Best Web3, Inc., price 0, in the US, DE,
+      AT, CH and ES storefronts; the GB storefront returns no result; first release 2023-08-02.'
+    sources:
+      - src-apple-lookup-best-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=6451312105&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for com.bestwallet.mobile shows version 2.22.1, last updated 25 Sep 2026, developer BEST WALLET EOOD, 500,000+ installs, released 24 Jul 2023, contains ads, no in-app
+      purchases, content rating Mature 17+; the listing does not state per-country availability.
+    sources:
+      - src-gplay-listing-com-bestwallet-mobile
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bestwallet.mobile
+  - id: ev-003
+    statement:
+      Best Wallet help article 'Which Countries is Best Wallet Available In?' (updated 26 Mar 2026) lists the United Kingdom '(for iOS and Android devices)' first among countries where the app
+      may not be available to download or update 'due to regulatory restraints', followed by China, Türkiye, UAE and about 40 others.
+    sources:
+      - src-best-wallet-help-countries
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/which-countries-is-best-wallet-available-in-67ltcz/
+  - id: ev-004
+    statement: App Store page states the iOS app requires iOS 15.0 or later; app size 218 MB; the lookup lists one language code (EN) for the iOS build (version 2.22.1).
+    sources:
+      - src-apple-appstore-page-best-wallet
+      - src-apple-lookup-best-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/best-bitcoin-crypto-wallet/id6451312105
+  - id: ev-005
+    statement:
+      The Google Play description (retrieved 9 Oct 2026) describes the app as a non-custodial wallet with 'MPC security, two-factor authentication, and Fireblocks-backed crypto wallet
+      insurance', 1,000+ tokens, swaps, staking with partners and multi-wallet management.
+    sources:
+      - src-gplay-listing-com-bestwallet-mobile
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bestwallet.mobile
+  - id: ev-006
+    statement:
+      "Best Wallet help article 'Why Best Wallet Doesn't Have A Seed Phrase' (updated 26 Mar 2026) states the private key is split by MPC into two shares: one stored on the device and the other
+      'handled by Best Wallet and can only be accessed when you approve transactions'; no seed phrase is provided."
+    sources:
+      - src-best-wallet-help-no-seed-phrase
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/why-best-wallet-doesnt-have-a-seed-phrase-elufcq/
+  - id: ev-007
+    statement:
+      Best Wallet help article on MPC (updated 26 Mar 2026) states a user holds one key share on the device and can back up another share to cloud storage, that 'Best Wallet cannot view,
+      access, or use the other share', and lists 'your device, your cloud backup, a remote server' as possible share locations; this differs from the two-share description in the seed-phrase article
+      (contested within maker documentation).
+    sources:
+      - src-best-wallet-help-mpc
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/understanding-multi-party-computation-mpc-c660j3/
+  - id: ev-008
+    statement:
+      Best Wallet help article (updated 3 Apr 2026) states that new multi-chain wallets support cloud backups and 'MPC security via Fireblocks', while legacy 'Main Wallet (old)' EVM-only
+      wallets from before the migration remain separate wallets.
+    sources:
+      - src-best-wallet-help-new-vs-old-main-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/understanding-your-new-main-wallet-vs-your-old-main-wallet-yo79r3/
+  - id: ev-009
+    statement: Best Wallet help article states Best Wallet does not hold user funds and cannot access or transact them 'even at your request'.
+    sources:
+      - src-best-wallet-help-hold-funds
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/does-best-wallet-hold-my-funds-zrwe4/
+  - id: ev-010
+    statement:
+      Best Wallet setup guide states an account is created with an e-mail address or a Google or Apple account, followed by a passcode, optional Face ID and push notifications; the wallet has
+      no seed phrase and 'your login method (Email, Apple, or Google) and your backup' are required for access.
+    sources:
+      - src-best-wallet-help-set-up
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-set-up-your-best-wallet-s51zy8/
+  - id: ev-011
+    statement: Best Wallet help article states account creation has no KYC but requires an e-mail address or an Apple/Google account.
+    sources:
+      - src-best-wallet-help-kyc
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/does-best-wallet-have-a-kyc-process-1xllczp/
+  - id: ev-012
+    statement:
+      Best Wallet security tips (updated 26 Mar 2026) state users set a 4-digit passcode at sign-up and can enable two-factor authentication; the 2FA guide states 2FA uses SMS codes to the
+      user's phone number; storage in Android Keystore/StrongBox or the Secure Enclave is not documented.
+    sources:
+      - src-best-wallet-help-keep-secure
+      - src-best-wallet-help-2fa
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-keep-your-best-wallet-app-secure-1bp1rna/
+  - id: ev-013
+    statement: Best Wallet help article states the app must be unlocked with passcode or biometrics on each opening and relocks after an auto-lock timer configurable from immediately to 30 minutes.
+    sources:
+      - src-best-wallet-help-auto-lock
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-change-the-auto-lock-timer-in-best-wallet-fdy0de/
+  - id: ev-014
+    statement:
+      "No public source repository for the Best Wallet app was found; WalletScrutiny pages for com.bestwallet.mobile under /android/, /mobile/ and /archive/ returned HTTP 404 on 9 Oct 2026 (census
+      channel note: archived 'nobtc' entry)."
+    sources:
+      - src-gplay-listing-com-bestwallet-mobile
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/android/com.bestwallet.mobile/
+  - id: ev-015
+    statement:
+      "CertiK Skynet's Best Wallet (BEST) page lists two engagements, 'Best Wallet - Pentesting' and 'Best Wallet - Audit'; the latest (requested 26 Feb 2025, revised 1 Jul 2025; dynamic testing,
+      manual review, testnet deployment) reports 12 findings: 0 critical, 0 major, 1 medium (information disclosure, resolved), 9 minor security misconfiguration (4 acknowledged, 5 resolved) and 2 informational."
+    sources:
+      - src-certik-skynet-best-wallet
+    retrieved_on: '2026-10-09'
+    url: https://skynet.certik.com/projects/best-wallet
+  - id: ev-016
+    statement: Best Wallet security tips state 'Best Wallet has passed a CertiK audit for security' (maker claim); the CertiK page does not state the app version tested.
+    sources:
+      - src-best-wallet-help-keep-secure
+      - src-certik-skynet-best-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-keep-your-best-wallet-app-secure-1bp1rna/
+  - id: ev-017
+    statement: NVD CVE API keyword search for 'best wallet' returned 1 result (CVE-2024-1690, a WordPress plugin named TeraWallet), unrelated to the Best Wallet app.
+    sources:
+      - src-nvd-search-best-wallet
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=best%20wallet
+  - id: ev-018
+    statement:
+      The FCA Warning List entry 'Best Wallet / bestwallet.com / bestwallettoken.com' (first published and last updated 13 Mar 2025) states the firm is not authorised by the FCA, may be
+      targeting people in the UK and may be providing or promoting financial services or products without permission; it lists the GB App Store and Google Play links of the app.
+    sources:
+      - src-fca-warning-best-wallet
+    retrieved_on: '2026-10-09'
+    url: https://www.fca.org.uk/news/warnings/best-wallet-bestwalletcom-bestwallettokencom
+  - id: ev-019
+    statement:
+      Best Wallet help article describes exporting a multi-chain wallet's private keys, one per blockchain, after acknowledging risks and 'benefits you'll lose'; the stated purpose is to
+      recover and import the wallet outside Best Wallet.
+    sources:
+      - src-best-wallet-help-export-private-keys
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-export-your-multi-chain-wallets-private-keys-2yir09/
+  - id: ev-020
+    statement:
+      Best Wallet import guide states only EVM wallet imports are supported (via private key or 12-word recovery phrase, e.g. from MetaMask, Exodus or Trust Wallet), shown on Ethereum, BNB
+      Smart Chain and Polygon.
+    sources:
+      - src-best-wallet-help-import-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-import-a-wallet-into-best-wallet-o72xz3/
+  - id: ev-021
+    statement:
+      Best Wallet backup guide states that after logging out, changing devices or uninstalling, a wallet without a cloud backup cannot be recovered 'even with your login details' and access to
+      funds is permanently lost.
+    sources:
+      - src-best-wallet-help-cloud-backup
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-back-up-your-multi-chain-wallet-1xebjau/
+  - id: ev-022
+    statement:
+      Best Wallet restore guide requires logging in with the same e-mail/Google/Apple account, choosing 'Restore Wallet From Backup' and entering a secret word; restoring revokes access on the
+      old device.
+    sources:
+      - src-best-wallet-help-cloud-restore
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-recover-your-wallet-from-a-cloud-backup-19y4w4t/
+  - id: ev-023
+    statement: Best Wallet manual-restore guide states restores with the alphanumeric backup key or uploaded backup file are supported only for Google Drive backups; iCloud support is planned.
+    sources:
+      - src-best-wallet-help-manual-restore
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-manually-restore-your-best-wallet-with-a-backup-1n3smtk/
+  - id: ev-024
+    statement: Best Wallet countries article advises users in regions where the app was withdrawn never to uninstall it, because they could not re-download it to access their account.
+    sources:
+      - src-best-wallet-help-countries
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/which-countries-is-best-wallet-available-in-67ltcz/
+  - id: ev-025
+    statement: App Store and Google Play list the app as free; Google Play shows no in-app purchases and flags that the app contains ads (retrieved 9 Oct 2026).
+    sources:
+      - src-apple-lookup-best-wallet
+      - src-gplay-listing-com-bestwallet-mobile
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bestwallet.mobile
+  - id: ev-026
+    statement:
+      Best Wallet fee article (updated 26 Mar 2026) states Best Wallet charges no upfront service or platform fees; users pay gas, provider fees on some cross-chain swaps and provider
+      processing fees when buying, which Best Wallet 'does not set or receive'.
+    sources:
+      - src-best-wallet-help-fees
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/does-best-wallet-charge-fees-6l2ywx/
+  - id: ev-027
+    statement: Best Wallet provider-fee article names decentralized aggregators 'like 0x, 1inch, or similar' as swap providers whose fees are shown before confirmation.
+    sources:
+      - src-best-wallet-help-provider-fees
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/what-are-provider-fees-5bkftc/
+  - id: ev-028
+    statement: Best Wallet help article states purchases run through the Onramper widget, which aggregates about 20 on-ramp providers and selects one using 70 factors; the providers are not named.
+    sources:
+      - src-best-wallet-help-onramper
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/what-is-onramper-1i4x59h/
+  - id: ev-029
+    statement:
+      Best Wallet's 'Upcoming Tokens' feature sells pre-launch and fair-launch tokens of third-party projects in-app, plus the Best Wallet Token pre-launch sale run by Best Wallet itself; the
+      maker states projects are 'vetted'.
+    sources:
+      - src-best-wallet-help-upcoming-tokens
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/what-are-upcoming-tokens-1uk2ayt/
+  - id: ev-030
+    statement:
+      "Store listings name three entities: BEST WALLET EOOD (Google Play developer), BEST WEB3 EOOD (App Store seller) and Best Web3, Inc. (App Store developer name); 'EOOD' is a Bulgarian single-member
+      company form, but no register entry was opened and the terms of service could not be retrieved."
+    sources:
+      - src-gplay-listing-com-bestwallet-mobile
+      - src-apple-lookup-best-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.bestwallet.mobile
+  - id: ev-031
+    statement: The ESMA interim MiCA CASP register file (retrieved 9 Oct 2026) has no entry for Best Wallet, Best Web3 or Onramper.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-032
+    statement: "Google Play data safety section declares no data shared; data collected: crash logs (analytics); 'Data isn't encrypted' in transit; deletion can be requested."
+    sources:
+      - src-gplay-datasafety-com-bestwallet-mobile
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.bestwallet.mobile
+  - id: ev-033
+    statement:
+      'The App Store privacy label (developer Best Web3, Inc.) declares data not linked to the user: contact info (e-mail address, phone number), usage data (product interaction) and diagnostics
+      (crash and performance data), used for analytics and app functionality.'
+    sources:
+      - src-apple-appstore-page-best-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/best-bitcoin-crypto-wallet/id6451312105
+  - id: ev-034
+    statement:
+      The Best Wallet privacy policy and terms (bestwallet.com) returned a Cloudflare challenge page (HTTP 403) on 9 Oct 2026, and the Exodus Privacy report for com.bestwallet.mobile returned
+      no content, so neither could be recorded.
+    sources:
+      - src-gplay-datasafety-com-bestwallet-mobile
+    retrieved_on: '2026-10-09'
+    url: https://bestwallet.com/privacy-policy
+  - id: ev-035
+    statement: Best Wallet receive guide states each wallet has one address per blockchain (one for Ethereum, one for Bitcoin, and so on); rotation of Bitcoin receive addresses is not documented.
+    sources:
+      - src-best-wallet-help-centre-index
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-receive-bitcoin-in-best-wallet-1yhjgmx/
+  - id: ev-036
+    statement:
+      Best Wallet help centre (Crisp) had 12 categories and 179 English articles on 9 Oct 2026, most marked 'Updated on' 25–27 Mar 2026 and some in Apr 2026; support via in-app live chat and
+      contact@bestwallet.com.
+    sources:
+      - src-best-wallet-help-centre-index
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/
+  - id: ev-037
+    statement:
+      Best Wallet language article lists in-app languages Japanese, Korean, English, Italian, French, Spanish, Portuguese, Russian, Polish and German, while its introduction says the app is
+      'only available in English and Japanese'; the App Store lookup lists only EN.
+    sources:
+      - src-best-wallet-help-languages
+      - src-apple-lookup-best-wallet
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/best-wallet-app-language-availability-1akf8z3/
+  - id: ev-038
+    statement:
+      Best Wallet help article on connecting to desktop dApps describes WalletConnect QR connections and warns that approving transactions on phishing sites can lead to stolen funds; it gives
+      online crypto casinos as an example use.
+    sources:
+      - src-best-wallet-help-connect-dapps
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/how-to-connect-your-best-wallet-to-desktop-websites-dapps-2si1my/
+  - id: ev-039
+    statement: Best Wallet lists Android devices with known issues (Samsung Galaxy A13, Infinix Smart HD, Redmi Note 9 Pro, Samsung J6).
+    sources:
+      - src-best-wallet-help-unsupported-devices
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/why-best-wallet-may-not-work-on-your-device-1cus7c3/
+  - id: ev-040
+    statement:
+      Best Wallet networks article states multi-chain wallets support Ethereum, Bitcoin, Base, BNB Smart Chain, Polygon and Solana, and legacy EVM-only wallets support Ethereum, BNB Smart Chain
+      and Polygon.
+    sources:
+      - src-best-wallet-help-networks
+      - src-best-wallet-help-multichain-vs-evm
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/article/which-crypto-networks-does-best-wallet-support-xz61go/
+  - id: ev-041
+    statement: No hardware wallet support is documented in the 179 Best Wallet help articles (no mention of Ledger or other devices).
+    sources:
+      - src-best-wallet-help-centre-index
+    retrieved_on: '2026-10-09'
+    url: https://help.bestwallet.com/en/
+  - id: ev-042
+    statement:
+      'Exodus Privacy report for com.bestwallet.mobile (the Android app), version 2.17.1, created Jan. 24, 2026, 9:30 a.m.: 6 tracker code signatures found (Google CrashLytics, Google Firebase Analytics,
+      Huawei Mobile Services (HMS) Core, Segment, Sentry, Singular) and 29 declared permissions. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-bestwallet-mobile
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.bestwallet.mobile/latest/
+  - id: ev-043
+    statement:
+      'App Store lookup in the DE storefront (29 Oct 2026) returns "Best: Bitcoin & Crypto Wallet" version 2.22.1, released 30 Sep 2026 (release notes in German), seller BEST WEB3 EOOD, developer
+      name Best Web3, Inc., minimum iOS 15.0, declared language EN; Google Play queried for Germany shows com.bestwallet.mobile 2.22.1, updated 25 Sep 2026, developer BEST WALLET EOOD, contains ads, no in-app
+      purchases. The help article on countries (29 Oct 2026) does not list Germany or another EU state among regions where the app may be unavailable; no German or EU limitation of functions is documented.
+      Updates ev-001 and ev-002.'
+    sources:
+      - src-apple-lookup-best-wallet
+      - src-gplay-listing-com-bestwallet-mobile
+      - src-best-wallet-help-countries
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=6451312105&country=de
+  - id: ev-044
+    statement:
+      The set-up guide (updated 25 Mar 2026) starts with "Get Started" and account creation with e-mail, Google or Apple; the multi-chain MPC wallet and its private keys are created during
+      sign-up, followed by a passcode, optional Face ID and notifications; a cloud backup is described as a later step; the wallet has no seed phrase. No seed-wallet option at sign-up is described
+      (EVM-only wallets can be imported later). Updates ev-010.
+    sources:
+      - src-best-wallet-help-set-up
+    retrieved_on: '2026-10-29'
+    url: https://help.bestwallet.com/en/article/how-to-set-up-your-best-wallet-s51zy8/
+  - id: ev-045
+    statement:
+      The help article on biometrics (updated 26 Mar 2026) states the app uses the device's Face ID or fingerprint, if switched on, to authenticate actions such as sending and access to private
+      keys, otherwise the Best Wallet passcode; the help centre (179 articles) does not state how the device key share is stored (Keychain/Secure Enclave or Android Keystore) or whether it is
+      device-bound.
+    sources:
+      - src-best-wallet-help-biometrics
+      - src-best-wallet-help-centre-index
+    retrieved_on: '2026-10-29'
+    url: https://help.bestwallet.com/en/article/how-to-turn-onoff-biometrics-in-best-wallet-1663fvk/
+  - id: ev-046
+    statement:
+      The help article on cloud backup details (updated 26 Mar 2026) states the backup is stored in the user's own iCloud or Google Drive, "never Best Wallet's", and advises securing it with a
+      secret word; the MPC article (26 Mar 2026) states the user's key share is stored on the device or personal cloud storage, while the seed-phrase article (26 Mar 2026) states the other share "is
+      handled by Best Wallet and can only be accessed when you approve transactions".
+    sources:
+      - src-best-wallet-help-cloud-backup-details
+      - src-best-wallet-help-mpc
+      - src-best-wallet-help-no-seed-phrase
+    retrieved_on: '2026-10-29'
+    url: https://help.bestwallet.com/en/article/how-to-view-your-cloud-backup-details-in-best-wallet-4bscmj/
+  - id: ev-047
+    statement:
+      The Terms of Service (last modified June 2026; read in a browser 29 Oct 2026) are issued by Best Wallet LTD (BVI Company Number 2206793, Road Town, Tortola) and/or its affiliates; they
+      are governed by the laws of the British Virgin Islands with BVI IAC arbitration seated in Road Town and, for proceedings outside arbitration, exclusive jurisdiction of courts in Bulgaria; they
+      state "Best Wallet is not regulated under Markets in Crypto-Assets Regulation (MiCA) or any national law implementing it".
+    sources:
+      - src-best-wallet-terms-of-service
+    retrieved_on: '2026-10-29'
+    url: https://bestwallet.com/en/terms-and-conditions/
+  - id: ev-048
+    statement:
+      The Terms (June 2026) state the provider does not possess custody or control over wallet contents, "retain[s] the right to deny access or usage of Best Wallet to certain individuals", may
+      modify or discontinue any portion of the Services at any time, and that after termination access to funds depends on the user's backup; they contain no clause on freezing balances or blocking
+      addresses.
+    sources:
+      - src-best-wallet-terms-of-service
+    retrieved_on: '2026-10-29'
+    url: https://bestwallet.com/en/terms-and-conditions/
+  - id: ev-049
+    statement:
+      The Terms (June 2026) state in section 7(e) "Best Wallet does not impose fees. In certain cases, Best Wallet may impose fees (calculated on a percentage basis) for the use or access to
+      certain DApps or DEX", possibly shared with the DApp or DEX, and in section 19 that $BEST holders enjoy "reduced transaction and swap fees" and Best Card cashback; no percentage is published. The
+      help articles on fees (26 Mar 2026) state Best Wallet sets or receives no swap or purchase fees and that provider fees are shown before confirmation.
+    sources:
+      - src-best-wallet-terms-of-service
+      - src-best-wallet-help-fees
+      - src-best-wallet-help-provider-fees
+    retrieved_on: '2026-10-29'
+    url: https://bestwallet.com/en/terms-and-conditions/
+  - id: ev-050
+    statement:
+      The Privacy Policy (last revised June 2026; read in a browser 29 Oct 2026) names Best Wallet LTD (BVI 2206793) as data controller and names no EU entity or GDPR Art. 27 representative; it
+      lists recipients by category only (data warehouses, IT service providers, "data analytics and/or marketing agency", payment service providers) without names, uses data for statistical analysis and
+      marketing, and describes third-party site tracking.
+    sources:
+      - src-best-wallet-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://bestwallet.com/en/privacy-policy/
+  - id: ev-051
+    statement:
+      The send guide (updated 27 Mar 2026) states the app checks that the entered address is valid and shows a review step with address and amounts before sending; the smart-contract article
+      (26 Mar 2026) states dApp, DEX and staking interactions are shown under a generic "Smart Contract" label, with details in the history and on a block explorer; no transaction simulation or
+      malicious-address warning is described in the 179 help articles.
+    sources:
+      - src-best-wallet-help-send-crypto
+      - src-best-wallet-help-smart-contract-transactions
+      - src-best-wallet-help-centre-index
+    retrieved_on: '2026-10-29'
+    url: https://help.bestwallet.com/en/article/how-to-send-crypto-in-best-wallet-1egvkgg/
+  - id: ev-052
+    statement:
+      The cross-chain swap guide (updated 25 Mar 2026) states a "Preview Transaction" screen shows the amount to receive and the gas fee, and "View Details" shows the protocol fee (if
+      applicable), slippage and price impact before submission.
+    sources:
+      - src-best-wallet-help-cross-chain-swap
+    retrieved_on: '2026-10-29'
+    url: https://help.bestwallet.com/en/article/how-to-swap-crypto-cross-chain-in-best-wallet-1wa58yr/
+  - id: ev-053
+    statement:
+      'IOSCO I-SCAN (searched 29 Oct 2026, "Best Wallet") lists three warnings: Spain CNMV, 8 Sep 2025, "App BEST WALLET EOOD (bestwallet.mobile)", BEST WALLET TOKEN, bestwallettoken.com; Spain CNMV,
+      10 Jun 2025, Best Wallet EOO[D], bestwallet.com/es/; UK FCA, 19 Mar 2025, Best Wallet / bestwallet.com / bestwallettoken.com. No BaFin warning appears; "Onramper" returns no warning.'
+    sources:
+      - src-iosco-iscan-search-best-wallet
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Best%20Wallet
+  - id: ev-054
+    statement: The ESMA interim MiCA register file (downloaded 29 Oct 2026) has no entry for Best Wallet, Best Web3, Onramper or Fireblocks. Updates ev-031.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-055
+    statement: NVD keyword searches "best wallet" (only CVE-2024-1690, a WordPress plugin, unrelated) and "bestwallet" (0) on 29 Oct 2026 return no CVE for the app. Updates ev-017.
+    sources:
+      - src-nvd-search-best-wallet
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=bestwallet
+  - id: ev-056
+    statement: The Coinspect Wallet Security Reports list (77 reports, 35 wallets; read 29 Oct 2026) has no report on Best Wallet.
+    sources:
+      - src-coinspect-wallet-reports-list
+    retrieved_on: '2026-10-29'
+    url: https://wallets.coinspect.com/reports/
+  - id: ev-057
+    statement:
+      "Bug-bounty directories read 30 Oct 2026 list no programme for Best Wallet: Immunefi (page source, 152 programme slugs), Bugcrowd (297 public engagements), Intigriti (193 public programmes),
+      YesWeHack (56 public programmes) and HackenProof (programme list pages 1 to 10); https://bestwallet.com/.well-known/security.txt and https://bestwallet.com/security/ return the site's 404 page in a
+      browser."
+    sources:
+      - src-immunefi-bug-bounty-list
+      - src-bugcrowd-engagements-list-gap2-g7
+      - src-intigriti-public-programs-gap2-g7
+      - src-yeswehack-public-programs-gap2-g7
+      - src-hackenproof-programs-list-gap2-g7
+    retrieved_on: '2026-10-30'
+    url: https://immunefi.com/bug-bounty/
+  - id: ev-058
+    statement:
+      Fireblocks' Embedded Wallet documentation (Main Capabilities, read 30 Oct 2026) describes a 2-of-2 MPC signature scheme in which one key share resides on the end-user's device and the
+      second key share is held in an Intel SGX-enabled server managed by Fireblocks; it also offers a full key takeover (private-key export). The page does not name Best Wallet; Best Wallet's help
+      article (3 Apr 2026, ev-008) states its multi-chain wallets use 'MPC security via Fireblocks'. Whether Best Wallet uses this Fireblocks product and its server co-signer is not confirmed by a
+      Fireblocks or Best Wallet page.
+    sources:
+      - src-fireblocks-ew-main-capabilities
+      - src-best-wallet-help-new-vs-old-main-wallet
+    retrieved_on: '2026-10-30'
+    url: https://ncw-developers.fireblocks.com/docs/main-capabilities
+  - id: ev-059
+    statement:
+      Fireblocks' Embedded Wallet Key Storage documentation (read 30 Oct 2026) states that storage of the device MPC key share is implemented by the integrating app (store/load/remove callbacks
+      on Android and iOS) and that the SDK is agnostic to the method, so mobile enclaves and biometrics are the integrator's choice; it does not say how Best Wallet stores the share.
+    sources:
+      - src-fireblocks-ew-key-storage
+    retrieved_on: '2026-10-30'
+    url: https://developers.fireblocks.com/docs/embedded-wallet-key-storage
+  - id: ev-060
+    statement:
+      The set-up guide (updated 25 Mar 2026, read 30 Oct 2026) ends with passcode, optional Face ID and notifications, after which 'your Best Wallet will be ready for use' to buy, swap, receive
+      and send; it calls the cloud backup 'an important next step' and links to a separate guide. The backup guide starts the backup from Settings > Manage Wallets > Multi-Chain Wallets > Cloud Backup
+      and states that a wallet without a backup cannot be recovered after logout, device change or uninstall. Neither guide describes a backup prompt or a block on receiving funds before the backup.
+    sources:
+      - src-best-wallet-help-set-up
+      - src-best-wallet-help-cloud-backup
+    retrieved_on: '2026-10-30'
+    url: https://help.bestwallet.com/en/article/how-to-set-up-your-best-wallet-s51zy8/
+  - id: ev-061
+    statement:
+      'The latest Exodus Privacy report (version 2.17.1, 24 Jan 2026, Google Play) lists 29 permissions and these trackers: Google CrashLytics (crash reporting); Google Firebase Analytics (analytics);
+      Huawei Mobile Services (HMS) Core (analytics, advertisement, location); Segment (analytics, profiling); Sentry (crash reporting); Singular (analytics). Same version and tracker list as ev-042.'
+    sources:
+      - src-exodus-privacy-com-bestwallet-mobile
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.bestwallet.mobile/latest/
+  - id: ev-062
+    statement:
+      'Bulgarian Commercial Register (Registry Agency), state of play on 2 Nov 2026 for UIC 208076258: "Бест Уолет" ЕООД, transcription "Best Wallet EOOD", single-member limited liability company,
+      seat and address Sofia 1202, Oborishte district, ul. Pop Bogomil 1, office 9 (entered 27 Nov 2024); scope of business "development and marketing of games for mobile devices, and all activities not prohibited
+      by law"; one manager who is also the sole owner of the capital (a natural person, Bulgaria); capital EUR 1.02, paid in (entry 20 Feb 2026). The circumstances shown do not name Best Wallet LTD (BVI)
+      or any crypto activity.'
+    sources:
+      - src-bg-registryagency-cr-208076258
+    retrieved_on: '2026-11-02'
+    url: https://portal.registryagency.bg/CR/en/Reports/ActiveConditionTabResult?uic=208076258&entryDate=2026-11-02T22%3A59%3A59.999Z
+  - id: ev-063
+    statement:
+      'Bulgarian Commercial Register, state of play on 2 Nov 2026 for UIC 207429563: "БЕСТ УЕБ3" ЕООД, transcription "BEST WEB3 Ltd.", single-member limited liability company, entered 21 Jun 2023,
+      same address Sofia 1202, ul. Pop Bogomil 1, office 9 (address and e-mail entry 14 Mar 2025); scope "digital marketing, software services to clients, business process outsourcing, finance, customer service,
+      call-centre support and programming, and all activities not prohibited by law"; one manager who is also the sole owner (a natural person, Bulgaria; same person as for UIC 208076258; share transfer entered
+      14 Mar 2025); a "termination of commercial activity" circumstance shown as erased (4 Nov 2024); capital EUR 50.00, paid in (entry 2 Apr 2026).'
+    sources:
+      - src-bg-registryagency-cr-207429563
+    retrieved_on: '2026-11-02'
+    url: https://portal.registryagency.bg/CR/en/Reports/ActiveConditionTabResult?uic=207429563&entryDate=2026-11-02T22%3A59%3A59.999Z
+  - id: ev-064
+    statement:
+      'CertiK report "Best Wallet - Pentesting" (delivered 1 Jul 2025; ecosystem Mobile, type Wallet, blackbox; dynamic testing, manual review and testnet deployment against OWASP Top 10 / ASVS;
+      two testers, 5 days in Feb-Mar 2025) covers the Android app 2.5.1 (com.bestwallet.mobile) and the iOS app 2.5.1 (App Store id6451312105). It lists 12 findings: 0 critical, 0 high, 1 medium, 9 low, 2
+      informational; 7 resolved, 5 acknowledged, none declined. The medium finding GLOBAL-01 (private key display allows screenshots) is resolved, as are GLOBAL-02 cleartext traffic, GLOBAL-03 screenshot
+      on backgrounding, GLOBAL-05 jailbreak/root detection, GLOBAL-07 custom keyboards, GLOBAL-09 ATS and GLOBAL-12 internal paths. Acknowledged and open: GLOBAL-04 auto-lock does not work (low), GLOBAL-06
+      no certificate pinning (low), GLOBAL-08 insecure keystore configuration (low), GLOBAL-11 missing security headers (low), GLOBAL-10 out of scope / third parties (informational). Read by the lead from
+      the PDF the client downloaded from the Skynet project page; updates ev-015.'
+    sources:
+      - src-certik-best-wallet-pentesting-2025-07-01
+    retrieved_on: '2026-11-02'
+    url: https://skynet.certik.com/projects/best-wallet
+  - id: ev-065
+    statement:
+      CertiK report "Best Wallet - Audit" (delivered 24 Apr 2023) is a Solidity smart-contract audit of the Best Wallet Token (repository bestwallet-dev/Best-Wallet-Token, commit
+      fe5fb6b985ef9d1c2ef7c2cac656cf803514ad15, the single file contracts/Token.sol, Ethereum and BSC) with one finding, TBW-01 initial token distribution (major), mitigated. It does not cover the app.
+    sources:
+      - src-certik-best-wallet-token-audit-2023-04-24
+    retrieved_on: '2026-11-02'
+    url: https://skynet.certik.com/projects/best-wallet

@@ -1,0 +1,643 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/pera-wallet
+items:
+  - id: ev-001
+    statement:
+      App Store lookup API returns Pera Algo Wallet (id 1459898525, bundle com.algorandllc.algorand), version
+      7.1.6 released 2026-09-25, seller Algorand llc, price 0, in each of the storefronts US, GB, DE, AT, CH and ES; first
+      release 2019-06-01; language EN; release notes mention "Security fixes and enhancements" and more Fund/onramp providers.
+    sources:
+      - src-apple-lookup-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1459898525&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for com.algorand.android shows version 7.1.7, last updated 26 Sep 2026, developer Pera
+      Wallet LDA, 500,000+ installs, released 7 Jun 2019, no in-app purchases and no ads; no per-country availability is
+      shown.
+    sources:
+      - src-gplay-listing-com-algorand-android
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.algorand.android
+  - id: ev-003
+    statement:
+      App Store page (US) states the app requires iOS 16.4 or later (iPadOS 16.4, macOS 12 on Apple M1), size
+      123.5 MB, language English, age rating 9+.
+    sources:
+      - src-apple-appstore-page-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/pera-algo-wallet/id1459898525
+  - id: ev-004
+    statement:
+      The App Store description (7.1.6) describes Pera as non-custodial and open source with private keys that
+      never leave the device, Algorand assets (ALGO, ASAs, NFTs), buy/sell/swap, native staking, Ledger connection, WalletConnect
+      and watch accounts.
+    sources:
+      - src-apple-lookup-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1459898525&country=de
+  - id: ev-005
+    statement:
+      The perawallet.app homepage (footer "© Pera Wallet LDA") describes Pera 7.0 Quantum Accounts (FALCON-1024),
+      Shared Accounts (multisig, up to 16 participants), full Ledger Nano support and Pera Fund; the site is offered in
+      English, German, Spanish, French, Turkish and Portuguese (Brazil).
+    sources:
+      - src-pera-homepage
+    retrieved_on: '2026-10-09'
+    url: https://perawallet.app/
+  - id: ev-006
+    statement:
+      Support article "Self-Custody Explained" (updated 14 May 2026) states keys are generated on the phone, the
+      private key is encrypted and stored on the device and never sent to Pera's servers, and transactions are confirmed
+      with PIN, biometrics or passkey.
+    sources:
+      - src-pera-support-self-custody-explained-why-pera-never-holds-your-keys
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/self-custody-explained-why-pera-never-holds-your-keys-1ozfsmc/
+  - id: ev-007
+    statement:
+      In perawallet/pera-wallet commit c7a41e2 (iOS code at version 5.13.0, 26 Aug 2024), Session.swift stores
+      account private keys (savePrivate, line 361) in a KeychainAccess keychain with accessibility .whenUnlocked (line
+      53), while the biometric item uses .whenUnlockedThisDeviceOnly with biometryAny (line 49).
+    sources:
+      - src-github-perawallet-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/perawallet/pera-wallet/blob/c7a41e2f62e230d4850725fc86e8af334012ae55/ios/Classes/Utils/Session/Session.swift#L53
+  - id: ev-008
+    statement:
+      Support article "Create a New Algorand Account" (updated 23 Sep 2026) states the Pera PIN only manages access
+      to the app on the phone and offers PIN and biometric authentication after account creation.
+    sources:
+      - src-pera-support-create-a-new-algorand-account-on-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/create-a-new-algorand-account-on-pera-wallet-1ehbj11/
+  - id: ev-009
+    statement:
+      The perawallet/pera-wallet repository (Apache License 2.0, copyright 2022 Pera Wallet, LDA) contains only
+      an ios folder at version 5.13.0; its last commit is c7a41e2 of 26 Aug 2024, while the stores ship 7.1.6 (iOS) and
+      7.1.7 (Android); the README states the repo "will always contain the source code for the latest publicly available
+      Pera Wallet version".
+    sources:
+      - src-github-perawallet-pera-wallet
+      - src-apple-lookup-pera-wallet
+      - src-gplay-listing-com-algorand-android
+    retrieved_on: '2026-10-09'
+    url: https://github.com/perawallet/pera-wallet
+  - id: ev-010
+    statement:
+      Anonymous git ls-remote of github.com/perawallet/pera-wallet-android and pera-wallet-ios (9 Oct 2026) requires
+      authentication, i.e. no separate public Android repository was reachable.
+    sources:
+      - src-github-perawallet-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/perawallet/pera-wallet
+  - id: ev-011
+    statement:
+      The WalletScrutiny URL for com.algorand.android named in the census (archived verdict "nobtc") returned
+      HTTP 404 on 9 Oct 2026; no reproducible-build verdict is available.
+    sources:
+      - src-walletscrutiny-android-com-algorand-android
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/android/com.algorand.android/
+  - id: ev-012
+    statement: NVD CVE API keyword searches "pera wallet", "algorand wallet" and "algorand" (9 Oct 2026) return 0 CVE entries.
+    sources:
+      - src-nvd-search-pera-algorand
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=algorand
+  - id: ev-013
+    statement:
+      Support article "Introduction to Shared Accounts" (updated 7 Apr 2026) states Shared Accounts use Algorand's
+      native multisignature (e.g. 2-of-3), defined by an ordered participant list, a threshold and a version, with no nesting.
+    sources:
+      - src-pera-support-introduction-to-shared-accounts
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/introduction-to-shared-accounts-1j0dt2g/
+  - id: ev-014
+    statement:
+      Support article "Pairing your Ledger device" (updated 26 Nov 2024) documents Bluetooth pairing of Ledger
+      Nano X, Stax and Flex running the Algorand app, with transactions authorised on the Ledger.
+    sources:
+      - src-pera-support-pairing-your-ledger-device-nano-x-stax-and-flex
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/pairing-your-ledger-device-nano-x-stax-and-flex-1lxp9qm/
+  - id: ev-015
+    statement:
+      Support article "How to Rekey an Algorand Account" (updated 14 May 2026) documents rekeying an account to
+      another standard account or to a Ledger account, so a different key authorises transactions while the address stays
+      the same.
+    sources:
+      - src-pera-support-how-to-rekey-an-algorand-account-with-pera-mobile
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/how-to-rekey-an-algorand-account-with-pera-mobile-13ykjxs/
+  - id: ev-016
+    statement:
+      The Privacy Policy (last updated November 2024) states private keys are used solely for signing, are stored
+      locally on the device and Pera Wallet has no access to them.
+    sources:
+      - src-pera-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://perawallet.app/privacy-policy/
+  - id: ev-017
+    statement:
+      'The account-creation article lists three account types: Universal Wallets (BIP-39 HD, one 24-word phrase),
+      Algo25 wallets (25-word mnemonic) and Quantum Accounts (FALCON-1024 signatures).'
+    sources:
+      - src-pera-support-create-a-new-algorand-account-on-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/create-a-new-algorand-account-on-pera-wallet-1ehbj11/
+  - id: ev-018
+    statement:
+      Support article on Quantum Accounts (updated 31 Aug 2026) states a Quantum Account has its own 25-word phrase
+      and is a different account from a legacy account derived from the same phrase; existing accounts can be rekeyed to
+      one.
+    sources:
+      - src-pera-support-create-or-upgrade-to-a-quantum-account-on-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/create-or-upgrade-to-a-quantum-account-on-pera-wallet-19d53rn/
+  - id: ev-019
+    statement:
+      Support article on passkeys (Liquid Auth, updated 14 May 2026) states passkeys are available for Universal
+      Wallets only and are stored on the device; they are used to sign in to WebAuthn websites.
+    sources:
+      - src-pera-support-how-to-set-up-passkeys-liquid-auth-in-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/how-to-set-up-passkeys-liquid-auth-in-pera-wallet-dyn0ly/
+  - id: ev-020
+    statement:
+      The Universal Wallets FAQ (updated 4 Jun 2025) states Pera follows BIP-39 and BIP-44 so the 24-word phrase
+      works in other HD wallets such as Lute Wallet, and that Pera limits creation to 50 accounts per phrase.
+    sources:
+      - src-pera-support-universal-wallet-faq
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/universal-wallet-faq-1ssu0sq/
+  - id: ev-021
+    statement:
+      Support article "Recover or Import an Algorand Account" (updated 14 May 2026) documents importing 24- or
+      25-word passphrases on mobile.
+    sources:
+      - src-pera-support-recover-or-import-an-algorand-account-with-recovery-pas
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/recover-or-import-an-algorand-account-with-recovery-passphrase-11gdh1y/
+  - id: ev-022
+    statement:
+      Support article "Device Migration" (updated 28 May 2026) states Pera does not support QR export, that a
+      24-word Universal phrase restores all its accounts while 25-word accounts each need their own phrase, and that PIN,
+      nicknames and watch accounts do not transfer.
+    sources:
+      - src-pera-support-device-migration-moving-pera-to-a-new-phone
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/device-migration-moving-pera-to-a-new-phone-1thj6od/
+  - id: ev-023
+    statement:
+      In the iOS code (commit c7a41e2), Environment.swift lines 54-84 set node-mainnet.chain.perawallet.app, indexer-mainnet.chain.perawallet.app
+      and mainnet.api.perawallet.app (plus testnet equivalents) as the algod, indexer and API hosts.
+    sources:
+      - src-github-perawallet-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/perawallet/pera-wallet/blob/c7a41e2f62e230d4850725fc86e8af334012ae55/ios/Classes/Application/Environment/Environment.swift#L59
+  - id: ev-024
+    statement:
+      Support article "Connecting to TestNet" (updated 10 Feb 2022) documents Developer Settings > Node Settings
+      with a choice of MainNet or TestNet; no custom node entry is described.
+    sources:
+      - src-pera-support-connecting-to-testnet-developer-mode
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/connecting-to-testnet-developer-mode-1q638cf/
+  - id: ev-025
+    statement:
+      The Terms of Service (last updated April 2026) state Pera may terminate access to the Services at its sole
+      discretion at any time and reserves the right to block access in any territory where use would violate restrictions.
+    sources:
+      - src-pera-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://perawallet.app/terms-and-services/
+  - id: ev-026
+    statement:
+      Support article "Can I use Pera Wallet in my country?" (updated 24 Oct 2025) states Pera restricts access
+      and functionality in North Korea, Russia, Syria, the Crimea, Donetsk and Luhansk regions, Cuba, Iran, China and Venezuela.
+    sources:
+      - src-pera-support-can-i-use-pera-wallet-in-my-country
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/can-i-use-pera-wallet-in-my-country-17zl02y/
+  - id: ev-027
+    statement:
+      The Terms state trading or transacting in ALGO may be prohibited in jurisdictions including the United States,
+      Canada, China and Israel; the App Store lists the app in the US storefront.
+    sources:
+      - src-pera-terms-of-service
+      - src-apple-lookup-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://perawallet.app/terms-and-services/
+  - id: ev-028
+    statement:
+      Both store listings show the app as free (price 0 in all six App Store storefronts; Google Play shows no
+      in-app purchases, 9 Oct 2026).
+    sources:
+      - src-apple-lookup-pera-wallet
+      - src-gplay-listing-com-algorand-android
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1459898525&country=de
+  - id: ev-029
+    statement:
+      Support article "Understanding Swap Fees and Slippage" (updated 14 May 2026) states Pera charges a 1% flat
+      fee on every swap, plus the Algorand network fee and DEX pool fees (typically 0.25-0.3%), with routing across Vestige,
+      Tinyman, Folks Finance and Deflex.
+    sources:
+      - src-pera-support-understanding-swap-fees-and-slippage-in-pera
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/understanding-swap-fees-and-slippage-in-pera-zormbw/
+  - id: ev-030
+    statement:
+      Support article on Pera Fund (updated 14 May 2026) states fiat purchases of ALGO or USDC are powered by
+      Meld's on-ramp API (multiple providers) and crypto conversions by the XO Swap API from Exodus.
+    sources:
+      - src-pera-support-funding-an-account-using-pera-fund
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/funding-an-account-using-pera-fund-oyinow/
+  - id: ev-031
+    statement:
+      Support article on Pera Fund payment methods (updated 14 May 2026) lists credit and debit card and ACH (US),
+      states fiat on-ramping requires KYC with the third-party provider, and that crypto conversions need no KYC.
+    sources:
+      - src-pera-support-pera-fund-supported-payment-methods-by-region
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/pera-fund-supported-payment-methods-by-region-n4mvzk/
+  - id: ev-032
+    statement:
+      Support article on staking (updated 14 May 2026) describes solo and delegated staking (minimum 30,000 ALGO),
+      liquid staking and staking pools, the latter via dApps.
+    sources:
+      - src-pera-support-staking-algo-with-pera-setup-rewards-faq
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/staking-algo-with-pera-setup-rewards-faq-fym50n/
+  - id: ev-033
+    statement:
+      Support article "What's Next for Pera Card" (updated 30 Mar 2026) states the card partnership ended on 3
+      April 2026, with cards deactivated and funds to be withdrawn by then.
+    sources:
+      - src-pera-support-whats-next-for-pera-card
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/whats-next-for-pera-card-1cw3emu/
+  - id: ev-034
+    statement:
+      The Privacy Policy names Pera Wallet, Lda., legal person no. 516751557, registered office Rua João Saraiva
+      38, 1700-051 Alvalade, Lisbon, Portugal.
+    sources:
+      - src-pera-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://perawallet.app/privacy-policy/
+  - id: ev-035
+    statement:
+      The Terms of Service name Pera Wallet, Lda as the contracting party and state they are governed by the laws
+      of the State of Delaware, USA, with disputes resolved by binding AAA arbitration; EU residents keep mandatory local
+      protections.
+    sources:
+      - src-pera-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://perawallet.app/terms-and-services/
+  - id: ev-036
+    statement: The App Store seller is Algorand llc while the Google Play developer and the terms name Pera Wallet LDA.
+    sources:
+      - src-apple-lookup-pera-wallet
+      - src-gplay-listing-com-algorand-android
+      - src-pera-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1459898525&country=de
+  - id: ev-037
+    statement:
+      In the ESMA interim MiCA CASP register file (retrieved 9 Oct 2026), neither Meld, Exodus (XO Swap), Pera
+      Wallet nor the swap venues Tinyman, Folks Finance and Vestige appear.
+    sources:
+      - src-esma-mica-register
+      - src-pera-support-funding-an-account-using-pera-fund
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-038
+    statement:
+      Exodus Privacy report for com.algorand.android version 7.1.6 (report created 26 Sep 2026) finds 2 tracker
+      signatures (Google CrashLytics, Google Firebase Analytics) and 28 permissions, including ACCESS_FINE_LOCATION, CAMERA,
+      BLUETOOTH_SCAN and SCHEDULE_EXACT_ALARM.
+    sources:
+      - src-exodus-privacy-com-algorand-android
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.algorand.android/latest/
+  - id: ev-039
+    statement:
+      Google Play data safety section declares no data shared with third parties, and collection of device or
+      other IDs (app functionality, analytics, developer communications), app interactions, crash logs and diagnostics;
+      encrypted in transit; no deletion option declared.
+    sources:
+      - src-gplay-datasafety-com-algorand-android
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.algorand.android&hl=en
+  - id: ev-040
+    statement:
+      'The App Store privacy label (US page, 9 Oct 2026) declares Data Not Linked to You: identifiers (user ID),
+      usage data (product interaction) and diagnostics (crash and performance data).'
+    sources:
+      - src-apple-appstore-page-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/pera-algo-wallet/id1459898525
+  - id: ev-041
+    statement:
+      The Privacy Policy states Crashlytics collects an installation UUID and crash traces (kept 90 days) and
+      Google Analytics (Firebase) collects usage analytics; it states no personally identifiable information is collected
+      and contacts stay on the device.
+    sources:
+      - src-pera-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://perawallet.app/privacy-policy/
+  - id: ev-042
+    statement: The iOS project in commit c7a41e2 includes FirebaseAnalytics and FirebaseCrashlytics.
+    sources:
+      - src-github-perawallet-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/perawallet/pera-wallet/blob/c7a41e2f62e230d4850725fc86e8af334012ae55/ios
+  - id: ev-043
+    statement:
+      The account-creation article states each account has its own address and passphrase unless created under
+      a Universal Wallet; balances are read via Pera's own node and indexer hosts per the iOS code.
+    sources:
+      - src-pera-support-create-a-new-algorand-account-on-pera-wallet
+      - src-github-perawallet-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/create-a-new-algorand-account-on-pera-wallet-1ehbj11/
+  - id: ev-044
+    statement:
+      'Mobile account creation per the support article: I want to create a wallet > Create a new wallet, view
+      and store the passphrase, prove it by entering words at specific positions, name the account, set PIN or biometrics.'
+    sources:
+      - src-pera-support-create-a-new-algorand-account-on-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/create-a-new-algorand-account-on-pera-wallet-1ehbj11/
+  - id: ev-045
+    statement:
+      Support article "Backing up your Recovery Passphrase" (updated 31 Aug 2026) states users are prompted to
+      back up the 24- or 25-word passphrase during account creation.
+    sources:
+      - src-pera-support-backing-up-your-recovery-passphrase
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/backing-up-your-recovery-passphrase-uacy9k/
+  - id: ev-046
+    statement:
+      Support article "Signing dApp Transactions" (updated 14 May 2026) states dApp transactions are reviewed
+      and signed in Pera via WalletConnect and asks users to review transactions before signing.
+    sources:
+      - src-pera-support-signing-dapp-transactions-with-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/signing-dapp-transactions-with-pera-wallet-kkzvn4/
+  - id: ev-047
+    statement:
+      The 2026 phishing-protection guide in the knowledgebase names in-app chat, perawallet.app/contact-us and
+      support.perawallet.app as official support channels and warns that malicious sites request rekey transactions.
+    sources:
+      - src-pera-support-phishing-scam-protection-2026-guide
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/phishing-scam-protection-2026-guide-11i973q/
+  - id: ev-048
+    statement:
+      Support article "Supported iOS and Android Devices" (updated 9 Jun 2022) states iOS 13.6 and Android 7.0
+      (SDK 24) minimums and no Huawei support; the App Store page now states iOS 16.4.
+    sources:
+      - src-pera-support-supported-ios-and-android-devices
+      - src-apple-appstore-page-pera-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/supported-ios-and-android-devices-1lj1g66/
+  - id: ev-049
+    statement:
+      Support article on cross-chain swaps (updated 14 May 2026) states Pera Fund bridges BTC, ETH (Ethereum,
+      Base), SOL, AVAX, ADA, XRP, BNB, HBAR, SUI and stablecoins into ALGO or USDC on Algorand.
+    sources:
+      - src-pera-support-cross-chain-swaps-in-pera-move-assets-across-networks
+    retrieved_on: '2026-10-09'
+    url: https://support.perawallet.app/en/article/cross-chain-swaps-in-pera-move-assets-across-networks-1fq5ya4/
+  - id: ev-050
+    statement:
+      The App Store lookup (DE storefront, 29 Oct 2026) returns Pera Algo Wallet at version 7.1.6, released 25
+      Sep 2026, minimum iOS 16.4, seller Algorand llc, app language English. Google Play details for com.algorand.android
+      (queried with country=de) show version 7.2.1, updated 20 Oct 2026. Updates ev-001 and ev-002.
+    sources:
+      - src-apple-lookup-pera-wallet
+      - src-gplay-listing-com-algorand-android
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1459898525&country=de
+  - id: ev-051
+    statement:
+      The GitHub organisation perawallet publishes pera-react-native (Apache-2.0, "ReactNative version of Pera
+      Wallet", created 10 Dec 2025, active on 29 Oct 2026) with release tags v7.1.6 (25 Sep 2026) and v7.2.1 (20 Oct 2026),
+      matching the iOS and Android store versions; the earlier pera-android and pera-ios repositories (Apache-2.0, tags
+      up to v6.x) are archived. Updates ev-009 and ev-010.
+    sources:
+      - src-github-perawallet-pera-react-native
+    retrieved_on: '2026-10-29'
+    url: https://github.com/perawallet/pera-react-native
+  - id: ev-052
+    statement:
+      In pera-react-native at tag v7.2.1 (commit c36e0bc, 20 Oct 2026) the first-run screen offers "Create wallet"
+      and "Import account"; "Create wallet" requires accepting the terms and then builds an HD account (account 0, key
+      index 0, Algorand path m/44'/283'/{account}'/0/{key}) and continues to naming the account; no option sheet is shown.
+    sources:
+      - src-github-pera-rn-onboarding-v721
+    retrieved_on: '2026-10-29'
+    url: https://github.com/perawallet/pera-react-native/blob/v7.2.1/apps/mobile/src/modules/onboarding/screens/OnboardingScreen/useOnboardingScreen.tsx
+  - id: ev-053
+    statement:
+      'At tag v7.2.1 the app builds its keystore with @algorandfoundation/react-native-keystore 1.0.0-canary.21
+      and react-native-keychain 10.0.0 (patched): key material is sealed with AES-256-GCM under a random 32-byte master
+      key held in the iOS Keychain / Android Keystore (service "app-secret") and stored in MMKV; the package applies biometric
+      access control and WHEN_UNLOCKED_THIS_DEVICE_ONLY only when a biometrics option is passed, and the app''s keystore
+      composition passes no authentication option; the Android patch keeps the master-key cipher in the TEE rather than
+      StrongBox.'
+    sources:
+      - src-github-pera-rn-keystore-v721
+      - src-npm-algorandfoundation-react-native-keystore-canary21
+    retrieved_on: '2026-10-29'
+    url: https://github.com/perawallet/pera-react-native/blob/v7.2.1/extensions/provider/src/keystore/createKeystore.ts
+  - id: ev-054
+    statement:
+      'The interface strings at tag v7.2.1 show a home banner "You need to backup the recovery passphrase" with
+      "Backup now" after account creation, a verification step "Select word #n" (VERIFICATION_WORD_COUNT = 3 in the backup
+      verification screen), a PIN with an optional duress PIN, an optional Cloud Backup that is "Encrypted locally with
+      your passphrase and encryption key before upload" and "stored fully encrypted on Pera''s backup servers", with the
+      encryption key stored locally, in iCloud or in Google Drive, and a Developer Mode "Configure custom network" with
+      Algod and Indexer URLs.'
+    sources:
+      - src-github-pera-rn-i18n-en-v721
+    retrieved_on: '2026-10-29'
+    url: https://github.com/perawallet/pera-react-native/blob/v7.2.1/apps/mobile/src/i18n/locales/en.json
+  - id: ev-055
+    statement:
+      At tag v7.2.1 analytics collection stays off until the user answers a consent prompt ("Allow" / "Don't allow";
+      changeable under "Share usage analytics"), while Firebase Crashlytics collection is enabled in release builds independent
+      of that consent.
+    sources:
+      - src-github-pera-rn-analytics-consent-v721
+    retrieved_on: '2026-10-29'
+    url: https://github.com/perawallet/pera-react-native/blob/v7.2.1/packages/settings/src/analyticsConsent.ts
+  - id: ev-056
+    statement:
+      Hacken's "[dApp] Perawallet | Code Review | Aug2026" (published 29 Sep 2026; preliminary 1 Sep, final 19
+      Oct 2026) is a white-box review of pera-react-native (commit c2d1ef090) and three Algorand Foundation key-management
+      libraries; it reports 21 findings (1 high, 7 medium, 9 low, 4 observations), of which 16 resolved, 4 accepted and
+      1 mitigated; the high finding (generic keystore encryption deriving its secret from the public key) is marked fixed.
+    sources:
+      - src-hacken-perawallet-code-review-2026
+    retrieved_on: '2026-10-29'
+    url: https://hacken.io/audits/perawallet/dapp-perawallet-code-review-aug2026/
+  - id: ev-057
+    statement:
+      The Pera Wallet security policy (perawallet/.github SECURITY.md, read 29 Oct 2026) asks for reports to a
+      security address, promises acknowledgement within 3 business days and credit after a fix, and names the iOS, Android
+      and browser-extension apps (pera-react-native) in scope; it offers no monetary bounty. The GitHub security-advisories
+      list of pera-react-native is empty and NVD returns no CVE for "pera wallet".
+    sources:
+      - src-github-perawallet-security-policy
+      - src-nvd-search-pera-algorand
+    retrieved_on: '2026-10-29'
+    url: https://github.com/perawallet/.github/blob/main/SECURITY.md
+  - id: ev-058
+    statement:
+      The ESMA interim MiCA register file (downloaded 29 Oct 2026, 455 entries) has no entry for Meld, Exodus
+      or Pera Wallet; IOSCO I-SCAN keyword searches on 29 Oct 2026 return no warning for "Pera Wallet" or "Meld". Updates
+      ev-037.
+    sources:
+      - src-esma-mica-register
+      - src-iosco-iscan-search-pera
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Pera%20Wallet
+  - id: ev-059
+    statement:
+      The onramp package at tag v7.2.1 routes purchases through Meld and references provider identifiers including
+      Transak, Stripe, Coinbase, Mercuryo, Banxa, Simplex, Sardine, Robinhood and Revolut; which of them serve German users
+      is not documented.
+    sources:
+      - src-github-perawallet-pera-react-native
+    retrieved_on: '2026-10-29'
+    url: https://github.com/perawallet/pera-react-native/tree/v7.2.1/packages/onramp
+  - id: ev-060
+    statement:
+      'pera-react-native v7.2.1 (20 Oct 2026) packages/onramp: quotes for Meld (fiat) and XO (crypto) are fetched
+      through Pera''s API; the Meld quote schema reads totalFee, networkFee, transactionFee and exchangeRate and states
+      that the API returns further fields "(sourceAmountWithoutFees, customerScore, partnerFee, ...) the app ignores";
+      no fee or markup parameter set by Pera is in the client code, so Pera''s share of Meld and XO Swap transactions is
+      not visible.'
+    sources:
+      - src-github-perawallet-pera-react-native
+    retrieved_on: '2026-10-30'
+    url: https://github.com/perawallet/pera-react-native/blob/v7.2.1/packages/onramp/src/api/quotes/schema.ts
+  - id: ev-061
+    statement:
+      Pera Privacy Policy (retrieved 30 Oct 2026) states that Pera may pass the wallet address or a transaction
+      reference to third-party buy, sell, swap, on-ramp and staking providers and receive back "a reference enabling us
+      to administer any fee, commission or other compensation we receive"; it names Google Analytics (Firebase) for analytics
+      and crash reporting but does not name Meld, Exodus/XO Swap or any swap router.
+    sources:
+      - src-pera-privacy-policy
+    retrieved_on: '2026-10-30'
+    url: https://perawallet.app/privacy-policy/
+  - id: ev-062
+    statement:
+      pera-react-native v7.2.1 interface strings show a "Pera Fee" line in the swap quote (swap.quote.pera_fee)
+      and state that "The swap fee is set by our servers"; the fee is therefore shown before the swap is confirmed.
+    sources:
+      - src-github-pera-rn-i18n-en-v721
+    retrieved_on: '2026-10-30'
+    url: https://github.com/perawallet/pera-react-native/blob/v7.2.1/apps/mobile/src/i18n/locales/en.json
+  - id: ev-063
+    statement:
+      "Meld's Terms of Service (MELD, INC.; retrieved 30 Oct 2026) are a business agreement: the integrating
+      customer pays Meld fees set in an exhibit, and supplier rates, fees, spreads and rebates are Meld's confidential
+      information; no consumer fee or integrator share is published."
+    sources:
+      - src-meld-terms-of-service
+    retrieved_on: '2026-10-30'
+    url: https://www.meld.io/policy/terms-of-service
+  - id: ev-064
+    statement:
+      'Racius company page (tier 3 pointer, retrieved 30 Oct 2026): Pera Wallet, Lda., NIF 516751557, incorporated
+      27 Jan 2022, seat Lisbon, share capital EUR 10,000, CAE "Actividades de programação informática"; eInforma lists
+      CAE 62100 and filed accounts for 2023-2025. The official Registo Comercial entry was not read.'
+    sources:
+      - src-racius-pera-wallet-lda
+    retrieved_on: '2026-10-30'
+    url: https://www.racius.com/pera-wallet-lda/
+  - id: ev-065
+    statement: 'GLEIF LEI search (API, 30 Oct 2026) for "Pera Wallet" and registration number 516751557: no LEI record.'
+    sources:
+      - src-gleif-search-gap2-g8
+    retrieved_on: '2026-10-30'
+    url: https://api.gleif.org/api/v1/lei-records?filter%5Bfulltext%5D=Pera%20Wallet
+  - id: ev-066
+    statement:
+      'FinCEN MSB Registrant Search (30 Oct 2026): no record for "Meld, Inc", "Meld Inc" (only unrelated names
+      containing "meld") or "Exodus Movement".'
+    sources:
+      - src-fincen-msb-search-gap2-g8
+    retrieved_on: '2026-10-30'
+    url: https://msb.fincen.gov/
+  - id: ev-067
+    statement:
+      'ESMA interim MiCA register (CASPS.csv, 392 entries, latest update 29 Oct 2026; NCASP.csv) retrieved 30
+      Oct 2026: no entry for Meld, Exodus, Transak or Mercuryo; listed are EU Internet Ventures B.V. (Banxa, AFM, 8 Oct
+      2025), Coinbase Luxembourg S.A. (CSSF, 20 Jun 2025), MoonPay Europe B.V. (AFM), Nuvei Liquidity UAB (Simplex, LT)
+      and Robinhood Europe UAB (LT), each passported to DE.'
+    sources:
+      - src-esma-mica-search-gap2-g8
+    retrieved_on: '2026-10-30'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-068
+    statement:
+      'IOSCO I-SCAN keyword searches of 30 Oct 2026: "Transak", "Mercuryo" no warning; "Banxa" 3 warnings (CFTC,
+      8 Jan 2026, two entries for cryptotrade.com using the name; Securities Commission Malaysia, 7 May 2024); "Exodus"
+      9 warnings, among them warning 27295 by the UK FCA naming "Exodus Movement, Inc. / https://www.exodus.com/" (category
+      unregistered/unlicensed entity, published 15 Nov 2023, last updated 27 Oct 2026; the linked FCA page returns "Page
+      not found"); the other eight concern differently named sites (exo-futures.com, exodustradingai.net, Exodus Group
+      and others).'
+    sources:
+      - src-iosco-iscan-search-gap2-g8
+      - src-iosco-iscan-warning-27295-exodus
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?id=27295
+  - id: ev-069
+    statement:
+      pera-react-native v7.2.1 contacts Pera-run hosts (mainnet.api.perawallet.app, mobile-api.perawallet.app,
+      discover-mobile.perawallet.app, integrity.perawallet.app, backup.perawallet.app, explorer.perawallet.app) and Nodely/AlgoNode
+      nodes (mainnet-api.algonode.cloud, mainnet-idx.algonode.cloud) by configuration (packages/config/src/main.ts), plus
+      Firebase, bridge.walletconnect.org, api.nf.domains, Bidali and Baanx for gift-card and card features; on-ramp quotes
+      go through the Pera API.
+    sources:
+      - src-github-perawallet-pera-react-native
+    retrieved_on: '2026-10-30'
+    url: https://github.com/perawallet/pera-react-native/blob/v7.2.1/packages/config/src/main.ts
+  - id: ev-070
+    statement:
+      pera-react-native v7.2.1 interface strings offer 24-word (Universal Wallet, BIP-39) and 25-word Algorand
+      passphrases for create and import; no BIP-39 passphrase (25th word) option exists in the strings. The Universal Wallet
+      FAQ (retrieved 30 Oct 2026) states compatibility with other HD wallets such as Lute Wallet and mentions no passphrase.
+    sources:
+      - src-github-pera-rn-i18n-en-v721
+      - src-pera-support-universal-wallet-faq
+    retrieved_on: '2026-10-30'
+    url: https://support.perawallet.app/en/article/universal-wallet-faq-1ssu0sq/
+  - id: ev-071
+    statement:
+      'pera-react-native v7.2.1 signing screens: a balance-impact preview from a transaction-group simulation
+      ("You will spend / You will receive", "Analyzing transaction…"), app-call details (application ID, on-completion,
+      argument count, account, app, asset and box references, inner transactions), and warnings for close-account, close-asset,
+      rekey, asset-freeze and unusually high fees; rekey and asset-freeze requests cannot be signed until "Rekey Support"
+      / "Asset Freeze Support" is enabled in Advanced Settings. No list of known-malicious dApps or third-party risk check
+      was found in the code.'
+    sources:
+      - src-github-perawallet-pera-react-native
+    retrieved_on: '2026-10-30'
+    url: https://github.com/perawallet/pera-react-native/tree/v7.2.1/apps/mobile/src/modules/signing
+  - id: ev-072
+    statement:
+      'The latest Exodus Privacy report (version 7.2.1, 1 Nov 2026, Google Play APK) lists 28 permissions and
+      these trackers: Google CrashLytics (crash reporting), Google Firebase Analytics (analytics). Updates ev-038 (version
+      7.1.6 then; trackers unchanged). Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-algorand-android
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.algorand.android/latest/

@@ -1,0 +1,444 @@
+product_id: mobile-wallets/atomic-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 21
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-018
+      - ev-026
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-054
+      - ev-055
+      - ev-056
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 50
+      track-record: 25
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          The provider states private keys are encrypted locally (AES) behind the device-only password. No published
+          extraction finding, so no 0 fault.
+        not_higher:
+          No documentation, public code (closed, obfuscated) or audit shows the protecting key in Keychain/Secure
+          Enclave or Android Keystore (searched again 30 Oct 2026).
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-040
+      open-source:
+        reason: Closed, obfuscated JavaScript (WalletScrutiny, 28 Oct 2026); no repository builds the store app.
+        not_higher:
+          "No part of the app's source is public: 'built on open-source libraries' names no public key-management
+          library or SDK."
+        evidence:
+          - ev-043
+          - ev-005
+          - ev-041
+      audits:
+        reason:
+          Least Authority's own disclosure post (Feb 2022, read as the Internet Archive copy) summarises its 2021 audit
+          of the system design and the core, desktop and mobile code with finding categories (cryptography, design standards,
+          Electron, outdated dependencies) and says a significant number remain unresolved; the final report is unpublished.
+        not_higher: The final audit report with each finding's fix status is unpublished.
+        evidence:
+          - ev-055
+          - ev-018
+          - ev-056
+          - ev-054
+      track-record:
+        reason:
+          'The June 2023 drain (from 3 Jun 2023; Elliptic: over USD 100 million from more than 5,000 wallets; the maker:
+          under 0.1 % of users) is a loss of user funds within 60 months whose cause is not shown fixed: the maker lists only
+          possible causes and published no post-mortem with a fix (1.5.0 Q4). Positive source: own bounty programme naming
+          the apps (Jan 2026); no CVE (NVD, 29 Oct 2026).'
+        not_higher: No published post-mortem names the cause of the June 2023 drain and its fix.
+        evidence:
+          - ev-042
+          - ev-044
+          - ev-014
+          - ev-016
+          - ev-015
+      multisig-support:
+        reason:
+          No multisig, PSBT or descriptor support in the help centre (232 articles), terms or walletsrecovery.org (searched
+          29 Oct 2026).
+        not_higher:
+          No multisig of any kind, not even through Atomic's own apps or service, is documented (searched 29 Oct
+          2026).
+        evidence:
+          - ev-026
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      track-record:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-012
+      - ev-013
+      - ev-025
+      - ev-026
+      - ev-039
+      - ev-041
+      - ev-049
+      - ev-051
+      - ev-057
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys generated and stored only on the phone; the provider states it has no access and no cloud or server backup
+          is documented (searched).
+        not_higher: No user-entropy option (searched).
+        evidence:
+          - ev-006
+          - ev-012
+          - ev-039
+          - ev-051
+      exportability:
+        reason:
+          "One 12-word phrase that passes the BIP-39 English word-list check covers all assets, but Bitcoin uses a single
+          m/44'/0'/0'/0/0 address and LTC (on the ETH path) and BSC (on the BTC path) use non-standard paths; walletsrecovery.org:
+          external restore not documented."
+        not_higher:
+          Standard derivation paths are not used for BTC, LTC and BSC, and no restore of the phrase in another provider's
+          wallet is documented.
+        evidence:
+          - ev-057
+          - ev-025
+          - ev-026
+          - ev-013
+      provider-dependence:
+        reason:
+          No account and no balance-freezing clause; the seed restores elsewhere, but balances and broadcasting use
+          app-chosen nodes with no own-node, server or RPC setting for any family. The direct APK has a checksum but no published
+          signing certificate.
+        not_higher: No own-node, server or RPC setting exists for any network family.
+        evidence:
+          - ev-051
+          - ev-049
+          - ev-041
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-003
+      - ev-030
+      - ev-031
+      - ev-049
+      - ev-061
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free on both stores, no in-app purchases or subscription; no security or privacy function is paid.
+        evidence:
+          - ev-001
+          - ev-003
+      in-app-fees:
+        reason:
+          Atomic adds a flat 5 % (min USD 10) to Simplex card purchases (help article re-read unchanged 29 Oct 2026),
+          above 2 %; swaps carry 0.5 % plus partner commission. The current buy page (MoonPay, Simplex) states no Atomic share,
+          and no Atomic fee is published for GMGN.AI, Hyperliquid or Polymarket flows (searched 30 Oct 2026). Lowest band
+          decides.
+        not_higher:
+          The 5 % (min USD 10) surcharge on Simplex card purchases is above 2 %, and no Atomic share is published
+          for the MoonPay, GMGN.AI, Hyperliquid or Polymarket flows.
+        evidence:
+          - ev-030
+          - ev-031
+          - ev-061
+          - ev-049
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 10
+    confidence: high
+    evidence:
+      - ev-001
+      - ev-008
+      - ev-010
+      - ev-020
+      - ev-045
+      - ev-048
+      - ev-050
+      - ev-059
+      - ev-062
+      - ev-064
+      - ev-065
+    sub_scores:
+      provider-jurisdiction: 25
+      built-in-services-compliance: 0
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Neither the Terms (4 Dec 2025, Panama law) nor the Privacy Policy names an entity. The App Store seller Atomic
+          Protocol Systems OU, verified in the Estonian register (14519622), identifies the entity behind the app (rule 13),
+          with the cap for terms that name no contracting party.
+        not_higher: The Terms (4 Dec 2025) do not name the contracting entity.
+        evidence:
+          - ev-008
+          - ev-050
+          - ev-020
+          - ev-001
+          - ev-065
+      built-in-services-compliance:
+        reason:
+          "I-SCAN: Spain's CNMV (25 Nov 2025, 'ATOMIC WALLET', Atomic Protocol Systems OU, atomicwallet.io) and Italy's
+          CONSOB (29 Jul 2025, atomicwallet.io) warn against the provider's own unregistered or unlicensed activity, not
+          a clone. Named, not scored: BaFin's Changelly warning (14 Nov 2025; swaps now use ChangeNOW), ChangeNOW (SVG, no
+          licence), and GMGN.AI, Hyperliquid and Polymarket (no ESMA entry)."
+        not_higher:
+          The CNMV (25 Nov 2025) and CONSOB (29 Jul 2025) warnings name the provider itself, and no EU authorisation
+          of the group since then is shown.
+        evidence:
+          - ev-045
+          - ev-059
+          - ev-062
+          - ev-048
+          - ev-064
+          - ev-010
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-026
+      - ev-050
+      - ev-051
+      - ev-063
+    sub_scores:
+      telemetry: 25
+      address-handling: 25
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          Firebase Analytics in the closed 1.45.6 code (Exodus) with nothing showing it off until consent, and the iOS
+          label (diagnostics only) contradicts the policy (Google Analytics, profiling). No advertising library and no declared
+          sharing of addresses or balances, so not 0.
+        not_higher: No setting switches Firebase Analytics off, and the iOS privacy label contradicts the privacy policy.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-050
+          - ev-063
+      address-handling:
+        reason:
+          Bitcoin reuses a single address per wallet by default and the app-chosen nodes learn all addresses. No identity
+          linked, so not 0.
+        not_higher: Bitcoin reuses one address per wallet by default instead of a fresh address per receipt.
+        evidence:
+          - ev-026
+          - ev-025
+          - ev-051
+      network-connections:
+        reason:
+          The privacy policy names Google Analytics as a party the app sends usage data to, Exodus Privacy finds Firebase
+          Analytics, and the recorded search of the policy and help centre (29 Oct 2026) found no opt-out.
+        not_higher: No in-app or self-service opt-out from Google/Firebase Analytics exists (searched 29 Oct 2026).
+        evidence:
+          - ev-050
+          - ev-021
+          - ev-051
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    rationale: 'Rated weight 35 < 50: usability not rated.'
+    evidence:
+      - ev-012
+      - ev-027
+      - ev-034
+      - ev-038
+      - ev-039
+      - ev-052
+      - ev-058
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 25
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead ruling).
+        evidence:
+          - ev-027
+      error-tolerance:
+        reason:
+          The send article (ev-058) lists paste address, amount, Send, password and Confirm but does not show the confirmation
+          screen, so it is no source that the full address and amount are not shown (0 not met under the lead ruling), and
+          nothing shows they are (25 not met). Null; the send screen needs a phone test.
+        evidence:
+          - ev-058
+          - ev-012
+      recovery-flow:
+        reason:
+          The documented mobile setup (re-read 30 Oct 2026) shows the 12-word phrase with guidance to write it down
+          and no confirmation step; whether a check is enforced needs a test (floor, rule 9).
+        not_higher:
+          The documented setup has no backup step that offers a check; whether the app enforces one needs a phone
+          test.
+        evidence:
+          - ev-027
+          - ev-038
+      documentation:
+        reason:
+          Current English help centre (articles to Jul 2026), app interface English only, in-app chat and e-mail support.
+          The website's German and Spanish pages are not app documentation.
+        not_higher: The help centre and the app interface are in English only.
+        evidence:
+          - ev-052
+          - ev-034
+          - ev-039
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: high
+    evidence:
+      - ev-025
+      - ev-026
+      - ev-028
+      - ev-029
+      - ev-066
+    reasons:
+      recovery:
+        reason:
+          12-word phrase (or its QR code) restores without the maker; no passphrase option (searched; walletsrecovery.org
+          'No') and non-standard paths keep external recovery to some networks.
+        not_higher: No BIP-39 passphrase option, and recovery in third-party wallets is not documented (walletsrecovery.org).
+        evidence:
+          - ev-028
+          - ev-029
+          - ev-026
+          - ev-025
+          - ev-066
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-024
+      - ev-037
+      - ev-053
+    reasons:
+      compatibility:
+        reason: Bitcoin, Ethereum and ERC-20, Solana, XRP, Cardano, Monero, Tron and more on Android and iOS 16.2+.
+        not_higher:
+          The provider states no hardware-wallet integration and WalletConnect is not documented for the mobile
+          app.
+        evidence:
+          - ev-004
+          - ev-024
+          - ev-053
+          - ev-037
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,316 @@
+product_id: hardware-wallets/dcent-biometric
+method_version: 1.5.0
+criteria:
+  security:
+    score: 30
+    confidence: low
+    evidence:
+      - ev-002
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-024
+      - ev-025
+      - ev-053
+    sub_scores:
+      secure-element: 50
+      open-source: 25
+      audits: 25
+      track-record: null
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason: An NXP secure element stores and uses the keys.
+        not_higher: Stated 'EAL5+' without chip model or certificate id, so no certificate can be matched.
+      open-source:
+        reason:
+          Firmware is published only as binaries and the app is closed; only connector libraries (dcent-web-connector,
+          dcent-cli-connector) are public.
+        not_higher: No source of the current firmware or the DCENT app is published.
+      audits:
+        reason: Maker reports a Coinspect evaluation of firmware and SE applets without date, version or report; none on coinspect.com.
+        not_higher:
+          No report or summary from Coinspect is public; only DCENT's undated blog post states the audit, with no
+          date or version.
+      track-record:
+        reason:
+          No hardware or firmware vulnerability recorded and no CVE, but no bug bounty or advisory history gives a positive
+          source. The Sept 2026 drain of the maker's App Wallet (software) also hit hardware seeds ever entered there; cause
+          undisclosed (7 Oct 2026). Whether that counts as a maker-product flaw with loss or a withheld disclosure cannot
+          be decided yet.
+      multisig-support:
+        reason: No multisig or PSBT support in about 310 support pages; HWI and Sparrow do not list DCENT (eight places searched).
+        not_higher: No multisig is documented, not even through the DCENT app.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      audits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      track-record:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-055
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          24 words generated inside the secure chip and shown once on the device; signing needs on-device OK and fingerprint/PIN;
+          no maker service receives key material. Entering the seed into the App Wallet is a separate user action, not a service
+          of the device.
+        not_higher: No user entropy option documented.
+      exportability:
+        reason:
+          BIP-39 24 words with passphrase, but the maker itself warns that derivation paths differ, so some assets may
+          not appear after restore elsewhere; no walletsrecovery entry.
+        not_higher:
+          Standard derivation paths for every asset are not documented; the maker warns paths may differ in other
+          wallets.
+      provider-dependence:
+        reason:
+          Ethereum-compatible use through MetaMask (QR) and Kaia Wallet; Bitcoin and the other networks have no independent
+          software and need the DCENT app.
+        not_higher: No independent software is found for receiving and signing on Bitcoin and the other non-EVM networks.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      provider-dependence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-050
+      - ev-051
+    sub_scores:
+      device-price: 75
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason:
+          Biometric Single USD 79.00 on 14 Oct 2026, excluding the sales tax added at checkout = EUR 70.61 at the ECB
+          rate, EUR 84.03 with VAT.
+        not_higher: The price with VAT is EUR 84.03, just above EUR 80.
+      in-app-fees:
+        reason:
+          Swaps (ChangeNOW, Changelly) and buy (MoonPay, Topper, Simplex) in the app; no DCENT fee or spread disclosure
+          found.
+        not_higher: DCENT publishes neither a fee or spread of its own nor its share of the total.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  regulatory:
+    score: 50
+    confidence: low
+    evidence:
+      - ev-028
+      - ev-029
+      - ev-031
+      - ev-032
+      - ev-052
+    sub_scores:
+      manufacturer-jurisdiction: null
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason:
+          IoTrust Co., Ltd. (Seoul, no. 219-86-00705) and Korean law are named, but the register checks failed (KFTC
+          404, DART no response); with the register unchecked the sub-criterion is not rated.
+      built-in-services-compliance:
+        reason:
+          Providers are named; MoonPay Europe and Simplex are in the MiCA register, while Topper, ChangeNOW and Changelly
+          were searched for and not found.
+        not_higher: No licence or registration in an official register is recorded for Topper, ChangeNOW and Changelly.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+  privacy:
+    score: 11
+    confidence: low
+    evidence:
+      - ev-033
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-049
+    sub_scores:
+      telemetry: 0
+      address-handling: 25
+      network-connections: null
+    reasons:
+      telemetry:
+        reason:
+          The app privacy policy says it processes IP addresses, device identifiers, wallet addresses and account lists
+          and transfers data to Google Analytics, Amplitude and Pushwoosh. Exodus (older 7.6.8) also lists Amplitude, AppsFlyer,
+          Facebook Analytics and Firebase Analytics.
+        not_higher:
+          The privacy policy shares wallet addresses, device identifiers and usage data with third-party analytics
+          services.
+      address-handling:
+        reason:
+          The Receive screen shows the first of 15 addresses by default (rotation only as an opt-in Lab feature), and
+          the maker processes wallet addresses and account lists.
+        not_higher: A fresh address per receipt is not the default; rotation is an opt-in Lab feature.
+      network-connections:
+        reason:
+          No own-node or Tor option; analytics processors are named in the policy but back-end endpoints are not, and
+          no traffic test exists, so the step cannot be decided.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-019
+      - ev-038
+      - ev-039
+      - ev-041
+      - ev-042
+      - ev-043
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: null
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test.
+      error-tolerance:
+        reason:
+          Screen shows address, amount and network; whether contract transactions are clear- or blind-signed is not
+          documented.
+      recovery-flow:
+        reason: Guide shows verification of all 24 words before completion; whether it can be skipped is not stated.
+      documentation:
+        reason:
+          Current support centre (updates Sep-Oct 2026) in English, Korean and Japanese with tickets; Spanish only in
+          the device and app, no German.
+        not_higher:
+          Of English, German and Spanish, the documentation is in English only; Spanish is only in the device and
+          app.
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  recovery:
+    score: 50
+    confidence: low
+    evidence:
+      - ev-020
+      - ev-021
+    reasons:
+      recovery:
+        reason:
+          BIP-39 with passphrase, but the maker warns of differing derivation paths, and no third-party restore documentation
+          or walletsrecovery entry exists.
+        not_higher:
+          Recovery in third-party wallets is not documented (no walletsrecovery.org entry), and the maker warns
+          of differing paths.
+        evidence:
+          - ev-020
+          - ev-021
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  compatibility:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-023
+      - ev-055
+    reasons:
+      compatibility:
+        reason: Two independent programs (MetaMask hub, Kaia Wallet) for EVM; no Bitcoin coordinator lists it.
+        not_higher: Only two independent wallet programs are confirmed; a third is not.
+        evidence:
+          - ev-023
+          - ev-055
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'

@@ -1,0 +1,276 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: hardware-wallets/ledger-nano-x
+coverage:
+  - kinds:
+      - theft
+      - data
+      - restriction
+      - enforcement
+      - vulnerability
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+events:
+  - id: evt-2019-vulnerability
+    kind: vulnerability
+    start: '2019-08-07'
+    disclosed: '2019-08-07'
+    severity: low
+    subject: device
+    summary:
+      Row-based OLED power side channel could partly reveal PIN or recovery words to an attacker controlling the USB
+      connection (CVE-2019-14354, CVSS 3.0 2.4 LOW); Ledger announced mitigations in firmware updates for Q4 2019, fix release
+      date not in the bulletin.
+    evidence:
+      - ev-024
+  - id: evt-2019-vulnerability-2
+    kind: vulnerability
+    start: '2019-10-04'
+    disclosed: '2019-10-04'
+    fixed: '2019-10-04'
+    subject: device
+    summary:
+      'Monero app: a malicious host client could replay values and recover the private spend key; fixed in Monero app
+      1.5.1 (fix available by the bulletin date; report date not given).'
+    evidence:
+      - ev-118
+  - id: evt-2020-vulnerability
+    kind: vulnerability
+    start: '2020-04-27'
+    disclosed: '2020-04-27'
+    fixed: '2020-04-27'
+    severity: medium
+    subject: device
+    summary:
+      'Monero app before 1.5.1: a second host-side protocol flaw (CVE-2020-6861, CVSS 3.1 5.5) allowed extraction of
+      the master spending key; fixed in the app (fix available by the bulletin date).'
+    evidence:
+      - ev-027
+  - id: evt-2020-vulnerability-2
+    kind: vulnerability
+    start: '2020-04-30'
+    disclosed: '2020-04-30'
+    fixed: '2020-04-30'
+    subject: device
+    summary:
+      Monero app did not confirm the unlock time, so a malicious transaction could lock funds; fixed in Monero app 1.6.0
+      (protocol v3), full effect pending a Monero client release.
+    evidence:
+      - ev-119
+  - id: evt-2020-vulnerability-3
+    kind: vulnerability
+    start: '2020-05-02'
+    disclosed: '2020-08-04'
+    fixed: '2020-08-05'
+    subject: device
+    summary:
+      Bitcoin derivative apps could derive Bitcoin keys and sign Bitcoin transactions (path isolation not enforced);
+      reported 2 May 2020, researcher published 4 Aug, fixed in Bitcoin app 1.4.6 on 5 Aug 2020 (95 days; Ledger says it missed
+      the 90-day deadline).
+    evidence:
+      - ev-122
+  - id: evt-2020-vulnerability-4
+    kind: vulnerability
+    start: '2020-06-03'
+    disclosed: '2020-06-03'
+    fixed: '2020-06-03'
+    subject: device
+    summary:
+      'Bitcoin app and SegWit derivatives: a compromised client could raise fees without on-device confirmation (BIP-143
+      amount issue); fixed from Bitcoin app 1.4.0.'
+    evidence:
+      - ev-120
+  - id: evt-2020-vulnerability-5
+    kind: vulnerability
+    start: '2020-06-09'
+    disclosed: '2020-06-09'
+    fixed: '2020-06-09'
+    subject: device
+    summary:
+      'XRP app: account field not shown and transaction malleability; a compromised client could make the user sign from
+      another account; fixed in XRP app 2.0.1.'
+    evidence:
+      - ev-121
+  - id: evt-2020-data
+    kind: data
+    start: '2020-06-25'
+    subject: platform
+    summary:
+      "Ledger's e-commerce and marketing database was accessed: about 1 million e-mail addresses and 9,500 detailed
+      customer records; a public dump in Dec 2020 held about 272,000 detailed records; no payment data or funds affected per
+      Ledger."
+    evidence:
+      - ev-035
+  - id: evt-2020-vulnerability-6
+    kind: vulnerability
+    start: '2020-07-02'
+    disclosed: '2020-07-02'
+    fixed: '2020-07-02'
+    severity: high
+    subject: app
+    summary:
+      Ledger Live before 2.7.0 kept cancelled RBF transactions in the BTC balance, so a victim could believe a payment
+      had arrived (CVE-2020-12119, CVSS 3.1 8.1 HIGH); fixed in Ledger Live 2.7.0.
+    evidence:
+      - ev-032
+  - id: evt-2020-vulnerability-7
+    kind: vulnerability
+    start: '2020-07-09'
+    disclosed: '2020-07-09'
+    fixed: '2020-07-09'
+    subject: device
+    summary:
+      Debug interfaces (JTAG/SWD) left enabled on the Nano X MCU (STM32WB55) allowed a modified MCU firmware with physical
+      access (supply-chain scenarios, Kraken Security Labs); fixed by firmware 1.2.4-2, which checks the whole MCU at boot.
+    evidence:
+      - ev-010
+  - id: evt-2021-vulnerability
+    kind: vulnerability
+    start: '2021-01-13'
+    disclosed: '2021-01-13'
+    fixed: '2021-01-13'
+    subject: device
+    summary:
+      Ethereum app 1.6.0 did not display transaction data for assets unsupported by Ledger Live (blind signing via third-party
+      clients); fixed in Ethereum app 1.6.4.
+    evidence:
+      - ev-123
+  - id: evt-2021-vulnerability-2
+    kind: vulnerability
+    start: '2021-05-17'
+    disclosed: '2021-05-17'
+    fixed: '2021-05-17'
+    subject: device
+    summary:
+      Length-extension attack on the secure channel between Nano devices and Ledger HSMs reduced MAC strength (padding
+      oracle on app data and updates, limited impact); fixed in Nano X firmware 1.3.0 (fix available by the bulletin date).
+    evidence:
+      - ev-025
+  - id: evt-2023-vulnerability
+    kind: vulnerability
+    start: '2023-05-11'
+    disclosed: '2023-05-11'
+    fixed: '2023-05-11'
+    subject: device
+    summary:
+      'Bitcoin app 2.1.0-2.1.1 produced wrong addresses for miniscript policies with the a: fragment ("in theory" critical,
+      limited in practice per Ledger); fixed in 2.1.2, client libraries reject such policies.'
+    evidence:
+      - ev-033
+  - id: evt-2023-vulnerability-2
+    kind: vulnerability
+    start: '2023-11-20'
+    disclosed: '2023-11-20'
+    fixed: '2023-11-20'
+    severity: medium
+    subject: app
+    summary:
+      Ledger Live mis-parsed some EIP-712 integer fields, so a different message could be signed (CVE-2023-7345, CVSS
+      4.0 6.9); fixed in hw-app-eth 6.34.7 / Ledger Live 2.70.0.
+    evidence:
+      - ev-032
+  - id: evt-2023-interface-compromise
+    kind: interface-compromise
+    start: '2023-12-14'
+    end: '2023-12-14'
+    subject: interface
+    summary:
+      Malicious Ledger Connect Kit 1.1.5-1.1.7 published on npm (Angel Drainer) served a wallet drainer to dApps using
+      the library; genuine version deployed within 40 minutes of awareness, about 5 hours to full resolution; not a device or
+      firmware flaw.
+    evidence:
+      - ev-034
+  - id: evt-2025-vulnerability
+    kind: vulnerability
+    start: '2025-01-10'
+    disclosed: '2025-01-10'
+    fixed: '2025-01-10'
+    severity: medium
+    subject: device
+    summary:
+      Missing validation of reset_handler during MCU firmware update could brick the device permanently; funds not at
+      risk per Ledger (CVE-2025-15645, CVSS 4.0 5.1); fixed in Nano X 2.4.2, Flex 1.2.2, Stax 1.6.2; report date not published.
+    evidence:
+      - ev-026
+  - id: evt-2026-data
+    kind: data
+    start: '2026-01-05'
+    subject: platform
+    summary:
+      Breach at Global-e, Ledger's e-commerce payment partner, exposed Ledger shoppers' names, contact details and order
+      data; customers notified from 5 Jan 2026 (breach date not published); no payment data, recovery phrases or funds affected
+      per both firms.
+    evidence:
+      - ev-124
+  - id: evt-2026-vulnerability
+    kind: vulnerability
+    start: '2026-03-16'
+    disclosed: '2026-06-04'
+    fixed: '2026-03-20'
+    subject: device
+    summary:
+      Monero app leaked the Keccak state, letting a compromised host recover the secret view and spend keys; identified
+      internally 16 Mar 2026, fixed in Monero app 2.1.4 on 20 Mar 2026 (4 days).
+    evidence:
+      - ev-028
+  - id: evt-2026-vulnerability-2
+    kind: vulnerability
+    start: '2026-03-28'
+    disclosed: '2026-08-27'
+    fixed: '2026-08-25'
+    severity: high
+    subject: device
+    summary:
+      Ethereum app 1.19.0-1.22.2 truncated array counts above 255, so one operation was reviewed while all were signed;
+      rated High by Ledger; reported 28 Mar 2026, fixed in 1.22.3 on 25 Aug 2026 (150 days).
+    evidence:
+      - ev-030
+  - id: evt-2026-vulnerability-3
+    kind: vulnerability
+    start: '2026-04-28'
+    disclosed: '2026-08-27'
+    fixed: '2026-08-25'
+    subject: device
+    summary:
+      Ethereum app 1.20.0-1.22.2 swap path accepted a token approval in place of a payment and signed it without display;
+      found by Ledger review 28 Apr 2026, fixed in 1.22.3 on 25 Aug 2026 (119 days).
+    evidence:
+      - ev-020
+  - id: evt-2026-vulnerability-4
+    kind: vulnerability
+    start: '2026-06-08'
+    disclosed: '2026-08-27'
+    fixed: '2026-08-21'
+    subject: device
+    summary:
+      'Secure SDK regression (Aug 2025): a host could interleave a command during on-screen review so the signature covered
+      other parameters; SDK correction 8 Jun 2026, rebuilt apps 21 Aug 2026 (74 days); no exploitation known to Ledger.'
+    evidence:
+      - ev-017
+  - id: evt-2026-theft
+    kind: theft
+    start: '2026-09'
+    compensation: unknown
+    subject: device
+    summary:
+      Tampered Nano X units with LTE implants, resold through a Southeast Asian reseller (CryptoBilis), leaked recovery
+      phrases and wallets were drained; confirmed by Ledger 10 Oct 2026; Ledger says its chips, OS and servers were not compromised;
+      researchers estimate up to about USD 93M (unconfirmed).
+    evidence:
+      - ev-125
+      - ev-126
+  - id: evt-2026-interface-compromise
+    kind: interface-compromise
+    start: '2026-11-16'
+    end: '2026-11-16'
+    subject: interface
+    summary:
+      A compromised third-party script (Optimizely) served address-swapping and card-skimming code on Ledger's public
+      website on 16 Nov 2026; it was removed from Ledger's snippet at 20:41 UTC that day. Devices, firmware and the Ledger Wallet
+      app are not reported affected. About USD 7,000 reached the attackers across all 178 or so affected sites; the Ledger share
+      is unknown.
+    evidence:
+      - ev-127
+      - ev-128

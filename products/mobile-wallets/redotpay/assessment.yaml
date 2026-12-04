@@ -1,0 +1,385 @@
+product_id: mobile-wallets/redotpay
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-008
+      - ev-034
+      - ev-038
+      - ev-042
+      - ev-046
+    sub_scores:
+      secure-element: na
+      open-source: 0
+      audits: 0
+      track-record: null
+      multisig-support: na
+    reasons:
+      secure-element:
+        reason:
+          'Custodial default (rule 10): the custodian holds the keys on provider-operated MPC; the phone holds no key
+          or share.'
+        evidence:
+          - ev-006
+          - ev-038
+          - ev-042
+      open-source:
+        reason: WalletScrutiny states the app is not source-available.
+        not_higher:
+          'No source of the app is public (WalletScrutiny: not source-available); no search for public parts of
+          it is recorded.'
+        evidence:
+          - ev-008
+      audits:
+        reason:
+          No app audit found (help centre, auditor indexes, About page); ISO 27001, PCI DSS and SOC 2 claims are company
+          certifications, and 'routine third-party audits' does not say the app was audited.
+        not_higher: RedotPay does not state that the app was audited; its 'routine third-party audits' do not name the app.
+        evidence:
+          - ev-042
+          - ev-046
+      track-record:
+        reason:
+          'No CVE, advisory or data incident found, but no bug-bounty programme (HackerOne directory searched 30 Oct
+          2026: none), security.txt (404, second pass) or independent research exists as a positive source (rule 4). The Binance-linked
+          lawsuit is not a security incident.'
+        evidence:
+          - ev-034
+          - ev-046
+      multisig-support:
+        reason: Custodial default (rule 10).
+        evidence:
+          - ev-006
+    basis:
+      secure-element:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      multisig-support:
+        status: not_applicable
+        independent_sources: 1
+        checked_on: '2026-10-10'
+  control:
+    score: 0
+    confidence: high
+    evidence:
+      - ev-006
+      - ev-009
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-038
+      - ev-040
+      - ev-042
+    sub_scores:
+      key-control: 0
+      exportability: 0
+      provider-dependence: 0
+    reasons:
+      key-control:
+        reason:
+          The provider's custodian Red Dot Trust Limited holds the keys on MPC infrastructure the provider operates
+          (terms, About page), confirmed by WalletScrutiny.
+        not_higher: The custodian holds all keys; the user holds no key or share.
+        evidence:
+          - ev-038
+          - ev-042
+          - ev-006
+      exportability:
+        reason: 'Custodial account: no seed or key export; funds leave only by withdrawal.'
+        not_higher: No seed, key or backup can be exported from the custodial account.
+        evidence:
+          - ev-006
+          - ev-017
+      provider-dependence:
+        reason:
+          A KYC account is required and terms clause 13.1 allow freezing or closing custodian accounts and the vault
+          at the group's sole discretion without notice.
+        not_higher: Terms clause 13.1 lets the group freeze or close the required account at its sole discretion.
+        evidence:
+          - ev-040
+          - ev-015
+          - ev-016
+          - ev-009
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      provider-dependence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  cost:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-020
+      - ev-021
+      - ev-043
+      - ev-047
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 50
+    reasons:
+      subscription-price:
+        reason:
+          App free, account maintenance waived; card issuance fees concern a payment product. The maintenance fee on
+          suspended accounts (cl. 13.13) is named.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-020
+      in-app-fees:
+        reason:
+          Swaps by Red Dot Payment Inc., a group company (ruling 6a), state the fee in each quote (terms cl. 34.2) without
+          a published rate; card crypto conversion is 1.00 % (1.20 % in a non-default currency); P2P orders are placed 'with
+          0 fees' at the advertiser's price. ATM cash fees and perps (restricted in Germany) are named, not scored.
+        not_higher: The swap fee has no published rate, and card conversion in a non-default currency costs 1.20 %.
+        evidence:
+          - ev-043
+          - ev-021
+          - ev-047
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-038
+      - ev-039
+      - ev-042
+      - ev-044
+      - ev-045
+      - ev-049
+      - ev-050
+    sub_scores:
+      provider-jurisdiction: null
+      built-in-services-compliance: 50
+    reasons:
+      provider-jurisdiction:
+        reason:
+          'The terms name a group of providers under Hong Kong law. The rated entity is the custodian and account holder
+          Red Dot Trust Limited (BR 75771638), not the store seller or the swap entity (rule 13, ruling 5b); the Hong Kong
+          register (ICRIS) did not load in either pass, so its entry was not read: not rated. No EU entity or Art. 27 representative.'
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-028
+          - ev-044
+      built-in-services-compliance:
+        reason:
+          All providers are named. Red Dot Payment Inc. (swaps) holds only a FinCEN MSB registration (ruling 4a); the
+          custodian is not in the ESMA MiCA register, rests on a Hong Kong TCSP licence (another activity), and its cited
+          Money Lender's Licence 1550/2024 was not found in the HK register. No warning in I-SCAN, the SFC Alert List or BaFin
+          (30 Oct 2026). Perps are restricted in Germany (ruling 4b).
+        not_higher:
+          The swap provider Red Dot Payment Inc. holds only a FinCEN MSB registration, and no crypto-custody licence
+          of the custodian was found in a register.
+        evidence:
+          - ev-038
+          - ev-042
+          - ev-026
+          - ev-027
+          - ev-045
+          - ev-049
+          - ev-050
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-02'
+  privacy:
+    score: 8
+    confidence: low
+    evidence:
+      - ev-006
+      - ev-016
+      - ev-030
+      - ev-031
+      - ev-036
+      - ev-044
+      - ev-051
+    sub_scores:
+      telemetry: 0
+      address-handling: 0
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          The App Store label declares usage data used to track and identifiers linked to the user for third-party advertising.
+          Play declares no sharing and Exodus (3.0.2, still the latest report on 2 Nov 2026, ev-051) finds no tracker; the
+          value follows the more specific App Store declaration (sources conflict).
+        not_higher: The App Store label declares usage data and identifiers used for third-party advertising.
+        evidence:
+          - ev-031
+          - ev-030
+          - ev-036
+          - ev-051
+      address-handling:
+        reason:
+          'Custodial KYC account: deposit addresses are tied to a verified identity, and the privacy policy lists blockchain
+          addresses among personal data.'
+        not_higher: Deposit addresses are tied to the verified identity of the custodial account.
+        evidence:
+          - ev-016
+          - ev-044
+          - ev-006
+      network-connections:
+        reason:
+          'Rated as for any app (rule 10): the privacy policy names recipients by category only (KYC and analytics providers,
+          payment processors, marketing and analytics partners), so it names no third parties at all (fix 7). No tracking
+          connection that cannot be disabled is shown: Exodus 3.0.2 found no trackers, there is no report of the current 3.14.x
+          and no traffic test.'
+        not_higher: The privacy policy names no recipient of data by name, only by category.
+        evidence:
+          - ev-044
+          - ev-036
+          - ev-051
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-011
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-019
+      - ev-032
+      - ev-033
+      - ev-037
+      - ev-048
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: na
+      documentation: 75
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-015
+          - ev-016
+      error-tolerance:
+        reason:
+          The withdrawal article (ev-048) lists asset, network, address and verification but does not describe the confirmation
+          screen (lead's ruling).
+        evidence:
+          - ev-048
+          - ev-017
+          - ev-019
+      recovery-flow:
+        reason: Custodial account with no user-held backup (rule 10).
+        evidence:
+          - ev-006
+          - ev-011
+      documentation:
+        reason:
+          Current help centre (articles dated 2026) in English and Spanish among others, app in English and Spanish,
+          e-mail and 24/7 support.
+        not_higher: No German.
+        evidence:
+          - ev-033
+          - ev-032
+          - ev-037
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: not_applicable
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 0
+    confidence: high
+    evidence:
+      - ev-006
+      - ev-011
+      - ev-016
+    reasons:
+      recovery:
+        reason: Custodial account recovery through the provider only.
+        not_higher: Recovery depends on the provider alone; the user holds no backup of their own.
+        evidence:
+          - ev-006
+          - ev-011
+          - ev-016
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-018
+      - ev-019
+      - ev-032
+      - ev-037
+    reasons:
+      compatibility:
+        reason: BTC, ETH/BNB (Ethereum-compatible), SOL, SUI, TRX, XRP on Android and iOS.
+        not_higher: No hardware wallet or WalletConnect.
+        evidence:
+          - ev-018
+          - ev-019
+          - ev-032
+          - ev-037
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'

@@ -1,0 +1,497 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/coinomi-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns "Coinomi Wallet" (id 1333588809) in each of the storefronts US, GB, DE,
+      AT, CH and ES: version 1.68.2 released 2026-10-01, seller Loksias SA, price 0, minimum iOS 15.6, first released
+      2018-03-22.'
+    sources:
+      - src-apple-lookup-coinomi
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1333588809&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for com.coinomi.wallet shows version 1.68.2, last updated 1 Oct 2026, developer
+      Coinomi, 1,000,000+ installs, released 2 Nov 2014, no in-app purchases and no ads flag; the listing does not
+      state per-country availability.
+    sources:
+      - src-gplay-listing-com-coinomi-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.coinomi.wallet
+  - id: ev-003
+    statement:
+      The Google Play description (version 1.68.2) claims sending and receiving across "125+ blockchains"
+      incl. BTC, ETH, SOL, XRP and LTC, token import across networks, card purchases delivered to the wallet, cross-device
+      sync and 24/7 support.
+    sources:
+      - src-gplay-listing-com-coinomi-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.coinomi.wallet
+  - id: ev-004
+    statement:
+      WalletScrutiny (page last updated 9 Oct 2026, latest releases checked 1.68.0 and 1.68.2) classifies
+      the app as self-custodial and fails it at "Is the source code publicly available?" (verdict nosource, 5 of 7
+      tests passed), quoting a Coinomi tweet of 24 Dec 2017 that the company moved to closed source because clones
+      of its open-source website were stealing users' keys.
+    sources:
+      - src-walletscrutiny-mobile-com-coinomi-wallet
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/com.coinomi.wallet/
+  - id: ev-005
+    statement:
+      Exodus Privacy report for com.coinomi.wallet version 1.68.0 (created 25 Sep 2026) finds 3 tracker signatures
+      (AppsFlyer, Google CrashLytics, Google Firebase Analytics) and 24 permissions, including the advertising ID
+      and attribution permissions, BIND_GET_INSTALL_REFERRER_SERVICE, CAMERA, NFC and Bluetooth.
+    sources:
+      - src-exodus-privacy-com-coinomi-wallet
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.coinomi.wallet/latest/
+  - id: ev-006
+    statement:
+      The Google Play data safety section states "The developer says that this app doesn't collect or share
+      any user data" (no data collected, no data shared; data encrypted in transit). This declaration conflicts with
+      the tracker signatures (AppsFlyer, CrashLytics, Firebase Analytics) Exodus Privacy finds in version 1.68.0;
+      the conflict is recorded, not resolved.
+    sources:
+      - src-gplay-datasafety-com-coinomi-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.coinomi.wallet
+  - id: ev-007
+    statement:
+      'The App Store privacy label states "Data Not Collected: The developer does not collect any data from
+      this app."'
+    sources:
+      - src-apple-appstore-page-coinomi
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/id1333588809
+  - id: ev-008
+    statement:
+      The App Store page lists English and 41 more languages including German and Spanish, requires iOS 15.6
+      or later, size 325 MB, seller Loksias SA.
+    sources:
+      - src-apple-appstore-page-coinomi
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/id1333588809
+  - id: ev-009
+    statement:
+      The support article "Coinomi's security features" (modified 4 Aug 2026) states the seed and private
+      keys never leave the device and are encrypted with an AES key derived from the wallet password, that the Android
+      version supports the Trusted Execution Environment (TEE) for decryption, and that plaintext keys are zero-filled
+      after signing.
+    sources:
+      - src-coinomi-support-security-features
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000016248-coinomi-s-security-features
+  - id: ev-010
+    statement:
+      The same article describes optional PIN brute-force protection on Android that deletes wallets after
+      a number of wrong PIN entries, a transaction password, optional biometric 2FA, a rooted-device warning at setup,
+      a dedicated in-app keyboard for phrase entry, screenshot and screen-recording blocking on Android by default,
+      and an optional BIP39 passphrase.
+    sources:
+      - src-coinomi-support-security-features
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000016248-coinomi-s-security-features
+  - id: ev-011
+    statement:
+      The same article states that Coinomi servers hold only blockchain data, that no private or personal
+      data is transmitted from the device, and that there are no accounts or log-in.
+    sources:
+      - src-coinomi-support-security-features
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000016248-coinomi-s-security-features
+  - id: ev-012
+    statement:
+      'Note: the "Secure Action and Sensitive Information Dialogs" article (modified 25 Apr 2026) concerns
+      the desktop versions and states, as a maker claim, that "no user has ever lost funds due to a Coinomi issue
+      since the start of operations in 2014".'
+    sources:
+      - src-coinomi-support-sasid
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000035272-secure-action-and-sensitive-information-dialogs-sasid-
+  - id: ev-013
+    statement:
+      The support article on backup and restore (modified 2 Oct 2026) states that the recovery phrase is
+      the only backup needed for all coins under an HD wallet, that it can be reviewed under Settings, Manage wallets,
+      Recovery Phrase, that it is never transmitted from the device and cannot be retrieved by Coinomi, and that a
+      BIP39 passphrase, if set, must be backed up and cannot be shown again.
+    sources:
+      - src-coinomi-support-backup-restore
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000019254-how-can-i-back-up-restore-my-wallet-what-happens-if-i-lose-my-phone-
+  - id: ev-014
+    statement:
+      The same article describes restoring by choosing "I already have a wallet", entering the words (12
+      or more) with the in-app keyboard, pasting or scanning a phrase QR code, optionally enabling a BIP39 passphrase
+      under advanced settings, setting a new device password and selecting coins; balances then refresh "from our
+      servers".
+    sources:
+      - src-coinomi-support-backup-restore
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000019254-how-can-i-back-up-restore-my-wallet-what-happens-if-i-lose-my-phone-
+  - id: ev-015
+    statement:
+      The support article "Introduction to Coinomi" (modified 10 Dec 2025) states there are no accounts,
+      that Coinomi cannot access, block or censor user funds, that the recovery phrase has 12 to 24 words, and that
+      the same addresses can be controlled with other wallet apps if Coinomi stopped working.
+    sources:
+      - src-coinomi-support-introduction
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000024165-introduction-to-coinomi-what-is-coinomi-
+  - id: ev-016
+    statement:
+      The support article on the recovery tool (modified 23 Jan 2026) documents exporting private keys from
+      the recovery phrase with Ian Coleman's open-source BIP39 tool run offline, with coin-specific notes for Aion,
+      ALGO, DCR, XEM, SMART, TRX, XMR and Ethereum-based coins.
+    sources:
+      - src-coinomi-support-recovery-tool
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000009717-what-is-the-recovery-tool-and-how-do-i-export-my-private-keys-
+  - id: ev-017
+    statement:
+      The support article on multiple seeds (modified 16 Jul 2026) states that Android and desktop users
+      can add several HD wallets, each with its own recovery phrase, encryption settings and optional BIP39 passphrase.
+    sources:
+      - src-coinomi-support-multiple-seeds
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000032748-how-can-i-manage-multiple-seeds-in-coinomi-
+  - id: ev-018
+    statement:
+      The support article on forgotten passwords (modified 27 Sep 2025) states the app password can be reset
+      by entering the recovery phrase, that passwords need at least 10 characters, and that mobile wallets installed
+      before 2019 without a password were given the default password "coinomi" by a security update.
+    sources:
+      - src-coinomi-support-forgot-password
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000009681-i-have-forgotten-my-app-password-is-it-possible-to-reset-it-
+  - id: ev-019
+    statement:
+      The support article "Privacy features" (modified 2 Oct 2026) states that wallets are not linked to
+      any user information, that wallet files are excluded from automated system backups, that server logs contain
+      no IP addresses, and that the app connects directly to Coinomi servers, which broadcast the signed transactions.
+    sources:
+      - src-coinomi-support-privacy-features
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000030207-privacy-features
+  - id: ev-020
+    statement:
+      The support article on address changes (modified 2 Oct 2026) states that a new address is created automatically
+      after each transaction, except for Ethereum and Ethereum-based assets, and that previous addresses remain valid.
+    sources:
+      - src-coinomi-support-address-reuse
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000009767-why-did-my-address-change-can-i-reuse-a-used-address-
+  - id: ev-021
+    statement:
+      'The "Getting started" article (modified 2 Oct 2026) lists the setup steps: create wallet, choose an
+      encryption type with a slider, select coins; it says backup "should be completed as soon as convenient" (backup
+      is not part of the listed steps), and that BTC and LTC offer default, compatibility and legacy address types.'
+    sources:
+      - src-coinomi-support-getting-started
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000039550-getting-started-with-coinomi-basic-use-and-navigation-
+  - id: ev-022
+    statement:
+      The support article "What does No Connection mean?" (modified 2 Oct 2026) states that when the app
+      cannot reach Coinomi's servers or nodes, balances, history, sending and exchanges are affected; suggested fixes
+      include changing network or using a VPN, and no own-server option is described.
+    sources:
+      - src-coinomi-support-no-connection
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000021880-what-does-no-connection-mean-
+  - id: ev-023
+    statement:
+      The support article "Coinomi's fees" (modified 10 Dec 2025) states Coinomi charges nothing for sending
+      or receiving, that network fees go to miners, and that low, normal, high and custom fee settings are available.
+    sources:
+      - src-coinomi-support-fees
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000009675-coinomi-s-fees
+  - id: ev-024
+    statement:
+      The support article "Exchanging" (modified 2 Oct 2026) states that in-app exchanges are provided by
+      several partners shown by best rate, that high-value exchanges can be held by partners for KYC, and that a "DEX"
+      option opens the Bebop decentralised exchange in the dApp browser; partner names and fees are not listed.
+    sources:
+      - src-coinomi-support-exchanging
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000014182-exchanging
+  - id: ev-025
+    statement:
+      The support article on fiat (modified 2 Oct 2026) states purchases use third-party services from the
+      "Buy Crypto" options and that European users can sell to fiat via partners under "Crypto (Europe)", which may
+      require an account with the provider; providers are not named.
+    sources:
+      - src-coinomi-support-fiat
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000009765-can-i-deposit-withdraw-fiat-money-usd-eur-etc-into-out-of-coinomi-
+  - id: ev-026
+    statement:
+      The support article on supported coins (modified 28 Jul 2026) states more than 100 coins are supported,
+      with ERC20, TRC20 and BEP20 tokens, and points to coinomi.com/assets for the list.
+    sources:
+      - src-coinomi-support-supported-coins
+    retrieved_on: '2026-10-09'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000009776-which-coins-do-you-support-how-can-i-add-more-
+  - id: ev-027
+    statement:
+      The coinomi.com Terms of Use (last updated 13 Apr 2026) state that "Coinomi" refers to Loksias SA,
+      incorporated under Swiss law, registered at c/o Bridge Corporate Services Sàrl, Route de Malagnou 6, 1208 Geneva,
+      that the terms are governed by Swiss law with Geneva courts, and refer to separate Coinomi Wallet Terms of Service,
+      which were not found on the site.
+    sources:
+      - src-coinomi-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://www.coinomi.com/terms/
+  - id: ev-028
+    statement:
+      The coinomi.com privacy policy names Loksias Sàrl (Loksias LLC) and Loksias SA, registered in Switzerland,
+      as operators and describes website usage data (IP address, location, browser) collected through Google Analytics;
+      it does not describe the app's analytics SDKs.
+    sources:
+      - src-coinomi-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://www.coinomi.com/privacy/
+  - id: ev-029
+    statement:
+      Zefix lists Loksias SA, UID CHE-418.695.596, legal seat Genève, legal form SA, status existing, last
+      SHAB publication 3 Dec 2025; the query "Loksias" returned no separate entry for Loksias Sàrl.
+    sources:
+      - src-zefix-loksias-sa
+    retrieved_on: '2026-10-09'
+    url: https://www.zefix.admin.ch/ZefixREST/api/v1/firm/search.json
+  - id: ev-030
+    statement:
+      Coinomi's Responsible Disclosure page invites reports by e-mail with PGP, promises a response in 1-2
+      business days and no legal action for compliant reports, names in-scope issues (PIN/biometric bypass, signing-confirmation
+      bypass, data leaks, supply-chain, BIP-39/32/44 derivation, unencrypted Firebase tokens) and mentions bounty
+      eligibility without amounts or a platform.
+    sources:
+      - src-coinomi-responsible-disclosure
+    retrieved_on: '2026-10-09'
+    url: https://www.coinomi.com/en/responsible-disclosure/
+  - id: ev-031
+    statement: NVD keyword search "coinomi" returned 1 CVE record (CVE-2017-20200) on 9 Oct 2026.
+    sources:
+      - src-nvd-search-coinomi
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=coinomi
+  - id: ev-032
+    statement:
+      'CVE-2017-20200 (published 23 Sep 2025, status Deferred, CVSS 3.1 base 3.7 LOW, VulDB) describes cleartext
+      transmission of sensitive information in Coinomi up to 1.7.6, referencing a 2017 GitHub issue #213; the vendor
+      is quoted saying there is no security implication (contested). No fix date is given, so days to fix cannot be
+      computed.'
+    sources:
+      - src-nvd-cve-2017-20200
+    retrieved_on: '2026-10-09'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2017-20200
+  - id: ev-033
+    statement:
+      "Secondary source (press, Feb 2019): Decrypt reports a user's claim of a USD 60,000-70,000 loss attributed
+      to the desktop wallet's spell checker sending the seed phrase to a Google service; it reports Coinomi's statement
+      that spell-checking was enabled on desktop, the data went over HTTPS to Google only, and the issue was fixed.
+      The cause of the loss is contested; the report concerns the desktop app, not the mobile app."
+    sources:
+      - src-decrypt-coinomi-alleged-exploit-2019
+    retrieved_on: '2026-10-09'
+    url: https://decrypt.co/5414/alleged-coinomi-exploit-concern
+  - id: ev-034
+    statement:
+      The ESMA interim MiCA register has no entry for Loksias SA or Coinomi; the exchange and buy partners
+      are not named by the maker, so their register status cannot be checked.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-035
+    statement: The Coinspect Wallet Security Ranking page (retrieved 9 Oct 2026) does not list Coinomi.
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-036
+    statement: The walletsrecovery.org data file (last updated 2026-06-09) contains no entry for Coinomi.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-037
+    statement:
+      On 29 Oct 2026 the App Store lookup API returns Coinomi Wallet (id 1333588809, seller Loksias SA) at
+      version 1.68.2, released 1 Oct 2026, minimum iOS 15.6, in the DE and US storefronts; Google Play (com.coinomi.wallet,
+      queried with country=de) shows version 1.68.2 with an update date of 20 Oct 2026 (updates ev-001, ev-002).
+    sources:
+      - src-apple-lookup-coinomi
+      - src-gplay-listing-com-coinomi-wallet
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1333588809&country=de
+  - id: ev-038
+    statement:
+      Coinomi help-centre search results for "derivation path" (29 Oct 2026) show that the app displays each
+      wallet's derivation path under "Account details", lets users set a custom path when adding a coin, offers default,
+      compatibility and legacy address types for SegWit coins, and that a delisted-coins article lists Coinomi derivation
+      paths for coins no longer supported; no article lists the default derivation path of every supported network.
+    sources:
+      - src-coinomi-support-search-results
+    retrieved_on: '2026-10-29'
+    url: https://coinomi.freshdesk.com/support/search/solutions?term=derivation+path
+  - id: ev-039
+    statement:
+      The Coinomi article "Migrating from other wallets into Coinomi" states that restoring another wallet's
+      recovery phrase works only for BIP44-compliant phrases, that phrases from Mycelium, Copay, BitPay, Jaxx, Ledger,
+      KeepKey, Trezor, Blockchain.info, Exodus and Trust "should work without special steps", with a possible exception
+      for Ethereum-style coins, for which the custom path M/44H/60H/0H/0 (ETH) is to be entered; it also gives custom
+      paths for Koala, Samourai (BIP39 passphrase) and Bread/Multibit (M/0H).
+    sources:
+      - src-coinomi-support-migrating-from-other-wallets
+    retrieved_on: '2026-10-29'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000009716-migrating-from-other-wallets-into-coinomi
+  - id: ev-040
+    statement:
+      Edge's support article "Import ETH from Coinomi" (read 29 Oct 2026) states that Coinomi "uses a different
+      derivation path" for ETH, so a direct phrase import into Edge shows a different address, and documents recovery
+      by deriving the matching private key from the Coinomi phrase (and optional BIP39 passphrase) with the Ian Coleman
+      BIP39 tool and importing that private key into Edge.
+    sources:
+      - src-edge-support-import-eth-from-coinomi
+    retrieved_on: '2026-10-29'
+    url: https://support.edge.app/en/articles/13892311-import-eth-from-coinomi
+  - id: ev-041
+    statement:
+      The Coinomi help centre has an article "Using WalletConnect" (22 May 2025) describing connections to
+      dApps by scanning a WalletConnect QR code ("Scan QR/WalletConnect"); help-centre searches for "multisig" and
+      "changelly" returned no results, and "ledger" returned only the migration and introduction articles (no hardware-wallet
+      connection article).
+    sources:
+      - src-coinomi-support-using-walletconnect
+      - src-coinomi-support-search-results
+    retrieved_on: '2026-10-29'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000048799-using-walletconnect
+  - id: ev-042
+    statement: An NVD keyword search for "coinomi" on 29 Oct 2026 returns one CVE, CVE-2017-20200 (confirms ev-031).
+    sources:
+      - src-nvd-search-coinomi
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=coinomi
+  - id: ev-043
+    statement:
+      Changelly's case study (23 Jan 2026) states that Coinomi has used Changelly's exchange API for in-app
+      swaps since 2017 and that 95% of in-wallet swaps in Coinomi run through it; it quotes Coinomi's CEO. A KuCoin
+      news flash (secondary) reports an N.exchange swap integration; no Coinomi page names its buy-crypto (fiat) partner.
+    sources:
+      - src-changelly-blog-coinomi-case-study-2026
+      - src-kucoin-news-coinomi-nexchange
+    retrieved_on: '2026-10-30'
+    url: https://changelly.com/blog/coinomi-50-mau-growth-changelly-api/
+  - id: ev-044
+    statement:
+      "I-SCAN (read 30 Oct 2026) lists two warnings for Changelly: 'Changelly Pro' / Changelly Alqentra
+      LLC (pro.changelly.com) by Quebec's Autorité des marchés financiers (20 Apr 2026) and 'Changelly' (changelly.com)
+      by the Securities Commission Malaysia (1 Sep 2025); searches for 'Coinomi' and 'N.exchange' return no matching
+      warning (the N.exchange search returns only unrelated names)."
+    sources:
+      - src-iosco-iscan-search-coinomi-partners
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=Changelly
+  - id: ev-045
+    statement:
+      The ESMA interim MiCA register (CASPS.csv and NCASP.csv, latest update 31 Aug 2026, downloaded 30 Oct
+      2026) has no entry for Changelly, N.exchange, Coinomi or Loksias SA. Changelly's Terms of Use (last updated
+      December 2024) name the operator only as 'Marella.' and its affiliates, with English law, and state no licence
+      or registration.
+    sources:
+      - src-esma-mica-search-gap2-g7
+      - src-changelly-terms-of-use
+    retrieved_on: '2026-10-30'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-046
+    statement:
+      The App Store page (DE, read 30 Oct 2026) links Apple's standard licensed-application EULA, not a Coinomi
+      licence agreement; https://www.coinomi.com/en/terms-of-service-wallet/ returns 404 (shell) and an error page
+      in Chrome; the website Terms (13 Apr 2026, ev-027) remain the only Coinomi terms found.
+    sources:
+      - src-apple-appstore-page-coinomi
+      - src-coinomi-terms-of-use
+    retrieved_on: '2026-10-30'
+    url: https://apps.apple.com/de/app/coinomi-wallet/id1333588809
+  - id: ev-047
+    statement:
+      The support article 'What is the Recovery Tool…' (modified 23 Jan 2026) states that Bitcoin-type wallets
+      follow BIP44, with segwit 'Default' and 'Compatibility' addresses on BIP84 and BIP49, and that Ethereum-based
+      coins use an account-level BIP32 path shown in the app, for example M/44H/60H/0H (to be entered as m/44'/60'/0');
+      Aion, Algorand, Decred, NEM, Smartcash and Tron need Coinomi's own BIP39 tool fork. The migration article gives
+      M/44H/60H/0H/0 for ETH from other wallets. No default path for Solana or XRP is published.
+    sources:
+      - src-coinomi-support-recovery-tool
+      - src-coinomi-support-migrating-from-other-wallets
+    retrieved_on: '2026-10-30'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000009717-what-is-the-recovery-tool-and-how-do-i-export-my-private-keys-
+  - id: ev-048
+    statement:
+      The help-centre portal (read 30 Oct 2026) is set to language 'en' and shows no language selector; the
+      paths /de/, /es/, /fr/, /it/, /ru/ and /zh-CN/ redirect to the English home, so the help centre is published
+      in English only.
+    sources:
+      - src-coinomi-freshdesk-home
+    retrieved_on: '2026-10-30'
+    url: https://coinomi.freshdesk.com/support/home
+  - id: ev-049
+    statement:
+      The security-features article (read 30 Oct 2026) describes AES encryption with a password-derived key,
+      Android TEE decryption, and data 'encrypted with your password (or a key managed by your operating system)';
+      it names no iOS Keychain, Secure Enclave or ThisDeviceOnly attribute and does not say whether the Android TEE
+      key is non-exportable or biometric-bound. The App Store description (1.68.2, 1 Oct 2026) mentions none of these.
+    sources:
+      - src-coinomi-support-security-features
+      - src-apple-lookup-coinomi
+    retrieved_on: '2026-10-30'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000016248-coinomi-s-security-features
+  - id: ev-050
+    statement:
+      Coinomi's website (read 30 Oct 2026) links 'Buy Crypto' to /en/buy/simplex/, which embeds the Simplex
+      affiliate form, and 'Sell Crypto' to /en/sell/onramper/, which embeds the Onramper widget; the help article
+      on fiat states in-app 'Buy Crypto' options in the sidebar are third-party services without naming them. The
+      ESMA interim MiCA register lists Nuvei Liquidity UAB (commercial name Simplex, Bank of Lithuania, authorised
+      16 Dec 2025, passported incl. DE) and has no Onramper entry. I-SCAN has no warning for 'Onramper'; the 'Simplex'
+      search returns look-alike domains and one 'Simplex' entry of the Securities Commission Malaysia (7 May 2024)
+      without URL or corporate name.
+    sources:
+      - src-coinomi-website-buy-simplex
+      - src-coinomi-support-fiat
+      - src-esma-mica-search-gap2-g7
+      - src-iosco-iscan-search-coinomi-partners
+    retrieved_on: '2026-10-30'
+    url: https://www.coinomi.com/en/buy/simplex/
+  - id: ev-051
+    statement:
+      'The latest Exodus Privacy report for com.coinomi.wallet (version 1.68.2, 13 Oct 2026, Google Play
+      build) lists 24 permissions and these trackers: AppsFlyer (analytics), Google CrashLytics (crash reporting),
+      Google Firebase Analytics (analytics). Exodus classifies AppsFlyer as analytics, not advertising. Updates ev-005
+      (version 1.68.0; tracker list unchanged).'
+    sources:
+      - src-exodus-privacy-com-coinomi-wallet
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.coinomi.wallet/latest/
+  - id: ev-052
+    statement:
+      "BaFin warns (consumer notice of 14 Nov 2025, 'Changelly: BaFin warnt vor Website changelly(.)com',
+      § 10 Abs. 7 KMAG) against offers of Changelly: it suspects that the unknown operators of changelly.com offer
+      crypto-asset services without the required authorisation, and states that they also advertise on the website
+      the app of the same name, through which crypto-asset services are likewise offered."
+    sources:
+      - src-bafin-changelly-warning-2025-11-14
+    retrieved_on: '2026-10-30'
+    url: https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Verbrauchermitteilung/unerlaubte/2025/meldung_2025_11_14_changelly_com.html
+  - id: ev-053
+    statement:
+      Changelly's API FAQ (read 5 Nov 2026) states that a partner's extra fee (apiExtraFee, a percentage
+      of amountTo) has no limit and recommends 0.2 %; it names no partner. Changelly's case study on Coinomi (ev-043)
+      states no Coinomi fee. The Coinomi help-centre search for 'changelly', 'simplex' and 'moonpay' returns no article
+      (5 Nov 2026). Coinomi's share on swaps therefore stays unpublished.
+    sources:
+      - src-changelly-docs-faq-bitpay
+      - src-coinomi-help-search-changelly
+    retrieved_on: '2026-11-05'
+    url: https://docs.changelly.com/faq

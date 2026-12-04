@@ -1,0 +1,152 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: hardware-wallets/coinkite-coldcard-q
+coverage:
+  - kinds:
+      - theft
+      - data
+      - restriction
+      - enforcement
+      - vulnerability
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+events:
+  - id: evt-2024-vulnerability
+    kind: vulnerability
+    start: '2024-12-18'
+    disclosed: '2024-12-18'
+    fixed: '2024-12-18'
+    subject: device
+    summary:
+      Edge firmware (6.3.3QX among others) could serialize some Miniscript policies into a form that failed to load,
+      blocking wallet use; funds not endangered per Coinkite; fixed in 6.3.4QX.
+    evidence:
+      - ev-074
+  - id: evt-2025-vulnerability
+    kind: vulnerability
+    start: '2025-09-29'
+    disclosed: '2025-09-30'
+    fixed: '2025-09-30'
+    severity: critical
+    subject: device
+    summary:
+      Delta PIN signed a fixed digest, allowing private-key recovery from two signatures (rated critical by the researcher,
+      Karma-X); reported 29 Sep 2025, patched the same day, released in 1.3.4Q on 30 Sep 2025.
+    evidence:
+      - ev-023
+      - ev-074
+  - id: evt-2026-vulnerability
+    kind: vulnerability
+    start: '2026-07-01'
+    disclosed: '2026-07-01'
+    fixed: '2026-07-01'
+    subject: device
+    summary:
+      Legacy (non-SegWit) input-amount spoofing via witness-UTXO-only PSBT data; credited fix in 1.4.1Q (1 Jul 2026);
+      no report date or loss published.
+    evidence:
+      - ev-074
+  - id: evt-2026-theft
+    kind: theft
+    start: '2026-07-30'
+    amount_usd: 116000000
+    amount_basis: tracker
+    compensation: unknown
+    subject: users
+    summary:
+      'Attackers regenerated weak COLDCARD seeds offline and swept funds in waves from 30 Jul 2026: about 1,816 BTC (about
+      USD 116M) from over 5,200 addresses across all affected COLDCARD models (no per-model split); devices themselves not accessed
+      per Coinkite.'
+    evidence:
+      - ev-018
+      - ev-073
+  - id: evt-2026-vulnerability-2
+    kind: vulnerability
+    start: '2026-07-30'
+    disclosed: '2026-07-30'
+    fixed: '2026-07-31'
+    subject: device
+    summary:
+      Seed generation used a software PRNG instead of the hardware TRNG since the 2021 libNgU migration (about 72 bits
+      instead of 128); affected all Q firmware before 1.5.0Q; fixed one day after disclosure, existing seeds must be migrated.
+    evidence:
+      - ev-018
+      - ev-020
+      - ev-001
+      - ev-074
+  - id: evt-2026-vulnerability-3
+    kind: vulnerability
+    start: '2026-08-02'
+    disclosed: '2026-08-02'
+    fixed: '2026-08-20'
+    subject: device
+    summary: Callgate range checks did not validate the full caller span (Karma-X review); hardened in 1.5.1Q on 20 Aug 2026.
+    evidence:
+      - ev-074
+  - id: evt-2026-vulnerability-4
+    kind: vulnerability
+    start: '2026-08-03'
+    disclosed: '2026-08-03'
+    fixed: '2026-08-20'
+    subject: device
+    summary:
+      Transient STM32 RNG seed error could leave the RNG unavailable for the boot session; bounded retry and fail-closed
+      handling in the 20 Aug 2026 release.
+    evidence:
+      - ev-074
+  - id: evt-2026-vulnerability-5
+    kind: vulnerability
+    start: '2026-08-05'
+    disclosed: '2026-08-05'
+    fixed: '2026-08-20'
+    subject: device
+    summary:
+      SIGHASH_SINGLE signing allowed by default (later outputs modifiable) and SE1 check nonce tied to the PIN digest;
+      both changed in the 20 Aug 2026 release.
+    evidence:
+      - ev-074
+  - id: evt-2026-vulnerability-6
+    kind: vulnerability
+    start: '2026-08-06'
+    disclosed: '2026-08-06'
+    fixed: '2026-08-20'
+    subject: device
+    summary: BIP-322 message signing lacked text-safety checks; fixed in the 20 Aug 2026 release.
+    evidence:
+      - ev-074
+  - id: evt-2026-vulnerability-7
+    kind: vulnerability
+    start: '2026-08-12'
+    disclosed: '2026-08-12'
+    fixed: '2026-08-20'
+    subject: device
+    summary:
+      'Four coordinated input-validation and staged-data reports (@drk1wi): USB access to staged PSRAM data, duplicate
+      keys in multisig enrolment, dice-roll repeats, malformed multipart BBQr (Q-specific); fixed 20 Aug 2026.'
+    evidence:
+      - ev-074
+  - id: evt-2026-vulnerability-8
+    kind: vulnerability
+    start: '2026-08-12'
+    disclosed: '2026-08-12'
+    fixed: '2026-08-20'
+    subject: device
+    summary:
+      A compromised USB host could rewrite a staged PSBT after review and before signing; firmware now re-verifies staged
+      bytes; fixed 20 Aug 2026.
+    evidence:
+      - ev-074
+  - id: evt-2026-vulnerability-9
+    kind: vulnerability
+    start: '2026-08-16'
+    disclosed: '2026-08-16'
+    fixed: '2026-08-20'
+    severity: low
+    subject: device
+    summary:
+      Base58Check decoder out-of-bounds read on overlong input (rated low by its reporter); bounded in libngu and shipped
+      20 Aug 2026.
+    evidence:
+      - ev-074

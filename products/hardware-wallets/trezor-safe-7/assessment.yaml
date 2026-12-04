@@ -1,0 +1,355 @@
+product_id: hardware-wallets/trezor-safe-7
+method_version: 1.5.0
+criteria:
+  security:
+    score: 45
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-037
+      - ev-103
+      - ev-104
+    sub_scores:
+      secure-element: 50
+      open-source: 75
+      audits: 0
+      track-record: 25
+      multisig-support: 75
+    reasons:
+      secure-element:
+        reason:
+          "PIN verification passes through TROPIC01 and OPTIGA Trust M, which gate the encryption of the backup on the
+          MCU. The EAL6+ claim (OPTIGA) names no certificate and none is in the CC portal. Donjon's 2026 laser attack on
+          TROPIC01 ran arbitrary firmware but did not break the PIN secret store or extract keys (maker: unfixable in firmware,
+          next chip mitigates)."
+        not_higher: No CC EAL5+ certificate for TROPIC01 or the OPTIGA Trust M can be matched by id; TROPIC01 claims none.
+      open-source:
+        reason: Firmware (GPL) and Suite (source-available T-RSL) public, TROPIC01 RTL public.
+        not_higher: Docker reproducible build documented for T3W1 but no independent reproduction of 2.12.5 recorded.
+      audits:
+        reason:
+          No audit report of the Safe 7 firmware or Suite found after a recorded search; Donjon's TROPIC01 work is chip
+          attack research (secure-element).
+        not_higher:
+          No statement or report of a third-party audit of the firmware or Trezor Suite was found in the recorded
+          search.
+      track-record:
+        reason:
+          The TROPIC01 laser-fault weakness is a known vulnerability on current devices that the maker says cannot be
+          fixed by firmware; the maker publishes its limits (physical lab attack, one of three PIN secrets). The ShipMonk
+          breach at a processor acting for Trezor exposed buyers' order data. Firmware flaws in 2026 were fixed in 30-76 days
+          and a bug bounty exists.
+        not_higher: The TROPIC01 laser-fault weakness on current devices cannot be fixed by firmware and remains open.
+      multisig-support:
+        reason: Sparrow and Electrum name the Safe 7 as multisig signer.
+        not_higher: HWI does not support it, and the device registers no descriptor or policy.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      track-record:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'
+  control:
+    score: 88
+    confidence: medium
+    rationale:
+      "Confidence pass 2026-11-05: exportability 100 is now confirmed by Sparrow's and Wasabi's own SLIP-39 code
+      and OneKey's restore guide (ev-106, ev-107), and provider dependence by the independent programs' code; stays medium
+      because key-control 100 (the commit-reveal entropy check) rests on Trezor's documents only."
+    evidence:
+      - ev-008
+      - ev-034
+      - ev-036
+      - ev-038
+      - ev-040
+      - ev-042
+      - ev-043
+      - ev-097
+      - ev-098
+      - ev-099
+      - ev-100
+      - ev-105
+      - ev-106
+      - ev-107
+    sub_scores:
+      key-control: 100
+      exportability: 100
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys generated on the device, backup shown only on it, no service receives key material; Suite's commit-reveal
+          entropy check verifies device entropy on all Safe 7 firmware.
+      exportability:
+        reason: BIP-39 and SLIP-39 (default) with standard paths; SLIP-39 restore documented in Sparrow, Rabby and Wasabi.
+      provider-dependence:
+        reason:
+          No account; Bitcoin (Sparrow, Electrum) and Ethereum-compatible (MetaMask, Rabby by brand) work with independent
+          software. Firmware would install from a file via trezorctl.
+        not_higher:
+          No independent program was found for the other network families (Monero does not name the Safe 7; Phantom
+          lists Trezor as unsupported).
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 5
+        checked_on: '2026-10-14'
+  cost:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-092
+      - ev-093
+    sub_scores:
+      device-price: 50
+      in-app-fees: null
+    reasons:
+      device-price:
+        reason: EUR 249 incl. 19 % VAT for delivery to Germany.
+        not_higher: EUR 249, above EUR 150.
+      in-app-fees:
+        reason: "Sources conflict: Suite terms say no Trezor fee; Suite code has a 'Trezor fee (incl.)' line. Not tested."
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  regulatory:
+    score: 70
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: the entity is verified in an official register and the providers'
+      status rests on the ESMA MiCA register, re-read today with the same result; register and maker statements are independent
+      sources."
+    evidence:
+      - ev-049
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-055
+      - ev-057
+      - ev-108
+    sub_scores:
+      manufacturer-jurisdiction: 100
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason: Trezor Company s.r.o. verified in ARES; terms name it and Czech law.
+      built-in-services-compliance:
+        reason:
+          Providers named; Mercuryo, Topper, CEX/DEX swap providers and Everstake searched and not found in the MiCA
+          register.
+        not_higher: Mercuryo, Topper, the CEX/DEX swap providers and Everstake were not found in the MiCA register.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 50
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: every sub-score rests on WhatTheChain's traffic test of the companion
+      software (and, for telemetry, the maker's policy), so each value is confirmed by a WhatTheChain test."
+    evidence:
+      - ev-047
+      - ev-059
+      - ev-063
+      - ev-064
+      - ev-074
+      - ev-087
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-101
+    sub_scores:
+      telemetry: 50
+      address-handling: 75
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason: Consent switch pre-set on, analytics with instance/session ids, switchable (tested).
+        not_higher: Analytics carry instance and session identifiers, not only anonymised crash or usage data.
+      address-handling:
+        reason: Fresh addresses; Trezor Blockbook learns xpubs by default; own Blockbook/Electrum server configurable.
+        not_higher: The own Blockbook or Electrum server option does not cover every network family.
+      network-connections:
+        reason:
+          Tor setting exists, but gvt1.com (Google) and earn.trezor.io seen in the traffic test are not named in docs
+          or policy.
+        not_higher:
+          gvt1.com (Google) and earn.trezor.io, seen in the traffic test, are not named in the docs or the privacy
+          policy.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      address-handling:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-066
+      - ev-069
+      - ev-075
+      - ev-076
+      - ev-078
+      - ev-079
+      - ev-080
+      - ev-081
+      - ev-083
+      - ev-094
+      - ev-095
+      - ev-096
+    sub_scores:
+      setup: null
+      error-tolerance: 50
+      recovery-flow: 50
+      documentation: 50
+    reasons:
+      setup:
+        reason: Emulator counted screen actions; no time, no first receipt.
+      error-tolerance:
+        reason: Full address and amount, but unknown contract calls signable as hex with no setting to enable.
+        not_higher: Unknown contract calls are signable as hex data by default, without an opt-in setting.
+      recovery-flow:
+        reason: Backup can be skipped on the device after one confirmation, and Suite has a skip path.
+        not_higher: 'Setup can be finished without a backup check: the device allows skipping the backup after one confirmation.'
+      documentation:
+        reason:
+          Guides in English only (DE/ES paths serve English text), current for 2.12.5; Suite UI in DE/ES; ticket/e-mail
+          support.
+        not_higher: Knowledge-base guides are not available in German or Spanish (the DE/ES paths serve English text).
+    basis:
+      setup:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  recovery:
+    score: 100
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: Sparrow's and Wasabi's own SLIP-39 code (ev-106) now confirms the 100 anchor
+      independently of Trezor's knowledge base."
+    evidence:
+      - ev-036
+      - ev-042
+      - ev-043
+      - ev-045
+      - ev-084
+      - ev-106
+    reasons:
+      recovery:
+        reason:
+          BIP-39/SLIP-39 with passphrase and documented external recovery; SLIP-39 multi-share implemented by other
+          makers (Sparrow, Wasabi).
+        evidence:
+          - ev-036
+          - ev-042
+          - ev-043
+          - ev-045
+          - ev-084
+          - ev-106
+    basis:
+      recovery:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 50
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: the deciding facts rest on the maker's own documentation and
+      are confirmed by the independent programs' own source or docs recorded in the evidence (the independent party for this
+      criterion)."
+    evidence:
+      - ev-072
+      - ev-104
+      - ev-105
+    reasons:
+      compatibility:
+        reason:
+          Only Sparrow and Electrum name the Safe 7 (HWI, Wasabi and Monero do not; MetaMask/Rabby support the brand
+          only).
+        not_higher: Only two independent wallet programs (Sparrow, Electrum) name the Safe 7.
+        evidence:
+          - ev-072
+          - ev-104
+          - ev-105
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 6
+        checked_on: '2026-11-05'

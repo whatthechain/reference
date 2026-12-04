@@ -1,0 +1,61 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: hardware-wallets/tangem-wallet
+coverage:
+  - kinds:
+      - theft
+      - data
+      - restriction
+      - enforcement
+      - vulnerability
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+events:
+  - id: evt-2024-vulnerability
+    kind: vulnerability
+    start: '2024-11-27'
+    disclosed: '2025-05-15'
+    fixed: '2024-11-28'
+    severity: low
+    subject: app
+    summary:
+      Android SDK before 5.18.3 disregarded the offline genuineness check on first scan (CVE-2025-27839, CVSS 3.1 3.2
+      LOW); reported via bounty 27 Nov 2024, fix commit 28 Nov 2024 (1 day), published by Donjon 15 May 2025.
+    evidence:
+      - ev-024
+      - ev-023
+  - id: evt-2024-data
+    kind: data
+    start: '2024-12'
+    subject: app
+    summary:
+      For wallets activated with a generated or imported seed phrase, the private key was written to app logs sent to
+      support within 7 days of activation; fixed in iOS 5.19.1 / Android 5.19.2, logs erased, users asked to re-create wallets.
+    evidence:
+      - ev-028
+  - id: evt-2025-vulnerability
+    kind: vulnerability
+    start: '2025-06-12'
+    disclosed: '2025-09-17'
+    subject: device
+    summary:
+      Ledger Donjon tearing attack on the card secure channel bypasses the access-code delay (about 5 days for a 4-digit
+      code); disclosed 12 Jun 2025, published 17 Sep 2025; Tangem says it is impractical and not a vulnerability (contested);
+      not patchable on existing cards per Donjon.
+    evidence:
+      - ev-025
+      - ev-026
+  - id: evt-2026-vulnerability
+    kind: vulnerability
+    start: '2026-02-10'
+    disclosed: '2026-07-09'
+    severity: critical
+    subject: device
+    summary:
+      Laser fault injection on the Samsung S3D232A sets the access code to an attacker-chosen value with physical access
+      to one card (rated critical by Ledger Donjon); disclosed 10 Feb 2026, published 9 Jul 2026; not patchable per Donjon;
+      no Tangem statement found.
+    evidence:
+      - ev-005

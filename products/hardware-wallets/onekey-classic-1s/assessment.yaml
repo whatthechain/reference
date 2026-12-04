@@ -1,0 +1,339 @@
+product_id: hardware-wallets/onekey-classic-1s
+method_version: 1.5.0
+criteria:
+  security:
+    score: 72
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-076
+      - ev-077
+      - ev-078
+    sub_scores:
+      secure-element: 75
+      open-source: 50
+      audits: 75
+      track-record: 100
+      multisig-support: 50
+    reasons:
+      secure-element:
+        reason:
+          Maker names the THD89 secure element (keys stored and used in it); Spain's CCN report 2023-33 INF-4571 certifies
+          the THD89 at EAL6+; the maker names no revision, so the certificate for the named chip counts.
+        not_higher: No device-level certificate or published attack research on the device or chip.
+      open-source:
+        reason:
+          MCU firmware public (GPL/LGPL), app source-available (O-SSL); SE firmware not public. Verification only compares
+          release checksums.
+        not_higher: No reproducible build of the firmware is documented; verification only compares release checksums.
+      audits:
+        reason:
+          SlowMist published a report on Classic 1s firmware and THD89 code (Dec 2023-Jan 2024) with findings and fix
+          status.
+        not_higher: No audit report with findings within the last 24 months; SlowMist's dates from Dec 2023-Jan 2024.
+      track-record:
+        reason:
+          No CVE or advisory for the Classic 1S within 36 months (CVE-2023-25758 concerns Touch/Mini); SlowMist findings
+          were medium or lower. A public bug bounty (up to USD 5,000) covers Classic 1S firmware; no customer-data incident
+          found.
+      multisig-support:
+        reason:
+          Sparrow names the Classic 1S and OneKey publishes a Sparrow multisig guide; HWI, Electrum, Specter and Nunchuk
+          do not name it.
+        not_higher: No second independent coordinator (HWI, Electrum, Specter, Nunchuk) names the device.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-022
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-072
+      - ev-074
+      - ev-075
+      - ev-077
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Wallet created offline on the device from SE randomness; no feature moves Classic 1S key material off the
+          device (Lite and Keyless do not apply).
+        not_higher: No dice or entropy check.
+      exportability:
+        reason:
+          BIP-39 (12/24 words) with passphrase; derivation paths and restore in other makers' wallets are not documented
+          (no walletsrecovery entry), and no non-standard path is shown either.
+        not_higher: No restore in another maker's wallet is documented and the derivation paths are not published.
+      provider-dependence:
+        reason:
+          No device account. Bitcoin via Sparrow; Ethereum-compatible via MetaMask/Rabby (brand) through Trezor Compatibility
+          Mode; no independent software found for the other families. Firmware only via OneKey's app or site.
+        not_higher: No independent software found for the network families beyond Bitcoin and Ethereum-compatible.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  cost:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-065
+      - ev-066
+    sub_scores:
+      device-price: 75
+      in-app-fees: null
+    reasons:
+      device-price:
+        reason: 'USD 99 for German visitors (VAT not stated): EUR 88.49 at the ECB rate, EUR 105.30 with VAT.'
+        not_higher: The price is above EUR 80 with or without VAT (EUR 88.49 / EUR 105.30).
+      in-app-fees:
+        reason:
+          'Sources conflict: the app code sets a default 0.3 swap service fee and a OneKey-fee field, while the terms
+          say the company charges no fees for now; no fee schedule; not tested.'
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 50
+    confidence: medium
+    rationale: 'Confidence pass 2026-11-05: confidence medium (app code read, the app screens not observed).'
+    evidence:
+      - ev-038
+      - ev-039
+      - ev-041
+      - ev-042
+      - ev-045
+      - ev-068
+      - ev-069
+      - ev-081
+      - ev-082
+    sub_scores:
+      manufacturer-jurisdiction: 50
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason:
+          ONEKEY LIMITED matched in the Hong Kong Companies Registry CRN-BRN list (company 3110648); Hong Kong law;
+          sells to EU readers via onekey.so (EU warehouse) and its own Amazon stores, without an EU entity, distributor or
+          representative.
+        not_higher: OneKey has no EU entity, appointed distributor or representative for sales to EU readers.
+      built-in-services-compliance:
+        reason:
+          Earn providers are named and not in the MiCA register; the app code at the current version names the swap
+          provider of each quote and the ramp article says the provider is shown (code read 2026-11-05).
+        not_higher: The Earn providers named in the app were not found in the MiCA register.
+        evidence:
+          - ev-081
+          - ev-082
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 11
+    confidence: medium
+    evidence:
+      - ev-034
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-060
+      - ev-062
+      - ev-063
+      - ev-064
+      - ev-079
+    sub_scores:
+      telemetry: 0
+      address-handling: null
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          Analytics with a device id start at first launch without consent or switch, and the Play data-safety section
+          declares device IDs 'shared with other companies' for analytics.
+        not_higher: The Play data-safety section declares device IDs shared with other companies for analytics.
+      address-handling:
+        reason:
+          Addresses and the zpub go to OneKey's backend by default (traffic test); 'BTC multiple addresses' on by default.
+          A custom RPC can replace the default node, but whether that stops the backend learning addresses is not shown; not
+          rated until tested.
+      network-connections:
+        reason: Stripe, Intercom and gvt1 hosts seen at start-up are not named in docs or privacy policy. No Tor or proxy.
+        not_higher: Stripe, Intercom and gvt1 hosts seen at start-up are not named in the docs or the privacy policy.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      address-handling:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-027
+      - ev-053
+      - ev-055
+      - ev-057
+      - ev-061
+      - ev-070
+      - ev-071
+      - ev-073
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 100
+      documentation: 100
+    reasons:
+      setup:
+        reason: No setup test (emulator build failed).
+      error-tolerance:
+        reason: Clear signing claimed; blind-signing fallback and warnings undocumented; not tested.
+      recovery-flow:
+        reason:
+          "Firmware source: on-device creation checks every word and cannot finish without the full check (leaving aborts
+          creation). Code reading, not observed; a host could skip via ResetDevice, which the maker's setup does not use."
+      documentation:
+        reason:
+          Help centre in EN/DE/ES with full DE/ES setup guides and changelogs covering 3.20.0; app in EN/DE/ES; live
+          chat and e-mail support.
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  recovery:
+    score: 50
+    confidence: low
+    rationale:
+      'Confidence pass 2026-11-05: walletsrecovery.org re-read and a web search found no third-party restore documentation;
+      confidence stays low.'
+    evidence:
+      - ev-026
+      - ev-031
+      - ev-032
+    reasons:
+      recovery:
+        reason:
+          BIP-39 with passphrase, but recovery in third-party wallets is not documented (no walletsrecovery entry);
+          no SLIP-39 on this model. See hesitation.
+        not_higher: No third-party wallet documents recovery of a Classic 1S seed (no walletsrecovery.org entry).
+        evidence:
+          - ev-026
+          - ev-031
+          - ev-032
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 50
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: the deciding facts rest on the maker's own documentation and
+      are confirmed by the independent programs' own source or docs recorded in the evidence (the independent party for this
+      criterion)."
+    evidence:
+      - ev-022
+      - ev-058
+      - ev-077
+    reasons:
+      compatibility:
+        reason: Only Sparrow names the Classic 1S; MetaMask and Rabby support the OneKey brand.
+        not_higher: Fewer than three independent wallet programs are confirmed for this model; only Sparrow names it.
+        evidence:
+          - ev-022
+          - ev-058
+          - ev-077
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'

@@ -1,0 +1,655 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/trust-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns Trust: Crypto & Bitcoin Wallet (id 1288339409), version 26.40.20 released 2026-10-05, seller DApps Platform Software
+      Services Ltd., price 0, in each of the storefronts US, GB, DE, AT, CH and ES.'
+    sources:
+      - src-apple-lookup-trust-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1288339409&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for com.wallet.crypto.trustapp shows version 26.40.20, last updated 4 Oct 2026, developer DApps Platform, Inc., 50,000,000+
+      installs, released 25 Oct 2017, no in-app purchases and no ads flag; the listing does not state per-country availability.
+    sources:
+      - src-gplay-listing-com-wallet-crypto-trustapp
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.wallet.crypto.trustapp
+  - id: ev-003
+    statement:
+      'App Store lookup for id 1473041502 (the second iOS id in the census) returns "Trust: Credential Wallet" by VectorCare Inc., version 26.2,
+      in the US and GB storefronts only and no result in DE, AT, CH and ES; it is a different app from Trust Wallet.'
+    sources:
+      - src-apple-lookup-id1473041502
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1473041502&country=us
+  - id: ev-004
+    statement:
+      App Store page states the iOS app requires iOS 15.1 or later (iPhone), iPadOS 15.1 or later, and macOS 12.0 with an Apple M1 chip or later;
+      app size 462 MB (version 26.40.20).
+    sources:
+      - src-apple-appstore-page-trust-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/trust-crypto-bitcoin-wallet/id1288339409
+  - id: ev-005
+    statement: App Store page lists English and 31 more languages for the iOS app, including German and Spanish.
+    sources:
+      - src-apple-appstore-page-trust-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/trust-crypto-bitcoin-wallet/id1288339409
+  - id: ev-006
+    statement:
+      Trust Wallet security page FAQ (dateModified 2026-05-14) states that private keys are stored locally on the device, encrypted and protected
+      by biometric authentication and a PIN, and that Trust Wallet servers do not hold or have access to the keys.
+    sources:
+      - src-trustwallet-security-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/security
+  - id: ev-007
+    statement:
+      Trust Wallet Privacy Notice (last updated 22 Oct 2025) states that optional biometric authentication is processed on the device using the operating
+      system's built-in security features and is never transmitted to its servers.
+    sources:
+      - src-trustwallet-privacy-notice
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/privacy-notice
+  - id: ev-008
+    statement:
+      Trust Wallet backup guide states that the backup flow asks for passcode or Face ID, shows the secret phrase with screenshots and screen recordings
+      blocked, and then asks the user to confirm the word order.
+    sources:
+      - src-trustwallet-blog-backup-restore
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/blog/security/backing-up-and-restoring-your-wallet-step-by-step-guide
+  - id: ev-009
+    statement:
+      Coinspect Wallet Security Ranking (last updated 1 Sep 2026) lists Trust Wallet Android 8.69.2 at position 13 and iOS 11.59.2 at position 16
+      among Ethereum wallets; category results are dApp permissions 94.9% (Android) / 80.7% (iOS), intent verification 17.5%, threat prevention 37.9% and
+      physical access 80.7% on both platforms. The tested version numbers differ from the current store versions (26.40.20).
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-010
+    statement:
+      'WalletScrutiny review of com.wallet.crypto.trustapp (latest release checked 26.39.13) gives the verdict "nosource" (no source for current
+      release found): the review passes 5 of 7 checks and stops at the source-code check; custody is listed as self-custodial.'
+    sources:
+      - src-walletscrutiny-mobile-trustapp
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/com.wallet.crypto.trustapp/
+  - id: ev-011
+    statement:
+      The trustwallet/wallet-core repository is published under the Apache 2.0 licence (SPDX Apache-2.0); the latest commit on the default branch
+      is d40d24a, dated 24 Sep 2026.
+    sources:
+      - src-github-trustwallet-wallet-core
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trustwallet/wallet-core
+  - id: ev-012
+    statement: Trust Wallet security page FAQ states that the app is built on the open-source Wallet Core library, which is publicly available on GitHub.
+    sources:
+      - src-trustwallet-security-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/security
+  - id: ev-013
+    statement:
+      Trust Wallet security page FAQ states that the app has undergone third-party security audits by CertiK, Cure53, Halborn, Kudelski Security
+      and Quantstamp, and holds ISO/IEC 27001 and ISO/IEC 27701 certifications verified by A-LIGN; the page links no report and no certificate number.
+    sources:
+      - src-trustwallet-security-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/security
+  - id: ev-014
+    statement:
+      Kudelski Security Secure Code Review report v2.0 (15 Sep 2023), published in the wallet-core audit directory, covers the Starknet crates (starknet-crypto,
+      starknet-curve, starknet-ff) and their use in Wallet Core, tested 20 Jul - 7 Aug 2023 plus a review of pull request 3381; it lists 6 findings, all low
+      severity, first finding status "Open" in the report. It does not cover the mobile app.
+    sources:
+      - src-kudelski-trustwallet-secure-code-review-2023
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trustwallet/wallet-core/blob/master/audit/2023-09-15_TrustWallet_SecureCodeReviewReport_Public_v2.00.pdf
+  - id: ev-015
+    statement:
+      NVD keyword search "Trust Wallet" (retrieved 9 Oct 2026) returns 7 entries, of which CVE-2023-31290, CVE-2024-23660, CVE-2025-52294 and CVE-2025-66692
+      name Trust Wallet or Trust Wallet Core; the others concern other products.
+    sources:
+      - src-nvd-search-trust-wallet
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=Trust%20Wallet
+  - id: ev-016
+    statement:
+      'CVE-2023-31290 (published 27 Apr 2023, CVSS 3.1 5.9 medium): Trust Wallet Core before 3.1.1 as used in the Trust Wallet browser extension
+      0.0.172-0.0.182 generated mnemonics from a 32-bit seed, exploited in the wild in December 2022 and March 2023. The entry concerns the browser extension,
+      not the mobile app.'
+    sources:
+      - src-nvd-cve-2023-31290
+    retrieved_on: '2026-10-09'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2023-31290
+  - id: ev-017
+    statement:
+      'CVE-2024-23660 (published 8 Feb 2024, CVSS 3.1 7.5 high): the Trust Wallet iOS app at git tag 0.0.4 misused the trezor-crypto library so that
+      mnemonics depended only on device time; NVD states it was exploited in the wild in July 2023. Contested: the maker disputes the link to the July 2023
+      exploit (see next item).'
+    sources:
+      - src-nvd-cve-2024-23660
+    retrieved_on: '2026-10-09'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2024-23660
+  - id: ev-018
+    statement:
+      'Trust Wallet statement "Setting the Record Straight: 2018 Vulnerability" (15 Feb 2024) states that the iOS vulnerability affected wallets
+      created between March 2018 and its fix in July 2018 (about 10,000 downloads), that affected users were notified and migrated, and that the CVE report
+      incorrectly implicates Trust Wallet as the root cause of the July 2023 exploit. Contested between the CVE record and the maker.'
+    sources:
+      - src-trustwallet-blog-2018-vulnerability
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/blog/company/setting-the-record-straight-2018-vulnerability
+  - id: ev-019
+    statement:
+      'CVE-2025-52294 (published 1 Jul 2025, NVD status "Deferred", secondary CVSS 3.1 5.7 medium): a report that insufficient validation of the
+      screen lock in Trust Wallet v8.45 lets a physically proximate attacker view the wallet balance; the only reference is a pastebin post and the platform
+      is not named.'
+    sources:
+      - src-nvd-cve-2025-52294
+    retrieved_on: '2026-10-09'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2025-52294
+  - id: ev-020
+    statement:
+      'CVE-2025-66692 (published 20 Jan 2026, secondary CVSS 3.1 7.5 high): buffer over-read in PublicKey::verify() of Trust Wallet Core before commit
+      5668c67 allows denial of service; NVD references the fix commit.'
+    sources:
+      - src-nvd-cve-2025-66692
+    retrieved_on: '2026-10-09'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2025-66692
+  - id: ev-021
+    statement:
+      Trust Wallet incident update (published 30 Dec 2025, updated 17 Jul 2026) states that a malicious browser extension version 2.68 was published
+      to the Chrome Web Store on 24 Dec 2025 outside the standard release process; it affected extension users who logged in between 24 and 26 Dec 2025 (until
+      11:00 UTC on 26 Dec), 2,520 drained wallet addresses and about USD 8.5 million; mobile app users were not affected according to the maker, and the maker
+      states it voluntarily reimburses affected users.
+    sources:
+      - src-trustwallet-blog-v268-incident
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/blog/company/trust-wallet-browser-extension-v268-incident-community-update
+  - id: ev-022
+    statement:
+      Trust Wallet security page links its bug bounty to https://bugcrowd.com/engagements/binance; the Bugcrowd page did not render its programme
+      details without JavaScript, so scope and maximum payout were not read.
+    sources:
+      - src-trustwallet-security-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/security
+  - id: ev-023
+    statement:
+      Trust Wallet Terms of Service (last updated 1 Jan 2024) describe Trust Wallet as non-custodial wallet software in which the user alone controls
+      the private keys, and state that Trust Wallet does not obtain or retain the wallet password, the encrypted or unencrypted private key or the secret
+      phrase.
+    sources:
+      - src-trustwallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/terms-of-service
+  - id: ev-024
+    statement:
+      Trust Wallet Terms of Service state that an encrypted backup of certain wallet information can be stored on eligible devices; the security
+      page names "Encrypted Cloud Backups" as a feature.
+    sources:
+      - src-trustwallet-terms-of-service
+      - src-trustwallet-security-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/terms-of-service
+  - id: ev-025
+    statement:
+      Trust Wallet guide on the seed-phrase lifecycle states that creating a new wallet generates a random 12-word recovery phrase from a standardised
+      word list, which is used to restore the wallet on another device.
+    sources:
+      - src-trustwallet-blog-seed-lifecycle
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/blog/academy/the-lifecycle-of-a-seed-phrase-in-trust-wallet-why-it-is-your-most-valuable-asset-and-how-to-protect-it
+  - id: ev-026
+    statement:
+      Trust Wallet guide (22 Feb 2024) states that the SWIFT wallet type uses a passkey instead of a password or 12-word phrase, that the passkey
+      is tied to the user's iCloud or Google account, and that recovery uses that passkey.
+    sources:
+      - src-trustwallet-blog-swift-passkeys
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/blog/company/trust-wallet-swift-understanding-passkeys-and-recoverability
+  - id: ev-027
+    statement:
+      Trust Wallet security page FAQ states that Trust Wallet cannot recover, freeze or move user funds and that without the 12-word phrase no one,
+      including Trust Wallet, can recover the funds.
+    sources:
+      - src-trustwallet-security-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/security
+  - id: ev-028
+    statement:
+      Trust Wallet Terms of Service state that swaps, staking, purchases, price data and the dApp browser are provided by independent third-party
+      providers, and that the app broadcasts transactions to the networks so the user does not run the blockchain software locally.
+    sources:
+      - src-trustwallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/terms-of-service
+  - id: ev-029
+    statement:
+      Trust Wallet Privacy Notice states that the IP address is processed on a transient basis to route traffic and apply country-based regulatory
+      redirection, and may be briefly shared with a platform such as Coinbase when the user connects to it; it states the IP address is not logged or retained.
+    sources:
+      - src-trustwallet-privacy-notice
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/privacy-notice
+  - id: ev-030
+    statement:
+      Trust Wallet network-sunset notice (effective 15 Sep 2026) states that removed EVM-compatible networks can be added back by the user as custom
+      networks with their own RPC endpoint, and that non-EVM networks cannot be added as custom networks.
+    sources:
+      - src-trustwallet-blog-network-sunset-2026
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/blog/product/trust-wallet-to-sunset-support-for-multiple-networks-on-september-15-2026
+  - id: ev-031
+    statement:
+      Trust Wallet Terms of Service exclude users located in or resident of comprehensively US-sanctioned jurisdictions (including Cuba, Iran, North
+      Korea, Syria and the Crimea, Donetsk and Luhansk regions) and listed persons.
+    sources:
+      - src-trustwallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/terms-of-service
+  - id: ev-032
+    statement:
+      App Store lookup returns price 0 for the iOS app in all six storefronts and Google Play lists the Android app as free without in-app purchases;
+      no subscription is listed.
+    sources:
+      - src-apple-lookup-trust-wallet
+      - src-gplay-listing-com-wallet-crypto-trustapp
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1288339409&country=us
+  - id: ev-033
+    statement:
+      Trust Wallet swap page states that Trust Wallet does not charge any additional service fee for swaps, that swaps are executed by third-party
+      providers including ThorChain, 1inch, Mimic and Axelar, and that network fees and provider fees apply and are not paid to Trust Wallet.
+    sources:
+      - src-trustwallet-swap-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/swap
+  - id: ev-034
+    statement:
+      Trust Wallet Terms of Service state that fees are primarily set by third-party partners, that Trust Wallet "may receive a revenue share from
+      such fees", and that Trust Wallet reserves the right to introduce charges. Contested against the swap page statement that no service fee is charged.
+    sources:
+      - src-trustwallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/terms-of-service
+  - id: ev-035
+    statement:
+      Trust Wallet buy page names MoonPay, Ramp, Mercuryo, Banxa, Simplex and Transak as on-ramp providers and states typical fees of 0.5-1.5% for
+      bank transfers and 2.5-4% for card and Apple Pay purchases, set by the providers.
+    sources:
+      - src-trustwallet-buy-crypto-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/buy-crypto
+  - id: ev-036
+    statement:
+      Trust Wallet Terms of Service state that the terms are governed by the laws of Hong Kong and that claims go to individual arbitration administered
+      by the Hong Kong International Arbitration Centre (HKIAC); the terms refer to "Trust Wallet" without naming a legal entity.
+    sources:
+      - src-trustwallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/terms-of-service
+  - id: ev-037
+    statement: Trust Wallet Privacy Notice names Dapps Platform Bahrain W.L.L, doing business as Trust Wallet, as the data controller.
+    sources:
+      - src-trustwallet-privacy-notice
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/privacy-notice
+  - id: ev-038
+    statement:
+      The iOS app is sold by DApps Platform Software Services Ltd. (App Store seller) and the Android app is published by DApps Platform, Inc. (Google
+      Play developer).
+    sources:
+      - src-apple-lookup-trust-wallet
+      - src-gplay-listing-com-wallet-crypto-trustapp
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1288339409&country=us
+  - id: ev-039
+    statement:
+      The ESMA interim MiCA CASP register file (last update 7 Oct 2026) lists MoonPay Europe B.V. (AFM, NL, authorised 30 Dec 2024), Ramp Swaps (Ireland)
+      Limited (CBI, IE, 2 Dec 2025), EU Internet Ventures B.V. trading as Banxa (AFM, NL) and Nuvei Liquidity UAB trading as Simplex (Bank of Lithuania, 16
+      Dec 2025); it contains no entry naming Mercuryo or Transak.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-040
+    statement:
+      Exodus Privacy report for com.wallet.crypto.trustapp version 26.38.10 (report created 24 Sep 2026) finds 3 tracker signatures (Adjust, Amplitude,
+      Sentry) and 25 permissions, including ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, RECORD_AUDIO, READ_PHONE_STATE, CAMERA and AD_ID.
+    sources:
+      - src-exodus-privacy-com-wallet-crypto-trustapp
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.wallet.crypto.trustapp/latest/
+  - id: ev-041
+    statement:
+      Google Play data safety section declares no data shared with third parties and collection of device or other IDs (app functionality), app interactions
+      (analytics) and crash logs (analytics); data encrypted in transit; deletion can be requested.
+    sources:
+      - src-gplay-datasafety-com-wallet-crypto-trustapp
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.wallet.crypto.trustapp&hl=en
+  - id: ev-042
+    statement:
+      'App Store privacy label (developer DApps Platform Software Services Ltd.) declares only "Data Not Linked to You": diagnostics (crash data)
+      for app functionality; no data used to track.'
+    sources:
+      - src-apple-appstore-page-trust-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/trust-crypto-bitcoin-wallet/id1288339409
+  - id: ev-043
+    statement:
+      Trust Wallet Privacy Notice states that service providers for hosting, cloud storage and analytics may receive personal data such as public
+      wallet addresses, and that wallet addresses and transaction history on public blockchains are processed.
+    sources:
+      - src-trustwallet-privacy-notice
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/privacy-notice
+  - id: ev-044
+    statement:
+      'Trust Wallet security page states "Zero personal tracking: we don''t track or store your personal info, such as IP or email address" and "No
+      sign-up required". Contested in part by the Exodus report, which finds the Adjust and Amplitude analytics SDK signatures in version 26.38.10.'
+    sources:
+      - src-trustwallet-security-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/security
+  - id: ev-045
+    statement:
+      Trust Wallet security page describes a built-in Security Scanner with proactive warnings about risky transactions and addresses on known-threat
+      lists, hiding and reporting of NFTs the maker flags as unsafe, and Ledger hardware-wallet connection.
+    sources:
+      - src-trustwallet-security-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/security
+  - id: ev-046
+    statement:
+      Trust Wallet backup guide describes restore as typing or pasting each word of the phrase in order and then checking balances; some tokens may
+      need to be added manually.
+    sources:
+      - src-trustwallet-blog-backup-restore
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/blog/security/backing-up-and-restoring-your-wallet-step-by-step-guide
+  - id: ev-047
+    statement:
+      Trust Wallet security page is published in localised versions including /de/ and /es/ (also fr, ja, ko, pt-PT, ru, tr, uk, vi, zh-CN, zh-TW,
+      id); the help centre help.trustwallet.com returned only a JavaScript shell without article text.
+    sources:
+      - src-trustwallet-security-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/security
+  - id: ev-048
+    statement: Google Play lists support@trustwallet.com as developer e-mail and https://trustwallet.com/privacy-policy as privacy policy.
+    sources:
+      - src-gplay-listing-com-wallet-crypto-trustapp
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.wallet.crypto.trustapp
+  - id: ev-049
+    statement:
+      Trust Wallet download page states support for 100+ blockchains including Bitcoin, Ethereum, BNB Smart Chain, Solana and Polygon, on iOS, Android
+      and a browser extension.
+    sources:
+      - src-trustwallet-download-page
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/download
+  - id: ev-050
+    statement:
+      Trust Wallet notice states that a list of networks was removed from the network list on 15 Sep 2026 and that assets on them can no longer be
+      viewed, sent or swapped in Trust Wallet.
+    sources:
+      - src-trustwallet-blog-network-sunset-2026
+    retrieved_on: '2026-10-09'
+    url: https://trustwallet.com/blog/product/trust-wallet-to-sunset-support-for-multiple-networks-on-september-15-2026
+  - id: ev-051
+    statement:
+      App Store lookup (DE storefront, 29 Oct 2026) returns Trust (id 1288339409) version 26.43.14, released 24 Oct 2026, seller DApps Platform Software
+      Services Ltd., minimum iOS 15.1, 32 interface languages incl. DE and ES; Google Play (country de) lists com.wallet.crypto.trustapp version 26.43.14,
+      updated 23 Oct 2026, developer DApps Platform, Inc., 50,000,000+ installs. Updates ev-001 and ev-002.
+    sources:
+      - src-apple-lookup-trust-wallet
+      - src-gplay-listing-com-wallet-crypto-trustapp
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1288339409&country=de
+  - id: ev-052
+    statement:
+      The nine screenshots of the DE App Store listing (version 26.43.14, retrieved 29 Oct 2026) show perps, a buy screen with Apple Pay, cross-chain
+      swap, a warning screen against address poisoning comparing the entered address with the user's usual address, receive, markets and dApp discovery; none
+      shows the first-run welcome screen.
+    sources:
+      - src-apple-lookup-trust-wallet
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1288339409&country=de
+  - id: ev-053
+    statement:
+      Wallet Core 4.8.7 (Apache-2.0, released 28 Oct 2026) registry.json sets default derivation paths m/84'/0'/0'/0/0 for Bitcoin (alternatives
+      legacy m/44'/0', taproot m/86'/0'), m/44'/60'/0'/0/0 for Ethereum, BNB Smart Chain and Polygon, m/44'/501'/0' for Solana (alternative m/44'/501'/0'/0'),
+      m/44'/195'/0'/0/0 for Tron and m/44'/607'/0' for TON; its HDWallet API creates wallets from a BIP-39 English mnemonic with a passphrase parameter. This
+      is the open library; which paths and whether a passphrase option the closed app uses is not documented in the sources read.
+    sources:
+      - src-github-trustwallet-wallet-core
+    retrieved_on: '2026-10-29'
+    url: https://github.com/trustwallet/wallet-core/blob/4.8.7/registry.json
+  - id: ev-054
+    statement:
+      "The reporter's advisory for CVE-2025-66692 (Wallet Core PublicKey::verify buffer over-read) gives the timeline: reported 14 Nov 2025, vendor
+      acknowledgment 17 Nov 2025, patch released in Wallet Core 4.4.0 on 27 Nov 2025; the fix commit 5668c67 is dated 17 Nov 2025; NVD published the CVE on
+      20 Jan 2026 with CVSS 3.1 7.5 (CNA, secondary). Report to library fix: 13 days. No Trust Wallet advisory was found, and when the mobile app shipped
+      the fix is not documented."
+    sources:
+      - src-gist-schino-cve-2025-66692-advisory
+      - src-nvd-cve-2025-66692
+      - src-github-trustwallet-wallet-core
+    retrieved_on: '2026-10-29'
+    url: https://gist.github.com/inkman97/b791189338f73b758c31a7db3cd50c2d
+  - id: ev-055
+    statement:
+      NVD keyword search "trust wallet" (29 Oct 2026) returns 8 entries; those naming Trust Wallet are CVE-2023-31290 (Wallet Core in the browser
+      extension, 2023), CVE-2024-23660 (iOS app commit at tag 0.0.4, entropy, CVSS 7.5) and CVE-2025-52294 (lock-screen bypass in v8.45 showing the balance,
+      CVSS 5.7, reference a pastebin post); the others concern KeepKey, OPPO Wallet, BSV wallet-toolbox and HUIZHI ChargeOS. No new CVE for the mobile app
+      since 9 Oct 2026.
+    sources:
+      - src-nvd-search-trust-wallet
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=trust%20wallet
+  - id: ev-056
+    statement: walletsrecovery.org data file (last updated 9 Jun 2026, retrieved 29 Oct 2026) has no entry for Trust Wallet.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-29'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-057
+    statement:
+      Trust Wallet help article "Why can't I create a Swift wallet?" (read 29 Oct 2026) states that the Swift smart-contract wallet (passkey tied
+      to iCloud or Google, launched February 2024) is no longer available for new users and that new wallet creation goes directly to the standard seed-phrase
+      setup (12 or 24 words). Updates ev-026 (Swift as a setup option).
+    sources:
+      - src-trustwallet-support-swift-unavailable
+    retrieved_on: '2026-10-29'
+    url: https://support.trustwallet.com/en/articles/717100-why-can-t-i-create-a-swift-wallet
+  - id: ev-058
+    statement:
+      'Trust Wallet setup article (30 Aug 2026): tap "Create a new wallet", set a 6-digit passcode or enable biometrics, and the wallet is created;
+      the secret phrase is not shown during the initial creation flow and the user is asked to back it up before adding funds via the wallet menu (Manual
+      or Cloud Backup), the manual backup ending with "Confirm"; restore starts from "I already have a wallet" on the welcome screen. The help-centre search
+      snippet of the backup article states that the user is "not immediately required to back up" the recovery phrase.'
+    sources:
+      - src-trustwallet-support-setup-restore-configure
+      - src-trustwallet-support-search
+    retrieved_on: '2026-10-29'
+    url: https://support.trustwallet.com/en/articles/717689-how-to-set-up-restore-or-configure-your-trust-wallet
+  - id: ev-059
+    statement:
+      Trust Wallet "Best Practices for Recovery Phrase Storage" (30 Jun 2026) describes an optional Encrypted Cloud Backup of the recovery phrase
+      to Google Drive or iCloud, protected by an encryption password the user sets (not to be the Google/iCloud password), and states that Trust Wallet never
+      stores the recovery phrase.
+    sources:
+      - src-trustwallet-support-recovery-phrase-storage
+    retrieved_on: '2026-10-29'
+    url: https://support.trustwallet.com/en/articles/717106-best-practices-for-recovery-phrase-storage
+  - id: ev-060
+    statement:
+      Trust Wallet article on assets sent over the wrong network (1 Jul 2026) tells users to derive keys from their 12- or 24-word phrase with the
+      open-source BIP39 tool iancoleman.io/bip39, using m/44'/60'/0'/0 for ETH, BIP84 for BTC and listed BIP-44 paths for other EVM-format coins (e.g. VET
+      m/44'/818'/0'/0, legacy BNB m/44'/714'/0'/0); this documents the phrase as BIP-39 with standard paths and its use in a third-party tool.
+    sources:
+      - src-trustwallet-support-incorrect-network
+    retrieved_on: '2026-10-29'
+    url: https://support.trustwallet.com/en/articles/717157-recovering-crypto-assets-sent-to-trust-wallet-using-the-incorrect-network
+  - id: ev-061
+    statement:
+      'Recorded help-centre searches (29 Oct 2026): "passphrase" and "apk" return 0 articles; "multisig" returns only a scam warning about multisig
+      wallets; "walletconnect" returns 4 articles incl. "Troubleshooting: Unable to Connect to a dApp WalletConnect in Trust Wallet Mobile" and the dApps
+      guide stating WalletConnect support. The help centre declares only an English version (hreflang en); /de/ returns a 404 page.'
+    sources:
+      - src-trustwallet-support-search
+    retrieved_on: '2026-10-29'
+    url: https://support.trustwallet.com/en/?q=walletconnect
+  - id: ev-062
+    statement:
+      Trust Wallet download page (29 Oct 2026) offers iOS, Android and a "Trust APK", each version 26.43.14; no signing-certificate fingerprint appears
+      in the page text.
+    sources:
+      - src-trustwallet-download-page
+    retrieved_on: '2026-10-29'
+    url: https://trustwallet.com/download
+  - id: ev-063
+    statement:
+      The Binance programme on Bugcrowd (last updated 21 Oct 2026, in progress) lists the Trust Wallet Android app, iOS app, Wallet Core and Chrome
+      extension in scope (trustwallet.com domains out of scope); reward chart P1 $100,000, P2 $5,000-10,000; sought issues include remote key or seed exposure
+      and lock screen bypass; issues needing physical access or root are ineligible.
+    sources:
+      - src-bugcrowd-binance-program
+    retrieved_on: '2026-10-29'
+    url: https://bugcrowd.com/engagements/binance
+  - id: ev-064
+    statement:
+      Trust Wallet Privacy Notice (last updated 22 Oct 2025, read 29 Oct 2026) names Dapps Platform Bahrain W.L.L, doing business as Trust Wallet,
+      as controller; wallet keys are stored locally; device and usage information is processed for service improvement; service providers (hosting, cloud
+      storage, analytics) receive data such as public wallet addresses but are not named; transfers use standard contractual clauses; no EU or UK representative
+      is named; biometric authentication is optional and processed on the device.
+    sources:
+      - src-trustwallet-privacy-notice
+    retrieved_on: '2026-10-29'
+    url: https://trustwallet.com/privacy-notice
+  - id: ev-065
+    statement:
+      The Trust Wallet Terms and Conditions (last updated 1 Jan 2024, read in a browser 30 Oct 2026) are offered by "Trust Wallet, and/or its affiliates"
+      without naming a legal entity, register number or address; they are governed by Hong Kong law with HKIAC arbitration seated in Hong Kong, and state
+      that Trust Wallet "may receive a revenue share" from third-party fees and may introduce charges for DApp/DEX use.
+    sources:
+      - src-trustwallet-terms-of-service
+    retrieved_on: '2026-10-30'
+    url: https://trustwallet.com/terms-of-service
+  - id: ev-066
+    statement:
+      'IOSCO I-SCAN searches on 30 Oct 2026: "Trust Wallet" returns one warning, by New Zealand''s FMA (28 May 2026), about an impostor ("Trust Wallet
+      (Imposter)"); "DApps Platform", "Mercuryo", "MoonPay", "Ramp Network", "THORChain" and "1inch" return none; "Simplex" returns eight warnings on look-alike
+      names (UK FCA clone sites 2024-2025, Securities Commission Malaysia "Simplex" 7 May 2024, CNMV 2022, FMA Austria 2020, FINMA 2020).'
+    sources:
+      - src-iosco-iscan-search-gap2-g5
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=Trust%20Wallet
+  - id: ev-067
+    statement:
+      "Register checks on 30 Oct 2026: Mercuryo's legal page names Criptan Trade, S.L. (Spain) as the provider of crypto-asset exchange in the EEA,
+      which is in the ESMA MiCA register (CNMV, authorised 26 Jun 2026, passported incl. DE) and in the BaFin company database as an Art. 65 MiCAR cross-border
+      provider; outside the EEA Mercuryo names MONEYMAPLE TECH LTD (Canada, FINTRAC MSB). Transak serves EU users through Transak Limited (UK), FCA-registered
+      under the Money Laundering Regulations (FRN 928910) and not MiCA-listed. Alchemy Pay and Onramper are not in the MiCA register file. The BaFin database
+      has no entry for Trust Wallet, DApps Platform, Mercuryo, Transak or THORChain."
+    sources:
+      - src-mercuryo-legal
+      - src-esma-mica-search-gap2-g5
+      - src-bafin-unternehmensdatenbank-search-gap2-g5
+      - src-fca-register-transak-limited
+      - src-transak-terms-of-service-row
+    retrieved_on: '2026-10-30'
+    url: https://mercuryo.io/legal/
+  - id: ev-068
+    statement:
+      The help article "How to Buy Crypto" (read 30 Oct 2026) lists the on-ramp providers Alchemy Pay, Banxa, Mercuryo, MoonPay, Ramp, Simplex, Transak
+      and OnRamper "depending on your region", states that buy fees "are not charged by Trust Wallet itself" and are shown before confirmation, and states
+      that private keys "are encrypted and stored on your device".
+    sources:
+      - src-trustwallet-help-how-to-buy
+    retrieved_on: '2026-10-30'
+    url: https://support.trustwallet.com/en/articles/717180-how-to-buy-crypto
+  - id: ev-069
+    statement:
+      The help article "Setting Up or Resetting a Security PIN" (read 30 Oct 2026) describes App Lock as a setting turned on under Settings, Security
+      ("toggle App Lock on") with a 6-digit passcode and optional Face ID or fingerprint, says the app locks after 5 wrong passcode attempts and that a forgotten
+      passcode requires reinstalling and restoring from the phrase. The setup article "How to set up, restore, or configure your Trust Wallet" says a 6-digit
+      passcode or biometrics is set when creating a wallet. Neither article names Android Keystore, StrongBox, the Secure Enclave or device binding.
+    sources:
+      - src-trustwallet-help-security-pin
+      - src-trustwallet-support-setup-restore-configure
+    retrieved_on: '2026-10-30'
+    url: https://support.trustwallet.com/en/articles/717163-setting-up-or-resetting-a-security-pin-on-trust-wallet
+  - id: ev-070
+    statement:
+      'Help-centre searches on 30 Oct 2026: "ledger" returns 7 articles, two of which mention sending to "Hardware wallets like Trezor and Ledger",
+      none on signing with a Ledger in the mobile app; "bitcoin address" returns 10 articles, none on receive-address rotation or the servers that fetch balances;
+      "passcode" and "encrypted" return 4 articles each, none on Keystore or Secure Enclave use; "fee" returns 10 articles, the cross-chain swap article naming
+      provider and routing fees.'
+    sources:
+      - src-trustwallet-support-search
+    retrieved_on: '2026-10-30'
+    url: https://support.trustwallet.com/en/?q=ledger
+  - id: ev-071
+    statement:
+      The GitHub release list of trustwallet/wallet-core (read 30 Oct 2026) shows 4.4.0 published on 17 Nov 2025 (fix of PublicKey::verify signature
+      length validation), followed by 4.4.1-4.4.5 (18 Nov-17 Dec 2025); this updates ev-054, which gives 27 Nov 2025 from the reporter's advisory. The App
+      Store web page (DE, read 30 Oct 2026) shows version history only back to October 2026 with generic notes; no public source maps a Trust Wallet app version
+      to Wallet Core 4.4.0.
+    sources:
+      - src-github-trustwallet-wallet-core-releases
+      - src-apple-appstore-page-trust-wallet-de
+    retrieved_on: '2026-10-30'
+    url: https://api.github.com/repos/trustwallet/wallet-core/releases
+  - id: ev-072
+    statement:
+      'GLEIF LEI 984500A8B5BB7D0B8304: "DAPPS PLATFORM BAHRAIN W.L.L" (Arabic legal name دابز بلاتفورم البحرين ذ.م.م), limited liability company,
+      registered with the Bahrain commercial register (GLEIF authority RA000021) as 182383-1, created 3 Feb 2025, Manama; entity ACTIVE, LEI ISSUED, fully
+      corroborated, last updated 6 May 2026. GLEIF LEI 254900DS69C9I3L8BZ72: DAPPS PLATFORM SOFTWARE SERVICES LTD, registrar "RAK Digital Assets Oasis Authority"
+      (Ras Al Khaimah, UAE), created 28 Jul 2023, entity ACTIVE but LEI LAPSED since 9 Jul 2025 (entity-supplied data only). GLEIF is an index, not the commercial
+      register; the Sijilat entry itself is still to be read.'
+    sources:
+      - src-gleif-lei-984500a8b5bb7d0b8304
+      - src-gleif-lei-254900ds69c9i3l8bz72
+    retrieved_on: '2026-10-30'
+    url: https://api.gleif.org/api/v1/lei-records/984500A8B5BB7D0B8304
+  - id: ev-073
+    statement:
+      'The latest Exodus Privacy report (version 26.43.14, 31 Oct 2026, Google Play APK) lists 26 permissions and these trackers: Adjust (analytics),
+      Amplitude (analytics, profiling), Sentry (crash reporting). Updates ev-040 (version 26.38.10, 25 permissions); the tracker list is unchanged.'
+    sources:
+      - src-exodus-privacy-com-wallet-crypto-trustapp
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.wallet.crypto.trustapp/latest/
+  - id: ev-074
+    statement:
+      'The Bahrain commercial register (Sijilat, Ministry of Industry and Commerce) shows CR no. 182383-1 "DAPPS PLATFORM BAHRAIN W.L.L" (Arabic
+      دابز بلاتفورم البحرين ذ.م.م), type "With Limited Liability Company", nationality Bahraini, registered 3 Feb 2025, expiry 3 Feb 2027, status ACTIVE,
+      company period unlimited, financial year end 31/12; activities ISIC 6201 computer programming, 582 software publishing, 6209 other IT and computer services;
+      address flat 1011, building 95, road 1702, block 317, Diplomatic Area; authorised and issued capital BHD 5,000 (100 shares of BHD 50), all foreign investment,
+      paid in cash; sole shareholder Changpeng Zhao (Canadian), 100 shares (100 %); two authorised signatories with sole authority; amendment history: new
+      CR without licence 3 Feb 2025, licence obtained 16 Apr 2025, renewal 19 Jan 2026, multiple amendments 27 Apr 2026; one branch (182383-1).'
+    sources:
+      - src-sijilat-cr-182383-1
+    retrieved_on: '2026-11-02'
+    url: https://www.sijilat.bh/public-search-cr/search-cr-3.aspx?cr_no=182383&branch_no=1
+  - id: ev-075
+    statement:
+      The Block (22 Apr 2023) reports that a WebAssembly flaw in the core wallet library affected addresses
+      generated in the Trust Wallet browser extension between 14 and 23 Nov 2022, that two exploits took about USD
+      170,000 from a few users, that Trust Wallet said the issue is fixed, and that it would refund affected users
+      through a reimbursement system.
+    sources:
+      - src-theblock-trust-wallet-extension-fix-2023
+    retrieved_on: '2026-11-09'
+    url: https://www.theblock.co/post/227730/trust-wallet-vulnerability-fix

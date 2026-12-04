@@ -1,0 +1,647 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/blockchain-com-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns the app for id 493253309 in each of the storefronts US, GB, DE, AT, CH and ES: version 202610.1.1 released 2026-10-07, seller Blockchain-UK Limited, price 0, minimum
+      iOS 17.0, first released 2012-04-13. The storefront title is "Blockchain.com: Trade Bitcoin" (US, GB), "Blockchain.com: Krypto Kaufen" (DE, AT, CH) and "Blockchain.com Comprar Bitcoin" (ES).'
+    sources:
+      - src-apple-lookup-blockchain-com
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=493253309&country=de
+  - id: ev-002
+    statement:
+      'Google Play listing for piuk.blockchain.android ("Blockchain Wallet: Buy BTC") shows version 202609.4.6, last updated 8 Oct 2026, developer Blockchain.com, 10,000,000+ installs, released 3
+      Feb 2013, no in-app purchases and no ads flag; the listing does not state per-country availability.'
+    sources:
+      - src-gplay-listing-piuk-blockchain-android
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=piuk.blockchain.android
+  - id: ev-003
+    statement:
+      'The Google Play description (version 202609.4.6) presents a "combined Trading and DeFi platform": deposit, buy, sell, swap, earn (rewards up to 11% APY), loans, perpetuals "with up to 50x
+      leverage" and a DeFi wallet with a "self-custody wallet option"; it states a three-step start of creating and verifying an account and depositing funds.'
+    sources:
+      - src-gplay-listing-piuk-blockchain-android
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=piuk.blockchain.android
+  - id: ev-004
+    statement: The Google Play description states, as maker claims, "No customer has lost funds due to a security breach (as of Jan 2026)" and "Over 94M wallets created (as of Jan 2026)".
+    sources:
+      - src-gplay-listing-piuk-blockchain-android
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=piuk.blockchain.android
+  - id: ev-005
+    statement:
+      The App Store description (version 202610.1.1) describes the same combined trading and DeFi offer (buy, sell, swap, earn, loans, perps up to 50x) and a DeFi wallet "where you control your
+      keys"; release notes for 202610.1.1 mention only tweaks and performance improvements.
+    sources:
+      - src-apple-lookup-blockchain-com
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=493253309&country=us
+  - id: ev-006
+    statement:
+      WalletScrutiny (page last updated 9 Oct 2026, latest release checked 202609.4.0) classifies the app as self-custodial and fails it at "Is the source code publicly available?" (verdict
+      nosource, 5 of 7 tests passed); the iPhone entry reuses the Android analysis.
+    sources:
+      - src-walletscrutiny-mobile-piuk-blockchain-android
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/piuk.blockchain.android/
+  - id: ev-007
+    statement:
+      'WalletScrutiny lists the features hierarchically deterministic (12-word seed phrase), fingerprint authentication, built-in swapping and card purchase, each sourced from the app description,
+      and links an open GitHub issue (blockchain-wallet-v4-frontend #6456) on source availability.'
+    sources:
+      - src-walletscrutiny-mobile-piuk-blockchain-android
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/piuk.blockchain.android/
+  - id: ev-008
+    statement:
+      The public repository blockchain/blockchain-wallet-v4-frontend (web wallet front end, package version 4.101.17) is licensed AGPL-3.0; its last commit on the default branch is dated 9 Apr
+      2025. Probes of blockchain/My-Wallet-V3-Android and blockchain/My-Wallet-V3-iOS returned no public repository (git asked for credentials) on 9 Oct 2026.
+    sources:
+      - src-github-blockchain-wallet-v4-frontend
+    retrieved_on: '2026-10-09'
+    url: https://github.com/blockchain/blockchain-wallet-v4-frontend
+  - id: ev-009
+    statement: SECURITY.md in blockchain-wallet-v4-frontend names security@blockchain.com and a HackerOne programme (hackerone.com/blockchain) as reporting channels.
+    sources:
+      - src-github-blockchain-wallet-v4-frontend
+    retrieved_on: '2026-10-09'
+    url: https://github.com/blockchain/blockchain-wallet-v4-frontend/blob/development/SECURITY.md
+  - id: ev-010
+    statement:
+      The maker's security page states that "the Wallet and Exchange both support 2FA and use AES-256 encryption", that private keys for custodied funds are stored in FIPS 140-2 certified
+      devices, and that 95% of custodial funds are kept in offline cold wallets with multi-signature validation.
+    sources:
+      - src-blockchain-com-security-page
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/security
+  - id: ev-011
+    statement:
+      The security page claims ISO 27001 certification, an annual SOC 2 assessment by A-LIGN (report "shared upon NDA signature"), CryptoCurrency Security Standard Level 3 compliance and
+      alignment with PCI DSS; no certificate number or report is linked. These statements describe the company's information security programme, not an audit of the mobile app.
+    sources:
+      - src-blockchain-com-security-page
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/security
+  - id: ev-012
+    statement:
+      The security page states "We don't track non-custodial funds held in Private Key Wallets and only track funds in Blockchain.com's custodial accounts" and that all personally identifiable
+      information is stored in Google Cloud Platform.
+    sources:
+      - src-blockchain-com-security-page
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/security
+  - id: ev-013
+    statement: The security page links bug bounty programmes on Bugcrowd (engagement blockchain-dot-com) and HackenProof (programme blockchain-dot-com).
+    sources:
+      - src-blockchain-com-security-page
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/security
+  - id: ev-014
+    statement:
+      The HackenProof programme "Blockchain.com Web & Mobile" is listed as live, with the Android app (piuk.blockchain.android) and the iOS app (id 493253309) in scope at critical severity,
+      reward range $100 to $10,000 (critical $7,000 to $10,000), KYC and proof of concept required, and total rewards paid shown as $8,550.
+    sources:
+      - src-hackenproof-blockchain-com-program
+    retrieved_on: '2026-10-09'
+    url: https://hackenproof.com/programs/blockchain-dot-com
+  - id: ev-015
+    statement: NVD keyword search "blockchain.com" returned 0 CVE records on 9 Oct 2026.
+    sources:
+      - src-nvd-search-blockchain-com
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=blockchain.com
+  - id: ev-016
+    statement: NVD keyword search "blockchain.info" returned 0 CVE records on 9 Oct 2026.
+    sources:
+      - src-nvd-search-blockchain-info
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=blockchain.info
+  - id: ev-017
+    statement:
+      Unciphered's disclosure of 14 Nov 2023 ("Randstorm") states that weak randomness from JSBN SecureRandom() combined with browser Math.random() affected wallets generated by BitcoinJS and
+      derivative projects between 2011 and 2015, and that the work began in January 2022 with a locked Blockchain.com (previously Blockchain.info) Bitcoin wallet; it does not state that current app
+      versions are affected.
+    sources:
+      - src-unciphered-randstorm-disclosure-2023
+    retrieved_on: '2026-10-09'
+    url: https://www.unciphered.com/disclosure-of-vulnerable-bitcoin-wallet-library-2/
+  - id: ev-018
+    statement:
+      'The Blockchain.com User Agreement (last updated 27 Aug 2026) names the operating entity per residence: Blockchain.com Operations (Malta) Limited for EEA/Switzerland and rest of world, Blockchain.com,
+      Inc. for the US, Blockchain.com Operations (UK) Limited for the UK; rewards are provided by Blockchain.com (BVI) Limited and staking by Blockchain.com (Cayman) Limited.'
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-019
+    statement:
+      The User Agreement states that the De-Fi Wallet is provided by Blockchain.com (BVI) III Limited "irrespective of their jurisdiction of residence", that Section 3 (De-Fi Wallet and DEX
+      Aggregator) is governed by the laws of the British Virgin Islands, and that perpetuals and prediction-market access are provided by Blockchain.com Labs Limited.
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-020
+    statement:
+      Section 3.3 of the User Agreement states that the Software Tools are non-custodial, that Blockchain.com never takes custody of private keys or seed phrases, and that it "has no technical
+      ability to access your assets, reverse transactions, recover wallets, or restore access to funds".
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-021
+    statement:
+      Section 3.4 states that on creation of the De-Fi Wallet the Software generates a private and public key pair, and that the user must keep a backup of passphrases, backup phrases and
+      private keys outside the Services, otherwise access to the assets may be lost.
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-022
+    statement: Section 3.8 states that Blockchain.com does not receive or store the De-Fi Wallet password, keys or individual transaction history and cannot help retrieve the De-Fi Wallet password.
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-023
+    statement:
+      Section 3.9 states that no fee is currently charged for receiving, sending or controlling assets in the De-Fi Wallet except for use of the DEX Aggregator, whose fee is disclosed at the
+      time of use and may change; network fees and third-party charges apply.
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-024
+    statement:
+      Section 3.18 states that fees of transactions through the De-Fi Wallet Interface may allocate a portion to Blockchain.com or its affiliates, and that Blockchain.com may receive revenue
+      sharing from Third-Party Services accessible through the interface.
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-025
+    statement:
+      Section 3.15 states that neither Blockchain.com (BVI) III Limited nor Blockchain.com Labs Limited is licensed or supervised by the BVI Financial Services Commission, the MFSA or any
+      EU/EEA competent authority (including under MiCAR) for the Software Tools, and that licences of other group entities do not apply to the De-Fi Wallet Interface.
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-026
+    statement:
+      Sections 3.10 and 3.16 state that Blockchain.com (BVI) III Limited may restrict access to the De-Fi Wallet Interface in any jurisdiction at its discretion and may terminate access to the
+      De-Fi Services at any time without notice; section 3.6 prohibits use of VPNs to circumvent geographic restrictions.
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-027
+    statement:
+      The User Agreement contains a binding arbitration clause (Section 17) with a class-action waiver; the US contact address given is Blockchain.com, Inc., 251 Little Falls Drive, Wilmington
+      DE 19808.
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-028
+    statement:
+      The User Agreement describes the Blockchain.com Trading Account (custodial wallet services provided by Blockchain.com) and states that purchases may be subject to minimum holding periods
+      of up to 7 days for fraud prevention.
+    sources:
+      - src-blockchain-com-user-agreement
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/terms
+  - id: ev-029
+    statement:
+      The Privacy Policy (last updated 7 Sep 2026) names Blockchain.com (BVI) III Limited, company number 2088862, Road Town, Tortola, British Virgin Islands, as the controller for the De-Fi
+      Wallet.
+    sources:
+      - src-blockchain-com-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/privacy
+  - id: ev-030
+    statement:
+      The Privacy Policy lists collected data including wallet address and wallet ID, transaction data (recipient, amounts, wallet address, timestamps), and IP address, device information,
+      location data and application version, and names marketing, advertising and analytics providers among recipients.
+    sources:
+      - src-blockchain-com-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/privacy
+  - id: ev-031
+    statement:
+      The US Privacy Supplement of the Privacy Policy states that identifiers such as device identifiers, IP addresses and cookies are shared for cross-context behavioural advertising and
+      advertising analytics.
+    sources:
+      - src-blockchain-com-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/privacy
+  - id: ev-032
+    statement:
+      Exodus Privacy report for piuk.blockchain.android version 202609.3.0 (created 25 Sep 2026) finds 3 tracker signatures (AppsFlyer, Google CrashLytics, Google Firebase Analytics) and 30
+      permissions, including ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, RECORD_AUDIO, CAMERA, NFC, READ_BASIC_PHONE_STATE and the advertising ID permissions.
+    sources:
+      - src-exodus-privacy-piuk-blockchain-android
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/piuk.blockchain.android/latest/
+  - id: ev-033
+    statement:
+      The Google Play data safety section declares data shared with third parties (installed apps, name, phone number, other info, for fraud prevention and compliance) and data collected
+      including device IDs (for advertising or marketing), app interactions, crash logs, user payment info, name, email, address, race and ethnicity, and precise location (optional); data is encrypted
+      in transit and deletion can be requested.
+    sources:
+      - src-gplay-datasafety-piuk-blockchain-android
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=piuk.blockchain.android
+  - id: ev-034
+    statement:
+      'The App Store privacy label declares "Data Used to Track You: Usage Data" and data linked to the user including purchase history, contact info, identifiers, financial info, coarse location,
+      usage data, sensitive info and diagnostics.'
+    sources:
+      - src-apple-appstore-page-blockchain-com
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/id493253309
+  - id: ev-035
+    statement:
+      The App Store page lists 8 languages (English, Dutch, French, German, Italian, Portuguese, Russian, Spanish), requires iOS 17.0 or later on iPhone, size 358 MB, seller Blockchain-UK
+      Limited.
+    sources:
+      - src-apple-appstore-page-blockchain-com
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/id493253309
+  - id: ev-036
+    statement:
+      walletsrecovery.org (data file last updated 2026-06-09) lists Blockchain.com with BIP44 derivation m/44'/0'/n', no BIP49/84/86, BIP39 passphrase N/A, no PSBT, no WIF import, external
+      recovery documented, and flags privacy and validation concerns (default is a third-party node or service).
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-037
+    statement:
+      The maker's wallet page states "Self-custody your crypto across Bitcoin, Ethereum, Polygon, and other leading blockchains", offers buy/sell/swap after identity verification, and is
+      available in German, English, Spanish, French, Italian, Dutch, Portuguese and Russian.
+    sources:
+      - src-blockchain-com-wallet-page
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/wallet
+  - id: ev-038
+    statement:
+      The Licensing Disclosures page (last updated 20 Apr 2026) states that Blue Cube (Malta) Limited is authorised by the MFSA as a CASP under MiCAR (licence BCML8-25339), that BC Operations
+      Limited is registered with the FCA as a cryptoasset business under the UK MLRs, and that Blockchain.com, Inc. is a FinCEN-registered MSB with state money transmitter licences.
+    sources:
+      - src-blockchain-com-licenses-page
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/legal/licenses
+  - id: ev-039
+    statement:
+      The ESMA interim MiCA register lists Blockchain.com Operations (Malta) Limited (LEI 254900GDCT8070R2VV26, MFSA, authorised 22 Oct 2025, last update 26 Aug 2026) for custody, exchange for
+      funds and for crypto-assets, execution of orders and transfer services, passported to 29 states including AT, DE and ES.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-040
+    statement:
+      Companies House lists BLOCKCHAIN.COM OPERATIONS (UK) LIMITED, company number 15126764, active, incorporated 10 Sep 2023, registered office in Stockport; the filing history shows a change
+      of name from BC Operations Limited (certificate issued 20 Aug 2026).
+    sources:
+      - src-companies-house-15126764
+    retrieved_on: '2026-10-09'
+    url: https://find-and-update.company-information.service.gov.uk/company/15126764
+  - id: ev-041
+    statement: Companies House lists BLOCKCHAIN-UK LTD, company number 08880875, incorporated 6 Feb 2014 and dissolved 24 Mar 2016; the App Store seller name of the app is "Blockchain-UK Limited".
+    sources:
+      - src-companies-house-08880875
+    retrieved_on: '2026-10-09'
+    url: https://find-and-update.company-information.service.gov.uk/company/08880875
+  - id: ev-042
+    statement:
+      'The EU fees disclosure of Blue Cube (Malta) Limited (13 Nov 2025) for the custodial account sets per-trade fees: platform processing fee 0.49 EUR (<25 EUR), 0.99 EUR (25-150), 1.49% (150-20,000)
+      or 0.99% (>20,000); card processing fee 2.00%; buy spread 1.50% and sell or swap spread 3.00% for non-EMT assets, 0% for EMTs.'
+    sources:
+      - src-blockchain-com-eu-fees-disclosure-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/static/pdf/BlueCube(Malta)Limited_FeesDisclosure_November_13_2025.pdf
+  - id: ev-043
+    statement:
+      The same disclosure states crypto withdrawals from the custodial account carry a network fee, a maintenance fee and a margin of 0.50 to 10.00 USD depending on amount (flat 0.05 USD on
+      Polygon, Base, Optimism, Arbitrum, Solana, Tron), and bank withdrawals cost GBP 0.50 (FPS), EUR 0.50 (SEPA) or USD 25 (wire).
+    sources:
+      - src-blockchain-com-eu-fees-disclosure-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/static/pdf/BlueCube(Malta)Limited_FeesDisclosure_November_13_2025.pdf
+  - id: ev-044
+    statement:
+      The security page lists the setup advice "Write down your Secret Private Key Recovery Phrase, store offline" and enabling two-factor authentication, and points to support articles at
+      support.blockchain.com, which returned HTTP 403 to the research desk on 9 Oct 2026.
+    sources:
+      - src-blockchain-com-security-page
+    retrieved_on: '2026-10-09'
+    url: https://www.blockchain.com/security
+  - id: ev-045
+    statement:
+      The Coinspect Wallet Security Ranking page (retrieved 9 Oct 2026) lists MetaMask among others but does not list Blockchain.com, so no third-party intent-verification or physical-access
+      test result exists there for this app.
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-046
+    statement:
+      Trail of Bits' publications list (README, retrieved 2026-10-12) has a security-review row 'Blockchain.com | Aug 2019 | 4' under Blockchain/Other-Multi-Chain, with no announcement and no
+      report link; the list defines level of effort in person-weeks. The scope (wallet app, exchange or other) is not stated.
+    sources:
+      - src-trailofbits-publications-readme
+    retrieved_on: '2026-10-12'
+    url: https://github.com/trailofbits/publications/blob/master/README.md
+  - id: ev-047
+    statement:
+      'On 29 Oct 2026 the App Store lookup API returns the Blockchain.com app (id 493253309, seller Blockchain-UK Limited) at version 202610.4.1, released 29 Oct 2026, minimum iOS 17.0, languages
+      NL, EN, FR, DE, IT, PT, RU, ES, in the DE storefront (title "Blockchain.com: Krypto Kaufen") and the US storefront; Google Play (piuk.blockchain.android, queried with country=de) shows version 202610.2.7,
+      updated 28 Oct 2026 (updates ev-001, ev-002).'
+    sources:
+      - src-apple-lookup-blockchain-com
+      - src-gplay-listing-piuk-blockchain-android
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=493253309&country=de
+  - id: ev-048
+    statement:
+      The help article "How do I import an existing wallet to my Wallet?" (updated 25 Oct 2026) states that the welcome screen shows three options, "Sign Up", "Log In" and "Import Wallet", and
+      that importing a 12-word phrase is followed by creating an account with e-mail and password. "How to open a new Blockchain.com account?" (updated 21 Oct 2026) describes sign-up with e-mail and
+      password, after which "You already created a Blockchain.com wallet", with identity verification required to trade.
+    sources:
+      - src-blockchain-com-help-import-wallet
+      - src-blockchain-com-help-open-account
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/21597647527452-How-do-I-import-an-existing-wallet-to-my-Wallet
+  - id: ev-049
+    statement:
+      The help article on Google and Apple sign-up (updated 25 Oct 2026) states that signing up with Google or Apple logs the user into the custodial Trading account and "does not automatically
+      create a wallet"; to generate the non-custodial Wallet the user must create a separate wallet password, which is needed again after logging out, together with 2FA where set.
+    sources:
+      - src-blockchain-com-help-google-apple-login
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/21816122320668-Create-an-account-and-login-with-Google-Apple-accounts
+  - id: ev-050
+    statement:
+      The help article on mobile cloud backup (updated 13 Oct 2026) states that from iOS 2.57.0 and Android 6.36.3 the wallet is "automatically backed up" as an encrypted backup to the user's
+      iCloud or Google Drive, that the feature is "turned on by default", that the wallet can be restored on a new device by reinstalling the app and entering the PIN, that the backup gives neither
+      Apple, Google nor Blockchain.com access to the wallet, and that users can opt out in the wallet settings. The article does not state which key encrypts the backup or where that key is held.
+    sources:
+      - src-blockchain-com-help-cloud-backup
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/4417080487828-How-does-Blockchain-com-s-mobile-cloud-backup-feature-work
+  - id: ev-051
+    statement:
+      The help article "How to set up your Recovery phrase?" (updated 16 Oct 2026) describes the mobile backup as a step started later from Profile > Security > Backup Phrase, with "Backup
+      Manually" (write down, then enter the words in order to verify) or "Backup to Cloud"; no backup step is described as part of sign-up.
+    sources:
+      - src-blockchain-com-help-recovery-phrase-setup
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/4417080393108-How-to-set-up-your-Recovery-phrase
+  - id: ev-052
+    statement:
+      The "Wallet Access Recovery Service" article (updated 27 Oct 2026) states that "passwords & backup seeds are not stored on our servers; they remain encrypted on your device" and names
+      partner services for lost-password, backup-seed and "encrypted file" recoveries; the "What Is the Defi Wallet?" guide (updated 22 Oct 2026) states that creating a Wallet generates an encrypted
+      file containing the private keys, addresses and the 12-word recovery phrase. The account-protection article (updated 30 Sep 2026) lists wallet login settings (2FA, IP whitelist, login IP
+      restriction, password stretching). No help article read states use of the Android Keystore or iOS Secure Enclave.
+    sources:
+      - src-blockchain-com-help-access-recovery-service
+      - src-blockchain-com-help-account-protection
+      - src-blockchain-com-help-defi-wallet-guide
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/13705124552860-Wallet-Access-Recovery-Service
+  - id: ev-053
+    statement:
+      The GitHub API repository list of the blockchain organisation (29 Oct 2026) shows no mobile-app repository; public repositories include wallet-core-bc (Apache-2.0, "Cross-platform,
+      cross-blockchain wallet library", last push 23 Oct 2025), the archived web front end blockchain-wallet-v4-frontend (AGPL-3.0, last push 14 Apr 2025) and the archived service-my-wallet-v3.
+      WalletScrutiny (read 29 Oct 2026) still shows the status "No source code available" for piuk.blockchain.android (passed 5 of 7 tests).
+    sources:
+      - src-github-blockchain-org-repos
+      - src-walletscrutiny-mobile-piuk-blockchain-android
+    retrieved_on: '2026-10-29'
+    url: https://api.github.com/orgs/blockchain/repos
+  - id: ev-054
+    statement:
+      The "What Is the Defi Wallet?" guide (updated 22 Oct 2026) describes the Wallet as "Open-source - View the code on GitHub" with a link to github.com/blockchain, while the organisation's
+      repositories do not include the current iOS or Android app (see the repository list); this is a provider statement contradicted by the repository list.
+    sources:
+      - src-blockchain-com-help-defi-wallet-guide
+      - src-github-blockchain-org-repos
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/360029029911-What-Is-the-Defi-Wallet-A-Beginner-s-Guide
+  - id: ev-055
+    statement:
+      The help article "Your Wallet & Its Master Seed" (updated 26 Oct 2026) states that the wallet is HD, uses BIP44 for accounts and addresses, that the recovery mnemonic follows BIP39 for
+      "legacy wallets created before 2016", and that after each payment the wallet automatically shows a new receiving address while earlier addresses stay linked; a separate article (updated 25 Sep
+      2026) states native SegWit is the default receive type and that Legacy receive addresses are available only on the web wallet. No help article gives derivation paths per network (search
+      "derivation path", 29 Oct 2026).
+    sources:
+      - src-blockchain-com-help-master-seed
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/4417077967508-Your-Wallet-Its-Master-Seed-How-do-they-work
+  - id: ev-056
+    statement:
+      The password-recovery article (updated 27 Oct 2026) states that the non-custodial Wallet can only be restored with the 12-word phrase ("Login with Recovery Phrase" on web, "Import Wallet"
+      in the apps), and that resetting the account password recovers the custodial Trading account but creates a new non-custodial Wallet with a new Wallet ID.
+    sources:
+      - src-blockchain-com-help-forgot-password
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/7830201135900-Forgot-Your-Password-How-To-Recover-Your-Trading-Account-Wallet
+  - id: ev-057
+    statement:
+      The help article on supported networks (updated 29 Oct 2026) lists DeFi Wallet send and receive for BTC, ETH, BCH, XLM, STX, ADA (and Cardano native assets), tokens on Ethereum, BNB Smart
+      Chain, Arbitrum, Optimism, Base, Solana, Robinhood and Polygon, and Tron tokens; the Trading Account supports a separate, longer list.
+    sources:
+      - src-blockchain-com-help-wallet-networks
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/360045140832-What-cryptocurrencies-and-networks-are-supported-for-transacting-in-the-Blockchain-com-Wallet
+  - id: ev-058
+    statement:
+      The DEX articles (updated 23 Oct and 8 Sep 2026) state that same-chain and cross-chain swaps in the non-custodial Wallet on nine networks (Ethereum, Polygon, BSC, Arbitrum, Optimism,
+      Base, Bitcoin, Solana, Avalanche C-Chain) are routed through the LI.FI aggregator, and that a "Blockchain.com service fee", described as "a small percentage of the input amount", applies in
+      addition to gas; no percentage is given.
+    sources:
+      - src-blockchain-com-help-dex-networks
+      - src-blockchain-com-help-cross-chain-faq
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/11385610019868-Cross-Chain-Swaps-FAQs
+  - id: ev-059
+    statement:
+      The "Wallet Pricing" article (updated 15 Oct 2026) states that Blockchain.com applies a spread to the market rate for all buy, sell and swap quotes, that the spread fluctuates, and that
+      the quoted price, network fee and a Blockchain.com fee on buys (depending on order size and payment method) are shown before the order is placed; no spread percentage is published in the article.
+    sources:
+      - src-blockchain-com-help-wallet-pricing
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/360061672651-Wallet-Pricing
+  - id: ev-060
+    statement:
+      The article comparing DeFi Wallet and Trading Account (updated 29 Oct 2026) states that the Wallet is non-custodial, "not linked to an identity profile", that Blockchain.com cannot
+      access, reset or recover it, and that the Trading Account is custodial with password reset and fiat functions.
+    sources:
+      - src-blockchain-com-help-defi-vs-trading
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/360050550572-What-is-the-difference-between-DeFi-Wallet-and-Trading-Account
+  - id: ev-061
+    statement:
+      The help article "Minimum Supported Operating System Versions" (updated 28 Oct 2026) requires Android 12 or later and iOS 17 or later. The WalletConnect article (updated 28 Oct 2026)
+      lists WalletConnect support for Ethereum, Base, Optimism, Arbitrum, BNB Smart Chain, Polygon, Solana and TRON. Help-centre searches for "ledger" and "hardware wallet" (29 Oct 2026) returned no
+      article on connecting a hardware wallet.
+    sources:
+      - src-blockchain-com-help-min-os
+      - src-blockchain-com-help-walletconnect-networks
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/30929286653468-Minimum-Supported-Operating-System-Versions
+  - id: ev-062
+    statement:
+      The scam-awareness article (updated 29 Oct 2026) tells users never to download the mobile apps from unofficial sources and names only Google Play and the Apple App Store as verified
+      channels.
+    sources:
+      - src-blockchain-com-help-avoid-scams
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/hc/en-us/articles/4413805384852-How-to-Recognize-and-Avoid-Crypto-Scams
+  - id: ev-063
+    statement: The Blockchain.com help centre (Zendesk) lists the locales en-us, es and ru on 29 Oct 2026 (no German locale); most articles found on 29 Oct 2026 were updated in October 2026.
+    sources:
+      - src-blockchain-com-help-centre-locales
+    retrieved_on: '2026-10-29'
+    url: https://support.blockchain.com/api/v2/help_center/locales.json
+  - id: ev-064
+    statement:
+      The Privacy Policy (last updated 7 Sep 2026, read 29 Oct 2026) names Blockchain.com Operations (Malta) Ltd. (C 112722, Valletta) for Blockchain Account users resident in the EEA,
+      Switzerland and the rest of the world and Blockchain.com (BVI) III Limited (2088862, Tortola) for the De-Fi Wallet; it names no EU or GDPR Art. 27 representative for the BVI entity (no occurrence
+      of "representative"), lists processors by category (marketing, advertising, payment, IT, cloud and hosting, KYC/AML, fraud prevention) and names only social-network operators individually.
+    sources:
+      - src-blockchain-com-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://www.blockchain.com/legal/privacy
+  - id: ev-065
+    statement:
+      The ESMA interim MiCA register file (retrieved 29 Oct 2026) lists Blockchain.com Operations (Malta) Limited (MT, authorised 22 Oct 2025) for custody, exchange and order services; it has
+      no entry for LI.FI or for Blockchain.com (BVI) III Limited.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-066
+    statement:
+      'IOSCO I-SCAN searches on 29 Oct 2026: "Blockchain.com" returns two warnings about clones (New Zealand FMA, 8 Aug 2025, blockchain.com.spinuza.cc; Luxembourg CSSF, 11 Oct 2023, cloning of the
+      former Blockchain Luxembourg S.A.), none about Blockchain.com''s own services; "LI.FI" returns only unrelated entities matching the substring.'
+    sources:
+      - src-iosco-iscan-search-blockchain-com
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Blockchain.com
+  - id: ev-067
+    statement:
+      NVD keyword searches on 29 Oct 2026 for "blockchain.com" and "blockchain.info" return no CVE; "blockchain wallet" returns two CVEs that concern other products (Samsung Blockchain Wallet,
+      RansomLook) (updates ev-015, ev-016).
+    sources:
+      - src-nvd-search-blockchain-com
+      - src-nvd-search-blockchain-info
+      - src-nvd-search-blockchain-wallet
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=blockchain.com
+  - id: ev-068
+    statement:
+      Coinomi's help article "Migrating from other wallets into Coinomi" (read 29 Oct 2026) names Blockchain.info among wallets whose recovery phrase "should work without special steps" when
+      restored in Coinomi, with a possible exception for Ethereum-style coins, for which it gives the custom path M/44H/60H/0H/0; the restore requires a BIP44-compliant phrase. This is restore
+      documentation by another provider (Loksias SA).
+    sources:
+      - src-coinomi-support-migrating-from-other-wallets
+    retrieved_on: '2026-10-29'
+    url: https://coinomi.freshdesk.com/support/solutions/articles/29000009716-migrating-from-other-wallets-into-coinomi
+  - id: ev-069
+    statement:
+      Blockchain.com's archived web-wallet code (My-Wallet-V3, last push Jul 2022; blockchain-wallet-v4-frontend, last commit 9 Apr 2025) encrypts the wallet JSON in the client with the wallet
+      password (PBKDF2 + AES) and posts the encrypted payload to Blockchain.com's /wallet endpoint (method "insert" at sign-up together with the e-mail address, "update" on change), and defines a
+      /pin-store API that stores a PIN entry (key, value, PIN) on Blockchain.com's server and returns the value on the correct PIN. This is the web wallet's design; the mobile apps' code and the key
+      used for the iCloud/Google Drive backup are not public.
+    sources:
+      - src-github-blockchain-my-wallet-v3
+      - src-github-blockchain-wallet-v4-frontend
+    retrieved_on: '2026-10-30'
+    url: https://github.com/blockchain/blockchain-wallet-v4-frontend
+  - id: ev-070
+    statement:
+      The archived web-wallet code (blockchain-wallet-v4-frontend, last commit 9 Apr 2025) generates the recovery phrase with BIP39 from 16 bytes of entropy (12 words) and derives Ethereum
+      accounts at m/44'/60'/0'/0/<index>; no Solana derivation appears in that code. The provider's fork of Trust Wallet Core (wallet-core-bc) keeps the upstream default paths (Solana m/44'/501'/0'),
+      but no provider document states which path the mobile app uses for SOL.
+    sources:
+      - src-github-blockchain-wallet-v4-frontend
+    retrieved_on: '2026-10-30'
+    url: https://github.com/blockchain/blockchain-wallet-v4-frontend
+  - id: ev-071
+    statement:
+      The help article "Sending crypto from the Wallet" (updated 25 Oct 2026) tells users with an issue to "log in to your Blockchain.com account and contact us via chat"; "How to submit a
+      complaint" (updated 28 Oct 2026) refers to tickets sent to the Support Center and offers a complaint escalation form. The ticket page support.blockchain.com/hc/en-us/requests/new showed a bot
+      check on 30 Oct 2026 and was not read.
+    sources:
+      - src-blockchain-com-help-sending-crypto
+      - src-blockchain-com-help-submit-complaint
+    retrieved_on: '2026-10-30'
+    url: https://support.blockchain.com/hc/en-us/articles/6402671671452-Sending-crypto-from-the-Wallet
+  - id: ev-072
+    statement:
+      The help article "Sending crypto from the Wallet" (updated 25 Oct 2026) describes choosing the currency, entering the external address, entering the amount, then "Double check transaction
+      details and click Send", and warns that a receiving platform that does not support the network may cause loss; it does not say whether the confirmation shows the full address, and describes no
+      address check, decoding or simulation.
+    sources:
+      - src-blockchain-com-help-sending-crypto
+    retrieved_on: '2026-10-30'
+    url: https://support.blockchain.com/hc/en-us/articles/6402671671452-Sending-crypto-from-the-Wallet
+  - id: ev-073
+    statement:
+      LI.FI's imprint (last updated 4 Sep 2025) names LI.FI Service GmbH, Berlin, commercial register HRB 233395 B at Amtsgericht Charlottenburg; its terms state that LI.FI provides an SDK and
+      widget free of charge, that the LI.FI smart contracts are non-custodial and not operated by LI.FI, that an integrator's end users have no contract with LI.FI, and that German law applies. Neither
+      page names a licence or registration as a crypto-asset service provider.
+    sources:
+      - src-lifi-imprint
+      - src-lifi-terms-and-conditions
+    retrieved_on: '2026-10-30'
+    url: https://li.fi/legal/imprint
+  - id: ev-074
+    statement:
+      The BaFin Unternehmensdatenbank (30 Oct 2026, browser) has no entry for "LI.FI" or "Blockchain.com" ("Blockchain" returns only an unrelated fund manager); the database also returned no
+      entry for the MiCA-passported Zebedee Europe B.V., so it does not show MiCA passports and an absence there is not conclusive. The bafin.de warnings search returned HTTP 403.
+    sources:
+      - src-bafin-unternehmensdatenbank-search-blockchain-com
+    retrieved_on: '2026-10-30'
+    url: https://portal.mvp.bafin.de/database/InstInfo/sucheForm.do?locale=de_DE&institutName=LI.FI&sucheButtonInstitut=Suche
+  - id: ev-075
+    statement:
+      The ESMA interim MiCA register files (CASPS.csv, latest update 29 Oct 2026, and NCASP.csv; downloaded 30 Oct 2026) contain no entry for LI.FI or LI.FI Service GmbH; an IOSCO I-SCAN
+      keyword search for "LI.FI" (30 Oct 2026) returns 34 fuzzy matches, none of which names LI.FI.
+    sources:
+      - src-esma-mica-search-gap2-g1
+      - src-iosco-iscan-search-lifi
+    retrieved_on: '2026-10-30'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-076
+    statement:
+      'The latest Exodus Privacy report (version 202609.4.6, 13 Oct 2026, Google Play) lists 30 permissions and these trackers: AppsFlyer (analytics); Google CrashLytics (crash reporting); Google
+      Firebase Analytics (analytics). Updates ev-032 (version and report date changed; tracker list unchanged).'
+    sources:
+      - src-exodus-privacy-piuk-blockchain-android
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/piuk.blockchain.android/latest/
+  - id: ev-077
+    statement:
+      'LEI record 984500004878E66ABF97 (Bloomberg LEI issuer page, read 6 Nov 2026): Blockchain.com (BVI) II Limited, BVI company limited by shares, Registry of Corporate Affairs (RA000063) number
+      2088866, created 13 Jan 2022, active, fully corroborated, last update 4 Nov 2025, next renewal 26 Nov 2026. This is a sister of the De-Fi Wallet provider Blockchain.com (BVI) III Limited (2088862),
+      for which web searches found no LEI; the GLEIF API was not readable with the web tools.'
+    sources:
+      - src-lei-bloomberg-984500004878e66abf97-blockchain-com-wallet
+    retrieved_on: '2026-11-06'
+    url: https://lei.bloomberg.com/leis/view/984500004878E66ABF97
+  - id: ev-078
+    statement:
+      CoinDesk (10 Dec 2014) reports that Blockchain.info web-wallet users who created an address or sent
+      funds while a flaw was live received keys signed with reused R-values, letting an attacker compute private keys;
+      the article body gives 255 BTC taken (headline 225 BTC) and says the funds were returned.
+    sources:
+      - src-coindesk-blockchain-info-r-value-2014
+    retrieved_on: '2026-11-09'
+    url: https://www.coindesk.com/hacker-returns-225-btc-taken-blockchain-wallets

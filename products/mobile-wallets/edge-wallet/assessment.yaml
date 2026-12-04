@@ -1,0 +1,480 @@
+product_id: mobile-wallets/edge-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 41
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-006
+      - ev-007
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-061
+      - ev-062
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-068
+      - ev-074
+      - ev-075
+      - ev-076
+      - ev-080
+    sub_scores:
+      secure-element: 25
+      open-source: 50
+      audits: 25
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          'Two unlock paths in the default setup: biometric login keeps the login key in the iOS Keychain (WhenUnlockedThisDeviceOnly)
+          and under a fingerprint-bound Android Keystore key, while the PIN path keeps pin2Key as JSON files in app storage,
+          with the pin2Box released by the Edge login server. The weakest path decides (rule 14). No published extraction
+          finding.'
+        not_higher: The PIN path's pin2Key sits in app storage, not in the Keychain or Android Keystore.
+        evidence:
+          - ev-065
+          - ev-066
+          - ev-006
+          - ev-064
+      open-source:
+        reason: BSD-3/MIT source with tag v4.52.1 matching store version 4.52.1 on both platforms.
+        not_higher:
+          No reproducible build documented (release build reads private config) and WalletScrutiny shows no build
+          verification.
+        evidence:
+          - ev-062
+          - ev-003
+          - ev-080
+          - ev-061
+      audits:
+        reason:
+          Edge states its architecture 'has undergone a 3rd party security audit' but names no auditor, date or report;
+          recorded searches (auditor indexes, Coinspect, help centre, edge.app/whitepaper and /security 404) found none.
+        not_higher: No report or summary with findings of the claimed audit is public, and no auditor or date is named.
+        evidence:
+          - ev-007
+          - ev-076
+      track-record:
+        reason:
+          Bug bounty (Aug 2026) accepts reports on the iOS and Android apps (positive source); no CVE or GitHub advisory
+          and no incident since 2023-10-30.
+        not_higher:
+          No handled report on the app is on record, and the Feb 2023 incident that wrote keys to logs uploaded
+          to Edge lies within 60 months.
+        evidence:
+          - ev-029
+          - ev-075
+          - ev-028
+          - ev-074
+      multisig-support:
+        reason: No multisig wallet type, PSBT or descriptor support in the 348 help articles or rendered searches.
+        not_higher: No multisig of any kind is documented (348 help articles).
+        evidence:
+          - ev-030
+          - ev-068
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      track-record:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-010
+      - ev-011
+      - ev-017
+      - ev-019
+      - ev-021
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-063
+      - ev-064
+      - ev-067
+      - ev-069
+      - ev-091
+      - ev-094
+    sub_scores:
+      key-control: 25
+      exportability: 50
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          'Keys are generated on the phone, but by default the wallet keys are synced to Edge servers encrypted with
+          the login key, and the PIN-only account stores the login key (pin2Box) on the Edge login server: the provider receives
+          encrypted key material by default.'
+        not_higher:
+          By default, not through an optional service, Edge servers receive the encrypted wallet keys and the PIN
+          login's pin2Box.
+        evidence:
+          - ev-008
+          - ev-010
+          - ev-011
+          - ev-063
+          - ev-064
+      exportability:
+        reason:
+          The account backup is Edge's own format, but each wallet's 24-word BIP-39 seed can be shown in-app (after
+          the account has a password, ev-091).
+        not_higher:
+          Edge documents derivation paths only for Bitcoin-family coins (EVM and Solana only in code), and restore
+          elsewhere only via the Ian Coleman tool and, for BSV, ElectrumSV.
+        evidence:
+          - ev-017
+          - ev-067
+          - ev-019
+          - ev-094
+          - ev-091
+          - ev-021
+      provider-dependence:
+        reason:
+          An Edge account on the login server is required and the PIN check depends on that server; Edge cannot move
+          funds, the app terms have no freeze or termination clause and offline login on a known device is documented, so
+          not 0.
+        not_higher: An Edge account on the login server is required.
+        evidence:
+          - ev-064
+          - ev-025
+          - ev-026
+          - ev-069
+          - ev-024
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-032
+      - ev-034
+      - ev-035
+      - ev-062
+      - ev-070
+      - ev-071
+      - ev-088
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free, no in-app purchases or subscription.
+        evidence:
+          - ev-032
+          - ev-062
+      in-app-fees:
+        reason:
+          "Edge publishes no fee of its own (help centre: 0.5-2 % typical, Edge's share not stated). The exchange plugins
+          set no fee parameter for the central swap partners, and SideShift's, Changelly's and ChangeNOW's referral or
+          affiliate pages state no rate; no quote was read. The 0.5 % THORChain/Maya affiliate default in code is not a published
+          fee."
+        not_higher: Edge's share on counted swaps is not published, and no quote was read.
+        evidence:
+          - ev-070
+          - ev-034
+          - ev-035
+          - ev-088
+          - ev-071
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 10
+    confidence: low
+    evidence:
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-036
+      - ev-069
+      - ev-071
+      - ev-073
+      - ev-081
+      - ev-082
+      - ev-083
+      - ev-084
+      - ev-086
+      - ev-096
+    sub_scores:
+      provider-jurisdiction: 25
+      built-in-services-compliance: 0
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Airbitz, Inc. (Delaware) is verified in SEC EDGAR, but the App Terms that govern the app name no governing
+          law; the Website Terms (California) do not state that they cover the app.
+        not_higher: The App Terms name no governing law.
+        evidence:
+          - ev-015
+          - ev-013
+          - ev-069
+          - ev-014
+          - ev-016
+      built-in-services-compliance:
+        reason:
+          BaFin warns (14 Nov 2025, § 10 Abs. 7 KMAG) that Changelly offers crypto-asset services without authorisation,
+          also via its app. Changelly is a central swap plugin of the store version (code v4.52.1), in the DE stores with
+          no country restriction, and no Changelly terms excluding Germany are shown (lead's gap3 ruling). BaFin (2 Nov 2026)
+          has nothing on the other partners; non-EU warnings named.
+        not_higher: BaFin's warning of 14 Nov 2025 names Changelly, a swap plugin the app offers in Germany.
+        evidence:
+          - ev-096
+          - ev-071
+          - ev-036
+          - ev-073
+          - ev-084
+          - ev-086
+          - ev-081
+          - ev-082
+          - ev-083
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 40
+    confidence: low
+    evidence:
+      - ev-018
+      - ev-042
+      - ev-043
+      - ev-046
+      - ev-047
+      - ev-049
+      - ev-059
+      - ev-069
+      - ev-077
+      - ev-087
+      - ev-093
+      - ev-095
+    sub_scores:
+      telemetry: 25
+      address-handling: 75
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          PostHog and Sentry ship in the store version, conversion events (amounts, USD values, provider) are sent,
+          and the code shows no consent gate or off switch (lead's ruling). No addresses or balances are shared and no advertising
+          library is recorded.
+        not_higher: PostHog and Sentry send events with no consent gate or off switch in the code.
+        evidence:
+          - ev-077
+          - ev-042
+          - ev-043
+          - ev-087
+          - ev-059
+          - ev-095
+      address-handling:
+        reason:
+          Fresh receive address per receipt on UTXO coins; default Blockbook servers (Edge, trezor.io, NOWNodes) learn
+          addresses, but custom nodes can be set for 58 currencies incl. Bitcoin and EVM chains.
+        not_higher: No custom node can be set for Solana.
+        evidence:
+          - ev-046
+          - ev-018
+          - ev-047
+          - ev-093
+      network-connections:
+        reason:
+          The code contacts third parties the privacy policy does not name (Sentry, Firebase messaging, trezor.io and
+          NOWNodes Blockbook servers; the policy names no processors). The PostHog host is injected at build time and not
+          visible in the source, so a hosted third-party analytics endpoint is not shown.
+        not_higher:
+          The privacy policy names no processors, so Sentry, Firebase messaging and the trezor.io and NOWNodes servers
+          are unnamed.
+        evidence:
+          - ev-042
+          - ev-077
+          - ev-087
+          - ev-047
+          - ev-069
+          - ev-049
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: 23
+    confidence: low
+    evidence:
+      - ev-027
+      - ev-050
+      - ev-051
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-063
+      - ev-078
+      - ev-089
+      - ev-090
+    sub_scores:
+      setup: null
+      error-tolerance: 25
+      recovery-flow: 0
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+      error-tolerance:
+        reason:
+          Code at v4.52.1 shows the full recipient address and the amount before the slider; WalletConnect contract
+          calls show amount, dApp, fee and a fixed warning but neither the contract address nor decoded call data, and no
+          simulation is called.
+        not_higher:
+          WalletConnect contract calls show neither the contract address nor decoded call data, and no simulation
+          runs.
+        evidence:
+          - ev-089
+          - ev-090
+          - ev-054
+      recovery-flow:
+        reason:
+          The first-run code path at the store version ('Get Started' to new-light-account) creates a PIN-only account
+          with no backup step (ev-063); the guest account can receive funds and gets only reminders (ev-051), which do not
+          count. The help article (ev-050) still describes a 'Back Up Account' step; the code of the current version is followed
+          (sources conflict, confidence low).
+        not_higher: The first-run path creates a PIN-only account with no backup step; only reminders follow.
+        evidence:
+          - ev-063
+          - ev-051
+          - ev-027
+          - ev-050
+      documentation:
+        reason:
+          Current English help centre (2026) with chat, e-mail, phone and Signal support; the German and Spanish help
+          centres are empty, though the app has DE and ES strings.
+        not_higher: The German and Spanish help centres are empty.
+        evidence:
+          - ev-078
+          - ev-056
+          - ev-055
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 0
+    confidence: low
+    evidence:
+      - ev-022
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-050
+      - ev-063
+      - ev-091
+      - ev-092
+      - ev-094
+    reasons:
+      recovery:
+        reason:
+          Setup (code v4.52.1) creates a PIN-only guest account with no backup step; the username/password backup (optional
+          recovery questions) and per-wallet seed export come only after an account upgrade, so they are named. A guest account
+          opens only on a device it was used on. The help article's 'Back Up Account' step conflicts with the code, which
+          is followed (confidence low).
+        not_higher: Setup offers no backup scheme; the account backup and the seed export need an account upgrade first.
+        evidence:
+          - ev-022
+          - ev-025
+          - ev-026
+          - ev-024
+          - ev-091
+          - ev-092
+          - ev-094
+          - ev-063
+          - ev-050
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-031
+      - ev-057
+      - ev-058
+      - ev-079
+    reasons:
+      compatibility:
+        reason: Bitcoin, Ethereum-compatible networks, Monero, Solana, XRP and more on Android 9+ and iOS 15.6+ with WalletConnect.
+        not_higher: No hardware-wallet signing.
+        evidence:
+          - ev-058
+          - ev-079
+          - ev-057
+          - ev-031
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,1145 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/ledger-flex
+items:
+  - id: ev-001
+    statement:
+      Ledger Manager API firmware_final_versions lists, for device version 135 ("Flex", target id 858783748
+      (0x33300004) in device_versions), 22 OS releases for the public provider, from 0.2.0-rc2 (2024-04-15) to 1.7.0
+      (date_creation 2026-09-29).
+    sources:
+      - src-ledger-manager-api-firmware-final-versions
+      - src-ledger-manager-api-device-versions
+    retrieved_on: '2026-10-09'
+    url: https://manager.api.live.ledger.com/api/firmware_final_versions
+  - id: ev-002
+    statement:
+      'The Ledger Flex product page on shop.ledger.com lists the device for sale on 2026-10-09 (structured
+      data: variant Graphite, availability InStock, price 249 USD).'
+    sources:
+      - src-ledger-shop-flex-product-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/products/ledger-flex
+  - id: ev-003
+    statement:
+      Ledger shop storefront API (@inContext country, 2026-10-09) returns the Ledger Flex with availableForSale
+      true and a local price for US (249 USD), GB (229 GBP), DE, AT and ES (249 EUR each) and CH (289 CHF); the storefront's
+      list of available countries contains all six (234 countries in total).
+    sources:
+      - src-ledger-shop-storefront-api
+    retrieved_on: '2026-10-09'
+    url: https://ledgerstore.myshopify.com/api/2024-10/graphql.json
+  - id: ev-004
+    statement:
+      Ledger sales terms state that Global-e acts as merchant of record (Global-e US Inc. for the USA, Mexico
+      and Canada, Global-e France SAS otherwise), that some products may not be delivered to certain destinations
+      listed in a support article "Unavailable Countries", and that the checkout should not permit an order that cannot
+      be delivered.
+    sources:
+      - src-ledger-shop-sales-terms
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/terms-and-conditions
+  - id: ev-005
+    statement:
+      'The Ledger Flex product page states: Secure Element chip ST33K1M5, chip certification CC EAL6+, Ledger
+      OS.'
+    sources:
+      - src-ledger-shop-flex-product-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/products/ledger-flex
+  - id: ev-006
+    statement:
+      The Common Criteria certified products list contains chip-level certificate NSCIB-CC-2300056-03 for
+      STMicroelectronics ST33K1M5C and ST33K1M5T C03 (EAL6+ augmented ALC_FLR.2, 6 Aug 2025 to 6 Aug 2030; certification
+      report by TrustCB, evaluator SGS Brightsight). It covers the chip only; the chip revision used by Ledger is
+      not stated on the product page.
+    sources:
+      - src-ccportal-certified-products-csv
+      - src-trustcb-nscib-cc-2300056-03-cr
+    retrieved_on: '2026-10-09'
+    url: https://www.commoncriteriaportal.org/files/epfiles/NSCIB-CC-2300056-03-CR.pdf
+  - id: ev-007
+    statement:
+      The ANSSI catalogue of certified products (updated 15 Sep 2026) contains Ledger CSPN entries for Nano
+      S, Nano S Plus and Nano X only; no entry for the Ledger Flex was found.
+    sources:
+      - src-anssi-certified-products-catalogue
+    retrieved_on: '2026-10-09'
+    url: https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf
+  - id: ev-008
+    statement:
+      WalletScrutiny's Ledger Flex page states "Uses Secure Element chip ST33L1M5 CC EAL6+", which differs
+      from the chip name ST33K1M5 on the maker's product page (contested chip designation; the maker page is the primary
+      source).
+    sources:
+      - src-walletscrutiny-hw-ledgerflex
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/ledgerFlex/
+  - id: ev-009
+    statement:
+      The Ledger Recover page states that private keys never leave the Ledger device and that the Recover
+      spare key is created, encrypted and split into three within the device's Secure Element (statement made for
+      Ledger signers in general).
+    sources:
+      - src-ledger-recover-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/ledger-recover
+  - id: ev-010
+    statement:
+      WalletScrutiny (Ledger Flex page, site updated 9 Oct 2026, "Released 26th July 2024") reports "Passed
+      8 of 10 tests" and stops at "Is the source code publicly available?" with the verdict "No source for current
+      release found" (nosource); the reproducibility step is "Build cannot be done because the source code is not
+      publicly available".
+    sources:
+      - src-walletscrutiny-hw-ledgerflex
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/ledgerFlex/
+  - id: ev-011
+    statement:
+      WalletScrutiny notes (update 2024-12-08) that Ledger has not changed its position on source availability
+      and that Ledger's OS (BOLOS / Ledger OS) running in the secure element is, to the reviewers' knowledge, closed
+      source.
+    sources:
+      - src-walletscrutiny-hw-ledgerflex
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/ledgerFlex/
+  - id: ev-012
+    statement:
+      Ledger's sales terms grant a non-exclusive licence to the device software and prohibit decompiling
+      or extracting its source code except where law permits, and state that open-source components are offered under
+      their own licences.
+    sources:
+      - src-ledger-shop-sales-terms
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/terms-and-conditions
+  - id: ev-013
+    statement:
+      The companion app Ledger Wallet (formerly Ledger Live) is public in LedgerHQ/ledger-live under the
+      MIT licence (LICENSE.txt); last commit f1a4b95 on 9 Oct 2026; tag @ledgerhq/live-desktop@4.23.0 exists for the
+      current desktop release.
+    sources:
+      - src-github-ledgerhq-ledger-live
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/ledger-live
+  - id: ev-014
+    statement:
+      'On-device apps are public: LedgerHQ/app-bitcoin-new (Ledger Bitcoin app, Apache-2.0, last commit 9
+      Oct 2026) and LedgerHQ/app-ethereum (Apache-2.0, last commit 22 Sep 2026); the Bitcoin app README lists build
+      targets including FLEX_SDK.'
+    sources:
+      - src-github-ledgerhq-app-bitcoin
+      - src-github-ledgerhq-app-ethereum
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/app-bitcoin-new
+  - id: ev-015
+    statement:
+      LedgerHQ/ledger-secure-sdk, the SDK compiled into each app, is public under Apache-2.0 (last commit
+      8 Oct 2026). LSB 023 (27 Aug 2026) states that a defect in this SDK was corrected in SDK v26.6.1 and reached
+      users as app updates.
+    sources:
+      - src-github-ledgerhq-ledger-secure-sdk
+      - src-ledger-donjon-lsb-023
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/ledger-secure-sdk
+  - id: ev-016
+    statement:
+      'The Manager API application catalogue lists 278 apps, of which 268 carry a GitHub source URL (for
+      example Bitcoin: github.com/LedgerHQ/app-bitcoin-dev).'
+    sources:
+      - src-ledger-manager-api-applications
+    retrieved_on: '2026-10-09'
+    url: https://manager.api.live.ledger.com/api/applications
+  - id: ev-017
+    statement:
+      LSB 024 and LSB 025 (27 Aug 2026) state that additional hardening and one finding came from Ledger's
+      internal continuous and automated security review of the Ethereum app; these are maker-internal reviews, not
+      third-party audits.
+    sources:
+      - src-ledger-donjon-lsb-024
+      - src-ledger-donjon-lsb-025
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/lsb/025/
+  - id: ev-018
+    statement:
+      The Ledger Security Bulletins index lists 25 bulletins (LSB 001, 20 Mar 2018, to LSB 025, 27 Aug 2026),
+      including four published in 2026 (LSB 022 to 025).
+    sources:
+      - src-ledger-donjon-lsb-index
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/lsb/
+  - id: ev-019
+    statement: 'NVD CVE API keyword search "Ledger Flex" (2026-10-09) returns 1 result(s): CVE-2025-15645.'
+    sources:
+      - src-nvd-search-ledger-flex
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=Ledger%20Flex
+  - id: ev-020
+    statement:
+      NVD keyword searches "Ledger Live" (CVE-2020-12119, CVE-2023-7345 and one unrelated Snipe-IT entry),
+      "LedgerHQ" (CVE-2023-7345), "Ledger Wallet" (one unrelated xrpl.js entry) and "connect-kit" (no entry) cover
+      the companion app.
+    sources:
+      - src-nvd-search-ledger-live
+      - src-nvd-search-ledgerhq
+      - src-nvd-search-ledger-wallet
+      - src-nvd-search-connect-kit
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=Ledger%20Live
+  - id: ev-021
+    statement:
+      'CVE-2025-15645 (NVD published 19 May 2026, CVSS 4.0 5.1 MEDIUM, status Deferred) and LSB 021 (10 Jan
+      2025): missing validation of the reset_handler parameter during MCU firmware update can permanently brick Nano
+      X, Flex and Stax; the bulletin states funds were not at risk and lists fixes in Nano X >= 2.4.2, Flex >= 1.2.2,
+      Stax >= 1.6.2. Reported by Guanxing Wen via the bug bounty; report date not published, so days to fix cannot
+      be computed.'
+    sources:
+      - src-nvd-cve-2025-15645
+      - src-ledger-donjon-lsb-021
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/lsb/021/
+  - id: ev-022
+    statement:
+      'CVE-2020-6861 (NVD published 6 May 2020, CVSS 3.1 5.5 MEDIUM) and LSB 008 (27 Apr 2020): a protocol
+      flaw in the Ledger Monero app before 1.5.1 allowed extraction of the master spending key by a host sending crafted
+      messages; app-level, fixed in Monero app 1.5.1. The NVD text names "Ledger Nano and Ledger S devices".'
+    sources:
+      - src-nvd-cve-2020-6861
+      - src-ledger-donjon-lsb-008
+    retrieved_on: '2026-10-09'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2020-6861
+  - id: ev-023
+    statement:
+      'LSB 022 (4 Jun 2026): the Monero app leaked the full Keccak state, allowing recovery of the secret
+      view and spend keys by a compromised host without on-screen confirmation; identified internally 16 Mar 2026,
+      fixed in Monero app 2.1.4 released 20 Mar 2026 (4 days); fix open-sourced 3 Jun 2026.'
+    sources:
+      - src-ledger-donjon-lsb-022
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/lsb/022/
+  - id: ev-024
+    statement:
+      'LSB 023 (27 Aug 2026): a regression introduced in August 2025 in the Ledger Secure SDK let a host
+      send a new command during an on-screen review, so the signature could cover parameters different from those
+      displayed (CWE-362); Ethereum app 1.22.2 with app-level guards on 13 Aug 2026, SDK v26.6.1 and rebuilt apps
+      on 21 Aug 2026 (74 days after the SDK correction was authored on 8 Jun 2026); users had to update apps, not
+      firmware. Ledger states no evidence of exploitation.'
+    sources:
+      - src-ledger-donjon-lsb-023
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/lsb/023/
+  - id: ev-025
+    statement:
+      'LSB 024 (27 Aug 2026): in Ethereum app 1.19.0 to 1.22.2 an array count above 255 was truncated, so
+      the device reviewed one operation while signing all of them; reported via bug bounty 28 Mar 2026 (Bitfinding),
+      fixed in Ethereum app 1.22.3 published 25 Aug 2026 (150 days); the timeline records that 1.22.2 was tagged on
+      13 Aug 2026 without the merged correction.'
+    sources:
+      - src-ledger-donjon-lsb-024
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/lsb/024/
+  - id: ev-026
+    statement:
+      "LSB 025 (27 Aug 2026): in Ethereum app 1.20.0 to 1.22.2 the swap path accepted a token approval in
+      place of a payment and signed it without display; identified by Ledger's automated review 28 Apr 2026, fixed
+      in Ethereum app 1.22.3 on 25 Aug 2026 (119 days)."
+    sources:
+      - src-ledger-donjon-lsb-025
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/lsb/025/
+  - id: ev-027
+    statement:
+      'LSB 020 / CVE-2023-7345 (NVD published 19 May 2026, CVSS 4.0 6.9 MEDIUM): Ledger Live mis-parsed some
+      EIP-712 integer fields (hw-app-eth before 6.34.7); fixed in Ledger Live 2.70.0 (bulletin 20 Nov 2023). LSB 012
+      / CVE-2020-12119 (CVSS 3.1 8.1 HIGH): Ledger Live before 2.7.0 did not handle Bitcoin RBF (bulletin 2 Jul 2020).'
+    sources:
+      - src-ledger-donjon-lsb-020
+      - src-nvd-cve-2023-7345
+      - src-nvd-cve-2020-12119
+      - src-ledger-donjon-lsb-012
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/lsb/020/
+  - id: ev-028
+    statement:
+      'LSB 019 (11 May 2023): Bitcoin app 2.1.0 and 2.1.1 produced wrong addresses for miniscript policies
+      using the a: fragment; fixed in 2.1.2, client libraries updated to reject such policies on affected versions.'
+    sources:
+      - src-ledger-donjon-lsb-019
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/lsb/019/
+  - id: ev-029
+    statement:
+      Ledger's incident report states that on 14 Dec 2023 an attacker published malicious Ledger Connect
+      Kit versions 1.1.5 to 1.1.7 on npm (Angel Drainer); Ledger deployed a genuine version within 40 minutes of becoming
+      aware, about 5 hours passed from compromise to full resolution, and active draining lasted under two hours.
+      This is a supply-chain incident in a dApp library, not in device firmware.
+    sources:
+      - src-ledger-blog-connect-kit-incident-2023
+    retrieved_on: '2026-10-09'
+    url: https://www.ledger.com/blog/security-incident-report
+  - id: ev-030
+    statement:
+      Ledger disclosed that its e-commerce and marketing database was accessed on 25 Jun 2020 (about 1 million
+      email addresses; 9,500 customers with name, postal address and phone); a December 2020 public dump contained
+      about 272,000 detailed records. Ledger stated no payment data or funds were affected.
+    sources:
+      - src-ledger-blog-data-breach-2020
+      - src-ledger-blog-ceo-data-leak-update-2020
+    retrieved_on: '2026-10-09'
+    url: https://www.ledger.com/addressing-the-july-2020-e-commerce-and-marketing-data-breach
+  - id: ev-031
+    statement:
+      Ledger's bug bounty covers hardware attacks, firmware, in-scope device apps, Ledger Wallet and web
+      infrastructure; reports go through a form (Jira dialog); rewards are discretionary, based on severity, and paid
+      in bitcoin; no maximum payout is published.
+    sources:
+      - src-ledger-donjon-bounty
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/bounty/
+  - id: ev-032
+    statement:
+      "The Ledger Bitcoin app's wallet policy documentation lists supported multisig descriptors: sh(multi/sortedmulti),
+      sh(wsh(multi/sortedmulti)), wsh(multi/sortedmulti or miniscript) and taproot multi_a/sortedmulti_a; policies
+      are registered with an account name shown on screen and are not persisted on the device."
+    sources:
+      - src-github-ledgerhq-app-bitcoin
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/app-bitcoin-new/blob/master/doc/wallet.md
+  - id: ev-033
+    statement:
+      Ledger's blog post (6 Apr 2023) states that Bitcoin app 2.x registers all keys of a multisig wallet
+      so the device can verify change addresses, developed with Unchained and usable with Caravan, "for all Ledger
+      models".
+    sources:
+      - src-ledger-blog-bitcoin-multisig-2023
+    retrieved_on: '2026-10-09'
+    url: https://www.ledger.com/blog/building-a-best-in-class-hardware-bitcoin-multisig
+  - id: ev-034
+    statement:
+      HWI (bitcoin-core/HWI, last commit 25 Aug 2026) recognises the Ledger Flex as Ledger model id 0x70
+      "ledger_flex"; its device table (columns Nano X / Nano S) marks P2SH, P2SH-P2WSH and P2WSH multisig inputs and
+      PSBT signing as implemented for Ledger.
+    sources:
+      - src-github-hwi-ledger-module
+      - src-github-hwi-device-support-table
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitcoin-core/HWI/blob/master/hwilib/devices/ledger.py
+  - id: ev-035
+    statement:
+      Sparrow's drongo library (last commit 5 Oct 2026) lists LEDGER_FLEX as a wallet model with USB connectivity;
+      Specter Desktop lists Ledger among supported hardware wallets through its HWI-based Ledger device class.
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-specter-desktop-readme
+    retrieved_on: '2026-10-09'
+    url: https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/wallet/WalletModel.java
+  - id: ev-036
+    statement:
+      Ledger's sales terms state that the 24-word recovery phrase is generated randomly and communicated
+      only once when the device is first activated, and that it gives access to the private keys.
+    sources:
+      - src-ledger-shop-sales-terms
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/terms-and-conditions
+  - id: ev-037
+    statement:
+      Ledger Wallet terms of use (4 Nov 2025) state that Ledger Wallet manages device apps and lets users
+      use private keys derived from the 24-word recovery phrase, and that the security model relies on verifying operations
+      on the device's trusted display.
+    sources:
+      - src-ledger-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/ledger-live-terms-of-use
+  - id: ev-038
+    statement:
+      "The Ledger Recover page states that, when subscribed, an encrypted pre-BIP39 version of the private
+      key is split into three fragments held by Coincover, Ledger and EscrowTech, any two of which can restore it
+      after identity verification by two companies; the service is optional; identity documents accepted: passport,
+      national ID or driver's licence (Canada, US) and passport or national ID (EU countries, UK)."
+    sources:
+      - src-ledger-recover-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/ledger-recover
+  - id: ev-039
+    statement:
+      walletsrecovery.org (data last reviewed 2026-06-02; entry last_verified 2026-06-02) lists Ledger Flex
+      with derivation paths BIP44, BIP49, BIP84, BIP48 and BIP86, BIP39 passphrase "Optional", PSBT "Yes", output
+      descriptor "No", and external_recovery_documented true.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-040
+    statement:
+      The Ledger Flex product page states that assets can be restored on another Ledger device with the Secret
+      Recovery Phrase or the included Ledger Recovery Key; the sales terms describe a 24-word phrase.
+    sources:
+      - src-ledger-shop-flex-product-page
+      - src-ledger-shop-sales-terms
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/products/ledger-flex
+  - id: ev-041
+    statement:
+      HWI states for Ledger devices that setup, wipe, restore and backup cannot be done via software ("do
+      not support software setup"), while xpub retrieval, message signing and PSBT signing are implemented, so the
+      Ledger Flex can sign with independent software (HWI, Sparrow, Specter) without Ledger Wallet.
+    sources:
+      - src-github-hwi-ledger-module
+      - src-github-hwi-device-support-table
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitcoin-core/HWI/blob/master/hwilib/devices/ledger.py
+  - id: ev-042
+    statement:
+      Ledger Wallet's Bitcoin module reads history and fee rates from and broadcasts to the Ledger explorer
+      https://explorers.api.live.ledger.com (coin-bitcoin config, commit f1a4b95); OS and app installation uses the
+      Ledger Manager API (manager.api.live.ledger.com).
+    sources:
+      - src-github-ledgerhq-ledger-live
+      - src-ledger-manager-api-firmware-final-versions
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/ledger-live/blob/f1a4b953f8c991f274698cf76f4def9cb50fdbf8/libs/ledger-live-common/src/families/bitcoin/config.ts
+  - id: ev-043
+    statement:
+      Ledger Wallet terms state that buy, sell, swap and staking are third-party services whose availability
+      depends on country and may be changed at Ledger's or the provider's discretion, that providers may apply KYC/KYT
+      that can delay or freeze funds in limited cases, and that Ledger may block access to third-party services.
+    sources:
+      - src-ledger-wallet-terms-of-use
+      - src-ledger-trust-services-terms
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/ledger-live-terms-of-use
+  - id: ev-044
+    statement:
+      'Ledger shop storefront API prices on 2026-10-09 for the Ledger Flex (Graphite): US 249 USD, GB 229
+      GBP, DE 249 EUR, AT 249 EUR, ES 249 EUR, CH 289 CHF.'
+    sources:
+      - src-ledger-shop-storefront-api
+    retrieved_on: '2026-10-09'
+    url: https://ledgerstore.myshopify.com/api/2024-10/graphql.json
+  - id: ev-045
+    statement:
+      Ledger sales terms state that for the European Union, certain US states, Switzerland, Japan, Canada
+      and Australia the price includes taxes such as VAT, and that the displayed price is an estimate based on IP
+      address; the UK is not named in that list. Shipping costs are added at checkout.
+    sources:
+      - src-ledger-shop-sales-terms
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/terms-and-conditions
+  - id: ev-046
+    statement:
+      The Ledger Academy comparison table (updated 12 Mar 2026) lists USD prices Nano Gen5 $179, Flex $249,
+      Stax $399, Nano S Plus $59, Nano X $99; the US storefront value for the Ledger Flex matches.
+    sources:
+      - src-ledger-academy-introducing-nano-gen5
+    retrieved_on: '2026-10-09'
+    url: https://www.ledger.com/academy/topics/ledgersolutions/introducing-ledger-nano-gen5
+  - id: ev-047
+    statement:
+      Ledger Wallet terms (5.2.7) state that third-party services may charge fees and that Ledger reserves
+      the right to charge "Ledger Fees" on top, either directly or included in the third-party fees and paid to Ledger
+      by the provider; no fee percentage is published in the terms.
+    sources:
+      - src-ledger-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/ledger-live-terms-of-use
+  - id: ev-048
+    statement:
+      'Ledger Wallet terms list third-party providers: Coinify, MoonPay, Ramp, BTC Direct, Banxa, Transak,
+      Mercuryo, Simplex, Zerion, Bitrefill, Changelly, Paraswap, 1inch, CIC, Juno, Guardarian (buy/sell/swap) and
+      Kiln, Figment, Stader Labs, Lido (staking). The swap page names Changelly and Velora; the buy page names MoonPay
+      and Ramp and PayPal as a payment method.'
+    sources:
+      - src-ledger-wallet-terms-of-use
+      - src-ledger-swap-page
+      - src-ledger-buy-bitcoin-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/ledger-live-terms-of-use
+  - id: ev-049
+    statement:
+      'Ledger Recover subscription prices in the Ledger shop storefront (DE, 2026-10-09): 6 months 49.99
+      EUR, 1 year 99.99 EUR, 3 years 269.99 EUR, 1 year with Trusted Contact 200.00 EUR; the Recover page states renewals
+      are charged in EUR.'
+    sources:
+      - src-ledger-shop-storefront-api
+      - src-ledger-recover-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/ledger-recover
+  - id: ev-050
+    statement:
+      Ledger Wallet terms state the contracting party is Ledger SAS, simplified joint-stock company, capital
+      EUR 1,459,259, 106 rue du Temple, 75003 Paris, Paris Trade and Companies Register no. 529 991 119; governed
+      by French law, courts of Paris.
+    sources:
+      - src-ledger-wallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/ledger-live-terms-of-use
+  - id: ev-051
+    statement:
+      The French State company API (Annuaire des Entreprises, SIRENE/RNE) returns SIREN 529 991 119, LEDGER,
+      legal form code 5710 (SAS), status active, registered office 106 Rue du Temple 75003 Paris, main activity 62.01Z;
+      record updated 8 Oct 2026.
+    sources:
+      - src-annuaire-entreprises-ledger-sas
+    retrieved_on: '2026-10-09'
+    url: https://recherche-entreprises.api.gouv.fr/search?q=529991119
+  - id: ev-052
+    statement:
+      Ledger's sales terms are governed by French law, with consumers keeping the protection of mandatory
+      laws of their country of residence; the device seller of record is Global-e France SAS (SIREN 818 358 459) or
+      Global-e US Inc. for North America.
+    sources:
+      - src-ledger-shop-sales-terms
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/terms-and-conditions
+  - id: ev-053
+    statement:
+      Ledger Trust Services (Ledger Recover platform) is registered in France, RCS Paris 890 751 043, 106
+      rue du Temple; its terms (last updated 19 Aug 2025) are governed by French law. The State company API returns
+      SIREN 890 751 043, LEDGER TRUST SERVICES, legal form 5710 (SAS), active, created 21 Oct 2020.
+    sources:
+      - src-ledger-trust-services-terms
+      - src-annuaire-entreprises-ledger-trust-services
+    retrieved_on: '2026-10-09'
+    url: https://www.ledger.com/recover/terms-and-conditions
+  - id: ev-054
+    statement:
+      ESMA interim MiCA register of CASPs (CASPS.csv, 370 rows, server timestamp 7 Oct 2026, row updates
+      up to 6 Oct 2026) contains MoonPay Europe B.V. (AFM, NL, authorised 30 Dec 2024), Ramp Swaps (Ireland) Limited
+      (CBI, 2 Dec 2025), Coinify ApS (Finanstilsynet DK, 29 May 2026), BTC Direct Europe B.V. (AFM, 18 Jun 2025),
+      EU Internet Ventures B.V. trading as Banxa (AFM) and Nuvei Liquidity UAB trading as Simplex (Bank of Lithuania,
+      16 Dec 2025).
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-055
+    statement:
+      The same ESMA CASP file contains no entry matching Transak, Mercuryo, Changelly, Velora/Paraswap, 1inch,
+      Guardarian, CIC (criptointercambio), Juno, Zerion, Bitrefill, Kiln, Figment, Stader Labs or Lido (name search,
+      2026-10-09); Ledger SAS itself is not listed as a CASP.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-056
+    statement:
+      Ledger's buy, swap and staking pages state that crypto transaction services are provided by third-party
+      providers and that Ledger acts solely as a technology provider; the staking page names Crypto Loan powered by
+      Morpho via Yield.xyz.
+    sources:
+      - src-ledger-buy-bitcoin-page
+      - src-ledger-swap-page
+      - src-ledger-staking-page
+    retrieved_on: '2026-10-09'
+    url: https://www.ledger.com/buy-bitcoin
+  - id: ev-057
+    statement:
+      Ledger Wallet source (commit f1a4b95) uses the Segment analytics client; the desktop settings reducer
+      sets shareAnalytics false by default and tracks an analytics opt-in prompt; the mobile settings reducer sets
+      analyticsEnabled false and the personalised-content setting false by default.
+    sources:
+      - src-github-ledgerhq-ledger-live
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/ledger-live/blob/f1a4b953f8c991f274698cf76f4def9cb50fdbf8/apps/ledger-live-desktop/src/renderer/reducers/settings.ts
+  - id: ev-058
+    statement:
+      'The desktop analytics documentation in the repository (commit f1a4b95) states that updateIdentify
+      with { force: true } sends Segment identify traits even when the analytics opt-in is off (for example after
+      "Refuse all").'
+    sources:
+      - src-github-ledgerhq-ledger-live
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/ledger-live/blob/f1a4b953f8c991f274698cf76f4def9cb50fdbf8/apps/ledger-live-desktop/docs/analytics.md
+  - id: ev-059
+    statement:
+      The mobile analytics module (apps/ledger-live-mobile/src/analytics/segment.ts, commit f1a4b95) adds
+      a Braze plugin to the Segment client and sends an optInAnalytics trait reflecting the user's analytics setting.
+    sources:
+      - src-github-ledgerhq-ledger-live
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/ledger-live/blob/f1a4b953f8c991f274698cf76f4def9cb50fdbf8/apps/ledger-live-mobile/src/analytics/segment.ts
+  - id: ev-060
+    statement:
+      Exodus Privacy report for com.ledger.live version 4.18.0 (created 1 Sep 2026) finds 2 tracker signatures
+      (Google AdMob, Google Firebase Analytics) and 30 permissions including ACCESS_ADSERVICES_AD_ID, coarse and fine
+      location, Bluetooth and camera.
+    sources:
+      - src-exodus-privacy-com-ledger-live
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.ledger.live/latest/
+  - id: ev-061
+    statement:
+      Google Play data safety for com.ledger.live declares collection of approximate location, crash logs
+      and diagnostics (optional), app interactions (optional; analytics, advertising or marketing, personalisation),
+      device or other IDs, financial info and personal info, sharing of approximate location, name, email and videos,
+      encryption in transit, and a deletion request option.
+    sources:
+      - src-gplay-datasafety-com-ledger-live
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.ledger.live&hl=en
+  - id: ev-062
+    statement:
+      'The App Store privacy label of Ledger Wallet (developer Ledger SAS) lists Data Not Linked to You:
+      identifiers (device ID), usage data (product interaction), diagnostics (crash data) and user content (customer
+      support).'
+    sources:
+      - src-apple-appstore-page-ledger-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/ledger-wallet-crypto-app/id1361671700
+  - id: ev-063
+    statement:
+      Ledger's privacy policy (last updated March 2026) states that IP and wallet addresses can be personal
+      data and that consent for Ledger Wallet is withdrawn in the app settings.
+    sources:
+      - src-ledger-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/privacy-policy
+  - id: ev-064
+    statement:
+      Ledger Wallet's Bitcoin library (libs/wallet-btc/src/xpub.ts, commit f1a4b95) syncs addresses in batches
+      with GAP = 20 and derives a new receive address after the last used index; desktop experimental settings expose
+      KEYCHAIN_OBSERVABLE_RANGE.
+    sources:
+      - src-github-ledgerhq-ledger-live
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/ledger-live/blob/f1a4b953f8c991f274698cf76f4def9cb50fdbf8/libs/wallet-btc/src/xpub.ts
+  - id: ev-065
+    statement:
+      Ledger Wallet's Bitcoin explorer URL is built as <explorer endpoint>/blockchain/v4/<explorerId> with
+      endpoint https://explorers.api.live.ledger.com for BTC, so the extended public key's addresses are queried at
+      a Ledger-operated explorer.
+    sources:
+      - src-github-ledgerhq-ledger-live
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/ledger-live/blob/f1a4b953f8c991f274698cf76f4def9cb50fdbf8/libs/wallet-btc/src/explorer/baseUrl.ts
+  - id: ev-066
+    statement:
+      In ledger-live commit f1a4b95 the desktop experimental settings list MANAGER_DEV_MODE, SCAN_FOR_INVALID_PATHS,
+      KEYCHAIN_OBSERVABLE_RANGE, FORCE_PROVIDER, EIP-1559 fee gates and ENABLE_NETWORK_LOGS; no full-node, Electrum-server
+      or Tor option and no file path containing "satstack" was found in the repository tree (only legacy full-node
+      icons).
+    sources:
+      - src-github-ledgerhq-ledger-live
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/ledger-live/blob/f1a4b953f8c991f274698cf76f4def9cb50fdbf8/apps/ledger-live-desktop/src/renderer/experimental.tsx
+  - id: ev-067
+    statement:
+      'The Ledger Flex box contains: 1 Ledger Flex, 1 USB-C to USB-C cable, 1 Recovery Sheet, 1 Ledger Recovery
+      Key, Ledger Flex guide.'
+    sources:
+      - src-ledger-shop-flex-product-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/products/ledger-flex
+  - id: ev-068
+    statement:
+      HWI states that Ledger devices do not support setup, wipe, restore or backup via software, so onboarding
+      happens on the device itself (with Ledger Wallet as companion).
+    sources:
+      - src-github-hwi-ledger-module
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitcoin-core/HWI/blob/master/hwilib/devices/ledger.py
+  - id: ev-069
+    statement:
+      Speculos, Ledger's official emulator (GPL-3.0, last commit 9 Oct 2026), states its goal is to emulate
+      Ledger apps, offers the models nanox, nanosp, stax, flex and apex_p, and states that syscalls for app install,
+      firmware update or OS info cannot be implemented; the OS onboarding of the Ledger Flex is therefore outside
+      what it emulates.
+    sources:
+      - src-github-ledgerhq-speculos
+    retrieved_on: '2026-10-09'
+    url: https://github.com/LedgerHQ/speculos
+  - id: ev-070
+    statement:
+      'The Ledger Flex product page specifies the display: E Ink touchscreen, 16 grayscale, 480 x 600 px,
+      Gorilla Glass, anti-glare coating (product page headline: 2.8 inch display); connectivity: Bluetooth (BLE 5.2)
+      for iOS or Android, NFC for Ledger Recovery Key and Security Key, USB-C for desktop; 10 hour battery autonomy;
+      size and weight: 78.4 mm x 56.5 mm x 7.7 mm, 57.5 g.'
+    sources:
+      - src-ledger-shop-flex-product-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/products/ledger-flex
+  - id: ev-071
+    statement:
+      'The Ledger Academy comparison table (updated 12 Mar 2026) lists for the Ledger Flex: display "2.84″
+      E-Ink secure touchscreen, 16 grayscale", Clear Signing "Yes", Transaction Check "Yes".'
+    sources:
+      - src-ledger-academy-introducing-nano-gen5
+    retrieved_on: '2026-10-09'
+    url: https://www.ledger.com/academy/topics/ledgersolutions/introducing-ledger-nano-gen5
+  - id: ev-072
+    statement:
+      Ledger's Clear Signing page describes blind signing as a transaction that cannot be displayed in an
+      understandable format and states that over 15 service providers in Ledger Wallet support Clear Signing and Transaction
+      Check.
+    sources:
+      - src-ledger-clear-signing-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/clear-signing
+  - id: ev-073
+    statement:
+      The Ledger Flex product page FAQ states that entering the wrong PIN three times in a row resets the
+      device to factory settings.
+    sources:
+      - src-ledger-shop-flex-product-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/products/ledger-flex
+  - id: ev-074
+    statement:
+      LSB 024 states that affected Ethereum app versions displayed one of more than 255 operations while
+      signing all of them, and LSB 023 that a host could change signing parameters after display; both fixed by app
+      updates in August 2026.
+    sources:
+      - src-ledger-donjon-lsb-024
+      - src-ledger-donjon-lsb-023
+    retrieved_on: '2026-10-09'
+    url: https://donjon.ledger.com/lsb/024/
+  - id: ev-075
+    statement:
+      Ledger's sales terms state that the recovery phrase is shown only once at first activation and must
+      be kept by the user; the box contains recovery sheets for writing it down. Whether the device enforces a backup
+      check could not be read from an accessible maker document (support centre articles render client-side only).
+    sources:
+      - src-ledger-shop-sales-terms
+      - src-ledger-shop-flex-product-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/terms-and-conditions
+  - id: ev-076
+    statement:
+      'The Ledger Recovery Key page describes the flow: hold the card to the back of the device, create a
+      PIN, tap to transfer the encrypted data offline; restore by tapping the card on a new device and entering the
+      PIN. It requires an NFC-capable Ledger touchscreen device.'
+    sources:
+      - src-ledger-recovery-key-product-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/products/ledger-recovery-key
+  - id: ev-077
+    statement:
+      The Ledger Wallet App Store listing (version 4.23, released 6 Oct 2026, seller Ledger SAS, minimum
+      iOS 15.1, free) lists languages EN, FR, DE, JA, KO, PT, RU, ZH, ES, TH, TR in the US, GB, DE, AT, CH and ES
+      storefronts.
+    sources:
+      - src-apple-lookup-ledger-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1361671700&country=de
+  - id: ev-078
+    statement:
+      Ledger's sites (shop, legal pages) are offered in English, French, Turkish, German, Portuguese, Spanish,
+      Russian, Chinese, Japanese, Korean, Arabic and Thai; the developer contact on Google Play is support@ledger.com.
+    sources:
+      - src-ledger-legal-center
+      - src-gplay-listing-com-ledger-live
+    retrieved_on: '2026-10-09'
+    url: https://www.ledger.com/legal-center
+  - id: ev-079
+    statement:
+      'The Ledger Flex uses a 24-word BIP39 recovery phrase (sales terms) with an optional BIP39 passphrase
+      (walletsrecovery.org entry "Ledger Flex": bip39_pass Optional).'
+    sources:
+      - src-ledger-shop-sales-terms
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-080
+    statement:
+      The Ledger Recover FAQ states that for the Ledger Flex the service is available on the Ledger Live
+      desktop and mobile app; Recover is an optional paid, ID-based, provider-assisted backup operated by Coincover
+      with Ledger and EscrowTech as fragment holders.
+    sources:
+      - src-ledger-recover-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/pages/ledger-recover
+  - id: ev-081
+    statement:
+      The Ledger Flex ships with a Ledger Recovery Key (NFC card, PIN-protected, secure element, EAL6+),
+      an offline encrypted backup restorable on another NFC-capable Ledger device.
+    sources:
+      - src-ledger-shop-flex-product-page
+      - src-ledger-recovery-key-product-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/products/ledger-recovery-key
+  - id: ev-082
+    statement:
+      walletsrecovery.org marks external recovery as documented for this Ledger entry, i.e. the seed can
+      be restored in third-party BIP39 wallets with the listed derivation paths, without the maker.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-083
+    statement:
+      'The Ledger Flex product page states system requirements: 64-bit Windows 10/11, macOS Monterey/Ventura,
+      Ubuntu LTS 20.04/22.04 (excluding ARM), iOS 14+ or Android 10+; not compatible with Chromebooks; and 500+ crypto
+      assets via Ledger Wallet, more via third-party wallets.'
+    sources:
+      - src-ledger-shop-flex-product-page
+    retrieved_on: '2026-10-09'
+    url: https://shop.ledger.com/products/ledger-flex
+  - id: ev-084
+    statement:
+      The Ledger Manager catalogue lists 193 public apps installable on Ledger Flex firmware 1.7.0, including
+      Bitcoin, Ethereum, Solana, XRP, Monero, Cardano, Tron and Polkadot.
+    sources:
+      - src-ledger-manager-api-applications
+      - src-ledger-manager-api-firmware-final-versions
+    retrieved_on: '2026-10-09'
+    url: https://manager.api.live.ledger.com/api/applications
+  - id: ev-085
+    statement:
+      "Phantom's help centre (supported hardware wallets) lists the Ledger Flex: listed for the Phantom
+      mobile app over Bluetooth and for the Phantom extension via cable."
+    sources:
+      - src-phantom-help-supported-hardware-wallets-in-phantom
+    retrieved_on: '2026-10-09'
+    url: https://help.phantom.com/articles/supported-hardware-wallets-in-phantom-46593089236627
+  - id: ev-086
+    statement:
+      The Monero project's downloads page names Ledger Nano S, S Plus and X only; the Ledger Flex is not
+      named although the Ledger catalogue offers the Monero app for it.
+    sources:
+      - src-getmonero-downloads
+      - src-ledger-manager-api-applications
+    retrieved_on: '2026-10-09'
+    url: https://www.getmonero.org/downloads/
+  - id: ev-087
+    statement:
+      'Ledger Wallet companion app versions on 2026-10-09: desktop 4.23.0 (release feed, 2 Oct 2026), Android
+      4.23.0 (Google Play, updated 3 Oct 2026, 1,000,000+ installs, no in-app purchases), iOS 4.23 (App Store, 6 Oct
+      2026, minimum iOS 15.1).'
+    sources:
+      - src-ledger-wallet-desktop-latest-linux
+      - src-gplay-listing-com-ledger-live
+      - src-apple-lookup-ledger-wallet
+    retrieved_on: '2026-10-09'
+    url: https://download.live.ledger.com/latest-linux.yml
+  - id: ev-088
+    statement:
+      "On the official emulator Speculos 0.27.1 (not a physical device; model flex) with the Bitcoin Test
+      app 2.5.0 and the Ethereum app 1.22.3 built from LedgerHQ app-bitcoin-new tag 2.5.0 and app-ethereum tag 1.22.3
+      (SDK v27.1.2), the testnet address m/84'/1'/0'/0/0 requested with display was shown as 'Verify bitcoin address'
+      (swipe), then 'Address' with the full address and 'Confirm' (2 pages) (run: test-runs/emulator-usability/ledger-flex/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-ledger-flex-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-089
+    statement:
+      "On the official emulator Speculos 0.27.1 (not a physical device; model flex) with the Bitcoin Test
+      app 2.5.0 and the Ethereum app 1.22.3 built from LedgerHQ app-bitcoin-new tag 2.5.0 and app-ethereum tag 1.22.3
+      (SDK v27.1.2), a testnet PSBT with one recipient and a change output carrying its BIP32 derivation showed 'Review
+      transaction to send bitcoin', a page with 'Amount 0.0005 TEST', 'To' (full address) and 'Fees 0.00001
+      TEST', and 'Sign transaction to send bitcoin?' with 'Hold to sign' (3 pages); the change output was not
+      shown (run: test-runs/emulator-usability/ledger-flex/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-ledger-flex-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-090
+    statement:
+      "On the official emulator Speculos 0.27.1 (not a physical device; model flex) with the Bitcoin Test
+      app 2.5.0 and the Ethereum app 1.22.3 built from LedgerHQ app-bitcoin-new tag 2.5.0 and app-ethereum tag 1.22.3
+      (SDK v27.1.2), the screen 'High fees warning / This transaction has fees higher than 10% of the amount you're
+      sending.' appeared for fees of 650,000 sat and 2,000,000 sat; a fee of 20,000 sat on 100,000 sat of inputs
+      gave no warning (app source: warning when the fee is at least 10 % of the inputs and the inputs exceed 100,000
+      sat); an output paying the script of a mainnet bc1q address was displayed as the testnet address tb1qcr8te…
+      without a warning (run: test-runs/emulator-usability/ledger-flex/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-ledger-flex-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-091
+    statement:
+      "On the official emulator Speculos 0.27.1 (not a physical device; model flex) with the Bitcoin Test
+      app 2.5.0 and the Ethereum app 1.22.3 built from LedgerHQ app-bitcoin-new tag 2.5.0 and app-ethereum tag 1.22.3
+      (SDK v27.1.2), a Sepolia ETH transfer was shown as 'Review transaction', then From, 'Amount 0.01 ETH', To,
+      'Max fees 0.00063 ETH' and 'Network Sepolia' on two pages, and 'Sign transaction?' with 'Hold to sign'
+      (run: test-runs/emulator-usability/ledger-flex/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-ledger-flex-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-092
+    statement:
+      "On the official emulator Speculos 0.27.1 (not a physical device; model flex) with the Bitcoin Test
+      app 2.5.0 and the Ethereum app 1.22.3 built from LedgerHQ app-bitcoin-new tag 2.5.0 and app-ethereum tag 1.22.3
+      (SDK v27.1.2), the Ethereum app reports blind signing disabled by default (configuration flags 0x02); a call
+      to an unknown contract and an ERC-20 transfer sent without token metadata were refused (status 0x6A80) with
+      'This transaction cannot be clear-signed / Enable blind signing in the settings to sign this transaction.'
+      with 'Reject transaction' and 'Go to settings'; 'Go to settings' opens the app settings with the 'Blind
+      signing / Enable transaction blind signing' switch (default off); with it enabled the unknown call showed 'Blind
+      signing ahead / If you sign this transaction, you could lose your assets. Explore safer alternatives: ledger.com/integrated-apps'
+      with 'Accept risk and continue' and 'Back to safety', then 'Review transaction / Blind signing required.',
+      From, To, Max fees, Network, 'Transaction hash' and 'Accept risk and sign transaction?' with 'Hold to sign'
+      (run: test-runs/emulator-usability/ledger-flex/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-ledger-flex-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-093
+    statement:
+      "On the official emulator Speculos 0.27.1 (not a physical device; model flex) with the Bitcoin Test
+      app 2.5.0 and the Ethereum app 1.22.3 built from LedgerHQ app-bitcoin-new tag 2.5.0 and app-ethereum tag 1.22.3
+      (SDK v27.1.2), when the signed token descriptor from Ledger's crypto-assets service (the data the companion
+      app supplies) was sent first, the Sepolia USDC transfer was clear-signed as 'Review transaction to send ERC20
+      token', then From, 'Send 5 ttUSDC', To, Network and 'Max fees 0.0018 ETH' on two pages, and 'Sign transaction
+      to send ERC20 token?' with 'Hold to sign' (USDT with chain id 1: 'Send 5 USDT'); without the descriptor
+      and with blind signing enabled it showed 'Blind signing ahead', 'Review transaction to send ERC20 token /
+      Blind signing required.', From, Network and Max fees, without amount or recipient, and 'Accept risk and sign
+      transaction to send ERC20 token?' (run: test-runs/emulator-usability/ledger-flex/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-ledger-flex-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-094
+    statement:
+      "In Ledger Wallet (Ledger Live) desktop 4.23.0 (Linux AppImage; the same companion software for Nano
+      X, Nano S Plus, Flex, Stax and Nano Gen5), with a fresh profile and default settings, start-up to the welcome
+      screen ('Get started', no click) contacted 13 hosts in 120 s: 3 Google gvt1.com hosts (Chromium spell-check
+      dictionary), firebaseinstallations.googleapis.com and firebaseremoteconfig.googleapis.com (project ledger-live-production),
+      use.fontawesome.com, swap.ledger.com, live-app-catalog.ledger.com, buy.api.live.ledger.com, global.api.prd.ledger.com,
+      countervalues.live.ledger.com, ledger.statuspage.io and sdk.fra-02.braze.eu; Braze received a session-start
+      event and device data (OS, locale, time zone) while the welcome screen with 'By continuing, you agree to Ledger's
+      Terms & Conditions and Privacy Policy' was still open (run: test-runs/traffic/ledger-nano-x/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-ledger-flex-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-095
+    statement:
+      "In Ledger Wallet (Ledger Live) desktop 4.23.0 (Linux AppImage; the same companion software for Nano
+      X, Nano S Plus, Flex, Stax and Nano Gen5), a fresh profile stores shareAnalytics false, sharePersonalizedRecommandations
+      false, hasSeenAnalyticsOptInPrompt false and crashReporting true, and creates a userId and a datadogId (random
+      UUIDs); no Tor, own-node or proxy setting was found in the settings store or the renderer bundle (searched for
+      'satstack' and 'full node') (run: test-runs/traffic/ledger-nano-x/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-ledger-flex-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-096
+    statement:
+      'In Ledger Wallet (Ledger Live) desktop 4.23.0 (Linux AppImage; the same companion software for Nano
+      X, Nano S Plus, Flex, Stax and Nano Gen5), with watch-only accounts of the published test seed (Bitcoin, Bitcoin
+      testnet, Ethereum) and analytics off (default), 20 hosts were contacted in 180 s; explorers.api.live.ledger.com
+      received the account addresses one per request in the URL path (401 distinct addresses, 991 requests) and the
+      Ethereum address in a POST body; the extended public keys were not sent to any host (run: test-runs/traffic/ledger-nano-x/2026-10-12).'
+    sources:
+      - src-wtc-test-traffic-ledger-flex-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-097
+    statement:
+      "In Ledger Wallet (Ledger Live) desktop 4.23.0 (Linux AppImage; the same companion software for Nano
+      X, Nano S Plus, Flex, Stax and Nano Gen5), with the settings 'Analytics' and 'Personalised recommendations'
+      switched on, 4 hosts were added to the 20 of the sync phase: api.segment.io (1,496 requests), cdn.segment.com,
+      in.eu2.segmentapis.com and browser-intake-datadoghq.eu; the Segment events carried the profile's userId, app
+      and OS version, language, region and time zone, including 1,479 'Funds received' events during the sync of
+      the test account's history; no address, xpub or transaction id was found in them (run: test-runs/traffic/ledger-nano-x/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-ledger-flex-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-098
+    statement:
+      Ledger's help centre sitemap (14 Oct 2026) lists 1,032 English articles and localised copies under
+      /de/ (886) and /es/ (885) among 11 further languages; the setup, OS-update and contact articles used here exist
+      under /de/article/ and /es/article/. The help-centre API returns a last-published date per article (setup guides
+      9 to 27 Jul 2026).
+    sources:
+      - src-ledger-support-sitemap
+      - src-ledger-support-setup-touchscreen
+    retrieved_on: '2026-10-14'
+    url: https://support.ledger.com/sitemap.xml
+  - id: ev-099
+    statement:
+      Ledger's help-centre article 'Latest Ledger OS updates for Ledger devices' (last published 1 Oct 2026)
+      gives Ledger Flex OS 1.7.0, released 1 Oct 2026, the version recorded as current in this research.
+    sources:
+      - src-ledger-support-latest-os
+    retrieved_on: '2026-10-14'
+    url: https://support.ledger.com/article/7103926130845-zd
+  - id: ev-100
+    statement:
+      "Ledger's 'Contact Us' article (last published 11 Sep 2026): tickets are submitted through the chat
+      widget (LedgerBot, then a human agent on request), with e-mail and, when available, live-chat assistance; Ledger
+      offers no phone support."
+    sources:
+      - src-ledger-support-contact-us
+    retrieved_on: '2026-10-14'
+    url: https://support.ledger.com/article/4423020306705-zd
+  - id: ev-101
+    statement:
+      "Ledger's setup article for Stax, Flex and Nano Gen5 (last published 27 Jul 2026): after the 24 words
+      are written down, the user taps 'Done', may optionally see the words again, then taps 'Start confirmation'
+      and selects 'the requested word' for word n°1, 'Repeat this step for each requested word'; the article does
+      not say how many words are requested and shows no skip option. It also offers restore via an existing phrase
+      or Ledger Recover instead of a new phrase."
+    sources:
+      - src-ledger-support-setup-touchscreen
+    retrieved_on: '2026-10-14'
+    url: https://support.ledger.com/article/8166861096349-zd
+  - id: ev-102
+    statement:
+      "Ledger help centre: Ledger Recover (optional subscription, provided by Coincover) splits the Secret
+      Recovery Phrase into three fragments, each sent end-to-end encrypted from the device to a backup provider's
+      HSM after on-device approval, and returned only after identity verification; it supports the Ledger Flex through
+      Ledger Wallet desktop and mobile (Recover FAQs, 12 Oct 2026). Ledger Recovery Key (a PIN-protected NFC card
+      with a secure element, 'No KYC. No cloud storage.') stores the phrase via encrypted NFC with mutual authentication
+      and works with Stax, Flex and Nano Gen5 only. Ledger Sync stores encrypted account metadata and public keys,
+      not key material (privacy policy)."
+    sources:
+      - src-ledger-support-recover-access-srp
+      - src-ledger-support-recover-faqs
+      - src-ledger-support-privacy-policy
+      - src-ledger-support-recovery-key-faq
+    retrieved_on: '2026-10-14'
+    url: https://support.ledger.com/article/11022833583261-zd
+  - id: ev-103
+    statement:
+      "Ledger's help-centre article on phrase generation (last published 4 Aug 2026): the device generates
+      256 random bits with the TRNG of its secure element and derives a 24-word BIP-39 phrase; Ledger devices only
+      generate 24-word phrases. No dice-roll, user-entropy or entropy-verification option is described; a phrase made
+      elsewhere can only be imported by restore."
+    sources:
+      - src-ledger-support-srp-generation
+    retrieved_on: '2026-10-14'
+    url: https://support.ledger.com/article/4415198323089-zd
+  - id: ev-104
+    statement:
+      Ledger OS updates are installed through Ledger Wallet desktop or Android over USB, or Ledger Wallet
+      mobile over Bluetooth for touchscreen devices (OS update guide, 27 Jul 2026), and a downgrade is not possible
+      (OS update FAQ). The device checks updates over a secure channel opened with Ledger's issuer key through Ledger
+      APIs (developer docs, Ledger OS features). No documented way to install Ledger OS without Ledger Wallet and
+      Ledger's servers was found. Ledger's developer docs describe sideloading self-built apps with ledgerblue or
+      the VS Code extension (not on Nano X); a device with a custom CA cannot pass Ledger's Genuine Check, which Ledger
+      Wallet requires to install apps.
+    sources:
+      - src-ledger-support-os-update-guide
+      - src-ledger-support-os-update-faq
+      - src-ledger-developers-tools
+      - src-ledger-developers-vscode-extension
+    retrieved_on: '2026-10-14'
+    url: https://support.ledger.com/article/360013349800-zd
+  - id: ev-105
+    statement:
+      "Hosts in the WhatTheChain traffic test of Ledger Wallet desktop 4.23.0 (run test-runs/traffic/ledger-nano-x/2026-10-12)
+      against Ledger's privacy policy (last updated March 2026; help-centre copy 18 Jun 2026), which names purposes
+      and categories (explorers for balances, crash reports, consented analytics and personalisation, 'technical
+      service providers') but no processor or host. Ledger-operated: explorers.api.live.ledger.com, countervalues,
+      dada, global, mapping-service, crypto-icons, lw-icons, compliance (sanctions list), swap, swap-live-app, buy,
+      cdn and live-app-catalog hosts, and the Ledger proxies to CoinGecko and CoinMarketCap. Third parties not named
+      in the policy: sdk.fra-02.braze.eu (Braze), firebaseinstallations/firebaseremoteconfig.googleapis.com (Google
+      Firebase), ledger.statuspage.io (Atlassian Statuspage), use.fontawesome.com (Font Awesome), *.gvt1.com (Google,
+      Chromium spell-check), and with analytics on api.segment.io, cdn.segment.com, in.eu2.segmentapis.com (Segment)
+      and browser-intake-datadoghq.eu (Datadog); Segment is named only in the ledger-live repository's analytics
+      docs."
+    sources:
+      - src-wtc-test-traffic-ledger-flex-2026-10-12
+      - src-ledger-support-privacy-policy
+      - src-ledger-privacy-policy
+      - src-github-ledgerhq-ledger-live
+    retrieved_on: '2026-10-14'
+    url: https://support.ledger.com/article/Privacy-Policy
+  - id: ev-106
+    statement:
+      "Severity check (14 Oct 2026) for track-record entries without a CVSS score: Ledger's LSB 024 timeline
+      states that Ledger classified the Ethereum array-truncation report as High; LSB 019 says the wrong-address miniscript
+      bug is 'in theory' critical but not exploitable in practice; no CVSS, maker or researcher rating was found
+      for LSB 001, LSB 022, LSB 023, LSB 025 and the Connect Kit incident. The recorded CVEs carry NVD or CNA scores
+      (CVE-2025-15645 also CVSS 3.1 4.6 by VulnCheck)."
+    sources:
+      - src-ledger-donjon-lsb-024
+      - src-ledger-donjon-lsb-019
+      - src-ledger-donjon-lsb-index
+      - src-nvd-cve-2025-15645
+    retrieved_on: '2026-10-14'
+    url: https://donjon.ledger.com/lsb/024
+  - id: ev-107
+    statement:
+      "Multisig coordinators naming the Ledger Flex (14 Oct 2026): Sparrow (drongo WalletModel), Electrum
+      (Ledger plugin model table, registers wallet policies with the Bitcoin app); HWI 3.1.0 (17 Sep 2024) and later
+      name it ('ledger_flex'), so Specter Desktop (pinned hwi==3.1.0, device type 'Ledger') reaches it. Nunchuk
+      adds Ledger by brand over Bluetooth or USB without model names. The Ledger Bitcoin app registers multisig wallet
+      policies and shows the registered name with receive addresses on the device; Ledger's blog states change addresses
+      are verified."
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-electrum-ledger-plugin
+      - src-github-hwi-ledger-module
+      - src-github-specter-desktop-requirements
+      - src-github-nunchuk-android-signer-strings
+    retrieved_on: '2026-10-14'
+    url: https://github.com/spesmilo/electrum/blob/master/electrum/plugins/ledger/ledger.py
+  - id: ev-108
+    statement:
+      'Independent programs whose own source or docs name the Ledger Flex (14 Oct 2026): Bitcoin: Sparrow,
+      Electrum. Ethereum-compatible: MetaMask and Rabby support Ledger by brand without naming this model. Others:
+      Phantom (Solana; mobile app (Bluetooth) and extension (cable)); Solflare and Keplr support Ledger by brand.
+      Library: HWI 3.1.0 and later.'
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-electrum-ledger-plugin
+      - src-github-wasabi-hardwarewalletmodels
+      - src-github-metamask-extension-ledger-adapter
+      - src-github-rabby-constants
+      - src-github-rainbow-en-strings
+      - src-phantom-help-supported-hardware-wallets-in-phantom
+      - src-keplr-help-connect-ledger-extension
+      - src-solflare-help-how-to-connect-your-ledger-account-to-solflare-wallet
+      - src-github-hwi-ledger-module
+    retrieved_on: '2026-10-14'
+    url: https://help.phantom.com/articles/supported-hardware-wallets-in-phantom-46593089236627
+  - id: ev-109
+    statement:
+      'ESMA interim MiCA register of CASPs (CASPS.csv, last modified 30 Oct 2026, 392 entries; re-read 5
+      Nov 2026): MoonPay Europe B.V., Ramp Swaps (Ireland) Limited, Coinify ApS, BTC Direct Europe B.V., EU Internet
+      Ventures B.V. (Banxa) and Nuvei Liquidity UAB (Simplex) are still listed; no entry matches Transak, Mercuryo,
+      Changelly, Velora/ParaSwap, 1inch, Guardarian, CIC, Juno, Zerion, Bitrefill, Kiln, Figment, Stader Labs, Lido,
+      Yield.xyz or Morpho (search of legal name, trading name and website). Confirms ev-054 and ev-055; Ledger SAS
+      is still not listed as a CASP.'
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-110
+    statement:
+      Coincover's FAQ (section on Ledger Recover provided by CoinCover; no date shown; read 5 Nov 2026),
+      the backup provider's own page and independent of the Ledger group, states that a pre-BIP39 version of the user's
+      private key is encrypted, duplicated and split into three fragments held by three separate companies (Coincover,
+      Ledger, EscrowTech), each managing one encrypted fragment, and that two fragments are sent back to the Ledger
+      device for a restore. Confirms ev-038 (optional service receiving encrypted key material).
+    sources:
+      - src-coincover-faq
+    retrieved_on: '2026-11-05'
+    url: https://www.coincover.com/faq
+  - id: ev-111
+    statement:
+      'Ledger Academy article on the passphrase (published 3 Jul 2020, updated 5 Aug 2026): the Ledger passphrase
+      is an optional extra word of up to 100 characters added to the 24-word Secret Recovery Phrase, opening a separate
+      set of accounts; it can be attached to a second PIN or entered as a temporary passphrase; the article names
+      Nano Gen5, Flex and Stax. Primary source for the passphrase option that walletsrecovery.org records (ev-079).'
+    sources:
+      - src-ledger-academy-passphrase
+    retrieved_on: '2026-11-05'
+    url: https://www.ledger.com/academy/passphrase-an-advanced-security-feature
+  - id: ev-112
+    statement:
+      WalletScrutiny's Ledger Flex page (read 5 Nov 2026) records custody as private keys generated and held
+      by the user and names the ST33 secure element and Ledger OS, with the firmware not public. Independent confirmation
+      of on-device key generation (ev-103).
+    sources:
+      - src-walletscrutiny-hw-ledgerflex
+    retrieved_on: '2026-11-05'
+    url: https://walletscrutiny.com/hardware/ledgerFlex/
+  - id: ev-113
+    statement:
+      The Register (6 Jan 2026) reports that Global-e, Ledger's e-commerce payment partner, had an unauthorised
+      party access a cloud system holding shopper order data (name, contact details, products and prices) and e-mailed
+      affected Ledger customers from 5 Jan 2026; Ledger confirmed customer data was accessed; both firms state payment
+      data, passwords, recovery phrases and funds were not affected; the number of customers was not confirmed.
+    sources:
+      - src-theregister-ledger-global-e-breach-2026
+    retrieved_on: '2026-11-09'
+    url: https://www.theregister.com/2026/01/06/ledger_globale_breach/
+  - id: ev-114
+    statement:
+      'Decrypt (17 Nov 2026): code injected through the Optimizely service on Ledger, the BBC and 176 other sites swapped crypto addresses
+      on 16 Nov 2026; Optimizely removed it that evening; attacker wallets received about USD 7,150.'
+    sources:
+      - src-decrypt-optimizely-hack-ledger-2026-11-17
+    retrieved_on: '2026-12-02'
+    url: https://decrypt.co/383414/optimizely-hack-hijacked-ledger-bbc-and-176-other-sites-to-swap-crypto-wallet-addresses
+  - id: ev-115
+    statement:
+      "Bitcoin.com News (17 Nov 2026): Ledger's Optimizely snippet was among the first cleaned, at 20:41 UTC on 16 Nov 2026; total attacker
+      receipts about USD 7,040 across all affected sites."
+    sources:
+      - src-bitcoin-com-news-optimizely-ledger-2026-11-17
+    retrieved_on: '2026-12-02'
+    url: https://news.bitcoin.com/security/optimizely-hack-ledger-178-brands-crypto-address-swap/

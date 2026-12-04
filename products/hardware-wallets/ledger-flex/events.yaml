@@ -1,0 +1,116 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: hardware-wallets/ledger-flex
+coverage:
+  - kinds:
+      - theft
+      - data
+      - restriction
+      - enforcement
+      - vulnerability
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+events:
+  - id: evt-2020-data
+    kind: data
+    start: '2020-06-25'
+    subject: platform
+    summary:
+      "Ledger's e-commerce and marketing database was accessed: about 1 million e-mail addresses and 9,500 detailed
+      customer records; a public dump in Dec 2020 held about 272,000 detailed records; no payment data or funds affected per
+      Ledger."
+    evidence:
+      - ev-030
+  - id: evt-2023-interface-compromise
+    kind: interface-compromise
+    start: '2023-12-14'
+    end: '2023-12-14'
+    subject: interface
+    summary:
+      Malicious Ledger Connect Kit 1.1.5-1.1.7 published on npm (Angel Drainer) served a wallet drainer to dApps using
+      the library; genuine version deployed within 40 minutes of awareness, about 5 hours to full resolution; not a device or
+      firmware flaw.
+    evidence:
+      - ev-029
+  - id: evt-2025-vulnerability
+    kind: vulnerability
+    start: '2025-01-10'
+    disclosed: '2025-01-10'
+    fixed: '2025-01-10'
+    severity: medium
+    subject: device
+    summary:
+      Missing validation of reset_handler during MCU firmware update could brick the device permanently; funds not at
+      risk per Ledger (CVE-2025-15645, CVSS 4.0 5.1); fixed in Nano X 2.4.2, Flex 1.2.2, Stax 1.6.2; report date not published.
+    evidence:
+      - ev-021
+  - id: evt-2026-data
+    kind: data
+    start: '2026-01-05'
+    subject: platform
+    summary:
+      Breach at Global-e, Ledger's e-commerce payment partner, exposed Ledger shoppers' names, contact details and order
+      data; customers notified from 5 Jan 2026 (breach date not published); no payment data, recovery phrases or funds affected
+      per both firms.
+    evidence:
+      - ev-113
+  - id: evt-2026-vulnerability
+    kind: vulnerability
+    start: '2026-03-16'
+    disclosed: '2026-06-04'
+    fixed: '2026-03-20'
+    subject: device
+    summary:
+      Monero app leaked the Keccak state, letting a compromised host recover the secret view and spend keys; identified
+      internally 16 Mar 2026, fixed in Monero app 2.1.4 on 20 Mar 2026 (4 days).
+    evidence:
+      - ev-023
+  - id: evt-2026-vulnerability-2
+    kind: vulnerability
+    start: '2026-03-28'
+    disclosed: '2026-08-27'
+    fixed: '2026-08-25'
+    severity: high
+    subject: device
+    summary:
+      Ethereum app 1.19.0-1.22.2 truncated array counts above 255, so one operation was reviewed while all were signed;
+      rated High by Ledger; reported 28 Mar 2026, fixed in 1.22.3 on 25 Aug 2026 (150 days).
+    evidence:
+      - ev-025
+  - id: evt-2026-vulnerability-3
+    kind: vulnerability
+    start: '2026-04-28'
+    disclosed: '2026-08-27'
+    fixed: '2026-08-25'
+    subject: device
+    summary:
+      Ethereum app 1.20.0-1.22.2 swap path accepted a token approval in place of a payment and signed it without display;
+      found by Ledger review 28 Apr 2026, fixed in 1.22.3 on 25 Aug 2026 (119 days).
+    evidence:
+      - ev-017
+  - id: evt-2026-vulnerability-4
+    kind: vulnerability
+    start: '2026-06-08'
+    disclosed: '2026-08-27'
+    fixed: '2026-08-21'
+    subject: device
+    summary:
+      'Secure SDK regression (Aug 2025): a host could interleave a command during on-screen review so the signature covered
+      other parameters; SDK correction 8 Jun 2026, rebuilt apps 21 Aug 2026 (74 days); no exploitation known to Ledger.'
+    evidence:
+      - ev-015
+  - id: evt-2026-interface-compromise
+    kind: interface-compromise
+    start: '2026-11-16'
+    end: '2026-11-16'
+    subject: interface
+    summary:
+      A compromised third-party script (Optimizely) served address-swapping and card-skimming code on Ledger's public
+      website on 16 Nov 2026; it was removed from Ledger's snippet at 20:41 UTC that day. Devices, firmware and the Ledger Wallet
+      app are not reported affected. About USD 7,000 reached the attackers across all 178 or so affected sites; the Ledger share
+      is unknown.
+    evidence:
+      - ev-114
+      - ev-115

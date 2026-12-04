@@ -1,0 +1,452 @@
+product_id: mobile-wallets/phantom-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 39
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-020
+      - ev-025
+      - ev-026
+      - ev-074
+      - ev-075
+      - ev-082
+      - ev-084
+      - ev-089
+      - ev-090
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 75
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          "The rated element is the authenticator key on the phone that authorises KMS signing: Phantom says only that
+          it 'is stored in Phantom on your device', with no statement on how. Device authentication and auto-lock are optional;
+          the 2024 audit's expo-secure-store finding concerns the seed wallet before KMS. No extraction finding."
+        not_higher: Nothing shows the authenticator key kept in the Keychain or Keystore.
+        evidence:
+          - ev-089
+          - ev-090
+          - ev-012
+          - ev-020
+          - ev-014
+      open-source:
+        reason:
+          WalletScrutiny 'nosource'; the audited phantom/wallet repository is private; only the blocklist is public,
+          which is not the app.
+        not_higher:
+          The app's repository (phantom/wallet) is private and WalletScrutiny finds no app source on Phantom's GitHub;
+          only the blocklist is public.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-017
+      audits:
+        reason:
+          Least Authority's report on the mobile and extension monorepo (verification 7 Jun 2024, on the auditor's site)
+          with findings and their status (two suggestions resolved), older than 24 months.
+        not_higher: No report within 24 months; the 2024 one is older and does not cover KMS.
+        evidence:
+          - ev-020
+          - ev-018
+          - ev-075
+      track-record:
+        reason:
+          'Positive source: Cantina bounty live since Jul 2026 with the iOS and Android apps in scope; no CVE, no app-caused
+          fund loss and no customer-data incident since 2023-10-30 in recorded searches. Demonic (2022) concerned the extension,
+          named only.'
+        not_higher:
+          No advisory or disclosed report on the app, and the 2024 Least Authority review covers a pre-KMS version,
+          not the current app.
+        evidence:
+          - ev-082
+          - ev-074
+          - ev-084
+          - ev-020
+      multisig-support:
+        reason:
+          No multisig in the help centre (searched multisig, squads, safe); KMS policy enclaves are not multisig; Ledger
+          is a single signer.
+        not_higher:
+          No multisig, not even through Phantom's own service, is documented (help centre searched for multisig,
+          squads, safe).
+        evidence:
+          - ev-025
+          - ev-026
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  control:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-012
+      - ev-027
+      - ev-030
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-036
+      - ev-037
+      - ev-077
+      - ev-085
+      - ev-089
+      - ev-095
+    sub_scores:
+      key-control: 25
+      exportability: 75
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          Keys sit in a KMS Phantom operates that signs only after the device authenticator key authorises; the user
+          can export the phrase; Phantom's policy, not cryptography, keeps it from signing alone (not custodial under rule
+          10). The seed wallet under More Options is named.
+        not_higher: The keys of the default wallet sit in Phantom's KMS, not on the phone.
+        evidence:
+          - ev-077
+          - ev-012
+          - ev-089
+          - ev-032
+      exportability:
+        reason:
+          The KMS wallet's own backup is the Google/Apple account, but the app exports a standard 12-word BIP-39 phrase
+          for it in-app, a standard-seed backup (ruling 9a). Standard paths are documented for every supported network family
+          (Solana, EVM, Bitcoin Native SegWit and Taproot), and restore of the main family (Solana) in Solflare is documented.
+        not_higher: The two documented restores, Solflare (Solana) and Sparrow (Bitcoin, ev-034), do not cover the EVM family.
+        evidence:
+          - ev-032
+          - ev-027
+          - ev-033
+          - ev-034
+          - ev-085
+          - ev-095
+      provider-dependence:
+        reason:
+          Signing in the default wallet needs Phantom's KMS and a Google/Apple login. Phantom can restrict an address
+          from sending or swapping in the app (help article), but documents phrase export to move funds elsewhere, so the
+          balance is not frozen; no custom RPC.
+        not_higher: Signing in the default wallet needs Phantom's KMS and a Google/Apple login.
+        evidence:
+          - ev-012
+          - ev-030
+          - ev-036
+          - ev-037
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-040
+      - ev-041
+      - ev-043
+      - ev-072
+      - ev-078
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free, no in-app purchases, no paid security tier.
+        evidence:
+          - ev-040
+          - ev-072
+      in-app-fees:
+        reason:
+          "Phantom's Cash fees list 3.50 % credit-card and 1.75 % debit-card funding via Stripe, offered in the EU:
+          above 2 %. Swaps 0.85 %. Perps (Hyperliquid) named, not scored."
+        not_higher: Credit-card funding via Stripe costs 3.50 %, above 2 %.
+        evidence:
+          - ev-043
+          - ev-078
+          - ev-041
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 20
+    confidence: low
+    evidence:
+      - ev-046
+      - ev-047
+      - ev-049
+      - ev-050
+      - ev-079
+      - ev-081
+      - ev-086
+      - ev-087
+      - ev-088
+      - ev-096
+      - ev-097
+    sub_scores:
+      provider-jurisdiction: 50
+      built-in-services-compliance: 0
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Phantom Technologies, Inc. verified in SEC EDGAR (Delaware); terms under California law; the privacy policy
+          names no EU entity or representative.
+        not_higher: No EU, EEA or Swiss entity or representative is named in the terms or the privacy policy.
+        evidence:
+          - ev-046
+          - ev-047
+          - ev-081
+      built-in-services-compliance:
+        reason:
+          Phantom's onramp article lists Topper (Uphold's) among its 19 providers with no regional limit; Uphold is
+          covered by CSSF warning 6751 (I-SCAN), and neither is in the ESMA register. Hyperliquid perps, offered outside the
+          US and UK with no operating entity named, are a lesser fault. Transak, Mercuryo and others are not in ESMA or BaFin.
+          BaFin (30 Oct, 2 Nov 2026) names none; Thai SEC warning named.
+        not_higher: The CSSF warning on Uphold, the provider of Topper, is still published, and Uphold has no EU authorisation.
+        evidence:
+          - ev-086
+          - ev-087
+          - ev-088
+          - ev-079
+          - ev-049
+          - ev-050
+          - ev-096
+          - ev-097
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-029
+      - ev-036
+      - ev-052
+      - ev-053
+      - ev-055
+      - ev-056
+      - ev-077
+      - ev-080
+      - ev-081
+      - ev-093
+      - ev-094
+    sub_scores:
+      telemetry: 25
+      address-handling: 0
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          AppsFlyer, Crashlytics and Firebase Analytics are in the code and closed source cannot show them off until
+          consent; the analytics toggle's default is unstated. Exodus classifies AppsFlyer as analytics, not advertising,
+          and Play declares device IDs and interactions shared for analytics and app functionality, not for advertising.
+        not_higher: The default of 'Share Anonymous Analytics' is unstated, and no source shows the libraries off until consent.
+        evidence:
+          - ev-052
+          - ev-053
+          - ev-093
+          - ev-055
+          - ev-080
+          - ev-094
+      address-handling:
+        reason:
+          The default wallet is bound to a Google/Apple account and the policy says Phantom may associate wallet addresses
+          with e-mail or username unless the user opts out.
+        not_higher:
+          The default wallet is bound to a Google/Apple account, and addresses may be associated with e-mail or
+          username unless the user opts out.
+        evidence:
+          - ev-056
+          - ev-029
+          - ev-077
+      network-connections:
+        reason:
+          AppsFlyer and Firebase Analytics are in the code (Exodus report) while the privacy policy names no analytics
+          vendor; whether they can be disabled is untested (no traffic test). No own-node or Tor option.
+        not_higher: The privacy policy names no analytics vendor, AppsFlyer and Firebase Analytics included.
+        evidence:
+          - ev-052
+          - ev-081
+          - ev-036
+          - ev-094
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-003
+      - ev-013
+      - ev-017
+      - ev-029
+      - ev-030
+      - ev-065
+      - ev-068
+      - ev-069
+      - ev-076
+      - ev-077
+      - ev-091
+      - ev-092
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 75
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-076
+      error-tolerance:
+        reason:
+          The send review lists recipient, token, fees and amount and Phantom simulates transactions with warnings,
+          but no source says whether the full address is shown. Coinspect tested 25.40.0 only.
+        evidence:
+          - ev-091
+          - ev-065
+          - ev-017
+          - ev-013
+          - ev-092
+      recovery-flow:
+        reason: The KMS default creates its backup with the wallet through the Google/Apple login, without a user step.
+        not_higher: No check of the whole backup (every word or a dry-run restore) before funding.
+        evidence:
+          - ev-077
+          - ev-029
+          - ev-030
+      documentation:
+        reason:
+          Current English help centre (198 articles) and in-app chatbot with ticket and e-mail follow-up; app and documentation
+          not shown in German or Spanish.
+        not_higher: Help centre and app not shown in German or Spanish.
+        evidence:
+          - ev-068
+          - ev-069
+          - ev-003
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  recovery:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-029
+      - ev-030
+      - ev-032
+      - ev-039
+      - ev-083
+      - ev-085
+      - ev-095
+    reasons:
+      recovery:
+        reason:
+          'Setup offers the Google/Apple account recovery of the KMS wallet (provider scheme), with a documented path
+          without Phantom: export the BIP-39 phrase and restore it in Solflare or Sparrow. No passphrase option.'
+        not_higher: The setup scheme is the provider's account recovery, not a standard seed; the phrase is a later export.
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-039
+          - ev-032
+          - ev-085
+          - ev-083
+          - ev-095
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-025
+      - ev-070
+      - ev-072
+      - ev-083
+    reasons:
+      compatibility:
+        reason: Bitcoin, Ethereum-compatible networks and Solana on Android and iOS. Ledger supported.
+        not_higher: Neither WalletConnect nor the Solana Mobile Wallet Adapter is documented (searched).
+        evidence:
+          - ev-070
+          - ev-072
+          - ev-025
+          - ev-083
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

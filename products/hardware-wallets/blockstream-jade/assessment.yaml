@@ -1,0 +1,334 @@
+product_id: hardware-wallets/blockstream-jade
+method_version: 1.5.0
+criteria:
+  security:
+    score: 47
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-011
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-068
+      - ev-082
+      - ev-084
+    sub_scores:
+      secure-element: 25
+      open-source: 75
+      audits: 0
+      track-record: null
+      multisig-support: 100
+    reasons:
+      secure-element:
+        reason:
+          Maker states there is no secure element; keys sit encrypted on a general-purpose ESP32 with published countermeasures
+          (secure boot, flash encryption, blind PIN oracle). The Ledger Donjon ESP32-V3 side-channel attack recovers the flash-encryption
+          key for an evil-maid firmware swap; it does not itself extract the wallet keys or sign without the PIN.
+        not_higher:
+          Jade has no secure element; the blind PIN oracle the maker calls a 'virtual secure element' is not a chip
+          that gates the keys.
+      open-source:
+        reason: Firmware (MIT) and the Blockstream app (GPL-3.0) are public and a Docker reproducible build is documented.
+        not_higher: WalletScrutiny lists no independent reproduction of the current release.
+      audits:
+        reason: No third-party audit report after a recorded search.
+        not_higher:
+          Researchers are credited in release notes and the maker mentions only an 'internal audit', which is not
+          an independent audit.
+      track-record:
+        reason:
+          "The register_descriptor overflow (possible key extraction, critical; firmware 1.0.24-1.0.35 per the disclosure,
+          1.0.36 per the facts) fixed in about three weeks (1.0.37, 13 Nov 2025), advisory published; positive source: maker
+          disclosures and SECURITY.md, no bug bounty. The 2023 Donjon attack on the original Jade's ESP32-V3 has no recorded
+          fix or mitigation; its reach to current devices is open."
+      multisig-support:
+        reason:
+          Works with Sparrow, Electrum, Specter, Nunchuk and other HWI coordinators, registers up to 8 multisig configurations
+          and verifies receive and change addresses on its screen.
+    basis:
+      secure-element:
+        status: provider_states_none
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'
+  control:
+    score: 79
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-012
+      - ev-030
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-083
+      - ev-084
+    sub_scores:
+      key-control: 100
+      exportability: 75
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys generated on the device and stored encrypted; the oracle holds no key material; user entropy is among
+          the sources and final words for dice-generated phrases can be calculated. The app's optional 2FA policy uses a separate
+          server key.
+      exportability:
+        reason: BIP-39 with standard BIP-49/84/48 derivation; walletsrecovery.org marks external recovery documented (one).
+        not_higher: No documentation names restore in two other makers' wallets.
+      provider-dependence:
+        reason:
+          No account, and independent coordinators support Bitcoin and Liquid, but each default PIN unlock needs Blockstream's
+          oracle server through a companion app; own oracle, Temporary Signer and local-file firmware installs are alternatives.
+        not_higher:
+          With the default PIN unlock, receiving and signing need Blockstream's oracle server, not only firmware
+          updates or optional features.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-14'
+  cost:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-043
+      - ev-044
+      - ev-078
+    sub_scores:
+      device-price: 100
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason:
+          EUR 60.95 shown to German visitors on 14 Oct 2026; counted as incl. VAT (even with 19 % added it is EUR 72.53),
+          at most EUR 80.
+      in-app-fees:
+        reason:
+          The app offers swaps and purchases; swap fees appear in the review, but no fee level is published and whether
+          Blockstream takes a share is not published.
+        not_higher: Blockstream does not publish whether it adds a fee of its own or its share of the total.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-043
+      - ev-044
+      - ev-047
+      - ev-079
+      - ev-080
+    sub_scores:
+      manufacturer-jurisdiction: 50
+      built-in-services-compliance: null
+    reasons:
+      manufacturer-jurisdiction:
+        reason: Blockstream Corporation Inc. verified in the Quebec and BC registers (outside EU/EEA/CH).
+        not_higher:
+          It sells to EU readers from its Montreal-operated store under Canadian law, buyer pays import duties,
+          no EU entity, distributor or representative.
+      built-in-services-compliance:
+        reason:
+          Partners are not named in the help centre; the code names Meld and Boltz (not in the MiCA register), but what
+          the app shows per country was not observed. Cannot decide between 25 and 50.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      built-in-services-compliance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  privacy:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-042
+      - ev-048
+      - ev-053
+      - ev-055
+      - ev-067
+      - ev-069
+      - ev-070
+      - ev-071
+      - ev-081
+    sub_scores:
+      telemetry: 25
+      address-handling: 75
+      network-connections: null
+    reasons:
+      telemetry:
+        reason:
+          Analytics are opt-in without pre-selection (app 3.6.0 tested), but Exodus finds the Countly analytics library
+          in the app, which counts whatever the consent setting.
+        not_higher: The app contains the Countly analytics library as classified by Exodus.
+      address-handling:
+        reason:
+          Fresh receive addresses (gap limit 20); Blockstream Electrum servers learn them by default, and a personal
+          Electrum server is a setting.
+        not_higher:
+          The evidence does not show the personal server covering Liquid as well as Bitcoin, so that no Blockstream
+          server learns any address.
+      network-connections:
+        reason:
+          Only Blockstream's own Electrum hosts seen in the 2026-10-12 traffic test (no unnamed third party), but they
+          are not named in the policy or the help centre; Tor and proxy settings exist. No step is met in full.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-12'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: 57
+    confidence: medium
+    evidence:
+      - ev-062
+      - ev-072
+      - ev-073
+      - ev-074
+      - ev-075
+      - ev-076
+    sub_scores:
+      setup: null
+      error-tolerance: 50
+      recovery-flow: 75
+      documentation: 50
+    reasons:
+      setup:
+        reason: Emulator test counted screens but recorded no time and no first receipt.
+      error-tolerance:
+        reason:
+          'The send review shows only the first 16 address characters by default (full on selection): addresses shown
+          only in part.'
+        not_higher: The send review shows the full address only on selection, not by default.
+      recovery-flow:
+        reason: 'Emulator (firmware 1.0.41): 4 of 12 words must be confirmed and the check cannot be skipped.'
+        not_higher: Only 4 of the 12 words are checked, not the whole backup.
+      documentation:
+        reason:
+          Help centre current (2026 updates) but English only; ticket support; app in DE and ES does not make the documentation
+          bilingual.
+        not_higher: The help centre is in English only; no German or Spanish documentation.
+    basis:
+      setup:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  recovery:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. BIP-39 with on-device passphrase from the maker's help centre
+      (ev-035, ev-036); walletsrecovery.org independently records the passphrase and external recovery (ev-030). Score unchanged."
+    evidence:
+      - ev-030
+      - ev-035
+      - ev-036
+    reasons:
+      recovery:
+        reason: BIP-39 with on-device passphrase; walletsrecovery.org documents external recovery.
+        not_higher: No SLIP-39 or codex32.
+        evidence:
+          - ev-030
+          - ev-035
+          - ev-036
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 75
+    confidence: high
+    rationale:
+      'Confidence pass 2026-11-05: medium to high. The independent programs are confirmed by their own source (Sparrow,
+      Electrum, Specter, Bitcoin Safe, Keeper and others; ev-029, ev-084); Bitcoin and Liquid only per maker and WalletScrutiny
+      (read 5 Nov 2026). Score unchanged.'
+    evidence:
+      - ev-029
+      - ev-065
+      - ev-084
+    reasons:
+      compatibility:
+        reason:
+          At least three independent programs confirmed for Jade (Sparrow, Electrum, Specter, Nunchuk, Bitcoin Safe,
+          Keeper, Liana); Bitcoin and Liquid only by design.
+        not_higher: Jade supports only Bitcoin and Liquid, with no Ethereum-compatible or further network family.
+        evidence:
+          - ev-029
+          - ev-065
+          - ev-084
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'

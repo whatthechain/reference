@@ -1,0 +1,839 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/cake-wallet
+items:
+  - id: ev-001
+    statement:
+      App Store lookup API returns "Cake Wallet" (id 1334702542) version 6.4.6, released 2026-10-07, seller
+      Cake Technologies, LLC, price 0, in each of the storefronts US, GB, DE, AT, CH and ES; first release 2018-01-19;
+      release notes "Monero enhancements, Bug fixes".
+    sources:
+      - src-apple-lookup-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1334702542&country=de
+  - id: ev-002
+    statement:
+      'Google Play listing for com.cakewallet.cake_wallet (retrieved 9 Oct 2026) shows "Cake Wallet: Crypto,
+      Made Easy", version 6.4.6, updated 5 Oct 2026, developer Cake Labs, 100,000+ installs, no ads, no in-app purchases;
+      per-country availability is not stated.'
+    sources:
+      - src-gplay-listing-com-cakewallet-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.cakewallet.cake_wallet
+  - id: ev-003
+    statement:
+      The cake-tech/cake_wallet repository has release tags up to v6.4.6 (tag commit 7ce3cd7) and a main-branch
+      commit dated 2026-10-09; the licence file is MIT ("Copyright (c) 2018-2025 Cake Labs LLC").
+    sources:
+      - src-github-cake-tech-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/cake-tech/cake_wallet
+  - id: ev-004
+    statement:
+      App Store page (version 6.4.6) lists English as the only declared language, requires iOS 15.0 or later
+      (macOS 12 on Apple silicon), size 372.6 MB, copyright Cake Labs LLC.
+    sources:
+      - src-apple-appstore-page-cake-wallet
+      - src-apple-lookup-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/cake-wallet/id1334702542
+  - id: ev-005
+    statement:
+      App Store DE page states Cake Technologies, LLC has not declared itself a trader for this app under
+      EU rules, so EU consumer rights do not apply to contracts with the provider.
+    sources:
+      - src-apple-appstore-page-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/de/app/id1334702542
+  - id: ev-006
+    statement:
+      The repository contains 31 UI string files (res/values/strings_*.arb), including German (de), Spanish
+      (es), French, Italian and Brazilian Portuguese; release notes 6.4.x mention German and Spanish translation fixes.
+    sources:
+      - src-github-cake-tech-cake-wallet
+      - src-cakewallet-docs-release-notes
+    retrieved_on: '2026-10-09'
+    url: https://github.com/cake-tech/cake_wallet/blob/9f1f82fdd4cd378077f81b99fadfdabf59cbdce3/res/values
+  - id: ev-007
+    statement:
+      Cake Wallet docs "Common questions" (retrieved 9 Oct 2026) state the wallet is non-custodial, Cake
+      never takes custody and cannot access, recover, freeze or reverse wallets or transactions; no account is needed.
+    sources:
+      - src-cakewallet-docs-faq-common-questions
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/faq/common-questions
+  - id: ev-008
+    statement:
+      Cake Wallet docs "Cryptocurrencies" state one app covers sixteen chains and that seeds and keys are
+      generated on the device and never leave it; listed chains include Monero, Zcash, Zano, Bitcoin, Litecoin, Bitcoin
+      Cash, Dogecoin, Ethereum, Polygon, Arbitrum, Base, BNB Smart Chain, Solana, Tron, Decred, Nano and Wownero.
+    sources:
+      - src-cakewallet-docs-cryptocurrencies
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/cryptos
+  - id: ev-009
+    statement:
+      Cake Wallet docs "Bitcoin" state new Bitcoin wallets use a 12-word BIP-39 seed by default (24 words
+      optional), with Electrum seed type optional; derivation paths are m/84'/0'/0' (BIP-39) and m/0' (Electrum);
+      legacy Electrum seeds can be restored.
+    sources:
+      - src-cakewallet-docs-bitcoin
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/cryptos/bitcoin
+  - id: ev-010
+    statement:
+      Cake Wallet docs "Create new wallet" state an optional BIP-39 passphrase can be set under Advanced
+      Settings; Monero defaults to a 16-word Polyseed.
+    sources:
+      - src-cakewallet-docs-create-new-wallet
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/get-started/setup/create-new-wallet
+  - id: ev-011
+    statement:
+      walletsrecovery.org data file (last updated 2026-06-09; entry verified 2026-06-02) lists CakeWallet
+      with BIP44, BIP49 and BIP84 derivation, optional BIP-39 passphrase, no output descriptors, no PSBT, no WIF,
+      and external recovery documented.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-012
+    statement:
+      Cake Wallet docs "Recovery phrase and keys" state the recovery phrase and private keys can be displayed
+      under Settings > Recovery & Keys after PIN, biometric or password authentication, per wallet.
+    sources:
+      - src-cakewallet-docs-recovery-phrase-and-keys
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/features/managing-your-wallet/recovery-phrase-and-keys
+  - id: ev-013
+    statement:
+      Cake Wallet docs state wallets can be restored from a recovery phrase or from private keys (Monero
+      seed types Polyseed 16, legacy 25 or BIP-39 12 words), from a hardware wallet, or from a Cake backup file.
+    sources:
+      - src-cakewallet-docs-restore-recovery-phrase-or-keys
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/get-started/setup/restore-existing-wallet/recovery-phrase-or-keys
+  - id: ev-014
+    statement:
+      Cake Wallet docs "Create backup" describe an encrypted backup file of all wallets and settings protected
+      by a generated backup password, restorable only on a fresh install; the docs state it complements and does not
+      replace the seeds.
+    sources:
+      - src-cakewallet-docs-create-backup
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/features/managing-your-wallet/create-backup
+  - id: ev-015
+    statement:
+      'Cake Wallet docs "Create new wallet" describe the flow: set a PIN, choose Create New Wallet, pick
+      a currency, name the wallet, view and write down the recovery phrase, then confirm two words in "Verify Phrase";
+      a "Skip this step" option creates the wallet without showing the phrase, after a confirmation.'
+    sources:
+      - src-cakewallet-docs-create-new-wallet
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/get-started/setup/create-new-wallet
+  - id: ev-016
+    statement:
+      'Release notes for 6.4.0 to 6.4.5 (Jul to Sep 2026) state the backup screens were redesigned: before
+      the phrase is shown the user ticks three statements about what the phrase is and how to store it.'
+    sources:
+      - src-cakewallet-docs-release-notes
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/release-notes
+  - id: ev-017
+    statement:
+      Cake Wallet docs "Authentication and 2FA" state the app uses a PIN with optional biometrics and an
+      optional Cake 2FA (8-digit TOTP verified locally, no server); the docs state 2FA defends only against casual
+      attacks and is not a replacement for multisig.
+    sources:
+      - src-cakewallet-docs-authentication
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/features/privacy-and-security/authentication
+  - id: ev-018
+    statement:
+      'WhatTheChain code reading of cake-tech/cake_wallet (commit 9f1f82f, 9 Oct 2026): tool/configure.dart
+      lines 2133-2135 configure FlutterSecureStorage with iOS Keychain accessibility "first_unlock" and Android encryptedSharedPreferences
+      (Android Keystore-backed); wallet files are encrypted with a random password generated by generateWalletPassword()
+      and stored there (lib/core/key_service.dart). StrongBox is not requested.'
+    sources:
+      - src-github-cake-tech-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/cake-tech/cake_wallet/blob/9f1f82fdd4cd378077f81b99fadfdabf59cbdce3/tool/configure.dart
+  - id: ev-019
+    statement:
+      WalletScrutiny (latest release seen 6.4.5) states the source code is public on GitHub, the decompiled
+      binary is legible, the product passed all 7 tests and is listed as "source available"; no reproducible-build
+      verification is recorded, and the iPhone app is "not verifiable"; a 2022-11-02 note states the product then
+      failed to build from source.
+    sources:
+      - src-walletscrutiny-mobile-com-cakewallet-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/com.cakewallet.cake_wallet/
+  - id: ev-020
+    statement:
+      No third-party security audit report is published on cakewallet.com, its security page or in the docs
+      (search "audit" across 203 crawled docs pages, 9 Oct 2026).
+    sources:
+      - src-cakewallet-security-disclosure
+      - src-cakewallet-docs-cryptocurrencies
+    retrieved_on: '2026-10-09'
+    url: https://cakewallet.com/security/
+  - id: ev-021
+    statement:
+      Cake Wallet security page (last modified 19 Jul 2026) names GitHub private security advisories and
+      an encrypted email as reporting channels, promises acknowledgement within 2 and triage within 7 business days
+      and a fix within 90 days, and offers discretionary rewards with no fixed bounty; only the latest release is
+      supported.
+    sources:
+      - src-cakewallet-security-disclosure
+    retrieved_on: '2026-10-09'
+    url: https://cakewallet.com/security/
+  - id: ev-022
+    statement:
+      "Milk Sad research update #9 (19 May 2024) describes a Cake Wallet flaw of 2020/2021: Bitcoin Electrum
+      seeds were generated with Dart's non-cryptographic Random() PRNG, making affected wallets brute-forceable;
+      it states the vendor publicly disclosed the issue in May 2021, released a patched version and asked users to
+      move funds."
+    sources:
+      - src-milksad-update-9-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://milksad.info/posts/research-update-9/
+  - id: ev-023
+    statement: NVD keyword searches for "cake wallet" and "cakewallet" return 0 CVE entries (9 Oct 2026).
+    sources:
+      - src-nvd-search-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=cake%20wallet
+  - id: ev-024
+    statement:
+      No multisig wallet type, PSBT coordinator role or output-descriptor import is documented in the Cake
+      Wallet docs; the 2FA page states Cake 2FA is not a replacement for a multisig wallet, and walletsrecovery.org
+      records no PSBT and no descriptors. Release notes mention PSBT handling only for hardware-wallet sends.
+    sources:
+      - src-cakewallet-docs-authentication
+      - src-walletsrecovery-json
+      - src-cakewallet-docs-release-notes
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/features/privacy-and-security/authentication
+  - id: ev-025
+    statement:
+      Cake Wallet docs "Hardware wallet" list Ledger and Trezor (Monero, Bitcoin, Litecoin, Ethereum, Polygon),
+      BitBox (Bitcoin, Ethereum, Polygon; Android only), and air-gapped COLDCARD (Bitcoin, QR) and Cupcake; SeedSigner,
+      Keystone and Passport are marked "Coming Soon".
+    sources:
+      - src-cakewallet-docs-hardware-wallet
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/get-started/setup/restore-existing-wallet/hardware-wallet
+  - id: ev-026
+    statement:
+      Cake Wallet docs "Common questions" state Cake Wallet charges no fee to send or receive; swaps and
+      buy/sell through third-party providers build their spread or fees into the quoted rate.
+    sources:
+      - src-cakewallet-docs-faq-common-questions
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/faq/common-questions
+  - id: ev-027
+    statement:
+      Google Play lists no in-app purchases for Cake Wallet; the app is free on the App Store in all six
+      storefronts (price 0).
+    sources:
+      - src-gplay-listing-com-cakewallet-cake-wallet
+      - src-apple-lookup-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.cakewallet.cake_wallet
+  - id: ev-028
+    statement:
+      Cake Wallet docs "Swap" state that the app "quotes the best rate" (maker's wording) across swap providers
+      by default, with options for decentralized providers only (Chainflip, Jupiter, NEAR Intents) or a specific provider,
+      and fixed or floating rates.
+    sources:
+      - src-cakewallet-docs-swap
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/features/basic/swap
+  - id: ev-029
+    statement:
+      Cake Wallet docs "Swap support" list centralized providers ChangeNOW, Exolix, Trocador, SwapTrade,
+      LetsExchange, XOSwap and Swaps.xyz, and decentralized Chainflip, NEAR Intents and Jupiter.
+    sources:
+      - src-cakewallet-docs-support-swap
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/support/swap
+  - id: ev-030
+    statement:
+      Cake Wallet docs "Buy support" and "Buy & sell" name Onramper (widget for most providers), DFX (European
+      customers only), Robinhood Connect (US customers only), MoonPay and Kryptonim; providers set their own rates,
+      fees, regions and KYC.
+    sources:
+      - src-cakewallet-docs-support-buy
+      - src-cakewallet-docs-faq-buy-and-sell
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/support/buy
+  - id: ev-031
+    statement:
+      ESMA interim MiCA register lists MoonPay Europe B.V. (LEI 254900KXWAZ3B1340G26), authorised by the
+      Dutch AFM on 30 Dec 2024.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-032
+    statement:
+      ESMA interim MiCA register lists Robinhood Europe UAB (LEI 254900GTP4UXQO1UMI36), authorised by the
+      Bank of Lithuania on 29 May 2025; Cake's Robinhood Connect is stated to be US-only.
+    sources:
+      - src-esma-mica-register
+      - src-cakewallet-docs-support-buy
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-033
+    statement:
+      The ESMA interim MiCA register file (retrieved 9 Oct 2026) has no entry for ChangeNOW, Exolix, Trocador,
+      LetsExchange, SwapTrade, XOSwap, Onramper, DFX or Kryptonim.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-034
+    statement:
+      Cake Wallet Terms of Use (last modified 11 Jan 2022) name Cake Labs LLC, a limited liability company
+      formed under the laws of Nevis, as the provider of the Cake Wallet and Monero.com apps, with Florida law governing
+      and exclusive venue in US federal or Florida courts, and optional AAA arbitration.
+    sources:
+      - src-cakewallet-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://cakewallet.com/terms/
+  - id: ev-035
+    statement:
+      The App Store names Cake Technologies, LLC as seller and Cake Labs LLC as copyright holder; Google
+      Play names Cake Labs as developer.
+    sources:
+      - src-apple-appstore-page-cake-wallet
+      - src-gplay-listing-com-cakewallet-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/cake-wallet/id1334702542
+  - id: ev-036
+    statement:
+      Cake Wallet privacy policy (last modified 24 Jan 2024) states Cake Labs does not collect usage data;
+      its nodes and price API receive but do not store the IP address, block height and submitted transactions; IP
+      is used to route to the nearest node; error reports are optional; using a third-party node shifts this data
+      to that operator.
+    sources:
+      - src-cakewallet-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://cakewallet.com/privacy/
+  - id: ev-037
+    statement:
+      Google Play data safety section (retrieved 9 Oct 2026) states the developer declares no data collected
+      and no data shared with third parties.
+    sources:
+      - src-gplay-datasafety-com-cakewallet-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.cakewallet.cake_wallet&hl=en
+  - id: ev-038
+    statement: App Store privacy label (version 6.4.6) states "Data Not Collected".
+    sources:
+      - src-apple-appstore-page-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/cake-wallet/id1334702542
+  - id: ev-039
+    statement:
+      WhatTheChain code reading of pubspec.lock (commit 9f1f82f) finds no Firebase, Sentry, Crashlytics,
+      Mixpanel, Amplitude, AppsFlyer or Bugsnag dependency; the Play description states "no account necessary, no
+      logging, no analytics".
+    sources:
+      - src-github-cake-tech-cake-wallet
+      - src-gplay-listing-com-cakewallet-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/cake-tech/cake_wallet/blob/9f1f82fdd4cd378077f81b99fadfdabf59cbdce3/pubspec.lock
+  - id: ev-040
+    statement:
+      Cake Wallet docs "Bitcoin" state a new Bitcoin address is generated automatically after each use (default
+      P2WPKH "bc1q"), with Taproot, P2WSH, P2SH and legacy types, Silent Payments (sp1) and Lightning addresses available.
+    sources:
+      - src-cakewallet-docs-bitcoin
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/cryptos/bitcoin
+  - id: ev-041
+    statement:
+      Cake Wallet docs "Privacy settings" state auto-generated addresses are on by default; Etherscan, PolygonScan,
+      BaseScan, ArbiScan, BSCScan and TronGrid history lookups are on by default and hand addresses to those providers;
+      Fiat API and swap rate lookups can be set to Tor-only or disabled.
+    sources:
+      - src-cakewallet-docs-privacy-settings
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/features/privacy-and-security/privacy-settings
+  - id: ev-042
+    statement:
+      Cake Wallet docs "Manage nodes" state each currency has a node list with Cake-run and third-party presets,
+      and users can add their own node (Electrum-compatible such as Fulcrum or electrs for Bitcoin/Litecoin) with
+      SSL and SOCKS proxy options.
+    sources:
+      - src-cakewallet-docs-manage-nodes
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/features/managing-your-wallet/manage-nodes
+  - id: ev-043
+    statement:
+      The repository's assets/bitcoin_electrum_server_list.yml (commit 9f1f82f) sets btc-electrum.cakewallet.com:50002
+      as default Bitcoin server and also lists electrs.cakewallet.com, a Cake onion server and fulcrum.sethforprivacy.com.
+    sources:
+      - src-github-cake-tech-cake-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/cake-tech/cake_wallet/blob/9f1f82fdd4cd378077f81b99fadfdabf59cbdce3/assets/bitcoin_electrum_server_list.yml
+  - id: ev-044
+    statement:
+      Cake Wallet docs "Built-in Tor" state a built-in, experimental Tor option routes the app's connections
+      through Tor; onion node presets exist for Monero and Zcash only, not Bitcoin.
+    sources:
+      - src-cakewallet-docs-built-in-tor
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/features/privacy-and-security/built-in-tor
+  - id: ev-045
+    statement:
+      Cake Wallet docs state Lightning is provided through Spark via the Breez SDK, enabled by default on
+      mobile, with the balance held on the Spark network; it can be turned off in privacy settings.
+    sources:
+      - src-cakewallet-docs-bitcoin-lightning
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/features/basic/bitcoin-lightning
+  - id: ev-046
+    statement:
+      Cake Wallet docs "Support" (updated about two months before retrieval) name in-app support chat, email
+      support@cakewallet.com and Telegram; release notes cover versions up to 6.4.5 (20 Sep 2026).
+    sources:
+      - src-cakewallet-docs-support
+      - src-cakewallet-docs-release-notes
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/support
+  - id: ev-047
+    statement:
+      The Cake Wallet docs site (203 pages crawled on 9 Oct 2026) is in English; no German or Spanish version
+      was found.
+    sources:
+      - src-cakewallet-docs-cryptocurrencies
+    retrieved_on: '2026-10-09'
+    url: https://docs.cakewallet.com/
+  - id: ev-048
+    statement:
+      'Exodus Privacy report for com.cakewallet.cake_wallet (the Android app), version 6.4.5, created Sept.
+      24, 2026, 4:38 p.m.: 0 tracker code signatures found (none) and 21 declared permissions. Exodus notes that static
+      analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-cakewallet-cake-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.cakewallet.cake_wallet/latest/
+  - id: ev-049
+    statement:
+      "The Cake Wallet 6.4.6 Android APK in the maker's GitHub release v6.4.6 (Cake_Wallet_v6.4.6-arm64-v8a.apk)
+      is package com.cakewallet.cake_wallet, versionCode 6426, 131,855,983 bytes, SHA-256 3cdbee6b7eee3e54bccd30d5bea93b2f9792b9bee2d489a5f227ca1964511d26,
+      with 22 native libraries including Monero, Wownero, Zano, Decred, MWEB and Tor (libtorch.so); the maker's F-Droid
+      repository fdroid.cakelabs.com listed 6.4.4 as its newest build on 2026-10-12 (run: test-runs/reproducible-build/cake-wallet/2026-10-12)."
+    sources:
+      - src-wtc-test-reproducible-build-cake-wallet-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-050
+    statement:
+      "The Android build documented at tag v6.4.6 (docs/builds/ANDROID.md, commit 7ce3cd75c3fd0c0add1cead41038ab8806ffebde)
+      runs in ghcr.io/cake-tech/cake_wallet:debian13-flutter3.41.9-ndkr28-go1.24.1-ruststablenightly (amd64: 8.33
+      GB compressed), compiles Tor ('a few hours'), Monero, Decred, MWEB and Zcash, and fills 117 secret keys with
+      locally generated values (tool/generate_new_secrets.dart); a WhatTheChain build was blocked by disk (about 16
+      GB free) and the 75-minute limit on 2 CPU cores (run: test-runs/reproducible-build/cake-wallet/2026-10-12)."
+    sources:
+      - src-wtc-test-reproducible-build-cake-wallet-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-051
+    statement:
+      App Store lookup (DE storefront, 29 Oct 2026) returns Cake Wallet version 6.5.0, released 13 Oct 2026,
+      seller Cake Technologies, LLC, free, minimum iOS 15.0, declared language EN; Google Play queried for Germany
+      shows version 6.5.0, updated 12 Oct 2026, developer Cake Labs, no in-app purchases. The repository tag v6.5.0
+      points to commit 196f5a1 of 12 Oct 2026. Updates ev-001, ev-002 and ev-003.
+    sources:
+      - src-apple-lookup-cake-wallet
+      - src-gplay-listing-com-cakewallet-cake-wallet
+      - src-github-cake-tech-cake-wallet
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1334702542&country=de
+  - id: ev-052
+    statement:
+      'WhatTheChain code reading at tag v6.5.0: first run shows a screen whose single button sets a PIN (or
+      a wallet password) before the welcome screen; the welcome screen then offers "Restore Wallet" (secondary colour)
+      and "Create New Wallet" (primary colour, placed last), and "Create New Wallet" leads to the choice of currency
+      and a seed wallet. No account or social login exists.'
+    sources:
+      - src-github-cake-wallet-v6-5-0-welcome-page
+    retrieved_on: '2026-10-29'
+    url: https://github.com/cake-tech/cake_wallet/blob/196f5a15a9f180602767c56968dcb30114d0b15e/lib/src/screens/welcome/welcome_page.dart
+  - id: ev-053
+    statement:
+      'WhatTheChain code reading at tag v6.5.0 (tool/configure.dart lines 2137-2140): FlutterSecureStorage
+      is configured with iOS Keychain accessibility first_unlock (not a ThisDeviceOnly class) and Android encryptedSharedPreferences;
+      no user-authentication or biometry binding is requested for the stored wallet passwords. Updates ev-018 (read
+      at commit 9f1f82f).'
+    sources:
+      - src-github-cake-wallet-v6-5-0-secure-storage
+    retrieved_on: '2026-10-29'
+    url: https://github.com/cake-tech/cake_wallet/blob/196f5a15a9f180602767c56968dcb30114d0b15e/tool/configure.dart
+  - id: ev-054
+    statement:
+      'WhatTheChain code reading at tag v6.5.0: the PIN is set before any wallet is created, and the PIN
+      re-entry timeout defaults to ten minutes (lib/store/settings_store.dart, PinCodeRequiredDuration.tenMinutes;
+      options always, 10, 30, 45, 60 minutes).'
+    sources:
+      - src-github-cake-wallet-v6-5-0-welcome-page
+    retrieved_on: '2026-10-29'
+    url: https://github.com/cake-tech/cake_wallet/blob/196f5a15a9f180602767c56968dcb30114d0b15e/lib/src/screens/welcome/create_pin_welcome_page.dart
+  - id: ev-055
+    statement:
+      'WhatTheChain code reading at tag v6.5.0: after three acknowledgement ticks the pre-seed page offers
+      "Show recovery phrase" and a "Skip this step" link; confirming "Yes, I want to skip it" opens the wallet without
+      showing or verifying the phrase; release builds verify 2 words (FeatureFlag.verificationWordsCount).'
+    sources:
+      - src-github-cake-wallet-v6-5-0-pre-seed-page
+    retrieved_on: '2026-10-29'
+    url: https://github.com/cake-tech/cake_wallet/blob/196f5a15a9f180602767c56968dcb30114d0b15e/lib/new-ui/pages/seed/pre_seed_page.dart
+  - id: ev-056
+    statement:
+      'WhatTheChain code reading at tag v6.5.0: new Bitcoin wallets set useLightning to true by default and
+      start a Spark Lightning wallet (Breez SDK) from the same mnemonic; the docs (retrieved 29 Oct 2026) state Lightning
+      is enabled by default on mobile, the Lightning balance lives on the Spark network, and each wallet registers
+      a cake.cash Lightning address.'
+    sources:
+      - src-github-cake-wallet-v6-5-0-lightning-default
+      - src-cakewallet-docs-bitcoin-lightning
+    retrieved_on: '2026-10-29'
+    url: https://github.com/cake-tech/cake_wallet/blob/196f5a15a9f180602767c56968dcb30114d0b15e/cw_bitcoin/lib/bitcoin_wallet.dart
+  - id: ev-057
+    statement:
+      "WalletScrutiny update of 6 Oct 2026 changes Cake Wallet's verdict to custodial: the Spark Lightning
+      balance (since 6.0.0) needs the Spark operators to co-sign payments and withdrawals, the app does not use the
+      SDK's unilateral exit or store exit data, and the app does not mark the balance as operator-dependent; WalletScrutiny
+      states the update does not concern the on-chain wallets. Updates ev-019."
+    sources:
+      - src-walletscrutiny-mobile-com-cakewallet-cake-wallet
+    retrieved_on: '2026-10-29'
+    url: https://walletscrutiny.com/mobile/com.cakewallet.cake_wallet/
+  - id: ev-058
+    statement:
+      "The GitHub security advisories API for cake-tech/cake_wallet (29 Oct 2026) lists one advisory, GHSA-695v-fhpj-fv8x,
+      published 4 Sep 2026, severity medium (CVSS 4.3), no CVE: an ERC-681 payment request's chain ID was dropped
+      so a send could execute on the selected EVM network; affected 6.1.2 to 6.3.0, patched in 6.4.4 (GitHub release
+      4 Sep 2026); the reporter states it was first reported by e-mail on 25 Jul 2026 (41 days to the fix release)."
+    sources:
+      - src-github-cake-wallet-security-advisories
+    retrieved_on: '2026-10-29'
+    url: https://github.com/cake-tech/cake_wallet/security/advisories/GHSA-695v-fhpj-fv8x
+  - id: ev-059
+    statement:
+      NVD keyword searches for "cake wallet", "cakewallet" and "cake_wallet" on 29 Oct 2026 return 0 CVE
+      entries. Updates ev-023.
+    sources:
+      - src-nvd-search-cake-wallet
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=cake%20wallet
+  - id: ev-060
+    statement:
+      The provider's F-Droid repository index (fdroid.cakelabs.com, 29 Oct 2026) lists com.cakewallet.cake_wallet
+      version 6.5.0 with signer fingerprint beginning c54053ab0f10d954; the docs list Google Play, Accrescent, Obtainium,
+      F-Droid (Cake repository) and GitHub releases as Android sources and Android 8.0 as minimum. The main f-droid.org
+      catalogue has no entry (API 404).
+    sources:
+      - src-cakewallet-fdroid-repo-index
+      - src-cakewallet-docs-install-android
+    retrieved_on: '2026-10-29'
+    url: https://fdroid.cakelabs.com/repo/index-v1.json
+  - id: ev-061
+    statement:
+      "WhatTheChain code reading at tag v6.5.0: the custom-node form handles Ethereum-compatible, Solana
+      and Tron wallets as well as Bitcoin, Litecoin and Monero; default presets are Cake's own nodes for Monero and
+      Bitcoin, and third parties for others (PublicNode for Ethereum, Chainstack for Solana, NOWNodes for Tron, BNB
+      Chain for BSC). The docs describe adding a custom node with SSL and SOCKS proxy for each currency."
+    sources:
+      - src-github-cake-wallet-v6-5-0-node-lists
+      - src-cakewallet-docs-manage-nodes
+    retrieved_on: '2026-10-29'
+    url: https://github.com/cake-tech/cake_wallet/blob/196f5a15a9f180602767c56968dcb30114d0b15e/lib/view_model/node_list/node_create_or_edit_view_model.dart
+  - id: ev-062
+    statement:
+      The Cake Wallet Terms of Use (last modified 11 Jan 2022, retrieved 29 Oct 2026) contain no clause on
+      freezing, blocking or confiscating user funds; Cake Labs reserves the right to withdraw or amend the app without
+      notice; disputes go to AAA arbitration under Florida law. The docs state Cake cannot access, freeze or reverse
+      wallets.
+    sources:
+      - src-cakewallet-terms-of-use
+      - src-cakewallet-docs-faq-common-questions
+    retrieved_on: '2026-10-29'
+    url: https://cakewallet.com/terms/
+  - id: ev-063
+    statement:
+      'WhatTheChain code reading at tag v6.5.0 (lib/exchange/provider/): the THORChain integration sends
+      affiliate "cakewallet" with a hard-coded 175 basis points (1.75 %); Chainflip (commissionBps), NEAR Intents
+      (appFees), Jupiter (referralFee bps), StealthEx (additional_fee_percent) and SwapTrade (markup) take their rates
+      from build-time secrets that are not public; ChangeNOW, LetsExchange and SideShift pass affiliate ids.'
+    sources:
+      - src-github-cake-wallet-v6-5-0-exchange-providers
+    retrieved_on: '2026-10-29'
+    url: https://github.com/cake-tech/cake_wallet/tree/196f5a15a9f180602767c56968dcb30114d0b15e/lib/exchange/provider
+  - id: ev-064
+    statement:
+      The Cake Wallet docs (common questions, swap FAQ and swap page, retrieved 29 Oct 2026) state Cake charges
+      no fee to send or receive and that swap and buy providers' rates or fees apply; the swap confirmation sheet
+      shows amounts, network fee, destination and swap ID. No Cake fee or markup rate is published in the docs, the
+      terms or the privacy policy (full-text search of 105 docs pages for "fee", "commission", "affiliate", "markup").
+    sources:
+      - src-cakewallet-docs-faq-common-questions
+      - src-cakewallet-docs-faq-swaps
+      - src-cakewallet-docs-swap
+      - src-cakewallet-docs-sitemap
+    retrieved_on: '2026-10-29'
+    url: https://docs.cakewallet.com/faq/swaps-and-exchanges
+  - id: ev-065
+    statement:
+      Florida's Sunbiz register (29 Oct 2026, read in Chrome) lists document L15000024128, filed 9 Feb 2015
+      as an LLC renamed from CAKE TECHNOLOGIES, LLC to BLOCKBUY LLC on 13 Jan 2022, status inactive after voluntary
+      dissolution filed 12 Jul 2024; a CAKE LABS LLC (L26000373695) filed on 14 Jul 2026 at a residential Orlando
+      address cannot be attributed to the Nevis company named in the terms. The App Store seller name "Cake Technologies,
+      LLC" matches no active Florida entity.
+    sources:
+      - src-florida-sunbiz-cake-entities
+    retrieved_on: '2026-10-29'
+    url: https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResults?inquiryType=EntityName&searchTerm=CAKE%20TECHNOLOGIES
+  - id: ev-066
+    statement:
+      The Cake Wallet privacy policy (last modified 24 Jan 2024) names ChangeNOW, Onramper and MoonPay as
+      examples of integrated third-party services, states Cake nodes and the Fiat API receive but do not store the
+      IP address, block height and submitted transactions, and that error reports are optional and reviewable before
+      sending; it names no EU or GDPR Art. 27 representative.
+    sources:
+      - src-cakewallet-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://cakewallet.com/privacy/
+  - id: ev-067
+    statement:
+      The ESMA interim MiCA register file CASPS.csv (retrieved 29 Oct 2026) still lists MoonPay Europe B.V.
+      and Robinhood Europe UAB, and has no entry for ChangeNOW, Exolix, Trocador, LetsExchange, SwapTrade, XOSwap,
+      Swaps.xyz, SideShift, SimpleSwap, StealthEx, Onramper, DFX, Kryptonim or Meld; Chainflip, NEAR Intents, Jupiter
+      and THORChain are protocols without a register entry. Updates ev-033.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-068
+    statement:
+      The Cake Wallet docs per currency (retrieved 29 Oct 2026) give BIP-39 12/24-word seeds with derivation
+      paths m/84'/0'/0' (Bitcoin), m/84'/2'/0' (Litecoin), m/44'/145'/0' (Bitcoin Cash), m/44'/3'/0' (Dogecoin), m/44'/60'/0'/0
+      (Ethereum, Polygon, Base, Arbitrum, BNB Smart Chain, Robinhood Chain), m/44'/501'/0'/0' (Solana) and m/44'/128'/0'/0/0
+      (Monero BIP-39); the Tron, Zcash, Nano and Zano pages give no path.
+    sources:
+      - src-cakewallet-docs-cryptocurrencies
+      - src-cakewallet-docs-bitcoin
+      - src-cakewallet-docs-sitemap
+    retrieved_on: '2026-10-29'
+    url: https://docs.cakewallet.com/cryptos
+  - id: ev-069
+    statement:
+      The Cake Wallet docs (WalletConnect page, retrieved 29 Oct 2026) state WalletConnect works on Ethereum,
+      Polygon, Base, Arbitrum, BNB Smart Chain, Robinhood Chain and Solana, and that nothing is signed or sent until
+      the user approves it in the app.
+    sources:
+      - src-cakewallet-docs-walletconnect
+    retrieved_on: '2026-10-29'
+    url: https://docs.cakewallet.com/features/basic/walletconnect
+  - id: ev-070
+    statement:
+      Full-text search of the 105 docs pages listed in the sitemap (29 Oct 2026) found no multisig wallet
+      type (only "not a replacement for a multisig wallet"), no output descriptors, no user entropy or dice option,
+      no German or Spanish documentation (no hreflang alternates) and no analytics or telemetry; Coinspect's Wallet
+      Security Ranking has no Cake Wallet report (wallets.coinspect.com list, 29 Oct 2026).
+    sources:
+      - src-cakewallet-docs-sitemap
+    retrieved_on: '2026-10-29'
+    url: https://docs.cakewallet.com/sitemap.xml
+  - id: ev-071
+    statement:
+      'Code at cake_wallet v6.5.0 (commit 196f5a1, 12 Oct 2026): the welcome screen''s highlighted "Create
+      new" button opens the wallet-type picker (Routes.newWalletFromWelcome → newWalletType, router.dart); the picker
+      lists availableWalletTypes in order with no preselected or highlighted entry. tool/configure.dart builds that
+      list in the order Monero, Bitcoin, Ethereum, BNB Smart Chain, Robinhood, Solana, Zcash, Tron, Dogecoin, Bitcoin
+      Cash, Litecoin, Base, Arbitrum, Polygon, Nano, Decred, Banano (Zano and Wownero lines are commented out), and
+      the Cake Wallet build flags (scripts/android/pubspec_gen.sh, scripts/ios/app_config.sh) pass --monero first.
+      Monero is therefore the first option listed for a new wallet.'
+    sources:
+      - src-github-cake-wallet-v6-5-0-new-wallet-type-page
+      - src-github-cake-wallet-v6-5-0-router
+      - src-github-cake-wallet-v6-5-0-pubspec-gen
+      - src-github-cake-wallet-v6-5-0-secure-storage
+    retrieved_on: '2026-10-30'
+    url: https://github.com/cake-tech/cake_wallet/blob/196f5a15a9f180602767c56968dcb30114d0b15e/lib/src/screens/new_wallet/new_wallet_type_page.dart
+  - id: ev-072
+    statement:
+      The Cake Wallet docs page "Monero" (read 30 Oct 2026) states "New Monero wallets use the 16-word Polyseed
+      by default"; the creation screen also offers a 25-word legacy seed or a 12-word BIP39 seed, and Advanced Settings
+      allow a seed passphrase.
+    sources:
+      - src-cakewallet-docs-monero
+    retrieved_on: '2026-10-30'
+    url: https://docs.cakewallet.com/cryptos/monero
+  - id: ev-073
+    statement:
+      The Feather Wallet docs page "Seed scheme" (read 30 Oct 2026) states that Feather uses Polyseed for
+      16-word seeds and "can restore wallets from Polyseeds, 14 word and 25 word seeds", and that a Polyseed can be
+      shown as a 25-word seed. No Cake or Feather page found states a tested restore of a Cake-created Polyseed with
+      a passphrase in Feather.
+    sources:
+      - src-featherwallet-docs-seed-scheme
+    retrieved_on: '2026-10-30'
+    url: https://docs.featherwallet.org/guides/seed-scheme
+  - id: ev-074
+    statement:
+      'Code at cake_wallet v6.5.0: default node lists ship for Zcash (zec-node.cakewallet.com, zec.rocks),
+      Zano (37.27.100.59, zano.cakewallet.com), Nano (rpc.nano.to, nano.nownodes.io, …), Decred (default SPV peers,
+      dcrd.sethforprivacy.com) and Wownero (monerodevs.org nodes); the "Nodes" settings entry is shown for every wallet
+      type (new-ui settings_page.dart, no condition) and the node create/edit form handles all of these wallet types
+      (Decred may be left with an empty address to use SPV peers; Wownero supports login credentials). Zano and Wownero
+      are not offered for new wallets in v6.5.0.'
+    sources:
+      - src-github-cake-wallet-v6-5-0-assets-node-lists
+      - src-github-cake-wallet-v6-5-0-node-lists
+    retrieved_on: '2026-10-30'
+    url: https://github.com/cake-tech/cake_wallet/tree/196f5a15a9f180602767c56968dcb30114d0b15e/assets
+  - id: ev-075
+    statement:
+      'Code at cake_wallet v6.5.0: the send confirmation sheet (new-ui send_confirm_sheet.dart) shows the
+      amount being sent, the fee with its fiat value and, for a single recipient, the full address in segmented groups
+      (AddressFormatter.buildSegmentedAddress, not truncated); several recipients are listed in a dropdown with each
+      full address and amount; sending needs a "Swipe to send" gesture. No check of the recipient against a list of
+      known-malicious addresses was found in the send flow; address parsing uses the selected wallet type''s address
+      pattern.'
+    sources:
+      - src-github-cake-wallet-v6-5-0-send-confirm-sheet
+    retrieved_on: '2026-10-30'
+    url: https://github.com/cake-tech/cake_wallet/blob/196f5a15a9f180602767c56968dcb30114d0b15e/lib/new-ui/widgets/send_page/send_confirm_sheet.dart
+  - id: ev-076
+    statement:
+      'Code at cake_wallet v6.5.0: a WalletConnect eth_sendTransaction request is shown as plain text "Value",
+      "From" and "To" plus fee rows; the contract call data is not decoded. Connection and signing sheets show a "WARNING!
+      This request appears to be from a known scam" banner when the WalletConnect Verify context flags the request
+      as a scam.'
+    sources:
+      - src-github-cake-wallet-v6-5-0-wc-evm-chain-service
+    retrieved_on: '2026-10-30'
+    url: https://github.com/cake-tech/cake_wallet/blob/196f5a15a9f180602767c56968dcb30114d0b15e/lib/src/screens/wallet_connect/services/chain_service/eth/evm_chain_service.dart
+  - id: ev-077
+    statement:
+      The Chainflip Explorer brokers table (read 30 Oct 2026) lists affiliate account cFJu3ygu…y1fYhKFB labelled
+      "Cake Wallet" with collected fees of $268,154 on volume of $15,346,571 over 7,758 swaps, which equals about
+      1.75 % of volume (ratio computed by the desk; the explorer does not state a rate).
+    sources:
+      - src-chainflip-scan-brokers
+    retrieved_on: '2026-10-30'
+    url: https://scan.chainflip.io/brokers
+  - id: ev-078
+    statement:
+      The NEAR Intents Explorer home page (read 30 Oct 2026) ranks referrals and affiliates by 24-hour volume
+      (Cake not among the top five) and shows no fee rate per affiliate; no Cake app-fee rate was found there.
+    sources:
+      - src-near-intents-explorer
+    retrieved_on: '2026-10-30'
+    url: https://explorer.near-intents.org/
+  - id: ev-079
+    statement:
+      IOSCO I-SCAN keyword searches on 30 Oct 2026 return no warning for Cake Wallet, Cake Labs, ChangeNOW,
+      Exolix, Trocador, LetsExchange, SwapTrade, XOSwap, Swaps.xyz, SideShift, SimpleSwap, StealthEx, Onramper, Kryptonim,
+      Meld or MoonPay; "DFX" returns 5 warnings (Hong Kong SFC dfx.cn, Alberta SC DFX Trade Systems, UK FCA dfx-trading.com,
+      fxtminvestments.com and DFX Investment Platform), none naming DFX AG or dfx.swiss.
+    sources:
+      - src-iosco-iscan-search-cake-wallet
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=Cake%20Wallet
+  - id: ev-080
+    statement:
+      Zefix (30 Oct 2026) lists DFX AG, UID CHE-429.856.521, seat Zug, status existing, purpose services
+      in the field of virtual currencies and IT; the DFX home page states "DFX is based in Zug and is subject to the
+      SRO regulations of the VQF" and that as a VQF member it is subject to the Swiss Anti-Money Laundering Act. The
+      VQF membership was not confirmed in a VQF register.
+    sources:
+      - src-zefix-dfx-ag
+      - src-dfx-swiss-home
+    retrieved_on: '2026-10-30'
+    url: https://www.zefix.ch/ZefixREST/api/v1/firm/1490556.json
+  - id: ev-081
+    statement:
+      The ChangeNOW terms page footer (read 30 Oct 2026) names "CHN Group LLC, Company No. 3010 LLC 2023",
+      registered at Euro House, Richmond Hill Road, Kingstown, Saint Vincent and the Grenadines.
+    sources:
+      - src-changenow-terms-of-use
+    retrieved_on: '2026-10-30'
+    url: https://changenow.io/terms-of-use
+  - id: ev-082
+    statement:
+      'The latest Exodus Privacy report for com.cakewallet.cake_wallet (version 6.4.6, 10 Oct 2026, Google
+      Play build) lists 21 permissions and these trackers: none. Updates ev-048 (version 6.4.5; tracker list unchanged).'
+    sources:
+      - src-exodus-privacy-com-cakewallet-cake-wallet
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.cakewallet.cake_wallet/latest/
+  - id: ev-083
+    statement:
+      The St Vincent and the Grenadines FSA Entity Name Search (register extract updated weekly, last updated
+      1 Nov 2026) shows "CHN Group LLC", registration no. 3010, LLC-Limited Liability Company, status Active, incorporated
+      11 Apr 2023, registered agent EURO-CARIBBEAN TRUSTEES LTD. This is the company register; the FSA public warning
+      notice of 29 Apr 2026 states that "as at the date of this Notice, NO entity is registered, licensed, or authorised
+      by the FSA to operate as a VASP in St. Vincent and the Grenadines".
+    sources:
+      - src-fsasvg-entity-name-search
+      - src-fsasvg-unauthorised-vasps-notice-2026-04-29
+    retrieved_on: '2026-11-02'
+    url: https://fsasvg.com/entity-name-search/
+  - id: ev-084
+    statement:
+      Feather Wallet's restore guide (published 13 Aug 2026) describes restoring a Monero wallet from a seed
+      after choosing the seed type, with an option to 'Extend this with a passphrase' before entering the passphrase;
+      its seed-scheme page (ev-073) states Feather restores Polyseeds. Neither page names Cake Wallet or states that
+      a passphrase-protected Cake Polyseed restores in Feather.
+    sources:
+      - src-featherwallet-docs-restore-from-seed-cake
+    retrieved_on: '2026-11-05'
+    url: https://docs.featherwallet.org/guides/restore-from-seed
+  - id: ev-085
+    statement:
+      "Cake's coin pages (read 5 Nov 2026) document derivation paths for BIP39 wallets: Bitcoin m/84'/0'/0'
+      (Electrum seeds m/0'), Litecoin m/84'/2'/0', Ethereum and the EVM chains Polygon, Base, Arbitrum, BNB Smart
+      Chain and Robinhood Chain m/44'/60'/0'/0, Solana m/44'/501'/0'/0', Dogecoin m/44'/3'/0', Bitcoin Cash
+      m/44'/145'/0', and BIP39 Monero m/44'/128'/0'/0/0. The Tron, Nano, Decred, Zcash and Zano pages describe
+      BIP39 (or the network's own) seeds but state no derivation path."
+    sources:
+      - src-cakewallet-docs-ethereum
+      - src-cakewallet-docs-bitcoin
+      - src-cakewallet-docs-monero
+      - src-cakewallet-docs-tron
+    retrieved_on: '2026-11-05'
+    url: https://docs.cakewallet.com/cryptos/ethereum
+  - id: ev-086
+    statement:
+      StealthEX's Terms of Use (last updated October 2026) name StealthEx Ltd in the page description, choose
+      the laws of England and Wales with London courts, give no company number, address or licence, and do not name
+      Germany as restricted. A Companies House search for 'stealthex' (5 Nov 2026) returns no StealthEx company (only
+      Stealth Express Limited and Stealth Exterior Solutions Ltd).
+    sources:
+      - src-stealthex-terms-cake
+      - src-companies-house-search-stealthex-cake
+    retrieved_on: '2026-11-05'
+    url: https://stealthex.io/terms/
+  - id: ev-087
+    retrieved_on: '2026-11-06'
+    sources:
+      - src-finma-sro-member-search-dfx-cake
+    statement:
+      "FINMA's SRO member search (read in a browser on 6 Nov 2026, term 'DFX') returns one entry: DFX
+      AG, domicile Zug, financial intermediary, self-regulatory organisation VQF, Zug. This confirms in a supervisor's
+      register the VQF membership that DFX states (updates ev-080). FINMA notes that the data come from the SROs and
+      are not guaranteed complete."
+    url: https://www.finma.ch/en/authorisation/self-regulatory-organisations-sros/sro-member-search/
+  - id: ev-088
+    retrieved_on: '2026-11-06'
+    sources:
+      - src-exolix-terms-cake
+    statement:
+      "Exolix's Terms of Use, AML/KYC policy and Privacy and Cookie Policy (all last updated 6 Jul 2026,
+      read in a browser on 6 Nov 2026) refer only to 'Exolix' and exolix.com: no legal entity, address, register
+      number, licence or governing law is named; the AML/KYC policy describes Exolix as giving access to the exchange
+      services of independent third-party providers, who are not named. Exolix is therefore a brand without a named
+      operator."
+    url: https://exolix.com/terms

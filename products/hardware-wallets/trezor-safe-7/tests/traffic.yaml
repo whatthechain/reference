@@ -1,0 +1,247 @@
+product_id: hardware-wallets/trezor-safe-7
+app:
+  platform: desktop
+  version: 26.9.3
+captured_on: '2026-10-12'
+phases:
+  - id: p1-startup
+    name: fresh profile, analytics dialog left open
+    evidence:
+      - ev-087
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-091
+      - ev-101
+    hosts:
+      - host: r1---sn-2op5q5-5f.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 669
+      - host: r3---sn-qjp5q5-5c.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 635
+      - host: r4---sn-a5mekndk.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 600
+      - host: r5---sn-a5msenle.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 566
+      - host: redirector.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 2
+        bytes: 726
+  - id: p1b-confirm-analytics-default
+    name: dialog confirmed with the switch as shipped (on)
+    analytics: 'on'
+    evidence:
+      - ev-087
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-091
+      - ev-101
+    hosts:
+      - host: data.trezor.io
+        kind: maker
+        requests: 7
+        bytes: 4116
+      - host: earn.trezor.io
+        kind: maker
+        requests: 1
+        bytes: 359
+      - host: o117836.ingest.sentry.io
+        kind: vendor
+        vendor: Sentry
+        requests: 1
+        bytes: 8589
+      - host: r1---sn-p5qlsndk.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 665
+      - host: r4---sn-2op5q5-5n.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 633
+      - host: r4---sn-a5meknsy.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 600
+      - host: r4---sn-qja5m5-5h.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 569
+      - host: redirector.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 2
+        bytes: 726
+  - id: p2-settings-ui
+    name: emulator connected, settings opened, Bitcoin and Ethereum switched on
+    evidence:
+      - ev-087
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-091
+      - ev-101
+    hosts:
+      - host: data.trezor.io
+        kind: maker
+        requests: 85
+        bytes: 43319
+      - host: earn.trezor.io
+        kind: maker
+        requests: 2
+        bytes: 718
+      - host: o117836.ingest.sentry.io
+        kind: vendor
+        vendor: Sentry
+        requests: 2
+        bytes: 54401
+  - id: p3-sync-via-socks
+    name:
+      Tor setting 'external Tor' pointed at a local SOCKS port that forwards to mitmproxy (scripts/socks2http.py), so the
+      Suite traffic that normally goes to Tor was decrypted
+    evidence:
+      - ev-087
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-091
+      - ev-101
+    hosts:
+      - host: btc.trezor.io
+        kind: maker
+        requests: 1
+        bytes: 157065
+        receives:
+          - address
+          - xpub
+      - host: data.trezor.io
+        kind: maker
+        requests: 124
+        bytes: 70862
+      - host: eth.trezor.io
+        kind: maker
+        requests: 3
+        bytes: 434445
+        receives:
+          - address
+      - host: o117836.ingest.sentry.io
+        kind: vendor
+        vendor: Sentry
+        requests: 3
+        bytes: 67194
+  - id: p3a-sync-node-direct
+    name: p3a-sync-node-direct
+    evidence:
+      - ev-087
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-091
+      - ev-101
+    hosts:
+      - host: data.trezor.io
+        kind: maker
+        requests: 28
+        bytes: 15584
+      - host: earn.trezor.io
+        kind: maker
+        requests: 1
+        bytes: 359
+      - host: o117836.ingest.sentry.io
+        kind: vendor
+        vendor: Sentry
+        requests: 3
+        bytes: 57866
+  - id: p3b-sync-node-env-proxy
+    name: p3b-sync-node-env-proxy
+    evidence:
+      - ev-087
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-091
+      - ev-101
+    hosts:
+      - host: data.trezor.io
+        kind: maker
+        requests: 30
+        bytes: 16490
+      - host: earn.trezor.io
+        kind: maker
+        requests: 1
+        bytes: 359
+      - host: o117836.ingest.sentry.io
+        kind: vendor
+        vendor: Sentry
+        requests: 3
+        bytes: 66809
+  - id: p5-tor-on
+    name: Tor switched on (bundled Tor); Tor could not reach the network here and stopped at 'Enabling Tor… 14 %'
+    evidence:
+      - ev-087
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-091
+      - ev-101
+    hosts: []
+  - id: p6-analytics-off
+    name: dialog confirmed after switching analytics off
+    analytics: 'off'
+    evidence:
+      - ev-087
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-091
+      - ev-101
+    hosts:
+      - host: data.trezor.io
+        kind: maker
+        requests: 3
+        bytes: 1332
+      - host: earn.trezor.io
+        kind: maker
+        requests: 1
+        bytes: 359
+      - host: r4---sn-2op5q5-5n.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 635
+      - host: r4---sn-a5mekndd.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 600
+      - host: r4---sn-a5mekndk.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 600
+      - host: r5---sn-p5qlsndk.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 1
+        bytes: 633
+      - host: redirector.gvt1.com
+        kind: vendor
+        vendor: Google (Chromium components)
+        requests: 2
+        bytes: 726

@@ -1,0 +1,357 @@
+product_id: hardware-wallets/shiftcrypto-bitbox02-nova
+method_version: 1.5.0
+criteria:
+  security:
+    score: 66
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-019
+      - ev-020
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-076
+      - ev-082
+      - ev-085
+    sub_scores:
+      secure-element: 50
+      open-source: 75
+      audits: 0
+      track-record: 100
+      multisig-support: 100
+    reasons:
+      secure-element:
+        reason: 'A secure chip enforces the 10-attempt password limit in hardware and takes part in unlocking: it gates access.'
+        not_higher:
+          Which chip ships (ATECC608 or OPTIGA Trust M V3) is not stated and the 'EAL6+' claim cannot be matched
+          to any certificate.
+      open-source:
+        reason:
+          Firmware and BitBoxApp are Apache-2.0, and WhatTheChain reproduced the main v9.27.1 firmware payload of the
+          Nova releases; the DA14531 Bluetooth firmware shipped with it is public (no licence file) but was not built, so
+          reproduction is confirmed only in part.
+        not_higher: The DA14531 Bluetooth firmware was not built from source, so the reproduction covers only the main firmware.
+      audits:
+        reason: No third-party audit report found after a recorded search (six places).
+        not_higher:
+          No statement or report of a third-party audit of the Nova or its firmware was found in the recorded search;
+          the maker's security pages returned 403 and were not read.
+      track-record:
+        reason:
+          No CVE names the Nova; the 2026 shared-firmware fixes (v9.26.3/9.26.5) were disclosed with no reported theft,
+          and press says the Nova was never exposed to the bootloader issue. SECURITY.md points to a bug-bounty programme
+          covering the firmware.
+      multisig-support:
+        reason:
+          Bitcoin Safe names the Nova for multisig and Specter reaches it through HWI, which recognises the Nova models;
+          shared firmware registers wallet policies and shows multisig addresses on screen.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-12'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'
+  control:
+    score: 69
+    confidence: medium
+    rationale:
+      "Confidence pass 2026-11-05: stays medium: Electrum-LTC's BitBox02 plugin (2022) predates the Nova, so no
+      independent Litecoin software is shown for it; exportability rests on the maker's description of the default microSD
+      backup and of the on-device display of its BIP-39 words."
+    evidence:
+      - ev-017
+      - ev-029
+      - ev-032
+      - ev-034
+      - ev-037
+      - ev-039
+      - ev-041
+      - ev-055
+      - ev-056
+      - ev-062
+      - ev-083
+      - ev-084
+      - ev-085
+      - ev-095
+    sub_scores:
+      key-control: 75
+      exportability: 75
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys generated and held on the device; the Bluetooth chip has no key access; no service receives key material.
+          The Lightning wallet is a separate phone hot wallet.
+        not_higher: No user-entropy option per the recorded changelog search.
+      exportability:
+        reason:
+          The default setup writes BitBox's own microSD backup file, but the device can show the BIP-39 words of its
+          one seed at any time (Manage device, Show recovery words), which counts as a standard-seed backup (score review
+          2026-11-10, as mobile ruling 9a); walletsrecovery.org lists standard BIP-49/84/48/86 paths and marks external recovery
+          documented (one).
+        not_higher: Restore is not documented in wallets of two other makers, each named.
+        evidence:
+          - ev-095
+          - ev-029
+      provider-dependence:
+        reason:
+          No account. Independent software supports Bitcoin (HWI, Bitcoin Safe and BitBox02-generic coordinators) and
+          Cardano/EVM via external wallets per the maker; on iOS only the BitBoxApp connects.
+        not_higher: No independent Litecoin software is shown for the Nova; Electrum-LTC's plugin (2022) predates it.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+  cost:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-043
+      - ev-044
+      - ev-077
+      - ev-086
+    sub_scores:
+      device-price: 50
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason: 'German storefront 14 Oct 2026: EUR 175.00 incl. 19 % VAT.'
+        not_higher: EUR 175.00, above EUR 150.
+      in-app-fees:
+        reason: 1.5 % SwapKit fee stated, but no statement on any maker share in purchases.
+        not_higher: The maker does not publish whether it takes a share of purchases through its partners.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 70
+    confidence: medium
+    rationale:
+      "Confidence pass 2026-11-05: confidence medium (app code read, the app screens not observed; Bittr's licence
+      not checked)."
+    evidence:
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-087
+      - ev-092
+      - ev-093
+    sub_scores:
+      manufacturer-jurisdiction: 100
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason: Shift Crypto AG verified in Zefix; terms name it and Swiss law.
+      built-in-services-compliance:
+        reason:
+          Several partners are MiCA-registered; the app code at the store version (read 2026-11-05) names the swap providers
+          in the quote flow; SwapKit, its DeFi providers and Pocket Bitcoin are not in the MiCA register; Bittr's licence
+          not checked.
+        not_higher:
+          SwapKit, its DeFi providers and Pocket Bitcoin were not found in the MiCA register; Bittr's licence was
+          not checked.
+        evidence:
+          - ev-092
+          - ev-093
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 92
+    confidence: high
+    evidence:
+      - ev-039
+      - ev-049
+      - ev-053
+      - ev-054
+      - ev-065
+      - ev-066
+      - ev-068
+      - ev-069
+      - ev-081
+      - ev-088
+      - ev-089
+    sub_scores:
+      telemetry: 100
+      address-handling: 75
+      network-connections: 100
+    reasons:
+      telemetry:
+        reason:
+          Exodus finds 0 trackers in app 4.52.0, the traffic test saw no analytics host, and the policy states none
+          are embedded.
+      address-handling:
+        reason:
+          Fresh address per receive; Shift Crypto Electrum servers by default; own Electrum server configurable for
+          Bitcoin.
+        not_higher: Ethereum only via the Etherscan proxy.
+      network-connections:
+        reason:
+          Endpoints named by operator in the privacy policy; Tor/SOCKS proxy routes all back-end traffic; traffic test
+          found only shiftcrypto.io hosts.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      address-handling:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: 54
+    confidence: medium
+    evidence:
+      - ev-055
+      - ev-056
+      - ev-057
+      - ev-061
+      - ev-070
+      - ev-072
+      - ev-073
+      - ev-074
+      - ev-080
+    sub_scores:
+      setup: null
+      error-tolerance: 50
+      recovery-flow: 25
+      documentation: 100
+    reasons:
+      setup:
+        reason: Simulator counted screens only; no time, no first receipt.
+      error-tolerance:
+        reason:
+          'Full address and amount on screen, but unknown EVM contracts are signable as raw hex after warnings with
+          no opt-in: blind signing on by default.'
+        not_higher: Unknown EVM contract calls are signable as raw hex by default, without an opt-in setting.
+      recovery-flow:
+        reason:
+          Default setup writes a microSD backup without a check (check is a separate optional function). The recovery-words
+          option quizzes every word but is not default.
+        not_higher: The default microSD setup has no backup check, not even a skippable one.
+      documentation:
+        reason: Help centre in DE/EN/ES with 2026 updates and Nova articles; app in DE and ES; contact-form support.
+    basis:
+      setup:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  recovery:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: passphrase option and recovery without the maker rest on the maker's
+      documents and are confirmed by walletsrecovery.org (re-read today, unchanged); no multi-share standard, as before."
+    evidence:
+      - ev-029
+      - ev-034
+      - ev-035
+      - ev-037
+      - ev-091
+    reasons:
+      recovery:
+        reason: BIP-39 with passphrase; external recovery documented for the Nova on walletsrecovery.org.
+        not_higher: No SLIP-39 or codex32 multi-share backup.
+        evidence:
+          - ev-029
+          - ev-034
+          - ev-035
+          - ev-037
+          - ev-091
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 50
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: the deciding facts rest on the maker's own documentation and
+      are confirmed by the independent programs' own source or docs recorded in the evidence (the independent party for this
+      criterion). Wasabi 2.8.4 (13 Oct 2026) now recognises the Nova (ev-090); HWI is counted as a library, as for the other
+      models."
+    evidence:
+      - ev-063
+      - ev-085
+      - ev-090
+    reasons:
+      compatibility:
+        reason:
+          Bitcoin Safe and Wasabi 2.8.4 (13 Oct 2026) name the Nova; HWI recognises it but counts as a library; Sparrow,
+          Specter, Electrum and others name 'BitBox02' only.
+        not_higher: Only two independent wallet programs (Bitcoin Safe, Wasabi) are confirmed for the Nova.
+        evidence:
+          - ev-063
+          - ev-085
+          - ev-090
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 5
+        checked_on: '2026-11-05'

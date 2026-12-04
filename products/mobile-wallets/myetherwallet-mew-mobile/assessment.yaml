@@ -1,0 +1,416 @@
+product_id: mobile-wallets/myetherwallet-mew-mobile
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 45
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-007
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-034
+      - ev-035
+      - ev-041
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-052
+    sub_scores:
+      secure-element: 50
+      open-source: 25
+      audits: 50
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          Help articles show the private key encrypted under a key generated in the Android Keystore / iOS Secure Enclave,
+          with an access key tied to PIN/biometrics (detailed provider documentation).
+        not_higher: No ThisDeviceOnly or non-exportable flag is documented, and Coinspect records no auto-lock.
+        evidence:
+          - ev-034
+          - ev-035
+          - ev-027
+          - ev-028
+      open-source:
+        reason: Only the MIT key libraries (2022) are public; no app repository despite the store claim 'open source'.
+        not_higher: No source of the current app.
+        evidence:
+          - ev-007
+          - ev-052
+          - ev-004
+      audits:
+        reason:
+          No app audit report; Coinspect's independent test with a published method and per-version results (iOS 3.2.0,
+          Android 3.1.5, Dec 2025) exists. Cure53 2018 covers the website, not the app.
+        not_higher:
+          No report on the app with findings and their fix status; Coinspect's per-version test is not an audit
+          report.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-045
+          - ev-030
+      track-record:
+        reason:
+          Active HackenProof bounty (updated 24 Sep 2026) names both apps in scope (positive source); no CVE, no app
+          or customer-data incident in the 36 months from 2023-10-30. The 2018 DNS hijack concerned the website and is outside
+          60 months.
+        not_higher: Disclosure not allowed, so no handled report or advisory on the app is on record.
+        evidence:
+          - ev-044
+          - ev-046
+          - ev-029
+      multisig-support:
+        reason: Help-centre search 'multisig' returns nothing; no multisig, PSBT or descriptors documented.
+        not_higher: No multisig, PSBT or descriptors are documented (help-centre search for 'multisig').
+        evidence:
+          - ev-041
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-008
+      - ev-010
+      - ev-033
+      - ev-036
+      - ev-037
+      - ev-042
+      - ev-051
+      - ev-052
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason: Keys generated and held on the phone; MEW holds no keys and offers no server backup or key part.
+        not_higher: No user-entropy option.
+        evidence:
+          - ev-033
+          - ev-036
+          - ev-042
+          - ev-004
+      exportability:
+        reason: 24-word phrase that MEW says restores in any 24-word interface, naming Trezor and Ledger.
+        not_higher:
+          No derivation paths are documented for Bitcoin and Solana in the 4.x app, and there is no walletsrecovery.org
+          entry.
+        evidence:
+          - ev-036
+          - ev-010
+          - ev-052
+          - ev-051
+      provider-dependence:
+        reason:
+          No account, no freeze clause in the terms of 1 Oct 2026, phrase restores elsewhere; no custom node or RPC
+          setting for any network family.
+        not_higher: No own node or RPC endpoint setting for any network family.
+        evidence:
+          - ev-042
+          - ev-037
+          - ev-008
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-039
+      - ev-042
+      - ev-051
+      - ev-053
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason:
+          Core functions free; MEW MORE (EUR 4.99/month) adds Energy, reduced commissions, widgets and notifications,
+          none a security or privacy function.
+        evidence:
+          - ev-005
+          - ev-006
+      in-app-fees:
+        reason:
+          MEW MORE's 'reduced commissions' implies a MEW commission, but MEW's share on swaps was searched for in the
+          help centre ('swap fee', 'commission', 'MEW MORE'), the terms and the blog and not found, and no quote showing it
+          was read; the swap aggregators are not named, and Topper's terms state no partner share. Fees are shown before confirmation.
+        not_higher: MEW's share on swaps is not published, and no quote showing it was read.
+        evidence:
+          - ev-039
+          - ev-051
+          - ev-006
+          - ev-042
+          - ev-053
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      in-app-fees:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 20
+    confidence: low
+    evidence:
+      - ev-018
+      - ev-040
+      - ev-042
+      - ev-043
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-053
+      - ev-054
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+    sub_scores:
+      provider-jurisdiction: 50
+      built-in-services-compliance: 0
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Terms name MyEtherWallet, Inc. (Delaware) and California law. The Delaware register (read by the client) lists
+          two corporations of that exact name (files 7750733, 2019, and 10393225, 2025); either is verified outside the EU/EEA/CH.
+          The privacy policy of 24 Mar 2026 names no EU entity or representative; which file contracts and its good standing
+          are open.
+        not_higher: No EU, EEA or Swiss entity or GDPR representative is named in the terms or the privacy policy.
+        evidence:
+          - ev-042
+          - ev-018
+          - ev-046
+          - ev-043
+          - ev-056
+      built-in-services-compliance:
+        reason:
+          "The CNMV warned on 22 Jun 2026 that the firm behind www.myetherwallet.com ('MEW') is not authorised for
+          crypto-asset services under MiCA (I-SCAN 54452): the provider itself, on its own domain. Independently, MEW's help
+          centre names 'Topper (by Uphold)' as a buy partner with no regional limit, the CSSF still publishes its 2018 warning
+          on Uphold, and Uphold's EEA entity has no MiCA authorisation."
+        not_higher:
+          The CNMV warning on MEW (2026) and the CSSF warning on Uphold are still published, and neither group holds
+          an EU authorisation.
+        evidence:
+          - ev-040
+          - ev-047
+          - ev-048
+          - ev-049
+          - ev-053
+          - ev-054
+          - ev-057
+          - ev-058
+          - ev-059
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-06'
+  privacy:
+    score: null
+    confidence: null
+    evidence:
+      - ev-020
+      - ev-022
+      - ev-026
+      - ev-037
+      - ev-038
+      - ev-043
+      - ev-055
+    sub_scores:
+      telemetry: 25
+      address-handling: null
+      network-connections: null
+    reasons:
+      telemetry:
+        reason:
+          Amplitude usage tracking is on by default with an in-app opt-out; Exodus finds Amplitude, Firebase Analytics
+          and Sentry, and the closed source cannot show them off until consent. No declared sharing of addresses or balances.
+        not_higher: No code or traffic test shows Firebase Analytics and Sentry off until consent (the source is closed).
+        evidence:
+          - ev-043
+          - ev-022
+          - ev-026
+          - ev-020
+          - ev-055
+      address-handling:
+        reason:
+          Bitcoin (iOS) receive-address rotation and the servers that learn addresses are undocumented (second pass
+          searched again); needs a test.
+        evidence:
+          - ev-038
+          - ev-037
+      network-connections:
+        reason:
+          Endpoints not documented beyond Amplitude; Exodus also lists Firebase Analytics and Sentry; no traffic test;
+          no Tor or own-node option.
+        evidence:
+          - ev-043
+          - ev-037
+          - ev-026
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-024
+      - ev-025
+      - ev-031
+      - ev-033
+      - ev-039
+      - ev-041
+      - ev-045
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 50
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-033
+      error-tolerance:
+        reason:
+          The documentation does not show the send confirmation screen (lead's ruling), so whether the full address
+          and amount are shown is not settled. Coinspect (iOS 3.2.0, previous major) records no simulation, token-approval
+          decoding, EIP-712 parsing or malicious-address detection, which would cap at 25 once the screen is shown.
+        evidence:
+          - ev-045
+          - ev-039
+      recovery-flow:
+        reason:
+          The first-run pop-up offers 'I'll Risk it', postponing the backup and its quick test while the wallet can
+          be used.
+        not_higher: "'I'll Risk it' lets the user postpone the backup and its test and use the wallet."
+        evidence:
+          - ev-033
+      documentation:
+        reason:
+          Current help centre (covers Solana, tokenized stocks) in English and Russian; app EN/RU/ZH; e-mail and chat
+          support.
+        not_higher: No German or Spanish.
+        evidence:
+          - ev-041
+          - ev-024
+          - ev-025
+          - ev-031
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-010
+      - ev-036
+      - ev-050
+    reasons:
+      recovery:
+        reason: A standard 24-word phrase restorable without the app.
+        not_higher: MEW states the app phrases have no extra word (no BIP-39 passphrase), and no third-party restore is documented.
+        evidence:
+          - ev-036
+          - ev-008
+          - ev-010
+          - ev-050
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-031
+      - ev-032
+      - ev-037
+    reasons:
+      compatibility:
+        reason: Ethereum-compatible networks and Solana on Android and iOS.
+        not_higher: Bitcoin is iOS only.
+        evidence:
+          - ev-037
+          - ev-031
+          - ev-032
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

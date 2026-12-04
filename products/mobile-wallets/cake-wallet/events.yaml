@@ -1,0 +1,38 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: mobile-wallets/cake-wallet
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+      - vulnerability
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+events:
+  - id: evt-2020-vulnerability
+    kind: vulnerability
+    start: '2020'
+    subject: app
+    summary:
+      Bitcoin Electrum seeds generated with Dart's non-cryptographic Random() in 2020/2021 were brute-forceable; the
+      vendor disclosed in May 2021, released a patched version and asked users to move funds (Milk Sad research).
+    evidence:
+      - ev-022
+  - id: evt-2026-vulnerability
+    kind: vulnerability
+    start: '2026-07-25'
+    disclosed: '2026-09-04'
+    fixed: '2026-09-04'
+    severity: medium
+    subject: app
+    summary:
+      ERC-681 payment request chain ID was dropped, so a send could execute on the selected EVM network (GHSA-695v-fhpj-fv8x,
+      medium, CVSS 4.3); reported 25 Jul 2026, fixed in 6.4.4 on 4 Sep 2026 (41 days).
+    evidence:
+      - ev-058

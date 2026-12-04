@@ -1,0 +1,560 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-10). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/cypherock-x1
+items:
+  - id: ev-001
+    statement:
+      'The firmware repository Cypherock/x1_wallet_firmware has git tag v0.6.3341 on commit 123523f
+      "chore: Version bump" dated 9 Oct 2026 (106 tags in total; checked 10 Oct 2026); version.txt on the
+      default branch reads firmware 0.6.13.3 (commit 5b11739, 22 Jul 2026).'
+    sources:
+      - src-github-cypherock-x1-wallet-firmware
+    retrieved_on: '2026-10-10'
+    url: https://github.com/Cypherock/x1_wallet_firmware
+  - id: ev-002
+    statement:
+      The Cypherock commerce API that feeds the store (10 Oct 2026) lists Cypherock X1 basic USD
+      99 (compare-at 129), standard USD 179 (209) and pro USD 249 (299), all in stock, plus Bitcoin-only
+      variants at the same prices, X1 Vault USD 59 and X1 Cards (4) USD 39.
+    sources:
+      - src-cypherock-commerce-api-products
+    retrieved_on: '2026-10-10'
+    url: https://api-commerce.cypherock.com/api/products
+  - id: ev-003
+    statement:
+      The same API lists a Gold Plan at USD 149 and a Silver Plan at USD 99; the pro bundle includes
+      "1 Year Gold Plan" and priority call support.
+    sources:
+      - src-cypherock-commerce-api-products
+    retrieved_on: '2026-10-10'
+    url: https://api-commerce.cypherock.com/api/products
+  - id: ev-004
+    statement:
+      Cypherock's Shipping Policy (10 Oct 2026) lists rates for India (USD 5), United States standard
+      (USD 19, DDP incl. duties and taxes) and express (USD 29, duties collected on delivery), North/South
+      America and Africa (USD 29) and "Rest of the World" (USD 25, 5-8 business days); import duties outside
+      US standard are paid by the recipient.
+    sources:
+      - src-cypherock-shipping-policy
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/shipping
+  - id: ev-005
+    statement:
+      The Shipping Policy does not list GB, DE, AT, CH or ES by name; it says countries not found
+      at checkout should contact Cypherock; the terms reserve the right to restrict service in certain countries.
+    sources:
+      - src-cypherock-shipping-policy
+      - src-cypherock-terms
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/shipping
+  - id: ev-006
+    statement:
+      'Cypherock docs describe the X1 Vault as dual-chip: an STM32L4 MCU plus an ATECC608A secure
+      element used for device authentication and some encryption keys; the X1 Cards are passive JavaCard
+      cards rated EAL6+ running a proprietary applet; NFC via PN532; OLED display, 5-way joystick, USB-C.'
+    sources:
+      - src-cypherock-docs-cypherock-x1-hardware-architecture
+    retrieved_on: '2026-10-10'
+    url: https://docs.cypherock.com/design-decisions/cypherock-x1-hardware-architecture
+  - id: ev-007
+    statement:
+      Cypherock's open-source page states that the X1 Vault uses the ATECC608A (no NDA needed)
+      so its code can be open, while the X1 Cards use an EAL6+ secure element under NDA with proprietary
+      code, and that 4 of 5 key shards are held on the cards.
+    sources:
+      - src-cypherock-open-source-page
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/features/open-source
+  - id: ev-008
+    statement:
+      The KeyLabs audit (Q3 2022) states the JavaCards are EAL5+ certified and that the ATECC608A
+      and STM32L4 had no publicly documented hardware vulnerabilities; this differs from Cypherock's EAL6+
+      statement for the cards (contested level). No card chip vendor, model or certificate id is published.
+    sources:
+      - src-cypherock-keylabs-audit-2022
+      - src-cypherock-docs-cypherock-x1-hardware-architecture
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/keylabs.pdf
+  - id: ev-009
+    statement:
+      The firmware LICENSE.md (copyright 2022 HODL TECH PTE LTD) is the MIT text plus the "Commons
+      Clause" condition, which withholds the right to sell the software (not an OSI licence).
+    sources:
+      - src-github-cypherock-x1-wallet-firmware
+    retrieved_on: '2026-10-10'
+    url: https://github.com/Cypherock/x1_wallet_firmware/blob/main/LICENSE.md
+  - id: ev-010
+    statement:
+      VERIFY.md states every firmware release since 0.4.773 is built in a docker environment (image
+      cypherock/x1-firmware-builder:v0.0.0) and is reproducible, so users can rebuild a tag and compare
+      the sha256 of Cypherock-Main.bin with the published release (maker claim).
+    sources:
+      - src-github-cypherock-x1-wallet-firmware
+    retrieved_on: '2026-10-10'
+    url: https://github.com/Cypherock/x1_wallet_firmware/blob/main/VERIFY.md
+  - id: ev-011
+    statement:
+      WalletScrutiny (page last updated 9 Oct 2026) gives the Cypherock X1 the verdict "sourceavailable";
+      no build verification is listed for any version; it lists BIP39 import, NFC cards with EAL6+ secure
+      elements and swaps.
+    sources:
+      - src-walletscrutiny-hw-cypherockx1
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/cypherockx1/
+  - id: ev-012
+    statement:
+      Cypherock publishes the SDK monorepo (latest commit 6 Oct 2026) and the cySync desktop v1
+      repository (AGPL-3.0, last commit 3 Apr 2023); no public repository of the current cySync app version
+      was identified, and the X1 Card applet is proprietary.
+    sources:
+      - src-github-cypherock-sdk
+      - src-github-cypherock-cysync-desktop
+      - src-cypherock-open-source-page
+    retrieved_on: '2026-10-10'
+    url: https://github.com/Cypherock/sdk
+  - id: ev-013
+    statement:
+      The store FAQ states "Cypherock X1 is an open-source product" and links github.com/Cypherock
+      (maker statement).
+    sources:
+      - src-cypherock-x1-store-page
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/store/cypherock-x1-standard
+  - id: ev-014
+    statement:
+      KeyLabs audited the X1 Vault architecture, hardware and firmware (application and bootloader)
+      in Q3 2022; the published report lists 7 low-severity findings and 1 informational, and states Cypherock
+      fixed all findings and KeyLabs verified the fixes; the PDF is hosted on cypherock.com.
+    sources:
+      - src-cypherock-keylabs-audit-2022
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/keylabs.pdf
+  - id: ev-015
+    statement:
+      Cypherock's bug bounty page states the X1 Wallet was audited by KeyLabs (14 Sep 2022) and
+      the X1 Card was audited by SERMA (14 Sep 2022); no SERMA report is linked, only the SERMA website.
+    sources:
+      - src-cypherock-bug-bounty-page
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/bug-bounty
+  - id: ev-016
+    statement:
+      Cypherock runs a bug bounty (bounty@cypherock.com) with scope incl. PIN bypass extracting
+      a share from an X1 Card, code execution on the X1 wallet or cards, unauthorized signing and bootloader
+      bypass; rewards are at Cypherock's discretion, with a 90-day disclosure deadline; SECURITY.md points
+      to it.
+    sources:
+      - src-cypherock-bug-bounty-page
+      - src-github-cypherock-x1-wallet-firmware
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/bug-bounty
+  - id: ev-017
+    statement: NVD CVE API keyword search for "cypherock" returned 0 results on 10 Oct 2026.
+    sources:
+      - src-nvd-search-cypherock
+    retrieved_on: '2026-10-10'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=cypherock
+  - id: ev-018
+    statement:
+      'Cypherock docs state the X1 uses 2-of-5 Shamir Secret Sharing: one share on the X1 Vault
+      and one on each of 4 X1 Cards; any 2 parts (Vault + 1 card, or 2 cards) reconstruct the key at signing
+      time, which is deleted from memory after signing.'
+    sources:
+      - src-cypherock-docs-why-cypherock-has-a-default-2-5-threshold-scheme
+    retrieved_on: '2026-10-10'
+    url: https://docs.cypherock.com/design-decisions/using-shamir-secret-sharing-vs.-multi-sig/why-cypherock-has-a-default-2-5-threshold-scheme
+  - id: ev-019
+    statement:
+      The firmware recognizes multisig scripts (apps/btc_family/btc_script.h line 224, OP_CHECKMULTISIG
+      check), but Cypherock documents no coordinator or PSBT-based multisig workflow; HWI and Sparrow do
+      not list Cypherock.
+    sources:
+      - src-github-cypherock-x1-wallet-firmware
+      - src-github-hwi-device-support-table
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-10'
+    url: https://github.com/Cypherock/x1_wallet_firmware/blob/main/apps/btc_family/btc_script.h
+  - id: ev-020
+    statement:
+      'The firmware README describes wallet creation on the X1 Vault: Create wallet > Generate
+      new wallet, set name, PIN and optional passphrase, cross-verify 3 mnemonic words, then tap all 4 X1
+      Cards (mandatory) to store and verify the shares.'
+    sources:
+      - src-github-cypherock-x1-wallet-firmware
+    retrieved_on: '2026-10-10'
+    url: https://github.com/Cypherock/x1_wallet_firmware/blob/main/README.md
+  - id: ev-021
+    statement:
+      Cypherock docs (last updated about 3 years ago) describe wallet creation in 5 steps (Create
+      Wallet, Generate new Wallet, name, PIN, tap 4 X1 Cards), state it works "without the need to back
+      up the seed phrase" and estimate about 2 minutes; the docs do not mention the 3-word check that the
+      README describes.
+    sources:
+      - src-cypherock-docs-generate-a-new-wallet-with-cypherock-x1
+      - src-github-cypherock-x1-wallet-firmware
+    retrieved_on: '2026-10-10'
+    url: https://docs.cypherock.com/getting-started/generate-a-new-wallet-with-cypherock-x1
+  - id: ev-022
+    statement:
+      Cypherock states users can view the BIP39 seed of any wallet on the X1 Vault with the PIN
+      and one X1 Card, and move to any BIP39-compatible wallet; viewing works with the Vault on a power
+      bank without cySync.
+    sources:
+      - src-cypherock-docs-no-lock-in-view-seed
+      - src-cypherock-x1-store-page
+    retrieved_on: '2026-10-10'
+    url: https://docs.cypherock.com/getting-started/how-do-i-know-i-am-not-locked-in-to-using-only-cypherock-x1
+  - id: ev-023
+    statement:
+      The store FAQ states seed phrases of 12, 18 or 24 words can be imported into the X1; WalletScrutiny
+      records BIP39 import from README.
+    sources:
+      - src-cypherock-x1-store-page
+      - src-walletscrutiny-hw-cypherockx1
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/store/cypherock-x1-standard
+  - id: ev-024
+    statement:
+      The store FAQ states funds remain recoverable with the X1 Vault + 1 card or any 2 of the
+      4 cards; a lost Vault is replaced by restoring from 2 cards into a new Vault; for the case that Cypherock
+      goes out of business and the Vault breaks, an open-source NFC phone app to recover the seed from 2
+      cards is announced ("will soon be releasing").
+    sources:
+      - src-cypherock-x1-store-page
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/store/cypherock-x1-standard
+  - id: ev-025
+    statement:
+      'Cypherock docs: an optional alphanumeric PIN of 4-8 characters per wallet; its hash encrypts
+      all 5 shares; the double hash is verified on each X1 Card, with an exponential lockout of up to 100
+      years after wrong guesses.'
+    sources:
+      - src-cypherock-docs-pin-protection-on-cypherock-x1
+    retrieved_on: '2026-10-10'
+    url: https://docs.cypherock.com/design-decisions/pin-protection-on-cypherock-x1
+  - id: ev-026
+    statement:
+      The cySync page states the app manages Cypherock and other BIP39 wallets, supports 18,000+
+      coins and tokens, WalletConnect DApps, in-app swaps across 15+ networks, a fiat on-ramp "Powered by
+      Binance Connect", notifications and inheritance; UI languages include English, German, Arabic and
+      Chinese.
+    sources:
+      - src-cypherock-cysync-page
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/cysync
+  - id: ev-027
+    statement:
+      Cypherock docs state cySync must be downloaded only from the Cypherock website (get-started
+      page); the X1 Vault connects to the desktop over USB-C.
+    sources:
+      - src-cypherock-docs-download-cysync
+      - src-cypherock-docs-cypherock-x1-hardware-architecture
+    retrieved_on: '2026-10-10'
+    url: https://docs.cypherock.com/getting-started/download-cysync
+  - id: ev-028
+    statement:
+      The HWI device support table (bitcoin-core/HWI) and Sparrow's WalletModel list (sparrowwallet/drongo)
+      do not include the Cypherock X1 (retrieved 10 Oct 2026).
+    sources:
+      - src-github-hwi-device-support-table
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitcoin-core/HWI/blob/master/docs/devices/index.rst
+  - id: ev-029
+    statement:
+      Cypherock Terms of Use are an agreement with HODL Tech Private Limited, governed by the laws
+      of Singapore; Cypherock may suspend access without notice for violations and may restrict access in
+      certain countries; no register number is stated.
+    sources:
+      - src-cypherock-terms
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/terms
+  - id: ev-030
+    statement:
+      'The Privacy Policy names Cypherock (HODL Tech Pvt. Limited) as data controller with head
+      office at 68 Circular Road, #02-01, 049422 Singapore; the firmware licence names HODL TECH PTE LTD;
+      the store FAQ states the X1 is manufactured in India.'
+    sources:
+      - src-cypherock-privacy-policy
+      - src-github-cypherock-x1-wallet-firmware
+      - src-cypherock-x1-store-page
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/privacy
+  - id: ev-031
+    statement:
+      The ESMA interim MiCA CASP register (retrieved 10 Oct 2026) has no entry for Binance/Binance
+      Connect, ChangeNOW or HODL Tech/Cypherock.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-10'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-032
+    statement:
+      No Cypherock fee or spread disclosure for cySync swaps or the Binance Connect on-ramp was
+      found on the cySync, store or terms pages retrieved on 10 Oct 2026; the swap provider is not named
+      on the cySync page.
+    sources:
+      - src-cypherock-cysync-page
+      - src-cypherock-terms
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/cysync
+  - id: ev-033
+    statement:
+      The Privacy Policy applies to the website and the cySync desktop app and lists automatically
+      collected IP address, browser type and version, operating system and browsing history, plus cookies;
+      it does not name analytics providers for cySync.
+    sources:
+      - src-cypherock-privacy-policy
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/privacy
+  - id: ev-034
+    statement:
+      A text search of the X1 firmware source tree (10 Oct 2026) finds no analytics or telemetry
+      code; the device has no network interface other than USB and NFC to the cards.
+    sources:
+      - src-github-cypherock-x1-wallet-firmware
+      - src-cypherock-docs-cypherock-x1-hardware-architecture
+    retrieved_on: '2026-10-10'
+    url: https://github.com/Cypherock/x1_wallet_firmware
+  - id: ev-035
+    statement:
+      Firmware code apps/evm_family/evm_user_verification.c (lines 228-300) shows that for EVM
+      calls to unknown contract methods the Vault displays a blind-signing warning, the HD path, contract
+      address, amount and fee, or the raw calldata when that setting is enabled; README advises verifying
+      receive addresses and transaction details on the device.
+    sources:
+      - src-github-cypherock-x1-wallet-firmware
+    retrieved_on: '2026-10-10'
+    url: https://github.com/Cypherock/x1_wallet_firmware/blob/main/apps/evm_family/evm_user_verification.c
+  - id: ev-036
+    statement:
+      The firmware repository contains a simulator/ directory ("Simulator code (mocks the Hardware
+      apis) for Mac, Windows & Linux").
+    sources:
+      - src-github-cypherock-x1-wallet-firmware
+    retrieved_on: '2026-10-10'
+    url: https://github.com/Cypherock/x1_wallet_firmware/tree/main/simulator
+  - id: ev-037
+    statement:
+      The coin support page lists BTC, ETH, XRPL, USDT (Tron, Avalanche, Ethereum, Solana), BNB
+      Smart Chain, Solana and others, claiming 19000+ tokens; the firmware apps directory contains btc_family,
+      evm_family, solana, tron, xrp, near, stellar, starknet, icp, sia, constellation and canton apps.
+    sources:
+      - src-cypherock-coin-support-page
+      - src-github-cypherock-x1-wallet-firmware
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/coin-support
+  - id: ev-038
+    statement:
+      The commerce API lists official "Cypherock X1 Bitcoin only" variants (basic, standard, pro);
+      the census grouped a community BTC-only fork under this product.
+    sources:
+      - src-cypherock-commerce-api-products
+    retrieved_on: '2026-10-10'
+    url: https://api-commerce.cypherock.com/api/products
+  - id: ev-039
+    statement:
+      The store FAQ and API describe 1-year (standard) and 3-year (pro) extended warranty bundles;
+      support channels on the site include a chat widget (Zoho SalesIQ) and e-mail.
+    sources:
+      - src-cypherock-commerce-api-products
+      - src-cypherock-x1-store-page
+    retrieved_on: '2026-10-10'
+    url: https://www.cypherock.com/store/cypherock-x1-standard
+  - id: ev-040
+    statement:
+      Cypherock's documentation site (docs.cypherock.com) has 44 pages; the pages retrieved show
+      "Last updated 3 years ago".
+    sources:
+      - src-cypherock-docs-generate-a-new-wallet-with-cypherock-x1
+      - src-cypherock-docs-download-cysync
+    retrieved_on: '2026-10-10'
+    url: https://docs.cypherock.com/getting-started/generate-a-new-wallet-with-cypherock-x1
+  - id: ev-041
+    statement:
+      Exodus Privacy has no report for com.cypherock.cysync (the companion app); the report page
+      returned HTTP 404 on 2026-10-10.
+    sources:
+      - src-exodus-privacy-com-cypherock-cysync
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.cypherock.cysync/latest/
+  - id: ev-042
+    statement:
+      "Keylabs' 'Cypherock X1 Audit' (report 2022-10 on keylabs.io) reviews the X1 Vault hardware
+      (STM32L4 with ATECC608A), firmware and key management and lists eight findings: seven Low (test points
+      accessible, ATECC608A with two footprints, PCB markings, ATECC608A instead of 608B, no potting, no
+      tamper evidence or tamper circuitry, strlen instead of strnlen) and one Informational (device PIN
+      recovery); it states Cypherock provided fixes that Keylabs verified and describes the X1 Cards as
+      EAL5+ certified JavaCards."
+    sources:
+      - src-keylabs-report-2022-10-cypherock
+    retrieved_on: '2026-10-12'
+    url: https://keylabs.io/reports/2022-10-Cypherock.pdf
+  - id: ev-043
+    statement:
+      "In cySync 2.4.8 (Cypherock's desktop companion for the X1; Linux AppImage from Cypherock's
+      update host, SHA-512 equals latest-linux.yml), with a fresh profile, start-up contacted api.cypherock.com
+      (supported currencies, swap providers, buy/sell orders) and api.mixpanel.com within 13 s (plus the
+      Chromium dictionary); Mixpanel received 'Preference - Currency Selected', 'Preference - Language
+      Selected' and 'Page View' events with a device id, OS and screen size while the USB-permission
+      screen was shown and before the Terms of Use screen (run: test-runs/traffic/cypherock-x1/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-cypherock-x1-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-044
+    statement:
+      "In cySync 2.4.8 (Cypherock's desktop companion for the X1; Linux AppImage from Cypherock's
+      update host, SHA-512 equals latest-linux.yml), during onboarding without a device (info screen, first-time
+      use, Terms accepted, password and e-mail skipped, 'Connect your X1 Vault to your PC to proceed'),
+      Mixpanel received the events 'Onboarding - Info Page Viewed', 'Onboarding - Terms Page Viewed',
+      'Onboarding - Terms Accepted', 'Onboarding - Password Page Viewed', 'Onboarding - Email Page
+      Viewed', 'Onboarding - Email Authenticated' (although 'Skip' was clicked) and 'Page View';
+      no consent screen for analytics appeared (run: test-runs/traffic/cypherock-x1/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-cypherock-x1-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-045
+    statement:
+      "In cySync 2.4.8 (Cypherock's desktop companion for the X1; Linux AppImage from Cypherock's
+      update host, SHA-512 equals latest-linux.yml), the renderer code sets the setting isAnalyticsAndBugReportEnabled
+      to true at first initialisation (when enabledAnalyticsByDefault is not yet stored); the switch is
+      on the Settings page, which is reached only after a device is connected; no own-node, Tor or proxy
+      setting appeared in the screens reached (run: test-runs/traffic/cypherock-x1/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-cypherock-x1-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-046
+    statement:
+      "Building Cypherock X1 Vault firmware tag v0.6.3331 (commit b733b7a079609d81e69b09ab3e431899bb9359f9)
+      with the maker's Docker build (VERIFY.md, image cypherock/x1-firmware-builder:v0.0.0, digest sha256:93ec18ba…)
+      on x86_64 produced Cypherock-Main.bin with SHA-256 51de80ea36f78c281f2aad49c7e027576e67ae9a6d7d72f7f7dd7709ce6e0fb7;
+      after removing the 256-byte signed header it equals the released cypherock-firmware-latest-0.6.3331-MULTI_COIN.bin
+      from the maker's update host (SHA-256 41652008526dfa9bd6800e55dd04ccd9b17c9568a1cae1fa4762d3950022fb5a
+      before, 51de80ea… after removal; byte-identical) (run: test-runs/reproducible-build/cypherock-x1/2026-10-12)."
+    sources:
+      - src-wtc-test-reproducible-build-cypherock-x1-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-047
+    statement:
+      'On 2026-10-12 the firmware update endpoint used by cySync (api.cypherock.com/firmware-stm/latest)
+      served version 0.6.3331 (created 11 Jun 2026) for the MULTI_COIN variant on the latest and prerelease
+      channels and 0.6.3329 (20 Feb 2026) for BTC_ONLY; git tags v0.6.3332 to v0.6.3341 exist in the repository
+      but no 0.6.3341 file was on the update host (run: test-runs/reproducible-build/cypherock-x1/2026-10-12).'
+    sources:
+      - src-wtc-test-reproducible-build-cypherock-x1-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-048
+    statement:
+      "Cypherock commerce API feeding the store (retrieved 14 Oct 2026): Cypherock X1 'basic'
+      (1 X1 Vault, 4 X1 Cards, USB kit) USD 99 (compare-at 129), the cheapest configuration with its card
+      backup; one USD price list, no country or EUR price; the shipping policy puts 'Rest of the World'
+      at USD 25 with import duties paid by the recipient (ev-004). Unchanged from 10 Oct 2026."
+    sources:
+      - src-cypherock-commerce-api-products
+      - src-cypherock-shipping-policy
+    retrieved_on: '2026-10-14'
+    url: https://api-commerce.cypherock.com/api/products
+  - id: ev-049
+    statement:
+      'Conversion for Germany: ECB euro reference rate of 13 Oct 2026 (last published before retrieval
+      on 14 Oct), 1 EUR = USD 1.1188; USD 99 treated as excluding VAT (import duties and taxes paid by the
+      recipient outside the US) = EUR 88.49, plus 19 % VAT = EUR 105.30.'
+    sources:
+      - src-ecb-euro-reference-rates
+    retrieved_on: '2026-10-14'
+    url: https://data.ecb.europa.eu/data/datasets/EXR
+  - id: ev-050
+    statement:
+      "Singapore company register (ACRA dataset via data.gov.sg, updated 14 Oct 2026): HODL TECH
+      PRIVATE LIMITED, UEN 202133945M, local company (exempt private company limited by shares), status
+      Live Company, incorporated 29 Sep 2021, address 160 Robinson Road #14-04, Singapore Business Federation
+      Center, Singapore 068914; this matches the contracting party 'HODL Tech Private Limited' and Singapore
+      law in the terms."
+    sources:
+      - src-acra-datagov-hodl-tech-private-limited
+      - src-cypherock-terms
+    retrieved_on: '2026-10-14'
+    url: https://data.gov.sg/api/action/datastore_search?resource_id=d_fa2ed456cf2b8597bb7e064b08fc3c7c&filters=%7B%22uen%22%3A%22202133945M%22%7D
+  - id: ev-051
+    statement:
+      "EU sales route (14 Oct 2026): Cypherock sells directly (USD prices, 'Rest of the World'
+      shipping with import charges paid by the recipient) and lists 'Authorized Resellers', among them
+      Cryptomaan.eu ('Europe'), hodl.swiss ('Switzerland') and amazon.com via goGlocal ('USA, Canada,
+      Germany, Australia, other countries'); no Cypherock entity, appointed distributor or representative
+      in the EU, EEA or Switzerland is named in the terms or on the resellers page."
+    sources:
+      - src-cypherock-resellers-page
+      - src-cypherock-terms
+      - src-cypherock-shipping-policy
+    retrieved_on: '2026-10-14'
+    url: https://www.cypherock.com/resellers
+  - id: ev-052
+    statement:
+      "Maker helper service: Cypherock Cover (paid inheritance plan; a 1-year Gold Plan is bundled
+      with X1 pro) uses the X1 Vault, X1 Cards and cySync and 'involves distributing your X1 cards among
+      you and your nominee(s)'; its FAQ states that 'encrypted data' is stored on Cypherock's servers
+      and removed 7 days after cancellation. The firmware's inheritance app encrypts user-supplied plain-data
+      messages on the device with a PIN-protected key before they leave it (apps/inheritance_app); the key
+      shares themselves stay on the X1 Cards."
+    sources:
+      - src-cypherock-cover-page
+      - src-github-cypherock-x1-inheritance-app
+      - src-cypherock-commerce-api-products
+    retrieved_on: '2026-10-14'
+    url: https://www.cypherock.com/store/cypherock-cover
+  - id: ev-053
+    statement:
+      "Traffic test versus documentation: the WhatTheChain traffic test of cySync 2.4.8 (12 Oct
+      2026) recorded api.cypherock.com (maker), api.mixpanel.com (Mixpanel analytics), redirector.gvt1.com
+      and r*.gvt1.com (Google, Chromium spell-check dictionaries) and dns.google (Google Public DNS). The
+      privacy policy (cypherock.com/privacy, 14 Oct 2026) names no host and no analytics provider (no mention
+      of Mixpanel or Google); named: none; unnamed: Mixpanel and Google hosts (third parties) and api.cypherock.com
+      (the maker's own)."
+    sources:
+      - src-wtc-test-traffic-cypherock-x1-2026-10-12
+      - src-cypherock-privacy-policy
+    retrieved_on: '2026-10-14'
+    url: https://www.cypherock.com/privacy
+  - id: ev-054
+    statement:
+      "Firmware update path: docs/bootloader.md states that a firmware upgrade is a DFU package
+      with two ECDSA (secp256r1) signatures, verified by the bootloader against public keys stored in its
+      flash, and that unverified firmware is deleted; the README states the device later updates to full
+      firmware 'via the desktop application which communicates with the secure servers'. No install path
+      without cySync (file or independent tool) is documented."
+    sources:
+      - src-github-cypherock-x1-bootloader-doc
+      - src-github-cypherock-x1-wallet-firmware
+    retrieved_on: '2026-10-14'
+    url: https://github.com/Cypherock/x1_wallet_firmware/blob/main/docs/bootloader.md
+  - id: ev-055
+    statement:
+      'Programs naming the Cypherock X1 (14 Oct 2026): none found in Sparrow WalletModel, HWI,
+      Specter, Electrum plugins, Bitcoin Safe, Bitcoin Keeper, BlueWallet, Liana async-hwi, Rabby constants
+      or the MetaMask hardware-wallet hub; dApps are reached through WalletConnect from cySync (earlier
+      evidence).'
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-hwi-device-support-table
+      - src-github-specter-desktop-devices
+      - src-github-electrum-plugins
+      - src-github-bitcoin-safe-readme
+      - src-github-bitcoin-keeper-source
+      - src-github-bluewallet-multisig-cosigner
+      - src-github-async-hwi
+      - src-github-rabby-constants
+      - src-metamask-support-hardware-wallets
+    retrieved_on: '2026-10-14'
+    url: https://support.metamask.io/more-web3/wallets/hardware-wallet-hub
+  - id: ev-056
+    statement:
+      "Firmware new-wallet flow (create_new_wallet_flow.c, main branch, last commit 22 Jul 2026):
+      wallet creation refuses to start unless all four cards are paired ('pair all cards'), then runs
+      NAME_INPUT, PIN, optional passphrase, SEED_GENERATE, SAVE_WALLET_SHARE_TO_DEVICE, TAP_CARD_FLOW (writes
+      a share to each card) and VERIFY_SHARES (reads the shares back and compares them) before COMPLETED;
+      there is no state that skips the card step or the share verification, and no seed-word display or
+      word quiz is part of this flow. The check is automatic (device reads cards), not a user check of written
+      words."
+    sources:
+      - src-github-cypherock-x1-create-wallet-flow
+    retrieved_on: '2026-10-14'
+    url: https://github.com/Cypherock/x1_wallet_firmware/blob/main/src/wallet/create_new_wallet_flow.c

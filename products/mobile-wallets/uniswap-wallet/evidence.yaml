@@ -1,0 +1,662 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/uniswap-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns Uniswap: Crypto & NFT Wallet (id 6443944476), version 1.84.0 released
+      2026-10-02, seller Universal Navigation Inc., price 0, in all six storefronts US, GB, DE, AT, CH and ES (title
+      "Uniswap Wallet" in GB).'
+    sources:
+      - src-apple-lookup-uniswap-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=6443944476&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for com.uniswap.mobile shows version 1.84, last updated 1 Oct 2026, developer "Uniswap
+      by Uniswap Labs", 1,000,000+ installs, released 30 Oct 2023, no in-app purchases; no per-country availability
+      shown.
+    sources:
+      - src-gplay-listing-com-uniswap-mobile
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.uniswap.mobile
+  - id: ev-003
+    statement:
+      App Store page states the app requires iOS 16.4 or later (visionOS 1.0 on Apple Vision), app size 133.8
+      MB, and lists English plus French, Japanese, Portuguese, Simplified Chinese, Spanish, Traditional Chinese and
+      Vietnamese.
+    sources:
+      - src-apple-appstore-page-uniswap-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/uniswap-crypto-nft-wallet/id6443944476
+  - id: ev-004
+    statement:
+      In the Uniswap/interface monorepo (commit 7cb227b, 8 Oct 2026) apps/mobile/android/app/build.gradle
+      sets prodVersionName "1.84" (line 86) and the iOS project sets MARKETING_VERSION 1.84, matching the store versions;
+      the newest mobile release tag in the repository is mobile/1.64.1.
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/apps/mobile/android/app/build.gradle#L86
+  - id: ev-005
+    statement:
+      In apps/mobile/ios/Uniswap/RNEthersRs/RNEthersRS.swift (commit 7cb227b) the mnemonic (line 118) and
+      private keys (line 152) are written to the iOS Keychain with accessibleWhenUnlockedThisDeviceOnly.
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/apps/mobile/ios/Uniswap/RNEthersRs/RNEthersRS.swift#L118
+  - id: ev-006
+    statement:
+      In apps/mobile/android/app/src/main/java/com/uniswap/RnEthersRs.kt (lines 26-32) secrets are kept in
+      EncryptedSharedPreferences with an AES256-GCM master key from MasterKeys (Android Keystore-backed), AES256-SIV
+      key encryption and AES256-GCM value encryption.
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/apps/mobile/android/app/src/main/java/com/uniswap/RnEthersRs.kt#L26
+  - id: ev-007
+    statement:
+      Trail of Bits Android assessment (2 Nov 2023, review 25 Sep - 6 Oct 2023) reports 0 high, 4 medium,
+      9 low and 13 informational findings (26 total), including bypassable local biometric authentication (TOB-UNIMOB2-13),
+      screen capture of mnemonics by third-party apps (TOB-UNIMOB2-12), a static AES-GCM nonce for cloud backups (TOB-UNIMOB2-4),
+      no certificate pinning (11) and a OneSignal debuggable-WebView misconfiguration (19).
+    sources:
+      - src-trailofbits-uniswap-wallet-android-review-2023
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trailofbits/publications/blob/master/reviews/2023-09-uniswap-wallet-securityreview.pdf
+  - id: ev-008
+    statement:
+      'Coinspect Wallet Security Ranking (last updated 1 Sep 2026) lists Uniswap Android 1.61.1 and iOS 1.60.2
+      at position 17 among Ethereum wallets; category results on both: dApp permissions 77.5%, intent verification
+      23.2%, threat prevention 58.1%, physical access 52.5%.'
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-009
+    statement:
+      apps/mobile/package.json declares licence GPL-3.0-or-later and apps/mobile/LICENSE carries the GNU
+      GPL v3 text; latest commit on the default branch 7cb227b, 8 Oct 2026.
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/apps/mobile/LICENSE
+  - id: ev-010
+    statement:
+      Uniswap launch post (13 Apr 2023) states the mobile app was open-sourced after a Trail of Bits audit;
+      the Android launch post (14 Nov 2023) calls the Android app "open-sourced and audited".
+    sources:
+      - src-uniswap-blog-mobile-wallet-release
+      - src-uniswap-blog-android
+    retrieved_on: '2026-10-09'
+    url: https://blog.uniswap.org/uniswap-mobile-wallet-release
+  - id: ev-011
+    statement:
+      Trail of Bits Uniswap Mobile Wallet assessment (12 Dec 2022, review 8-19 Aug 2022, iOS client) reports
+      13 findings including 7 high, e.g. URI-scheme hijacking, custom keyboards not disabled, low-entropy keys for
+      encrypted iCloud backups, unencrypted iCloud backups allowed, and keychain items not excluded from iCloud/iTunes
+      backups.
+    sources:
+      - src-trailofbits-uniswap-mobile-wallet-review-2022
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trailofbits/publications/blob/master/reviews/UniswapMobileWallet-securityreview.pdf
+  - id: ev-012
+    statement:
+      'Trail of Bits fix review (24-26 Oct 2022, published 12 Dec 2022) gives per-finding status for the
+      13 findings: 7 resolved, 3 partially resolved and 3 unresolved.'
+    sources:
+      - src-trailofbits-uniswap-mobile-wallet-fix-review-2022
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trailofbits/publications/blob/master/reviews/UniswapMobileWallet-fixreview.pdf
+  - id: ev-013
+    statement:
+      NVD keyword search "Uniswap" (retrieved 9 Oct 2026) returns 3 entries, all for smart contracts or third-party
+      bots (Universal Router reentrancy before 1.1.0, a front-running bot, a third-party "Coresmartcontracts" contract);
+      "Uniswap wallet" returns 0.
+    sources:
+      - src-nvd-search-uniswap
+      - src-nvd-search-uniswap-wallet
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=Uniswap
+  - id: ev-014
+    statement:
+      Uniswap Labs bug-bounty post (19 Jul 2024) moves the programme to Cantina with rewards up to USD 2.25M
+      and lists "the Uniswap mobile applications" in scope.
+    sources:
+      - src-uniswap-blog-bug-bounty
+    retrieved_on: '2026-10-09'
+    url: https://blog.uniswap.org/uniswap-labs-bug-bounty-update
+  - id: ev-015
+    statement:
+      The Cantina Uniswap bounty page shows a maximum reward of USD 15,500,000 (protocol contracts) and,
+      for web applications, critical rewards up to USD 250,000; the asset groups on the page name web applications
+      and infrastructure but not the mobile app explicitly; a section applies to reports from 14 Aug 2026.
+    sources:
+      - src-cantina-uniswap-bounty
+    retrieved_on: '2026-10-09'
+    url: https://cantina.xyz/bounties/f9df94db-c7b1-434b-bb06-d1360abdd1be
+  - id: ev-016
+    statement:
+      Uniswap post (2 Jul 2025) states that new Uniswap Wallet users get EIP-7702 smart wallets by default
+      and existing users can enable them in Settings > Advanced > Smart Wallet.
+    sources:
+      - src-uniswap-blog-smart-wallets
+    retrieved_on: '2026-10-09'
+    url: https://blog.uniswap.org/smart-wallets-are-live
+  - id: ev-017
+    statement: packages/wallet derives accounts on m/44'/60'/0'/0/${index} (grep of the monorepo at commit 7cb227b).
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/tree/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/packages/wallet
+  - id: ev-018
+    statement:
+      In apps/mobile/ios/Uniswap/RNCloudBackupsManager/EncryptionHelper.swift (line 70) the cloud-backup
+      key is derived from the user password with Argon2id (3 iterations, 128 MiB memory, parallelism 4, 32-byte key);
+      Android uses Argon2Kt and a Google Drive helper (GoogleDriveApiHelper.kt).
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/apps/mobile/ios/Uniswap/RNCloudBackupsManager/EncryptionHelper.swift#L70
+  - id: ev-019
+    statement: Uniswap launch post (13 Apr 2023) lists "manual or encrypted iCloud backups" as the security methods.
+    sources:
+      - src-uniswap-blog-mobile-wallet-release
+    retrieved_on: '2026-10-09'
+    url: https://blog.uniswap.org/uniswap-mobile-wallet-release
+  - id: ev-020
+    statement:
+      Uniswap Wallet homepage states that no name, e-mail or phone number is required to set up the wallet
+      and that the wallet works across 20+/21+ networks.
+    sources:
+      - src-uniswap-wallet-homepage
+    retrieved_on: '2026-10-09'
+    url: https://wallet.uniswap.org/
+  - id: ev-021
+    statement:
+      The mobile and shared packages reference maker hosts such as app.uniswap.org, unirpc.uniswap.org, uniswapx.uniswap.org
+      and x.uniswap.org, plus Infura, Alchemy and QuickNode RPC hosts (grep at commit 7cb227b).
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/tree/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/packages/uniswap/src
+  - id: ev-022
+    statement:
+      A grep of apps/mobile/src and packages/wallet/src at commit 7cb227b finds no custom-RPC or custom-network
+      code (terms "customRpc", "addCustomNetwork", "CustomNetwork").
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/tree/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/apps/mobile/src
+  - id: ev-023
+    statement:
+      App Store lookup returns price 0 in all six storefronts and Google Play lists com.uniswap.mobile as
+      free without in-app purchases.
+    sources:
+      - src-apple-lookup-uniswap-wallet
+      - src-gplay-listing-com-uniswap-mobile
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=6443944476&country=us
+  - id: ev-024
+    statement: Uniswap Wallet homepage describes the wallet as "now with zero app fees".
+    sources:
+      - src-uniswap-wallet-homepage
+    retrieved_on: '2026-10-09'
+    url: https://wallet.uniswap.org/
+  - id: ev-025
+    statement:
+      Uniswap Labs post "UNIfication" (10 Nov 2025) reproduces a governance proposal stating that, if approved,
+      Labs' fees on the interface, wallet and API will be set to zero; the post does not state the vote outcome.
+    sources:
+      - src-uniswap-blog-unification
+    retrieved_on: '2026-10-09'
+    url: https://blog.uniswap.org/unification
+  - id: ev-026
+    statement:
+      In packages/uniswap/src/features/transactions/TransactionDetails/SwapFee.tsx and SwapFeeWarning.tsx
+      (commit 7cb227b) the swap fee is displayed from the quote and links to help article 20131678274957 ("swapFeeInfo"),
+      i.e. the fee value is set server-side.
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/packages/uniswap/src/features/transactions/TransactionDetails/SwapFee.tsx
+  - id: ev-027
+    statement:
+      The fiatOnRamp feature in packages/uniswap/src (commit 7cb227b) references Meld as on-ramp aggregator
+      and MoonPay as a provider; PayPal and Revolut Pay appear as payment-method filters.
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/tree/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/packages/uniswap/src/features/fiatOnRamp
+  - id: ev-028
+    statement: Uniswap launch post (13 Apr 2023) states fiat purchases had fees "as low as 2.55%".
+    sources:
+      - src-uniswap-blog-mobile-wallet-release
+    retrieved_on: '2026-10-09'
+    url: https://blog.uniswap.org/uniswap-mobile-wallet-release
+  - id: ev-029
+    statement:
+      The App Store seller of the iOS app is Universal Navigation Inc.; the App Store privacy label names
+      the developer "Uniswap Labs"; the Google Play developer is "Uniswap by Uniswap Labs".
+    sources:
+      - src-apple-lookup-uniswap-wallet
+      - src-apple-appstore-page-uniswap-wallet
+      - src-gplay-listing-com-uniswap-mobile
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=6443944476&country=us
+  - id: ev-030
+    statement:
+      The ESMA interim MiCA CASP register file (last update 7 Oct 2026) lists MoonPay Europe B.V. (AFM),
+      Ramp Swaps (Ireland) Limited (CBI) and Revolut Digital Assets (Europe) Ltd (CySEC); it has no entry naming Meld,
+      PayPal or Universal Navigation.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-031
+    statement:
+      Exodus Privacy report for com.uniswap.mobile version 1.72 (report created 19 May 2026) finds 6 tracker
+      signatures (Amplitude, AppsFlyer, Google AdMob, Huawei Mobile Services Core, OneSignal, OpenTelemetry) and 37
+      permissions including RECORD_AUDIO, CAMERA, AD_ID and READ_GSERVICES. The report predates version 1.84.
+    sources:
+      - src-exodus-privacy-com-uniswap-mobile
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.uniswap.mobile/latest/
+  - id: ev-032
+    statement:
+      Google Play data safety section declares no data shared and collection of files and docs (optional),
+      device IDs, app interactions, in-app search history, user payment info (optional), purchase history, crash logs,
+      diagnostics, and name, e-mail and address (optional, fraud prevention and compliance); deletion can be requested.
+    sources:
+      - src-gplay-datasafety-com-uniswap-mobile
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.uniswap.mobile&hl=en
+  - id: ev-033
+    statement:
+      'App Store privacy label declares only "Data Not Linked to You": coarse location, user ID, device ID,
+      product interaction, crash, performance and other diagnostic data, for analytics.'
+    sources:
+      - src-apple-appstore-page-uniswap-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/uniswap-crypto-nft-wallet/id6443944476
+  - id: ev-034
+    statement:
+      apps/mobile/package.json (commit 7cb227b) depends on @amplitude/analytics-react-native (line 76), @datadog/mobile-react-native
+      (line 77), @react-native-firebase/app (line 93), react-native-appsflyer (line 166) and react-native-onesignal
+      (line 181).
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/apps/mobile/package.json#L76
+  - id: ev-035
+    statement:
+      'In packages/wallet/src/features/telemetry/slice.ts (commit 7cb227b) the initial telemetry state sets
+      allowAnalytics: true (line 20); apps/mobile/src/app/App.tsx stops AppsFlyer when the user disables analytics.'
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/packages/wallet/src/features/telemetry/slice.ts#L20
+  - id: ev-036
+    statement:
+      Uniswap Labs privacy post (11 Nov 2022) states that it does not collect personal data such as name,
+      e-mail or IP address, and uses a reverse proxy between user devices and third-party tools.
+    sources:
+      - src-uniswap-blog-privacy
+    retrieved_on: '2026-10-09'
+    url: https://blog.uniswap.org/commitment-to-privacy
+  - id: ev-037
+    statement:
+      In apps/mobile/src/screens/Onboarding/BackupScreen.tsx (lines 116-118, commit 7cb227b) the skip option
+      is shown only when the account already has an external backup and was imported from a seed phrase or restored;
+      ManualBackupScreen.tsx includes a MnemonicConfirmation step (line 21).
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/apps/mobile/src/screens/Onboarding/BackupScreen.tsx#L116
+  - id: ev-038
+    statement:
+      Uniswap Android post (14 Nov 2023) states mobile swaps default to a private transaction pool against
+      MEV and that fee-on-transfer tokens are flagged; the homepage lists built-in MEV protection by default.
+    sources:
+      - src-uniswap-blog-android
+      - src-uniswap-wallet-homepage
+    retrieved_on: '2026-10-09'
+    url: https://blog.uniswap.org/uniswap-wallet-android
+  - id: ev-039
+    statement:
+      apps/mobile/src/screens/SettingsScreen.tsx and the settings selector isTestnetModeEnabled (default
+      false) show a testnet mode in the mobile app (commit 7cb227b).
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/apps/mobile/src/screens/SettingsScreen.tsx
+  - id: ev-040
+    statement:
+      'packages/uniswap/src/i18n/locales/translations holds 13 locale files (es-ES, fr-FR, id-ID, ja-JP,
+      ko-KR, nl-NL, pt-BR, pt-PT, ru-RU, tr-TR, vi-VN, zh-CN, zh-TW) besides English: Spanish is present, German is
+      not.'
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/tree/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/packages/uniswap/src/i18n/locales/translations
+  - id: ev-041
+    statement:
+      Google Play lists support@uniswap.org as developer e-mail and https://uniswap.org/privacy-policy as
+      privacy policy.
+    sources:
+      - src-gplay-listing-com-uniswap-mobile
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.uniswap.mobile
+  - id: ev-042
+    statement:
+      In packages/uniswap/src/features/chains (commit 7cb227b) 22 EVM mainnet chains (incl. Ethereum, Arbitrum,
+      Base, BNB, Polygon, Avalanche, Optimism, Unichain, zkSync, Celo) are marked for all apps including mobile, while
+      Solana is marked web-only (svm/info/solana.ts line 29).
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/blob/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/packages/uniswap/src/features/chains/svm/info/solana.ts#L29
+  - id: ev-043
+    statement:
+      A grep of apps/mobile/src and apps/mobile/package.json at commit 7cb227b finds no Ledger or other hardware-wallet
+      integration.
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Uniswap/interface/tree/7cb227b6abbb9398dd0dc4bf26eb006b3bb05ada/apps/mobile
+  - id: ev-044
+    statement:
+      The SEC EDGAR record for CIK 0001775180 (retrieved 2026-10-12) names Universal Navigation Inc., state
+      of incorporation DE (Delaware), with two Form D filings dated 2019-04-29 and 2020-06-19.
+    sources:
+      - src-sec-edgar-submissions-cik0001775180
+    retrieved_on: '2026-10-12'
+    url: https://data.sec.gov/submissions/CIK0001775180.json
+  - id: ev-045
+    statement:
+      Form D filed 19 Jun 2020 by Universal Navigation Inc. states jurisdiction of incorporation Delaware,
+      entity type corporation, year of incorporation 2019, previous name Uniswap LLC, address 181 N 11th Street, Suite
+      406, Brooklyn, NY 11211, and names Hayden Adams as executive officer and director.
+    sources:
+      - src-sec-edgar-form-d-universal-navigation-2020
+    retrieved_on: '2026-10-12'
+    url: https://www.sec.gov/Archives/edgar/data/1775180/000177518020000001/primary_doc.xml
+  - id: ev-046
+    statement:
+      'App Store lookup (DE storefront, 29 Oct 2026) returns "Uniswap: Crypto & NFT Wallet" version 1.85.0,
+      released 16 Oct 2026, seller Universal Navigation Inc., minimum iOS 16.4, languages EN, FR, JA, PT, ZH, ES,
+      VI (no German); Google Play queried for Germany shows version 1.85, updated 14 Oct 2026, 1,000,000+ installs,
+      no ads, no in-app purchases. Offered in Germany on both stores. Updates ev-001 and ev-002.'
+    sources:
+      - src-apple-lookup-uniswap-wallet
+      - src-gplay-listing-com-uniswap-mobile
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=6443944476&country=de
+  - id: ev-047
+    statement:
+      'git ls-remote (29 Oct 2026): Uniswap/interface main is at commit ce58863 (29 Oct 2026) with apps/mobile
+      prodVersionName and MARKETING_VERSION 1.86, one version ahead of the stores (1.85); the newest mobile release
+      tag is still mobile/1.64.1, so no tag marks the store version 1.85. Updates ev-004.'
+    sources:
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-29'
+    url: https://github.com/Uniswap/interface/blob/ce58863f37ce6c961ea7ed0cfc1af316e366eb83/apps/mobile/android/app/build.gradle
+  - id: ev-048
+    statement:
+      'WhatTheChain code reading of Uniswap/interface ce58863 (apps/mobile/src/screens/Onboarding/LandingScreen.tsx,
+      en-US.json): the first-run screen shows a highlighted ("branded") button "Create a wallet" - labelled "Create
+      an account" when the remote feature flag EmbeddedWallet is on - and below it "Add an existing wallet" ("Log
+      in or import" with the flag). "Create a wallet" first offers a uni.eth username claim with a Skip button when
+      the device is eligible, then generates a seed account and continues to notifications and biometrics (skippable
+      after a warning) and completes onboarding; the backup screen is not part of this path (it is reached later from
+      a reminder modal, an intro card or a notification). The help article on the passkey "in-app wallet" (updated
+      28 Oct 2026) describes it for the Uniswap web app.'
+    sources:
+      - src-github-uniswap-interface
+      - src-uniswap-help-in-app-wallet
+    retrieved_on: '2026-10-29'
+    url: https://github.com/Uniswap/interface/blob/ce58863f37ce6c961ea7ed0cfc1af316e366eb83/apps/mobile/src/screens/Onboarding/LandingScreen.tsx
+  - id: ev-049
+    statement:
+      'The help article "How to create a new wallet in the Uniswap Wallet" (updated 14 Oct 2025, read 29
+      Oct 2026) lists: "Create a wallet", create a username or "Skip", push notifications, Touch/Face ID or biometrics,
+      then "You will have the option to get your first token by adding funds. You will also see the option to backup
+      your wallet." The manual backup article describes revealing the phrase and confirming it "by selecting the words
+      in the correct order". This updates ev-037: in the current code and help centre a newly created wallet completes
+      onboarding before any backup.'
+    sources:
+      - src-uniswap-help-create-wallet
+      - src-uniswap-help-manual-backup
+    retrieved_on: '2026-10-29'
+    url: https://support.uniswap.org/hc/en-us/articles/31453009838477-How-to-create-a-new-wallet-in-the-Uniswap-Wallet
+  - id: ev-050
+    statement:
+      The biometrics help article (updated 24 Oct 2026) describes Face ID, Touch ID or biometrics for "App
+      Access" and/or "Transactions" as settings the user enables; the onboarding security step can be skipped (code
+      ce58863, SecuritySetupScreen.tsx). Keys remain in the iOS Keychain with accessibleWhenUnlockedThisDeviceOnly
+      and on Android in EncryptedSharedPreferences under MasterKeys.AES256_GCM_SPEC (no user-authentication requirement)
+      at ce58863.
+    sources:
+      - src-uniswap-help-biometrics
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-29'
+    url: https://support.uniswap.org/hc/en-us/articles/16248300505101-How-do-I-set-up-Face-ID-Touch-ID-or-Biometrics-in-the-Uniswap-Wallet
+  - id: ev-051
+    statement:
+      The Uniswap Labs Terms of Service (last modified 28 Jul 2026, read in a browser 29 Oct 2026) are with
+      Universal Navigation Inc. (d/b/a Uniswap Labs) and cover the Uniswap Wallet; they state the products are non-custodial
+      and Uniswap Labs has no ability to retrieve or transfer wallet contents, that usernames (subdomains) are public
+      and may be revoked, that products may be modified or eliminated with or without notice, and that New York law
+      applies with JAMS arbitration in New York. No EU entity is named.
+    sources:
+      - src-uniswap-terms-of-service
+    retrieved_on: '2026-10-29'
+    url: https://support.uniswap.org/hc/en-us/articles/30935100859661-Uniswap-Labs-Terms-of-Service
+  - id: ev-052
+    statement:
+      The Uniswap Labs Privacy Policy (last modified 12 Aug 2026) states that Uniswap Labs logs the public
+      blockchain address of connected wallets and screens it with blockchain analytics providers, shares wallet addresses
+      with service providers such as Infura and Cloudflare, uses analytics, and that no e-mail is required to create
+      a wallet; it has a GDPR section with a privacy@ contact but names no EU representative. Code at ce58863 (features/onboarding/hooks.ts)
+      tags the push provider OneSignal with the onboarding wallet address and sends an AppsFlyer event and an analytics
+      event containing the address at onboarding completion.
+    sources:
+      - src-uniswap-privacy-policy
+      - src-github-uniswap-interface
+    retrieved_on: '2026-10-29'
+    url: https://support.uniswap.org/hc/en-us/articles/40074102704141-Uniswap-Labs-Privacy-Policy
+  - id: ev-053
+    statement:
+      'The help article "How do I opt out of analytics in the Uniswap Wallet?" (updated 30 Sep 2026) describes
+      the switch Settings > Permissions > analytics off; the code default is allowAnalytics: true (ev-035).'
+    sources:
+      - src-uniswap-help-analytics-opt-out
+    retrieved_on: '2026-10-29'
+    url: https://support.uniswap.org/hc/en-us/articles/23548436751629-How-do-I-opt-out-of-analytics-in-the-Uniswap-Wallet
+  - id: ev-054
+    statement:
+      The help article "What are Uniswap Labs' fees?" (read 29 Oct 2026) states that as of 27 Dec 2025 Uniswap
+      Labs charges no interface fee on the web app and wallet (0 %, "Flat fee - none"), that this is separate from
+      the protocol fee set by governance, and that applicable fees are shown in the swap detail section. Updates ev-024
+      and ev-025.
+    sources:
+      - src-uniswap-help-fees
+    retrieved_on: '2026-10-29'
+    url: https://support.uniswap.org/hc/en-us/articles/42640092742541-What-are-Uniswap-Labs-fees
+  - id: ev-055
+    statement:
+      The help article "Dapp Protection via WalletConnect and Blockaid" (updated 22 Oct 2026) states that
+      the mobile wallet shows decoded transaction data (token amounts sent and received) for dApp requests and Reown
+      and Blockaid warnings for malicious domains, malicious transactions and unverified contracts.
+    sources:
+      - src-uniswap-help-dapp-protection
+    retrieved_on: '2026-10-29'
+    url: https://support.uniswap.org/hc/en-us/articles/37781087046029-Dapp-Protection-via-WalletConnect-and-Blockaid
+  - id: ev-056
+    statement:
+      The help article "Uniswap Wallet Security Measures" (updated 3 Feb 2026) names the Trail of Bits Uniswap
+      Mobile Audit (November 2023) and Extension audit (April 2024) and calls the code "source-available"; it lists
+      no later audit of the mobile app.
+    sources:
+      - src-uniswap-help-security-measures
+    retrieved_on: '2026-10-29'
+    url: https://support.uniswap.org/hc/en-us/articles/28278904584077-Uniswap-Wallet-Security-Measures
+  - id: ev-057
+    statement:
+      The import article (updated 27 Oct 2026) accepts 12- and 24-word recovery phrases, lists all addresses
+      derived from the phrase for selection, and lets the user "set a recovery password or skip backup"; help articles
+      describe importing from Trust Wallet, MetaMask, Coinbase Wallet and Rainbow into Uniswap, but no article describes
+      restoring a Uniswap phrase in another wallet.
+    sources:
+      - src-uniswap-help-import-recovery-phrase
+    retrieved_on: '2026-10-29'
+    url: https://support.uniswap.org/hc/en-us/articles/11380692567949-How-to-import-a-recovery-phrase-into-the-Uniswap-Wallet
+  - id: ev-058
+    statement:
+      The help article "Why are assets restricted in some regions?" (updated 7 Oct 2026) states that issuers
+      may restrict assets by jurisdiction and that transactions violating issuer restrictions may be blocked; no Germany-
+      or EU-specific limit of wallet functions is documented.
+    sources:
+      - src-uniswap-help-region-restrictions
+    retrieved_on: '2026-10-29'
+    url: https://support.uniswap.org/hc/en-us/articles/46373846019981-Why-are-assets-restricted-in-some-regions
+  - id: ev-059
+    statement:
+      Cointelegraph (13 Jan 2025, secondary) reports a claim by ScaleBit (BitsLab) that anyone with access
+      to an unlocked device could obtain the Uniswap Wallet mnemonic in under three minutes in the then latest version;
+      Cointelegraph could not verify it and Uniswap did not comment. No CVE, advisory or fix statement was found (NVD
+      "Uniswap" 3 entries, none for the wallet, and "uniswap wallet" 0, on 29 Oct 2026).
+    sources:
+      - src-cointelegraph-scalebit-uniswap-wallet-2025
+      - src-nvd-search-uniswap
+      - src-nvd-search-uniswap-wallet
+    retrieved_on: '2026-10-29'
+    url: https://cointelegraph.com/news/bitslab-flags-uniswap-wallet-vulnerability
+  - id: ev-060
+    statement:
+      IOSCO I-SCAN (read in a browser 29 Oct 2026) returns no warnings for Uniswap, Universal Navigation
+      or Meld. The Delaware Division of Corporations entity search is a form search and was not read (no form is submitted);
+      the SEC EDGAR record (ev-044) remains the register source.
+    sources:
+      - src-iosco-iscan-search-uniswap
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Uniswap
+  - id: ev-061
+    statement:
+      The Uniswap help article "How to buy crypto in the Uniswap Wallet" (updated 30 Sep 2026) says the providers
+      and payment methods "depend on the region you are in", the user is redirected to the provider's app or website,
+      and "Uniswap Labs does not have access to any information submitted to the provider"; it lists support contacts
+      for Robinhood, Coinbase, MoonPay, Transak, Banxa, BinancePay, Stripe, Alchemy Pay, Revolut, Topper and Unlimit.
+      It names no Uniswap Labs fee or revenue share on purchases and does not say which providers a German user sees.
+    sources:
+      - src-uniswap-help-buy-crypto-wallet
+    retrieved_on: '2026-10-30'
+    url: https://support.uniswap.org/hc/en-us/articles/25655102348813-How-to-buy-crypto-in-the-Uniswap-Wallet
+  - id: ev-062
+    statement:
+      The Uniswap help article "What is MoonPay?" (updated 7 Oct 2026) states that Uniswap Labs "has partnered
+      with MoonPay" for purchases in the web app and the Uniswap Wallet; it states no fee or revenue share. A help-centre
+      search for "moonpay fee" (95 results) and "buying fees" returned no article on a Uniswap Labs share of purchase
+      fees (30 Oct 2026).
+    sources:
+      - src-uniswap-help-what-is-moonpay
+    retrieved_on: '2026-10-30'
+    url: https://support.uniswap.org/hc/en-us/articles/11306567662093-What-is-MoonPay
+  - id: ev-063
+    statement:
+      Meld's standard Terms of Service for business customers (Version 1, created 15 May 2026; counterparty
+      "Meld Universal Inc.", California law) provide in Exhibit A that in any month with more than USD 5,000,000 of
+      transactions processed for the customer, the customer "will receive a 0.25% Transaction Commission Fee". Whether
+      Uniswap Labs contracts on these standard terms is not stated by Uniswap or Meld.
+    sources:
+      - src-meld-terms-of-service
+    retrieved_on: '2026-10-30'
+    url: https://www.meld.io/policy/terms-of-service
+  - id: ev-064
+    statement:
+      'Code at ce58863 (packages/wallet SendReviewDetails.tsx): the send review shows the amount with its
+      fiat value and the recipient through AddressDisplay, which shows a name (ENS, Unitag or saved name) or, for
+      a plain address, the address shortened by shortenAddress (useOnchainDisplayName.tsx); the full address is not
+      shown on the review. Warnings at review are: offline network, insufficient funds, permissioned-token block,
+      and a high-severity checkbox warning when the recipient is an ERC-20 token contract (useSendWarnings.ts, useIsErc20Contract).
+      No check of the recipient against a known-malicious address list and no wrong-network address warning were found
+      in these files.'
+    sources:
+      - src-github-uniswap-interface-ce58863-send-review
+    retrieved_on: '2026-10-30'
+    url: https://github.com/Uniswap/interface/blob/ce58863f37ce6c961ea7ed0cfc1af316e366eb83/packages/wallet/src/features/transactions/send/SendReviewDetails.tsx
+  - id: ev-065
+    statement:
+      The Trail of Bits Uniswap Wallet (Android) security review (2023), Appendix E fix review of 20 Oct
+      2023, lists TOB-UNIMOB2-13 "Local biometric authentication is prone to bypasses" as Unresolved, as well as TOB-UNIMOB2-14
+      (keys and mnemonics may be kept in RAM) and -16 (biometric not enabled for app access after enrollment); 8 of
+      26 issues resolved, 1 partially. No later Trail of Bits fix review was found.
+    sources:
+      - src-trailofbits-uniswap-wallet-android-review-2023
+    retrieved_on: '2026-10-30'
+    url: https://github.com/trailofbits/publications/blob/master/reviews/2023-09-uniswap-wallet-securityreview.pdf
+  - id: ev-066
+    statement:
+      ChainCatcher (10 Jan 2025) reports ScaleBit's claim of an "Unauthorized Access to Mnemonic Phrase"
+      flaw in the Uniswap iOS wallet, found in October 2024 and present in version 1.42, attributed to the phrase
+      not being encrypted at the application layer; its only source link is a WeChat post. Cointelegraph (13 Jan 2025)
+      reports Uniswap did not immediately respond and the claim was not independently verified. No ScaleBit report
+      page and no Uniswap fix statement were found (30 Oct 2026).
+    sources:
+      - src-chaincatcher-scalebit-uniswap-wallet-2025
+      - src-cointelegraph-scalebit-uniswap-wallet-2025
+    retrieved_on: '2026-10-30'
+    url: https://chaincatcher.com/en/article/2161747
+  - id: ev-067
+    statement:
+      'IOSCO I-SCAN searches on 30 Oct 2026: no warning for Meld, MoonPay, Transak or Alchemy Pay; "Banxa"
+      returns a Securities Commission Malaysia entry "Banxa" (7 May 2024) and two CFTC entries for CryptoBanxaTrade
+      (8 Jan 2026); "PayPal" returns one CSSF Luxembourg entry, "Cloning of PayPal (Europe) S.à r.l. et Cie, S.C.A."
+      (24 Sep 2024), a clone warning; "Unlimit" returns 11 entries, none naming Unlimit Crypto.'
+    sources:
+      - src-iosco-iscan-search-uniswap-onramps
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=Banxa
+  - id: ev-068
+    statement:
+      ESMA interim MiCA register file CASPS.csv (downloaded 30 Oct 2026) lists MoonPay Europe B.V. (AFM),
+      EU Internet Ventures B.V. (AFM, commercial names incl. BNXA/Banxa), Coinbase Luxembourg S.A. (CSSF), Revolut
+      Digital Assets (Europe) Ltd (CySEC), Robinhood Europe UAB (Bank of Lithuania) and Unlimit Crypto Ltd (CySEC,
+      29 Jun 2026); it has no entry for Meld, Transak, PayPal, Stripe, Topper, Alchemy Pay or Binance.
+    sources:
+      - src-esma-mica-search-gap2-g4
+    retrieved_on: '2026-10-30'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-069
+    statement:
+      'The latest Exodus Privacy report (version 1.72, 19 May 2026, Google Play APK) lists 37 permissions
+      and these trackers: Amplitude (analytics, profiling), AppsFlyer (analytics), Google AdMob (advertisement), Huawei
+      Mobile Services (HMS) Core (analytics, advertisement, location), OneSignal (no category shown), OpenTelemetry
+      (OpenCensus, OpenTracing) (analytics). Same version and tracker list as ev-031; no newer report.'
+    sources:
+      - src-exodus-privacy-com-uniswap-mobile
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.uniswap.mobile/latest/
+  - id: ev-070
+    statement:
+      "WhatTheChain code reading of Uniswap/interface at ce58863 (release commit of 29 Oct 2026): apps/mobile/src/features/biometrics/biometrics-utils.ts
+      still gates sensitive actions on the boolean result of expo-local-authentication's authenticateAsync (tryLocalAuthenticate),
+      and the Android secrets key is still created with MasterKeys.AES256_GCM_SPEC without a user-authentication requirement
+      (RnEthersRs.kt). This is the event-based check that Trail of Bits describes in TOB-UNIMOB2-13 (it names tryLocalAuthenticate
+      and authenticateAsync and recommends keys decrypted only with biometric or passcode authorisation); the current
+      code shows no fix."
+    sources:
+      - src-github-uniswap-interface
+      - src-trailofbits-uniswap-wallet-android-review-2023
+    retrieved_on: '2026-11-05'
+    url: https://github.com/Uniswap/interface/blob/ce58863f37ce6c961ea7ed0cfc1af316e366eb83/apps/mobile/src/features/biometrics/biometrics-utils.ts
+  - id: ev-071
+    statement:
+      CFTC release 8961-24 (4 Sep 2024) states that the CFTC filed and settled charges against Universal
+      Navigation Inc. (Uniswap Labs) for offering leveraged or margined retail commodity transactions in digital assets
+      through leveraged tokens reachable from its web interface, ordered it to cease and desist and to pay a USD 175,000
+      civil monetary penalty, reduced for cooperation.
+    sources:
+      - src-cftc-uniswap-labs-order-2024
+    retrieved_on: '2026-11-09'
+    url: https://www.cftc.gov/PressRoom/PressReleases/8961-24

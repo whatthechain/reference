@@ -1,0 +1,530 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-10). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/coolbitx-coolwallet-pro
+items:
+  - id: ev-001
+    statement:
+      The CoolWallet Pro product page (10 Oct 2026) offers the base variant (SKU CW110003) at USD
+      149.00, schema.org availability InStock; the shop currency is USD and the page states "Tax included.
+      Shipping calculated at checkout."; co-branded variants are also USD 149.00.
+    sources:
+      - src-coolwallet-pro-product-page
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/products/coolwallet-pro
+  - id: ev-002
+    statement:
+      CoolWallet Terms of Service §3.2 state that all prices are ex-works and exclusive of shipping,
+      customs duties, local taxes and clearance fees; the shipping policy states that product prices do
+      not include duties or taxes of the destination country.
+    sources:
+      - src-coolwallet-terms-of-service
+      - src-coolwallet-shipping-policy
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/policies/terms-of-service
+  - id: ev-003
+    statement:
+      The CoolWallet shop metadata (meta.json, 10 Oct 2026) lists ships_to_countries including
+      US, GB, DE, AT, CH and ES; the shipping policy states international delivery of about 7-10 days after
+      dispatch.
+    sources:
+      - src-coolwallet-shop-meta
+      - src-coolwallet-shipping-policy
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/meta.json
+  - id: ev-004
+    statement: The product page links Amazon UK, Amazon DE and Amazon US as local purchase channels.
+    sources:
+      - src-coolwallet-pro-product-page
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/products/coolwallet-pro
+  - id: ev-005
+    statement:
+      'The CoolWallet Pro page states: credit-card size 85.6 x 53.98 x 0.8 mm, CC EAL 6+ secure
+      element with encrypted Bluetooth, 15 mAh rechargeable battery charged by contact dock, CE/RoHS and
+      NCC certification, compatible with Android 7.0+ or iOS 15.6+.'
+    sources:
+      - src-coolwallet-pro-product-page
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/products/coolwallet-pro
+  - id: ev-006
+    statement:
+      The product FAQ states the secure element is CC EAL 6+ "validated by independent penetration
+      testing and formal security analysis" and that all cryptographic calculations are done on-device with
+      only encrypted results sent over Bluetooth (maker claims; no certificate id given).
+    sources:
+      - src-coolwallet-pro-product-page
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/products/coolwallet-pro
+  - id: ev-007
+    statement:
+      CoolWallet's blog guide on secure elements names NXP as the secure-element vendor "used in
+      CoolWallet Pro" and states the SE technology is closed source.
+    sources:
+      - src-coolwallet-blog-secure-element-guide
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/blog/hardware-wallet-secure-element-the-complete-guide
+  - id: ev-008
+    statement:
+      The coolwallet-pro-se repository README describes a Java Card firmware for the CoolWallet
+      Pro secure element built with NXP JCOP Tools 5.32.0.4, producing two applets (CoolWalletPRO and BackupApplet).
+    sources:
+      - src-github-coolbitx-coolwallet-pro-se
+    retrieved_on: '2026-10-10'
+    url: https://github.com/CoolBitX-Technology/coolwallet-pro-se
+  - id: ev-009
+    statement:
+      The coolwallet-pro-se repository (cloned 10 Oct 2026) has its latest commit on 2 Oct 2026;
+      its CHANGELOG lists SE version 341 (30 Aug 2024) as latest, with 336 (20 Feb 2024, Shamir separate/derive)
+      and 334 (15 Dec 2023, Schnorr/Taproot).
+    sources:
+      - src-github-coolbitx-coolwallet-pro-se
+    retrieved_on: '2026-10-10'
+    url: https://github.com/CoolBitX-Technology/coolwallet-pro-se
+  - id: ev-010
+    statement:
+      'The coolwallet-pro-se LICENSE is CoolBitX''s own terms (no SPDX licence): use, modification
+      and distribution are allowed for non-commercial use only; the README states the crypto library submodule
+      is "an internal library provided by CoolBitX", and that submodule repository is not publicly accessible.'
+    sources:
+      - src-github-coolbitx-coolwallet-pro-se
+    retrieved_on: '2026-10-10'
+    url: https://github.com/CoolBitX-Technology/coolwallet-pro-se
+  - id: ev-011
+    statement:
+      CoolBitX publishes the CoolWallet SDK (coolwallet-sdk, Apache-2.0, latest commit 30 Sep 2026)
+      with coin packages for BTC, ETH/EVM, SOL, TON, XRP, ADA, DOT, KAS and others and BLE/NFC transports;
+      no public repository of the CoolWallet mobile app or of the MCU firmware was found.
+    sources:
+      - src-github-coolbitx-coolwallet-sdk
+    retrieved_on: '2026-10-10'
+    url: https://github.com/CoolBitX-Technology/coolwallet-sdk
+  - id: ev-012
+    statement:
+      'WalletScrutiny (updated 8 Dec 2024, page last updated 9 Oct 2026) gives the CoolWallet Pro
+      the verdict "nosource": it cites the maker FAQ that MCU and firmware source is only shared with trusted
+      parties under NDA, and concludes the product is not verifiable.'
+    sources:
+      - src-walletscrutiny-hw-coolwalletpro
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/coolwalletpro/
+  - id: ev-013
+    statement:
+      WalletScrutiny describes the CoolWallet Pro as connecting to its companion app via Bluetooth,
+      with a display and a button to confirm actions.
+    sources:
+      - src-walletscrutiny-hw-coolwalletpro
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/coolwalletpro/
+  - id: ev-014
+    statement:
+      NVD CVE API keyword searches for "coolwallet" and "coolbitx" returned 0 results on 10 Oct
+      2026.
+    sources:
+      - src-nvd-search-coolwallet
+      - src-nvd-search-coolbitx
+    retrieved_on: '2026-10-10'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=coolwallet
+  - id: ev-015
+    statement:
+      CoolBitX disclosed (2020; blog re-dated 27 May 2024) a Bluetooth replay issue in the predecessor
+      CoolWallet S reported by KK8, exploitable within ~30 m during app-based wallet creation/recovery with
+      a second prepared card; fixed in app 2.9.100 and firmware 106, requiring a user update and card reset.
+      It concerns the CoolWallet S, not the Pro.
+    sources:
+      - src-coolwallet-blog-seed-replay-vulnerability
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/blog/bluetooth-security-vulnerability-seed-replay-attack
+  - id: ev-016
+    statement:
+      CoolBitX states Kraken Security Labs reported in January 2020 that the CoolWallet S Android
+      app could expose the PIN, pairing password and seed to an attacker with access to the phone; CoolBitX
+      released app fixes. The Kraken post itself returned HTTP 429 to the shell. It concerns the CoolWallet
+      S, not the Pro.
+    sources:
+      - src-coolwallet-blog-kraken-response
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/blog/our-response-to-kraken-security-labs
+  - id: ev-017
+    statement:
+      The coolwallet-pro-se licence refers to a "CoolWallet Bounty Project" and the address bounty@cbx.io;
+      no bounty programme page (scope, payouts) was found on coolwallet.io (/bug-bounty returns 404).
+    sources:
+      - src-github-coolbitx-coolwallet-pro-se
+      - src-coolwallet-pro-product-page
+    retrieved_on: '2026-10-10'
+    url: https://github.com/CoolBitX-Technology/coolwallet-pro-se
+  - id: ev-018
+    statement:
+      The CoolWallet product page claims "independent penetration testing and formal security analysis"
+      for the secure element without naming a lab, date or report; no published audit report was found.
+    sources:
+      - src-coolwallet-pro-product-page
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/products/coolwallet-pro
+  - id: ev-019
+    statement:
+      The HWI device support table (bitcoin-core/HWI) and Sparrow's WalletModel list (sparrowwallet/drongo)
+      do not include CoolWallet devices (retrieved 10 Oct 2026).
+    sources:
+      - src-github-hwi-device-support-table
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitcoin-core/HWI/blob/master/docs/devices/index.rst
+  - id: ev-020
+    statement:
+      walletsrecovery.org lists the predecessor CoolWallet S (BIP44, P2SH-SegWit on a P2PKH path,
+      no BIP39 passphrase, no PSBT, no descriptors, external recovery documented via a number-to-word conversion
+      map); there is no CoolWallet Pro entry.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-10'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-021
+    statement:
+      'CoolWallet help article (18 Nov 2024) on creating a wallet with CoolWallet Pro: after pairing,
+      choose Create or Recover; the recovery phrase (12/18/24 words) can be generated "By Card" (numbers
+      shown on the card''s e-paper, verified by entering their sum in the app) or "From App" (English words
+      shown in the app, verified by selecting them in order).'
+    sources:
+      - src-coolwallet-help-create-wallet
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/help-center/create-wallet
+  - id: ev-022
+    statement:
+      CoolWallet states that with app-based generation the recovery phrase is displayed on the
+      phone screen once during setup, whereas card-based generation keeps it within the card (article written
+      for CoolWallet Go, May 2025).
+    sources:
+      - src-coolwallet-help-card-or-app-seed
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/help-center/should-i-generate-my-recovery-phrases-using-the-card-or-the-app
+  - id: ev-023
+    statement:
+      CoolWallet states that its recovery phrases are BIP39-compliant and that numeric phrases
+      can be converted to English words with a published mapping table (article 6 Mar 2026).
+    sources:
+      - src-coolwallet-help-number-seed-conversion
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/help-center/my-recovery-phrases-are-numbers-how-do-i-turn-them-into-english-words
+  - id: ev-024
+    statement:
+      'CoolWallet help article (13 Dec 2024) states CoolWallet supports three BTC address types:
+      "Custom Segwit" and Nested SegWit (both starting with 3) and Taproot (bc1p); native SegWit (bc1q)
+      is not listed.'
+    sources:
+      - src-coolwallet-help-btc-address-types
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/help-center/which-bitcoin-address-types-are-supported-by-coolwallet
+  - id: ev-025
+    statement:
+      CoolWallet states that the only way to verify a recovery phrase after wallet creation is
+      to reset the card and recover the wallet, then compare addresses (article 10 Jun 2025).
+    sources:
+      - src-coolwallet-help-verify-recovery-phrases
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/help-center/how-to-verify-if-my-recovery-phrases-are-correct
+  - id: ev-026
+    statement:
+      'CoolWallet reset guide (18 Nov 2024): reset is done from the CoolWallet App, then the card
+      is re-paired and the wallet recovered by entering the recovery phrase in the app; after recovery only
+      BTC and ETH are added automatically.'
+    sources:
+      - src-coolwallet-help-reset-coolwallet-card
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/help-center/reset-coolwallet-card
+  - id: ev-027
+    statement:
+      'CoolWallet pairing guide (18 Nov 2024): install the app, choose "Setup my CoolWallet Pro/S",
+      allow Bluetooth, press the card button for 1-2 s, select the card number, tap Pair, enter the pairing
+      code shown on the card in the app, press the card button.'
+    sources:
+      - src-coolwallet-help-pair-coolwallet-card-bluetooth
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/help-center/pair-coolwallet-card-bluetooth
+  - id: ev-028
+    statement:
+      The product FAQ states the Pro pairs only with authorized mobile devices, a finder must enter
+      the pairing password and the device locks after five incorrect attempts, and it must be within 10
+      m of the paired phone.
+    sources:
+      - src-coolwallet-pro-product-page
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/products/coolwallet-pro
+  - id: ev-029
+    statement:
+      The product page states that the CoolWallet Pro is activated and managed through the CoolWallet
+      App; CoolWallet documents no use with third-party wallet software other than DApp connections via
+      WalletConnect and the in-app Web3 browser.
+    sources:
+      - src-coolwallet-pro-product-page
+      - src-coolwallet-page-walletconnect
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/products/coolwallet-pro
+  - id: ev-030
+    statement:
+      CoolWallet Terms of Service state that CoolBitX may deactivate, suspend or block access to
+      the Services in listed cases and may change, suspend or disable Third Party Services at any time without
+      notice.
+    sources:
+      - src-coolwallet-terms-of-service
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/policies/terms-of-service
+  - id: ev-031
+    statement:
+      CoolWallet's Swap page names Changelly, ChangeHero, SwapKit, n.exchange, XO Swap and ChangeNOW
+      as swap partners; the help article adds DEX aggregators 1inch, XY Finance and Unizen; the swap is
+      confirmed by pressing the card button.
+    sources:
+      - src-coolwallet-page-swap
+      - src-coolwallet-help-how-to-exchange-crypto-wallet
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/pages/swap
+  - id: ev-032
+    statement:
+      CoolWallet's Buy Crypto page names MoonPay, Simplex and Banxa as providers, states that each
+      provider requires KYC, and gives provider-dependent limits (minimum about USD 30-50); no CoolBitX
+      fee or spread is stated.
+    sources:
+      - src-coolwallet-page-crypto-buy
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/pages/crypto-buy
+  - id: ev-033
+    statement:
+      CoolWallet's Earn page lists staking for BTC, ETH, XRP, DOT, ADA, TRX, SOL, ATOM, XTZ and
+      stablecoins on the Pro, each shown at "APY 3.60%", with partners Kiln and Lombard.
+    sources:
+      - src-coolwallet-page-staking
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/pages/staking
+  - id: ev-034
+    statement:
+      No CoolBitX swap, buy or staking fee schedule was found on the swap, buy, staking or product
+      pages retrieved on 10 Oct 2026.
+    sources:
+      - src-coolwallet-page-swap
+      - src-coolwallet-page-crypto-buy
+      - src-coolwallet-page-staking
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/pages/swap
+  - id: ev-035
+    statement:
+      CoolWallet Terms of Service name CoolBitX Ltd. as owner of coolwallet.io and seller; §15.8
+      states the terms are governed by the laws of the Republic of China (Taiwan) with exclusive jurisdiction
+      of Taiwanese courts; no register number is given. The Shopify shop metadata lists city "George Town"
+      with country TW.
+    sources:
+      - src-coolwallet-terms-of-service
+      - src-coolwallet-shop-meta
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/policies/terms-of-service
+  - id: ev-036
+    statement:
+      The ESMA interim MiCA CASP register (retrieved 10 Oct 2026) lists MoonPay Europe B.V. (AFM),
+      Nuvei Liquidity UAB trading as Simplex (Bank of Lithuania) and EU Internet Ventures B.V. trading as
+      Banxa (AFM); it has no entry for Changelly, ChangeHero, SwapKit, n.exchange, XO Swap, ChangeNOW, Kiln,
+      Lombard or CoolBitX.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-10'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-037
+    statement:
+      CoolWallet Privacy Policy (last updated 20 Aug 2025) states it collects device and browser
+      information, network connection data and IP address, uses cookies for analytics and shares data with
+      vendors for data analytics and with marketing partners.
+    sources:
+      - src-coolwallet-privacy-policy
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/policies/privacy-policy
+  - id: ev-038
+    statement:
+      The Google Play data safety section for com.coolbitx.cwsapp (10 Oct 2026) states the developer
+      declares no data collected and no data shared, with data encrypted in transit.
+    sources:
+      - src-gplay-datasafety-com-coolbitx-cwsapp
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/datasafety?id=com.coolbitx.cwsapp
+  - id: ev-039
+    statement:
+      'The App Store privacy label of CoolWallet (id1328764142) lists "Data Not Linked to You":
+      Identifiers (User ID) and Diagnostics (Crash Data, Performance Data) used for analytics and app functionality;
+      this differs from the Google Play declaration of no data collected.'
+    sources:
+      - src-apple-appstore-page-coolwallet
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/us/app/coolwallet/id1328764142
+  - id: ev-040
+    statement:
+      'Companion app CoolWallet 4.33.2: App Store (released 9 Oct 2026, seller CoolBitX Technology
+      Ltd., iOS 15.6+) available in the US, GB, DE, AT, CH and ES storefronts; Google Play com.coolbitx.cwsapp
+      version 4.33.2 updated 8 Oct 2026, 100,000+ installs, developer CoolBitX Technology.'
+    sources:
+      - src-apple-lookup-coolwallet
+      - src-gplay-listing-com-coolbitx-cwsapp
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1328764142&country=de
+  - id: ev-041
+    statement:
+      CoolWallet help article (18 Nov 2024) states custom networks (EVM, by network name, chain
+      ID and RPC URL) are available on CoolWallet Pro; no own Bitcoin node (Electrum server, Bitcoin Core)
+      or Tor option is documented.
+    sources:
+      - src-coolwallet-help-add-custom-network-coolwallet
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/help-center/add-custom-network-coolwallet
+  - id: ev-042
+    statement:
+      CoolWallet states that all transactions must be confirmed with a physical button push on
+      the card, and the swap guide states the card display shows "sent" after authorization; the card has
+      an e-paper display.
+    sources:
+      - src-coolwallet-page-walletconnect
+      - src-coolwallet-help-how-to-exchange-crypto-wallet
+      - src-coolwallet-help-create-wallet
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/pages/walletconnect
+  - id: ev-043
+    statement:
+      The product page lists 11 supported languages (English, Traditional and Simplified Chinese,
+      Japanese, Turkish, Russian, Korean, French, Spanish, Thai, Arabic); German is not listed; the App
+      Store lists the same 11 languages.
+    sources:
+      - src-coolwallet-pro-product-page
+      - src-apple-lookup-coolwallet
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/products/coolwallet-pro
+  - id: ev-044
+    statement:
+      The CoolWallet help centres help.coolwallet.io and help-center.coolwallet.io returned a bot-check
+      page (HTTP 403) to the shell; coolwallet.io hosts about 70 help-center articles (English), the latest
+      Pro-relevant ones dated Nov 2024 to Mar 2026; support is by e-mail support@coolbitx.com.
+    sources:
+      - src-coolwallet-help-what-is-coolwallet-pro
+      - src-coolwallet-terms-of-service
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/blogs/help-center/what-is-coolwallet-pro
+  - id: ev-045
+    statement:
+      The product page states CoolWallet Pro supports over 30 main chains incl. Bitcoin, Ethereum,
+      BNB Smart Chain, Polygon, Solana, Kaspa, Toncoin, Dogecoin, Avalanche C-Chain, Arbitrum, Optimism,
+      Tezos, Cardano, Tron, Aptos, Polkadot, Cosmos, XRP Ledger, Stellar and Litecoin, and ERC-20, BEP-20,
+      TRC-20, SPL, Jetton and Sui custom tokens plus ERC-721/1155 NFTs.
+    sources:
+      - src-coolwallet-pro-product-page
+    retrieved_on: '2026-10-10'
+    url: https://www.coolwallet.io/products/coolwallet-pro
+  - id: ev-046
+    statement:
+      The INTERPOL Innovation Centre forensic list (secondary) lists CoolBitX, Taiwan, with CoolWallet
+      S and CoolWallet Pro as Bluetooth-only cards that use NFC to charge.
+    sources:
+      - src-interpol-hardwarewallets-df-list
+    retrieved_on: '2026-10-10'
+    url: https://github.com/INTERPOL-Innovation-Centre/HardwareWallets_DF_List/blob/main/README.md
+  - id: ev-047
+    statement:
+      The Exodus Privacy report for com.coolbitx.cwsapp was not retrieved (Exodus serves anti-scraper
+      pages to the shell).
+    sources:
+      - src-gplay-datasafety-com-coolbitx-cwsapp
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.coolbitx.cwsapp/latest/
+  - id: ev-048
+    statement:
+      The SE firmware changelog version 336 (20 Feb 2024) adds "Shamir separate and derive" commands;
+      no user documentation of Shamir/SLIP-39 backup for the Pro was found on coolwallet.io.
+    sources:
+      - src-github-coolbitx-coolwallet-pro-se
+    retrieved_on: '2026-10-10'
+    url: https://github.com/CoolBitX-Technology/coolwallet-pro-se
+  - id: ev-049
+    statement:
+      'Exodus Privacy report for com.coolbitx.cwsapp (the companion app), version 4.4.5, created
+      Aug. 23, 2025, 9:04 p.m.: 7 tracker code signatures found (Google AdMob, Google CrashLytics, Google
+      Firebase Analytics, Huawei Mobile Services (HMS) Core, MixPanel, OneSignal, Sentry) and 45 declared
+      permissions. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-coolbitx-cwsapp
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.coolbitx.cwsapp/latest/
+  - id: ev-050
+    statement:
+      "CoolWallet shop with the storefront localised to Germany (Shopify.country 'DE', retrieved
+      14 Oct 2026): CoolWallet Pro at $149.00 for all 17 variants (products JSON, currency USD); the cart
+      states 'Taxes and shipping calculated at checkout' (the 'Tax included' note seen on 10 Oct 2026
+      with the TW store was not shown); the Terms of Service state prices are ex-works and exclude local
+      taxes (ev-002)."
+    sources:
+      - src-coolwallet-pro-product-page
+      - src-coolwallet-terms-of-service
+    retrieved_on: '2026-10-14'
+    url: https://www.coolwallet.io/products/coolwallet-pro
+  - id: ev-051
+    statement:
+      'Conversion for Germany: ECB euro reference rate of 13 Oct 2026 (last published before retrieval
+      on 14 Oct), 1 EUR = USD 1.1188; USD 149.00 treated as excluding VAT per the terms = EUR 133.18, plus
+      19 % VAT = EUR 158.48.'
+    sources:
+      - src-ecb-euro-reference-rates
+    retrieved_on: '2026-10-14'
+    url: https://data.ecb.europa.eu/data/datasets/EXR
+  - id: ev-052
+    statement:
+      'Taiwan company register (GCIS open-data API, Ministry of Economic Affairs, retrieved 14
+      Oct 2026): 英屬開曼群島商庫幣科技有限公司 (Cayman Islands company CoolBitX, registered in Taiwan), business accounting
+      no. 56607021, status 核准登記 (registration approved, active), registered by the Administration of Commerce,
+      address 9F, No. 101, Sec. 2, Nanjing E. Rd., Zhongshan District, Taipei, set up 7 Apr 2017 (ROC 106-04-07),
+      last change 27 Jun 2025.'
+    sources:
+      - src-gcis-company-search-coolbitx
+    retrieved_on: '2026-10-14'
+    url: https://data.gcis.nat.gov.tw/od/data/api/6BBA2268-1367-4B42-9CCA-BC17499EBE8C
+  - id: ev-053
+    statement:
+      "EU sales route (14 Oct 2026): the Terms of Service name CoolBitX Ltd. as seller with Taiwanese
+      law and the Taipei District Court, and refer purchases through 'other resellers or channels' to
+      those sellers' own policies; the product page links Amazon UK, DE and US listings (ev-004). No CoolBitX
+      entity, appointed distributor or representative in the EU, EEA or Switzerland is named."
+    sources:
+      - src-coolwallet-terms-of-service
+      - src-coolwallet-pro-product-page
+    retrieved_on: '2026-10-14'
+    url: https://www.coolwallet.io/policies/terms-of-service
+  - id: ev-054
+    statement:
+      "Programs naming CoolWallet (14 Oct 2026): Ethereum-compatible: Rabby (wallet brand 'CoolWallet',
+      category hardware, connection type QR code, no model named) and the MetaMask hardware-wallet hub ('How
+      to connect CoolWallet to MetaMask', no model named); Bitcoin and others: none in Sparrow WalletModel,
+      HWI, Specter, Electrum plugins, Bitcoin Safe, Bitcoin Keeper, Liana async-hwi; BlueWallet only lists
+      a 'Coolwallet S' derivation path for seed import."
+    sources:
+      - src-github-rabby-constants
+      - src-metamask-support-hardware-wallets
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-hwi-device-support-table
+      - src-github-specter-desktop-devices
+      - src-github-electrum-plugins
+      - src-github-bitcoin-safe-readme
+      - src-github-bitcoin-keeper-source
+      - src-github-async-hwi
+      - src-github-bluewallet-multisig-cosigner
+    retrieved_on: '2026-10-14'
+    url: https://github.com/RabbyHub/Rabby/blob/develop/src/constant/index.ts
+  - id: ev-055
+    statement:
+      'Tracker report recency: the latest Exodus Privacy report on record for com.coolbitx.cwsapp
+      is for version 4.4.5, created 23 Aug 2025 (ev-049), more than 12 months before 14 Oct 2026 (current
+      app 4.33.2).'
+    sources:
+      - src-exodus-privacy-com-coolbitx-cwsapp
+    retrieved_on: '2026-10-14'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.coolbitx.cwsapp/latest/
+  - id: ev-056
+    statement: >-
+      The CoolWallet support centre (help.coolwallet.io), opened in a browser on 14 Oct 2026, offers
+      the languages English, Chinese (Traditional) and Japanese, no German or Spanish; support is by
+      ticket form; the most popular articles show modification dates including 2 Apr 2026 ("Sending &
+      Receiving Crypto") and 14 Oct 2025.
+    sources:
+      - src-coolwallet-help-centre-home
+    retrieved_on: '2026-10-14'
+    url: https://help.coolwallet.io/en/support/home

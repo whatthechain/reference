@@ -1,0 +1,360 @@
+product_id: hardware-wallets/ledger-flex
+method_version: 1.5.0
+criteria:
+  security:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-017
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-106
+      - ev-107
+    sub_scores:
+      secure-element: 75
+      open-source: 25
+      audits: 0
+      track-record: 50
+      multisig-support: 100
+    reasons:
+      secure-element:
+        reason:
+          Maker names ST33K1M5 (CC EAL6+); NSCIB-CC-2300056-03 covers ST33K1M5C/T at EAL6+, matched by chip model (revision
+          not named by the maker, so the model certificate counts).
+        not_higher:
+          No device-level certificate (no CSPN for the Flex) and no published attack research on the Flex or its
+          chip.
+      open-source:
+        reason:
+          Ledger OS runs on the secure element and is closed, while Ledger Wallet (MIT), the on-device apps and the
+          SDK (Apache-2.0) are public.
+        not_higher: Ledger OS, which runs on the secure element, is closed.
+      audits:
+        reason:
+          No third-party audit of the Flex or its firmware found after a recorded search of eight places; only Ledger-internal
+          reviews (LSB 024/025).
+        not_higher: No maker statement of an independent audit of the Flex or its firmware.
+      track-record:
+        reason:
+          Within 36 months, LSB 024 (Ethereum array truncation, rated High by Ledger) took 150 days from report to fix
+          and LSB 025 (approval signed without display, so critical) took 119 days. All fixed; the 2020 customer-data breach
+          is older than the window, and Connect Kit (2023) was a dApp library, not device firmware.
+        not_higher: LSB 024 and LSB 025 took 150 and 119 days to fix, more than 90.
+      multisig-support:
+        reason:
+          Sparrow, Electrum and HWI/Specter name the Flex; the Bitcoin app registers wallet policies, shows registered
+          receive addresses and verifies change.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'
+  control:
+    score: 59
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. Each sub-score rests on Ledger's own documents (sales terms,
+      help centre, Recover page, read 9-14 Oct 2026) and is confirmed by an independent source: on-device key generation by
+      WalletScrutiny (ev-112) and the optional Recover fragments by Coincover's own FAQ (ev-110); standard paths and external
+      recovery by walletsrecovery.org (ev-039, ev-082); support per network family by the coordinators' and wallets' own
+      sources (ev-107, ev-108). No sub-score changed."
+    evidence:
+      - ev-038
+      - ev-039
+      - ev-041
+      - ev-082
+      - ev-084
+      - ev-102
+      - ev-103
+      - ev-104
+      - ev-108
+      - ev-110
+      - ev-112
+    sub_scores:
+      key-control: 50
+      exportability: 75
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys come from the SE's TRNG on the device, but the optional Ledger Recover sends three encrypted fragments
+          of the phrase to Coincover, Ledger and EscrowTech.
+        not_higher: The optional Ledger Recover service can receive encrypted fragments of the phrase.
+      exportability:
+        reason: BIP-39 with standard BIP-44/49/84/48/86 paths; walletsrecovery.org marks external recovery documented.
+        not_higher: Restore is not documented in wallets of two other makers, each named.
+      provider-dependence:
+        reason:
+          No account. Independent software covers Bitcoin, Solana (Phantom) and Ethereum by brand, not every family
+          of its 193 on-device apps.
+        not_higher: Independent software is not shown for every network family the Flex supports.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 6
+        checked_on: '2026-10-14'
+  cost:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-044
+      - ev-045
+      - ev-047
+      - ev-048
+    sub_scores:
+      device-price: 50
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason: EUR 249 including VAT in the German storefront on 2026-10-09.
+        not_higher: The price is EUR 249, above EUR 150.
+      in-app-fees:
+        reason: Terms reserve undisclosed 'Ledger Fees' on top of or inside partner fees; no percentage published.
+        not_higher: No percentage of the 'Ledger Fees' is published.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  regulatory:
+    score: 70
+    confidence: high
+    rationale:
+      'Confidence pass 2026-11-05: medium to high. Ledger SAS is verified in SIRENE/RNE against the entity and law
+      named in the terms; the providers Ledger names were checked in the ESMA MiCA register, re-read on 5 Nov 2026 (file of
+      30 Oct 2026) with the same result (ev-109). No sub-score changed.'
+    evidence:
+      - ev-048
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-054
+      - ev-055
+      - ev-109
+    sub_scores:
+      manufacturer-jurisdiction: 100
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason: Ledger SAS verified active in the French SIRENE/RNE register (529 991 119); terms name it and French law.
+      built-in-services-compliance:
+        reason:
+          Providers named; MoonPay, Ramp, Coinify, BTC Direct, Banxa and Simplex are in the MiCA register, but Transak,
+          Mercuryo, Changelly, Velora, 1inch, Kiln, Lido and others were searched for and not found.
+        not_higher:
+          No licence or registration is recorded for Transak, Mercuryo, Changelly, Velora, 1inch, Kiln, Lido and
+          others; only the MiCA register was checked.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 15
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. All three sub-scores rest on Ledger's code and privacy policy
+      and are confirmed by the WhatTheChain traffic test of Ledger Wallet desktop 4.23.0 (ev-094 to ev-096, ev-105); the tracker
+      finding by Exodus Privacy (ev-060). No sub-score changed."
+    evidence:
+      - ev-060
+      - ev-064
+      - ev-066
+      - ev-094
+      - ev-095
+      - ev-096
+      - ev-105
+    sub_scores:
+      telemetry: 0
+      address-handling: 50
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          With analytics off by default, Braze received session-start and device data before consent (traffic test of
+          Ledger Wallet 4.23.0), contrary to the consent-based policy; Exodus finds AdMob and Firebase Analytics.
+        not_higher: Observed traffic to Braze before consent contradicts the consent-based privacy policy.
+      address-handling:
+        reason:
+          Fresh receive addresses (gap 20); the traffic test shows all account addresses sent to Ledger's explorer;
+          Ledger Wallet has no own-node option.
+        not_higher: Ledger Wallet offers no setting for the user's own node or server.
+      network-connections:
+        reason:
+          Braze and Firebase were contacted with analytics off, so the setting does not disable them; the privacy policy
+          names no third-party hosts; no Tor or proxy.
+        not_higher: Braze and Firebase are contacted even with analytics off, and no setting disables them.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      address-handling:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: 82
+    confidence: medium
+    evidence:
+      - ev-069
+      - ev-075
+      - ev-077
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-092
+      - ev-093
+      - ev-098
+      - ev-099
+      - ev-100
+      - ev-101
+    sub_scores:
+      setup: null
+      error-tolerance: 75
+      recovery-flow: null
+      documentation: 100
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test (Speculos cannot run OS onboarding).
+      error-tolerance:
+        reason: Full address and amount on screen; blind signing off by default and refused until enabled.
+        not_higher:
+          Not every contract/token transaction is clear-signed and no warning for change outside the wallet was
+          shown.
+      recovery-flow:
+        reason:
+          "Setup article (27 Jul 2026): confirm 'each requested word' after writing 24 words, with no skip shown,
+          but how many words are checked is not stated; needs a unit."
+      documentation:
+        reason:
+          Current help centre in EN, DE and ES (articles dated 2026, OS 1.7.0 covered), app in EN/DE/ES, ticket and
+          e-mail support.
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  recovery:
+    score: 75
+    confidence: high
+    rationale:
+      'Confidence pass 2026-11-05: medium to high. The 24-word BIP-39 phrase (sales terms) and the optional passphrase
+      (Ledger Academy, updated 5 Aug 2026, ev-111) are maker-documented; walletsrecovery.org independently records the passphrase
+      and external recovery (ev-079, ev-082). Score unchanged.'
+    evidence:
+      - ev-079
+      - ev-080
+      - ev-081
+      - ev-082
+      - ev-111
+    reasons:
+      recovery:
+        reason: BIP-39 with passphrase, external recovery documented on walletsrecovery.org.
+        not_higher: Ledger Recover and the Recovery Key are maker formats, not SLIP-39/codex32.
+        evidence:
+          - ev-079
+          - ev-080
+          - ev-081
+          - ev-082
+          - ev-111
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 100
+    confidence: medium
+    rationale:
+      "Confidence pass 2026-11-05 (reworded in the score review of 2026-11-10): this remark concerns confidence only,
+      which stays medium; the score is unaffected, since the 100 anchor's platforms and families may be met with any software,
+      the maker's included. The three independent programs and the mobile and desktop platforms are confirmed by the programs'
+      own sources (Sparrow, Electrum, Phantom), but no independent source names the Flex for an Ethereum-compatible network
+      (MetaMask and Rabby name Ledger by brand only)."
+    evidence:
+      - ev-083
+      - ev-084
+      - ev-085
+      - ev-107
+      - ev-108
+    reasons:
+      compatibility:
+        reason:
+          'Independent programs naming the Flex: Sparrow, Electrum, Phantom and HWI/Specter; works on Windows, macOS,
+          Linux, Android and iOS and with Bitcoin, Ethereum-compatible and further families (Solana and others).'
+        evidence:
+          - ev-083
+          - ev-084
+          - ev-085
+          - ev-107
+          - ev-108
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-14'

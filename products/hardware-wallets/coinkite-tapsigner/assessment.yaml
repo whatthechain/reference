@@ -1,0 +1,308 @@
+product_id: hardware-wallets/coinkite-tapsigner
+method_version: 1.5.0
+criteria:
+  security:
+    score: 52
+    confidence: low
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-026
+      - ev-054
+      - ev-055
+    sub_scores:
+      secure-element: null
+      open-source: 25
+      audits: 0
+      track-record: 100
+      multisig-support: 75
+    reasons:
+      secure-element:
+        reason:
+          Chip vendor, model and certification are not published (searched); the maker says the card is not a 'tamper-proof
+          vault'. Countermeasures exist (PIN rate limit, factory certificate), but whether a secure element or a general-purpose
+          chip holds the key cannot be decided.
+      open-source:
+        reason: Protocol spec, cktap library and emulator are public (MIT + Commons Clause), but the card applet is closed.
+        not_higher: The card applet source is not published.
+      audits:
+        reason: No audit of the card or applet found after a recorded search of six places.
+        not_higher: No maker statement of an audit of the card or applet.
+      track-record:
+        reason:
+          "Only recorded flaw (applet 1.0.2, July 2022) is older than 36 months; the 2026 COLDCARD entropy bug does
+          not affect TAPSIGNER per the maker's advisory; no customer-data breach recorded (records retention change is not
+          an incident). Positive sources: maker advisories and the responsible-disclosure programme, which covers hardware
+          and firmware with (discretionary) rewards."
+      multisig-support:
+        reason:
+          The maker documents use as one BIP-32 cosigner via compatible coordinators; Nunchuk documents it and Sparrow
+          lists TAPSIGNER as a model (two independent coordinators, PSBT).
+        not_higher: No screen, so it cannot register a wallet or verify addresses.
+    basis:
+      secure-element:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-14'
+  control:
+    score: 54
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-008
+      - ev-019
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-042
+      - ev-045
+      - ev-052
+      - ev-055
+    sub_scores:
+      key-control: 50
+      exportability: 25
+      provider-dependence: 100
+    reasons:
+      key-control:
+        reason:
+          The key is generated on the card from its TRNG plus an app-supplied chain code (verifiable via the XPUB) and
+          no Coinkite service receives key material, but the default backup is the encrypted XPRV file captured through the
+          connected phone or computer.
+        not_higher: The default backup (the encrypted XPRV file) passes through the connected phone or computer.
+      exportability:
+        reason:
+          "No BIP-39 or SLIP-39: the backup is the maker's AES-128-CTR encrypted XPRV; a published OpenSSL command
+          (maker and Nunchuk) converts it to a standard xprv, which restored in Bitcoin Core in the 2026-10-12 emulator test."
+        not_higher: The backup is the maker's encrypted XPRV, not a BIP-39 or SLIP-39 seed.
+      provider-dependence:
+        reason:
+          No account; independent wallets (Nunchuk, Sparrow, Bitcoin Keeper) receive and sign for Bitcoin, its only
+          family. The applet has no field updates and there are no device apps, so nothing depends on maker servers; the tap
+          genuineness check can be done locally with cktap.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      provider-dependence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+  cost:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-029
+      - ev-046
+      - ev-047
+    sub_scores:
+      device-price: 100
+      in-app-fees: 100
+    reasons:
+      device-price:
+        reason:
+          USD 27.99 excl. tax = EUR 25.02 at the ECB rate, EUR 29.77 with VAT; one card plus its backup file is a usable
+          configuration.
+      in-app-fees:
+        reason: Maker publishes no app and no swap or purchase.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  regulatory:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-029
+      - ev-037
+      - ev-048
+      - ev-050
+    sub_scores:
+      manufacturer-jurisdiction: 50
+      built-in-services-compliance: 100
+    reasons:
+      manufacturer-jurisdiction:
+        reason:
+          Coinkite Inc. verified Active (Ontario corporation 2276493, Canada's Business Registries); Ontario law; EXW
+          sales from Canada.
+        not_higher:
+          No EU, EEA or Swiss entity, appointed distributor or representative is named; the 'authorized resellers'
+          list is no longer published.
+      built-in-services-compliance:
+        reason: No maker app, no built-in services.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  privacy:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-051
+    sub_scores:
+      telemetry: 100
+      address-handling: 100
+      network-connections: 100
+    reasons:
+      telemetry:
+        reason:
+          Card has no network interface and Coinkite publishes no companion software. The only maker contact is the
+          user-initiated tap genuineness page (card_ident, nonce, signature), which I do not count as telemetry.
+      address-handling:
+        reason:
+          First-named coordinator Nunchuk generates fresh deposit addresses from the BIP-32 path and libnunchuk can
+          use the user's own Electrum server or Bitcoin Core RPC for Bitcoin, the only family.
+      network-connections:
+        reason:
+          Card has no network interface and the maker publishes no network software; the factory NFC URL opens a maker
+          verification page only when tapped outside a wallet.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-031
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-043
+      - ev-044
+      - ev-053
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 25
+      documentation: 50
+    reasons:
+      setup:
+        reason: Emulator counted card commands only; no time or first receipt.
+      error-tolerance:
+        reason:
+          Card has no screen and signs a digest; the maker has no app, and whether the first-named companion (Nunchuk)
+          shows the full address and amount is not documented, so the step cannot be decided.
+      recovery-flow:
+        reason:
+          Setup creates the backup file with written guidance (the card refuses a CVC change before one backup exists),
+          but neither card nor guide includes a check during setup.
+        not_higher: Setup offers no check of the backup at all, not even a skippable one.
+      documentation:
+        reason: Current guides in English only (10 Jul 2026); support via Coinkite.
+        not_higher: Documentation is in English only; no German or Spanish version.
+    basis:
+      setup:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      recovery-flow:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  recovery:
+    score: 25
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. The maker's encrypted XPRV scheme and its decryption path (ev-023,
+      ev-035) are confirmed by Nunchuk's own guide (ev-042) and by the WhatTheChain emulator restore test (ev-045). Score
+      unchanged."
+    evidence:
+      - ev-023
+      - ev-035
+      - ev-042
+      - ev-045
+    reasons:
+      recovery:
+        reason:
+          Recovery uses the maker's own scheme (encrypted XPRV file plus printed key) with a documented path that does
+          not need the maker (OpenSSL decryption, confirmed in our restore test).
+        not_higher: No standard seed.
+        evidence:
+          - ev-023
+          - ev-035
+          - ev-042
+          - ev-045
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. Nunchuk, Sparrow and Bitcoin Keeper name TAPSIGNER in their own
+      source or guides (ev-055); Bitcoin-only is the maker's statement (ev-039). Score unchanged."
+    evidence:
+      - ev-026
+      - ev-039
+      - ev-055
+    reasons:
+      compatibility:
+        reason: Nunchuk, Sparrow and Bitcoin Keeper name TAPSIGNER in their own source or guides; Bitcoin only by design.
+        not_higher: TAPSIGNER supports only Bitcoin, with no Ethereum-compatible or further network family.
+        evidence:
+          - ev-026
+          - ev-039
+          - ev-055
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-14'

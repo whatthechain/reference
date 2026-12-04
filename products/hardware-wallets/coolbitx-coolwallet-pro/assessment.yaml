@@ -1,0 +1,330 @@
+product_id: hardware-wallets/coolbitx-coolwallet-pro
+method_version: 1.5.0
+criteria:
+  security:
+    score: 30
+    confidence: low
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-029
+    sub_scores:
+      secure-element: 50
+      open-source: 25
+      audits: 25
+      track-record: null
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason: Maker states a CC EAL6+ NXP secure element in which keys and signing stay.
+        not_higher: No chip model or certificate id is published, so no certificate can be matched.
+      open-source:
+        reason:
+          The SE Java Card applet source is published (non-commercial licence) but depends on a private crypto library;
+          the MCU firmware and the CoolWallet app are closed; only the SDK is open (Apache-2.0).
+        not_higher:
+          The current MCU firmware and the CoolWallet app are closed, and the published applet needs a private crypto
+          library to build.
+      audits:
+        reason:
+          Maker claims independent penetration testing and formal analysis without naming a lab or publishing a report
+          (searched seven places).
+        not_higher: No audit report or summary is public, and no lab is named.
+      track-record:
+        reason:
+          No CVE and no issue recorded for the Pro; the disclosed issues (2020) concern the CoolWallet S and are older
+          than 36 months. There is no advisory page, no published bounty programme (only an e-mail address in a licence) and
+          no independent research on the Pro, so the positive source is missing.
+      multisig-support:
+        reason:
+          No multisig, PSBT or coordinator support documented; HWI, Sparrow and walletsrecovery.org (S) show none (searched
+          nine places).
+        not_higher: No multisig is documented, not even through the CoolWallet app.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      multisig-support:
+        status: not_found
+        independent_sources: 2
+        checked_on: '2026-10-12'
+  control:
+    score: 44
+    confidence: low
+    evidence:
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-030
+      - ev-054
+    sub_scores:
+      key-control: 50
+      exportability: 50
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          Keys can be generated on the card, but setup also offers phone generation (words shown in the app) and restore
+          is always entered in the app.
+        not_higher: Restore is always entered in the phone app, and app generation shows the words on the phone.
+      exportability:
+        reason:
+          BIP-39 phrases, but Bitcoin uses 'Custom Segwit' (P2SH-SegWit on a P2PKH path) and no native SegWit; walletsrecovery.org
+          records the custom path for the S.
+        not_higher: Bitcoin uses a custom derivation path with no native SegWit, so not every asset restores on standard paths.
+      provider-dependence:
+        reason:
+          No account; setup, recovery and use run only through the CoolWallet App and its back ends. Rabby and the MetaMask
+          hub support the CoolWallet brand by QR without naming the Pro.
+        not_higher: No independent software is confirmed for receiving and signing with the Pro on any network family.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      provider-dependence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  cost:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-050
+      - ev-051
+    sub_scores:
+      device-price: 50
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason:
+          USD 149.00 for German visitors on 14 Oct 2026, ex-works and excluding taxes per the terms; the ECB rate of
+          13 Oct 2026 gives EUR 133.18 net, EUR 158.48 with VAT.
+        not_higher: The price with VAT is EUR 158.48, above EUR 150.
+      in-app-fees:
+        reason:
+          Swaps, purchases and staking through named partners; no CoolBitX fee or spread disclosure found on any page
+          searched.
+        not_higher: CoolBitX publishes neither a fee or spread of its own nor its share of the total.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  regulatory:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-036
+      - ev-052
+      - ev-053
+    sub_scores:
+      manufacturer-jurisdiction: 50
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason:
+          CoolBitX Ltd. (Cayman company, business accounting no. 56607021) verified active in Taiwan's GCIS register;
+          Taiwanese law; sells to EU readers from its own shop and Amazon listings.
+        not_higher:
+          No EU, EEA or Swiss entity, appointed distributor or representative is named; Amazon listings are not
+          shown to be an appointed distributor.
+      built-in-services-compliance:
+        reason:
+          Partners are named; MoonPay, Simplex (Nuvei) and Banxa are in the MiCA register, but the swap partners (Changelly,
+          ChangeNOW and others) and staking partners (Kiln, Lombard) were searched for and not found in it.
+        not_higher:
+          No licence or registration in any official register is recorded for the swap partners or for Kiln and
+          Lombard.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+  privacy:
+    score: null
+    confidence: null
+    evidence:
+      - ev-024
+      - ev-026
+      - ev-037
+      - ev-039
+      - ev-041
+      - ev-049
+    sub_scores:
+      telemetry: 0
+      address-handling: null
+      network-connections: null
+    reasons:
+      telemetry:
+        reason:
+          The privacy policy states data are shared with vendors for analytics and with marketing partners; Exodus (2025)
+          found AdMob, Firebase Analytics, Mixpanel and OneSignal.
+        not_higher: The privacy policy allows sharing data with analytics vendors and marketing partners.
+      address-handling:
+        reason:
+          Receive addresses are added manually in the app; fresh-address policy and backends are undocumented; needs
+          test.
+      network-connections:
+        reason: No own Bitcoin node or Tor option; app back ends undocumented and no traffic test, so no step can be established.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      address-handling:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-013
+      - ev-021
+      - ev-025
+      - ev-027
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-056
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: null
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test.
+      error-tolerance:
+        reason: E-paper display and button; what the card shows (address, amount) and clear vs blind signing are undocumented.
+      recovery-flow:
+        reason:
+          Creation includes a check (sum of the numbers, or word order), but whether it can be skipped is not observed;
+          needs a test.
+      documentation:
+        reason:
+          Support centre current (articles modified in 2026) in English, Chinese and Japanese only, with tickets; the
+          app has Spanish but not German.
+        not_higher:
+          Of English, German and Spanish, the documentation is in English only; the app has Spanish, so a German
+          or Spanish help centre is missing.
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  recovery:
+    score: 50
+    confidence: low
+    evidence:
+      - ev-020
+      - ev-023
+      - ev-024
+      - ev-048
+    reasons:
+      recovery:
+        reason:
+          BIP-39 phrase restorable without the maker via the published number-to-word map, but with non-standard Bitcoin
+          derivation and no documented passphrase for the Pro. Shamir commands exist in the SE firmware without user documentation
+          and are not offered at setup.
+        not_higher: No passphrase option is documented for the Pro, and Bitcoin derivation is non-standard.
+        evidence:
+          - ev-020
+          - ev-023
+          - ev-024
+          - ev-048
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+  compatibility:
+    score: 25
+    confidence: low
+    evidence:
+      - ev-029
+      - ev-040
+      - ev-054
+    reasons:
+      compatibility:
+        reason:
+          Works with the CoolWallet App on Android and iOS; Rabby and MetaMask name only the CoolWallet brand, not the
+          Pro.
+        not_higher: No independent wallet program is confirmed for this model.
+        evidence:
+          - ev-029
+          - ev-040
+          - ev-054
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'

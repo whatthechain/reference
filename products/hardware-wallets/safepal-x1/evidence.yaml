@@ -1,0 +1,622 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-10). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/safepal-x1
+items:
+  - id: ev-001
+    statement:
+      SafePal firmware download page (retrieved 10 Oct 2026) lists X1 firmware V1.0.34 dated 08/10/2026
+      (mm/dd/yyyy, i.e. 10 Aug 2026), "Supports XRP tokens. Optimized user experience."
+    sources:
+      - src-safepal-firmware-download-page
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/upgrade
+  - id: ev-002
+    statement:
+      SafePal X1 Firmware Upgrade History (edited 23 Apr 2026) lists V1.0.32 (22 Apr 2026), V1.0.31
+      (26 Jan 2026), V1.0.30 (29 Dec 2025) and earlier releases back to V1.0.3 (13 Sep 2023); V1.0.33 and
+      V1.0.34 are not yet listed.
+    sources:
+      - src-safepal-help-x1-firmware-history
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/18732453314715
+  - id: ev-003
+    statement:
+      SafePal store page (10 Oct 2026) lists the SafePal X1 at USD 69.99 "VAT and duty excluded"
+      with an Add To Cart button.
+    sources:
+      - src-safepal-store-page
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/store
+  - id: ev-004
+    statement:
+      The German-language storefront path (safepal.com/de/store, 10 Oct 2026) shows the same USD
+      price for the X1 (USD 69.99); no per-country or EUR/GBP/CHF price is displayed.
+    sources:
+      - src-safepal-store-page
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/de/store
+  - id: ev-005
+    statement:
+      SafePal Shipping Policy (10 Oct 2026) lists standard shipping to the United States (USD 15),
+      the United Kingdom (USD 11), Germany (USD 11) and Spain (USD 10), 5-8 business days, free for 2+ products;
+      customs, duties and taxes are borne by the customer.
+    sources:
+      - src-safepal-shipping-policy
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/about/shipping
+  - id: ev-006
+    statement:
+      SafePal help article "Countries and Regions Available for Shipping" (edited 27 Jul 2026)
+      lists Austria, Germany, Spain (50 of 52 provinces), Switzerland, the United Kingdom and the United
+      States (51 of 62 states/territories) for standard shipping; the shipping policy applies to all SafePal
+      hardware products.
+    sources:
+      - src-safepal-help-shipping-countries
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/20151246730011
+  - id: ev-007
+    statement:
+      SafePal X1 product page (10 Oct 2026) lists an "EAL6+ independent secure element", true random
+      number generator, security sensors and self-destruct mechanism; Bluetooth 5.0; 12-button keypad plus
+      D-pad; 1.8-inch monochrome 128x64 LCD; 200 mAh battery; USB-C charging (maker statements).
+    sources:
+      - src-safepal-x1-product-page
+      - src-safepal-store-page
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/store/x1
+  - id: ev-008
+    statement:
+      The X1 product page carries the badge "100% air-gapped signing" while the same page describes
+      Bluetooth 5.0 signing; SafePal's help article calls the X1 a Bluetooth wallet that is "not a replacement
+      for the QR-code air-gapped S1".
+    sources:
+      - src-safepal-x1-product-page
+      - src-safepal-help-x1-bluetooth-vs-qr
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/store/x1
+  - id: ev-009
+    statement: No SafePal page retrieved names the X1 secure-element vendor, model or certificate id.
+    sources:
+      - src-safepal-x1-product-page
+      - src-safepal-help-centre-articles-api
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/store/x1
+  - id: ev-010
+    statement:
+      WalletScrutiny's previous X1 review (8 Jan 2024) describes the X1 as using a "Secure Chip
+      EAL5+"; the current page lists a "CC EAL6+ secure element" from the maker website.
+    sources:
+      - src-walletscrutiny-hw-safepalx1
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/safepalx1/
+  - id: ev-011
+    statement:
+      SafePal states that the X1 generates a unique key when paired with the SafePal App, that
+      pairing uses ECDH to agree an AES key and that all subsequent App-X1 traffic is AES-encrypted; PIN
+      entry on the device approves each transaction (maker claims, 2023-2024).
+    sources:
+      - src-safepal-help-x1-bluetooth-vs-qr
+      - src-safepal-help-x1-bluetooth-security
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/28379038941595
+  - id: ev-012
+    statement:
+      GitHub repository SafePalWallet/safepal-x1 (cloned 10 Oct 2026) is GPL-3.0, has a README
+      with only the project name and no tags; the latest commit 0af1a14 "V1.0.33" is dated 15 Jul 2026 (previous
+      V1.0.32, 28 Apr 2026); the shipped firmware V1.0.34 (10 Aug 2026) has no matching commit.
+    sources:
+      - src-github-safepalwallet-safepal-x1
+    retrieved_on: '2026-10-10'
+    url: https://github.com/SafePalWallet/safepal-x1
+  - id: ev-013
+    statement:
+      'WalletScrutiny (page last updated 9 Oct 2026) gives the SafePal X1 the verdict "nosource":
+      its 8 Dec 2024 update states the repository has no build instructions, issues go unanswered and firmware
+      releases were not reflected in the repository.'
+    sources:
+      - src-walletscrutiny-hw-safepalx1
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/safepalx1/
+  - id: ev-014
+    statement:
+      SafePal describes the X1 as "the first open-source bluetooth hardware wallet by SafePal"
+      and "fully open-sourced" (maker statements); WalletScrutiny contests this (verdict nosource).
+    sources:
+      - src-safepal-x1-product-page
+      - src-walletscrutiny-hw-safepalx1
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/store/x1
+  - id: ev-015
+    statement:
+      WalletScrutiny records for the X1 that private keys are generated and held by the user and
+      that the user can verify and approve transactions on the device.
+    sources:
+      - src-walletscrutiny-hw-safepalx1
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/safepalx1/
+  - id: ev-016
+    statement:
+      The companion app repository SafePalWallet/safepal-app ("Core Version", GPL-3.0) has its
+      last commit on 21 Sep 2023 while the shipped app is 4.11.11; WalletScrutiny lists the SafePal mobile
+      app as not verifiable.
+    sources:
+      - src-github-safepalwallet-safepal-app
+      - src-walletscrutiny-mobile-io-safepal-wallet
+    retrieved_on: '2026-10-10'
+    url: https://github.com/SafePalWallet/safepal-app
+  - id: ev-017
+    statement:
+      Among SafePal's 448 English help-centre articles (10 Oct 2026) none contains a hardware or
+      firmware audit report or a bug bounty programme; SafePal's security page names no audit.
+    sources:
+      - src-safepal-help-centre-articles-api
+      - src-safepal-secure-page
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/api/v2/help_center/en-us/articles.json
+  - id: ev-018
+    statement: NVD CVE API keyword search for "safepal" returned 0 results on 10 Oct 2026.
+    sources:
+      - src-nvd-search-safepal
+    retrieved_on: '2026-10-10'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=safepal
+  - id: ev-019
+    statement:
+      The Kraken Security Labs research of Feb 2021 covers the S1 (embedded Linux SoC) only; no
+      published security research on the X1 hardware was found.
+    sources:
+      - src-kraken-blog-safepal-s1-flaws-2021
+    retrieved_on: '2026-10-10'
+    url: https://blog.kraken.com/product/security/kraken-security-labs-finds-flaws-in-safepal-s1-hardware-wallet
+  - id: ev-020
+    statement:
+      SafePal disclosed on 16 Aug 2026 that an authorization flaw in an order-tracking plug-in
+      exposed order data (name, e-mail, shipping address, phone, purchase details) of about 39,798 customers
+      who ordered between 2 Mar 2025 and 11 Apr 2026; seed phrases, keys and wallet passwords were not involved.
+    sources:
+      - src-safepal-blog-security-update
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/blog/security-update
+  - id: ev-021
+    statement:
+      ForkLog (secondary, Aug 2026) reports the same SafePal order-data incident with about 40,000
+      affected customers.
+    sources:
+      - src-forklog-safepal-data-breach-2026
+    retrieved_on: '2026-10-10'
+    url: https://forklog.com/en/safepal-reports-data-breach-affecting-approximately-40000-users/
+  - id: ev-022
+    statement:
+      SafePal states all SafePal hardware wallets verify firmware before upgrade, that firmware
+      is downloaded from safepal.com after entering the device SN and that each version carries a SHA-256
+      value; X1 upgrades are done via a PC (virtual disk), not via mobile.
+    sources:
+      - src-safepal-x1-upgrade-page
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/upgrade/x1
+  - id: ev-023
+    statement:
+      SafePal describes a device authentication mechanism for S1, S1 Pro and X1 that reports whether
+      the device is genuine and has been used before; the X1 is activated through the SafePal App (app 4.2.0+),
+      which then shows the SN and activation time.
+    sources:
+      - src-safepal-help-device-authentication
+      - src-safepal-help-x1-activate
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/17179100207899
+  - id: ev-024
+    statement:
+      A full-text search of the 448 SafePal help articles (10 Oct 2026) finds no mention of multisig,
+      multi-signature, PSBT, Sparrow or Electrum.
+    sources:
+      - src-safepal-help-centre-articles-api
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/api/v2/help_center/en-us/articles.json
+  - id: ev-025
+    statement:
+      The HWI device support table (bitcoin-core/HWI) and Sparrow's WalletModel list (sparrowwallet/drongo)
+      do not include SafePal devices (retrieved 10 Oct 2026).
+    sources:
+      - src-github-hwi-device-support-table
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitcoin-core/HWI/blob/master/docs/devices/index.rst
+  - id: ev-026
+    statement:
+      The X1 User Manual (edited 21 Nov 2024) states that to use an X1 "you need to pair it with
+      the SafePal App"; activation, wallet adding and transaction syncing run through the app over Bluetooth.
+    sources:
+      - src-safepal-help-x1-user-manual
+      - src-safepal-help-x1-activate
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/18121204766491
+  - id: ev-027
+    statement:
+      SafePal states that the hardware wallet stores the private key in an offline device, that
+      SafePal does not store or access private keys and that it cannot retrieve assets if the mnemonic is
+      lost.
+    sources:
+      - src-safepal-help-hardware-vs-software-wallet
+      - src-safepal-help-mnemonic-phrase
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/360052249972
+  - id: ev-028
+    statement:
+      SafePal's iCloud/Google Drive backup feature applies only to software-wallet addresses and
+      is not provided for SafePal hardware wallets.
+    sources:
+      - src-safepal-help-cloud-backup-feature
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/16531227730843
+  - id: ev-029
+    statement:
+      SafePal states that S1 and X1 both use BIP39/44 mnemonics and an S1 wallet can be restored
+      on the X1 via its mnemonic; SafePal mnemonics are 12, 15, 18 or 24 words depending on the choice at
+      creation.
+    sources:
+      - src-safepal-help-import-s1-to-x1
+      - src-safepal-help-mnemonic-phrase
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/18969780702235
+  - id: ev-030
+    statement:
+      SafePal publishes derivation paths per coin, e.g. BTC m/44h/0h/0h, m/49h/0h/0h, m/84h/0h/0h
+      and ETH m/44h/60h/0h (edited 30 Mar 2023).
+    sources:
+      - src-safepal-help-derivation-paths
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/360053299631
+  - id: ev-031
+    statement:
+      The X1 product page lists passphrase support; SafePal's passphrase article describes passphrases
+      of up to 60 case-sensitive characters creating separate wallets under one mnemonic.
+    sources:
+      - src-safepal-x1-product-page
+      - src-safepal-help-s1-passphrase
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/store/x1
+  - id: ev-032
+    statement:
+      SafePal states that a non-BIP39/44 mnemonic cannot be recovered in SafePal and that a missing
+      passphrase or wrong word order yields a different wallet.
+    sources:
+      - src-safepal-help-wrong-wallet-recovered
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/4403977331739
+  - id: ev-033
+    statement:
+      SafePal Terms of Service (last updated 5 Sep 2024) allow SafePal to terminate the Service
+      immediately and without notice, and to restrict "Excluded Persons" at its discretion.
+    sources:
+      - src-safepal-terms-of-service
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/about/terms
+  - id: ev-034
+    statement:
+      SafePal Swap & Bridge Fee article (edited 26 May 2025) states a 0.2% SafePal fee on each
+      swap and bridge order, excluding gas and third-party fees; providers include CEX channels Binance
+      (KYC) and MEXC.
+    sources:
+      - src-safepal-help-swap-bridge-fee
+      - src-safepal-help-swap-providers
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/360061264311
+  - id: ev-035
+    statement:
+      SafePal help articles name MoonPay (default), Simplex and Bifinity as Buy Crypto providers;
+      the Terms reference BTC Direct terms and Fiat24 for banking and card services.
+    sources:
+      - src-safepal-help-buy-moonpay
+      - src-safepal-terms-of-service
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/10061377904923
+  - id: ev-036
+    statement:
+      SafePal fee article for the Fiat24 IBAN and Mastercard (edited 25 Jul 2026) states 0% standard
+      top-up fee, 1% FX fee on non-USD card transactions and no account fees.
+    sources:
+      - src-safepal-help-fiat-gateway-fees
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/22647224575643
+  - id: ev-037
+    statement:
+      SafePal Terms of Service (5 Sep 2024) and Privacy Policy (16 Aug 2026) name SkyGenesis Holdings
+      Limited as "SafePal"; neither states a country of incorporation, register number or governing law;
+      the iOS app seller is SAFEPAL LTD.
+    sources:
+      - src-safepal-terms-of-service
+      - src-safepal-privacy-policy
+      - src-apple-lookup-safepal
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/about/terms
+  - id: ev-038
+    statement:
+      The ESMA interim MiCA CASP register file (retrieved 10 Oct 2026) lists MoonPay Europe B.V.
+      (AFM), Nuvei Liquidity UAB trading as Simplex (Bank of Lithuania) and BTC Direct Europe B.V. (AFM);
+      it has no entry for SafePal/SkyGenesis, Binance/Bifinity, MEXC or Fiat24.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-10'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-039
+    statement:
+      SafePal Terms §3.6 state banking and card services are provided solely by Fiat24, operated
+      by SR Saphirstein AG and regulated in Switzerland; Zefix lists SR Saphirstein AG (CHE-256.014.995,
+      Zürich, active).
+    sources:
+      - src-safepal-terms-of-service
+      - src-zefix-sr-saphirstein-ag
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/about/terms
+  - id: ev-040
+    statement:
+      SafePal Privacy Policy (last updated 16 Aug 2026) states it may collect wallet addresses,
+      transaction history and, automatically, device information, IP address, OS, ISP, timestamps, clickstream
+      data and crash logs.
+    sources:
+      - src-safepal-privacy-policy
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/about/privacy
+  - id: ev-041
+    statement:
+      Google Play data safety section for the companion app io.safepal.wallet (10 Oct 2026) states
+      the developer declares no data collected and no data shared.
+    sources:
+      - src-gplay-datasafety-io-safepal-wallet
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/datasafety?id=io.safepal.wallet
+  - id: ev-042
+    statement:
+      The App Store privacy label for SafePal (seller SAFEPAL LTD., version 4.11.11) states "Data
+      Not Collected".
+    sources:
+      - src-apple-appstore-page-safepal
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/us/app/safepal-crypto-wallet-btc-nft/id1548297139
+  - id: ev-043
+    statement:
+      SafePal help article states the SafePal App asks for location permission on Android in order
+      to use Bluetooth for the X1 connection (edited 3 Sep 2024).
+    sources:
+      - src-safepal-help-centre-articles-api
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/22155414458523
+  - id: ev-044
+    statement:
+      SafePal help article on BTC shows the app receive screen lets users switch between Bitcoin
+      addresses and select the "first address"; a default of a fresh address per receipt is not stated.
+    sources:
+      - src-safepal-help-btc-first-address
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/24295815695003
+  - id: ev-045
+    statement:
+      SafePal help articles describe custom EVM networks by RPC URL and chain ID and a choice among
+      listed DApp nodes; no own Bitcoin node (Electrum server, Bitcoin Core) or Tor option is documented.
+    sources:
+      - src-safepal-help-custom-network
+      - src-safepal-help-dapp-node-settings
+      - src-safepal-help-centre-articles-api
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/14688426876443
+  - id: ev-046
+    statement:
+      'SafePal X1 wallet creation guide (edited 12 Sep 2023): power on, choose language, Create
+      New Wallet, choose mnemonic length, write down the words, then "Verify the backup" by ticking the
+      words in order, set a PIN, name the wallet.'
+    sources:
+      - src-safepal-help-x1-create-wallet
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/18553611052827
+  - id: ev-047
+    statement:
+      'The X1 User Manual describes the quick start: install the SafePal App and finish its setup,
+      power on the X1 and choose language, connect via Bluetooth in the app, activate, create or recover
+      the wallet on the device, then confirm pairing on the X1.'
+    sources:
+      - src-safepal-help-x1-user-manual
+      - src-safepal-help-x1-activate
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/18121204766491
+  - id: ev-048
+    statement:
+      The X1 has a 1.8-inch monochrome 128x64 screen with 3 backlight levels and 12 buttons plus
+      D-pad; the maker states the larger screen shows "more transaction details"; approval is by OK button
+      and PIN on the device.
+    sources:
+      - src-safepal-x1-product-page
+      - src-safepal-help-batch-signing
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/store/x1
+  - id: ev-049
+    statement:
+      X1 firmware V1.0.16 (6 Nov 2024) added signature verification codes shown on both the app
+      and the device, which SafePal says indicate the signing data was not tampered with.
+    sources:
+      - src-safepal-help-x1-firmware-history
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/18732453314715
+  - id: ev-050
+    statement:
+      'SafePal hardware batch signing (app 4.11.6, guide edited 6 Aug 2026) is demonstrated on
+      the X1: two TRON transactions (energy lease and transfer) are each confirmed with OK and PIN.'
+    sources:
+      - src-safepal-help-batch-signing
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/53588193977371
+  - id: ev-051
+    statement:
+      The X1 product page lists 15 device languages including English, Deutsch and Español; the
+      companion iOS app lists 14 language codes incl. EN, DE and ES.
+    sources:
+      - src-safepal-x1-product-page
+      - src-apple-lookup-safepal
+    retrieved_on: '2026-10-10'
+    url: https://www.safepal.com/en/store/x1
+  - id: ev-052
+    statement:
+      SafePal help centre (Zendesk) had 448 English articles on 10 Oct 2026, with X1 articles edited
+      up to Sep 2026; support is via a ticket form; the shop states 24/7 support with replies within 48
+      hours and a 1-year warranty.
+    sources:
+      - src-safepal-help-centre-articles-api
+      - src-safepal-x1-product-page
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/api/v2/help_center/en-us/articles.json
+  - id: ev-053
+    statement:
+      'Companion app SafePal 4.11.11: App Store (released 20 Sep 2026, iOS 15.0+) in the US, GB,
+      DE, AT, CH and ES storefronts; Google Play version 4.11.11 (16 Sep 2026), 5,000,000+ installs.'
+    sources:
+      - src-apple-lookup-safepal
+      - src-gplay-listing-io-safepal-wallet
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1548297139&country=de
+  - id: ev-054
+    statement:
+      SafePal states the X1 supports 200+ blockchains; the X1 firmware history adds e.g. Taproot
+      and BRC20 (V1.0.4, Nov 2023), Bitcoin testnet and Runes (V1.0.8, Apr 2024), Kaspa (V1.0.14), Filecoin
+      (V1.0.24), WLD and HBAR (V1.0.31) and XRP tokens (V1.0.34).
+    sources:
+      - src-safepal-x1-product-page
+      - src-safepal-help-x1-firmware-history
+      - src-safepal-firmware-download-page
+    retrieved_on: '2026-10-10'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/18732453314715
+  - id: ev-055
+    statement:
+      The Exodus Privacy report for io.safepal.wallet could not be retrieved from the shell (anti-scraper
+      page); no tracker or permission list was recorded for the companion app.
+    sources:
+      - src-gplay-datasafety-io-safepal-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.safepal.wallet/latest/
+  - id: ev-056
+    statement:
+      'Exodus Privacy report for io.safepal.wallet (the companion app), version 4.11.5, created
+      July 14, 2026, 12:09 a.m.: 2 tracker code signatures found (Google CrashLytics, Google Firebase Analytics)
+      and 27 declared permissions. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-io-safepal-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.safepal.wallet/latest/
+  - id: ev-057
+    statement:
+      The German storefront safepal.com/de/store (14 Oct 2026) lists the SafePal X1 at $69.99 with
+      the note 'MwSt. und Zoll nicht miteinberechnet' (VAT and duty not included); no EUR price is shown.
+      Confirms ev-003 and ev-004.
+    sources:
+      - src-safepal-store-page-de
+    retrieved_on: '2026-10-14'
+    url: https://www.safepal.com/de/store
+  - id: ev-058
+    statement:
+      'Conversion for Germany: ECB euro reference rate of 13 Oct 2026 (last published before retrieval
+      on 14 Oct 2026), 1 EUR = 1.1188 USD: 69.99 USD = EUR 62.56; with 19 % German VAT EUR 74.44 (duty and
+      shipping of USD 11 to Germany not included).'
+    sources:
+      - src-ecb-euro-reference-rates
+    retrieved_on: '2026-10-14'
+    url: https://data.ecb.europa.eu/data/datasets/EXR
+  - id: ev-059
+    statement:
+      SafePal's help centre (Zendesk) offers 15 locales including de and es; on 14 Oct 2026 it
+      had 448 English, 293 German and 293 Spanish articles, the latest German and Spanish edits dated 28
+      Jul 2026 and the latest English edit 22 Sep 2026.
+    sources:
+      - src-safepal-help-centre-locales
+      - src-safepal-help-centre-articles-api
+      - src-safepal-help-centre-articles-api-de
+      - src-safepal-help-centre-articles-api-es
+    retrieved_on: '2026-10-14'
+    url: https://safepalsupport.zendesk.com/api/v2/help_center/locales.json
+  - id: ev-060
+    statement:
+      SafePal's firmware page (14 Oct 2026) lists SafePal X1 firmware V1.0.35 dated 12 Oct 2026
+      (SOL rent reclamation, ARC and Gravity L1 chains, bstock token trading); this research had recorded
+      V1.0.34 as current.
+    sources:
+      - src-safepal-firmware-download-page
+    retrieved_on: '2026-10-14'
+    url: https://www.safepal.com/en/upgrade
+  - id: ev-061
+    statement:
+      "SafePal X1 firmware is installed from a computer: the user downloads 'upgrade.bin' from
+      safepal.com/upgrade after entering the device serial number, puts the device into upgrade mode so
+      it appears as a virtual disk, and copies the file; no mobile upgrade. SafePal states the device has
+      a firmware verification mechanism that accepts only official firmware, and publishes a SHA-256 ID
+      per version for the user to compare. The file comes only from SafePal's website; no independent source
+      of firmware exists."
+    sources:
+      - src-safepal-x1-upgrade-page
+      - src-safepal-help-firmware-security
+      - src-safepal-help-firmware-genuine
+    retrieved_on: '2026-10-14'
+    url: https://www.safepal.com/en/upgrade/x1
+  - id: ev-062
+    statement:
+      A full-text search of SafePal's 448 English help articles (14 Oct 2026) for entropy, dice
+      and random-number input finds only the 'True Random Number Generator' article (2021), which describes
+      the device TRNG; no option for the user to add or verify entropy is documented.
+    sources:
+      - src-safepal-help-centre-articles-api
+      - src-safepal-help-trng
+    retrieved_on: '2026-10-14'
+    url: https://safepalsupport.zendesk.com/hc/en-us/articles/360047261392
+  - id: ev-063
+    statement:
+      ACRA's corporate-entity datasets (data.gov.sg, 27 files, updated 14 Oct 2026) return no entity
+      named 'SafePal' or 'SkyGenesis' (14 Oct 2026); SafePal's terms and privacy policy name SkyGenesis
+      Holdings Limited without a country or register number, so the register of incorporation is not known.
+    sources:
+      - src-acra-datagov-collection-2
+      - src-safepal-terms-of-service
+    retrieved_on: '2026-10-14'
+    url: https://api-production.data.gov.sg/v2/public/api/collections/2/metadata
+  - id: ev-064
+    statement:
+      SafePal's privacy policy (16 Aug 2026) names Prighter Group 'as our privacy representative'
+      for the European Union (GDPR contact point); the shop sells in USD with customs, duties and taxes
+      borne by the customer; the reseller page lists independent resellers in the Netherlands (BTC Direct
+      Shop, Cryptoken, Cryptomaan) among others. No EU entity or appointed distributor is named (14 Oct
+      2026).
+    sources:
+      - src-safepal-privacy-policy
+      - src-safepal-shipping-policy
+      - src-safepal-reseller-page
+    retrieved_on: '2026-10-14'
+    url: https://www.safepal.com/en/about/privacy
+  - id: ev-065
+    statement:
+      'Severity check (14 Oct 2026): no X1 vulnerability is recorded; NVD has no SafePal CVE, so
+      no rating applies.'
+    sources:
+      - src-nvd-search-safepal
+    retrieved_on: '2026-10-14'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=safepal
+  - id: ev-066
+    statement:
+      "No independent wallet program names SafePal devices (14 Oct 2026): source searches of Sparrow
+      (drongo), Electrum, Wasabi, Specter Desktop, Nunchuk Android, HWI, BlueWallet, MetaMask extension,
+      Rabby and Rainbow for 'safepal' return nothing, and Phantom's supported-hardware article does not
+      list SafePal; SafePal's help centre names no third-party wallet for the SafePal X1."
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-electrum-plugins
+      - src-github-wasabi-hardwarewalletmodels
+      - src-github-specter-desktop-devices
+      - src-github-nunchuk-android-signer-strings
+      - src-github-hwi-device-support-table
+      - src-github-metamask-extension-hardware-constants
+      - src-github-rabby-constants
+      - src-github-rainbow-en-strings
+      - src-phantom-help-supported-hardware-wallets-in-phantom
+    retrieved_on: '2026-10-14'
+    url: https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/wallet/WalletModel.java
+  - id: ev-067
+    statement:
+      "ESMA's interim MiCA CASP register (CASPS.csv, file last modified 30 Oct 2026, 392 entries)
+      re-read on 5 Nov 2026: MoonPay Europe B.V., Nuvei Liquidity UAB (Simplex) and BTC Direct Europe B.V.
+      are still listed; no entry for Binance/Bifinity, MEXC, SafePal or SkyGenesis."
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv

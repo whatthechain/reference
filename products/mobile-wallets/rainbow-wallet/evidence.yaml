@@ -1,0 +1,579 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/rainbow-wallet
+items:
+  - id: ev-001
+    statement:
+      App Store lookup API returns Rainbow - Ethereum Wallet (id 1457119021), version v2.0.46 released 2026-10-08, seller Rainbow Studio, Inc, price 0, in all six storefronts US, GB, DE, AT, CH
+      and ES.
+    sources:
+      - src-apple-lookup-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1457119021&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for me.rainbow shows version 2.0.45, last updated 16 Sep 2026, developer Rainbow Studio, Inc, 500,000+ installs, released 12 May 2022, no in-app purchases; no
+      per-country availability shown.
+    sources:
+      - src-gplay-listing-me-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=me.rainbow
+  - id: ev-003
+    statement: App Store page states the app requires iOS 15.1 or later, lists English as the only language, and is rated 13+.
+    sources:
+      - src-apple-appstore-page-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021
+  - id: ev-004
+    statement:
+      The rainbow-me/rainbow repository has release tag v2.0.46 (matching the iOS store version); the default branch at commit 2069815 (8 Oct 2026) carries Android versionName 2.0.47 in
+      android/app/build.gradle.
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/tags
+  - id: ev-005
+    statement:
+      In rainbow src/features/local-auth/keychain.ts (commit 2069815) secrets are stored with accessible = WHEN_UNLOCKED_THIS_DEVICE_ONLY (line 84); private-key storage uses access control
+      USER_PRESENCE on iOS and BIOMETRY_CURRENT_SET_OR_DEVICE_PASSCODE on Android, with storage type AES_GCM_NO_AUTH when a PIN is used and RSA otherwise (lines 496-499).
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/blob/206981573a4da4ca24985bc0819a70a17819f079/src/features/local-auth/keychain.ts#L496
+  - id: ev-006
+    statement: Rainbow help article describes locking the app on iOS 18 with the system "Require Face ID" option or a Shortcuts automation; it does not describe an in-app lock setting.
+    sources:
+      - src-rainbow-support-lock-ios
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/lock-your-rainbow-app-on-ios
+  - id: ev-007
+    statement:
+      'Coinspect Wallet Security Ranking (last updated 1 Sep 2026) lists Rainbow Android 2.0.10 at position 11 and iOS 2.0.8 at position 12 among Ethereum wallets; category results on both: dApp
+      permissions 77.5%, intent verification 64.9%, threat prevention 50.9%, physical access 52.5%.'
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-008
+    statement: The rainbow-me/rainbow repository is licensed under the GNU General Public License v3 (SPDX GPL-3.0); latest commit 2069815, 8 Oct 2026.
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/blob/206981573a4da4ca24985bc0819a70a17819f079/LICENSE
+  - id: ev-009
+    statement: Rainbow safety page states that Rainbow is open source so anyone can inspect the code.
+    sources:
+      - src-rainbow-safety-page
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/safety/is-rainbow-wallet-safe
+  - id: ev-010
+    statement: NVD keyword searches "Rainbow wallet" and "rainbow-me" (retrieved 9 Oct 2026) return 0 entries.
+    sources:
+      - src-nvd-search-rainbow-wallet
+      - src-nvd-search-rainbow-me
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=Rainbow%20wallet
+  - id: ev-011
+    statement: Rainbow help article describes adding a Ledger (Bluetooth on Nano X, Stax and Flex) to the mobile app and states that blind signing must be enabled in the Ledger Ethereum app.
+    sources:
+      - src-rainbow-support-ledger
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/add-a-wallet-from-ledger-to-rainbow
+  - id: ev-012
+    statement:
+      Rainbow Terms of Use (updated 13 Dec 2023) describe the wallet as unhosted and non-custodial, with private keys stored on the device, and state that a 12-word recovery phrase is generated
+      at wallet creation that only the user has access to.
+    sources:
+      - src-rainbow-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/terms-of-use
+  - id: ev-013
+    statement:
+      Rainbow help article on deleting the account states that keys are generated on the device, that Rainbow never has access to them, and that the manual or cloud backups are the only way to
+      recover a wallet.
+    sources:
+      - src-rainbow-support-delete-account
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/delete-your-rainbow-account
+  - id: ev-014
+    statement: In rainbow src/features/wallet/core/walletLibrary.ts (line 7) the default HD path is m/44'/60'/0'/0.
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/blob/206981573a4da4ca24985bc0819a70a17819f079/src/features/wallet/core/walletLibrary.ts#L7
+  - id: ev-015
+    statement: Rainbow help article describes exporting the secret phrase via Settings > Wallets & Backup > View Secret Phrase for each wallet group.
+    sources:
+      - src-rainbow-support-export-phrase
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/export-your-secret-phrase
+  - id: ev-016
+    statement: Rainbow help article describes importing the Rainbow secret phrase into MetaMask with "No, I already have a seed phrase".
+    sources:
+      - src-rainbow-support-export-metamask
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/export-rainbow-into-metamask
+  - id: ev-017
+    statement:
+      In rainbow src/handlers/web3.ts (lines 45-49) RPC endpoints are built on the Rainbow RPC proxy (RPC_PROXY_BASE_URL plus chain id and API key), with an optional custom endpoint passed as a
+      parameter.
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/blob/206981573a4da4ca24985bc0819a70a17819f079/src/handlers/web3.ts#L45
+  - id: ev-018
+    statement:
+      The rainbow source tree references maker hosts including api.rainbow.me, platform.p.rainbow.me, metadata.p.rainbow.me, notifications.p.rainbow.me and wcpush.p.rainbow.me (grep of src/ at
+      commit 2069815).
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/blob/206981573a4da4ca24985bc0819a70a17819f079/src/model/preferences.ts#L9
+  - id: ev-019
+    statement: Rainbow Terms of Use allow Rainbow Studio to suspend or restrict access when required by a subpoena, court or government order, or when it reasonably suspects a prohibited use.
+    sources:
+      - src-rainbow-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/terms-of-use
+  - id: ev-020
+    statement: App Store lookup returns price 0 in all six storefronts and Google Play lists me.rainbow as free without in-app purchases.
+    sources:
+      - src-apple-lookup-rainbow
+      - src-gplay-listing-me-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1457119021&country=us
+  - id: ev-021
+    statement:
+      Rainbow swap article states swaps run through the RainbowRouter contract and that the review screen shows a "Rainbow Fee", the percentage and amount Rainbow applies; the article gives no
+      fee rate.
+    sources:
+      - src-rainbow-support-swap
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/bridge-and-swap-tokens
+  - id: ev-022
+    statement:
+      In rainbow src/__swaps__/screens/Swap/components/ReviewPanel.tsx (line 77) the displayed Rainbow fee is read from the quote field feePercentageBasisPoints, i.e. it is set by the quote
+      backend, not hard-coded.
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/blob/206981573a4da4ca24985bc0819a70a17819f079/src/__swaps__/screens/Swap/components/ReviewPanel.tsx#L77
+  - id: ev-023
+    statement: Rainbow Terms of Use state that users agree to pay applicable fees including transaction fees for swaps and card or bank transfers, which may be netted from purchases.
+    sources:
+      - src-rainbow-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/terms-of-use
+  - id: ev-024
+    statement: Rainbow purchase article names Coinbase (Coinbase Pay), MoonPay and Stripe as purchase providers.
+    sources:
+      - src-rainbow-support-purchase
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/purchase-eth-on-rainbow
+  - id: ev-025
+    statement:
+      Rainbow Terms of Use name Rainbow Studio, Inc. as the contracting party with a postal address at 201 N. 8th St., Brooklyn, NY 11211, and state that Rainbow Studio is a software provider
+      not regulated by any federal or state regulatory agency.
+    sources:
+      - src-rainbow-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/terms-of-use
+  - id: ev-026
+    statement: 'Rainbow Terms of Use section 9 set governing law by location: New York law for the US, England and Wales for the UK, and Irish law for other territories unless the user elects one of the others.'
+    sources:
+      - src-rainbow-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/terms-of-use
+  - id: ev-027
+    statement:
+      The ESMA interim MiCA CASP register file (last update 7 Oct 2026) lists MoonPay Europe B.V. (AFM, 30 Dec 2024) and Coinbase Luxembourg S.A. (CSSF, 20 Jun 2025); it has no entry naming
+      Stripe or Rainbow Studio.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-028
+    statement:
+      Exodus Privacy report for me.rainbow version 2.0.17 (report created 27 Jan 2026) finds 3 tracker signatures (Branch, Google AdMob, Sentry) and 26 permissions including BLUETOOTH_SCAN,
+      CAMERA and SYSTEM_ALERT_WINDOW. The report predates the current version 2.0.45.
+    sources:
+      - src-exodus-privacy-me-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/me.rainbow/latest/
+  - id: ev-029
+    statement:
+      Google Play data safety section declares no data shared and collection of crash logs, diagnostics, other performance data, web browsing history, app interactions and device IDs; it states
+      data cannot be deleted.
+    sources:
+      - src-gplay-datasafety-me-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=me.rainbow&hl=en
+  - id: ev-030
+    statement: 'App Store privacy label declares only "Data Not Linked to You": product interaction (analytics) and crash data (app functionality).'
+    sources:
+      - src-apple-appstore-page-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/rainbow-ethereum-wallet/id1457119021
+  - id: ev-031
+    statement:
+      rainbow package.json (commit 2069815) depends on @react-native-firebase/app (line 214), @sentry/react-native 7.13.0 (line 225), posthog-react-native 4.77.0 (line 295),
+      react-native-appsflyer 6.18.0 (line 310) and react-native-branch 5.3.1 (line 314).
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/blob/206981573a4da4ca24985bc0819a70a17819f079/package.json#L214
+  - id: ev-032
+    statement:
+      In rainbow src/analytics/index.ts (line 48) analytics are disabled only in tests or when the device "doNotTrack" flag is set; src/screens/SettingsSheet/components/PrivacySection.tsx
+      (lines 30-44) toggles that flag, so analytics are on by default with an in-app opt-out.
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/blob/206981573a4da4ca24985bc0819a70a17819f079/src/analytics/index.ts#L48
+  - id: ev-033
+    statement: Rainbow Privacy Policy (updated 24 May 2020) states that third-party services may collect Log Data such as IP address, device name, OS version and usage times when errors occur.
+    sources:
+      - src-rainbow-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/privacy
+  - id: ev-034
+    statement: Rainbow FAQ states that Rainbow does not store private keys and does not gather personally identifying information about users.
+    sources:
+      - src-rainbow-faq
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/faq
+  - id: ev-035
+    statement: Rainbow supported-networks article states the ETH address does not change across networks in Rainbow.
+    sources:
+      - src-rainbow-support-networks
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/supported-networks
+  - id: ev-036
+    statement:
+      Rainbow get-started article describes tapping "Get a new wallet" and then choosing a backup method (cloud backup or manual secret phrase), and states that an unbacked wallet cannot be
+      recovered.
+    sources:
+      - src-rainbow-support-get-started
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/get-started-with-the-rainbow-app
+  - id: ev-037
+    statement:
+      Rainbow backups article states the cloud backup can be chosen by default at sign-up or opted out of and turned on later in Settings > Wallets & Backup, and advises a manual backup in
+      addition.
+    sources:
+      - src-rainbow-support-backups
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/the-importance-of-backups
+  - id: ev-038
+    statement: Rainbow swap article states the review screen shows network, minimum received and the Rainbow fee, with a Flashbots toggle against front-running.
+    sources:
+      - src-rainbow-support-swap
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/bridge-and-swap-tokens
+  - id: ev-039
+    statement: Rainbow help article states that testnets are temporarily disabled in the mobile app and points to the browser extension.
+    sources:
+      - src-rainbow-support-testnets
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/testnets
+  - id: ev-040
+    statement:
+      'The rainbow src/languages folder holds 13 locale files (ar_AR, en_US, es_419, fr_FR, hi_IN, id_ID, ja_JP, ko_KR, pt_BR, ru_RU, th_TH, tr_TR, zh_CN): Spanish (Latin America) is present, German
+      is not.'
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/tree/206981573a4da4ca24985bc0819a70a17819f079/src/languages
+  - id: ev-041
+    statement: Rainbow help centre lists app guides in English and support by e-mail (support@rainbow.me) and X (@rainbowdotme).
+    sources:
+      - src-rainbow-support-index
+      - src-rainbow-faq
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app
+  - id: ev-042
+    statement:
+      Rainbow restore article describes restoring on a new device via "Restore from iCloud" (iOS) or "Restore from Google Drive" (Android) with the backup password, and notes that only one
+      backup password is kept in the keychain.
+    sources:
+      - src-rainbow-support-restore-backup
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/restore-from-a-backup
+  - id: ev-043
+    statement:
+      In rainbow src/handlers/cloudBackup.ts (line 98) backups are encrypted with the user password before upload; src/handlers/aesEncryption.ts (line 16) derives the key with PBKDF2, 5,000
+      iterations and 256 bits on Android (library default on iOS).
+    sources:
+      - src-github-rainbow
+    retrieved_on: '2026-10-09'
+    url: https://github.com/rainbow-me/rainbow/blob/206981573a4da4ca24985bc0819a70a17819f079/src/handlers/aesEncryption.ts#L16
+  - id: ev-044
+    statement:
+      Rainbow supported-networks article lists Ethereum, Base, Optimism, Arbitrum, Zora, Blast, ApeChain, Polygon, Avalanche, Degen Chain, BNB Smart Chain, Ink, Berachain, Gravity, Unichain,
+      Sonic, Linea, Abstract, World Chain, Scroll, Gnosis, Katana, zkSync and HyperEVM.
+    sources:
+      - src-rainbow-support-networks
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/supported-networks
+  - id: ev-045
+    statement: Rainbow help article lists six supported Android devices (Pixel 5a 5G, Pixel 6, Pixel 6 Pro, Galaxy S21 Ultra 5G, Galaxy Note20 Ultra 5G, Galaxy Note 9).
+    sources:
+      - src-rainbow-support-android-devices
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/supported-android-devices
+  - id: ev-046
+    statement:
+      App Store lookup (DE storefront, 29 Oct 2026) returns Rainbow - Ethereum Wallet version v2.0.46, released 8 Oct 2026, seller Rainbow Studio, Inc, free, minimum iOS 15.1, declared language
+      EN; Google Play queried for Germany shows version 2.0.45, updated 16 Sep 2026, no ads, no in-app purchases. Repository tags v2.0.45 (b7da6be) and v2.0.46 (f0700c0, 7 Oct 2026; Android versionName
+      2.0.46) match the two store versions. Updates ev-001, ev-002 and ev-004.
+    sources:
+      - src-apple-lookup-rainbow
+      - src-gplay-listing-me-rainbow
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1457119021&country=de
+  - id: ev-047
+    statement:
+      'WhatTheChain code reading at tag v2.0.46 (src/screens/WelcomeScreen/WelcomeScreen.tsx): the first-run screen shows two buttons, the animated primary "Get a new wallet" and "I already have
+      one", plus a terms link. "Get a new wallet" calls initializeWallet with shouldCreateFirstWallet, which creates a seed wallet from bip39 generateMnemonic (default 128 bits, 12 words) on the device and
+      opens the wallet screen (after an optional notifications prompt). Setup asks for no network, offers no social or passkey login and no user entropy. Updates ev-036.'
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://github.com/rainbow-me/rainbow/blob/v2.0.46/src/screens/WelcomeScreen/WelcomeScreen.tsx
+  - id: ev-048
+    statement:
+      'WhatTheChain code reading at tag v2.0.46: no backup step runs before the wallet screen. On entering the wallet screen, SessionEntryPromptSync.tsx opens a backup sheet (cloud or manual) for
+      a wallet not yet backed up, with a "Maybe later" button; it is shown again after a cooldown of one week times (prompts so far + 1). A manual backup is marked done when the user taps "I''ve saved these
+      words" after viewing the phrase (SecretDisplaySection.tsx), without a word check; a cloud backup requires a password entered twice and is uploaded encrypted to iCloud or Google Drive.'
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://github.com/rainbow-me/rainbow/blob/v2.0.46/src/state/sync/SessionEntryPromptSync.tsx
+  - id: ev-049
+    statement:
+      'WhatTheChain code reading at tag v2.0.46 (src/features/local-auth/keychain.ts): unchanged from ev-005, secrets are stored WHEN_UNLOCKED_THIS_DEVICE_ONLY and private keys with access control
+      USER_PRESENCE (iOS) or BIOMETRY_CURRENT_SET_OR_DEVICE_PASSCODE (Android, RSA storage; AES-GCM with an app PIN only on devices without a passcode). The code has no in-app app-lock setting. Updates ev-005.'
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://github.com/rainbow-me/rainbow/blob/v2.0.46/src/features/local-auth/keychain.ts
+  - id: ev-050
+    statement:
+      'Coinspect report for Rainbow iOS v2.0.8 (last updated 3 Dec 2025, read 29 Oct 2026): security score 64.0; full marks for transaction simulation, malicious address detection, phishing dApp
+      detection, invalid checksum detection and seed phrase access control; 0 for clear token approval dialog, unknown address detection, manual wallet lock and automatic wallet lock. No newer version tested.'
+    sources:
+      - src-coinspect-report-rainbow-ios
+    retrieved_on: '2026-10-29'
+    url: https://wallets.coinspect.com/reports/rainbow-ios/
+  - id: ev-051
+    statement:
+      'WhatTheChain code reading at tag v2.0.46 (src/features/transfer/screens/SendConfirmationSheet.tsx): the send confirmation names the recipient by contact or ENS name or as an abbreviated address
+      (first and last characters, utils/abbreviations.ts), shows "First time send" or the number of previous sends, and on L2 networks for recipients with fewer than three interactions requires ticking "The
+      address I''m sending to supports <network>". dApp transaction requests are simulated through the Rainbow backend and flagged as "Suspicious Transaction" or likely malicious (en_US.json simulation strings).'
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://github.com/rainbow-me/rainbow/blob/v2.0.46/src/features/transfer/screens/SendConfirmationSheet.tsx
+  - id: ev-052
+    statement:
+      'WhatTheChain code reading at tag v2.0.46: package.json still depends on @react-native-firebase/app 23.8.8, @sentry/react-native 7.13.0, posthog-react-native 4.77.0, react-native-appsflyer
+      6.18.0 and react-native-branch 5.3.1; analytics are disabled only when the device doNotTrack flag (in-app privacy toggle) is set (src/analytics/index.ts). Updates ev-031 and ev-032.'
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://github.com/rainbow-me/rainbow/blob/v2.0.46/package.json
+  - id: ev-053
+    statement:
+      'WhatTheChain code reading at tag v2.0.46: the settings screens offer no custom RPC, node or proxy setting; Solana support exists in code but is gated by the remote flag solana_enabled (default
+      false) or a developer-settings override; @walletconnect/core 2.17.0 is a dependency; Android minSdkVersion is 26 (Android 8.0).'
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://github.com/rainbow-me/rainbow/blob/v2.0.46/src/features/solana/hooks/useIsSolanaEnabled.ts
+  - id: ev-054
+    statement:
+      'WhatTheChain code reading at tag v2.0.46: perpetual futures run on Hyperliquid with a Rainbow builder fee RAINBOW_FEE_BIPS = 5 (0.05 %) added to Hyperliquid''s maker or taker fee (src/features/perps/constants.ts,
+      utils/calculateTradingFee.ts); Polymarket trades collect a Rainbow fee to a Rainbow fee-recipient address (src/features/polymarket); the "Add cash" feature charges a 3 % flat fee (0 % for Rainbow Black)
+      and requires a US phone number and the last four SSN digits (src/features/cash), so it is not offered to German users.'
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://github.com/rainbow-me/rainbow/blob/v2.0.46/src/features/cash/constants.ts
+  - id: ev-055
+    statement:
+      Rainbow homepage (read 29 Oct 2026) presents the app for trading crypto, prediction markets (Polymarket) and perps "powered by Hyperliquid" with up to 50x leverage, and a Rainbow Black
+      tier with free instant deposits and larger rewards; the help article "Perps on Rainbow" describes the perps section on the wallet screen without naming fees.
+    sources:
+      - src-rainbow-homepage
+      - src-rainbow-support-perps
+    retrieved_on: '2026-10-29'
+    url: https://rainbow.me/
+  - id: ev-056
+    statement: Polymarket geoblock documentation (read 29 Oct 2026) lists Germany (DE) among regulatory-restricted jurisdictions that are close-only on the frontend and the API (no new positions).
+    sources:
+      - src-polymarket-docs-geoblock
+    retrieved_on: '2026-10-29'
+    url: https://docs.polymarket.com/developers/CLOB/geoblock
+  - id: ev-057
+    statement:
+      Rainbow FAQ (read in a browser 29 Oct 2026) states the app is free to use and that network, service and protocol fees still apply; neither the FAQ, the swap article (re-read 29 Oct 2026)
+      nor the Terms of Use (13 Dec 2023) give a rate for the Rainbow swap fee.
+    sources:
+      - src-rainbow-faq
+      - src-rainbow-support-swap
+      - src-rainbow-terms-of-use
+    retrieved_on: '2026-10-29'
+    url: https://rainbow.me/faq
+  - id: ev-058
+    statement:
+      Rainbow Privacy Policy (re-read 29 Oct 2026, still dated 24 May 2020) names Rainbow Studio, Inc. and hello@rainbow.me only; it names no processors or analytics providers, no EU entity or
+      GDPR Art. 27 representative, and does not describe a Tor or proxy option.
+    sources:
+      - src-rainbow-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://rainbow.me/privacy
+  - id: ev-059
+    statement: SEC EDGAR company search for "rainbow studio" and EDGAR full-text search for "Rainbow Studio" (29 Oct 2026) return no filer and no filing.
+    sources:
+      - src-sec-edgar-search-rainbow-studio
+    retrieved_on: '2026-10-29'
+    url: https://www.sec.gov/cgi-bin/browse-edgar?company=rainbow+studio&type=&output=atom
+  - id: ev-060
+    statement:
+      IOSCO I-SCAN keyword searches (29 Oct 2026) return no warnings for "Rainbow Studio", "Rainbow wallet", MoonPay, Hyperliquid and Polymarket; "Coinbase" returns 10 warnings, all about
+      impersonating or clone websites (e.g. CSSF, 28 Aug 2026, website cbnfinancessupport.info using the name Coinbase Luxembourg S.A.); "Stripe" returns one Alberta caution about "Stripemarkets", an
+      unrelated name.
+    sources:
+      - src-iosco-iscan-search-rainbow
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Coinbase
+  - id: ev-061
+    statement:
+      ESMA interim MiCA CASP register file (latest update 20 Oct 2026, read 29 Oct 2026) lists MoonPay Europe B.V. (AFM) and Coinbase Luxembourg S.A. (CSSF); it has no entry for Stripe,
+      Hyperliquid, Polymarket or Rainbow Studio. Bridge Building S.A. (bridge.xyz, CSSF, 29 Jun 2026) is listed but is not named by Rainbow. Updates ev-027.
+    sources:
+      - src-esma-mica-search-rainbow-partners
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-062
+    statement:
+      NVD keyword searches "rainbow wallet", "rainbow.me" and "rainbow-me" (29 Oct 2026) return 0 CVEs; the repository has no SECURITY.md at tag v2.0.46, rainbow.me/.well-known/security.txt
+      returns HTTP 522, and Immunefi has no Rainbow programme page (Not Found).
+    sources:
+      - src-nvd-search-rainbow-wallet
+      - src-nvd-search-rainbow-me
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=rainbow%20wallet
+  - id: ev-063
+    statement:
+      The Rainbow app help index (read 29 Oct 2026, 22 articles) has no article on multisig, and the source at tag v2.0.46 has no multisig wallet feature (the en_US strings mention Gnosis only
+      as a network).
+    sources:
+      - src-rainbow-support-index
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://rainbow.me/support/app
+  - id: ev-064
+    statement:
+      The Rainbow help centre pages are served with lang="en-US" and no hreflang alternates (29 Oct 2026); the app at tag v2.0.46 still ships 13 interface locales including es_419 and no
+      German. Updates ev-040.
+    sources:
+      - src-rainbow-support-index
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-29'
+    url: https://rainbow.me/support/app
+  - id: ev-065
+    statement: walletsrecovery.org data file (read 29 Oct 2026) has no Rainbow entry.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-29'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-066
+    statement:
+      'Code reading of tag v2.0.46 (30 Oct 2026): the privacy toggle in Settings calls analytics.disable(), which opts PostHog out and calls AppsFlyer stop(true); analytics.enable() restarts AppsFlyer
+      and PostHog; analytics is also off when the device "doNotTrack" flag is set (src/screens/SettingsSheet/components/PrivacySection.tsx, src/analytics/index.ts, src/analytics/appsflyer.ts).'
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-30'
+    url: https://github.com/rainbow-me/rainbow/tree/v2.0.46
+  - id: ev-067
+    statement:
+      'Code reading of tag v2.0.46 (30 Oct 2026): the Branch deep-link listener (src/utils/branch.ts) subscribes to Branch every time the app opens and contains no check of the analytics toggle,
+      so Branch calls are not stopped by the privacy toggle in the code.'
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-30'
+    url: https://github.com/rainbow-me/rainbow/tree/v2.0.46
+  - id: ev-068
+    statement:
+      The package.json at tag v2.0.46 (version 2.0.46-1, read 30 Oct 2026) lists react-native-appsflyer 6.18.0, react-native-branch 5.3.1 and posthog-react-native 4.77.0 and no Google Mobile
+      Ads (AdMob) package; whether the published 2.0.45/2.0.46 binaries contain AdMob code (found by Exodus in 2.0.17) needs a current Exodus report.
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-30'
+    url: https://github.com/rainbow-me/rainbow/tree/v2.0.46
+  - id: ev-069
+    statement:
+      "Code reading of tag v2.0.46 (30 Oct 2026): deriveAccountFromMnemonic (src/utils/wallet.ts) calls mnemonicToSeed(mnemonic) without a passphrase and the native path with passphrase: null, and
+      walletLibrary uses m/44'/60'/0'/0/{index}; the code offers no BIP-39 passphrase on creation or import."
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-30'
+    url: https://github.com/rainbow-me/rainbow/tree/v2.0.46
+  - id: ev-070
+    statement:
+      'Code reading of tag v2.0.46 (30 Oct 2026): the purchase providers and their widget URLs are fetched from the Rainbow backend f2c.rainbow.me (/v1/providers/{id}/create-widget-url, src/resources/f2c/index.ts)
+      and the client code passes no fee parameter; in @rainbow-me/swaps 0.41.0 the swap quote request carries feePercentageBasisPoints only when the caller sets it, so the swap and purchase fee shares are
+      set server-side and not readable from the code.'
+    sources:
+      - src-github-rainbow-v2-0-46
+    retrieved_on: '2026-10-30'
+    url: https://github.com/rainbow-me/rainbow/tree/v2.0.46
+  - id: ev-071
+    statement:
+      The Stripe onramp terms for EU residents (last updated 1 Apr 2024, read 30 Oct 2026) name Stripe Payments Europe Limited (Ireland, no. 513174, "unregulated technology services", transmits
+      orders) and Stripe Technology Europe Limited, an electronic money institution authorised by the Central Bank of Ireland (reference C187865), which remits the funds; the crypto is sold by a
+      third-party "Exchange Provider" not named; Link accounts for the onramp require EU residence. Whether Rainbow offers Stripe to German users is not stated.
+    sources:
+      - src-link-stripe-onramp-terms-eu
+    retrieved_on: '2026-10-30'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-072
+    statement: The GitHub REST API lists no published security advisories for rainbow-me/rainbow (empty list, 30 Oct 2026); the repository has no SECURITY.md in .github at the default branch.
+    sources:
+      - src-github-api-rainbow-security-advisories
+    retrieved_on: '2026-10-30'
+    url: https://api.github.com/repos/rainbow-me/rainbow/security-advisories
+  - id: ev-073
+    statement:
+      'The latest Exodus Privacy report (version 2.0.17, 27 Jan 2026, Google Play APK) lists 26 permissions and these trackers: Branch (analytics), Google AdMob (advertisement), Sentry (crash reporting).
+      Same version and trackers as ev-028; no report of the current 2.0.45/2.0.46 exists. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-me-rainbow
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/me.rainbow/latest/
+  - id: ev-074
+    statement:
+      'Delaware Division of Corporations entity search (read by the client by hand on 2 Nov 2026): RAINBOW STUDIO, INC., file number 7353491, incorporated 4/1/2019, domestic Delaware corporation,
+      registered agent The Corporation Trust Company, Wilmington. The entity status was not retrieved (fee). A second hit, "RAIN BOW STUDIO INC." (file 3023238, 1999, agent in Dover), is unrelated.'
+    sources:
+      - src-delaware-icis-entity-search
+    retrieved_on: '2026-11-02'
+    url: https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx
+  - id: ev-075
+    statement:
+      Uniswap Labs' help article 'I'm a Rainbow Wallet user, how do I import my recovery phrase to Uniswap Wallet?' (read 5 Nov 2026, no update date shown) documents viewing the 12-word secret
+      phrase in Rainbow (Settings > Backup) and importing it into the Uniswap Wallet on iOS or Android via 'Add an existing wallet' > import.
+    sources:
+      - src-uniswap-help-import-from-rainbow-rainbow-wallet
+    retrieved_on: '2026-11-05'
+    url: https://support.uniswap.org/hc/en-us/articles/11302356850061
+  - id: ev-076
+    statement:
+      'Recorded check (5 Nov 2026): the latest Exodus Privacy report for me.rainbow is still version 2.0.17 (created 27 Jan 2026; trackers Branch, Google AdMob, Sentry); no report of 2.0.45/2.0.46
+      exists yet.'
+    sources:
+      - src-exodus-privacy-me-rainbow
+    retrieved_on: '2026-11-05'
+    url: https://reports.exodus-privacy.eu.org/en/reports/me.rainbow/latest/

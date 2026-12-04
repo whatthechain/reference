@@ -1,0 +1,454 @@
+product_id: mobile-wallets/tangem-app
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 39
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-009
+      - ev-013
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-022
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-062
+      - ev-064
+      - ev-065
+      - ev-080
+    sub_scores:
+      secure-element: 50
+      open-source: 25
+      audits: 50
+      track-record: 50
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          iOS 6.5.1 code encrypts wallet secrets with a Secure Enclave key limited to the device (WhenPasscodeSetThisDeviceOnly);
+          Android is shown by provider documentation (StrongBox/Keystore). No extraction finding.
+        not_higher:
+          The Secure Enclave key has no user-presence or biometry flag, and a new wallet has no access code (app
+          lock off by default).
+        evidence:
+          - ev-057
+          - ev-007
+          - ev-009
+          - ev-056
+          - ev-016
+      open-source:
+        reason:
+          "Source-available app repositories with tags matching 6.5.1 on both platforms, but the Android store build
+          pulls the Mobile Wallet key SDK 'develop-555', still unpublished (second pass: no tags in tangem-hot-sdk-kotlin);
+          the platform with less public source decides."
+        not_higher: The Mobile Wallet key SDK of the Android store build (develop-555) is not published.
+        evidence:
+          - ev-059
+          - ev-058
+          - ev-080
+          - ev-013
+          - ev-015
+      audits:
+        reason:
+          "Cure53's summary on its own site (Nov 2025) covers one component, the Android and iOS Mobile Wallet SDKs:
+          12 findings, 10 fixed; no full app report."
+        not_higher:
+          No report on the whole app with findings and fix status; Cure53's public summary covers only the Mobile
+          Wallet SDKs.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-065
+      track-record:
+        reason:
+          'December 2024: private keys of seed-phrase wallets were written to app logs sent to support, a customer-data
+          incident exposing keys within 36 months (ruling 7d). No documented fund loss, so not 25; CVE-2025-27839 (card attestation,
+          LOW) fixed in one day.'
+        not_higher: The key exposure in support logs (Dec 2024) is within 36 months.
+        evidence:
+          - ev-020
+          - ev-064
+          - ev-018
+          - ev-019
+      multisig-support:
+        reason: No multisig, PSBT or descriptors in a full-text search of all 94 help articles.
+        not_higher: No multisig of any kind is documented (all 94 help articles searched).
+        evidence:
+          - ev-062
+          - ev-022
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-027
+      - ev-028
+      - ev-044
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-062
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys generated and held on the phone; the optional cloud backup is encrypted with the user's password into
+          their own iCloud/Google Drive.
+        not_higher: No user-entropy option (searched).
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-044
+          - ev-062
+      exportability:
+        reason:
+          BIP-39 phrase viewable in the app; standard paths in the iOS code but not documented in the help centre, and
+          no restore in another provider's wallet documented.
+        not_higher:
+          Derivation paths are not documented in the help centre, and no restore in another provider's wallet is
+          documented.
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-025
+          - ev-060
+          - ev-022
+      provider-dependence:
+        reason: No account; balances and broadcasting use Tangem and public APIs chosen by the app, no own-node or RPC setting.
+        not_higher: No own-node or RPC setting exists for any network family.
+        evidence:
+          - ev-061
+          - ev-028
+          - ev-027
+          - ev-059
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-054
+      - ev-066
+      - ev-079
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason:
+          Free, no in-app purchases; no paid security or privacy function. The 15 % Yield Mode fee is a service fee
+          on yield.
+        evidence:
+          - ev-054
+          - ev-002
+      in-app-fees:
+        reason:
+          'The terms reserve a Tangem fee or revenue share inside quoted rates without a published size, and Tangem
+          states for no service that it takes none (ruling 6b); the sell article says only that MoonPay sets its commission.
+          No figure in the help centre, terms or iOS Express code (quotes come from express.tangem.com at runtime). The 15
+          % Yield Mode fee on Aave yield is no swap or purchase fee: named.'
+        not_higher: Tangem publishes no size of its reserved share on swaps and purchases, and no quote showing it was read.
+        evidence:
+          - ev-029
+          - ev-066
+          - ev-079
+          - ev-030
+          - ev-031
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-034
+      - ev-035
+      - ev-066
+      - ev-068
+      - ev-069
+      - ev-070
+      - ev-071
+      - ev-072
+      - ev-073
+      - ev-079
+      - ev-081
+      - ev-083
+      - ev-084
+      - ev-085
+      - ev-086
+    sub_scores:
+      provider-jurisdiction: 100
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason: Tangem AG (CHE-390.112.525, Zug) verified in Zefix; the terms name it, Swiss law and Zug courts.
+        evidence:
+          - ev-034
+          - ev-035
+      built-in-services-compliance:
+        reason:
+          "BaFin finds (14 Nov 2025) that Changelly offers crypto-asset services in Germany without authorisation, also
+          via its app; it is among the providers Tangem's Express API returns at runtime, and whether a German user gets
+          it is not recorded (ruling 1): not rated (rule 6). ChangeNOW (SVG) is not in ESMA; the SVG FSA authorises no VASP.
+          The CNMV okx.com warning no longer counts (ruling 2)."
+        evidence:
+          - ev-073
+          - ev-079
+          - ev-066
+          - ev-068
+          - ev-072
+          - ev-081
+          - ev-069
+          - ev-070
+          - ev-071
+          - ev-083
+          - ev-084
+          - ev-085
+          - ev-086
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-028
+      - ev-038
+      - ev-039
+      - ev-041
+      - ev-043
+      - ev-053
+      - ev-061
+      - ev-074
+      - ev-082
+    sub_scores:
+      telemetry: 25
+      address-handling: 25
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          AppsFlyer, Amplitude, Firebase Analytics and Crashlytics in the 6.5.1 code with no opt-out or consent setting.
+          No declared sharing of addresses or for advertising, so not 0.
+        not_higher: The code has no opt-out or consent setting for AppsFlyer, Amplitude and Firebase.
+        evidence:
+          - ev-074
+          - ev-038
+          - ev-053
+          - ev-039
+          - ev-041
+          - ev-082
+      address-handling:
+        reason:
+          Dynamic Bitcoin addresses are off by default, so one UTXO address is reused, and Tangem and third-party APIs
+          learn all addresses.
+        not_higher: Dynamic Bitcoin addresses are off by default, so one address is reused.
+        evidence:
+          - ev-043
+          - ev-028
+          - ev-061
+      network-connections:
+        reason:
+          The code contains AppsFlyer, Amplitude and Firebase Analytics (endpoints the anchor names) and a code search
+          of both apps found no opt-out or consent setting; the policy omits AppsFlyer and Amplitude; no Tor or proxy.
+        not_higher: Neither app's code offers an opt-out from AppsFlyer, Amplitude or Firebase Analytics.
+        evidence:
+          - ev-074
+          - ev-038
+          - ev-041
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: 46
+    confidence: low
+    evidence:
+      - ev-005
+      - ev-023
+      - ev-048
+      - ev-050
+      - ev-051
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-062
+      - ev-076
+      - ev-077
+      - ev-078
+    sub_scores:
+      setup: null
+      error-tolerance: 50
+      recovery-flow: 0
+      documentation: 100
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-055
+      error-tolerance:
+        reason:
+          IOS 6.5.1 code (28 Oct 2026) shows the full destination address, the amount and the fee on the send summary;
+          WalletConnect requests are simulated and screened by Blockaid, so not 25. Read from code, not a phone test.
+        not_higher:
+          'Plain sends have no malicious-address screening (code: Blockaid only in WalletConnect and joint-account
+          paths).'
+        evidence:
+          - ev-077
+          - ev-078
+          - ev-048
+          - ev-076
+      recovery-flow:
+        reason:
+          'IOS 6.5.1 code: the wallet is created and the main screen with receive addresses opens without any backup
+          step; backup starts later from a home-screen notice, which does not count.'
+        not_higher: Setup has no backup step; the wallet can be funded without one.
+        evidence:
+          - ev-056
+          - ev-005
+          - ev-023
+      documentation:
+        reason:
+          Help centre current (October 2026) in EN, DE and ES; app interface in EN, DE and ES; e-mail and request-form
+          support.
+        evidence:
+          - ev-062
+          - ev-054
+          - ev-051
+          - ev-050
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-044
+    reasons:
+      recovery:
+        reason: BIP-39 phrase (passphrase accepted on import) plus an optional password-encrypted cloud backup.
+        not_higher: No third-party restore documented for the Mobile Wallet (second pass searched the help sitemap).
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-044
+          - ev-022
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-048
+      - ev-049
+      - ev-054
+    reasons:
+      compatibility:
+        reason:
+          Bitcoin, Ethereum-compatible networks, Solana, Cardano, TRON, XRP and TON on Android and iOS, with WalletConnect;
+          only Tangem's own cards and rings sign as hardware.
+        not_higher: No hardware wallet of another provider is named as a signer.
+        evidence:
+          - ev-049
+          - ev-006
+          - ev-048
+          - ev-054
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'

@@ -1,0 +1,440 @@
+product_id: mobile-wallets/safepal-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 24
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-053
+      - ev-055
+      - ev-056
+      - ev-060
+    sub_scores:
+      secure-element: 25
+      open-source: 25
+      audits: 0
+      track-record: 50
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          A SafePal help article (updated 2 Sep 2026) states the app uses the Android KeyStore to encrypt important
+          wallet data, a provider statement that keys are encrypted on the phone; keys sit behind a security password with
+          lock-out. Under 1.5.0 the less documented platform decides (ruling 11c), so iOS decides.
+        not_higher:
+          The hardware-backed key is documented for Android only, iOS (Keychain/Secure Enclave) is not documented
+          and the shipped app is closed, so the floor (rule 9) is 25.
+        evidence:
+          - ev-060
+          - ev-006
+          - ev-007
+          - ev-008
+      open-source:
+        reason:
+          Only a GPL-3.0 'Core Version' repository (last commit Sep 2023) is public, which does not build the shipped
+          4.11.x app; WalletScrutiny 'not verifiable'.
+        not_higher: No source of the shipped 4.11.x app is public; the only repository is the Sep 2023 'Core Version'.
+        evidence:
+          - ev-010
+          - ev-011
+      audits:
+        reason:
+          No app audit in the help centre, secure page, Coinspect or auditor indexes (recorded search); CertiK's audits
+          cover SFP token contracts only and do not count.
+        not_higher: No statement or report of an audit of the SafePal app was found.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-053
+          - ev-056
+      track-record:
+        reason:
+          'SafePal disclosed on 16 Aug 2026 an authorisation flaw in its order-tracking plug-in that exposed names,
+          e-mails, addresses and phones of about 39,798 shop customers: a customer-data incident at the provider within 36
+          months (ruling 7c). No CVE, no app-caused fund loss and no unfixed app flaw, so not 25.'
+        not_higher:
+          The shop customer-data incident of Aug 2026 is within 36 months, and no positive source exists (no bug-bounty
+          programme or advisories page found, 29 Oct 2026).
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-014
+          - ev-055
+      multisig-support:
+        reason: 'Help centre (448 articles) searched for multisig/PSBT: nothing; no multisig account type.'
+        not_higher: No multisig of any kind is documented, not even through SafePal's own service.
+        evidence:
+          - ev-053
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-050
+      - ev-051
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Seed generated in the app and held on the phone; SafePal neither reads nor stores mnemonic or keys; the optional
+          cloud backup is encrypted on the device with a user password into the user's own iCloud/Google Drive.
+        not_higher: No user-entropy option.
+        evidence:
+          - ev-017
+          - ev-050
+          - ev-051
+      exportability:
+        reason: BIP-39/44 seed with published per-coin derivation paths and mnemonic/private-key export.
+        not_higher:
+          No restore in another provider's wallet is documented (second-pass search found only look-alike pages)
+          and no walletsrecovery.org entry.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-021
+          - ev-022
+      provider-dependence:
+        reason:
+          No account; custom RPC only for EVM networks, so Bitcoin, Solana, Tron and TON use SafePal's or default servers
+          without a setting.
+        not_higher: Bitcoin, Solana, Tron and TON have no setting for the user's own node or RPC endpoint.
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-018
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-049
+      - ev-052
+      - ev-061
+    sub_scores:
+      subscription-price: null
+      in-app-fees: null
+    reasons:
+      subscription-price:
+        reason:
+          Core functions are free, but Google Play lists in-app products (EUR 0.49-4.99) whose content is still not
+          stated (second-pass help-centre searches found nothing), so 50, 75 or 100 cannot be decided.
+        evidence:
+          - ev-026
+          - ev-049
+      in-app-fees:
+        reason:
+          Swaps and bridges carry a published 0.2 % SafePal fee (75 band). SafePal's help articles on MoonPay, Simplex
+          and Bifinity purchases state no SafePal share, but the partners' fee pages were not searched for the integrator's
+          share, so the purchase band (25 or 100) is not decided; the lowest band decides. Hyperliquid perps and Polymarket
+          named, not scored.
+        evidence:
+          - ev-027
+          - ev-052
+          - ev-029
+          - ev-061
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: 10
+    confidence: medium
+    evidence:
+      - ev-025
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-033
+      - ev-054
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-062
+      - ev-064
+      - ev-065
+    sub_scores:
+      provider-jurisdiction: 25
+      built-in-services-compliance: 0
+    reasons:
+      provider-jurisdiction:
+        reason:
+          "Terms and privacy policy name SkyGenesis Holdings Limited without country, register number or governing law:
+          the 'terms do not name the governing law' fault caps at 25. iOS seller SAFEPAL LTD.; Prighter named as EU privacy
+          representative."
+        not_higher:
+          The terms name no governing law, and SkyGenesis Holdings Limited was not found in a register (ACRA searched
+          2 Nov 2026).
+        evidence:
+          - ev-030
+          - ev-033
+          - ev-062
+      built-in-services-compliance:
+        reason:
+          'MEXC is a swap and bridge channel of the app (May 2025 help article), and EU/EEA supervisors warn about MEXC
+          on mexc.com: HCMC (16 Sep 2025), CNMV (13 Apr 2024), FMA Austria (10 Oct 2023), BaFin (17 Oct 2023); the AFM lists
+          MEXC Global as non-compliant with MiCAR. The warnings stand, no EU/EEA authorisation of MEXC is shown (ruling 2),
+          and nothing shows the app hides it in Germany (ruling 1).'
+        not_higher:
+          The MEXC swap channel, named in standing EU/EEA warnings, is not shown to be hidden for a German user,
+          and MEXC holds no EU authorisation.
+        evidence:
+          - ev-025
+          - ev-057
+          - ev-058
+          - ev-029
+          - ev-031
+          - ev-059
+          - ev-054
+          - ev-064
+          - ev-065
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-02'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-02'
+  privacy:
+    score: null
+    confidence: null
+    evidence:
+      - ev-023
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-038
+      - ev-048
+      - ev-053
+      - ev-062
+      - ev-063
+    sub_scores:
+      telemetry: 25
+      address-handling: null
+      network-connections: null
+    reasons:
+      telemetry:
+        reason:
+          'Both store labels declare no data collected (DE App Store again on 30 Oct 2026) while the privacy policy
+          lists device data, clickstream and crash logs and Exodus (4.11.5) finds Firebase Analytics and Crashlytics: declarations
+          contradict the policy and tracker report. No declared sharing of addresses for ads, so not 0.'
+        not_higher:
+          The store labels contradict the privacy policy and the tracker report, and no switch to turn off the Firebase
+          analytics is documented.
+        evidence:
+          - ev-034
+          - ev-035
+          - ev-036
+          - ev-048
+          - ev-062
+          - ev-063
+      address-handling:
+        reason:
+          The BTC receive screen allows switching addresses, but default rotation and the servers that learn addresses
+          are undocumented (second pass searched again); needs a test.
+        evidence:
+          - ev-038
+          - ev-036
+      network-connections:
+        reason:
+          Firebase Analytics in the code per Exodus, but no traffic test or code reading shows connections or whether
+          they can be disabled, and whether the policy names the vendors is not recorded; no Tor option.
+        evidence:
+          - ev-048
+          - ev-023
+          - ev-053
+          - ev-063
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-009
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-043
+      - ev-044
+      - ev-049
+      - ev-050
+      - ev-062
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 25
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-039
+          - ev-050
+      error-tolerance:
+        reason:
+          The documentation does not show the send confirmation screen (lead's ruling); the maker only claims address
+          verification and an address book. Version 4.11.13 (29 Oct 2026) notes 'Support transaction simulation', undocumented
+          in detail.
+        evidence:
+          - ev-009
+          - ev-041
+          - ev-062
+      recovery-flow:
+        reason:
+          'The current setup article (updated 27 Oct 2026, re-read in the second pass) documents the full flow: a backup
+          step with written guidance (proofread, write on a card), then add coins, with no word check.'
+        not_higher: The setup article documents no check of the backup words, skippable or not.
+        evidence:
+          - ev-050
+          - ev-039
+          - ev-040
+      documentation:
+        reason:
+          Current English help centre (448 articles, many updated 2026), ticket support; app in German and Spanish,
+          but documentation English only.
+        not_higher: The help centre is in English only; the app is in German and Spanish.
+        evidence:
+          - ev-043
+          - ev-044
+          - ev-049
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-019
+      - ev-020
+      - ev-022
+      - ev-051
+    reasons:
+      recovery:
+        reason:
+          BIP-39 seed with an optional passphrase and published derivation paths, plus an optional user-encrypted cloud
+          file.
+        not_higher:
+          No restore in a third-party wallet is documented and there is no walletsrecovery.org entry (second-pass
+          search).
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-022
+          - ev-051
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-049
+    reasons:
+      compatibility:
+        reason:
+          Bitcoin, Ethereum-compatible networks, Solana, Tron, TON, XRP and others on Android and iOS, with WalletConnect;
+          only SafePal's own hardware wallets are named as signers.
+        not_higher: No hardware wallet of another provider is named as a signer.
+        evidence:
+          - ev-046
+          - ev-049
+          - ev-047
+          - ev-045
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'

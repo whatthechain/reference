@@ -1,0 +1,453 @@
+product_id: mobile-wallets/metamask-mobile
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 56
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-011
+      - ev-012
+      - ev-016
+      - ev-017
+      - ev-054
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-073
+    sub_scores:
+      secure-element: 75
+      open-source: 50
+      audits: 50
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          At tag v8.17.0 (= store version) the vault key derives from the password, kept in Keychain/Keystore WHEN_UNLOCKED_THIS_DEVICE_ONLY
+          with BIOMETRY_ANY_OR_DEVICE_PASSCODE, the default where biometrics exist; auto-lock 30 s set at creation.
+        not_higher: Coinspect's physical-access test (7.56.5, 83.5 %/74.6 %) does not state no unfixed extraction or bypass.
+        evidence:
+          - ev-056
+          - ev-057
+          - ev-054
+          - ev-007
+      open-source:
+        reason:
+          Source-available licence with tag v8.17.0 matching the store version on both platforms; no reproducible build
+          documented or verified.
+        not_higher: No reproducible build of the app is documented.
+        evidence:
+          - ev-054
+          - ev-008
+          - ev-009
+      audits:
+        reason:
+          The only mobile-app audit is Least Authority's report of 9 Apr 2019 with findings and fix status, older than
+          60 months. Later audits cover the extension, Snaps and contracts.
+        not_higher: No mobile-app report with findings and fix status within 60 months; Least Authority's (Apr 2019) is older.
+        evidence:
+          - ev-058
+          - ev-011
+          - ev-012
+      track-record:
+        reason:
+          "No CVE names the mobile app and no customer-data incident since 2023-10-30 (2023 ticketing breach outside;
+          July 2026 code-access incident stated as no customer data). Positive source: Coinspect's published independent
+          research on the app (the HackerOne programme is paused)."
+        not_higher: The HackerOne programme is paused, so no active public bug bounty names the mobile app.
+        evidence:
+          - ev-061
+          - ev-007
+          - ev-060
+          - ev-059
+      multisig-support:
+        reason:
+          No threshold multisig in the 453-URL help centre; single-owner smart accounts and hardware signers are not
+          multisig.
+        not_higher: No threshold multisig is documented (453-URL help centre searched).
+        evidence:
+          - ev-073
+          - ev-016
+          - ev-017
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-021
+      - ev-023
+      - ev-055
+      - ev-062
+      - ev-063
+      - ev-077
+      - ev-081
+      - ev-082
+      - ev-083
+      - ev-084
+      - ev-092
+      - ev-093
+    sub_scores:
+      key-control: 25
+      exportability: 50
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          "The default social-login wallet stores the SRP encrypted in MetaMask's backend with the key split across
+          key-share holders: the provider receives encrypted key material by default. The SRP wallet is named."
+        not_higher: In the default wallet the encrypted SRP is held in MetaMask's backend, not only on the phone.
+        evidence:
+          - ev-020
+          - ev-055
+      exportability:
+        reason:
+          The social-login wallet exports its 12-word BIP-39 SRP in-app, a standard-seed backup (ruling 9a), and restore
+          of the EVM family in another provider's wallet is documented (Uniswap Wallet).
+        not_higher:
+          Only the EVM derivation path is documented; no exact Solana, Bitcoin or Tron path (the Solana path appears
+          only in snap code).
+        evidence:
+          - ev-081
+          - ev-082
+          - ev-021
+          - ev-020
+          - ev-062
+          - ev-084
+          - ev-077
+          - ev-092
+          - ev-093
+      provider-dependence:
+        reason:
+          The default wallet requires a Google/Apple login with MetaMask's backend. The terms (read 30 Oct 2026) allow
+          suspending or terminating access to the Offerings but provide no freezing of self-custodied assets (only mUSD by
+          its issuer), and the SRP can be revealed.
+        not_higher: The default wallet requires a Google or Apple login with MetaMask's backend.
+        evidence:
+          - ev-055
+          - ev-020
+          - ev-083
+          - ev-063
+          - ev-023
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: 85
+    confidence: medium
+    evidence:
+      - ev-028
+      - ev-029
+      - ev-053
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-086
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 75
+    reasons:
+      subscription-price:
+        reason: Free, no in-app purchases; the Metal card tier is unrelated to protecting funds.
+        evidence:
+          - ev-028
+          - ev-053
+          - ev-069
+      in-app-fees:
+        reason:
+          'Published MetaMask fees: swaps incl. bridging through Swaps 0.875 % (ev-086), buys 1 %, sells 1 %, shown
+          in the quote. Predict (4 %) is geoblocked in DE and perps are derivatives (named).'
+        not_higher: MetaMask adds its own fee.
+        evidence:
+          - ev-029
+          - ev-066
+          - ev-086
+          - ev-069
+          - ev-067
+          - ev-068
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 35
+    confidence: medium
+    evidence:
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-068
+      - ev-070
+      - ev-074
+      - ev-075
+      - ev-076
+      - ev-088
+      - ev-089
+      - ev-090
+    sub_scores:
+      provider-jurisdiction: 50
+      built-in-services-compliance: 25
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Consensys Software Inc. verified in SEC EDGAR (Delaware), Irish law; the privacy notice names no EU/UK representative
+          or EU entity. The App Store seller ConsenSys AG (Zug) is not named in the terms or notice.
+        not_higher:
+          The terms and privacy notice name no EU, EEA or Swiss entity or representative; ConsenSys AG appears only
+          as App Store seller.
+        evidence:
+          - ev-070
+          - ev-032
+          - ev-033
+          - ev-074
+          - ev-034
+      built-in-services-compliance:
+        reason:
+          "Not every provider is named: Stripe's EU onramp terms (offered in DE) name Stripe's entities, not the exchange
+          selling the crypto; Hyperliquid perps, not blocked for DE at v8.17.0, are derivatives that need an authorisation,
+          with no operating entity named. No warning names Consensys, MetaMask, Sardine or Hyperliquid in I-SCAN, BaFin (30
+          Oct, 2 Nov 2026; clones only) or the CBI list."
+        not_higher: The seller behind Stripe's onramp and an operating entity for Hyperliquid perps are not named.
+        evidence:
+          - ev-075
+          - ev-076
+          - ev-088
+          - ev-089
+          - ev-090
+          - ev-068
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-02'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-036
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-074
+      - ev-078
+      - ev-079
+      - ev-080
+      - ev-091
+    sub_scores:
+      telemetry: 25
+      address-handling: 0
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          The latest Exodus report (8.15.0, 24 Oct 2026) classes Branch as analytics and Sentry as crash reporting,
+          neither as advertising, and no code shows them off until consent; MetaMetrics is on by default for social login
+          and links events to wallet addresses with the provider. No declared sharing of addresses with third parties.
+        not_higher: No source code or traffic test shows Branch and Sentry off until consent.
+        evidence:
+          - ev-079
+          - ev-078
+          - ev-039
+          - ev-040
+          - ev-036
+          - ev-041
+          - ev-091
+      address-handling:
+        reason:
+          'For social-login wallets MetaMask stores the addresses of all linked accounts with the Google/Apple identity
+          and they cannot be unlinked (ev-080): addresses linked to an identity by default.'
+        not_higher: Addresses of social-login wallets are stored with the Google/Apple identity and cannot be unlinked.
+        evidence:
+          - ev-080
+          - ev-079
+          - ev-020
+      network-connections:
+        reason:
+          The service-provider list names Blockaid, Branch and Mixpanel but not Braze, Sentry or Segment, which are
+          in the code. MetaMetrics can be switched off and no code or traffic test shows connections that cannot be disabled;
+          no Tor option.
+        not_higher: Braze, Sentry and Segment, found in the code, are not named in the service-provider list.
+        evidence:
+          - ev-078
+          - ev-041
+          - ev-074
+          - ev-079
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-007
+      - ev-020
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-065
+      - ev-071
+      - ev-072
+      - ev-073
+      - ev-087
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 25
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+      error-tolerance:
+        reason:
+          Security alerts and simulations are on by default and the send article warns on look-alike or new addresses,
+          but it only says 'double-check the recipient address' and does not state that the full address is shown on confirmation
+          (ev-087), so no anchor is shown in full (lead's ruling).
+        evidence:
+          - ev-087
+          - ev-065
+          - ev-046
+          - ev-007
+      recovery-flow:
+        reason:
+          The backup is made in setup, but the default social-login flow has no backup check (ProtectWalletMandatoryModal
+          is not shown there); the SRP ciphertext in MetaMask's backend, unlocked with login and password, is a seed copy
+          written by default.
+        not_higher: The social-login setup has no backup check, not even one that can be skipped.
+        evidence:
+          - ev-020
+          - ev-071
+      documentation:
+        reason: Help centre current but English only (no DE/ES paths), chat support; the app UI has de and es.
+        not_higher: The help centre is in English only, though the app has German and Spanish.
+        evidence:
+          - ev-073
+          - ev-047
+          - ev-072
+          - ev-048
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-021
+      - ev-023
+      - ev-081
+      - ev-092
+    reasons:
+      recovery:
+        reason:
+          The default wallet restores through MetaMask's backend (login plus password, key shares), a provider scheme;
+          revealing the SRP or exporting private keys gives a documented path without the provider. No BIP-39 passphrase;
+          the SRP reveal is a later action, not a setup scheme.
+        not_higher: Setup offers no standard seed scheme; the SRP reveal is a later action.
+        evidence:
+          - ev-020
+          - ev-023
+          - ev-021
+          - ev-081
+          - ev-092
+    basis:
+      recovery:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-016
+      - ev-025
+      - ev-052
+      - ev-053
+      - ev-072
+    reasons:
+      compatibility:
+        reason:
+          EVM networks, Bitcoin, Solana and Tron on Android and iOS; Keystone, Ledger and NGRAVE ZERO documented on
+          Mobile; WalletConnect and Solana MWA in the v8.17.0 code.
+        evidence:
+          - ev-025
+          - ev-052
+          - ev-053
+          - ev-016
+          - ev-072
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

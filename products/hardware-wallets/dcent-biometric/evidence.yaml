@@ -1,0 +1,533 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-10). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/dcent-biometric
+items:
+  - id: ev-001
+    statement:
+      The DCENT Biometric Wallet Firmware Changelog lists kernel v2.36.2 released 2026-09-09 ("Expanded
+      compatibility with other wallets"), v2.35.2 (2026-03-16), v2.35.1 (2025-10-20) and v2.35.0 (2025-09-15,
+      message signing), with releases back to 2021.
+    sources:
+      - src-dcent-biometric-firmware-changelog
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/announcements/dcent-biometric-wallet-firmware-release-notes/dcent-biometric-wallet-firmware-changelog
+  - id: ev-002
+    statement:
+      The GitHub release repository DcentWallet/biometric-firmware (cloned 10 Oct 2026) has commit
+      "v2.36.2" dated 9 Sep 2026; it contains firmware .bin images and an info.yml, and its README states
+      it "provides D'CENT Biometric Firmware images".
+    sources:
+      - src-github-dcentwallet-biometric-firmware
+    retrieved_on: '2026-10-10'
+    url: https://github.com/DcentWallet/biometric-firmware
+  - id: ev-003
+    statement:
+      The official DCENT shop (10 Oct 2026) lists "Biometric Single" at USD 79.00 (shown against
+      USD 159.00) and a 2X Package at USD 149.00, in stock; shop currency USD.
+    sources:
+      - src-dcent-biometric-product-page
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/products/biometric-wallet
+  - id: ev-004
+    statement:
+      The product page states that for orders to the U.S., UK/EU and Japan DCENT covers import
+      duties and charges applicable sales tax at checkout; free shipping over USD 149; other destinations
+      may incur import taxes paid by the customer.
+    sources:
+      - src-dcent-biometric-product-page
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/products/biometric-wallet
+  - id: ev-005
+    statement:
+      The DCENT shop metadata (meta.json, 10 Oct 2026) lists ships_to_countries including US, GB,
+      DE, AT, CH and ES; the support FAQ states international shipping via DHL Express to over 220 countries
+      and territories.
+    sources:
+      - src-dcent-shop-meta
+      - src-dcent-faq-shipping-countries
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/meta.json
+  - id: ev-006
+    statement:
+      The shop states that "D'CENT has rebranded to DCENT"; the shop also sells newer models DCENT
+      X and DCENT S.
+    sources:
+      - src-dcent-biometric-product-page
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/products/biometric-wallet
+  - id: ev-007
+    statement:
+      'The Biometric Wallet page lists: CPU ARM Cortex-M; secure element "Secured Firmware, EAL5+
+      certified"; capacitive fingerprint sensor; Bluetooth Low Energy 4.1 and USB-C (OTG full speed); 530
+      mAh battery; OLED display and 4-way buttons; 43 x 77 x 11 mm, 36 g; up to 80 accounts.'
+    sources:
+      - src-dcent-biometric-product-page
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/products/biometric-wallet
+  - id: ev-008
+    statement:
+      "DCENT's Coinspect blog post describes a dual-chip architecture: an STM32 MCU handling peripherals,
+      host communication and transaction processing, and an NXP secure element that stores and uses the
+      private keys; no chip model or certificate id is given."
+    sources:
+      - src-dcent-blog-coinspect-audit
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/blogs/post/coinspect-audit-of-the-d-cent-wallet
+  - id: ev-009
+    statement:
+      No retrieved DCENT page names the certificate id, scheme report or holder for the "CC EAL5+"
+      secure element of the Biometric Wallet; the same blog footer states DCENT X and DCENT S carry a CC
+      EAL6+ element.
+    sources:
+      - src-dcent-biometric-product-page
+      - src-dcent-blog-coinspect-audit
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/products/biometric-wallet
+  - id: ev-010
+    statement:
+      'WalletScrutiny (update 19 Mar 2025, page last updated 9 Oct 2026) gives the Biometric Wallet
+      the verdict "nosource": there is no claim the firmware is open source and the biometric-firmware repository
+      contains only images/bin files without build instructions; it records offline key creation, a 1.1-inch
+      128x128 OLED and on-device address display.'
+    sources:
+      - src-walletscrutiny-hw-dcentbiometric
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/dcentbiometric/
+  - id: ev-011
+    statement:
+      'The DCENT App Terms state that open-source licences apply only to open-source components
+      used by the app; no source repository of the DCENT mobile app was found in the DcentWallet GitHub
+      organisation (public repositories found: biometric-firmware, dcent-web-connector, dcent-cli-connector).'
+    sources:
+      - src-dcent-app-terms
+      - src-github-dcentwallet-biometric-firmware
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/pages/policy-stipulation-app
+  - id: ev-012
+    statement:
+      DCENT states (undated blog post) that Coinspect evaluated the Biometric Wallet firmware and
+      Secure Element applets, found no critical vulnerabilities, identified minor non-security issues that
+      IoTrust fixed and Coinspect confirmed; no report, date or version is given and no report was found
+      on coinspect.com.
+    sources:
+      - src-dcent-blog-coinspect-audit
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/blogs/post/coinspect-audit-of-the-d-cent-wallet
+  - id: ev-013
+    statement: NVD CVE API keyword searches for "dcent" and "iotrust" returned 0 results on 10 Oct 2026.
+    sources:
+      - src-nvd-search-dcent
+      - src-nvd-search-iotrust
+    retrieved_on: '2026-10-10'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=dcent
+  - id: ev-014
+    statement:
+      DCENT's notice (last updated 7 Oct 2026) states that from the early hours of 16 Sep 2026
+      users reported unauthorized asset transfers from the DCENT App Wallet (software wallet) across several
+      networks incl. XRP; DCENT reported to KISA and law enforcement; the cause has not been disclosed pending
+      verification.
+    sources:
+      - src-dcent-notice-app-wallet-incident-cause
+      - src-dcent-notice-app-wallet-incident-hub
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/announcements/dcent-wallet-notice/app-wallet-incident-7-cause-and-status
+  - id: ev-015
+    statement:
+      DCENT states there is no indication that the hardware wallets (Biometric, Card, DCENT X)
+      were compromised, but that a hardware wallet whose recovery phrase was ever entered into an App Wallet
+      is affected and its assets must be moved to a wallet with a new recovery phrase.
+    sources:
+      - src-dcent-notice-app-wallet-incident-hardware
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/announcements/dcent-wallet-notice/app-wallet-incident-3-hardware-only-affected
+  - id: ev-016
+    statement:
+      Blockhead (secondary, 23 Sep 2026) reports on-chain estimates of several million XRP drained
+      from thousands of addresses and that DCENT named App Wallet use with app versions earlier than 8.1.0
+      (released 5 Nov 2025) as the exposure condition.
+    sources:
+      - src-blockhead-dcent-app-wallet-xrp-2026
+    retrieved_on: '2026-10-10'
+    url: https://www.blockhead.co/2026/09/23/dcent-app-wallet-flaw-linked-to-theft-of-millions-of-xrp/
+  - id: ev-017
+    statement:
+      No bug bounty programme for DCENT was found in the support sitemap (about 310 English pages)
+      or the shop footer.
+    sources:
+      - src-dcent-support-sitemap
+      - src-dcent-biometric-product-page
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/sitemap.xml
+  - id: ev-018
+    statement:
+      DCENT states that the 24 recovery words are generated inside the secure chip of the Biometric
+      Wallet during setup, displayed only once, and cannot be viewed again on the device or in the app.
+    sources:
+      - src-dcent-faq-mnemonic-generation
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/hc-faq/wallet-management/how-is-a-recovery-wordsmnemonic-code-generated
+  - id: ev-019
+    statement:
+      DCENT's send guide states transactions are initiated in the mobile app, reviewed on the Biometric
+      Wallet screen, confirmed with OK and approved by fingerprint (or PIN); sending requires the wallet
+      to be connected to the app.
+    sources:
+      - src-dcent-guide-send-biometric
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/coin-send-receive/send/send-from-biometric-wallet
+  - id: ev-020
+    statement:
+      DCENT states it follows BIP39 with 24 English words, that derivation paths may differ between
+      wallet makers so some assets may not appear after cross-wallet restore, and that Ledger recovery words
+      can be restored into DCENT.
+    sources:
+      - src-dcent-faq-mnemonic-compatibility
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/hc-faq/wallet-management/is-the-mnemonic-code-compatible-with-other-wallets
+  - id: ev-021
+    statement:
+      The Biometric Wallet supports a "25th word" passphrase of up to 8 letters/numbers, requiring
+      secure chipset KSM version 1.1 or higher; setting it creates a new wallet and removes the current
+      one from the device.
+    sources:
+      - src-dcent-guide-biometric-passphrase
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/biometric-wallet/setting-menu/25th-word-the-passphrase
+  - id: ev-022
+    statement:
+      DCENT supports Bitcoin (legacy) and Bitcoin SegWit accounts; the FAQ states DCENT supports
+      only the P2WPKH format for SegWit sending and cannot send to P2WSH addresses.
+    sources:
+      - src-dcent-faq-btc-segwit
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/hc-faq/coin-send-receive/what-is-the-difference-between-bitcoin-and-bitcoin-segwit
+  - id: ev-023
+    statement:
+      DCENT states the Biometric Wallet can be used on a PC through the DCENT Chrome extension
+      and through MetaMask (QR-based, firmware 2.19.7+), Kaia Wallet and WalletConnect.
+    sources:
+      - src-dcent-faq-use-on-computer
+      - src-dcent-guide-metamask-qr
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/hc-faq/wallet-management/can-i-use-the-biometric-wallet-on-a-computer
+  - id: ev-024
+    statement:
+      The HWI device support table (bitcoin-core/HWI) and Sparrow's WalletModel list (sparrowwallet/drongo)
+      do not include DCENT devices (retrieved 10 Oct 2026).
+    sources:
+      - src-github-hwi-device-support-table
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-10'
+    url: https://github.com/bitcoin-core/HWI/blob/master/docs/devices/index.rst
+  - id: ev-025
+    statement:
+      No multisig, PSBT, Sparrow or Electrum article appears in the DCENT support sitemap (about
+      310 English pages, 10 Oct 2026).
+    sources:
+      - src-dcent-support-sitemap
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/sitemap.xml
+  - id: ev-026
+    statement:
+      Firmware updates for the Biometric Wallet are done from a 64-bit PC or Mac (or Android via
+      OTG); the app notifies about new firmware; updates keep the wallet in the secure chip, cannot be rolled
+      back, and are optional unless a critical fix is announced.
+    sources:
+      - src-dcent-guide-firmware-update-computer
+      - src-dcent-faq-firmware-mandatory
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/biometric-wallet/firmware-update-from-computer/
+  - id: ev-027
+    statement:
+      The DCENT App Terms (IoTrust Co., Ltd.) state the Service Provider may temporarily or indefinitely
+      modify, update or suspend the Services, with advance notice for material interruptions, and describe
+      the wallet as self-custody, non-custodial.
+    sources:
+      - src-dcent-app-terms
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/pages/policy-stipulation-app
+  - id: ev-028
+    statement:
+      DCENT states swaps in the app are operated by external providers such as ChangeNOW and Changelly,
+      which may require KYC under their own policies; DCENT provides only the interface.
+    sources:
+      - src-dcent-faq-swap-providers
+      - src-dcent-faq-swap-kyc
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/hc-faq/swap/why-cant-i-swap-the-coins-or-tokens-i-hold
+  - id: ev-029
+    statement:
+      DCENT states its "Buy" menu lets users buy crypto by card through MoonPay, Topper or Simplex,
+      not operated by DCENT.
+    sources:
+      - src-dcent-faq-buy-sell
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/hc-faq/others/can-i-buy-or-sell-coins-in-the-dcent-wallet
+  - id: ev-030
+    statement:
+      No DCENT fee or spread disclosure for swap or buy was found in the support sitemap articles
+      retrieved on 10 Oct 2026.
+    sources:
+      - src-dcent-support-sitemap
+      - src-dcent-faq-swap-providers
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/sitemap.xml
+  - id: ev-031
+    statement:
+      The shop imprint names IoTrust Co., Ltd., CEO Baek Sang Su, Company Registration Number 219-86-00705,
+      747 Seolleung-ro, Gangnam-gu, Seoul, Republic of Korea; the website and app terms are governed by
+      the laws of the Republic of Korea.
+    sources:
+      - src-dcent-biometric-product-page
+      - src-dcent-store-terms-of-service
+      - src-dcent-app-terms
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/products/biometric-wallet
+  - id: ev-032
+    statement:
+      The ESMA interim MiCA CASP register (retrieved 10 Oct 2026) lists MoonPay Europe B.V. (AFM)
+      and Nuvei Liquidity UAB trading as Simplex (Bank of Lithuania); it has no entry for Topper/Uphold,
+      ChangeNOW, Changelly or IoTrust.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-10'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-033
+    statement:
+      The DCENT App Privacy Policy (effective 20 May 2026) states it processes device session identifiers,
+      instance IDs, IP addresses, clicks and actions, device attributes, partner identifiers, cryptocurrency
+      account lists, wallet addresses, settings and error reports, and transfers data to Google Analytics
+      (14 months), Amplitude (1 year) and Pushwoosh (USA).
+    sources:
+      - src-dcent-app-privacy-policy
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/pages/policy-privacy-app
+  - id: ev-034
+    statement:
+      The Google Play data safety section for com.kr.iotrust.dcent.wallet (10 Oct 2026) states
+      the developer declares no data collected and no data shared.
+    sources:
+      - src-gplay-datasafety-com-kr-iotrust-dcent-wallet
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/datasafety?id=com.kr.iotrust.dcent.wallet
+  - id: ev-035
+    statement:
+      'The App Store privacy label of DCENT Wallet (id1447206611) lists "Data Not Linked to You":
+      Coarse Location and Identifiers (Device ID) used for analytics; this and the privacy policy differ
+      from the Google Play declaration of no data collected.'
+    sources:
+      - src-apple-appstore-page-dcent
+      - src-dcent-app-privacy-policy
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/us/app/dcent-wallet-secure-crypto/id1447206611
+  - id: ev-036
+    statement:
+      Each DCENT BTC account generates 15 public addresses and the Receive screen shows the first
+      one by default; an "HD wallet multi-address" rotation for Bitcoin-family coins exists as an experimental
+      Lab feature that must be enabled in the app.
+    sources:
+      - src-dcent-guide-btc-addresses
+      - src-dcent-faq-hd-multi-address
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/coin-send-receive/coins/how-to-view-all-the-btc-public-addresses
+  - id: ev-037
+    statement:
+      No own-node (Electrum server, Bitcoin Core, custom RPC) or Tor option for the DCENT app is
+      documented in the support sitemap articles retrieved.
+    sources:
+      - src-dcent-support-sitemap
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/sitemap.xml
+  - id: ev-038
+    statement:
+      'DCENT Biometric initial setup guide: power on (3 s), select language (EN, KO, ZH, JA, ES),
+      Create Wallet, register PIN (4-8 digits; warning for 4) and verify, register fingerprint (8 scans,
+      skippable) and verify, write down 24 words over 6 screens, verify all 24 words by entering their first
+      letters, then connect the app and check firmware.'
+    sources:
+      - src-dcent-guide-biometric-setup
+      - src-walletscrutiny-hw-dcentbiometric
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/biometric-wallet/setting-up
+  - id: ev-039
+    statement:
+      DCENT's setup includes entering all 24 words to verify the backup before completion; a "Seed
+      Check" menu (Settings > Security) lets users re-verify later.
+    sources:
+      - src-dcent-guide-biometric-setup
+      - src-dcent-faq-verify-mnemonic
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/hc-faq/wallet-management/how-can-i-verify-if-my-mnemonic-code-is-correct
+  - id: ev-040
+    statement:
+      After 5 failed fingerprint attempts the device switches to PIN; after 10 wrong PINs the wallet
+      resets and key data is deleted.
+    sources:
+      - src-dcent-faq-forgot-pin
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/hc-faq/biometric-wallet/i-forgot-my-pin-authentication
+  - id: ev-041
+    statement:
+      The product page states the OLED display lets users verify address, amount and network on
+      the device before signing; firmware v2.35.0 (15 Sep 2025) added message signing; clear vs blind signing
+      of contract calls is not described.
+    sources:
+      - src-dcent-biometric-product-page
+      - src-dcent-biometric-firmware-changelog
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/products/biometric-wallet
+  - id: ev-042
+    statement:
+      The device supports English, Korean, Chinese, Japanese and Spanish (setup guide); the iOS
+      app lists EN, JA, KO, PT and ES; German is not listed; the support centre is in English, Korean and
+      Japanese.
+    sources:
+      - src-dcent-guide-biometric-setup
+      - src-apple-lookup-dcent
+      - src-dcent-support-sitemap
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/biometric-wallet/setting-up
+  - id: ev-043
+    statement:
+      The DCENT support centre (support.dcentwallet.com) has about 310 English pages incl. firmware
+      and app changelogs updated in Sep-Oct 2026; support requests go through a Zendesk ticket form; the
+      shop states 1:1 customer support and a 1-year warranty.
+    sources:
+      - src-dcent-support-sitemap
+      - src-dcent-biometric-product-page
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/sitemap.xml
+  - id: ev-044
+    statement:
+      'Companion app DCENT Wallet 10.1.0: App Store (released 6 Oct 2026, seller IoTrust Co., Ltd,
+      iOS 15.5+) in the US, GB, DE, AT, CH and ES storefronts; Google Play com.kr.iotrust.dcent.wallet 10.1.0
+      updated 2 Oct 2026, 100,000+ installs; the app history lists v10.0.0 on 10 Sep 2026.'
+    sources:
+      - src-apple-lookup-dcent
+      - src-gplay-listing-com-kr-iotrust-dcent-wallet
+      - src-dcent-app-version-history
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1447206611&country=de
+  - id: ev-045
+    statement:
+      The product page states 100+ networks and 10,000+ tokens incl. Bitcoin, Ethereum, XRP, Tron,
+      Polygon, Polkadot, Solana, XDC, Algorand, Cardano, Dogecoin and Hedera, with custom tokens by contract
+      address; the firmware changelog adds e.g. Filecoin (v2.33.0) and Constellation (v2.34.0).
+    sources:
+      - src-dcent-biometric-product-page
+      - src-dcent-biometric-firmware-changelog
+    retrieved_on: '2026-10-10'
+    url: https://store.dcentwallet.com/products/biometric-wallet
+  - id: ev-046
+    statement:
+      The INTERPOL Innovation Centre forensic list (secondary) lists the D'CENT Biometric Wallet
+      with USB vendor/product id 2f48/2130.
+    sources:
+      - src-interpol-hardwarewallets-df-list
+    retrieved_on: '2026-10-10'
+    url: https://github.com/INTERPOL-Innovation-Centre/HardwareWallets_DF_List/blob/main/README.md
+  - id: ev-047
+    statement:
+      The Exodus Privacy report for com.kr.iotrust.dcent.wallet was not retrieved (Exodus serves
+      anti-scraper pages to the shell).
+    sources:
+      - src-gplay-datasafety-com-kr-iotrust-dcent-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.kr.iotrust.dcent.wallet/latest/
+  - id: ev-048
+    statement: DCENT supports WalletConnect for DApp connections via the app (v7.6.2+).
+    sources:
+      - src-dcent-faq-walletconnect
+    retrieved_on: '2026-10-10'
+    url: https://support.dcentwallet.com/hc-faq/dapp-browser-discovery/how-to-use-walletconnect
+  - id: ev-049
+    statement:
+      'Exodus Privacy report for com.kr.iotrust.dcent.wallet (the companion app), version 7.6.8,
+      created Aug. 1, 2025, 6:33 a.m.: 6 tracker code signatures found (Amplitude, AppsFlyer, Facebook Analytics,
+      Facebook Login, Google CrashLytics, Google Firebase Analytics) and 27 declared permissions. Exodus
+      notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-kr-iotrust-dcent-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.kr.iotrust.dcent.wallet/latest/
+  - id: ev-050
+    statement:
+      "Official DCENT shop with the storefront localised to Germany (Shopify.country 'DE', currency
+      USD, retrieved 14 Oct 2026): 'Biometric Single' USD 79.00 (2X Package USD 149.00), with 'Import
+      duties covered (US, UK/EU, Japan) · sales tax at checkout'; the price shown excludes the sales tax
+      charged at checkout. Unchanged from 10 Oct 2026."
+    sources:
+      - src-dcent-biometric-product-page
+    retrieved_on: '2026-10-14'
+    url: https://store.dcentwallet.com/products/biometric-wallet
+  - id: ev-051
+    statement:
+      'Conversion for Germany: ECB euro reference rate of 13 Oct 2026 (last published before retrieval
+      on 14 Oct), 1 EUR = USD 1.1188; USD 79.00 excluding VAT = EUR 70.61, plus 19 % VAT = EUR 84.03.'
+    sources:
+      - src-ecb-euro-reference-rates
+    retrieved_on: '2026-10-14'
+    url: https://data.ecb.europa.eu/data/datasets/EXR
+  - id: ev-052
+    statement:
+      "Register check (14 Oct 2026): the Korea Fair Trade Commission business lookup for 219-86-00705
+      returned a 404 page announcing new addresses after a move to a cloud server, and the DART corporate
+      search (dart.fss.or.kr) did not respond from the shell; the business number therefore remains as stated
+      in the maker's imprint (ev-031). EU sales route: the shop sells directly from Korea with EU import
+      duties covered and sales tax at checkout; the store terms and imprint name only IoTrust Co., Ltd.
+      (Seoul) and no EU entity, distributor or representative."
+    sources:
+      - src-ftc-korea-business-lookup-iotrust
+      - src-dcent-biometric-product-page
+      - src-dcent-store-terms-of-service
+    retrieved_on: '2026-10-14'
+    url: https://store.dcentwallet.com/products/biometric-wallet
+  - id: ev-053
+    statement:
+      "Severity: the September 2026 App Wallet incident (unauthorised transfers from the software
+      App Wallet; cause undisclosed as of 7 Oct 2026) has no CVE, no CVSS score and no rating by DCENT or
+      a researcher; NVD keywords 'dcent' and 'iotrust' return 0 results on 14 Oct 2026. No hardware
+      vulnerability of the Biometric Wallet is recorded."
+    sources:
+      - src-nvd-search-dcent
+      - src-nvd-search-iotrust
+      - src-dcent-notice-app-wallet-incident-cause
+    retrieved_on: '2026-10-14'
+    url: https://support.dcentwallet.com/announcements/dcent-wallet-notice/app-wallet-incident-7-cause-and-status
+  - id: ev-054
+    statement:
+      "Firmware update path (support guide, 14 Oct 2026): updates run from the 'Firmware Update
+      homepage' of DCENT in Google Chrome on a 64-bit Windows or Mac computer, or from the mobile app via
+      OTG; updates cannot be rolled back. No signature verification by the device and no install path from
+      a file or an independent tool is documented."
+    sources:
+      - src-dcent-guide-firmware-update-computer
+    retrieved_on: '2026-10-14'
+    url: https://support.dcentwallet.com/biometric-wallet/firmware-update-from-computer/
+  - id: ev-055
+    statement:
+      "Programs naming DCENT (14 Oct 2026): Ethereum-compatible: MetaMask hardware-wallet hub ('D'Cent',
+      QR-based, no model named) and Kaia Wallet (maker guide); none in Sparrow WalletModel, HWI, Specter,
+      Electrum plugins, Bitcoin Safe, Bitcoin Keeper, BlueWallet, Liana async-hwi or Rabby constants."
+    sources:
+      - src-metamask-support-hardware-wallets
+      - src-dcent-guide-metamask-qr
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-hwi-device-support-table
+      - src-github-specter-desktop-devices
+      - src-github-electrum-plugins
+      - src-github-bitcoin-safe-readme
+      - src-github-bitcoin-keeper-source
+      - src-github-bluewallet-multisig-cosigner
+      - src-github-async-hwi
+      - src-github-rabby-constants
+    retrieved_on: '2026-10-14'
+    url: https://support.metamask.io/more-web3/wallets/hardware-wallet-hub
+  - id: ev-056
+    statement:
+      'Tracker report recency: the latest Exodus Privacy report on record for com.kr.iotrust.dcent.wallet
+      is for version 7.6.8, created 1 Aug 2025 (ev-049), more than 12 months before 14 Oct 2026 (current
+      app 10.1.0).'
+    sources:
+      - src-exodus-privacy-com-kr-iotrust-dcent-wallet
+    retrieved_on: '2026-10-14'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.kr.iotrust.dcent.wallet/latest/

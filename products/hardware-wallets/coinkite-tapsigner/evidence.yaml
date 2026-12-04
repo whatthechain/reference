@@ -1,0 +1,519 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/coinkite-tapsigner
+items:
+  - id: ev-001
+    statement:
+      The applet change log in coinkite-tap-proto (docs/change-log.md) lists card applet versions
+      0.9.0 (March 2022), 1.0.0 to 1.0.2 (July 2022) and 1.0.3 (September 2022) as the latest; the protocol
+      notes that the NFC URL prefix is factory-set and "cannot be changed in the field", and no field-update
+      command for the applet is documented.
+    sources:
+      - src-github-coinkite-tap-proto
+    retrieved_on: '2026-10-09'
+    url: https://github.com/coinkite/coinkite-tap-proto/blob/master/docs/change-log.md
+  - id: ev-002
+    statement:
+      coinkite-tap-proto git tags run from v0.9.0 to v1.0.5, the latest dated 2022-07-06; the repository
+      HEAD commit is dated 2026-02-19 ("update emulator cbor2 to version 5.4.6").
+    sources:
+      - src-github-coinkite-tap-proto-tags
+      - src-github-coinkite-tap-proto
+    retrieved_on: '2026-10-09'
+    url: https://github.com/coinkite/coinkite-tap-proto/tags
+  - id: ev-003
+    statement:
+      Coinkite Store TAPSIGNER page (9 Oct 2026) lists many card designs at $27.99 (struck-through
+      $49.99) with "Add to Cart", one design marked out of stock, and the note "Up to 6 can ship for a special
+      flat-rate if ordered alone."
+    sources:
+      - src-coinkite-store-tapsigner
+    retrieved_on: '2026-10-09'
+    url: https://store.coinkite.com/store/tapsigner
+  - id: ev-004
+    statement:
+      tapsigner.com pages (Security Model, Backup and Recovery, Compatible Wallets, Developers)
+      carry "Published 2026-07-10 · Updated 2026-07-10" by Coinkite Engineering.
+    sources:
+      - src-tapsigner-security-model
+      - src-tapsigner-compatible-wallets
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/security
+  - id: ev-005
+    statement:
+      Coinkite Terms of Sale (v. 3.3, 2024-11-27), which apply to TAPSIGNER as a Coinkite product,
+      state EXW shipping as determined by destination, no sales to Quebec residents, and no returns; no
+      shipping-country list is published.
+    sources:
+      - src-coinkite-terms-of-sale
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/terms
+  - id: ev-006
+    statement:
+      The Coinkite resellers page (9 Oct 2026) names resellers in the US, Germany and Switzerland,
+      among others, but does not state which products each carries; none is listed for GB, AT or ES.
+    sources:
+      - src-coinkite-resellers
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/resellers
+  - id: ev-007
+    statement:
+      'Coinkite Store (9 Oct 2026): TAPSIGNER designs at $27.99 each (struck-through $49.99), one
+      USD storefront; terms state prices exclude taxes and duties.'
+    sources:
+      - src-coinkite-store-tapsigner
+      - src-coinkite-terms-of-sale
+    retrieved_on: '2026-10-09'
+    url: https://store.coinkite.com/store/tapsigner
+  - id: ev-008
+    statement:
+      "TAPSIGNER Security Model (2026-07-10): the card picks a new random key pair with its internal
+      TRNG, combined with a 32-byte chain code from the app; normal signing keeps the master XPRV on the
+      card; each card has a key certified through Coinkite's factory certificate chain."
+    sources:
+      - src-tapsigner-security-model
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/security
+  - id: ev-009
+    statement:
+      'TAPSIGNER Security Model: after three immediate wrong CVC/PIN attempts a 15-second delay
+      applies between further attempts, with no destructive wipe; the maker states the card is not a "tamper-proof
+      vault" or secure display.'
+    sources:
+      - src-tapsigner-security-model
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/security
+  - id: ev-010
+    statement:
+      Neither tapsigner.com (home, FAQ, security, developer pages) nor the coinkite-tap-proto documentation
+      names the chip vendor, chip model or any certification of the card.
+    sources:
+      - src-tapsigner-home
+      - src-tapsigner-faq
+      - src-tapsigner-security-model
+      - src-github-coinkite-tap-proto
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/security
+  - id: ev-011
+    statement:
+      coinkite-tap-proto publishes the protocol specification, the cktap Python library/CLI and
+      a card emulator under MIT with Commons Clause; the card applet source itself is not in the repository.
+    sources:
+      - src-github-coinkite-tap-proto
+    retrieved_on: '2026-10-09'
+    url: https://github.com/coinkite/coinkite-tap-proto
+  - id: ev-012
+    statement:
+      WalletScrutiny verdict for TAPSIGNER is "noita" (passed 7 of 10 tests); its review notes
+      the FAQ statement that the paired wallet can ask the card to sign any transaction because the card
+      has no screen.
+    sources:
+      - src-walletscrutiny-hw-coinkite-tapsigner
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/coinkite.tapsigner/
+  - id: ev-013
+    statement:
+      Applet 1.0.2 (mid July 2022) fixed a bug where too-short or too-long CVC codes did not count
+      towards the bad-CVC counter, so the 15-second delay was not enforced and the CVC length leaked on
+      TAPSIGNER; 1.0.1 (early July 2022) rejects non-numeric new PINs.
+    sources:
+      - src-github-coinkite-tap-proto
+    retrieved_on: '2026-10-09'
+    url: https://github.com/coinkite/coinkite-tap-proto/blob/master/docs/change-log.md
+  - id: ev-014
+    statement:
+      The Coinkite Security Advisory of 30 Jul 2026 on COLDCARD seed entropy states "TAPSIGNER,
+      OPENDIME and SATSCARD are not affected by this bug as they are different codebases".
+    sources:
+      - src-coinkite-blog-coldcard-security-advisory-2026
+    retrieved_on: '2026-10-09'
+    url: https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/
+  - id: ev-015
+    statement:
+      NVD keyword search "tapsigner" returned 0 CVEs on 9 Oct 2026; "coinkite" returned only CVE-2019-14356
+      (Coldcard Mk1/Mk2).
+    sources:
+      - src-nvd-search-tapsigner
+      - src-nvd-search-coinkite
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=tapsigner
+  - id: ev-016
+    statement:
+      Coinkite's responsible-disclosure scope covers Coinkite hardware, firmware and protocol libraries
+      maintained by Coinkite; rewards are discretionary with no maximum named.
+    sources:
+      - src-coinkite-responsible-disclosure
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/responsible-disclosure
+  - id: ev-017
+    statement:
+      'Coinkite notice (7 Aug 2026): the automated 120-day blanking of store customer records is
+      suspended because of legal obligations after the July 2026 COLDCARD incident.'
+    sources:
+      - src-coinkite-blog-customer-data-retention
+    retrieved_on: '2026-10-09'
+    url: https://blog.coinkite.com/update-on-customer-data-retention/
+  - id: ev-018
+    statement:
+      'TAPSIGNER multisig guide (2026-07-10): the card can serve as one BIP-32 key in a multisig
+      wallet via a compatible coordinator; Nunchuk documents m/48h/0h/0h for native SegWit multisig keys;
+      the descriptor and all cosigner data must be preserved separately.'
+    sources:
+      - src-tapsigner-guide-multisig
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/guides/multisig
+  - id: ev-019
+    statement:
+      Sparrow drongo WalletModel.java lists TAPSIGNER as a model and classifies it as a card (isCard)
+      without USB.
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-09'
+    url: https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/wallet/WalletModel.java
+  - id: ev-020
+    statement:
+      nunchuk-io/tap-protocol is a C++ implementation of the Coinkite Tap Protocol with TAPSIGNER
+      usage examples, used for NFC on Android and iOS.
+    sources:
+      - src-github-nunchuk-tap-protocol
+    retrieved_on: '2026-10-09'
+    url: https://github.com/nunchuk-io/tap-protocol
+  - id: ev-021
+    statement: The HWI device support table does not list TAPSIGNER.
+    sources:
+      - src-github-hwi-device-support-table
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitcoin-core/HWI/blob/master/docs/devices/index.rst
+  - id: ev-022
+    statement:
+      'TAPSIGNER FAQ: the card ships without a private key; setup combines user entropy (chain
+      code) with secret entropy picked by the card; the user can verify that the XPUB contains the supplied
+      chain code.'
+    sources:
+      - src-tapsigner-faq
+      - src-tapsigner-security-model
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/faq
+  - id: ev-023
+    statement:
+      'TAPSIGNER FAQ: the card does not use a BIP-39 seed phrase; backup is the master XPRV and
+      current derivation path encrypted with AES-128-CTR under a fixed 16-byte key printed on the card;
+      there is no command to restore the key onto another TAPSIGNER.'
+    sources:
+      - src-tapsigner-faq
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/faq
+  - id: ev-024
+    statement:
+      'TAPSIGNER developer guide: default hardened path m/84h/0h/0h; the derive command accepts
+      up to eight hardened levels; signatures can add up to two non-hardened subpath components.'
+    sources:
+      - src-tapsigner-developers
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/developers
+  - id: ev-025
+    statement: walletsrecovery.org data file (last_updated 2026-06-09) has no TAPSIGNER entry.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-026
+    statement:
+      'Get Started page: "You need a compatible companion wallet to use your TAPSIGNER"; the official
+      site lists Nunchuk (Android, iOS, desktop), Cove (Android, iOS), Bitcoin Keeper (Android, iOS) and
+      Sparrow (desktop with an external NFC reader); none is made by Coinkite.'
+    sources:
+      - src-tapsigner-get-started
+      - src-tapsigner-compatible-wallets
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/wallets
+  - id: ev-027
+    statement:
+      'TAPSIGNER FAQ: tapping the card on a phone opens a Coinkite verification webpage; a new
+      nonce is signed per tap and "Our server verifies the signature and uniqueness of the nonce"; cktap
+      can perform fuller verification locally.'
+    sources:
+      - src-tapsigner-faq
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/faq
+  - id: ev-028
+    statement:
+      'nfc-spec.md: the TAPSIGNER NFC URL carries t=1, state, card_ident (first 8 bytes of SHA256
+      of the card public key), a card nonce and a signature; the prefix is factory-set.'
+    sources:
+      - src-github-coinkite-tap-proto
+    retrieved_on: '2026-10-09'
+    url: https://github.com/coinkite/coinkite-tap-proto/blob/master/docs/nfc-spec.md
+  - id: ev-029
+    statement:
+      Coinkite publishes no companion app for TAPSIGNER (companions are third-party wallets per
+      tapsigner.com/wallets); the Coinkite privacy policy (updated 11 Sep 2026) covers store and service
+      data.
+    sources:
+      - src-tapsigner-compatible-wallets
+      - src-coinkite-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/wallets
+  - id: ev-030
+    statement:
+      'TAPSIGNER FAQ: the deposit address is shown by the mobile wallet; once set up, the wallet
+      generates deposit addresses from the BIP-32 paths itself; the card has no display for independent
+      address confirmation.'
+    sources:
+      - src-tapsigner-faq
+      - src-tapsigner-security-model
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/faq
+  - id: ev-031
+    statement:
+      'TAPSIGNER Security Model (2026-07-10): TAPSIGNER receives a digest and cannot display destination,
+      amount, fee, inputs or change; a compromised companion can show one transaction and request a signature
+      for another.'
+    sources:
+      - src-tapsigner-security-model
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/security
+  - id: ev-032
+    statement:
+      'WalletScrutiny: "Unfortunately this card may fall victim to blind transaction signing",
+      citing the maker FAQ.'
+    sources:
+      - src-walletscrutiny-hw-coinkite-tapsigner
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/coinkite.tapsigner/
+  - id: ev-033
+    statement:
+      'tapsigner.com home page lists three steps: pair a wallet (verify factory certificate, create
+      the BIP-32 key, record the path), back up before funding (save the encrypted XPRV file, copy the printed
+      key separately, change the factory PIN), then review and tap to sign.'
+    sources:
+      - src-tapsigner-home
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/
+  - id: ev-034
+    statement:
+      'Developer guide setup order: verify genuine and uninitialized card, pick key with a fresh
+      chain code, set path if not m/84h/0h/0h, capture encrypted backup, collect new PIN, change PIN; the
+      card rejects a CVC change until at least one backup has been made.'
+    sources:
+      - src-tapsigner-developers
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/developers
+  - id: ev-035
+    statement:
+      'Backup and Recovery guide (2026-07-10): the protocol requires at least one backup before
+      the factory CVC can be changed; a recovery test decrypts the XPRV and should be done offline; Nunchuk
+      documents an OpenSSL decryption command.'
+    sources:
+      - src-tapsigner-guide-backup-recovery
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/guides/backup-recovery
+  - id: ev-036
+    statement:
+      tapsigner.com is in English with dated guides (2026-07-10); custom-branding enquiries go
+      to sales@coinkite.com; technical errors are reported via Coinkite support.
+    sources:
+      - src-tapsigner-home
+      - src-tapsigner-security-model
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/
+  - id: ev-037
+    statement:
+      'tapsigner.com footer: "Copyright © 2026 by Coinkite Inc." with links to the Coinkite Terms
+      of Sale, which name Coinkite Inc., Toronto, and Ontario law.'
+    sources:
+      - src-tapsigner-home
+      - src-coinkite-terms-of-sale
+    retrieved_on: '2026-10-09'
+    url: https://coinkite.com/terms
+  - id: ev-038
+    statement:
+      'Corporations Canada federal search "coinkite": 0 results (9 Oct 2026); OpenCorporates pointer:
+      COINKITE INC., Ontario Business Corporation 2276493, Active.'
+    sources:
+      - src-ised-federal-corporation-search-coinkite
+      - src-opencorporates-ca-on-2276493
+    retrieved_on: '2026-10-09'
+    url: https://opencorporates.com/companies/ca_on/2276493
+  - id: ev-039
+    statement:
+      'TAPSIGNER Security Model: the card does not protect stablecoins or altcoins (Bitcoin only);
+      the protocol is ISO 7816/APDU over NFC with CBOR; FAQ: lifespan presumed 10 years within temperature
+      limits.'
+    sources:
+      - src-tapsigner-security-model
+      - src-tapsigner-developers
+      - src-tapsigner-faq
+    retrieved_on: '2026-10-09'
+    url: https://tapsigner.com/security
+  - id: ev-040
+    statement:
+      coinkite-tap-proto README documents a Python card emulator (emulator/) that cktap uses over
+      a local Unix socket when running.
+    sources:
+      - src-github-coinkite-tap-proto
+    retrieved_on: '2026-10-09'
+    url: https://github.com/coinkite/coinkite-tap-proto
+  - id: ev-041
+    statement:
+      'Exodus Privacy report for io.nunchuk.android (the companion app), version 2.5.3, created
+      June 3, 2026, 9:28 a.m.: 2 tracker code signatures found (Branch, Google CrashLytics) and 17 declared
+      permissions. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-io-nunchuk-android
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.nunchuk.android/latest/
+  - id: ev-042
+    statement:
+      Nunchuk's Tapsigner guide (nunchuk.io/start, retrieved 2026-10-12) states that the TAPSIGNER
+      backup file holds the master private key protected by the factory password printed on the card, and
+      that it can be decrypted with 'openssl aes-128-ctr -iv 0 -K PASSWORD -in FILE' to print a key starting
+      with 'xprv', or with Nunchuk's key utilities.
+    sources:
+      - src-nunchuk-tapsigner-guide
+    retrieved_on: '2026-10-12'
+    url: https://www.nunchuk.io/start
+  - id: ev-043
+    statement:
+      "On the official emulator (not a physical card; coinkite-tap-proto emulator, tag v1.0.5,
+      with the cktap tool of the same tag), setup to a backup file took 3 card commands (setup, xpub, backup),
+      each with the 6-digit CVC: 'TAPSIGNER ready for use', path 'm/84h/0h/0h' (also on testnet), 'Wrote
+      124 bytes to: backup.aes'; the card offers no backup check and the status line 'Number of backups'
+      went from 0 to 1 (run: test-runs/emulator-usability/coinkite-tapsigner/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-coinkite-tapsigner-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-044
+    statement:
+      "On the official emulator (not a physical card; coinkite-tap-proto emulator, tag v1.0.5),
+      a CVC change before the first backup was refused with 'FATAL: 425 on change: card not yet backed-up'
+      and accepted after one backup ('New code in effect now.'); a wrong CVC returned 'FAILURE: Incorrect
+      code.' and four wrong codes in a row caused no delay on the emulator (run: test-runs/emulator-usability/coinkite-tapsigner/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-coinkite-tapsigner-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-045
+    statement:
+      "On the official emulator (not a physical card; coinkite-tap-proto emulator, tag v1.0.5),
+      the backup file decrypted with 'openssl aes-128-ctr -d -iv 0' and the emulator's backup key into
+      two lines, the master XPRV and the path 'm/84h/0h/0h'; imported into a blank Bitcoin Core 28.1 descriptor
+      wallet on testnet as wpkh(XPRV/84h/0h/0h/0/*), it gave the first receive address tb1q9m6a6vay5paw4j52pv6wn44pvxhqhg7j9u9yjl,
+      the same as derived from the xpub the card reports (run: test-runs/recovery-restore/coinkite-tapsigner/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-coinkite-tapsigner-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-046
+    statement:
+      Coinkite Store page for the TAPSIGNER (all eight designs) (retrieved 14 Oct 2026, the shop's
+      only storefront, prices in USD with no country or currency selector) shows $27.99 (struck-through
+      $49.99); the Terms of Sale state that prices exclude applicable taxes, which the buyer pays. Unchanged
+      from 9 Oct 2026.
+    sources:
+      - src-coinkite-store-tapsigner
+      - src-coinkite-terms-of-sale
+    retrieved_on: '2026-10-14'
+    url: https://store.coinkite.com/store/tapsigner
+  - id: ev-047
+    statement:
+      'Conversion for Germany: ECB euro reference rate of 13 Oct 2026 (last published before retrieval
+      on 14 Oct), 1 EUR = USD 1.1188; USD 27.99 excluding VAT = EUR 25.02, plus 19 % VAT = EUR 29.77.'
+    sources:
+      - src-ecb-euro-reference-rates
+    retrieved_on: '2026-10-14'
+    url: https://data.ecb.europa.eu/data/datasets/EXR
+  - id: ev-048
+    statement:
+      Canada's Business Registries search (ISED, Government of Canada; data from the Ontario register,
+      retrieved 14 Oct 2026) lists COINKITE INC., Ontario business corporation no. 2276493, business number
+      823331202, status Active (status date 9 Jun 2025), incorporated 3 Mar 2011, registered office Toronto,
+      Ontario.
+    sources:
+      - src-ised-cbr-search-coinkite
+    retrieved_on: '2026-10-14'
+    url: https://ised-isde.canada.ca/cbr/srch/api/v1/search?fq=keyword:%7Bcoinkite%7D&lang=en&queryaction=fieldquery&sortfield=score&sortorder=desc
+  - id: ev-049
+    statement:
+      The Ontario Business Registry search page served a CAPTCHA (Radware Bot Manager, 'Access
+      Verification Required') to scripted access on 14 Oct 2026; it was not bypassed and the register entry
+      was not opened directly.
+    sources:
+      - src-ontario-business-registry-search
+    retrieved_on: '2026-10-14'
+    url: https://www.appmybizaccount.gov.on.ca/onbis/master/entry.pub?applicationCode=onbis-master&businessService=registerItemSearch
+  - id: ev-050
+    statement:
+      "EU sales route (14 Oct 2026): the Terms of Sale (v. 3.3, 27 Nov 2024) name only Coinkite
+      Inc., Toronto, as seller, ship EXW from Coinkite's or its service providers' facilities 'as determined
+      by the shipping destination', and state that a Reseller, 'such as one of our authorized resellers',
+      is solely responsible for its orders and support; no Coinkite entity, appointed distributor or representative
+      in the EU, EEA or Switzerland is named in the terms or the store. The COLDCARD support page 'Orders
+      and Shipping' links to 'Authorized Resellers' at coinkite.com/resellers, which now answers with
+      HTTP 301 to the store index (no reseller list shown)."
+    sources:
+      - src-coinkite-terms-of-sale
+      - src-coldcard-support-orders-shipping
+      - src-coinkite-resellers
+    retrieved_on: '2026-10-14'
+    url: https://coldcard.com/support/orders/orders-and-shipping
+  - id: ev-051
+    statement:
+      The maker's Compatible Wallets page (published and updated 10 Jul 2026) names Nunchuk first
+      ('The official TAPSIGNER site currently presents Nunchuk, Cove, Bitcoin Keeper, and Sparrow'), with
+      a guided TAPSIGNER setup on Android, iOS and desktop; libnunchuk (library of the Nunchuk apps) has
+      settings for Electrum servers, a Bitcoin Core RPC backend and a proxy, so the user can point it at
+      an own node or server.
+    sources:
+      - src-tapsigner-compatible-wallets
+      - src-github-libnunchuk-header
+    retrieved_on: '2026-10-14'
+    url: https://tapsigner.com/wallets
+  - id: ev-052
+    statement:
+      "Maker services and key material: the TAPSIGNER backup is an encrypted file that the user
+      stores (Backup and Recovery guide, 10 Jul 2026: 'Store multiple durable copies ... in a different
+      failure domain'); no Coinkite service is described as receiving it. The only Coinkite server contact
+      documented is the tap genuineness check, which receives card_ident, a nonce and a signature (ev-027,
+      ev-028), not key material."
+    sources:
+      - src-tapsigner-guide-backup-recovery
+      - src-tapsigner-faq
+    retrieved_on: '2026-10-14'
+    url: https://tapsigner.com/guides/backup-recovery
+  - id: ev-053
+    statement:
+      "Screenless signing, maker guidance (tapsigner.com home, 14 Oct 2026): step 03 'Review,
+      then tap: Check destination, amount, fee, inputs, and change in the wallet before authorizing its
+      signature request'; 'TAPSIGNER signs a requested digest; it cannot independently display the payment'.
+      The maker publishes no app of its own; whether the first-named companion (Nunchuk) shows the full
+      address and amount on its confirmation screen is not documented on the maker's pages."
+    sources:
+      - src-tapsigner-home
+    retrieved_on: '2026-10-14'
+    url: https://tapsigner.com/
+  - id: ev-054
+    statement:
+      "Severity: the only recorded TAPSIGNER flaw (applet 1.0.2, July 2022, CVC length leak and
+      rate-limit bypass for wrong-length codes) has no CVE, no CVSS score and no rating by Coinkite or a
+      researcher (NVD keyword 'tapsigner' 0 results on 14 Oct 2026); it is older than 36 months."
+    sources:
+      - src-nvd-search-tapsigner
+      - src-github-coinkite-tap-proto
+    retrieved_on: '2026-10-14'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=tapsigner
+  - id: ev-055
+    statement:
+      "Programs naming TAPSIGNER (Bitcoin only): Nunchuk (own TAPSIGNER guide; single key or one
+      key in a multisig policy per the maker page), Sparrow (WalletModel TAPSIGNER, card without USB), Bitcoin
+      Keeper (SignerType TAPSIGNER in source); Cove is named only on the maker's list. HWI, Specter, Electrum
+      and Bitcoin Safe have no TAPSIGNER entry. The card cannot register a multisig wallet or show addresses
+      (no screen)."
+    sources:
+      - src-nunchuk-tapsigner-guide
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-bitcoin-keeper-source
+      - src-tapsigner-compatible-wallets
+      - src-github-hwi-device-support-table
+      - src-github-specter-desktop-devices
+      - src-github-electrum-plugins
+      - src-github-bitcoin-safe-readme
+    retrieved_on: '2026-10-14'
+    url: https://github.com/bithyve/bitcoin-keeper

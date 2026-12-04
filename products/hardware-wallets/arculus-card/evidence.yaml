@@ -1,0 +1,366 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-10). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/arculus-card
+items:
+  - id: ev-001
+    statement:
+      Google Play lists "Arculus Wallet" (co.arculus.wallet.android) by Arculus Holdings L.L.C.
+      at version 3.12.1, updated 6 Aug 2026, 10,000+ installs, released 6 Oct 2021; the listing is returned
+      for the US, GB, DE, AT, CH and ES storefronts (10 Oct 2026).
+    sources:
+      - src-gplay-listing-co-arculus-wallet-android
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/details?id=co.arculus.wallet.android
+  - id: ev-002
+    statement:
+      The App Store lookup lists "Arculus Wallet" (id1575425801), seller Arculus Holdings L.L.C.,
+      version 3.12.2 released 11 Aug 2026 ("RobinHood chain support, bug fixes and general maintenance"),
+      minimum iOS 17.5, first released 5 Oct 2021; present in the US, GB, DE, AT, CH and ES storefronts.
+    sources:
+      - src-apple-lookup-arculus
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1575425801&country=us
+  - id: ev-003
+    statement:
+      The GPGI, Inc. 10-K for 2025 (filed 12 Mar 2026) states that the company generates revenue
+      from the sale of Arculus key cards directly to consumers through third-party e-commerce platforms.
+    sources:
+      - src-sec-edgar-gpgi-10k-2025
+    retrieved_on: '2026-10-10'
+    url: https://www.sec.gov/Archives/edgar/data/1823144/000162828026017266/cmpo-20251231.htm
+  - id: ev-004
+    statement:
+      The Arculus whitepaper (2022) states that the Arculus Key Card is "shipped locked", so the
+      code on the card cannot be updated.
+    sources:
+      - src-arculus-whitepaper-how-it-works
+    retrieved_on: '2026-10-10'
+    url: https://cdn11.bigcommerce.com/s-eew4m8g4im/content/documents/arculus-whitepaper.pdf
+  - id: ev-005
+    statement:
+      The Arculus whitepaper (2022) describes the Key Card as 0.3 mm stainless steel with an NFC-enabled
+      secure element, antenna and PVC inlays, and states the secure element is classified CC EAL6+ and runs
+      JavaCard OS for key generation, private key storage, PIN validation, signing and wallet recovery;
+      no chip vendor, model or certificate id is named.
+    sources:
+      - src-arculus-whitepaper-how-it-works
+    retrieved_on: '2026-10-10'
+    url: https://cdn11.bigcommerce.com/s-eew4m8g4im/content/documents/arculus-whitepaper.pdf
+  - id: ev-006
+    statement:
+      The Google Play and App Store descriptions describe the card as carrying "a CC EAL6+ Secure
+      Element Hardware Classification" and state that private keys are stored on the card; no certificate
+      reference is given.
+    sources:
+      - src-gplay-listing-co-arculus-wallet-android
+      - src-apple-lookup-arculus
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1575425801&country=us
+  - id: ev-007
+    statement:
+      WalletScrutiny's Arculus hardware review stops at the interface question (verdict "noita")
+      and records the source code as "Not evaluated"; no Arculus source repository was found.
+    sources:
+      - src-walletscrutiny-hw-arculus
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/arculus/
+  - id: ev-008
+    statement: NVD CVE API keyword searches for "arculus" and "composecure" return 0 results on 10 Oct 2026.
+    sources:
+      - src-nvd-search-arculus
+      - src-nvd-search-composecure
+    retrieved_on: '2026-10-10'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=arculus
+  - id: ev-009
+    statement:
+      The 10-K risk factors state that digital asset storage systems such as the Arculus Cold Storage
+      Wallet are subject to theft, security and cybersecurity risks and system failures; no specific incident
+      is disclosed in the filing.
+    sources:
+      - src-sec-edgar-gpgi-10k-2025
+    retrieved_on: '2026-10-10'
+    url: https://www.sec.gov/Archives/edgar/data/1823144/000162828026017266/cmpo-20251231.htm
+  - id: ev-010
+    statement: walletsrecovery.org lists Arculus with PSBT (BIP-174) "No" and output descriptors "No".
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-10'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-011
+    statement:
+      The whitepaper states that private keys are generated, encrypted and stored in the card's
+      secure element using a TRNG and never leave it; the app holds account public keys only and the card
+      must be tapped to sign every transaction.
+    sources:
+      - src-arculus-whitepaper-how-it-works
+    retrieved_on: '2026-10-10'
+    url: https://cdn11.bigcommerce.com/s-eew4m8g4im/content/documents/arculus-whitepaper.pdf
+  - id: ev-012
+    statement:
+      'The Play description states that Arculus is self-custody: the company does not hold funds,
+      has no access to private keys and cannot freeze or recover accounts.'
+    sources:
+      - src-gplay-listing-co-arculus-wallet-android
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/details?id=co.arculus.wallet.android
+  - id: ev-013
+    statement: WalletScrutiny records custody as "Private keys generated and held by the user".
+    sources:
+      - src-walletscrutiny-hw-arculus
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/arculus/
+  - id: ev-014
+    statement:
+      The whitepaper states that a 12-word BIP-39 recovery phrase is generated (keys "using the
+      EIP2333 standard"), shown once in the app and not stored on card or phone, and that the wallet can
+      restore from any 12-word BIP-39 phrase.
+    sources:
+      - src-arculus-whitepaper-how-it-works
+    retrieved_on: '2026-10-10'
+    url: https://cdn11.bigcommerce.com/s-eew4m8g4im/content/documents/arculus-whitepaper.pdf
+  - id: ev-015
+    statement:
+      walletsrecovery.org lists Arculus with BIP-44, BIP-49, BIP-84, BIP-48 and BIP-86 derivation
+      all "false", "brd" derivation true, BIP-39 passphrase "Optional", and external recovery documented
+      (help article on the recovery passphrase, not reachable).
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-10'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-016
+    statement:
+      The store descriptions state that the card works with the Arculus Wallet app on iOS and Android,
+      with PIN entry and a card tap to sign.
+    sources:
+      - src-apple-lookup-arculus
+      - src-gplay-listing-co-arculus-wallet-android
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1575425801&country=us
+  - id: ev-017
+    statement:
+      The MetaMask hardware-wallet hub lists Arculus among QR code/air-gapped wallets that can
+      be connected to MetaMask, with a guide "How to connect Arculus to MetaMask".
+    sources:
+      - src-metamask-support-hardware-wallets
+    retrieved_on: '2026-10-10'
+    url: https://support.metamask.io/more-web3/wallets/hardware-wallet-hub/
+  - id: ev-018
+    statement:
+      The 10-K states that the CompoSecure business partners with third-party providers for certain
+      Arculus services, including transaction execution platforms, liquidity providers and on/off ramps.
+    sources:
+      - src-sec-edgar-gpgi-10k-2025
+    retrieved_on: '2026-10-10'
+    url: https://www.sec.gov/Archives/edgar/data/1823144/000162828026017266/cmpo-20251231.htm
+  - id: ev-019
+    statement:
+      Exhibit 21.1 of the GPGI, Inc. 10-K for 2025 lists Arculus Holdings, L.L.C. as a subsidiary
+      incorporated in Delaware, alongside CompoSecure, L.L.C. (Delaware).
+    sources:
+      - src-sec-edgar-gpgi-10k-2025-ex21
+    retrieved_on: '2026-10-10'
+    url: https://www.sec.gov/Archives/edgar/data/1823144/000162828026017266/exhibit21-listofsubsidiari.htm
+  - id: ev-020
+    statement:
+      EDGAR lists GPGI, Inc. (CIK 0001823144, former names CompoSecure, Inc. until 21 Jan 2026
+      and Roman DBDR Tech Acquisition Corp.), state of incorporation DE, business address 309 Pierce Street,
+      Somerset, NJ 08873, ticker GPGI.
+    sources:
+      - src-sec-edgar-submissions-cik0001823144
+    retrieved_on: '2026-10-10'
+    url: https://data.sec.gov/submissions/CIK0001823144.json
+  - id: ev-021
+    statement:
+      The 10-K describes Arculus Holdings, L.L.C. as the Arculus subsidiary of the CompoSecure
+      business and states that after the 28 Feb 2025 spin-off the company accounts for CompoSecure Holdings
+      as an equity method investment.
+    sources:
+      - src-sec-edgar-gpgi-10k-2025
+    retrieved_on: '2026-10-10'
+    url: https://www.sec.gov/Archives/edgar/data/1823144/000162828026017266/cmpo-20251231.htm
+  - id: ev-022
+    statement:
+      The CompoSecure Arculus page (footer "© CompoSecure, L.L.C. 2026") offers white-label "Powered
+      by Arculus" cards to businesses and names ISO 27001:2022 and ISO 9001:2015 certification of CompoSecure.
+    sources:
+      - src-composecure-arculus-page
+    retrieved_on: '2026-10-10'
+    url: https://composecure.com/arculus/
+  - id: ev-023
+    statement:
+      The Google Play data-safety section for co.arculus.wallet.android states that the developer
+      says the app does not collect or share any user data.
+    sources:
+      - src-gplay-datasafety-co-arculus-wallet-android
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/datasafety?id=co.arculus.wallet.android&hl=en
+  - id: ev-024
+    statement:
+      The App Store privacy label (US storefront) for Arculus Wallet reads "Data Not Collected"
+      (developer-declared, not verified by Apple).
+    sources:
+      - src-apple-appstore-page-arculus
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/us/app/arculus-wallet/id1575425801
+  - id: ev-025
+    statement:
+      The Play listing names the privacy policy at getarculus.com/legal-notices/#privacy-policy,
+      which returned a Cloudflare 403 on 10 Oct 2026.
+    sources:
+      - src-gplay-listing-co-arculus-wallet-android
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/details?id=co.arculus.wallet.android
+  - id: ev-026
+    statement:
+      'The whitepaper describes wallet creation as: create a six-digit card PIN in the app, view
+      the 12-word phrase once, then immediately re-enter the 12 words to verify; restoring means entering
+      an existing phrase in order, which the app transmits to the card.'
+    sources:
+      - src-arculus-whitepaper-how-it-works
+    retrieved_on: '2026-10-10'
+    url: https://cdn11.bigcommerce.com/s-eew4m8g4im/content/documents/arculus-whitepaper.pdf
+  - id: ev-027
+    statement:
+      The whitepaper states that PIN attempts are counted on the card and that after 3 failed attempts
+      the card is reset and its keys wiped, requiring restore from the 12-word phrase; every transaction
+      needs PIN entry and a card tap.
+    sources:
+      - src-arculus-whitepaper-how-it-works
+    retrieved_on: '2026-10-10'
+    url: https://cdn11.bigcommerce.com/s-eew4m8g4im/content/documents/arculus-whitepaper.pdf
+  - id: ev-028
+    statement:
+      WalletScrutiny's verdict states that the device has no display or other interface that lets
+      the user verify or confirm transactions.
+    sources:
+      - src-walletscrutiny-hw-arculus
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/arculus/
+  - id: ev-029
+    statement:
+      The App Store lookup lists app languages EN, FR, DE, IT, JA, PT, ZH and ES; the Play listing
+      gives info@arculus.co as developer e-mail.
+    sources:
+      - src-apple-lookup-arculus
+      - src-gplay-listing-co-arculus-wallet-android
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1575425801&country=us
+  - id: ev-030
+    statement:
+      'WalletScrutiny quotes the maker FAQ: if the card is lost or stolen, buy a new Arculus Key
+      Card and recover the wallet with the recovery passphrase on the phone.'
+    sources:
+      - src-walletscrutiny-hw-arculus
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/hardware/arculus/
+  - id: ev-031
+    statement:
+      The Solana wallets directory (entry last verified 2 Sep 2026) lists Arculus as an NFC card
+      hardware wallet with iOS and Android apps supporting Solana assets, NFTs, native SOL staking and "50+
+      blockchain networks" (secondary pointer).
+    sources:
+      - src-solana-com-wallets
+    retrieved_on: '2026-10-10'
+    url: https://solana.com/wallets
+  - id: ev-032
+    statement:
+      The App Store lookup lists minimum iOS 17.5 for Arculus Wallet 3.12.2; the store descriptions
+      mention cryptocurrencies and NFTs; WalletScrutiny notes ERC-721 and ERC-1155 NFT viewing.
+    sources:
+      - src-apple-lookup-arculus
+      - src-walletscrutiny-hw-arculus
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1575425801&country=us
+  - id: ev-033
+    statement:
+      'Exodus Privacy report for co.arculus.wallet.android (the companion app), version 3.8.0,
+      created Nov. 2, 2024, 7:47 a.m.: 0 tracker code signatures found (none) and 15 declared permissions.
+      Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-co-arculus-wallet-android
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/co.arculus.wallet.android/latest/
+  - id: ev-034
+    statement:
+      "Register check (14 Oct 2026): the Delaware Division of Corporations entity search (ICIS)
+      requires a CAPTCHA to submit a search, which was not used; the entity Arculus Holdings, L.L.C. (Delaware)
+      is recorded from the parent's SEC filings (10-K 2025, Exhibit 21.1, ev-019). The EU sales route could
+      not be read: the shop and its terms of sale return 403, and the 10-K says Arculus cards are sold directly
+      to consumers 'through third-party e-commerce platforms'; no EU entity, distributor or representative
+      was found."
+    sources:
+      - src-delaware-icis-entity-search
+      - src-sec-edgar-gpgi-10k-2025
+      - src-sec-edgar-gpgi-10k-2025-ex21
+    retrieved_on: '2026-10-14'
+    url: https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx
+  - id: ev-035
+    statement:
+      'App Store listing of Arculus Wallet 3.12.2 (DE storefront, released 11 Aug 2026, retrieved
+      14 Oct 2026): the four screenshots show the balance and coin list, the card and the PIN entry screen;
+      none shows the send confirmation screen, so whether the app shows the full address and amount and
+      asks the user to check them is not documented there (help centre blocked).'
+    sources:
+      - src-apple-lookup-arculus
+    retrieved_on: '2026-10-14'
+    url: https://itunes.apple.com/lookup?id=1575425801&country=de
+  - id: ev-036
+    statement:
+      "Programs naming Arculus (14 Oct 2026): Ethereum-compatible: MetaMask (hardware-wallet hub,
+      'How to connect Arculus to MetaMask'); Bitcoin and other families: none found in Sparrow WalletModel,
+      HWI, Specter, Electrum plugins, Bitcoin Safe, Bitcoin Keeper, BlueWallet, Liana async-hwi or Rabby
+      constants."
+    sources:
+      - src-metamask-support-hardware-wallets
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-hwi-device-support-table
+      - src-github-specter-desktop-devices
+      - src-github-electrum-plugins
+      - src-github-bitcoin-safe-readme
+      - src-github-bitcoin-keeper-source
+      - src-github-bluewallet-multisig-cosigner
+      - src-github-async-hwi
+      - src-github-rabby-constants
+    retrieved_on: '2026-10-14'
+    url: https://support.metamask.io/more-web3/wallets/hardware-wallet-hub
+  - id: ev-037
+    statement:
+      'Tracker report recency: the latest Exodus Privacy report on record for co.arculus.wallet.android
+      is for version 3.8.0, created 2 Nov 2024 (ev-033), more than 12 months before 14 Oct 2026 (current
+      app 3.12.1); the Exodus report page returned HTTP 504 to the shell on 14 Oct 2026, and the app source
+      is not public.'
+    sources:
+      - src-exodus-privacy-co-arculus-wallet-android
+    retrieved_on: '2026-10-14'
+    url: https://reports.exodus-privacy.eu.org/en/reports/co.arculus.wallet.android/latest/
+  - id: ev-038
+    statement: >-
+      The official Arculus shop, opened in a browser from Germany on 14 Oct 2026, shows the Arculus
+      Cold Storage Wallet at EUR 58.63 with "Tax not included", a sale price next to a struck-through
+      EUR 97.13; with 19 % German VAT the sale price is EUR 69.77.
+    sources:
+      - src-arculus-shop-product-page
+    retrieved_on: '2026-10-14'
+    url: https://www.getarculus.com/products/arculus-cold-storage-wallet.html
+  - id: ev-039
+    statement: >-
+      The Arculus card terms of sale (legal notices, last updated April 2023) state that the card is
+      sold by Arculus Holdings, L.L.C., a Delaware limited liability company with principal offices at
+      309 Pierce Street, Somerset, New Jersey, USA, and that the use of the card and the wallet is
+      governed exclusively by the laws of the State of New Jersey; the privacy policy names Arculus
+      Holdings, L.L.C. as data controller also for users in the EU, the EFTA states and the UK, and
+      names no entity or representative in the EU.
+    sources:
+      - src-arculus-legal-notices
+    retrieved_on: '2026-10-14'
+    url: https://www.getarculus.com/legal-notices/
+  - id: ev-040
+    statement: >-
+      The Arculus support centre (support.arculus.co), opened in a browser on 14 Oct 2026, is offered
+      in English (en-us) and Italian only; its articles carry dates ("Can I use the Arculus Wallet App
+      outside the US?" updated 19 May 2026); support requests go through a ticket form
+      (support.arculus.co/hc/requests/new). Its Security category lists twelve user articles and no
+      security advisory, bug-bounty or audit page.
+    sources:
+      - src-arculus-help-centre
+    retrieved_on: '2026-10-14'
+    url: https://support.arculus.co/hc/en-us/categories/1500001931301-Security

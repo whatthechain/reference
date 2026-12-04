@@ -1,0 +1,443 @@
+product_id: mobile-wallets/xportal-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 10
+    confidence: low
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-016
+      - ev-056
+      - ev-057
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 0
+      track-record: null
+      multisig-support: 25
+    reasons:
+      secure-element:
+        reason:
+          For the seed wallet only the passcode, Face/Touch ID and that the company cannot decrypt keys are documented,
+          with no statement on how keys are stored on the phone; Secure Enclave/KeyStore is documented only for the social-login
+          wallet type. No 0 fault.
+        not_higher:
+          No source shows the seed wallet's keys, or the key protecting them, kept in the Secure Enclave or Android
+          KeyStore.
+        evidence:
+          - ev-007
+          - ev-008
+          - ev-016
+          - ev-006
+      open-source:
+        reason:
+          'WalletScrutiny: no source for the current release; the only related public code is a 2022 Trust Wallet fork
+          that does not build the app.'
+        not_higher: No part of the xPortal app's source is public; the 2022 Trust Wallet fork WalletScrutiny found is unrelated.
+        evidence:
+          - ev-009
+          - ev-057
+      audits:
+        reason:
+          No app audit after recorded searches of 187 help articles, ten auditor indexes, Coinspect and the web; the
+          Hacken review of the MultiversX MetaMask Snap is another product.
+        not_higher: No statement or report of an audit of the xPortal app was found.
+        evidence:
+          - ev-056
+          - ev-057
+      track-record:
+        reason:
+          'No CVE for the app, but no positive source: the MultiversX disclosure policy does not name the app, and multiversx.com/bug-bounty
+          and the Immunefi pages return 404 (searched 30 Oct 2026); rule 4, not rated.'
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-057
+      multisig-support:
+        reason:
+          "Only MultiversX guarded accounts: a co-signing guardian that is a device key or xPortal's Google-Authenticator
+          2FA guardian service, i.e. co-signing only with the provider's own service; no multisig with another provider's
+          wallet documented."
+        not_higher: No multisig with signers on another provider's wallet is documented.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-014
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      multisig-support:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  control:
+    score: 52
+    confidence: low
+    evidence:
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-020
+      - ev-021
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-044
+      - ev-056
+      - ev-065
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          "The seed wallet is generated and held on the phone; the terms state the company cannot access or decrypt
+          keys; the optional cloud backup is encrypted on the device with the user's password into the user's own iCloud/Google
+          Drive. Low: the default rests on an Apr 2025 article; if social login is first, the Juicebox share gives 25."
+        not_higher: No user entropy.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-017
+          - ev-020
+      exportability:
+        reason:
+          The 24-word MultiversX secret phrase is viewable in Settings; MultiversX's reference SDK and docs define the
+          MultiversX mnemonic as a 24-word BIP-39 phrase (path m/44'/508'/...), so the backup is a standard seed.
+        not_higher:
+          xPortal documents no derivation paths for its ten networks and no restore in another wallet (no walletsrecovery.org
+          entry).
+        evidence:
+          - ev-065
+          - ev-018
+          - ev-020
+          - ev-021
+          - ev-056
+      provider-dependence:
+        reason:
+          'A backed-up wallet is bound to a phone number (hash), active on one device at a time, and a new device needs
+          phone confirmation via the xPortal API: a phone-number binding; the provider cannot move funds. No own-node/RPC
+          setting (searched).'
+        not_higher: A backed-up wallet needs the provider's phone-number binding and API to move to a new device.
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-025
+          - ev-044
+          - ev-056
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-054
+      - ev-061
+      - ev-063
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason:
+          Free, no in-app purchases; card fees are unrelated to holding funds; the terms' reservation of future fees
+          is not a current price.
+        evidence:
+          - ev-027
+          - ev-028
+          - ev-029
+          - ev-054
+      in-app-fees:
+        reason:
+          The Terms state xPortal receives a contractually variable share of the purchase providers' commission, with
+          no percentage published; for Transak buys it was searched in xPortal's terms, help centre and Transak's fee page
+          and not found, and no quote was read. Swaps include provider fees with no xPortal percentage; perps (0.1 % builder
+          fee) are derivatives, named (ruling 4b).
+        not_higher: xPortal's share of the purchase providers' commission is not published, and no quote showing it was read.
+        evidence:
+          - ev-061
+          - ev-063
+          - ev-030
+          - ev-031
+          - ev-032
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-058
+      - ev-059
+      - ev-060
+      - ev-062
+      - ev-064
+      - ev-067
+      - ev-069
+    sub_scores:
+      provider-jurisdiction: null
+      built-in-services-compliance: 25
+    reasons:
+      provider-jurisdiction:
+        reason:
+          "The terms name xPortal Equity A.G. and Liechtenstein law. GLEIF shows FL-0002.735.068-1, Vaduz, active, but
+          the commercial register (oera.li) did not load (again 2 and 6 Nov 2026); under the lead's gap3 ruling a GLEIF record
+          is a pointer, not the company register: not rated. GLEIF also lists the App Store seller MultiversX Labs S.R.L.,
+          likewise a pointer."
+        evidence:
+          - ev-034
+          - ev-059
+          - ev-035
+          - ev-060
+          - ev-067
+      built-in-services-compliance:
+        reason:
+          XPortal Perps (up to 40x) are perpetual futures reached from the app, powered by Hyperliquid, which the terms
+          call a third-party protocol; no operating entity is named in the app, its terms or help articles (rulings 4b and
+          3). No warning names xPortal, MultiversX, Hyperliquid or Transak in I-SCAN, the FMA Liechtenstein list (2 Nov 2026)
+          or BaFin (30 Oct 2026), so no 0. Non-custodial staking named.
+        not_higher: The operator of the Hyperliquid perps is not named.
+        evidence:
+          - ev-037
+          - ev-062
+          - ev-058
+          - ev-064
+          - ev-033
+          - ev-038
+          - ev-036
+          - ev-069
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+  privacy:
+    score: 8
+    confidence: medium
+    evidence:
+      - ev-025
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-046
+      - ev-056
+      - ev-068
+    sub_scores:
+      telemetry: 0
+      address-handling: 0
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          The App Store label declares usage data used to track (shared for third-party advertising); Exodus finds AppsFlyer,
+          Branch, Amplitude and Mixpanel plus AD_ID; no opt-out documented.
+        not_higher:
+          The App Store label declares usage data used to track for third-party advertising, and Exodus finds AppsFlyer,
+          Branch, Amplitude and Mixpanel.
+        evidence:
+          - ev-042
+          - ev-040
+          - ev-041
+          - ev-056
+          - ev-068
+      address-handling:
+        reason:
+          "Once backed up, the main address is permanently associated with a hash of the user's phone number and visible
+          to contacts by default: linked to a phone identity."
+        not_higher: The main address of a backed-up wallet is tied to a hash of the user's phone number by default.
+        evidence:
+          - ev-025
+          - ev-044
+          - ev-046
+      network-connections:
+        reason:
+          'Amplitude, AppsFlyer, Branch and Mixpanel are in the code but not named in the privacy policy or help centre;
+          no own-node, RPC or Tor option. Not 0: nothing shows they cannot be disabled.'
+        not_higher:
+          The privacy policy and help centre do not name Amplitude, AppsFlyer, Branch and Mixpanel, which are in
+          the code.
+        evidence:
+          - ev-040
+          - ev-043
+          - ev-056
+          - ev-068
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    rationale: 'Rated weight 15 < 50: usability not rated.'
+    evidence:
+      - ev-003
+      - ev-048
+      - ev-049
+      - ev-051
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-066
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: null
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test (lead ruling).
+        evidence:
+          - ev-055
+      error-tolerance:
+        reason:
+          'Only a homepage claim of alerts for risky apps and transactions; the send confirmation is not documented:
+          null (lead ruling).'
+        evidence:
+          - ev-049
+      recovery-flow:
+        reason:
+          'The setup article lists no backup step; an optional phrase test and iCloud/manual backups exist (ev-066),
+          and unbacked wallets are not phone-linked. Whether setup offers a backup step at all (0 vs 50) is not shown: needs
+          a test.'
+        evidence:
+          - ev-048
+          - ev-055
+          - ev-066
+      documentation:
+        reason: Current help centre in English only (app UI in 30 languages incl. DE and ES); 24/7 chat and e-mail.
+        not_higher: The help centre is in English only (app interface in 30 languages).
+        evidence:
+          - ev-051
+          - ev-054
+          - ev-056
+          - ev-003
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-018
+      - ev-020
+      - ev-022
+      - ev-065
+    reasons:
+      recovery:
+        reason: 24-word MultiversX (BIP-39) phrase or a password-encrypted cloud backup (same OS).
+        not_higher: No passphrase option and no restore in a third-party wallet is documented.
+        evidence:
+          - ev-022
+          - ev-020
+          - ev-018
+          - ev-065
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-014
+      - ev-050
+      - ev-052
+    reasons:
+      compatibility:
+        reason: Bitcoin, Ethereum-compatible networks, MultiversX, Solana and Sui on Android and iOS.
+        not_higher: No hardware-wallet support documented.
+        evidence:
+          - ev-052
+          - ev-050
+          - ev-003
+          - ev-014
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'

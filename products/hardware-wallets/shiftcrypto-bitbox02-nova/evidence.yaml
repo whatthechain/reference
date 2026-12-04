@@ -1,0 +1,926 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09; Phase C additions 2026-10-12). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/shiftcrypto-bitbox02-nova
+items:
+  - id: ev-001
+    statement:
+      'git tags of BitBoxSwiss/bitbox02-firmware: firmware/v9.27.1 is the latest firmware tag (31
+      Aug 2026); the repository builds BitBox02 and BitBox02 Nova targets (BUILD.md product bitbox02nova;
+      CMake products PRODUCT_BITBOX_PLUS_MULTI and PRODUCT_BITBOX_PLUS_BTCONLY).'
+    sources:
+      - src-github-bitbox02-firmware-changelog
+      - src-github-bitbox02-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/CHANGELOG.md
+  - id: ev-002
+    statement:
+      releases/README.md states that the unsigned firmware binaries are the same for BitBox02 and
+      BitBox02 Nova, except for v9.26.2, where each of the four product/edition binaries is unique.
+    sources:
+      - src-github-bitbox02-firmware-reproducible-builds
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/tree/master/releases
+  - id: ev-003
+    statement:
+      BitBoxApp CHANGELOG v4.52.0 (tag 11 Sep 2026) states it bundles BitBox02 and BitBox02 Nova
+      firmware v9.27.1.
+    sources:
+      - src-github-bitbox-wallet-app-changelog
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox-wallet-app/blob/master/CHANGELOG.md
+  - id: ev-004
+    statement:
+      'App Store lookup for BitBoxApp id 6670479223 (seller Shift Crypto AG): version 4.52.0 of
+      15 Sep 2026, minimum iOS 16.0, languages EN, free, present in the US, GB, DE, AT, CH and ES storefronts
+      on 9 Oct 2026.'
+    sources:
+      - src-apple-lookup-bitboxapp
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=6670479223&country=de
+  - id: ev-005
+    statement:
+      'Google Play listing of ch.shiftcrypto.bitboxapp on 9 Oct 2026: version 4.52.0, updated 11
+      Sep 2026, 50,000+ installs, developer BitBox Swiss.'
+    sources:
+      - src-gplay-listing-ch-shiftcrypto-bitboxapp
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=ch.shiftcrypto.bitboxapp
+  - id: ev-006
+    statement:
+      The BitBox Support Hub Nova iOS guide (updated 8 Jul 2026) refers to purchasing a BitBox02
+      Nova from the official BitBox shop, and the coins article (updated 4 May 2026) states both BitBox02
+      and BitBox02 Nova are available as Multi and Bitcoin-only editions.
+    sources:
+      - src-bitbox-support-nova-ios-setup
+      - src-bitbox-support-supported-coins
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/nova/how-to-set-up-bitbox02-nova-ios
+  - id: ev-007
+    statement:
+      BitBox Support Hub orders and shipping article (updated 28 Jul 2026), which covers all BitBox
+      shop orders, lists delivery to Switzerland and Liechtenstein, Germany, the European Union, the United
+      States and "Rest of world"; the United Kingdom is not named.
+    sources:
+      - src-bitbox-support-orders-shipping
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/orders-shipping/bitbox-orders-shipping
+  - id: ev-008
+    statement:
+      BitBox Support Hub import-duties article (updated 17 Feb 2026) states EU orders ship from
+      the German warehouse without import duties and names Spain - Canary Islands among non-DDP destinations.
+    sources:
+      - src-bitbox-support-import-duties
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/orders-shipping/import-duties-and-taxes
+  - id: ev-009
+    statement:
+      bitbox.swiss (including bitbox.swiss/bitbox02/nova) and shop.bitbox.swiss returned HTTP 403
+      (Cloudflare challenge) on 9 Oct 2026; the archive.org availability API returned no snapshot for bitbox.swiss/bitbox02-nova/;
+      no Nova price could be read.
+    sources:
+      - src-bitbox-support-order-official-shop
+    retrieved_on: '2026-10-09'
+    url: https://shop.bitbox.swiss/
+  - id: ev-010
+    statement:
+      'BitBox Support Hub checkout guide (updated 30 Sep 2026): official shop shop.bitbox.swiss;
+      edition chosen on the product page; payment by Bitcoin/Lightning (2% discount), card, PayPal or bank
+      transfer.'
+    sources:
+      - src-bitbox-support-order-official-shop
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/orders-shipping/order-bitbox-products-official-shop
+  - id: ev-011
+    statement:
+      The firmware source supports secure-chip models ATECC608A, ATECC608B and Infineon OPTIGA
+      Trust M V3 (securechip.h; device_info reports OPTIGA_TRUST_M_V3) and uses a separate password-stretch
+      algorithm V1 "currently used only by Optiga"; the source does not map chip models to the Nova product.
+    sources:
+      - src-github-bitbox02-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/src/securechip/securechip.h
+  - id: ev-012
+    statement: 'Firmware CHANGELOG v9.25.0 lists "BitBox02 Nova: improved password stretching algorithm".'
+    sources:
+      - src-github-bitbox02-firmware-changelog
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/CHANGELOG.md
+  - id: ev-013
+    statement:
+      BitBox Support Hub (updated 6 Mar 2026) states that on the BitBox02 Nova the 10-attempt password
+      limit is enforced directly in hardware by the secure chip, not only by firmware.
+    sources:
+      - src-bitbox-support-device-password
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/device-password/bitbox-device-password
+  - id: ev-014
+    statement:
+      'WalletScrutiny lists the Nova Secure Element feature with the quote "Dual chip design using
+      an EAL6+ certified Secure Chip" (source: maker website) and describes the Nova as using the "same
+      open-source firmware and EAL6+ certified secure chip" as the BitBox02.'
+    sources:
+      - src-walletscrutiny-hw-bitbox2nova
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/bitBox2Nova/
+  - id: ev-015
+    statement:
+      The Common Criteria portal certified-products list (CSV, 9 Oct 2026) has no entry for Infineon
+      OPTIGA Trust M, Microchip ATECC608 or a BitBox device, so the EAL6+ statement could not be matched
+      to a certificate id.
+    sources:
+      - src-ccportal-certified-products-csv
+    retrieved_on: '2026-10-09'
+    url: https://www.commoncriteriaportal.org/products/certified_products.csv
+  - id: ev-016
+    statement:
+      'The Nova contains a Renesas DA14531 Bluetooth chip; its firmware source is published in
+      BitBoxSwiss/bitbox-da14531-firmware (README: "to allow connections to iPhones and other Bluetooth
+      devices"; reproducibility notes in releases/; no LICENSE file at the root). The main firmware repository
+      carries the DA14531 binary with a sha256 file.'
+    sources:
+      - src-github-bitbox-da14531-firmware
+      - src-github-bitbox02-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox-da14531-firmware
+  - id: ev-017
+    statement:
+      Firmware source communication_mode.rs states the BitBox02 Nova has two communication modes,
+      USB and Bluetooth, and Bluetooth is active until the first USB request is seen, after which USB takes
+      priority.
+    sources:
+      - src-github-bitbox02-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/src/rust/bitbox02-rust/src/communication_mode.rs
+  - id: ev-018
+    statement:
+      BitBox Support Hub (updated 6 Mar 2026) states Bluetooth is enabled by default on the Nova,
+      can be disabled or re-enabled only over USB from the desktop or Android app with confirmation on the
+      device, and when disabled the radio is fully turned off.
+    sources:
+      - src-bitbox-support-nova-bluetooth
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/nova/enable-or-disable-bluetooth-bitbox02-nova-desktop
+  - id: ev-019
+    statement:
+      BitBoxSwiss/bitbox02-firmware (which builds the Nova) and BitBoxSwiss/bitbox-wallet-app are
+      published under Apache-2.0; last commits 8 Oct 2026.
+    sources:
+      - src-github-bitbox02-firmware-repo
+      - src-github-bitbox-wallet-app-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/LICENSE
+  - id: ev-020
+    statement:
+      For firmware/v9.27.1 (commit 391864cd) releases/firmware-v9.27.1 holds two maintainer-signed
+      assertions per edition (bitbox02-multi, bitbox02-btconly) stating the reproduced binary hashes; per
+      releases/README.md these unsigned binaries are also the Nova binaries.
+    sources:
+      - src-github-bitbox02-firmware-reproducible-builds
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/tree/master/releases/firmware-v9.27.1
+  - id: ev-021
+    statement:
+      WalletScrutiny review of BitBox02 Nova (published 18 Jul 2025, last updated 9 Oct 2026) gives
+      the verdict "sourceavailable"; it lists the firmware as open source and no independently verified
+      reproducible build of the current release.
+    sources:
+      - src-walletscrutiny-hw-bitbox2nova
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/bitBox2Nova/
+  - id: ev-022
+    statement:
+      'BitBox Support Hub (updated 7 May 2026): optional firmware-hash display at start-up; the
+      bootloader accepts only Shift Crypto-signed firmware and prevents downgrades and edition changes.'
+    sources:
+      - src-bitbox-support-firmware-hash
+      - src-bitbox-support-bootloader
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/basics/bootloader-bitbox
+  - id: ev-023
+    statement:
+      BitBox Support Hub article on trust in the maker (updated 6 Aug 2024) cites public code,
+      reproducible builds and a bug bounty; no third-party audit report is named for any BitBox device.
+    sources:
+      - src-bitbox-support-maker-trust
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/security/what-stops-the-maker-of-the-hardware-wallet-from-stealing-my-coins
+  - id: ev-024
+    statement:
+      Decrypt (18 Aug 2026, tier 3) reports BitBox's disclosure of flaws fixed in firmware v9.26.5
+      and states that "The BitBox02 Nova, the newer model, was never exposed" to the bootloader issue "because
+      of its bootloader version"; the other two issues are not described as model-specific. Maker post not
+      reachable (403).
+    sources:
+      - src-decrypt-bitbox-dixence-2026
+    retrieved_on: '2026-10-09'
+    url: https://decrypt.co/375886/bitcoin-wallet-bitbox-ai-severe-flaws-firmware
+  - id: ev-025
+    statement:
+      NVD keyword searches on 9 Oct 2026 for "bitbox" and "shift crypto" return no record naming
+      the BitBox02 Nova; CVE-2019-18673 (2019) names "SHIFT BitBox02 devices", released before the Nova
+      (App Store BitBoxApp iOS release 9 Jul 2025).
+    sources:
+      - src-nvd-search-bitbox
+      - src-nvd-search-shift-crypto
+      - src-nvd-cve-2019-18673
+      - src-apple-lookup-bitboxapp
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=bitbox
+  - id: ev-026
+    statement:
+      'Firmware CHANGELOG v9.26.5 (5 Aug 2026) lists "Security improvements" and "Fixed a crash
+      when listing many backups over Bluetooth"; commits in the release include "da14531: Reject pairing
+      during HWW" and "memory: initialize BLE random buffer"; v9.26.2 (29 Jun 2026) produced unique binaries
+      per product and edition.'
+    sources:
+      - src-github-bitbox02-firmware-changelog
+      - src-github-bitbox02-firmware-reproducible-builds
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/CHANGELOG.md
+  - id: ev-027
+    statement:
+      SECURITY.md of the firmware repository directs vulnerability reports to the bug-bounty programme
+      at bitbox.swiss/bug-bounty-program, which returned 403 on 9 Oct 2026.
+    sources:
+      - src-github-bitbox02-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/SECURITY.md
+  - id: ev-028
+    statement:
+      HWI's BitBox02 driver reports Nova devices as models bitbox02_nova_multi and bitbox02_nova_btconly;
+      the HWI support table column "BitBox02" lists P2WSH and P2SH-P2WSH multisig supported, legacy P2SH
+      multisig and Taproot inputs not supported, display on device screen supported.
+    sources:
+      - src-github-hwi-bitbox02-module
+      - src-github-hwi-device-support-table
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitcoin-core/HWI/blob/master/hwilib/devices/bitbox02.py
+  - id: ev-029
+    statement:
+      walletsrecovery.org (last updated 9 Jun 2026, entry verified 2 Jun 2026) lists "BitBox02
+      Nova" with BIP-49, 84, 48 and 86 derivation, output descriptors Yes, BIP-39 passphrase Optional, PSBT
+      No, external recovery documented, and lists Bitcoin Safe as supporting BitBox02 Nova.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-030
+    statement:
+      Firmware CHANGELOG (shared BitBox02/Nova firmware) lists multisig at arbitrary keypaths (9.19.0),
+      Miniscript policies (9.15.0) and Taproot wallet policies (9.21.0); the BitBoxApp shows descriptors
+      per account.
+    sources:
+      - src-github-bitbox02-firmware-changelog
+      - src-bitbox-support-wallet-descriptors
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/CHANGELOG.md
+  - id: ev-031
+    statement:
+      BitBox Support Hub third-party wallets article (updated 5 Nov 2025, titled for BitBox02)
+      lists Electrum, Specter, Sparrow, Nunchuk and Bitcoin-Safe for multisig; it does not name the Nova
+      separately.
+    sources:
+      - src-bitbox-support-third-party-wallets
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/connect-bitbox/bitbox02-supported-third-party-wallets-compatibility
+  - id: ev-032
+    statement:
+      'WalletScrutiny records Nova custody as "Private keys generated and held by the user"; the
+      maker states the Bluetooth chip handles end-to-end-encrypted communication (WalletScrutiny summary:
+      "isolated chip ... without access to private keys").'
+    sources:
+      - src-walletscrutiny-hw-bitbox2nova
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/bitBox2Nova/
+  - id: ev-033
+    statement:
+      'BitBox Support Hub (updated 21 Sep 2026): the mobile Lightning wallet (beta) is a hot wallet
+      with keys on the phone; on iPhone/iPad it needs a BitBox02 Nova; recovery and exit depend on Spark.'
+    sources:
+      - src-bitbox-support-lightning
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/lightning/lightning-wallet-bitboxapp
+  - id: ev-034
+    statement:
+      BitBox Support Hub restore guide (updated 13 Feb 2026) documents 12- or 24-word BIP-39 restore
+      entered on the device; the advanced-options article states the word count is fixed at creation; the
+      backup-methods article (27 Jul 2026) says written words work with BIP-39 wallets.
+    sources:
+      - src-bitbox-support-restore-recovery-words
+      - src-bitbox-support-advanced-backup-options
+      - src-bitbox-support-backup-methods
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/recovery-words-seed/how-to-restore-from-recovery-words
+  - id: ev-035
+    statement:
+      BitBox Support Hub (updated 2 Sep 2026) states optional passphrases are part of BIP-39 and
+      "not limited to one BitBox model", up to 149 characters, entered on the device.
+    sources:
+      - src-bitbox-support-passphrase
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/wallet-backup/set-up-manage-optional-passphrase
+  - id: ev-036
+    statement:
+      BitBox Support Hub derivation-paths article (updated 26 Aug 2025) lists BTC/LTC purpose 49',
+      84', 86', ETH m/44'/60'/0'/0/account and Cardano 1852' paths; it is titled for BitBox02 and the Nova
+      runs the same firmware binary.
+    sources:
+      - src-bitbox-support-derivation-paths
+      - src-github-bitbox02-firmware-reproducible-builds
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/advanced/understanding-derivation-paths-bitbox
+  - id: ev-037
+    statement:
+      The maker's offline tool BitBoxSwiss/bitbox02-backup-recovery extracts BIP-39 words from
+      a BitBox microSD backup (guide updated 28 Jan 2026); walletsrecovery lists the same tool for the Nova
+      entry.
+    sources:
+      - src-bitbox-support-emergency-backup-recovery
+      - src-github-bitbox02-backup-recovery
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/microsd-card/emergency-bitbox-backup-recovery
+  - id: ev-038
+    statement: Firmware CHANGELOG 9.18.0 adds BIP-85 derivation of BIP-39 mnemonics (shared firmware).
+    sources:
+      - src-github-bitbox02-firmware-changelog
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/CHANGELOG.md
+  - id: ev-039
+    statement:
+      'BitBox Support Hub (updated 30 Jan 2026): by default the BitBoxApp uses Shift Crypto Electrum
+      servers, the Etherscan API and Shift Crypto servers for updates and exchange rates; own node or public
+      Electrum servers can be configured.'
+    sources:
+      - src-bitbox-support-app-data-sharing
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/privacy/bitboxapp-data-sharing
+  - id: ev-040
+    statement:
+      BitBoxApp source (8 Oct 2026) names default servers btc1/btc2.shiftcrypto.io, etherscan-api.shiftcrypto.io,
+      exchangerates.shiftcrypto.io, fees1.shiftcrypto.io and swapkit.shiftcrypto.io.
+    sources:
+      - src-github-bitbox-wallet-app-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox-wallet-app
+  - id: ev-041
+    statement:
+      'BitBox Support Hub OS article (updated 8 Jul 2026): on iPhone and iPad the Nova connects
+      only to the BitBoxApp via Bluetooth because iOS does not support the required USB data connection;
+      on desktop and Android it connects by USB.'
+    sources:
+      - src-bitbox-support-os-support
+      - src-bitbox-support-nova-ios-setup
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/download-installation/bitboxapp-supported-devices-operating-systems
+  - id: ev-042
+    statement:
+      'BitBox Support Hub Nova iOS guide (updated 8 Jul 2026): a new Nova is prompted to install
+      firmware through the BitBoxApp; firmware stays on the device after reset.'
+    sources:
+      - src-bitbox-support-nova-ios-setup
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/nova/how-to-set-up-bitbox02-nova-ios
+  - id: ev-043
+    statement:
+      'BitBox Support Hub (updated 22 May 2026): SwapKit swaps in the BitBoxApp carry a flat 1.5%
+      fee plus network and provider costs.'
+    sources:
+      - src-bitbox-support-swapkit
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/swap/swapkit-crypto-swap-bitboxapp
+  - id: ev-044
+    statement:
+      BitBox Support Hub articles name MoonPay, BTC Direct, Pocket Bitcoin and Bittr as purchase
+      providers in the BitBoxApp and state that each provider sets and shows its fees.
+    sources:
+      - src-bitbox-support-moonpay
+      - src-bitbox-support-btc-direct
+      - src-bitbox-support-pocket-bitcoin
+      - src-bitbox-support-bittr
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/buy/buy-crypto-moonpay
+  - id: ev-045
+    statement:
+      Zefix lists Shift Crypto AG, UID CHE-498.818.196, AG, seat Adliswil, status existing, on
+      9 Oct 2026; the App Store seller of the BitBoxApp is Shift Crypto AG.
+    sources:
+      - src-zefix-shift-crypto-ag
+      - src-apple-lookup-bitboxapp
+    retrieved_on: '2026-10-09'
+    url: https://www.zefix.ch/ZefixREST/api/v1/firm/search.json
+  - id: ev-046
+    statement:
+      ESMA interim MiCA register (9 Oct 2026) lists MoonPay Europe B.V. (AFM, 30 Dec 2024), BTC
+      Direct Europe B.V. (AFM, 18 Jun 2025), Coinfinity GmbH (FMA, 19 Dec 2025) and RELAI EU SASU (AMF,
+      23 Oct 2025).
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-047
+    statement:
+      Zefix lists Bittr AG (CHE-210.059.556, Schwyz, existing); no Zefix result for "Pocket Bitcoin";
+      the Pocket Bitcoin operator was not identified.
+    sources:
+      - src-zefix-bittr-ag
+    retrieved_on: '2026-10-09'
+    url: https://www.zefix.ch/ZefixREST/api/v1/firm/search.json
+  - id: ev-048
+    statement:
+      BitBox Support Hub purchase articles state KYC is performed by MoonPay, BTC Direct or Pocket
+      Bitcoin, not by Shift Crypto.
+    sources:
+      - src-bitbox-support-moonpay
+      - src-bitbox-support-btc-direct
+      - src-bitbox-support-pocket-bitcoin
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/buy/buy-cryptocurrency-btc-direct
+  - id: ev-049
+    statement:
+      BitBox Support Hub (updated 30 Jan 2026) states the BitBoxApp embeds no third-party tracking,
+      advertising or analytics tools and Shift Crypto does not receive xpubs.
+    sources:
+      - src-bitbox-support-app-data-sharing
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/privacy/bitboxapp-data-sharing
+  - id: ev-050
+    statement:
+      'Google Play data-safety section for ch.shiftcrypto.bitboxapp (9 Oct 2026): the developer
+      says the app does not collect or share user data.'
+    sources:
+      - src-gplay-datasafety-ch-shiftcrypto-bitboxapp
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=ch.shiftcrypto.bitboxapp&hl=en
+  - id: ev-051
+    statement:
+      'App Store privacy label of BitBoxApp (DE, 9 Oct 2026): Identifiers (User ID) and Usage Data
+      (Product Interaction) collected but not linked to the user, for App Functionality.'
+    sources:
+      - src-apple-appstore-page-bitboxapp
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/de/app/bitboxapp/id6670479223
+  - id: ev-052
+    statement:
+      'BitBox Support Hub (updated 30 Jan 2026): with the default backend, addresses within the
+      gap limit, TXIDs and IP address reach the servers; BitBoxApp source sets default gap limits 20 receive
+      / 6 change.'
+    sources:
+      - src-bitbox-support-app-data-sharing
+      - src-github-bitbox-wallet-app-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox-wallet-app/blob/master/backend/coins/btc/account.go
+  - id: ev-053
+    statement:
+      'BitBox Support Hub (updated 6 Mar 2026): new unused address per receive, used addresses
+      hidden, each receive address verified on the device screen.'
+    sources:
+      - src-bitbox-support-receive-addresses
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/basics/understanding-bitcoin-receive-addresses
+  - id: ev-054
+    statement:
+      BitBox Support Hub (updated 29 Jun 2026) documents own Electrum-server connections (local,
+      VPN or Tor) and a desktop Tor SOCKS proxy setting; Tor for Lightning is listed as unreleased in the
+      app CHANGELOG.
+    sources:
+      - src-bitbox-support-own-full-node
+      - src-bitbox-support-tor-setup
+      - src-github-bitbox-wallet-app-changelog
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/privacy/connect-bitcoin-full-node
+  - id: ev-055
+    statement:
+      'BitBox Support Hub Nova iOS guide (updated 8 Jul 2026) lists: install the app, connect the
+      Nova, choose orientation, tap the Bluetooth ID, compare the iOS pairing code with the device and confirm,
+      install firmware if prompted, create wallet, set device password, create microSD backup.'
+    sources:
+      - src-bitbox-support-nova-ios-setup
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/nova/how-to-set-up-bitbox02-nova-ios
+  - id: ev-056
+    statement:
+      'BitBox Support Hub setup guide (updated 23 Jul 2026) states its steps apply to BitBox02
+      and BitBox02 Nova on computers and Android: microSD, connect, orientation, firmware, pairing code,
+      name, password, backup confirmation, date confirmation.'
+    sources:
+      - src-bitbox-support-setup-microsd
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/basics/bitbox02-setup-microsd-backup
+  - id: ev-057
+    statement:
+      BitBox Support Hub (updated 26 Nov 2025) documents the recovery-word setup option in which
+      each word must be confirmed on the device from 5 choices; the microSD backup check is a separate optional
+      function (updated 30 Sep 2026).
+    sources:
+      - src-bitbox-support-setup-no-microsd
+      - src-bitbox-support-verify-microsd-backup
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/advanced/bitbox02-setup-no-microsd
+  - id: ev-058
+    statement:
+      WalletScrutiny describes the Nova with a tempered-glass display and invisible touch sliders;
+      the firmware tree includes an SSD1312 OLED driver referencing the Nova; CHANGELOG v9.26.0 groups addresses
+      into 4-character blocks.
+    sources:
+      - src-walletscrutiny-hw-bitbox2nova
+      - src-github-bitbox02-firmware-repo
+      - src-github-bitbox02-firmware-changelog
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/bitBox2Nova/
+  - id: ev-059
+    statement:
+      'BitBox Support Hub (updated 23 Jul 2026): the firmware names selected EVM networks and warns
+      "Unknown network with chain ID" for others; EIP-712 message type shown since v9.27.1 (CHANGELOG).'
+    sources:
+      - src-bitbox-support-evm-chain-support
+      - src-github-bitbox02-firmware-changelog
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/basics/evm-chain-support
+  - id: ev-060
+    statement:
+      BitBox Support Hub packaging article (updated 7 Sep 2026) shows a BitBox02 Nova Bitcoin-only
+      vacuum bag and describes the automatic Attestation Check in the BitBoxApp.
+    sources:
+      - src-bitbox-support-packaging
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/orders-shipping/verifying-the-bitbox02-packaging
+  - id: ev-061
+    statement:
+      BitBox Support Hub is offered in German, English (US) and Spanish; support via contact form
+      in EN, DE, ES, IT, FR, reply usually within 2 business days (updated 14 Jul 2026); Nova-specific articles
+      exist under the "nova" category.
+    sources:
+      - src-bitbox-support-hub-home
+      - src-bitbox-support-contact
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/orders-shipping/how-to-contact-bitbox-support
+  - id: ev-062
+    statement:
+      'BitBox Support Hub (updated 4 May 2026): Multi edition (BitBox02 and Nova) supports BTC,
+      LTC, ETH and selected ERC-20 in the BitBoxApp, EVM networks and Cardano via external wallets; SOL
+      and XRP not supported; Bitcoin-only edition: Bitcoin only.'
+    sources:
+      - src-bitbox-support-supported-coins
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/basics/bitbox-supported-coins
+  - id: ev-063
+    statement:
+      'BitBox Support Hub (updated 8 Jul 2026): Nova supported via USB on Windows 10+, macOS 12+,
+      Linux (64-bit) and Android 9+ with USB OTG, and via Bluetooth on iOS/iPadOS 16+.'
+    sources:
+      - src-bitbox-support-os-support
+    retrieved_on: '2026-10-09'
+    url: https://support.bitbox.swiss/en_US/download-installation/bitboxapp-supported-devices-operating-systems
+  - id: ev-064
+    statement:
+      'Firmware CHANGELOG v9.24.0 lists "simulator: simulate a Nova device"; v9.25.0 adds a graphical
+      simulator; build steps in BUILD.md.'
+    sources:
+      - src-github-bitbox02-firmware-changelog
+      - src-github-bitbox02-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/BUILD.md
+  - id: ev-065
+    statement:
+      'Exodus Privacy report for ch.shiftcrypto.bitboxapp (the companion app), version 4.52.0,
+      created Sept. 16, 2026, 1:43 p.m.: 0 tracker code signatures found (none) and 8 declared permissions.
+      Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-ch-shiftcrypto-bitboxapp
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/ch.shiftcrypto.bitboxapp/latest/
+  - id: ev-066
+    statement:
+      "In BitBoxApp desktop 4.52.0 (Linux AppImage, signature verified; the same companion software
+      for BitBox02 and BitBox02 Nova), with a fresh profile, start-up to the welcome screen ('Please connect
+      your BitBox and tap the side to continue.') contacted 2 hosts in 120 s: bitboxapp.shiftcrypto.io
+      (desktop.json, banners.json) and exchangerates.shiftcrypto.io (prices); no analytics or crash-report
+      host was contacted in any phase (run: test-runs/traffic/shiftcrypto-bitbox02/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-067
+    statement:
+      "In BitBoxApp desktop 4.52.0 (Linux AppImage, signature verified; the same companion software
+      for BitBox02 and BitBox02 Nova), a fresh config.json has the proxy off (SOCKS5 address empty), Bitcoin
+      Electrum servers btc1–btc4.shiftcrypto.io:443 with a pinned certificate ('ShiftCrypto R1'), testnet
+      servers tbtc1–tbtc2.shiftcrypto.io, fiat USD, and no analytics setting (run: test-runs/traffic/shiftcrypto-bitbox02/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-068
+    statement:
+      "In BitBoxApp desktop 4.52.0 (Linux AppImage, signature verified; the same companion software
+      for BitBox02 and BitBox02 Nova), with remembered watch-only accounts of the published test seed (Bitcoin
+      native SegWit, Ethereum), etherscan-api.shiftcrypto.io received the Ethereum address in the query
+      string (balancemulti, txlist, txlistinternal); the Electrum connection to the Shift Crypto server
+      (read after replacing the pinned certificate with the test CA) carried the scripthashes of the account's
+      addresses (blockchain.scripthash.subscribe 26, get_history 18) and 273 transaction ids of the wallet's
+      history; the extended public key was not sent to any host (run: test-runs/traffic/shiftcrypto-bitbox02/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-069
+    statement:
+      "In BitBoxApp desktop 4.52.0 (Linux AppImage, signature verified; the same companion software
+      for BitBox02 and BitBox02 Nova), with default settings the Electrum connections went directly to btc1–btc4.shiftcrypto.io
+      (not through the system proxy); with the app's proxy setting (SOCKS5) on, all back-end connections
+      (bitboxapp, exchangerates, etherscan-api and Electrum shiftcrypto.io hosts) went through the SOCKS
+      port and no shiftcrypto.io DNS query was made outside it (run: test-runs/traffic/shiftcrypto-bitbox02/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-070
+    statement:
+      "On the official simulator (not a physical device; bitbox02-firmware tag firmware/v9.27.1,
+      text-only `simulator` target, which sets the Nova platform flag; every confirmation is auto-approved),
+      setup with a microSD backup showed 8 screens (pairing code, name, 'Set password', 'Repeat password',
+      'Success', 'Is today?', 'Create backup?', 'Backup created') and the check-backup call 3 more
+      ('Name?', 'ID?', 'Backup valid'); a seeded device without a backup reported initialized false
+      and refused address requests (run: test-runs/emulator-usability/shiftcrypto-bitbox02-nova/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-071
+    statement:
+      "On the official simulator (not a physical device; bitbox02-firmware tag firmware/v9.27.1,
+      text-only `simulator` target, which sets the Nova platform flag; every confirmation is auto-approved),
+      the recovery-words backup showed 'DO NOT share your recovery words with anyone!' and 'Please write
+      down the following words'; the word quiz is replaced by the simulator stub ('Words confirmed');
+      the firmware source (workflow/mnemonic.rs at 9.27.1) asks for every word from a candidate list with
+      'Back to recovery words', answers a wrong pick with 'Incorrect word / Try again' and has a cancel
+      action; skipping was not exercised (run: test-runs/emulator-usability/shiftcrypto-bitbox02-nova/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-072
+    statement:
+      "On the official simulator (not a physical device; bitbox02-firmware tag firmware/v9.27.1,
+      text-only `simulator` target, which sets the Nova platform flag; every confirmation is auto-approved),
+      a testnet address request showed 'BTC Testnet' with the full address in groups of four characters
+      (run: test-runs/emulator-usability/shiftcrypto-bitbox02-nova/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-073
+    statement:
+      "On the official simulator (not a physical device; bitbox02-firmware tag firmware/v9.27.1,
+      text-only `simulator` target, which sets the Nova platform flag; every confirmation is auto-approved),
+      a testnet transaction with one recipient and change showed the amount with the full recipient address,
+      then the total ('0.00051000 TBTC') with the fee ('0.00001000 TBTC'); the change output was not
+      shown; a fee of 6 % of the amount sent gave no warning, 15 % gave 'High fee / The fee is 15.0% the
+      send amount. Proceed?'; inputs on the mainnet path m/84'/0'/… in a testnet transaction were refused
+      before any screen (run: test-runs/emulator-usability/shiftcrypto-bitbox02-nova/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-074
+    statement:
+      "On the official simulator (not a physical device; bitbox02-firmware tag firmware/v9.27.1,
+      text-only `simulator` target, which sets the Nova platform flag; every confirmation is auto-approved),
+      a Sepolia transfer on m/44'/60'/0'/0/0 first showed 'Warning: unusual keypath m/44'/60'/0'/0/0.
+      Proceed only if you know what you are doing.'; an ERC-20 transfer of a token without firmware data
+      showed 'Unknown token' and 'Unknown amount', USDT on chain id 1 showed '5 USDT'; an unknown
+      contract call showed 'Unknown contract / You will be shown the raw transaction data.', 'Only proceed
+      if you understand exactly what the data means.' and the data in hex, with no setting to enable (run:
+      test-runs/emulator-usability/shiftcrypto-bitbox02-nova/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-075
+    statement:
+      "On the official simulator (not a physical device; bitbox02-firmware tag firmware/v9.27.1,
+      text-only `simulator` target, which sets the Nova platform flag; every confirmation is auto-approved),
+      after a factory reset ('Proceed to factory reset?') the microSD backup restored with 'Restore backup?',
+      name and ID, date, new password and 'Success', giving the same root fingerprint and first testnet
+      address; a restore from the 24-word BUILD.md test seed gave fingerprint 4c00739d and the first address
+      m/84'/1'/0'/0/0 tb1ql34ny8mcpgjqr0ngsnjmlpzjpgncyz2ygh2gye, the same as embit 0.8.0 (run: test-runs/recovery-restore/shiftcrypto-bitbox02-nova/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-076
+    statement:
+      "The BitBox02 firmware build of tag firmware/v9.27.1 (commit 391864cd3f8676a3fd4e57593462921bc01d6064)
+      in the maker's Docker image shiftcrypto/firmware_v2:55 equals the unsigned payload of the released
+      BitBox02 Nova files: describe_signed_firmware.py reports 'This is a BitBox02 Nova Multi firmware'
+      with unsigned hash cd8b8b6424dcea8ef19ec0e15ebe0c3bec2fc86c5a8e8c6b049ecf1f3a3c03c1 for firmware-bitbox02nova-multi.v9.27.1.signed.bin
+      (SHA-256 762ae102…b056) and 4fbf3da03f636004d4501bfe7e8043fc0af7c0740009471fca1760a36de24a92 for firmware-bitbox02nova-btconly.v9.27.1.signed.bin
+      (36ba1af0…c742), the hashes of the built firmware.bin and firmware-btc.bin (run: test-runs/reproducible-build/shiftcrypto-bitbox02-nova/2026-10-12)."
+    sources:
+      - src-wtc-test-reproducible-build-shiftcrypto-bitbox02-nova-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-077
+    statement:
+      The BitBox webshop product page for the BitBox02 Nova (opened 12 Oct 2026, before a delivery
+      country is entered) lists EUR 145,83 "inklusive 0% MwSt", and with the shop currency switched lists
+      CHF 136.00, GBP 123.00 and USD 163.00; the same price applies to the Multi and Bitcoin-only editions.
+    sources:
+      - src-bitbox-shop-product-pages
+    retrieved_on: '2026-10-12'
+    url: https://shop.bitbox.swiss/de/products/bitbox02-nova-79/
+  - id: ev-078
+    statement:
+      The English BitBox webshop front page opened on 9 Oct 2026 showed the BitBox02 Nova at USD
+      196.00 together with the banner "Fast stress-free shipping to the US via UPS Express in 2-3 working
+      days. We cover all taxes & tariffs!"; the shipping page states that most orders ship duties and taxes
+      paid and that the final shipping price and DDP availability are shown at checkout.
+    sources:
+      - src-bitbox-shop-product-pages
+    retrieved_on: '2026-10-09'
+    url: https://shop.bitbox.swiss/en/
+  - id: ev-079
+    statement:
+      "Conversion for Germany: the official shop's EUR price for the BitBox02 Nova excludes VAT
+      ('inklusive 0% MwSt' before a delivery country is chosen, ev-077, opened by the lead on 12 Oct 2026);
+      no currency conversion is needed; EUR 145.83 plus 19 % VAT = EUR 173.54. The shop (shop.bitbox.swiss,
+      its sitemaps and JSON endpoints) returned HTTP 403 again on 14 Oct 2026, so the German checkout price
+      was not read."
+    sources:
+      - src-bitbox-shop-product-pages
+    retrieved_on: '2026-10-14'
+    url: https://shop.bitbox.swiss/de/products/bitbox02-80/
+  - id: ev-080
+    statement:
+      'BitBoxApp interface languages: the app source (bitbox-wallet-app master, 14 Oct 2026) ships
+      19 locales, including en, de and es (also ar, bg, cs, fa, fr, he, hi, it, ja, ms, nl, pt, ru, sl,
+      tr, zh); the iOS App Store listing names English only (earlier evidence).'
+    sources:
+      - src-github-bitbox-wallet-app-locales
+    retrieved_on: '2026-10-14'
+    url: https://github.com/BitBoxSwiss/bitbox-wallet-app/tree/master/frontends/web/src/locales
+  - id: ev-081
+    statement:
+      "Traffic test versus documentation: of the hosts in the WhatTheChain traffic test of BitBoxApp
+      4.52.0 (12 Oct 2026), btc1-btc4.shiftcrypto.io are named in the maker's help article 'BitBoxApp
+      accounts not loading' (updated 24 Jul 2026) as the default BitBox-hosted Electrum servers, which
+      says the list is not complete for every feature; bitboxapp.shiftcrypto.io, exchangerates.shiftcrypto.io
+      and etherscan-api.shiftcrypto.io are not named as hosts, but their domain shiftcrypto.io is listed
+      as BitBox-controlled ('Official BitBox websites', updated 29 Sep 2026). No third-party operator
+      was seen. The privacy policy (bitbox.swiss/policies/privacy-policy) returned 403 on 14 Oct 2026 and
+      could not be compared."
+    sources:
+      - src-wtc-test-traffic-shiftcrypto-bitbox02-nova-2026-10-12
+      - src-bitbox-support-accounts-not-loading
+      - src-bitbox-support-official-websites
+    retrieved_on: '2026-10-14'
+    url: https://support.bitbox.swiss/en_US/bitboxapp-troubleshooting/bitboxapp-accounts-not-loading
+  - id: ev-082
+    statement:
+      "Severity: CVE-2019-18673 (2019) has CVSS 3.x 4.6 MEDIUM (NVD). The 2026 flaws fixed in v9.26.3/v9.26.5
+      have no CVE or CVSS score (NVD 'bitbox' and 'bitbox02', 14 Oct 2026) and no maker rating that
+      could be read: Decrypt reports that BitBox called two of them 'severe'; the maker's own post on
+      bitbox.swiss returned 403. No researcher rating was found."
+    sources:
+      - src-nvd-search-bitbox
+      - src-nvd-cve-2019-18673
+      - src-decrypt-bitbox-dixence-2026
+    retrieved_on: '2026-10-14'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=bitbox
+  - id: ev-083
+    statement:
+      'Firmware update path: the bootloader accepts only Shift Crypto-signed firmware and prevents
+      downgrades (earlier evidence); signed binaries are published as GitHub release assets (release firmware/v9.27.1
+      includes firmware-bitbox02nova-multi.v9.27.1.signed.bin, HTTP 200 on 14 Oct 2026), and the open-source
+      py/load_firmware.py flashes a signed firmware file through the bootloader without the BitBoxApp.'
+    sources:
+      - src-github-bitbox02-firmware-release-v9-27-1
+      - src-github-bitbox02-load-firmware-script
+    retrieved_on: '2026-10-14'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/py/load_firmware.py
+  - id: ev-084
+    statement:
+      'User entropy: no option to add or verify user entropy (dice rolls) at seed creation is listed
+      in the firmware CHANGELOG (through v9.27.1 and Unreleased, 14 Oct 2026); the only entropy-related
+      user check listed is restricting the last restore word to checksum-valid candidates (v9.26.0).'
+    sources:
+      - src-github-bitbox02-firmware-changelog
+    retrieved_on: '2026-10-14'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/CHANGELOG.md
+  - id: ev-085
+    statement:
+      "Programs naming the Nova itself (14 Oct 2026): HWI (bitbox02.py models bitbox02_nova_multi/btconly;
+      library), Bitcoin Safe (README 'BitBox02 / BitBox02 Nova', hardware_signers.py 'BitBox02 Nova').
+      Programs naming 'BitBox02' without model, in versions dated Aug-Oct 2026 (after the Nova's 2025
+      launch): Sparrow (BITBOX_02), Specter (devices/bitbox02.py), Electrum (bitbox02 plugin), Bitcoin Keeper
+      (SignerType BITBOX02), Nunchuk (website), Liana's async-hwi, and for Ethereum-compatible networks
+      Rabby (keyring 'BitBox02 Hardware'); MetaMask is stated by the maker as not compatible. Multisig
+      registration with on-device address display is in the shared firmware (ev-030, ev-028)."
+    sources:
+      - src-github-hwi-bitbox02-module
+      - src-github-bitcoin-safe-readme
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-specter-desktop-devices
+      - src-github-electrum-plugins
+      - src-github-bitcoin-keeper-source
+      - src-nunchuk-home
+      - src-github-async-hwi
+      - src-github-rabby-constants
+    retrieved_on: '2026-10-14'
+    url: https://github.com/andreasgriffin/bitcoin-safe
+  - id: ev-086
+    statement:
+      The official BitBox shop, German storefront (shop.bitbox.swiss/de), opened in a browser on
+      14 Oct 2026, shows the BitBox02 Nova at "175,00 € inklusive 19.00% MwSt" (EUR including 19 % German
+      VAT); this updates the computed EUR 173.54 of the 12 Oct capture.
+    sources:
+      - src-bitbox-shop-product-pages
+    retrieved_on: '2026-10-14'
+    url: https://shop.bitbox.swiss/de/products/bitbox02-nova-79/
+  - id: ev-087
+    statement:
+      The BitBox terms of service (general terms updated 27 Nov 2025) state that the website is
+      operated by Shift Crypto AG and that the terms are governed by the laws of Adliswil, Zurich, Switzerland;
+      they also state that all prices are exclusive of applicable taxes, while the German storefront shows
+      prices including 19 % VAT.
+    sources:
+      - src-bitbox-terms-of-service
+    retrieved_on: '2026-10-14'
+    url: https://bitbox.swiss/policies/terms-of-service/
+  - id: ev-088
+    statement:
+      The BitBox privacy policy (effective June 2026), section 6, states that the BitBoxApp communicates
+      with Shift Crypto back-end servers to broadcast transactions, fetch balances and check for updates,
+      that users can configure their own Bitcoin full node or any public Electrum-compatible back-end and
+      route this traffic through Tor, that Ethereum and ERC-20 account information is retrieved from Etherscan,
+      and that no third-party trackers or analytics are embedded in the BitBoxApp, which it describes as
+      independently verified.
+    sources:
+      - src-bitbox-privacy-policy
+    retrieved_on: '2026-10-14'
+    url: https://bitbox.swiss/policies/privacy-policy/
+  - id: ev-089
+    statement:
+      The BitBox privacy policy (effective June 2026), section 7, names the optional partner services
+      integrated in the BitBoxApp (Pocket Bitcoin, BTC Direct, Bitsurance, Bitrefill, MoonPay, SwapKit)
+      and states that no personal data is sent to them unless the user starts an interaction and consents
+      in an in-app disclaimer.
+    sources:
+      - src-bitbox-privacy-policy
+    retrieved_on: '2026-10-14'
+    url: https://bitbox.swiss/policies/privacy-policy/
+  - id: ev-090
+    statement:
+      Wasabi Wallet's HardwareWalletModels.cs recognises BitBox02_Nova_BTCOnly and BitBox02_Nova_Multi
+      (commit 885b24e 'Recognize the BitBox02 Nova' of 13 Oct 2026, present in releases v2.8.4 of 13 Oct
+      2026 and v2.8.5 of 27 Oct 2026; FriendlyName 'BitBox'). With Bitcoin Safe, two independent wallet
+      programs now name the Nova; HWI is a library.
+    sources:
+      - src-github-wasabi-hardwarewalletmodels
+    retrieved_on: '2026-11-05'
+    url: https://github.com/WalletWasabi/WalletWasabi/blob/v2.8.5/WalletWasabi/Hwi/Models/HardwareWalletModels.cs
+  - id: ev-091
+    statement:
+      "walletsrecovery.json re-read on 5 Nov 2026: metadata unchanged (last_updated 2026-06-09,
+      last_reviewed 2026-06-02); the 'BitBox02 Nova' entry still lists BIP-39 passphrase 'Optional'
+      and external_recovery_documented true."
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-11-05'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-092
+    statement:
+      "BitBoxApp v4.52.0 (tag of 15 Sep 2026; CHANGELOG 'Add the support for performing swaps
+      between cryptocurrencies through SwapKit') maps each quote's provider to a display name and logo
+      (swap-provider-metadata.ts: Chainflip, FLASHNET, Garden, Harbor, Jupiter, Mayachain, Near, OKX, 1inch,
+      PancakeSwap, SushiSwap, THORChain, Uniswap; other names shown as received); the English disclaimer
+      states a flat 1.5% rate per swap and that SwapKit uses several providers that may change."
+    sources:
+      - src-github-bitbox-wallet-app-repo
+      - src-github-bitbox-wallet-app-locales
+      - src-github-bitbox-wallet-app-changelog
+    retrieved_on: '2026-11-05'
+    url: https://github.com/BitBoxSwiss/bitbox-wallet-app/blob/v4.52.0/frontends/web/src/routes/market/swap/components/swap-provider-metadata.ts
+  - id: ev-093
+    statement:
+      "ESMA's interim MiCA CASP register (CASPS.csv, file last modified 30 Oct 2026, 392 entries)
+      re-read on 5 Nov 2026: MoonPay Europe B.V., BTC Direct Europe B.V., Coinfinity GmbH, RELAI EU SASU
+      and OKX Europe Limited are still listed; no entry for SwapKit, THORChain, Chainflip, Maya, NEAR, 1inch,
+      Uniswap, SushiSwap, PancakeSwap, Jupiter, Garden, Harbor, Flashnet, Pocket Bitcoin, Bittr or Shift
+      Crypto."
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-094
+    statement:
+      The GitHub releases of bitbox02-firmware show firmware/v9.15.0 published on 23 Aug 2023, firmware/v9.26.3
+      and v9.26.2 on 8 Jul 2026 and firmware/v9.26.5 on 17 Aug 2026; CHANGELOG lists "Security improvements" for v9.26.3
+      and v9.26.5 and, for 9.15.0, a security bugfix against the fee attack reported by Saleem Rashid.
+    sources:
+      - src-github-bitbox02-firmware-releases
+      - src-github-bitbox02-firmware-changelog
+    retrieved_on: '2026-11-09'
+    url: https://github.com/BitBoxSwiss/bitbox02-firmware/releases
+  - id: ev-095
+    statement:
+      'The BitBox02 Nova shop page (read 10 Nov 2026) states "Backup is simple using the included microSD card,
+      with the option to display BIP-39 recovery words and store them on paper" and "optionally display your backup as
+      BIP-39 industry standard for manual backup on paper or steel"; the Support Hub article (updated 5 Nov 2026) shows
+      the recovery words of an already configured BitBox on the device via BitBoxApp, Settings, Manage device, Show
+      recovery words. The device holds one seed, so the default microSD setup can show the standard BIP-39 words of its
+      wallet on the device.'
+    sources:
+      - src-bitbox-shop-product-pages
+      - src-bitbox-support-show-recovery-words
+    retrieved_on: '2026-11-10'
+    url: https://shop.bitbox.swiss/products/bitbox02-nova-79

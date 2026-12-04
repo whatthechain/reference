@@ -1,0 +1,511 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/coinbase-wallet
+items:
+  - id: ev-001
+    statement: App Store lookup API returns id 1278383455, version 30.15.1 released 2026-10-05, seller "Coinbase Wallet", price 0, in all six storefronts US, GB, DE, AT, CH and ES.
+    sources:
+      - src-apple-lookup-coinbase-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1278383455&country=us
+  - id: ev-002
+    statement: 'The app title differs by storefront: "Coinbase Wallet: Trade to Win" in US, GB and ES, and "Base App: Fürs Traden" in DE, AT and CH (same id, version 30.15.1).'
+    sources:
+      - src-apple-lookup-coinbase-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1278383455&country=de
+  - id: ev-003
+    statement:
+      App Store release notes for 30.15.1 read "We're now Coinbase Wallet. Trade, earn, send." and name tokens on Base, Solana, Robinhood Chain, Ethereum and BNB, "Up to 3.35% APY on USDC" and
+      sponsored fees.
+    sources:
+      - src-apple-lookup-coinbase-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1278383455&country=us
+  - id: ev-004
+    statement:
+      'Google Play listing for org.toshi shows title "Coinbase Wallet: Trade to Win", version 30.15.1, last updated 2 Oct 2026, developer "Coinbase Wallet", 10,000,000+ installs, released 19 Sep
+      2017, no in-app purchases; no per-country availability shown.'
+    sources:
+      - src-gplay-listing-org-toshi
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=org.toshi
+  - id: ev-005
+    statement: App Store page states the app requires iOS 16.4 or later, lists English as the only language and an age rating of 16+.
+    sources:
+      - src-apple-appstore-page-coinbase-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/coinbase-wallet-trade-to-win/id1278383455
+  - id: ev-006
+    statement:
+      Coinbase Wallet homepage is headed "Coinbase Wallet — Built To Trade" and describes trading "crypto, stocks, commodities, predictions and perps" in "one self-custodial wallet", BTC, ETH,
+      SOL "and dozens more chains", instant swaps, limit orders and earn.
+    sources:
+      - src-coinbase-wallet-homepage
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/
+  - id: ev-007
+    statement:
+      'Coinspect Wallet Security Ranking (last updated 1 Sep 2026) lists Coinbase Wallet Android 29.63.40 and iOS 29.63 at position 10 among Ethereum wallets; category results: dApp permissions 81.8%,
+      intent verification 82.8%, threat prevention 37.8% (Android) / 44.1% (iOS), physical access 36.0% (Android) / 44.9% (iOS).'
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-008
+    statement:
+      Coinbase Wallet Terms of Service (last updated 8 Sep 2026) state that the user is responsible for the twelve-word recovery phrase of any EOA, any recovery key of the Smart Wallet, and
+      passkeys (for example iCloud and Google passkeys or hardware keys such as YubiKeys) tied to Smart Wallets, and that CBTL does not store them.
+    sources:
+      - src-coinbase-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/terms-of-service
+  - id: ev-009
+    statement:
+      'WalletScrutiny review of org.toshi (latest release checked 30.14.0 / 30.14) gives the verdict "nosource": the review passes 5 of 7 checks and stops at the source-code check; custody is listed
+      as self-custodial.'
+    sources:
+      - src-walletscrutiny-mobile-org-toshi
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/org.toshi/
+  - id: ev-010
+    statement: The coinbase/smart-wallet repository (MIT licence, latest commit 17 Jul 2026) contains the Coinbase Smart Wallet contracts; no repository for the mobile app was found.
+    sources:
+      - src-github-coinbase-smart-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/coinbase/smart-wallet
+  - id: ev-011
+    statement:
+      The smart-wallet repository audits directory holds Cantina reviews (December 2023, 23 April 2024), a Certora report (February 2024) and a Code4rena report (March 2024); the April 2024
+      Cantina review lists gas-optimisation and informational findings. These cover the smart-wallet contracts, not the mobile app.
+    sources:
+      - src-github-coinbase-smart-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/coinbase/smart-wallet/tree/main/audits
+  - id: ev-012
+    statement:
+      NVD keyword search "Coinbase Wallet" (retrieved 9 Oct 2026) returns 0 entries; "Coinbase" returns 8 entries, none of which concerns the wallet app (WordPress plugins, Zcash node, a 2012
+      Bitcoin entry).
+    sources:
+      - src-nvd-search-coinbase-wallet
+      - src-nvd-search-coinbase
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=Coinbase%20Wallet
+  - id: ev-013
+    statement:
+      coinbase/smart-wallet SECURITY.md states that off-chain components are covered by the Coinbase HackerOne bug bounty and deployed smart contracts by a Cantina bug bounty described as "5
+      million-dollar".
+    sources:
+      - src-github-coinbase-smart-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/coinbase/smart-wallet/blob/main/SECURITY.md
+  - id: ev-014
+    statement:
+      coinbase/smart-wallet README states the smart wallet supports a practically unlimited number of concurrent owners (passkey or Ethereum address) and that each owner can transact
+      independently without sign-off from any other owner.
+    sources:
+      - src-github-coinbase-smart-wallet
+    retrieved_on: '2026-10-09'
+    url: https://github.com/coinbase/smart-wallet
+  - id: ev-015
+    statement:
+      Coinbase Wallet Terms of Service state that the operator Coinbase Bermuda Technologies Limited (CBTL) provides self-custodial externally owned accounts (EOAs) and self-custodial
+      smart-wallet accounts, and that an account may function as both.
+    sources:
+      - src-coinbase-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/terms-of-service
+  - id: ev-016
+    statement: Coinbase Wallet Terms of Service state that if the recovery phrase and/or passkeys are lost the user cannot access the assets through the Services and that CBTL is not liable.
+    sources:
+      - src-coinbase-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/terms-of-service
+  - id: ev-017
+    statement:
+      Coinbase Wallet Terms of Service reserve the right to suspend or terminate access to the Services for any reason, and state that support for any blockchain or network may be added or
+      terminated at CBTL's discretion.
+    sources:
+      - src-coinbase-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/terms-of-service
+  - id: ev-018
+    statement: Coinbase Wallet Privacy Policy (last updated 8 Sep 2026) states that device identifiers, the network used, the IP address, push tokens and authentication tokens may be collected.
+    sources:
+      - src-coinbase-wallet-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/privacy-policy
+  - id: ev-019
+    statement: App Store lookup returns price 0 in all six storefronts and Google Play lists org.toshi as free without in-app purchases.
+    sources:
+      - src-apple-lookup-coinbase-wallet
+      - src-gplay-listing-org-toshi
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1278383455&country=gb
+  - id: ev-020
+    statement:
+      Coinbase Wallet Terms of Service state that CBTL may charge fees for some Services and will disclose them when the Service is accessed, that third parties (e.g. DEXs) may charge fees, and
+      that Coinbase, Inc. or an affiliate may charge fees if a Coinbase account is linked.
+    sources:
+      - src-coinbase-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/terms-of-service
+  - id: ev-021
+    statement:
+      Coinbase Wallet Terms of Service state that swaps through the Native DEX Integration are routed by third-party aggregators such as LI.FI or ZeroEx, that the quoted price is an estimate,
+      and that the aggregators may retain any price improvement over the quote.
+    sources:
+      - src-coinbase-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/terms-of-service
+  - id: ev-022
+    statement:
+      Coinbase Wallet Terms of Service name Coinbase Bermuda Technologies Limited ("CBTL") as operator and list Coinbase, Inc. and Coinbase Global, Inc., both Delaware corporations, as part of
+      the Coinbase Group.
+    sources:
+      - src-coinbase-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/terms-of-service
+  - id: ev-023
+    statement: Coinbase Wallet Terms of Service state that the terms are governed by the laws of the state of California, with an arbitration agreement in Appendix 1.
+    sources:
+      - src-coinbase-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/terms-of-service
+  - id: ev-024
+    statement: Coinbase Wallet Privacy Policy names CBTL as controller and states that personal data may be processed in Ireland, Germany, Singapore, the UK, the US and the Philippines.
+    sources:
+      - src-coinbase-wallet-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/privacy-policy
+  - id: ev-025
+    statement:
+      Coinbase Wallet Terms of Service state that perpetual futures are executed through third-party protocols such as Hyperliquid and prediction markets through protocols such as Polymarket,
+      and that both integrations are not available to users in the United States, United Kingdom, Canada or other restricted jurisdictions.
+    sources:
+      - src-coinbase-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/terms-of-service
+  - id: ev-026
+    statement:
+      The ESMA interim MiCA CASP register file (last update 7 Oct 2026) lists Coinbase Luxembourg S.A. (CSSF, authorised 20 Jun 2025) for custody, exchange and order-execution services; it has
+      no entry naming CBTL, Hyperliquid or Polymarket.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-027
+    statement:
+      Exodus Privacy report for org.toshi version 29.87.0 (app name "Base", report created 26 Mar 2026) finds 7 tracker signatures (Amplitude, AppsFlyer, Branch, Google AdMob, Google
+      CrashLytics, Google Firebase Analytics, Sentry) and 29 permissions including READ_CONTACTS, WRITE_CONTACTS, ACCESS_ADSERVICES_AD_ID and AD_ID. The report predates the current version 30.15.1.
+    sources:
+      - src-exodus-privacy-org-toshi
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/org.toshi/latest/
+  - id: ev-028
+    statement:
+      Google Play data safety section declares no data shared and collection of device IDs, app interactions, installed apps, crash logs, diagnostics, e-mail address (optional) and user IDs,
+      for functionality, analytics, fraud prevention and account management; deletion can be requested.
+    sources:
+      - src-gplay-datasafety-org-toshi
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=org.toshi&hl=en
+  - id: ev-029
+    statement:
+      App Store privacy label declares identifiers "used to track you" across other companies' apps and websites, identifiers and usage data linked to the user for third-party advertising,
+      developer marketing and analytics, and not-linked financial info, coarse location, browsing history, user ID and diagnostics.
+    sources:
+      - src-apple-appstore-page-coinbase-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/coinbase-wallet-trade-to-win/id1278383455
+  - id: ev-030
+    statement:
+      Coinbase Wallet Privacy Policy states that advertising attribution data are received when users click ads in the Services, that third-party marketing and advertising partners and
+      analytics providers are used, that personal information may be used to show targeted advertisements, and that wallet addresses are collected at sign-up.
+    sources:
+      - src-coinbase-wallet-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://wallet.coinbase.com/privacy-policy
+  - id: ev-031
+    statement:
+      App Store description (lookup, version 30.15.1) states that Coinbase Wallet "takes you from zero to trade in under a minute" and lists trading of tokens, perps and prediction markets and
+      earning on USDC.
+    sources:
+      - src-apple-lookup-coinbase-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1278383455&country=us
+  - id: ev-032
+    statement: Google Play lists wallet.support@coinbase.com as developer e-mail and https://wallet.coinbase.com/privacy-policy as privacy policy.
+    sources:
+      - src-gplay-listing-org-toshi
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=org.toshi
+  - id: ev-033
+    statement:
+      'On 29 Oct 2026 the App Store lookup API returns id 1278383455 (seller "Coinbase Wallet") at version 30.18.1, released 26 Oct 2026, minimum iOS 16.4, listing language EN, titled "Base App:
+      Fürs Traden" in the DE storefront and "Coinbase Wallet: Trade to Win" in the US storefront; Google Play (org.toshi, queried with country=de) shows version 30.18.1, updated 23 Oct 2026 (updates ev-001,
+      ev-002, ev-004).'
+    sources:
+      - src-apple-lookup-coinbase-wallet
+      - src-gplay-listing-org-toshi
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1278383455&country=de
+  - id: ev-034
+    statement:
+      The help article "Get started with Coinbase Wallet" (read 29 Oct 2026) states the app does not require a Coinbase account and lists the sign-in methods "email, Google accounts, Apple
+      accounts, and recovery phrase import"; it also states that Dogecoin, Litecoin, zkSync Era and other networks are no longer supported after 15 Aug 2026 and that holders should import their recovery
+      phrase into another wallet.
+    sources:
+      - src-coinbase-wallet-help-get-started
+    retrieved_on: '2026-10-29'
+    url: https://help.coinbase.com/en/wallet/getting-started/get-started
+  - id: ev-035
+    statement:
+      'The help article "Smart wallet" (read 29 Oct 2026) names three wallet types in the app: the smart wallet (created with a passkey, EVM networks only), the "Email or social log-in (CDP) wallet"
+      (created with e-mail or social log-in; EVM, Solana and Bitcoin; recoverable through the e-mail or social sign-in) and the mnemonic wallet (imported with a 12-word phrase; recovery only by the phrase);
+      up to 10 wallets per account. The article "Sign in to your Base account" calls e-mail one-time-passcode sign-in "(recommended)", with sessions of up to 30 days and optional TOTP.'
+    sources:
+      - src-coinbase-wallet-help-smart-wallet
+      - src-coinbase-wallet-help-sign-in-base-account
+    retrieved_on: '2026-10-29'
+    url: https://help.coinbase.com/en/wallet/getting-started/smart-wallet
+  - id: ev-036
+    statement:
+      The article "Sign in to your Base account" states that smart-wallet passkeys are stored by the device or a cloud provider (iCloud Keychain, Google Password Manager, 1Password) or a
+      hardware key, that cloud passkeys sync across devices, and that a recovery phrase exists only for users who set one up on keys.coinbase.com or upgraded from the legacy app. No help article read
+      states where the keys of the e-mail/social (CDP) wallet are held or whether that wallet's key can be exported.
+    sources:
+      - src-coinbase-wallet-help-sign-in-base-account
+    retrieved_on: '2026-10-29'
+    url: https://help.coinbase.com/en/wallet/getting-started/smart-wallet-passkeys
+  - id: ev-037
+    statement:
+      The help article "Coinbase wallet recovery phrase" (read 29 Oct 2026) states that recovery-phrase wallets have a 12-word phrase that Coinbase never has access to, that the phrase is shown
+      after Face ID or passcode authentication and hidden after 60 seconds, and that an optional encrypted backup to iCloud or Google Drive is protected by "a unique password" the user creates; the
+      article "Base wallets explained" states the private keys are stored on the mobile device.
+    sources:
+      - src-coinbase-wallet-help-recovery-phrase
+      - src-coinbase-wallet-help-wallets-explained
+    retrieved_on: '2026-10-29'
+    url: https://help.coinbase.com/en/wallet/managing-account/wallet-recovery-phrase
+  - id: ev-038
+    statement:
+      The help article "Swap using a DEX" (read 29 Oct 2026) states "Base charges a fee of up to 1% on swaps", that swaps are routed through DEX aggregators who may charge a fee, and that the
+      fee is reflected in the amount of the destination token received; "Buy and trade on Base" says the user reviews the transaction "and associated fees, if any" before confirming a buy (linked
+      Coinbase account, debit card or Apple Pay) or a trade.
+    sources:
+      - src-coinbase-wallet-help-dex-swap
+      - src-coinbase-wallet-help-buy-trade
+    retrieved_on: '2026-10-29'
+    url: https://help.coinbase.com/en/wallet/getting-started/dex-swap
+  - id: ev-039
+    statement:
+      The help article "Using Coinbase Onramp" (read 29 Oct 2026) describes buying into self-custody wallets, including Coinbase Wallet, through a Coinbase.com account that the user links and
+      authorises, with the buy made from the Coinbase.com account's payment methods.
+    sources:
+      - src-coinbase-help-using-onramp
+    retrieved_on: '2026-10-29'
+    url: https://help.coinbase.com/en/coinbase/trading-and-funding/coinbase-pay/using-onramp
+  - id: ev-040
+    statement:
+      The help article on supported networks (read 29 Oct 2026) lists preconfigured networks Arbitrum, Avalanche C-Chain, Base, Bitcoin, BNB Chain, Ethereum, Monad, Optimism, Polygon, Robinhood
+      Chain, Solana (CDP and mnemonic wallets) and Zora; states that the classic wallet closed on 15 Aug 2026 and that LTC, BCH, ETC, XLM, XRP, several EVM networks and "Networks you added yourself" are
+      not in the current app; and lists DEX trading on ten networks, without swaps for Bitcoin.
+    sources:
+      - src-coinbase-wallet-help-supported-networks
+    retrieved_on: '2026-10-29'
+    url: https://help.coinbase.com/en/wallet/getting-started/what-types-of-crypto-does-wallet-support
+  - id: ev-041
+    statement:
+      "Coinspect's reports for Coinbase Wallet Android v29.63.40 (last updated 12 Dec 2025, score 64.1) and iOS v29.63 (3 Dec 2025, score 67.1) record: transaction simulation, clear token-approval
+      and message-signing dialogs and malicious-address detection passed; phishing dApp detection, unknown-address detection, invalid-checksum detection and mismatching EIP-712 chainId detection failed; under
+      physical access, seed-phrase access control passed but manual wallet lock, automatic wallet lock and robust authentication failed on both platforms. The reports concern versions earlier than the current
+      30.18.1."
+    sources:
+      - src-coinspect-report-coinbase-wallet-android
+      - src-coinspect-report-coinbase-wallet-ios
+    retrieved_on: '2026-10-29'
+    url: https://wallets.coinspect.com/reports/coinbase-wallet-android/
+  - id: ev-042
+    statement:
+      The Coinbase HackerOne programme scope (last updated 15 Oct 2026, read 29 Oct 2026) lists "org.toshi.distribution - Base iOS app" and "org.toshi - Base Android app" as in scope, maximum
+      severity critical and bounty-eligible, alongside Coinbase's retail apps and github.com/coinbase/*; the reward table shows high $1-$6,000 and critical $6,001-$15,000, and the programme statistics
+      show a top bounty range of $2,000-$500,000.
+    sources:
+      - src-hackerone-coinbase-scope
+    retrieved_on: '2026-10-29'
+    url: https://hackerone.com/coinbase/policy_scopes
+  - id: ev-043
+    statement:
+      Coinbase Global, Inc.'s Form 8-K of 15 May 2025 (Item 1.05) reports that support contractors or employees of Coinbase, Inc. outside the US were paid by a threat actor to collect customer
+      data from internal systems; affected data included name, address, phone, e-mail, masked SSN, masked bank data, government-ID images and account data; the filing states no passwords or private keys
+      were compromised and gives an estimated cost of $180-400 million. The filing concerns Coinbase.com customer accounts of Coinbase, Inc., an affiliate of the wallet operator CBTL (ev-022); it does
+      not mention Coinbase Wallet.
+    sources:
+      - src-sec-coinbase-8k-2025-05-15
+    retrieved_on: '2026-10-29'
+    url: https://www.sec.gov/Archives/edgar/data/1679788/000167978825000094/coin-20250514.htm
+  - id: ev-044
+    statement: An NVD keyword search for "coinbase wallet" on 29 Oct 2026 returns no CVE (confirms ev-012).
+    sources:
+      - src-nvd-search-coinbase-wallet
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=coinbase%20wallet
+  - id: ev-045
+    statement:
+      The ESMA interim MiCA register file (retrieved 29 Oct 2026) lists Coinbase Luxembourg S.A. (LU, authorised 20 Jun 2025, last update 22 Jan 2026); it has no entry for Coinbase Bermuda
+      Technologies Limited, LI.FI, 0x/ZeroEx, Hyperliquid or Polymarket (updates ev-026).
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-046
+    statement:
+      The CDP developer documentation "Security" (read 30 Oct 2026) states that CDP wallets are protected by a Trusted Execution Environment on AWS Nitro Enclaves (no persistent storage, no
+      interactive access, no external networking), that private key generation and transaction signing happen inside the enclave, that private keys "never leave the enclave in plaintext", and that
+      end-user requests are authenticated with a "Temporary Wallet Secret", device-specific P-256 key material generated and stored locally on the user's device. The app's help centre calls its
+      e-mail/social wallet the "CDP wallet" (ev-035).
+    sources:
+      - src-cdp-docs-wallets-security-overview
+    retrieved_on: '2026-10-30'
+    url: https://docs.cdp.coinbase.com/wallets/security-and-policies/security-overview
+  - id: ev-047
+    statement:
+      The CDP "Non-Custodial Wallets" overview (read 30 Oct 2026) states that user wallets are user-controlled, that "Only users can export their keys", and that "a time-bound delegation can
+      optionally let your backend sign and send transactions until it expires" (Delegated Signing, granted by the user). Whether the Base app uses delegated signing is not stated in the help centre or
+      the terms read.
+    sources:
+      - src-cdp-docs-non-custodial-wallets-overview
+    retrieved_on: '2026-10-30'
+    url: https://docs.cdp.coinbase.com/wallets/non-custodial-wallets/overview
+  - id: ev-048
+    statement:
+      The CDP "Import & Export" documentation (read 30 Oct 2026) states that user-wallet exports run inside an isolated iframe (pre-built ExportWalletModal) and export the individual private
+      key of an EVM or Solana account; only individual private keys can be imported (no HD seed), and backend SDKs cannot export user wallets. No article of the Coinbase Wallet help centre (index read
+      30 Oct 2026) describes exporting the key of the e-mail/social (CDP) wallet in the app.
+    sources:
+      - src-cdp-docs-import-export
+    retrieved_on: '2026-10-30'
+    url: https://docs.cdp.coinbase.com/wallets/using-wallets/import-and-export
+  - id: ev-049
+    statement:
+      The Bermuda Monetary Authority regulated-entities list (read 30 Oct 2026) lists Coinbase Bermuda Limited (digital asset business, Class F, registration number 202302164, licence effective
+      19 Apr 2023) and Coinbase Bermuda Services Limited (Class F, 202302681, 15 Sep 2023), both at Innovation House, 46 Reid Street, Hamilton; it has no entry for Coinbase Bermuda Technologies Limited.
+    sources:
+      - src-bma-regulated-entities
+    retrieved_on: '2026-10-30'
+    url: https://www.bma.bm/regulated-entities
+  - id: ev-050
+    statement:
+      Exhibit 21.1 of Coinbase Global, Inc.'s Form 10-K for 2025 (filed 12 Feb 2026) lists 12 significant subsidiaries (including Coinbase, Inc., Coinbase Europe Limited and Coinbase Luxembourg
+      S.A.) and omits the others as not significant; Coinbase Bermuda Technologies Limited is not listed.
+    sources:
+      - src-sec-coinbase-10k-2025-ex21
+    retrieved_on: '2026-10-30'
+    url: https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/exhibit21110kq42025.htm
+  - id: ev-051
+    statement:
+      IOSCO I-SCAN searches on 30 Oct 2026 return for "Coinbase" 10 warnings, all about impersonating or clone sites (e.g. CSSF 28 Aug 2026 on cbnfinancessupport.info using the name Coinbase
+      Luxembourg S.A.; ASIC 19 Oct 2026 impersonation of Coinbase Australia), none about Coinbase Bermuda Technologies Limited or the Base app; "LI.FI" returns 34 fuzzy matches, none for LI.FI;
+      "ZeroEx", "Hyperliquid" and "Polymarket" return no warnings.
+    sources:
+      - src-iosco-iscan-search-coinbase-partners
+      - src-iosco-iscan-search-lifi
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=Coinbase
+  - id: ev-052
+    statement:
+      The ESMA interim MiCA register file (last modified 30 Oct 2026) lists Coinbase Luxembourg S.A. (CSSF, 20 Jun 2025) and has no entry for Coinbase Bermuda Technologies Limited, LI.FI,
+      0x/ZeroEx, Hyperliquid or Polymarket. Updates ev-045.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-30'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-053
+    statement:
+      The Terms of Service (last updated 8 Sep 2026, operator CBTL) state that the perpetual-futures integration (Hyperliquid) and the prediction-markets integration (Polymarket) are not
+      available in the United States, the United Kingdom, Canada "or certain other restricted jurisdictions"; Germany and the EU are not named and no list of the other restricted jurisdictions is given.
+      Updates ev-025.
+    sources:
+      - src-coinbase-wallet-terms-of-service
+    retrieved_on: '2026-10-30'
+    url: https://wallet.coinbase.com/terms-of-service
+  - id: ev-054
+    statement:
+      The help article "Buy and trade on Base" (read 30 Oct 2026) states that users with a connected Coinbase account buy with the debit card or bank account linked to that account, and users
+      without one "can buy with a debit card or Apple Pay"; fees are shown for review before "Swipe to confirm". No fee rate and no contracting entity for card or Apple Pay buys is named.
+    sources:
+      - src-coinbase-wallet-help-buy-trade
+    retrieved_on: '2026-10-30'
+    url: https://help.coinbase.com/en/wallet/trading-and-funding/buy-trade
+  - id: ev-055
+    statement:
+      The CDP Onramp overview (read 30 Oct 2026) states that Guest Checkout (debit card, Apple Pay, no Coinbase account) in the Coinbase-hosted Onramp "Will be deprecated on June 30, 2026"; its
+      replacement, Headless Onramp (Apple Pay/Google Pay card payments), is "US-only"; the Coinbase-hosted Onramp uses Coinbase-account payment methods, is "Global for Coinbase users" and has "No
+      developer fees".
+    sources:
+      - src-cdp-docs-onramp-overview
+    retrieved_on: '2026-10-30'
+    url: https://docs.cdp.coinbase.com/onramp/onramp-overview
+  - id: ev-056
+    statement:
+      The German edition of Coinbase's pricing and fees disclosure (read 30 Oct 2026; it notes that the fees do not apply in all regions) states that buys, sells and conversions carry a
+      Coinbase fee that depends on payment method, order size, market conditions, jurisdiction and asset, plus a spread included in the quoted price, both shown in the order preview, with no fixed rate
+      except for limit orders (1% execution fee plus a Coinbase fee of 1.875% varying by payment method); DEX trades can carry an additional service fee.
+    sources:
+      - src-coinbase-help-pricing-fees-de
+    retrieved_on: '2026-10-30'
+    url: https://help.coinbase.com/de/coinbase/trading-and-funding/pricing-and-fees/fees
+  - id: ev-057
+    statement:
+      The privacy policy (last updated 8 Sep 2026, controller CBTL) states that personal information is used to show more relevant advertisements, relying on consent where required by law, and
+      that users "can opt-out at any time through your account settings"; the policy text names no analytics or attribution vendor (no mention of AppsFlyer or Amplitude).
+    sources:
+      - src-coinbase-wallet-privacy-policy
+    retrieved_on: '2026-10-30'
+    url: https://wallet.coinbase.com/privacy-policy
+  - id: ev-058
+    statement:
+      The help article "What's a dapp?" (read 30 Oct 2026) states that the mobile app has a web3 browser tab for dapps and that desktop dapps connect by choosing "Connect to Base" and scanning
+      the QR code with the app; WalletConnect is not named in this article or in the titles of the help-centre wallet index.
+    sources:
+      - src-coinbase-wallet-help-what-is-a-dapp
+    retrieved_on: '2026-10-30'
+    url: https://help.coinbase.com/en/wallet/other-topics/what-is-a-dapp
+  - id: ev-059
+    statement:
+      The six DE App Store screenshots of version 30.18.1 (read 30 Oct 2026) show the home, discover (coins, perps, predictions), chart, trade, send-amount and coin-list screens; none shows the
+      first-run welcome or create-wallet screen, and the send screenshot shows amount entry ("To Poet", $10, 10 USDC) but not a confirmation screen.
+    sources:
+      - src-apple-lookup-coinbase-wallet
+    retrieved_on: '2026-10-30'
+    url: https://itunes.apple.com/lookup?id=1278383455&country=de
+  - id: ev-060
+    statement:
+      'The latest Exodus Privacy report for org.toshi (version 29.87.0, 26 Mar 2026, Google Play build) lists 29 permissions and these trackers: Amplitude (analytics, profiling), AppsFlyer (analytics),
+      Branch (analytics), Google AdMob (advertisement), Google CrashLytics (crash reporting), Google Firebase Analytics (analytics), Sentry (crash reporting). Same version and tracker list as ev-027; no report
+      exists for a later version.'
+    sources:
+      - src-exodus-privacy-org-toshi
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/org.toshi/latest/
+  - id: ev-061
+    statement:
+      Exhibits 21.1 of Coinbase Global, Inc.'s Forms 10-K for 2021, 2022, 2023 and 2024 (read 6 Nov 2026) list significant subsidiaries only and none lists Coinbase Bermuda Technologies
+      Limited; the 2023 exhibit lists Coinbase Bermuda Ltd and Coinbase Bermuda Services Limited (Bermuda), the 2021, 2022 and 2024 exhibits list no Bermuda entity. With ev-050 (2025), CBTL is absent
+      from all five lists.
+    sources:
+      - src-sec-coinbase-10k-2021-ex21
+      - src-sec-coinbase-10k-2022-ex21
+      - src-sec-coinbase-10k-2023-ex21
+      - src-sec-coinbase-10k-2024-ex21
+    retrieved_on: '2026-11-06'
+    url: https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/exhibit21110kq42023.htm
+  - id: ev-062
+    statement:
+      'LEI record 9845000PCE2LD90C1E89 (Bloomberg LEI issuer page, read 6 Nov 2026): Coinbase Bermuda Limited (formerly Triton Bermuda Ltd.), Bermuda exempted company, Registrar of Companies (RA000028)
+      number 202302164, active, fully corroborated, last update 16 Mar 2026, next renewal 16 Mar 2027. Web searches found no LEI for Coinbase Bermuda Technologies Limited; the GLEIF API was not readable with
+      the web tools.'
+    sources:
+      - src-lei-bloomberg-9845000pce2ld90c1e89-coinbase-wallet
+    retrieved_on: '2026-11-06'
+    url: https://lei.bloomberg.com/leis/view/9845000PCE2LD90C1E89

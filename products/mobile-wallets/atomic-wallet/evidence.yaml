@@ -1,0 +1,646 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/atomic-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns "Atomic Wallet" (id 1478257827) in the storefronts US, DE, AT, CH
+      and ES: version 1.45.4 released 2026-08-14, seller ATOMIC PROTOCOL SYSTEMS OU, price 0, minimum iOS 16.2,
+      first released 2019-11-05.'
+    sources:
+      - src-apple-lookup-atomic-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1478257827&country=de
+  - id: ev-002
+    statement:
+      'App Store lookup API for id 1478257827 in the GB storefront returns resultCount 0, and the GB
+      App Store page (apps.apple.com/gb/app/atomic-wallet/id1478257827) returned HTTP 404 on 9 Oct 2026: the
+      iOS app is not offered in the UK storefront. Android availability in the UK is not shown by Google Play.'
+    sources:
+      - src-apple-lookup-atomic-wallet
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1478257827&country=gb
+  - id: ev-003
+    statement:
+      Google Play listing for io.atomicwallet ("Bitcoin Wallet Crypto Ethereum") shows version 1.45.6,
+      last updated 27 Aug 2026, developer Atomic Wallet, 1,000,000+ installs, released 30 Jan 2019, no in-app
+      purchases and no ads flag; the listing does not state per-country availability.
+    sources:
+      - src-gplay-listing-io-atomicwallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=io.atomicwallet
+  - id: ev-004
+    statement:
+      The Google Play description states "Your private keys are encrypted on your device and never leave
+      it", that the app is built on common open-source libraries, that swaps are provided by ChangeNOW, that
+      card purchases are available, that staking covers ETH, SOL, ATOM, NEAR, XTZ and ADA, and that AWC token
+      holders receive up to 1% monthly cashback on swaps and purchases.
+    sources:
+      - src-gplay-listing-io-atomicwallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=io.atomicwallet
+  - id: ev-005
+    statement:
+      WalletScrutiny (page last updated 9 Oct 2026, latest releases checked 1.45.6 Android and 1.45.4
+      iPhone) classifies the app as self-custodial and closed source and fails it at "Is the decompiled binary
+      legible?" (verdict obfuscated, 6 of 7 tests passed), citing one-line obfuscated JavaScript in the Android
+      app (update 2021-03-02, unchanged per update 2024-07-13).
+    sources:
+      - src-walletscrutiny-mobile-io-atomicwallet
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/io.atomicwallet/
+  - id: ev-006
+    statement:
+      The Atomic Wallet Terms of Service (last updated 4 Dec 2025) state that Atomic Wallet is non-custodial
+      software, that Atomic has no access to and receives no information about the user's addresses, private
+      keys, secret recovery phrase, balances or transaction history, and that Atomic cannot recover passwords
+      or keys.
+    sources:
+      - src-atomic-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://atomicwallet.io/terms-of-service
+  - id: ev-007
+    statement:
+      "The Terms state that swaps, purchases, staking and trading are executed by third-party providers:
+      built-in swaps by ChangeNOW, Solana meme-token swaps by GMGN.AI, card purchases by Simplex, and connections
+      to Hyperliquid L1 and Polymarket under those platforms' own terms; providers may geo-block jurisdictions."
+    sources:
+      - src-atomic-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://atomicwallet.io/terms-of-service
+  - id: ev-008
+    statement:
+      Section 13 of the Terms states the agreement is governed by the laws of the Republic of Panama,
+      with confidential binding arbitration in Panama before a sole arbitrator and the courts of Panama City
+      as fallback; the Terms do not name the contracting entity or its address.
+    sources:
+      - src-atomic-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://atomicwallet.io/terms-of-service
+  - id: ev-009
+    statement:
+      The Terms reserve the right to restrict or terminate use of the Services, including by blocking
+      IP addresses, and to modify or discontinue any portion of the Services at any time; fees "if applicable"
+      are displayed on the site or in the apps.
+    sources:
+      - src-atomic-wallet-terms-of-service
+    retrieved_on: '2026-10-09'
+    url: https://atomicwallet.io/terms-of-service
+  - id: ev-010
+    statement:
+      The Atomic Wallet Privacy Policy (effective 2 Jun 2025) states no registration or login is required,
+      that device information (model, OS, unique device identifiers, mobile network) and analytical usage information
+      may be collected, and names Changelly, ChangeNOW and Simplex (swaps) and Google Analytics among third parties.
+    sources:
+      - src-atomic-wallet-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://atomicwallet.io/privacy-policy
+  - id: ev-011
+    statement:
+      The Privacy Policy states that e-mail addresses and virtual currency addresses the user provides
+      are not communicated to third parties without consent or a law-enforcement request, and lists heat mapping,
+      profiling and machine learning among purposes for improving the application.
+    sources:
+      - src-atomic-wallet-privacy-policy
+    retrieved_on: '2026-10-09'
+    url: https://atomicwallet.io/privacy-policy
+  - id: ev-012
+    statement:
+      The maker's security page states private keys are encrypted locally on the device, all operations
+      require password confirmation, no verification or account creation is required, and the app is "built on
+      the open-source libraries"; on 9 Oct 2026 the page also showed a banner "Our IOS app is temporarily unavailable
+      on Apple Store".
+    sources:
+      - src-atomic-wallet-security-page
+    retrieved_on: '2026-10-09'
+    url: https://atomicwallet.io/security
+  - id: ev-013
+    statement:
+      The maker's blog article on security (updated 1 Sep 2025) states that a user-chosen password is
+      required to confirm transactions and view private keys, that a randomly generated 12-word backup phrase
+      restores all assets, and that local data is encrypted with AES.
+    sources:
+      - src-atomic-wallet-blog-atomic-wallet-security
+    retrieved_on: '2026-10-09'
+    url: https://atomicwallet.io/blog/articles/atomic-wallet-security
+  - id: ev-014
+    statement:
+      The maker's statement on the "June 3rd event" (updated 12 Sep 2023) says users reported unauthorized
+      transactions from 3 Jun 2023, that downloads and updates were halted, that Chainalysis and Crystal were
+      engaged, that the most probable causes considered were malware on user devices, infrastructure breach,
+      malicious code injection or man-in-the-middle, none confirmed, and that less than 0.1% of users were affected.
+    sources:
+      - src-atomic-wallet-blog-june-3rd-statement
+    retrieved_on: '2026-10-09'
+    url: https://atomicwallet.io/blog/articles/june-3rd-event-statement
+  - id: ev-015
+    statement:
+      Elliptic (June 2023 analysis; page metadata dated 2 Aug 2023) reports more than USD 35 million
+      stolen from Atomic Wallet users and attributes the theft to North Korea's Lazarus Group "with a high level
+      of confidence", based on laundering patterns and services used.
+    sources:
+      - src-elliptic-atomic-wallet-lazarus-2023
+    retrieved_on: '2026-10-09'
+    url: https://www.elliptic.co/insights/north-korea-s-lazarus-group-likely-responsible-for-35-million-atomic-crypto-theft/
+  - id: ev-016
+    statement:
+      Elliptic reports that losses rose to more than USD 100 million across over 5,000 compromised wallets
+      (average loss USD 2,800), that over USD 1 million was frozen, that proceeds were laundered via the sanctioned
+      Garantex exchange, and that Atomic Wallet had given no explanation of the root cause at the time. The maker's
+      figure of less than 0.1% of users affected and Elliptic's figures are both reported here; the root cause
+      remains contested.
+    sources:
+      - src-elliptic-atomic-wallet-100-million-2023
+    retrieved_on: '2026-10-09'
+    url: https://www.elliptic.co/insights/north-korea-linked-atomic-wallet-heist-tops-100-million/
+  - id: ev-017
+    statement:
+      The maker's Security Bounty Program article (updated 22 Jan 2026) states the programme launched
+      on 18 Dec 2023 with a USD 1,000,000 prize pool, pays USD 100,000 for a remote wallet-draining vulnerability
+      without physical access, malware or social engineering, covers the Android, iOS and desktop apps, and targets
+      time to bounty under 7 business days.
+    sources:
+      - src-atomic-wallet-blog-security-bounty
+    retrieved_on: '2026-10-09'
+    url: https://atomicwallet.io/blog/articles/security-bounty
+  - id: ev-018
+    statement:
+      "Secondary source (press): CoinDesk (10 Feb 2022) reports that Least Authority publicly disclosed
+      vulnerabilities in Atomic Wallet's system design found in a security audit and quotes the CEO that patches
+      were released for some issues; the audit report was not found on leastauthority.com (site search and post
+      sitemap checked 9 Oct 2026)."
+    sources:
+      - src-coindesk-least-authority-atomic-wallet-2022
+    retrieved_on: '2026-10-09'
+    url: https://www.coindesk.com/tech/2022/02/10/least-authority-discloses-security-risks-in-atomic-wallet/
+  - id: ev-019
+    statement: NVD keyword search "atomic wallet" returned 0 CVE records on 9 Oct 2026.
+    sources:
+      - src-nvd-search-atomic-wallet
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=atomic%20wallet
+  - id: ev-020
+    statement:
+      The Estonian e-Business Register lists Atomic Protocol Systems OÜ, registry code 14519622, private
+      limited company entered in the register on 4 Jul 2018, share capital EUR 2,500, address Viru väljak 2,
+      Tallinn, with annual reports filed for 2023, 2024 and 2025 (the last on 1 Jul 2026). This entity is the
+      App Store seller; the Terms name no entity.
+    sources:
+      - src-ariregister-14519622
+    retrieved_on: '2026-10-09'
+    url: https://ariregister.rik.ee/eng/company/14519622/Atomic-Protocol-Systems-O%C3%9C
+  - id: ev-021
+    statement:
+      Exodus Privacy report for io.atomicwallet version 1.45.6 (created 23 Sep 2026) finds 1 tracker
+      signature (Google Firebase Analytics) and 32 permissions, including CAMERA, the advertising ID permission
+      and launcher badge permissions; no location, contacts or audio permission is listed.
+    sources:
+      - src-exodus-privacy-io-atomicwallet
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.atomicwallet/latest/
+  - id: ev-022
+    statement:
+      'The Google Play data safety section declares no data shared with third parties and data collected:
+      crash logs (analytics), device or other IDs (optional; app functionality, analytics, developer communications,
+      advertising or marketing, fraud prevention) and app interactions (analytics); encrypted in transit; deletion
+      can be requested.'
+    sources:
+      - src-gplay-datasafety-io-atomicwallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=io.atomicwallet
+  - id: ev-023
+    statement:
+      The App Store privacy label declares diagnostics (crash data, other diagnostic data) not linked
+      to the user, for app functionality; no tracking category is declared.
+    sources:
+      - src-apple-appstore-page-atomic-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/id1478257827
+  - id: ev-024
+    statement:
+      The App Store page lists English as the only language, requires iOS 16.2 or later on iPhone, size
+      213.6 MB, seller ATOMIC PROTOCOL SYSTEMS OU.
+    sources:
+      - src-apple-appstore-page-atomic-wallet
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/id1478257827
+  - id: ev-025
+    statement:
+      The knowledge-base "List of Derivation Paths" (last updated 4 Jul 2023) lists one path per asset,
+      e.g. BTC m/44'/0'/0'/0/0, ETH not listed separately, SOL m/44'/501'/0', XMR m/44'/128'/0'/0/0, ADA m/44'/1815'/0'/0/0
+      and DCR m/42'/999'/0'/0/0, and lists LTC as m/44'/60'/0'/0/0 and BSC as m/44'/0'/0'/0/0.
+    sources:
+      - src-atomic-wallet-kb-derivation-paths
+    retrieved_on: '2026-10-09'
+    url: https://support.atomicwallet.io/article/146-list-of-derivation-paths
+  - id: ev-026
+    statement:
+      walletsrecovery.org (data file last updated 2026-06-09, entry last verified 2026-06-02) lists
+      Atomic Wallet with BIP44 only and a single-address wallet path m/44'/0'/0'/0/0, no BIP39 passphrase, no
+      PSBT, no descriptors, external recovery not documented, availability "unknown", and the flag "Not publicly
+      available, proprietary, or complex recovery without external tooling", noting non-standard derivation paths
+      for non-BTC coins.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-027
+    statement:
+      'The knowledge-base article "How do I create a wallet?" (last updated 23 Apr 2025) gives the mobile
+      steps: tap New Wallet, set and confirm a password (passcode on iOS), view the 12-word backup phrase and
+      write it down; no phrase-confirmation step is described. The desktop flow adds an optional switch to send
+      anonymous logs to support.'
+    sources:
+      - src-atomic-wallet-kb-set-up-a-wallet
+    retrieved_on: '2026-10-09'
+    url: https://support.atomicwallet.io/article/7-how-to-set-up-a-wallet
+  - id: ev-028
+    statement:
+      The knowledge-base article on restoring (last updated 7 Jul 2025) describes restore by typing
+      the 12-word phrase or scanning its QR code and setting a new password.
+    sources:
+      - src-atomic-wallet-kb-restore-12-word
+    retrieved_on: '2026-10-09'
+    url: https://support.atomicwallet.io/article/12-how-to-restore-the-wallet-by-12-word-backup-phrase
+  - id: ev-029
+    statement:
+      The knowledge-base article on password reset (last updated 31 Mar 2023) states the team cannot
+      provide a lost password because it stores no private data, and that access is regained with the 12-word
+      phrase.
+    sources:
+      - src-atomic-wallet-kb-forgot-password
+    retrieved_on: '2026-10-09'
+    url: https://support.atomicwallet.io/article/27-i-forgot-my-password-what-can-i-do
+  - id: ev-030
+    statement:
+      The knowledge-base article on purchase fees (last updated 28 Feb 2023) states purchases go through
+      Simplex and that Atomic Wallet charges a flat 5% fee with a minimum of USD 10 per operation, plus the card
+      issuer's processing fee (stated as around 5%) and the network fee.
+    sources:
+      - src-atomic-wallet-kb-buy-fee
+    retrieved_on: '2026-10-09'
+    url: https://support.atomicwallet.io/article/62-what-is-the-fee-to-buy-cryptocurrencies
+  - id: ev-031
+    statement:
+      The knowledge-base article on fees (last updated 11 Sep 2023) states Atomic Wallet adds no fee
+      to transactions but charges 0.5% on swaps plus the swap partner's commission, included in the estimate
+      shown before a swap.
+    sources:
+      - src-atomic-wallet-kb-extra-fees
+    retrieved_on: '2026-10-09'
+    url: https://support.atomicwallet.io/article/77-does-atomic-wallet-have-fees-to-send-or-receive-the-assets
+  - id: ev-032
+    statement:
+      The knowledge-base article on swaps (last updated 5 Sep 2023) states that the swapped-from coin
+      is sent to a unique deposit address created by the partner, that no fixed-rate swaps are offered and the
+      final amount may differ from the estimate.
+    sources:
+      - src-atomic-wallet-kb-swap-process
+    retrieved_on: '2026-10-09'
+    url: https://support.atomicwallet.io/article/90-the-process-of-exchange
+  - id: ev-033
+    statement:
+      The knowledge-base article on VPN use (last updated 11 Aug 2023) advises using a VPN for transactions;
+      it describes no Tor, own-node or custom server option in the wallet.
+    sources:
+      - src-atomic-wallet-kb-vpn
+    retrieved_on: '2026-10-09'
+    url: https://support.atomicwallet.io/article/18-why-is-it-important-to-use-a-vpn
+  - id: ev-034
+    statement:
+      The knowledge-base article on support (last updated 5 Sep 2023) describes in-app chat and e-mail
+      support from the Support, Buy and Swap tabs; the Play description gives support@atomicwallet.io and a Telegram
+      chat, stated as 24/7.
+    sources:
+      - src-atomic-wallet-kb-contact-support
+    retrieved_on: '2026-10-09'
+    url: https://support.atomicwallet.io/article/24-how-to-contact-atomic-wallet-support-team
+  - id: ev-035
+    statement:
+      The ESMA interim MiCA register lists Nuvei Liquidity UAB (Bank of Lithuania) with commercial name
+      Simplex; it has no entry for ChangeNOW, Changelly, GMGN.AI, Hyperliquid, Polymarket or Atomic Protocol
+      Systems OÜ.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-036
+    statement: The Coinspect Wallet Security Ranking page (retrieved 9 Oct 2026) does not list Atomic Wallet.
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-037
+    statement:
+      App Store lookup in the DE storefront (29 Oct 2026) returns Atomic Wallet (id 1478257827) version
+      1.45.4, released 14 Aug 2026, seller ATOMIC PROTOCOL SYSTEMS OU, free, minimum iOS 16.2, declared language
+      EN only; Google Play queried for Germany (country=de) shows io.atomicwallet version 1.45.6, updated 27
+      Aug 2026, no in-app purchases, no ads. No function is documented as limited for German or EU users; the
+      Terms state third-party providers may geo-block jurisdictions. Updates ev-001 and ev-003.
+    sources:
+      - src-apple-lookup-atomic-wallet
+      - src-gplay-listing-io-atomicwallet
+      - src-atomic-wallet-terms-of-service
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1478257827&country=de
+  - id: ev-038
+    statement:
+      The help article "How do I create a wallet?" (last updated 23 Apr 2025) states for mobile that
+      the app offers to log into an existing wallet, restore a previous wallet or create a new one, and that
+      a new wallet is created via the three-dot menu ("New Wallet"), then a password (passcode on iOS) and the
+      12-word phrase; it names no account, social or passkey login. The order and highlighting of the options
+      on the welcome screen of 1.45.x are not shown; the seven DE App Store screenshots carry marketing file
+      names (secure, price, portfolio, staking, track crypto) and were not read as onboarding screens.
+    sources:
+      - src-atomic-wallet-kb-set-up-a-wallet
+      - src-apple-lookup-atomic-wallet
+    retrieved_on: '2026-10-29'
+    url: https://support.atomicwallet.io/article/7-how-to-set-up-a-wallet
+  - id: ev-039
+    statement:
+      The help article "Troubleshooting Passcode Issues" (last updated 17 Jul 2026) states that without
+      the passcode the user cannot view balances, send or use any other feature, that the passcode is stored
+      only on the device and Atomic cannot see, reset or recover it, and that the only way back in is a restore
+      with the 12-word phrase.
+    sources:
+      - src-atomic-wallet-kb-passcode-troubleshooting
+    retrieved_on: '2026-10-29'
+    url: https://support.atomicwallet.io/article/425-troubleshooting-passcode-issues
+  - id: ev-040
+    statement:
+      The provider security page (retrieved 29 Oct 2026) states private keys are encrypted locally and
+      every operation requires password confirmation, and lists FaceID and fingerprint as optional ways to open
+      the wallet; neither the page nor the 232 help-centre articles state whether the encryption key sits in
+      the iOS Keychain/Secure Enclave or the Android Keystore, or whether it is device-bound or biometry-bound.
+      Updates ev-012.
+    sources:
+      - src-atomic-wallet-security-page
+      - src-atomic-wallet-kb-sitemap
+    retrieved_on: '2026-10-29'
+    url: https://atomicwallet.io/security
+  - id: ev-041
+    statement:
+      'Outside the stores, the provider publishes a direct Android download: releases.atomicwallet.io/download/latest-android.txt
+      names atomicwallet-1.45.3.apk (29 Oct 2026; Google Play is at 1.45.6), and the checksum file linked as
+      "Check Hashsum" on the downloads page lists SHA-256 values for atomicwallet-1.45.3.apk and .aab; no APK
+      signing-certificate fingerprint or signature is published, and the downloads page links only the App Store
+      and Google Play for mobile. No F-Droid entry is known.'
+    sources:
+      - src-atomic-wallet-releases-latest-android
+      - src-atomic-wallet-releases-sha256sum
+      - src-atomic-wallet-downloads-page
+    retrieved_on: '2026-10-29'
+    url: https://releases.atomicwallet.io/download/sha256sum.txt
+  - id: ev-042
+    statement:
+      The Security Bounty Program article (updated 22 Jan 2026) is run by Atomic itself, on no bounty
+      platform; its scope names the Android app (Google Play), the iOS app (App Store), the Android APK and the
+      desktop apps; rewards range from USD 50 to USD 100,000 (USD 100,000 for a remote wallet-draining flaw;
+      critical up to USD 10,000), at Atomic's discretion. Updates ev-017.
+    sources:
+      - src-atomic-wallet-blog-security-bounty
+    retrieved_on: '2026-10-29'
+    url: https://atomicwallet.io/blog/articles/security-bounty
+  - id: ev-043
+    statement:
+      'WalletScrutiny (page last updated 28 Oct 2026) keeps the verdict "obfuscated" (not verifiable)
+      for io.atomicwallet: closed source, obfuscated one-line JavaScript; no public repository builds the app.
+      Updates ev-005.'
+    sources:
+      - src-walletscrutiny-mobile-io-atomicwallet
+    retrieved_on: '2026-10-29'
+    url: https://walletscrutiny.com/mobile/io.atomicwallet/
+  - id: ev-044
+    statement:
+      NVD API keyword searches "atomic wallet" and "atomicwallet" on 29 Oct 2026 return 0 CVE records.
+      Updates ev-019.
+    sources:
+      - src-nvd-search-atomic-wallet
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=atomic%20wallet
+  - id: ev-045
+    statement:
+      'IOSCO I-SCAN (searched 29 Oct 2026, keyword "Atomic Wallet") lists four warnings: Spain CNMV,
+      25 Nov 2025, "ATOMIC WALLET", Atomic Protocol Systems OÜ, atomicwallet.io, category "Unregistered/Unlicensed
+      entity offering financial products or services"; Italy CONSOB, 29 Jul 2025, "Atomic Wallet", atomicwallet.io,
+      same category, product "Crypto and Digital Assets"; Malaysia Securities Commission, 23 Dec 2024, "Atomic
+      Wallet"; and a Belgian FSMA entry "Recovery rooms" of 3 Oct 2024 (detail not read). No BaFin warning appears
+      in the results; the BaFin search itself returned HTTP 403.'
+    sources:
+      - src-iosco-iscan-search-atomic-wallet
+      - src-bafin-search-atomic-wallet
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Atomic%20Wallet
+  - id: ev-046
+    statement:
+      IOSCO I-SCAN keyword searches on 29 Oct 2026 for "ChangeNOW", "CHN Group", "GMGN", "Nuvei", "Hyperliquid"
+      and "Polymarket" return no warnings ("Simplex" returns only unrelated firms with Simplex in their names).
+    sources:
+      - src-iosco-iscan-search-atomic-partners
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=ChangeNOW
+  - id: ev-047
+    statement:
+      The ESMA interim MiCA register file (downloaded 29 Oct 2026, 455 entries) lists Nuvei Liquidity
+      UAB (commercial name Simplex, Bank of Lithuania, authorised 16 Dec 2025) and has no entry for ChangeNOW
+      or CHN Group LLC, GMGN.AI, Hyperliquid, Polymarket or Atomic Protocol Systems OÜ. Updates ev-035.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-048
+    statement:
+      The ChangeNOW Terms of Use page (retrieved 29 Oct 2026) names the operator CHN Group LLC, Company
+      No. 3010 LLC 2023, registered at Euro House, Richmond Hill Road, Kingstown, Saint Vincent and the Grenadines;
+      it names no licence or registration with a financial supervisor.
+    sources:
+      - src-changenow-terms-of-use
+    retrieved_on: '2026-10-29'
+    url: https://changenow.io/terms-of-use
+  - id: ev-049
+    statement:
+      The Terms of Service (last updated 4 Dec 2025, unchanged on 29 Oct 2026) name ChangeNOW (swaps),
+      GMGN.AI (Solana meme-token swaps), Simplex (card purchases), third-party staking validators, Hyperliquid
+      L1 and Polymarket; Atomic "may ... at any time, suspend, modify, or discontinue ... any portion of our
+      Services" and reserves "the right to deny all or some portion of the Services to any user"; the Terms contain
+      no clause on freezing or blocking balances or addresses, and fees "if applicable" are displayed on the
+      site or in the apps.
+    sources:
+      - src-atomic-wallet-terms-of-service
+    retrieved_on: '2026-10-29'
+    url: https://atomicwallet.io/terms-of-service
+  - id: ev-050
+    statement:
+      The Privacy Policy (effective 2 Jun 2025, unchanged on 29 Oct 2026) names no legal entity, data
+      controller or EU/GDPR Art. 27 representative; it names as third parties Changelly, ChangeNOW and Simplex
+      (swaps), Kickoff and SendGrid (e-mail) and Google Analytics (analytics), lists heat mapping, profiling
+      and machine learning among improvement purposes, and describes no in-app switch to turn analytics off.
+    sources:
+      - src-atomic-wallet-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://atomicwallet.io/privacy-policy
+  - id: ev-051
+    statement:
+      The help article "Where are my funds stored?" (last updated 26 Mar 2024) states that keys and
+      the phrase are stored only on the device and that the app connects to blockchain or block-explorer nodes
+      to read balances and broadcasts signed transactions to a node; no setting for an own node, server, RPC
+      endpoint, Tor or proxy appears in the 232 help-centre articles (sitemap search 29 Oct 2026).
+    sources:
+      - src-atomic-wallet-kb-where-funds-stored
+      - src-atomic-wallet-kb-sitemap
+    retrieved_on: '2026-10-29'
+    url: https://support.atomicwallet.io/article/70-where-are-my-funds-stored
+  - id: ev-052
+    statement:
+      The help article on languages (last updated 17 Jan 2023) states the app is available only in English
+      and support is English-speaking, using translation software for other languages; the help centre (232 articles)
+      is in English; the App Store DE listing declares English only. The provider website itself has German and
+      Spanish versions.
+    sources:
+      - src-atomic-wallet-kb-languages
+      - src-apple-lookup-atomic-wallet
+      - src-atomic-wallet-downloads-page
+    retrieved_on: '2026-10-29'
+    url: https://support.atomicwallet.io/article/212-can-i-use-atomic-wallet-in-other-languages
+  - id: ev-053
+    statement:
+      The help article on hardware wallets (last updated 7 Jan 2021) states Atomic Wallet offers no
+      integration with hardware wallets such as Trezor or Ledger; WalletConnect is not mentioned in the 232 help-centre
+      articles or on the security, downloads, terms and privacy pages (search 29 Oct 2026).
+    sources:
+      - src-atomic-wallet-kb-hardware-wallets
+      - src-atomic-wallet-kb-sitemap
+    retrieved_on: '2026-10-29'
+    url: https://support.atomicwallet.io/article/160-does-atomic-wallet-offer-hardware-wallet-integration
+  - id: ev-054
+    statement:
+      The Coinspect Wallet Security Reports list (77 reports, 35 wallets; read 29 Oct 2026) has no report
+      on Atomic Wallet. Updates ev-036.
+    sources:
+      - src-coinspect-wallet-reports-list
+    retrieved_on: '2026-10-29'
+    url: https://wallets.coinspect.com/reports/
+  - id: ev-055
+    statement:
+      Least Authority's disclosure post (published Feb 2022; read as the Internet Archive copy of 20
+      Feb 2022; the live URL returns 404 on 30 Oct 2026) states that it audited the Atomic Wallet system design
+      and the core, desktop and mobile implementations (initial review 3 Mar to 7 Apr 2021, Initial Audit Report
+      7 Apr 2021), that Atomic Wallet responded on 16 Nov 2021, and that in the verification phase "a significant
+      number of issues and suggestions remain unresolved"; it names security-critical issues in the use and implementation
+      of cryptography, non-adherence to wallet design standards, incorrect use of Electron and out-of-date dependencies,
+      and states that the Final Audit Report is not published. Updates ev-018.
+    sources:
+      - src-leastauthority-atomic-wallet-disclosure-2022
+    retrieved_on: '2026-10-30'
+    url: https://web.archive.org/web/20220220160746/https://leastauthority.com/blog/disclosure-of-security-vulnerabilities-in-atomic-wallet/
+  - id: ev-056
+    statement:
+      The Internet Archive copy of the provider's security page of 23 May 2022 states that private keys
+      are encrypted locally and operations require password confirmation, lists FaceID and fingerprint unlock
+      and "2-Step Verification (coming soon)", and contains no link to or mention of an audit.
+    sources:
+      - src-wayback-atomic-wallet-security-page-2022
+    retrieved_on: '2026-10-30'
+    url: https://web.archive.org/web/20220523073756/https://atomicwallet.io/security
+  - id: ev-057
+    statement:
+      The help article "Atomic Wallet doesn't accept my 12-word phrase" (last updated 12 Apr 2023) links
+      the word "dictionary" against which phrase words are checked to the bitcoinjs BIP-39 English word list
+      (github.com/bitcoinjs/bip39, wordlists/english.json); the article "What is the 12-word backup phrase?"
+      (last updated 23 Dec 2022) states that the phrase is 12 randomly generated lowercase words from which the
+      private keys of each coin are derived. Neither article names BIP-39 as the standard, and no help article
+      documents a restore of the Atomic phrase in another wallet (sitemap search 30 Oct 2026).
+    sources:
+      - src-atomic-wallet-kb-phrase-not-accepted
+      - src-atomic-wallet-kb-what-is-12-word-phrase
+      - src-atomic-wallet-kb-sitemap
+    retrieved_on: '2026-10-30'
+    url: https://support.atomicwallet.io/article/103-atomic-wallet-doesnt-accept-my-12-word-phrase
+  - id: ev-058
+    statement:
+      'The help article "How do I send an asset in Atomic Wallet?" (last updated 7 Aug 2023) gives the
+      same steps for desktop, Android and iOS: select the coin, Send, paste the address, enter the amount, optionally
+      set the network fee, Send, then enter the password and Confirm; it describes no confirmation screen listing
+      the address and amount and no wrong-network or malicious-address warning. The article "How to Verify if
+      a Wallet Address is Authentic" (last updated 25 Jun 2026) states that Atomic Wallet cannot verify the ownership
+      or legitimacy of an external address and that "the responsibility to confirm it lies with you, the sender",
+      advising manual comparison, a block explorer and a test transaction.'
+    sources:
+      - src-atomic-wallet-kb-send-asset
+      - src-atomic-wallet-kb-verify-address
+    retrieved_on: '2026-10-30'
+    url: https://support.atomicwallet.io/article/76-how-to-send-an-asset-in-atomic-wallet
+  - id: ev-059
+    statement:
+      The Belgian FSMA warning of 3 Oct 2024 on recovery-room fraud (the I-SCAN "Recovery rooms" entry)
+      lists "Atomics Wallets, using a website 'atomicswallets.com'" among names usurped by fraudsters; it does
+      not name Atomic Wallet's own domain atomicwallet.io or Atomic Protocol Systems OÜ. Updates ev-045.
+    sources:
+      - src-fsma-warning-recovery-room-2024-10-03
+    retrieved_on: '2026-10-30'
+    url: https://www.fsma.be/en/warnings/fsma-warns-against-certain-companies-suspected-recovery-room-fraud
+  - id: ev-060
+    statement:
+      The ChangeNOW website footer (Terms of Use last updated 17 Sep 2026, read 30 Oct 2026) names the
+      operator as CHN Group LLC, Company No. 3010 LLC 2023, registered address Euro House, Richmond Hill Road,
+      Kingstown, Saint Vincent and the Grenadines; no licence or registration with a financial supervisor is
+      named. The Saint Vincent and the Grenadines FSA website (svgfsa.com) offers no searchable company register
+      that could be read (its search page renders no text).
+    sources:
+      - src-changenow-terms-of-use
+    retrieved_on: '2026-10-30'
+    url: https://changenow.io/terms-of-use
+  - id: ev-061
+    statement:
+      The provider's "Buy crypto" page (read 30 Oct 2026) names MoonPay and Simplex as fiat on-ramp
+      partners for card purchases and states that fees come "from our trusted fiat onramp partners", vary by
+      payment method and location and are shown in real time; it states no Atomic share. A newsletter banner
+      offers "60% OFF fees on your first crypto purchase".
+    sources:
+      - src-atomic-wallet-buy-crypto-page
+    retrieved_on: '2026-10-30'
+    url: https://atomicwallet.io/buy-crypto
+  - id: ev-062
+    statement:
+      The ESMA interim MiCA register file (last modified 30 Oct 2026, read 30 Oct 2026) lists Nuvei
+      Liquidity UAB (Simplex, Bank of Lithuania, 16 Dec 2025) and MoonPay Europe B.V. (AFM, Netherlands, 30 Dec
+      2024) and still has no entry for ChangeNOW/CHN Group LLC, GMGN.AI, Hyperliquid, Polymarket or Atomic Protocol
+      Systems OÜ. Updates ev-047.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-30'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-063
+    statement:
+      'The latest Exodus Privacy report (version 1.45.6, 23 Sep 2026, Google Play) lists 32 permissions
+      and these trackers: Google Firebase Analytics (analytics). Same version and tracker list as ev-021.'
+    sources:
+      - src-exodus-privacy-io-atomicwallet
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.atomicwallet/latest/
+  - id: ev-064
+    statement:
+      'BaFin consumer warning of 14 Nov 2025 ("Changelly: BaFin warnt vor Website changelly(.)com",
+      basis § 10 Abs. 7 KMAG): BaFin states the suspicion that the unknown operators of changelly.com offer crypto-asset
+      services without the required authorisation, and that they advertise on the website an app of the same
+      name through which crypto-asset services are also offered.'
+    sources:
+      - src-bafin-changelly-warning-2025-11-14
+    retrieved_on: '2026-10-30'
+    url: https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Verbrauchermitteilung/unerlaubte/2025/meldung_2025_11_14_changelly_com.html
+  - id: ev-065
+    statement:
+      'Re-read on 5 Nov 2026: the Terms of Service (last updated 4 Dec 2025) still choose Panama law
+      (section 13) and name no contracting entity, company number or address. Confirms ev-008.'
+    sources:
+      - src-atomic-wallet-terms-of-service
+    retrieved_on: '2026-11-05'
+    url: https://atomicwallet.io/terms-of-service
+  - id: ev-066
+    statement:
+      'Re-read on 5 Nov 2026: the restore article (last updated 7 Jul 2025) still describes restoring
+      the wallet on desktop, Android and iOS by typing the 12-word backup phrase and setting a new password,
+      with no passphrase field. Confirms ev-028.'
+    sources:
+      - src-atomic-wallet-kb-restore-12-word
+    retrieved_on: '2026-11-05'
+    url: https://support.atomicwallet.io/article/12-how-to-restore-the-wallet-by-12-word-backup-phrase

@@ -1,0 +1,337 @@
+product_id: hardware-wallets/ledger-nano-gen5
+method_version: 1.5.0
+criteria:
+  security:
+    score: 48
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-029
+      - ev-032
+      - ev-033
+      - ev-104
+      - ev-105
+    sub_scores:
+      secure-element: 75
+      open-source: 25
+      audits: 0
+      track-record: 50
+      multisig-support: 100
+    reasons:
+      secure-element:
+        reason:
+          Maker names ST33K1M5 (CC EAL6+), matched by model to NSCIB-CC-2300056-03 (EAL6+, chip only; revision not named
+          by the maker).
+        not_higher: No device-level certificate (no CSPN entry) and no independent research on this model.
+      open-source:
+        reason:
+          No public source of Ledger OS, which runs on the secure element; Ledger Wallet (MIT), the on-device apps and
+          the SDK (Apache-2.0) are public.
+        not_higher: Ledger OS, which runs on the secure element, is closed.
+      audits:
+        reason:
+          No third-party audit or evaluation of the Nano Gen5 found after a recorded search of eight places; only Ledger-internal
+          reviews (LSB 024/025).
+        not_higher: No maker statement of an independent audit of the Nano Gen5 or its firmware.
+      track-record:
+        reason:
+          'Ledger-wide app bulletins apply: LSB 024 (High per Ledger) took 150 days and LSB 025 (approval signed without
+          display) 119 days from discovery to fix. All fixed; no customer-data incident within 36 months.'
+        not_higher: LSB 024 and LSB 025 took 150 and 119 days to fix, more than 90.
+      multisig-support:
+        reason:
+          Sparrow and Electrum name the Nano Gen5 (two independent PSBT coordinators; HWI only on unreleased master);
+          the Bitcoin app registers wallet policies, shows receive addresses and verifies change.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-14'
+  control:
+    score: 59
+    confidence: medium
+    rationale:
+      "Confidence pass 2026-11-05: stays medium: Coincover's own FAQ confirms the optional Recover fragments (ev-108)
+      and walletsrecovery.org the paths, but no independent source confirms on-device key generation for the Gen5 (WalletScrutiny
+      has no Gen5 page, 404 on 5 Nov 2026)."
+    evidence:
+      - ev-036
+      - ev-037
+      - ev-039
+      - ev-080
+      - ev-082
+      - ev-100
+      - ev-101
+      - ev-102
+      - ev-106
+      - ev-108
+    sub_scores:
+      key-control: 50
+      exportability: 75
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys come from the SE's TRNG on the device; the optional Ledger Recover (supported for the Gen5 per the Recover
+          FAQs of 12 Oct 2026) sends encrypted phrase fragments to three providers.
+        not_higher: The optional Ledger Recover service can receive encrypted fragments of the phrase.
+      exportability:
+        reason: BIP-39 with standard paths; external recovery documented on walletsrecovery.org.
+        not_higher: Restore is not documented in wallets of two other makers, each named.
+      provider-dependence:
+        reason:
+          No account. Independent software covers Bitcoin (Sparrow, Electrum) and Ethereum by brand; Phantom lists the
+          Gen5 as unsupported, and nothing is shown for the other families of its 177 apps.
+        not_higher: Independent software is not shown for Solana and the other non-Bitcoin, non-EVM families the Gen5 supports.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 6
+        checked_on: '2026-10-14'
+  cost:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-042
+      - ev-043
+      - ev-045
+      - ev-046
+    sub_scores:
+      device-price: 50
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason: EUR 179 including VAT in the German storefront on 2026-10-09.
+        not_higher: The price is EUR 179, above EUR 150.
+      in-app-fees:
+        reason: Undisclosed 'Ledger Fees' reserved in the terms; no percentage published.
+        not_higher: No percentage of the 'Ledger Fees' is published.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  regulatory:
+    score: 70
+    confidence: high
+    rationale:
+      'Confidence pass 2026-11-05: medium to high. Ledger SAS is verified in SIRENE/RNE against the entity and law
+      named in the terms; the named providers were checked in the ESMA MiCA register, re-read on 5 Nov 2026 (file of 30 Oct
+      2026) with the same result (ev-107). No sub-score changed.'
+    evidence:
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-052
+      - ev-053
+      - ev-107
+    sub_scores:
+      manufacturer-jurisdiction: 100
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason: Ledger SAS verified in SIRENE/RNE; terms name it and French law.
+      built-in-services-compliance:
+        reason:
+          Providers named; MoonPay, Ramp, Coinify, BTC Direct, Banxa and Simplex are in the MiCA register, but Transak,
+          Mercuryo, Changelly, Velora, 1inch, Kiln, Lido and others were searched for and not found.
+        not_higher:
+          No licence or registration is recorded for Transak, Mercuryo, Changelly, Velora, 1inch, Kiln, Lido and
+          others; only the MiCA register was checked.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 15
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. All three sub-scores rest on Ledger's code and privacy policy
+      and are confirmed by the WhatTheChain traffic test of Ledger Wallet desktop 4.23.0, the companion software of the Gen5
+      (ev-092 to ev-094, ev-103); trackers by Exodus Privacy (ev-058). No sub-score changed."
+    evidence:
+      - ev-058
+      - ev-062
+      - ev-064
+      - ev-092
+      - ev-093
+      - ev-094
+      - ev-103
+    sub_scores:
+      telemetry: 0
+      address-handling: 50
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          With analytics off by default, Braze received session-start and device data before consent (traffic test of
+          Ledger Wallet 4.23.0), contrary to the consent-based policy; Exodus finds AdMob and Firebase Analytics.
+        not_higher: Observed traffic to Braze before consent contradicts the consent-based privacy policy.
+      address-handling:
+        reason:
+          Fresh receive addresses (gap 20); the traffic test shows all account addresses sent to Ledger's explorer;
+          Ledger Wallet has no own-node option.
+        not_higher: Ledger Wallet offers no setting for the user's own node or server.
+      network-connections:
+        reason:
+          Braze and Firebase were contacted with analytics off, so the setting does not disable them; the privacy policy
+          names no third-party hosts; no Tor or proxy.
+        not_higher: Braze and Firebase are contacted even with analytics off, and no setting disables them.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      address-handling:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: 82
+    confidence: medium
+    evidence:
+      - ev-067
+      - ev-075
+      - ev-086
+      - ev-087
+      - ev-088
+      - ev-090
+      - ev-091
+      - ev-096
+      - ev-097
+      - ev-098
+      - ev-099
+    sub_scores:
+      setup: null
+      error-tolerance: 75
+      recovery-flow: null
+      documentation: 100
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test.
+      error-tolerance:
+        reason: Full address and amount on screen; blind signing off by default.
+        not_higher: Not all contract/token transactions clear-signed and no change-outside-wallet warning.
+      recovery-flow:
+        reason:
+          "Setup article (27 Jul 2026): confirm 'each requested word', with the count not stated and no skip shown;
+          needs a unit."
+      documentation:
+        reason: Current EN/DE/ES help centre (OS 1.2.0 covered), app in EN/DE/ES, ticket and e-mail support.
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  recovery:
+    score: 75
+    confidence: high
+    rationale:
+      'Confidence pass 2026-11-05: medium to high. The 24-word BIP-39 phrase (sales terms) and the passphrase (Ledger
+      Academy, which names the Nano Gen5, ev-109) are maker-documented; walletsrecovery.org independently records the passphrase
+      and external recovery (ev-077, ev-080). Score unchanged.'
+    evidence:
+      - ev-077
+      - ev-080
+      - ev-100
+      - ev-109
+    reasons:
+      recovery:
+        reason: BIP-39 with passphrase, external recovery documented.
+        not_higher: Ledger Recover/Recovery Key are maker formats.
+        evidence:
+          - ev-077
+          - ev-080
+          - ev-100
+          - ev-109
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 50
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. The deciding fact (one or two independent programs for this model)
+      rests on Sparrow's and Electrum's own source code naming the Gen5 (ev-106) against the maker's requirements (ev-081);
+      Phantom's help centre, re-read on 5 Nov 2026, still lists the Gen5 as unsupported. Score unchanged."
+    evidence:
+      - ev-083
+      - ev-105
+      - ev-106
+    reasons:
+      compatibility:
+        reason:
+          Only Sparrow and Electrum name the Nano Gen5; the HWI release does not, MetaMask, Rabby, Solflare and Keplr
+          support Ledger by brand only, and Phantom lists it as unsupported.
+        not_higher: No third independent wallet program is confirmed for the Nano Gen5.
+        evidence:
+          - ev-083
+          - ev-105
+          - ev-106
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-14'

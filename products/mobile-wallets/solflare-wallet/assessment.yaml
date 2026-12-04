@@ -1,0 +1,442 @@
+product_id: mobile-wallets/solflare-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 7
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-012
+      - ev-014
+      - ev-061
+      - ev-063
+      - ev-064
+      - ev-076
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 0
+      track-record: null
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          Solflare states keys are generated and stored on the device and that the Quick Login phrase is encrypted on
+          the device, behind a 6-digit passcode with optional biometrics.
+        not_higher: No page, code or audit shows the protecting key in Keystore/Secure Enclave.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-007
+          - ev-061
+      open-source:
+        reason:
+          The solflare-wallet GitHub organisation (42 public repositories, read 30 Oct 2026) holds SDKs, Snaps, lists
+          and plugin forks, none containing the mobile app; only the dApp SDK is public, another product.
+        not_higher:
+          No part of the mobile app's source (key management, an older version) is public; the public SDKs belong
+          to other products.
+        evidence:
+          - ev-064
+          - ev-008
+          - ev-009
+      audits:
+        reason:
+          No audit of the app found after a recorded search of the security page, docs, help centre and ten auditor
+          indexes; Trail of Bits reviews of Solana libraries are not app audits.
+        not_higher: No statement that the app was audited was found.
+        evidence:
+          - ev-063
+      track-record:
+        reason:
+          'No CVE or incident found, but no positive source exists: no bug bounty, security.txt, advisories page or
+          independent research (second-pass search of help centre and docs: none; HackerOne directory inconclusive), so not
+          rated (rule 4). On 27 Oct 2026 the third-party operator of the Solflare validator reported a key incident; Solflare
+          states no user funds were lost: named, not scored (ruling 7f).'
+        evidence:
+          - ev-063
+          - ev-010
+          - ev-076
+      multisig-support:
+        reason:
+          No multisig in the help centre or docs (searched 'multisig', 'squads'); Shield, Ledger and Keystone are single
+          signers.
+        not_higher: No multisig of any kind is documented in the help centre or docs.
+        evidence:
+          - ev-012
+          - ev-014
+          - ev-004
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      open-source:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  control:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-015
+      - ev-017
+      - ev-019
+      - ev-020
+      - ev-022
+      - ev-024
+      - ev-025
+      - ev-048
+      - ev-051
+      - ev-060
+      - ev-061
+      - ev-065
+    sub_scores:
+      key-control: 25
+      exportability: 50
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          "In the Quick Login default the phrase's encryption key is split 2-of-3 and Solflare holds one part, i.e.
+          the provider receives key material of the default wallet. Not custodial: Solflare cannot decrypt or sign alone.
+          The phrase wallet (Option B) is named."
+        not_higher: Solflare's part of the encryption key is in the default Quick Login setup, not an optional service.
+        evidence:
+          - ev-060
+          - ev-061
+          - ev-065
+          - ev-017
+          - ev-015
+      exportability:
+        reason: The Quick Login wallet exports its standard 12/24-word Solana phrase and per-account private keys in-app.
+        not_higher: Derivation paths are not listed and no restore of a Solflare phrase in another named wallet is documented.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-022
+          - ev-024
+          - ev-025
+      provider-dependence:
+        reason:
+          The default requires a Google/Apple login through which Solflare stores e-mail and account ID; terms and help
+          say Solflare cannot freeze or move funds, so not 0. No custom RPC.
+        not_higher: The default wallet needs a Google or Apple login with Solflare.
+        evidence:
+          - ev-060
+          - ev-061
+          - ev-048
+          - ev-011
+          - ev-051
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-059
+      - ev-068
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: null
+    reasons:
+      subscription-price:
+        reason: Free in both stores, no in-app purchases, no paid security tier.
+        evidence:
+          - ev-030
+          - ev-059
+      in-app-fees:
+        reason:
+          No Solflare swap or onramp fee is published (help-centre swap articles searched in the second pass); a Bridge
+          fee of 0.1 %/1 % exists without naming its recipient (ev-068); the onramp partners' fee pages and Jupiter's integrator
+          fee were not searched and no quote was read, so the 25 search is incomplete (rule 3).
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-034
+          - ev-068
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 50
+    confidence: low
+    rationale: 'Confidence low: the BVI FSC list was not read and the Panama company register did not load.'
+    evidence:
+      - ev-034
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-062
+      - ev-067
+      - ev-069
+      - ev-070
+      - ev-072
+      - ev-073
+      - ev-074
+      - ev-075
+      - ev-077
+      - ev-078
+    sub_scores:
+      provider-jurisdiction: null
+      built-in-services-compliance: 50
+    reasons:
+      provider-jurisdiction:
+        reason:
+          The terms name Solrise Finance Ltd (BVI) and California law; the BVI register was not queried (OpenCorporates
+          0 and GLEIF no LEI are not the register), so not rated (lead's ruling). The UK store seller Solrise Research Ltd
+          is verified but not the contracting party; the privacy policy names Blockadopt d.o.o. (HR) as Art. 27 representative.
+        evidence:
+          - ev-037
+          - ev-038
+          - ev-039
+          - ev-040
+          - ev-069
+          - ev-070
+      built-in-services-compliance:
+        reason:
+          Solflare Perps, offered in Germany, is an interface to Phoenix, whose terms (27 Jul 2026) name its operator,
+          Solstice Technologies S. de RL. (Panama); no licence of it was found in the ESMA MiCA file or the SMV Panama list
+          (30 Sep 2026). MoonPay and Coinbase are MiCA-authorised, Transak FCA-registered (ruling 4a). No I-SCAN or BaFin
+          warning (30 Oct, 2 Nov 2026) names Solflare or a partner.
+        not_higher:
+          Solstice Technologies, operator of the Phoenix perps, holds no licence found in the ESMA file or the SMV
+          Panama list.
+        evidence:
+          - ev-041
+          - ev-062
+          - ev-034
+          - ev-042
+          - ev-067
+          - ev-070
+          - ev-072
+          - ev-073
+          - ev-074
+          - ev-075
+          - ev-077
+          - ev-078
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+  privacy:
+    score: 15
+    confidence: medium
+    evidence:
+      - ev-045
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-051
+      - ev-061
+      - ev-069
+      - ev-071
+    sub_scores:
+      telemetry: 0
+      address-handling: 50
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          'Google Play declares device IDs shared for analytics and advertising or marketing: personal data shared for
+          advertising. Exodus finds AppsFlyer (2.29.1, and 2.31.1 of 24 Oct 2026, ev-071) and the AD_ID permission (2.29.1).'
+        not_higher: Google Play declares device IDs shared for advertising, and AppsFlyer is in the code.
+        evidence:
+          - ev-046
+          - ev-045
+          - ev-048
+          - ev-071
+      address-handling:
+        reason:
+          Solana is account-based (one address per account by design); no custom RPC, so the provider's or a third party's
+          servers learn addresses. Quick Login stores the e-mail, but no source links it to addresses, so the 0 fault is not
+          shown.
+        not_higher: There is no setting for the user's own Solana RPC endpoint.
+        evidence:
+          - ev-049
+          - ev-051
+          - ev-061
+      network-connections:
+        reason:
+          AppsFlyer is in the code (Exodus 2.29.1 and 2.31.1), and the privacy policy (25 Sep 2026) names PostHog and
+          'mobile measurement platforms' as partners the app sends data to; the recorded search (30 Oct 2026) found no in-app
+          switch or self-service setting, only an objection by e-mail, which is not an opt-out (ruling 12e). The policy does
+          not name AppsFlyer. No Tor or proxy setting.
+        not_higher:
+          No in-app or self-service opt-out from the named tracking partners (PostHog, measurement platforms) was
+          found.
+        evidence:
+          - ev-045
+          - ev-069
+          - ev-048
+          - ev-071
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-003
+      - ev-052
+      - ev-053
+      - ev-054
+      - ev-056
+      - ev-059
+      - ev-060
+      - ev-061
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 25
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-052
+          - ev-060
+      error-tolerance:
+        reason:
+          Solflare Guards inspect transactions and blocklists warn on malicious sites, but no page documents the send
+          review (docs and help sitemaps searched 30 Oct 2026), so whether the full address and amount are shown is unknown
+          (lead's ruling).
+        evidence:
+          - ev-053
+          - ev-054
+      recovery-flow:
+        reason:
+          "In the Quick Login default the phrase is encrypted on the phone and the ciphertext written to the user's
+          Google Drive or iCloud, its encryption key split between phone, cloud and Solflare: a copy of the seed written by
+          default (fix 4). The backup is made during setup (sign-in, cloud access), but no phrase is shown or checked."
+        not_higher: Setup shows no phrase and offers no check of the backup, skippable or not.
+        evidence:
+          - ev-060
+          - ev-061
+      documentation:
+        reason: Current English help centre and docs, in-app support.
+        not_higher: App in EN/FR/DE/PL but documentation not shown in German or Spanish (only the marketing website).
+        evidence:
+          - ev-056
+          - ev-059
+          - ev-003
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-019
+      - ev-021
+      - ev-055
+      - ev-061
+      - ev-066
+    reasons:
+      recovery:
+        reason: Setup offers a standard 12/24-word Solana phrase and the Quick Login 2-of-3 scheme.
+        not_higher: No BIP-39 passphrase on creation or import (ev-066).
+        evidence:
+          - ev-019
+          - ev-021
+          - ev-061
+          - ev-055
+          - ev-066
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  compatibility:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-051
+      - ev-058
+      - ev-059
+    reasons:
+      compatibility:
+        reason: Solana only (one network family) on Android and iOS.
+        not_higher: Only Solana is supported; no second network family.
+        evidence:
+          - ev-058
+          - ev-059
+          - ev-051
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'

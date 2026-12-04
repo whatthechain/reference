@@ -1,0 +1,437 @@
+product_id: mobile-wallets/uniswap-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-009
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-047
+      - ev-050
+      - ev-056
+      - ev-059
+      - ev-065
+      - ev-066
+      - ev-070
+    sub_scores:
+      secure-element: 0
+      open-source: 50
+      audits: 75
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          "Trail of Bits' finding TOB-UNIMOB2-13 (local biometric authentication prone to bypasses) was Unresolved
+          at the auditor's last fix review (20 Oct 2023), and no later fix is shown: the current code (ce58863, 29 Oct 2026)
+          still uses the event-based authenticateAsync check it describes (ruling 11e). ScaleBit's mnemonic-access claim
+          (iOS 1.42) is unverified press: named."
+        not_higher:
+          No fix is shown for the Trail of Bits biometric-bypass finding TOB-UNIMOB2-13, unresolved since the 2023
+          fix review.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-050
+          - ev-007
+          - ev-065
+          - ev-066
+          - ev-059
+          - ev-070
+      open-source:
+        reason:
+          Apps/mobile is GPL-3.0; commit 7cb227b carries version 1.84, equal to the store version of 1-2 Oct 2026. No
+          reproducible build documented.
+        not_higher: No reproducible build of the app is documented.
+        evidence:
+          - ev-009
+          - ev-004
+          - ev-047
+      audits:
+        reason:
+          Trail of Bits' iOS report (2022) with per-finding fix status from its fix review is about 46 months old, within
+          the 24-60 month window. The Android report (2023) lists most findings unresolved at fix review.
+        not_higher: No report within 24 months.
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-007
+          - ev-056
+      track-record:
+        reason:
+          No CVE for the wallet and no provider data incident in a recorded search; the Cantina bounty accepts reports
+          (positive source). The ScaleBit claim has no severity or fix status and decides no anchor.
+        not_higher:
+          No handled report or advisory on the app on record, and the current Cantina page does not name the mobile
+          app.
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-015
+          - ev-059
+      multisig-support:
+        reason: No multisig documented; the EIP-7702 smart wallet has a single owner who acts alone.
+        not_higher: No multisig of any kind is documented; the EIP-7702 smart wallet has a single owner.
+        evidence:
+          - ev-016
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      open-source:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-051
+      - ev-057
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Seed generated and held on the phone; the optional cloud backup is encrypted with a user password (Argon2id)
+          into the user's own iCloud/Google Drive.
+        not_higher: There is no option to add the user's own entropy to the seed.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-018
+          - ev-016
+      exportability:
+        reason:
+          BIP-39 phrase on the standard Ethereum path (code), but no help article documents the path or a restore of
+          a Uniswap phrase in another wallet.
+        not_higher: No help article documents the derivation path or a restore of a Uniswap phrase in another wallet.
+        evidence:
+          - ev-017
+          - ev-057
+      provider-dependence:
+        reason: No account; balances and broadcasting use Uniswap and Infura/Alchemy/QuickNode hosts with no custom-RPC setting.
+        not_higher: There is no custom-RPC setting (Uniswap, Infura, Alchemy and QuickNode hosts).
+        evidence:
+          - ev-020
+          - ev-021
+          - ev-022
+          - ev-051
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-023
+      - ev-026
+      - ev-046
+      - ev-054
+      - ev-061
+      - ev-062
+      - ev-063
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free, no in-app purchases, no paid tier.
+        evidence:
+          - ev-023
+          - ev-046
+      in-app-fees:
+        reason:
+          Swaps carry no Uniswap Labs interface fee since 27 Dec 2025 (100 band). For purchases, Uniswap's share was
+          searched for in the help centre ('buy', 'moonpay fee', 'buying fees') and in the aggregator Meld's terms, which
+          state only a standard integrator commission without saying whether Uniswap is on those terms; no quote was read
+          (lowest band decides).
+        not_higher: Uniswap's share on purchases through Meld is not stated, and no purchase quote was read.
+        evidence:
+          - ev-054
+          - ev-061
+          - ev-062
+          - ev-063
+          - ev-026
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-027
+      - ev-030
+      - ev-044
+      - ev-045
+      - ev-051
+      - ev-052
+      - ev-060
+      - ev-061
+      - ev-067
+      - ev-068
+    sub_scores:
+      provider-jurisdiction: 50
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Universal Navigation Inc. (Delaware) verified in SEC EDGAR filings; the terms name it and New York law; no
+          EU entity or GDPR representative.
+        not_higher: No EU entity or GDPR Art. 27 representative is named.
+        evidence:
+          - ev-051
+          - ev-044
+          - ev-045
+          - ev-052
+      built-in-services-compliance:
+        reason:
+          'Not rated: the on-ramp providers shown to a German user are region-dependent, not established (ruling 1).
+          Meld, Transak, PayPal, Stripe, Topper, Alchemy Pay and Binance are not in ESMA (home registers not searched); whether
+          Meld or its sellers must be named is not established (ruling 3). No counting EU warning in I-SCAN or BaFin (30 Oct,
+          2 Nov 2026): clones and impersonations; Malaysia SC on Banxa named.'
+        evidence:
+          - ev-027
+          - ev-030
+          - ev-060
+          - ev-061
+          - ev-067
+          - ev-068
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+  privacy:
+    score: 22
+    confidence: medium
+    evidence:
+      - ev-021
+      - ev-031
+      - ev-034
+      - ev-035
+      - ev-042
+      - ev-048
+      - ev-052
+      - ev-053
+      - ev-069
+    sub_scores:
+      telemetry: 0
+      address-handling: 50
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          Exodus (1.72) finds Google AdMob, an advertising library; the code also sends the wallet address to AppsFlyer
+          and analytics at onboarding with analytics on by default.
+        not_higher:
+          Exodus finds the advertising library Google AdMob, and the code sends the wallet address to AppsFlyer
+          at onboarding by default.
+        evidence:
+          - ev-031
+          - ev-052
+          - ev-034
+          - ev-035
+          - ev-053
+          - ev-069
+      address-handling:
+        reason:
+          EVM only; Uniswap logs and screens addresses and shares them with Infura and Cloudflare, with no own-RPC setting.
+          The uni.eth username is skippable, so no default identity link.
+        not_higher: There is no setting for the user's own RPC endpoint.
+        evidence:
+          - ev-052
+          - ev-021
+          - ev-042
+          - ev-048
+      network-connections:
+        reason:
+          'The code contacts Alchemy, QuickNode, Amplitude, Datadog, AppsFlyer and OneSignal, which the privacy policy
+          does not name. Not 0: analytics, and AppsFlyer with it, can be switched off.'
+        not_higher:
+          The privacy policy does not name Alchemy, QuickNode, Amplitude, Datadog, AppsFlyer or OneSignal, which
+          the code contacts.
+        evidence:
+          - ev-052
+          - ev-021
+          - ev-034
+          - ev-035
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      network-connections:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  usability:
+    score: 11
+    confidence: low
+    evidence:
+      - ev-038
+      - ev-040
+      - ev-041
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-055
+      - ev-064
+    sub_scores:
+      setup: null
+      error-tolerance: 0
+      recovery-flow: 0
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-048
+          - ev-049
+      error-tolerance:
+        reason:
+          'Code at ce58863: the send review shows the amount and the recipient as a name or, for a plain address, the
+          address shortened by shortenAddress; the full address is not shown before the user confirms. Blockaid warnings for
+          dApps are documented.'
+        not_higher: The send review does not show the full recipient address.
+        evidence:
+          - ev-064
+          - ev-055
+          - ev-038
+      recovery-flow:
+        reason:
+          "'Create a wallet' completes onboarding and offers adding funds without a backup step; backup comes later
+          from a reminder, which does not count."
+        not_higher: Onboarding has no backup step; the wallet can be funded first.
+        evidence:
+          - ev-048
+          - ev-049
+      documentation:
+        reason:
+          Current English help centre (Oct 2026), e-mail and request-form support; app EN/ES, no German; documentation
+          English only.
+        not_higher: The documentation is in English only (app in English and Spanish).
+        evidence:
+          - ev-049
+          - ev-040
+          - ev-046
+          - ev-041
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-057
+    reasons:
+      recovery:
+        reason: BIP-39 phrase on the standard Ethereum path plus an Argon2id-encrypted cloud backup.
+        not_higher: No passphrase option and no restore in a third-party wallet is documented.
+        evidence:
+          - ev-017
+          - ev-018
+          - ev-019
+          - ev-057
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-042
+      - ev-043
+    reasons:
+      compatibility:
+        reason: 22 EVM chains on Android and iOS, one network family (Solana web-only); no hardware wallet.
+        not_higher: Only EVM chains in the app (Solana is web-only), so no second network family.
+        evidence:
+          - ev-042
+          - ev-043
+          - ev-003
+          - ev-002
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'

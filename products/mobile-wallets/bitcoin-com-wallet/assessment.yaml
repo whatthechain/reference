@@ -1,0 +1,452 @@
+product_id: mobile-wallets/bitcoin-com-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 22
+    confidence: low
+    evidence:
+      - ev-004
+      - ev-006
+      - ev-009
+      - ev-010
+      - ev-018
+      - ev-046
+      - ev-047
+      - ev-053
+      - ev-055
+      - ev-056
+      - ev-059
+      - ev-061
+      - ev-068
+    sub_scores:
+      secure-element: 25
+      open-source: 25
+      audits: 0
+      track-record: null
+      multisig-support: 50
+    reasons:
+      secure-element:
+        reason:
+          The provider documents only an opt-in app lock and per-wallet spending authentication (re-read 30 Oct 2026)
+          and makes no statement about how keys are stored. The 2018 plaintext-seed press report is secondary and versionless,
+          so no 0 fault is shown.
+        not_higher:
+          No documentation, code or audit shows the keys, or their protecting key, in Android Keystore or the iOS
+          Keychain/Secure Enclave.
+        evidence:
+          - ev-061
+          - ev-010
+          - ev-009
+      open-source:
+        reason:
+          The current 9.x app is closed (WalletScrutiny 'no source', 28 Oct 2026); only the Copay-fork repository of
+          an older version (5.6-rc3, Nov 2019) is public.
+        not_higher: The source of the current 9.x app is not public.
+        evidence:
+          - ev-006
+          - ev-055
+          - ev-004
+      audits:
+        reason:
+          No audit of the app found after recorded searches (help centre, bitcoin.com sitemap, legacy repository, ten
+          auditor indexes, Coinspect).
+        not_higher: No provider statement that an audit of the app took place was found.
+        evidence:
+          - ev-059
+      track-record:
+        reason:
+          'No CVE (NVD) and no incident notice, but no positive source: security.txt has a contact only, no policy or
+          bounty; Bugcrowd 404, HackerOne public directory searched 30 Oct 2026 (no programme), Immunefi directory read by
+          the client 2 Nov 2026 (no Bitcoin.com programme). The 2018 report is secondary and outside 36 months. Not rated
+          (rule 4).'
+        evidence:
+          - ev-056
+          - ev-053
+          - ev-068
+          - ev-009
+      multisig-support:
+        reason:
+          BTC/BCH shared wallets 1-of-2 to 6-of-6 coordinated through BWS; the provider documents re-creating a BCH
+          multisig in Electron Cash from the seed and copayers' xpubs with partially signed files passed between cosigners,
+          so other signers can use another provider's wallet.
+        not_higher: BTC shared wallets have no documented export or import in output descriptors and PSBT.
+        evidence:
+          - ev-018
+          - ev-047
+          - ev-046
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      multisig-support:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-011
+      - ev-015
+      - ev-017
+      - ev-022
+      - ev-029
+      - ev-030
+      - ev-041
+      - ev-046
+      - ev-047
+      - ev-052
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys generated and held on the phone; the provider holds no keys, phrases or passwords; the optional cloud
+          backup is encrypted with the user's own master password into the user's iCloud/Google Drive (own storage).
+        not_higher: No user-entropy option (searched).
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-011
+          - ev-003
+      exportability:
+        reason:
+          12-word BIP39 phrase per wallet and exportable xpubs, but derivation paths of the current app are not documented
+          and no external restore of single-key wallets is documented (no walletsrecovery.org entry).
+        not_higher:
+          The current app's derivation paths are not documented, and no restore of a single-key wallet in another
+          provider's wallet is documented.
+        evidence:
+          - ev-011
+          - ev-047
+          - ev-022
+          - ev-041
+      provider-dependence:
+        reason:
+          No account needed and no freezing clause, but BTC/BCH run through the provider's wallet service (a Wallet
+          Service URL field appears only at multisig import) and no own node or RPC setting exists for EVM, Solana or Tron.
+        not_higher: BTC/BCH use the provider's wallet service, and EVM, Solana and Tron have no own-node or RPC setting.
+        evidence:
+          - ev-015
+          - ev-017
+          - ev-046
+          - ev-052
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-025
+      - ev-027
+      - ev-042
+      - ev-044
+      - ev-051
+      - ev-065
+      - ev-069
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free on both stores, no in-app purchases or subscription (ads only); no security or privacy function is paid.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-044
+      in-app-fees:
+        reason:
+          The Trade-tab swap names no provider or fee; Bitcoin.com's share was searched for in the 226 help articles,
+          tutorials and terms and not found, the unnamed partner's pages cannot be searched, and no quote was read. MoonPay's
+          EU disclosure allows a partner ecosystem fee but does not state Bitcoin.com's share. Verse DEX (0.3 %) is lower;
+          the lowest band decides.
+        not_higher: Bitcoin.com's share on Trade-tab swaps and MoonPay purchases is not published, and no quote was read.
+        evidence:
+          - ev-051
+          - ev-065
+          - ev-027
+          - ev-042
+          - ev-069
+          - ev-025
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-029
+      - ev-032
+      - ev-043
+      - ev-049
+      - ev-051
+      - ev-052
+      - ev-057
+      - ev-058
+      - ev-062
+      - ev-063
+      - ev-064
+      - ev-065
+    sub_scores:
+      provider-jurisdiction: 25
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Saint Bitts LLC is named (terms, DE App Store 'Anbieter'), but neither the User Agreement nor the Wallet Service
+          Terms name a governing law; no register entry or LEI was found (EDGAR, GLEIF; St Kitts/Nevis registers offer no
+          online search).
+        not_higher:
+          No governing law is named in the User Agreement or the Wallet Service Terms, and Saint Bitts LLC is in
+          no official register searched.
+        evidence:
+          - ev-032
+          - ev-052
+          - ev-029
+          - ev-062
+          - ev-063
+          - ev-043
+      built-in-services-compliance:
+        reason:
+          'No EU/EEA warning names Saint Bitts, bitcoin.com, Transak, Mercuryo or Alchemy Pay in I-SCAN, or Bitcoin.com
+          or a partner in BaFin (30 Oct, 2 Nov 2026). Not rated: the Trade-tab swap provider is named nowhere in the help,
+          tutorials or terms, but the in-app swap screen was not observed (rule 9), and the home registers of Alchemy Pay,
+          Mercuryo, Transak and Onramper (no ESMA entry) were not searched.'
+        evidence:
+          - ev-058
+          - ev-057
+          - ev-064
+          - ev-051
+          - ev-065
+          - ev-049
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+  privacy:
+    score: 11
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-021
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-060
+      - ev-070
+    sub_scores:
+      telemetry: 0
+      address-handling: null
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          Exodus finds Google AdMob, classed as advertising, among eight trackers (9.5.2, latest report read) and Play
+          flags ads.
+        not_higher: Google AdMob, an advertising library (Exodus, 9.5.2), is in the app and Play flags ads.
+        evidence:
+          - ev-035
+          - ev-036
+          - ev-002
+          - ev-070
+      address-handling:
+        reason:
+          The help tells users to turn the 'Re-use deposit address' toggle off for a new address per receipt (consistent
+          with re-use on by default) but does not state the default (ev-060), so 25 and 50 cannot be told apart. Not rated.
+        evidence:
+          - ev-060
+          - ev-021
+          - ev-048
+          - ev-046
+      network-connections:
+        reason:
+          Exodus finds Amplitude, Branch, AdMob, Firebase, OneSignal and Bugsnag in the code, while the privacy policy
+          names only Leanplum and ActiveCampaign. A 'Share anonymous usage data' switch exists, so these are not shown to
+          be impossible to disable.
+        not_higher: The privacy policy does not name Amplitude, Branch, AdMob, Firebase, OneSignal or Bugsnag.
+        evidence:
+          - ev-035
+          - ev-034
+          - ev-049
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-023
+      - ev-028
+      - ev-038
+      - ev-042
+      - ev-045
+      - ev-050
+      - ev-054
+      - ev-065
+      - ev-067
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: null
+      documentation: 75
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-012
+          - ev-045
+      error-tolerance:
+        reason:
+          The send flow ends with 'Confirm the details and slide', but the documentation does not show what the confirmation
+          screen contains (the example is an image, ev-065); HAPI warnings are documented. Null (lead's ruling).
+        evidence:
+          - ev-065
+          - ev-023
+          - ev-050
+      recovery-flow:
+        reason:
+          Whether the create flow shows the phrase, checks words or can be skipped before funding is not documented
+          in text; the official tutorial videos were not viewed (ev-067). Not rated.
+        evidence:
+          - ev-013
+          - ev-011
+          - ev-045
+          - ev-067
+      documentation:
+        reason:
+          Current help centre (updates Jul-Sep 2026) in English with German and Spanish versions, app in 24 languages
+          incl. DE/ES, chat and e-mail support.
+        not_higher:
+          Only 116 of 226 help articles exist in German and Spanish, and whether setup, backup, recovery and fees
+          are among them was not checked (rule 9).
+        evidence:
+          - ev-054
+          - ev-038
+          - ev-028
+          - ev-042
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-011
+      - ev-015
+      - ev-016
+      - ev-047
+      - ev-066
+    reasons:
+      recovery:
+        reason:
+          12-word BIP39 phrases per wallet restore without the provider. The encrypted cloud file is an optional setting
+          that the setup is not shown to offer, so it is named, not counted.
+        not_higher:
+          The recover/import article shows no BIP-39 passphrase option, and no third-party restore is documented
+          for the current app.
+        evidence:
+          - ev-011
+          - ev-015
+          - ev-016
+          - ev-066
+          - ev-047
+          - ev-007
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-038
+      - ev-044
+      - ev-050
+    reasons:
+      compatibility:
+        reason: Bitcoin, Ethereum-compatible networks, Solana, Tron, Zano and Concordium on Android and iOS 16+.
+        not_higher: WalletConnect, but no hardware-wallet signing documented (searched).
+        evidence:
+          - ev-020
+          - ev-038
+          - ev-050
+          - ev-044
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

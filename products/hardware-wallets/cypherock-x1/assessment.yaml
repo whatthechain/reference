@@ -1,0 +1,330 @@
+product_id: hardware-wallets/cypherock-x1
+method_version: 1.5.0
+criteria:
+  security:
+    score: 61
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-012
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-025
+      - ev-028
+      - ev-042
+      - ev-046
+      - ev-047
+    sub_scores:
+      secure-element: 50
+      open-source: 50
+      audits: 75
+      track-record: 100
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          Four JavaCard secure-element cards hold 4 of 5 Shamir shares and verify the PIN hash, so secure elements gate
+          access.
+        not_higher:
+          Card level is contested (EAL6+ maker, EAL5+ KeyLabs) and no chip model or certificate id is published,
+          so nothing can be matched.
+      open-source:
+        reason:
+          Vault firmware is public (MIT + Commons Clause) and WhatTheChain reproduced the served 0.6.3331 byte for byte
+          (2026-10-12; the card applet under NDA does not lower this), but no public source of the current cySync companion
+          app was found (v1 repo last commit 2023).
+        not_higher: The source of the current cySync companion app is not public.
+      audits:
+        reason:
+          KeyLabs published a report (Q3 2022) on the Vault hardware and firmware with 8 findings and their verified
+          fixes; it predates the current 0.6.x firmware. The SERMA card audit (Sep 2022) is stated without a report.
+        not_higher: The only published report (KeyLabs, Q3 2022) is older than 24 months.
+      track-record:
+        reason:
+          'No CVE or disclosed vulnerability; positive source: a public bug-bounty programme with defined scope (PIN
+          bypass, code execution, unauthorized signing, bootloader) and 90-day disclosure, covering device and firmware. No
+          customer-data incident recorded.'
+      multisig-support:
+        reason: No coordinator or PSBT multisig workflow documented; HWI and Sparrow do not list the X1 (eight places searched).
+        not_higher: No multisig is documented, not even through cySync; the maker uses Shamir sharing instead.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      open-source:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-12'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      multisig-support:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+  control:
+    score: 54
+    confidence: medium
+    evidence:
+      - ev-018
+      - ev-020
+      - ev-022
+      - ev-024
+      - ev-027
+      - ev-028
+      - ev-043
+      - ev-052
+      - ev-055
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          Keys generated on the Vault and split 2-of-5 onto the Vault and four cards; the optional Cypherock Cover keeps
+          only encrypted user messages on maker servers, not key shares.
+        not_higher: No documented way for the user to add or verify entropy.
+      exportability:
+        reason:
+          The default backup is the maker's own 2-of-5 share scheme on X1 Cards, but the Vault can display the BIP-39
+          seed of any wallet (with PIN and one card) for moving to other BIP-39 wallets, which counts as a standard-seed backup
+          (score review 2026-11-10, as mobile ruling 9a).
+        not_higher:
+          Cypherock documents neither the derivation paths of its accounts nor a restore of the exported seed in
+          another maker's wallet (no walletsrecovery.org entry).
+        evidence:
+          - ev-022
+          - ev-024
+      provider-dependence:
+        reason:
+          No independent wallet software supports the X1; receiving and signing run through cySync and its api.cypherock.com
+          back end; no account required (e-mail skippable).
+        not_higher: No independent software supports receiving and signing with the X1 for any network family.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      provider-dependence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-032
+      - ev-048
+      - ev-049
+    sub_scores:
+      device-price: 75
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason:
+          X1 basic (Vault + 4 cards) USD 99 on 14 Oct 2026, excluding import taxes = EUR 88.49 at the ECB rate, EUR
+          105.30 with VAT. Optional plans not counted.
+        not_higher: The price with VAT is EUR 105.30, above EUR 80.
+      in-app-fees:
+        reason: CySync offers swaps and a Binance Connect on-ramp; no Cypherock fee or spread disclosure was found.
+        not_higher: Cypherock publishes neither a fee or spread of its own nor its share of the total.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-026
+      - ev-029
+      - ev-031
+      - ev-032
+      - ev-043
+      - ev-050
+      - ev-051
+    sub_scores:
+      manufacturer-jurisdiction: 50
+      built-in-services-compliance: null
+    reasons:
+      manufacturer-jurisdiction:
+        reason:
+          HODL Tech Private Limited (UEN 202133945M) verified Live in Singapore's ACRA register; Singapore law; sells
+          directly to EU readers.
+        not_higher:
+          No EU, EEA or Swiss entity, appointed distributor or representative is named; the listed 'authorized resellers'
+          (Cryptomaan.eu, hodl.swiss) are not shown to be appointed.
+      built-in-services-compliance:
+        reason:
+          Binance Connect is named and not in the MiCA register, but the swap provider is not named on the website and
+          the app screens were not observed with a device, so the step cannot be decided.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+  privacy:
+    score: 11
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-053
+    sub_scores:
+      telemetry: 0
+      address-handling: null
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          CySync 2.4.8 sends Mixpanel events with a device id from first start, before the Terms screen and without
+          consent (traffic test 2026-10-12); analytics on by default. Device identifiers and usage go to a third party for
+          analytics that the privacy policy does not name.
+        not_higher: cySync sends device identifiers and usage data to Mixpanel for analytics before any consent.
+      address-handling:
+        reason:
+          Address generation and sync run in cySync; fresh-address policy and back-ends undocumented and not observable
+          without a device.
+      network-connections:
+        reason:
+          The 2026-10-12 traffic test found Mixpanel and Google hosts that neither the documentation nor the privacy
+          policy names; no Tor or proxy option. The analytics switch exists.
+        not_higher: The documentation and the privacy policy do not name the Mixpanel and Google endpoints.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      address-handling:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: 59
+    confidence: low
+    evidence:
+      - ev-006
+      - ev-020
+      - ev-021
+      - ev-035
+      - ev-039
+      - ev-040
+      - ev-056
+    sub_scores:
+      setup: null
+      error-tolerance: 50
+      recovery-flow: 100
+      documentation: 25
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test.
+      error-tolerance:
+        reason:
+          'Code reading: the Vault shows address and amount, and for unknown EVM contract methods it signs after a blind-signing
+          warning without a prior opt-in (raw calldata only when enabled). Not observed on a device.'
+        not_higher: Blind signing of unknown EVM contract methods is not off until the user enables it.
+      recovery-flow:
+        reason:
+          'Code reading (create_new_wallet_flow.c): creation refuses to start without all four cards, writes a share
+          to each and reads every share back to compare before completion, with no skip state: a check of every share guided
+          on the device. Not observed on a device.'
+      documentation:
+        reason: Docs site pages show 'Last updated 3 years ago', although chat and e-mail support and a German UI exist.
+        not_higher: No page of the docs shows an update in the last 12 months.
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  recovery:
+    score: 25
+    confidence: low
+    evidence:
+      - ev-018
+      - ev-022
+      - ev-024
+    reasons:
+      recovery:
+        reason:
+          The scheme offered at setup is the maker's own 2-of-5 card scheme; restore needs two cards and a Vault, and
+          the Vault can export the BIP-39 seed for other wallets, a documented path without the maker. No standard seed backup
+          is offered at setup and SLIP-39 is not used.
+        not_higher: Setup offers no standard seed (BIP-39 or SLIP-39) as the backup.
+        evidence:
+          - ev-018
+          - ev-022
+          - ev-024
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+  compatibility:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-026
+      - ev-027
+      - ev-055
+    reasons:
+      compatibility:
+        reason:
+          No independent wallet program names the X1; it works only with cySync (desktop, several OS) and dApps reached
+          through cySync's WalletConnect.
+        not_higher: No independent wallet program is confirmed for the X1.
+        evidence:
+          - ev-026
+          - ev-027
+          - ev-055
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'

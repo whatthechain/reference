@@ -1,0 +1,432 @@
+product_id: mobile-wallets/lobstr-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 13
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-017
+      - ev-019
+      - ev-051
+      - ev-052
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-063
+      - ev-066
+      - ev-067
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 0
+      track-record: null
+      multisig-support: 50
+    reasons:
+      secure-element:
+        reason: The provider states the phrase and secret key are encrypted client-side (scrypt/passkey-PRF key, xsalsa20-poly1305).
+        not_higher:
+          Neither the help nor the 16.2.0 notes ('stronger protection of your keys') name Keychain, Secure Enclave
+          or Keystore, and the app lock is left to the user.
+        evidence:
+          - ev-009
+          - ev-051
+          - ev-063
+          - ev-010
+      open-source:
+        reason:
+          The seven Lobstrco repositories cover Vault, the signer extension and tools, none the wallet app; no F-Droid
+          build.
+        not_higher: None of the public Lobstrco repositories holds the wallet app's source.
+        evidence:
+          - ev-056
+          - ev-017
+      audits:
+        reason:
+          No audit or per-version independent test of the app after recorded searches (help centre, auditor indexes,
+          Coinspect).
+        not_higher: LOBSTR does not state that the app was audited, and no report was found.
+        evidence:
+          - ev-058
+      track-record:
+        reason:
+          'No CVE or incident found, and no positive source: no programme on HackerOne (30 Oct 2026), Immunefi, Bugcrowd,
+          Intigriti, YesWeHack or HackenProof and no security.txt; the Stellar Development Foundation programme excludes third-party
+          apps. Not rated (rule 4). The pre-2020 server-side key storage is a disclosed design change, named.'
+        evidence:
+          - ev-057
+          - ev-066
+          - ev-011
+          - ev-067
+      multisig-support:
+        reason: The app adds Stellar native multisig signers, including another provider's (StellarGuard).
+        not_higher: Export/import with two independent coordinators is not documented.
+        evidence:
+          - ev-052
+          - ev-019
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      open-source:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      multisig-support:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 32
+    confidence: low
+    evidence:
+      - ev-005
+      - ev-009
+      - ev-010
+      - ev-014
+      - ev-015
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-053
+      - ev-062
+      - ev-063
+    sub_scores:
+      key-control: 25
+      exportability: 50
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          "Keys are generated on the phone and sign locally, but the default setup stores the encrypted phrase and secret
+          key on LOBSTR's server for sync: the provider receives encrypted key material by default."
+        not_higher: Server sync of the encrypted phrase and secret key is the default, not an optional service.
+        evidence:
+          - ev-009
+          - ev-051
+          - ev-049
+          - ev-050
+      exportability:
+        reason:
+          A Solar wallet developer reported (GitHub, Sep 2020) that LOBSTR recovery phrases work with the SEP-0005 stellar-hd-wallet
+          library (BIP-39, m/44'/148'/n'), the network's standard; LOBSTR documents no path and no restore in another provider's
+          wallet (secondary source only, confidence low).
+        not_higher:
+          LOBSTR documents no derivation path and no restore in another provider's wallet; only a 2020 developer
+          report confirms SEP-0005.
+        evidence:
+          - ev-062
+          - ev-014
+          - ev-053
+          - ev-015
+      provider-dependence:
+        reason:
+          A LOBSTR account (passkey) is required. The terms allow LOBSTR to 'suspend, freeze, or terminate your Account',
+          but keys are kept on the authorised device and sign locally, so the clause does not reach the on-chain balance.
+        not_higher: A LOBSTR account (passkey) is required.
+        evidence:
+          - ev-005
+          - ev-049
+          - ev-050
+          - ev-010
+          - ev-063
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+    sub_scores:
+      subscription-price: 75
+      in-app-fees: null
+    reasons:
+      subscription-price:
+        reason:
+          Core functions free; a one-off in-app purchase 'Account activation' (10 XLM) is offered while funding with
+          1 XLM from elsewhere is free.
+        not_higher: A one-off 'Account activation' in-app purchase (10 XLM) is offered.
+        evidence:
+          - ev-007
+          - ev-006
+      in-app-fees:
+        reason:
+          "The 15 % fee on community-flagged Stellar assets, meant to deter trading in them, is named, not banded. Published
+          swap fees in the rate are 0.5-1 % (Stellar) and 0.6-1 % (XRPL), shown before confirmation, but Smart Swap takes
+          35 % of the savings, stated nowhere as a share of the amount, and LOBSTR's share in on-ramp purchases (MoonPay,
+          Coindisco and others) was not searched (rule 3): not rated."
+        evidence:
+          - ev-022
+          - ev-023
+          - ev-024
+          - ev-021
+          - ev-025
+          - ev-026
+          - ev-027
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  regulatory:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-029
+      - ev-030
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-065
+    sub_scores:
+      provider-jurisdiction: 100
+      built-in-services-compliance: 25
+    reasons:
+      provider-jurisdiction:
+        reason:
+          The terms name Ultra Stellar OÜ (Estonian e-Business Register 16197178) with Estonian law and courts. App
+          Store seller 'ULTRA STELLAR, LLC' named, not checked.
+        evidence:
+          - ev-029
+          - ev-030
+          - ev-004
+      built-in-services-compliance:
+        reason:
+          "Not every provider is named: NEAR Intents (a funding route in the help) names no operating entity; Stripe's
+          onramp terms name its funds transmitter, not the selling exchange; Coindisco Limited (HK) routes to unnamed partners.
+          The app shows no German exclusion for these (only MoonPay, for the UK). No I-SCAN, Estonian FSA or BaFin warning
+          (30 Oct, 2 Nov 2026) on LOBSTR or a partner."
+        not_higher:
+          The operator of NEAR Intents, Stripe's selling exchange and the sellers behind Coindisco are not named;
+          MoneyGram's licensing page was not read.
+        evidence:
+          - ev-059
+          - ev-065
+          - ev-027
+          - ev-025
+          - ev-060
+          - ev-061
+          - ev-026
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+  privacy:
+    score: 8
+    confidence: medium
+    evidence:
+      - ev-032
+      - ev-034
+      - ev-036
+      - ev-037
+      - ev-046
+      - ev-050
+      - ev-055
+      - ev-068
+    sub_scores:
+      telemetry: 0
+      address-handling: 0
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          Google Play declares app interactions shared for advertising or marketing; Exodus finds Firebase Analytics
+          and Crashlytics; the policy ('not shared') contradicts the declaration.
+        not_higher: Google Play declares app interactions shared for advertising or marketing.
+        evidence:
+          - ev-032
+          - ev-046
+          - ev-034
+          - ev-068
+      address-handling:
+        reason:
+          The backend syncs the wallets attached to each username/passkey account and sends payment notifications, so
+          it links addresses to an account by default.
+        not_higher: Wallets are synced to the username/passkey account by default.
+        evidence:
+          - ev-037
+          - ev-050
+          - ev-036
+      network-connections:
+        reason:
+          Firebase Analytics and Crashlytics in the code are not named in the privacy policy, which names no processors
+          or endpoints; no code or test shows they cannot be disabled.
+        not_higher: The privacy policy names no processors or endpoints, Firebase included.
+        evidence:
+          - ev-046
+          - ev-055
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-009
+      - ev-038
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-049
+      - ev-050
+      - ev-054
+      - ev-064
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 50
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-049
+      error-tolerance:
+        reason:
+          "No help article describes the send confirmation screen (second-pass search, ev-064); only identicons and
+          the WalletConnect modal are documented (lead's ruling: null)."
+        evidence:
+          - ev-064
+          - ev-054
+      recovery-flow:
+        reason:
+          The documented first-run path has 'Confirm Backup' and 'Verify your Recovery Phrase' before the 1 XLM funding,
+          but whether the check can be skipped is not documented (floor, low).
+        not_higher:
+          No source shows funding blocked until the check; the passkey-encrypted seed copy the server syncs by default
+          does not count as a confirmed backup.
+        evidence:
+          - ev-049
+          - ev-009
+          - ev-050
+          - ev-038
+      documentation:
+        reason:
+          Current English-only help centre (updates Jun-Oct 2026) with ticket and e-mail support; the app has DE and
+          ES but the documentation does not.
+        not_higher: The help centre is in English only, though the app has German and Spanish.
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-042
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: low
+    evidence:
+      - ev-014
+      - ev-015
+      - ev-043
+      - ev-050
+      - ev-062
+    reasons:
+      recovery:
+        reason:
+          Setup offers the passkey-encrypted server copy (provider scheme) and a 12-word phrase that a third party reports
+          as SEP-0005/BIP-39 (ev-062), restorable without LOBSTR, with no passphrase option documented.
+        not_higher: No passphrase option and no restore in a third-party wallet documented.
+        evidence:
+          - ev-062
+          - ev-043
+          - ev-014
+          - ev-015
+          - ev-050
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-024
+      - ev-044
+      - ev-045
+    reasons:
+      compatibility:
+        reason:
+          Stellar and the XRP Ledger, two smaller network families that count as one, on Android and iOS; no Bitcoin
+          or EVM.
+        not_higher: No Bitcoin or EVM network; Stellar and XRPL count as one family.
+        evidence:
+          - ev-003
+          - ev-024
+          - ev-045
+          - ev-044
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

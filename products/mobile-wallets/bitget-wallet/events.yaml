@@ -1,0 +1,46 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: mobile-wallets/bitget-wallet
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+      - vulnerability
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+events:
+  - id: evt-2022-theft
+    kind: theft
+    start: '2022-10-17'
+    amount: 1000000
+    currency: USD
+    amount_basis: provider
+    compensation: pledged
+    subject: protocol
+    summary:
+      BitKeep Swap router (built into the wallet) lacked input validation, letting an attacker spend users' token approvals
+      on BNB Chain and Polygon; about USD 1M per BitKeep, refunds to all victims announced.
+    evidence:
+      - ev-083
+  - id: evt-2022-theft-2
+    kind: theft
+    start: '2022-12-26'
+    amount: 8000000
+    currency: USD
+    amount_basis: press
+    compensation: pledged
+    subject: app
+    summary:
+      'Users who installed a hijacked BitKeep Android APK 7.2.9 had keys stolen: about USD 8M from 6,731 addresses; BitKeep
+      pledged 100% reimbursement by Mar 2023; store versions unaffected; whether the official channel served it is unproven
+      (contested).'
+    evidence:
+      - ev-019
+      - ev-081
+      - ev-082

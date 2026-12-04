@@ -1,0 +1,929 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/zengo-wallet
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns "Zengo: Crypto & Bitcoin Wallet" (id 1440147115) version 10.2.1, released
+      2026-10-05, seller ZenGo Ltd., price 0, in each of the storefronts US, GB, DE, AT, CH and ES; first release
+      2019-06-07.'
+    sources:
+      - src-apple-lookup-zengo
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1440147115&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for com.zengo.wallet (retrieved 9 Oct 2026) shows version 10.2.1, updated 5 Oct
+      2026, developer ZenGo, 1,000,000+ installs, released 19 Jan 2020, no ads, in-app purchases USD 19.99 to 129.99
+      per item; the listing does not state per-country availability.
+    sources:
+      - src-gplay-listing-com-zengo-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.zengo.wallet
+  - id: ev-003
+    statement:
+      Zengo help article (18 Jul 2023) states the app is available almost everywhere but, due to local regulations,
+      not in China and a few other countries; none of US, GB, DE, AT, CH or ES is named as excluded.
+    sources:
+      - src-zengo-help-country-availability
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2830575-why-is-zengo-not-available-in-my-country-to-download
+  - id: ev-004
+    statement:
+      App Store page for version 10.2.1 lists English as the only app language, requires iOS 15.1 or later,
+      size 126.8 MB.
+    sources:
+      - src-apple-appstore-page-zengo
+      - src-apple-lookup-zengo
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/zengo-crypto-bitcoin-wallet/id1440147115
+  - id: ev-005
+    statement:
+      Zengo help article (29 Jun 2023) states support for iPhone 6 and above on iOS 12.5.5+ and for most
+      devices on Android 6.0 and above; this is older than the iOS 15.1 minimum in the current App Store listing.
+    sources:
+      - src-zengo-help-supported-devices
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2920224-what-devices-does-zengo-support
+  - id: ev-006
+    statement:
+      'Zengo help article "How Zengo Security Model Works" (23 May 2024) states the private key is replaced
+      by two independently created secret shares using MPC/threshold signatures: one share on the mobile device and
+      one on the Zengo server; signing requires both parties, and the maker states Zengo cannot access funds.'
+    sources:
+      - src-zengo-help-security-model
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603678-how-zengo-security-model-works
+  - id: ev-007
+    statement:
+      The same article states an encrypted copy of the device secret share is stored on the Zengo server
+      and the decryption key is stored in the user's personal cloud account (iCloud, Google Drive or Dropbox); 3D
+      FaceLock biometrics gate access to the encrypted share.
+    sources:
+      - src-zengo-help-security-model
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603678-how-zengo-security-model-works
+  - id: ev-008
+    statement:
+      Zengo help article "What is Zengo's Recovery Kit" (11 Dec 2024) states the Recovery Kit must be created
+      before depositing funds; since 23 May 2024 it consists of two mandatory factors (email authentication and a
+      recovery file in the user's cloud), with 3D FaceLock optional for recovery but mandatory for Pro features such
+      as Legacy Transfer and Theft Protection.
+    sources:
+      - src-zengo-help-recovery-kit
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603673-what-is-zengo-s-recovery-kit
+  - id: ev-009
+    statement:
+      The Recovery Kit article states the recovery file alone cannot access the account, is stored only with
+      the user, and that Zengo cannot assist if the file is lost; a secondary email, secondary cloud and a trusted
+      second FaceLock can be added.
+    sources:
+      - src-zengo-help-recovery-kit
+      - src-zengo-help-security-model
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603673-what-is-zengo-s-recovery-kit
+  - id: ev-010
+    statement:
+      'Zengo help article (26 Sep 2023) describes recovery on a new phone: install the app, enter the same
+      email, be signed in to the same iCloud Drive or Google Drive, and follow the steps; iCloud/Google Drive sync
+      can delay recovery by hours.'
+    sources:
+      - src-zengo-help-recover-account
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603682-how-do-i-recover-my-zengo-account-if-i-change-my-phone-or-delete-the-app
+  - id: ev-011
+    statement:
+      Zengo help article (20 Aug 2023) states that Zengo does not use seed phrases and that funds move from
+      MetaMask to Zengo by an on-chain transfer to the Zengo address.
+    sources:
+      - src-zengo-help-transfer-from-metamask
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/6867583-how-to-transfer-from-metamask-to-zengo
+  - id: ev-012
+    statement:
+      No BIP-39 seed, private-key export or import function is documented in the 111 help-centre pages crawled
+      on 9 Oct 2026; restoring a Zengo wallet in third-party software is not documented apart from the guaranteed-access
+      arrangement.
+    sources:
+      - src-zengo-help-centre-home
+      - src-zengo-help-security-model
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/
+  - id: ev-013
+    statement:
+      Zengo help article (29 Jun 2023) states that if Zengo goes out of business an independently operated
+      recovery system run by software escrow and trustee companies "that have no ties to Zengo" can trigger recovery
+      via a public GitHub repository; the linked zengo.com pages could not be opened (Cloudflare block).
+    sources:
+      - src-zengo-help-out-of-business
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2830600-what-happens-if-zengo-goes-out-of-business
+  - id: ev-014
+    statement:
+      'The security-model article lists as risks: loss of all original factors (email, cloud recovery kit,
+      selfie biometrics) makes recovery impossible, transactions cannot be reversed, Zengo could stop co-signing (mitigated
+      by the guaranteed access service per the maker), and app-store removal.'
+    sources:
+      - src-zengo-help-security-model
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603678-how-zengo-security-model-works
+  - id: ev-015
+    statement:
+      The maker states in its help centre (23 May 2024) and App Store description (version 10.2.1) that Zengo
+      has had no security incident or hack since launch in 2018 (maker claim).
+    sources:
+      - src-zengo-help-security-model
+      - src-apple-appstore-page-zengo
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603678-how-zengo-security-model-works
+  - id: ev-016
+    statement:
+      Zengo help article "Is Zengo open-source?" (18 Jul 2023) states all of Zengo's cryptography is open
+      source and links to github.com/ZenGo-X; the app source itself is not claimed to be open.
+    sources:
+      - src-zengo-help-open-source
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2830572-is-zengo-open-source
+  - id: ev-017
+    statement:
+      GitHub ZenGo-X/multi-party-ecdsa (GPL-3.0; last commit 7d8bd41, 2023-08-07) README states the repository
+      is no longer maintained and that Zengo will not provide security updates or hotfixes for it.
+    sources:
+      - src-github-zengo-x-multi-party-ecdsa
+    retrieved_on: '2026-10-09'
+    url: https://github.com/ZenGo-X/multi-party-ecdsa
+  - id: ev-018
+    statement:
+      GitHub ZenGo-X/gotham-city (last commit e40e95c, 2023-11-23) carries a licence "Copyright 2023 ZenGo
+      Ltd. All rights reserved", intended solely for review, with no licence granted for any use; it implements two-party
+      ECDSA (Lindell 2017) key generation and signing.
+    sources:
+      - src-github-zengo-x-gotham-city
+    retrieved_on: '2026-10-09'
+    url: https://github.com/ZenGo-X/gotham-city
+  - id: ev-019
+    statement:
+      'WalletScrutiny (page updated 2024-07-13; latest release seen 10.2.0) classifies Zengo as self-custodial
+      and gives the verdict "not verifiable": no source code for the current Android or iPhone release, so no build
+      can be reproduced.'
+    sources:
+      - src-walletscrutiny-mobile-com-zengo-wallet
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/com.zengo.wallet/
+  - id: ev-020
+    statement:
+      Kudelski Security's "Multi-party ECDSA Security Audit, Final Report" (22 Oct 2019), commissioned by
+      KZen (ZenGo), audited commit c2964f9 of the multi-party-ecdsa library and reports 4 medium and 2 low severity
+      issues plus informational items (e.g. safe primes not used, a missing check in KeygenSecondMsg); the report
+      is hosted in the maker's repository.
+    sources:
+      - src-kudelski-zengo-multi-party-ecdsa-audit-2019
+    retrieved_on: '2026-10-09'
+    url: https://github.com/ZenGo-X/multi-party-ecdsa/blob/master/audits/REPORT_final_2019-10-22.pdf
+  - id: ev-021
+    statement:
+      The security-model article states the apps undergo regular external security audits by "reputable firms";
+      no app audit report, auditor name, date or version is published in the help centre.
+    sources:
+      - src-zengo-help-security-model
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603678-how-zengo-security-model-works
+  - id: ev-022
+    statement:
+      Fireblocks' BitForge disclosure (9 Aug 2023) describes zero-day flaws in GG18, GG20 and Lindell17 MPC
+      implementations used by more than 15 providers; it names Zengo among providers that resolved the issues promptly
+      and quotes Zengo's CTO that the issue was addressed and no user funds were affected.
+    sources:
+      - src-fireblocks-blog-bitforge-2023
+    retrieved_on: '2026-10-09'
+    url: https://www.fireblocks.com/blog/bitforge-fireblocks-researchers-uncover-vulnerabilities-in-over-15-major-wallet-providers/
+  - id: ev-023
+    statement: NVD keyword searches for "zengo", "kzen" and "multi-party-ecdsa" return 0 CVE entries (9 Oct 2026).
+    sources:
+      - src-nvd-search-zengo
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=zengo
+  - id: ev-024
+    statement:
+      Zengo help article on biometrics (7 Jul 2024) refers to a USD 600,000 bounty programme for the 3D FaceLock
+      technology (attempted over 130,000 times per the maker); no bug-bounty page for the wallet itself could be opened
+      (zengo.com returned a Cloudflare block).
+    sources:
+      - src-zengo-help-biometric-verification
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2898755-how-secure-are-zengo-s-biometric-verifications
+  - id: ev-025
+    statement:
+      The Recovery Kit article requires a device passcode (iOS Face ID/Touch ID/passcode) or Android device
+      lock to complete setup; the help centre does not name Android Keystore/StrongBox or the iOS Secure Enclave for
+      storing the device share.
+    sources:
+      - src-zengo-help-recovery-kit
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603673-what-is-zengo-s-recovery-kit
+  - id: ev-026
+    statement:
+      'Zengo Pro guide (20 Nov 2025) describes Theft Guard: outgoing transactions above a withdrawal limit
+      (default USD 1,000, adjustable) require 3D FaceLock approval; Vaults lock funds for a set period; Multiple Wallets
+      allows up to 5 wallets.'
+    sources:
+      - src-zengo-help-pro-guide
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/8105588-zengo-pro-your-complete-guide-to-the-best-crypto-wallet-protection
+  - id: ev-027
+    statement:
+      App Store US storefront (retrieved 9 Oct 2026) lists Zengo Pro in-app purchases at USD 89.99, 19.99,
+      129.99 and 19.99 (the page does not name the period of each tier).
+    sources:
+      - src-apple-appstore-page-zengo
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/zengo-crypto-bitcoin-wallet/id1440147115
+  - id: ev-028
+    statement:
+      App Store DE, AT and ES storefronts (retrieved 9 Oct 2026) list Zengo Pro in-app purchases at EUR 99.99,
+      22.99, 129.99 and 19.99; GB lists GBP 89.99, 19.99, 99.99 and 15.99; CH lists CHF 18.00, 80.00, 120.00 and 18.00.
+    sources:
+      - src-apple-appstore-page-zengo
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/de/app/id1440147115
+  - id: ev-029
+    statement:
+      The Pro guide states Zengo Pro is an optional paid subscription sold as an in-app purchase, cancellable
+      monthly, and that account creation, recovery, buy, sell, swap, connect and earn remain free (Zengo Essentials).
+    sources:
+      - src-zengo-help-pro-guide
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/8105588-zengo-pro-your-complete-guide-to-the-best-crypto-wallet-protection
+  - id: ev-030
+    statement:
+      Zengo help article "Fees and Transaction Limits" (3 Sep 2025) states Zengo charges no fee to send,
+      receive or store; buy, sell and trade through third parties may carry processing fees, spread, gateway and currency-conversion
+      fees, shown before confirmation; Pro users get up to 50% off purchase fees.
+    sources:
+      - src-zengo-help-fees-and-limits
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/4839808-fees-and-transaction-limits-in-zengo
+  - id: ev-031
+    statement:
+      Zengo help article "How does swap work?" (8 Dec 2025) states an exchange fee of up to 4% plus liquidity
+      fees and network fees, names Swaps.xyz and Changelly as swap partners, and states swaps need no ID unless the
+      partner requests verification.
+    sources:
+      - src-zengo-help-swap
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/4082376-how-does-swap-work
+  - id: ev-032
+    statement:
+      Zengo help article (24 Nov 2025) states purchases and sales run through partners depending on region
+      and asset, naming Banxa, MoonPay, Transak, Ramp, Paybis and Unlimit, and that identity verification with the
+      chosen partner is required.
+    sources:
+      - src-zengo-help-buy-and-sell
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/3183783-how-to-buy-and-sell-crypto-on-zengo
+  - id: ev-033
+    statement:
+      Zengo help article (17 Apr 2024) states Zengo charges no fee for ETH staking (network fees apply);
+      the staking provider is not named in the article.
+    sources:
+      - src-zengo-help-eth-staking
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/9094344-how-to-use-eth-staking-with-zengo-wallet
+  - id: ev-034
+    statement:
+      Zengo help article (9 Jun 2026) states Prediction Markets are powered by Polymarket and are not accessible
+      in the United States, United Kingdom, Germany, Switzerland and further listed countries, mirroring Polymarket's
+      geographic restrictions.
+    sources:
+      - src-zengo-help-prediction-markets
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/15165503-prediction-markets-in-zengo-powered-by-polymarket
+  - id: ev-035
+    statement:
+      ESMA interim MiCA register (CASPS.csv) lists MoonPay Europe B.V. (LEI 254900KXWAZ3B1340G26), authorised
+      by the Dutch AFM on 30 Dec 2024.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-036
+    statement:
+      ESMA interim MiCA register lists EU Internet Ventures B.V. (commercial names include BNXA; LEI 69940000HAL9ODW3IMO22),
+      authorised by the Dutch AFM on 8 Oct 2025.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-037
+    statement:
+      ESMA interim MiCA register lists Ramp Swaps (Ireland) Limited (Ramp Network), authorised by the Central
+      Bank of Ireland on 2 Dec 2025.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-038
+    statement:
+      ESMA interim MiCA register lists SIA "Paybis Europe" (LEI 259400LUESNGU5XM2J49), authorised by Latvijas
+      Banka on 12 May 2026.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-039
+    statement:
+      ESMA interim MiCA register lists Unlimit Crypto Ltd (LEI 894500FFZOA2AVGYOA88), authorised by CySEC
+      on 29 Jun 2026.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-040
+    statement:
+      The ESMA interim MiCA register file (retrieved 9 Oct 2026) has no entry for Transak, Changelly, Swaps.xyz
+      or Polymarket.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-041
+    statement:
+      Israeli companies register (data.gov.il, file of 9 Oct 2026) lists company 515857845, ZENGO LTD (זנגו
+      בע"מ), private limited company, active, incorporated 10 Jun 2018, address 28 HaArba'a, Tel Aviv-Jaffa; last
+      annual report year 2026.
+    sources:
+      - src-israel-ica-companies-register-zengo-ltd
+    retrieved_on: '2026-10-09'
+    url: https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515857845
+  - id: ev-042
+    statement:
+      App Store DE/AT/ES pages show ZenGo Ltd. as the declared EU trader with DUNS 531921020 and an address
+      at 17 Oswaldo Arania, 6107019 Tel Aviv-Jaffa, Israel (differs from the register address).
+    sources:
+      - src-apple-appstore-page-zengo
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/de/app/id1440147115
+  - id: ev-043
+    statement:
+      The help centre links the privacy policy and user agreement to kzencorp.com; both URLs and all zengo.com
+      pages returned a Cloudflare block page (HTTP 403) on 9 Oct 2026, so the governing law in the terms could not
+      be read.
+    sources:
+      - src-zengo-help-centre-home
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603688-user-agreement
+  - id: ev-044
+    statement:
+      'Google Play data safety section (retrieved 9 Oct 2026) declares data shared with third parties: app
+      interactions, device or other IDs, approximate location, crash logs, diagnostics, email address, purchase history
+      and other financial info (mostly for analytics); collected data additionally includes precise location; data
+      encrypted in transit; deletion can be requested.'
+    sources:
+      - src-gplay-datasafety-com-zengo-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.zengo.wallet&hl=en
+  - id: ev-045
+    statement:
+      'App Store privacy label (version 10.2.1) lists "Data Used to Track You": identifiers and usage data;
+      data linked to the user for developer advertising/marketing, analytics, app functionality and other purposes:
+      purchase history, email address, user ID, product interaction, advertising data, crash data, user content.'
+    sources:
+      - src-apple-appstore-page-zengo
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/zengo-crypto-bitcoin-wallet/id1440147115
+  - id: ev-046
+    statement:
+      Zengo help article (8 Jul 2024) states sign-up requires only an email address, with 3D FaceLock optional,
+      and that non-personal app-usage and transaction details are collected to improve the service.
+    sources:
+      - src-zengo-help-personal-information
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2830564-what-personal-information-do-you-collect
+  - id: ev-047
+    statement:
+      Zengo help article (29 Jun 2023) states Zengo generates P2SH-P2WPKH (nested SegWit, "3...") receive
+      addresses for Bitcoin and can send to any address type.
+    sources:
+      - src-zengo-help-bitcoin-address-formats
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/3123492-what-bitcoin-address-formats-does-zengo-support
+  - id: ev-048
+    statement:
+      The Pro guide (20 Nov 2025) states that "Private transaction mode" (Pro) generates a new Bitcoin/Dogecoin
+      address after every transaction; without Pro the help centre does not document fresh addresses per receipt.
+    sources:
+      - src-zengo-help-pro-guide
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/8105588-zengo-pro-your-complete-guide-to-the-best-crypto-wallet-protection
+  - id: ev-049
+    statement:
+      No setting for a user-chosen node, Electrum server, custom RPC or Tor is documented in the crawled
+      help centre; signing requires the Zengo server for every transaction per the security-model article.
+    sources:
+      - src-zengo-help-security-model
+      - src-zengo-help-centre-home
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603678-how-zengo-security-model-works
+  - id: ev-050
+    statement:
+      'Zengo help article (31 Jan 2024) describes ClearSign: human-readable descriptions of Web3 requests,
+      alerts on unusual requests, a slide gesture to confirm, and double confirmation for risky approvals.'
+    sources:
+      - src-zengo-help-clearsign
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/6281983-what-is-clearsign-and-how-does-it-help-you-safely-interact-with-apps
+  - id: ev-051
+    statement:
+      Zengo help article "Which assets does Zengo support?" (18 Jun 2025) lists Bitcoin, Ethereum (ERC-20
+      and NFTs), BNB Smart Chain, Dogecoin, Solana, Arbitrum One, Optimism, Tron, XRP, Litecoin, Base, TON and Tezos;
+      NFTs on Ethereum and Polygon.
+    sources:
+      - src-zengo-help-supported-assets
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603677-which-assets-does-zengo-support
+  - id: ev-052
+    statement:
+      The Google Play description (retrieved 9 Oct 2026) names 6 blockchains (Bitcoin, Ethereum, BNB, Doge,
+      Tron, Tezos), 4 layer-2s (Polygon, Arbitrum One, Optimism, Base) and 380+ tokens, WalletConnect-based dApp connection
+      and staking of ETH and XTZ.
+    sources:
+      - src-gplay-listing-com-zengo-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.zengo.wallet
+  - id: ev-053
+    statement: Release notes of iOS version 10.2.1 (5 Oct 2026) state that Arc and Robinhood Chain are now supported.
+    sources:
+      - src-apple-lookup-zengo
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1440147115&country=de
+  - id: ev-054
+    statement:
+      Zengo help article (14 Nov 2024) states Zengo Desktop holds no key share; transactions started on desktop
+      are co-approved on the mobile device.
+    sources:
+      - src-zengo-help-desktop
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/6876159-can-i-use-zengo-on-my-desktop-computer
+  - id: ev-055
+    statement:
+      Zengo Help Center (Intercom, retrieved 9 Oct 2026) has 7 collections (e.g. Security 47 articles, About
+      Zengo 24 articles); articles are in English with some Spanish translations (Pro guide, Legacy Transfer, fees);
+      support is via 24/7 in-app chat and help@zengo.com.
+    sources:
+      - src-zengo-help-centre-home
+      - src-zengo-help-pro-guide
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/
+  - id: ev-056
+    statement:
+      The Zengo Pro guide (20 Nov 2025) states live assistance is provided in the user's own language even
+      if the user does not speak English.
+    sources:
+      - src-zengo-help-pro-guide
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/8105588-zengo-pro-your-complete-guide-to-the-best-crypto-wallet-protection
+  - id: ev-057
+    statement:
+      'The Recovery Kit article documents the setup path: email sign-up with magic-link confirmation, creation
+      of the cloud recovery file (enforced before deposit), optional 3D FaceLock, and device passcode or screen lock.'
+    sources:
+      - src-zengo-help-recovery-kit
+    retrieved_on: '2026-10-09'
+    url: https://help.zengo.com/en/articles/2603673-what-is-zengo-s-recovery-kit
+  - id: ev-058
+    statement:
+      'Exodus Privacy report for com.zengo.wallet (the Android app), version 9.5.8, created Feb. 12, 2026,
+      7:14 a.m.: 9 tracker code signatures found (Adjust, Amplitude, AppsFlyer, Braze (formerly Appboy), Bugsnag,
+      Google Analytics, Google Firebase Analytics, Google Tag Manager, Segment) and 44 declared permissions. Exodus
+      notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-zengo-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.zengo.wallet/latest/
+  - id: ev-059
+    statement:
+      App Store lookup (DE storefront, 29 Oct 2026) returns Zengo version 10.2.3, released 19 Oct 2026, seller
+      ZenGo Ltd., price free, minimum iOS 15.1, interface language EN only; the Google Play listing queried for Germany
+      (country=de) shows version 10.2.3, updated 18 Oct 2026, in-app products EUR 19.99 to 129.99. Updates ev-001
+      and ev-002.
+    sources:
+      - src-apple-lookup-zengo
+      - src-gplay-listing-com-zengo-wallet
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1440147115&country=de
+  - id: ev-060
+    statement:
+      The Zengo User Agreement (effective June 2026) states that use requires registering a personal account
+      with an e-mail address confirmed by link, that asset management is only possible with an account, and that the
+      wallet uses a Server Share held by Zengo and a Device Share on the phone, both needed for a transaction; no
+      other wallet type (seed phrase or imported key) is described.
+    sources:
+      - src-zengo-user-agreement
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/user-agreement/
+  - id: ev-061
+    statement:
+      The User Agreement (June 2026) states that a designated trustee publishes quarterly reports at github.com/Zengo-Trustee/reports
+      and, if the company cannot continue operating, publishes a Master Decryption Key at github.com/Zengo-Trustee/Server-key-release
+      so each user can combine the Device Share with the Server Share to withdraw funds.
+    sources:
+      - src-zengo-user-agreement
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/user-agreement/
+  - id: ev-062
+    statement:
+      The GitHub repository Zengo-Trustee/reports (cloned 29 Oct 2026) holds trustee letters from 2019 to
+      "trustee letter Q4 2026" (last commit af87714, 7 Oct 2026); the letters are scanned PDFs whose text was not
+      extracted. git ls-remote of Zengo-Trustee/Server-key-release returned no refs.
+    sources:
+      - src-github-zengo-trustee-reports
+    retrieved_on: '2026-10-29'
+    url: https://github.com/Zengo-Trustee/reports
+  - id: ev-063
+    statement:
+      'The User Agreement (June 2026), section "Account suspension": "We may temporarily or permanently suspend
+      the use of or revoke your account, if we believe you have violated these Terms or exhibit behavior that raises
+      suspicion of criminal activity"; Zengo may also discontinue the service for all or certain users, with advance
+      notice unless the user violated the terms; features may be geo-blocked in-app.'
+    sources:
+      - src-zengo-user-agreement
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/user-agreement/
+  - id: ev-064
+    statement:
+      The User Agreement (June 2026) names Zengo Ltd., Derech Menachem Begin 121-123, 30th Floor, Tel Aviv,
+      Israel, as operator; the agreement is governed solely by the laws of the State of Israel with exclusive jurisdiction
+      of the courts of the District of Tel-Aviv-Jaffa, regardless of the user's residence; residents of eight US states
+      (AK, FL, HI, KY, LA, MN, ND, RI) are excluded.
+    sources:
+      - src-zengo-user-agreement
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/user-agreement/
+  - id: ev-065
+    statement:
+      The User Agreement (June 2026) states that Zengo may charge its own fee on transactions through certain
+      Third Party Services, separate from and in addition to the third party's fee or spread, with amount or rate
+      disclosed in-app at or before the transaction.
+    sources:
+      - src-zengo-user-agreement
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/user-agreement/
+  - id: ev-066
+    statement:
+      The Zengo Privacy Policy (last update January 2026) names Zengo Ltd. as data controller and Prighter
+      (PrighterGDPR-Rep by Maetzler Rechtsanwalts GmbH & Co KG, Schellinggasse 3/10, 1010 Vienna, Austria, ID-18444125)
+      as its EU representative.
+    sources:
+      - src-zengo-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/privacy-policy/
+  - id: ev-067
+    statement:
+      The Privacy Policy (January 2026) states that Zengo collects the account e-mail, information on all
+      transactions connected to the public key created in the app, device information including IP address, and analytics
+      information recorded by third-party tools (session durations, content accessed, interactions and clicks); it
+      names Google Analytics, AppsFlyer and Amplitude as third-party statistics cookies that "track and monitor your
+      use of our App and Websites"; the only opt-out it describes is for promotional e-mail.
+    sources:
+      - src-zengo-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/privacy-policy/
+  - id: ev-068
+    statement:
+      The Privacy Policy (January 2026) names as service providers HubSpot and, for meeting recordings, Fathom.io,
+      Google and Firefly, states that the wallet address is shared with third-party platforms the user chooses (purchase,
+      staking), and that Zengo does not sell personal information; it gives no complete list of the endpoints the
+      app contacts and mentions no Tor or proxy setting.
+    sources:
+      - src-zengo-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/privacy-policy/
+  - id: ev-069
+    statement:
+      The Zengo security page FAQ (retrieved 29 Oct 2026) states that Zengo does not let the user receive
+      assets until the phone's device lock is activated, that someone with physical access to the phone and its passcode
+      could access the account unless Pro Theft Guard is enabled, and that every transaction must be validated by
+      Zengo's servers before broadcast, which "in theory" could prevent transactions, which the provider states it
+      has never done.
+    sources:
+      - src-zengo-security-page
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/security/
+  - id: ev-070
+    statement:
+      'The Zengo security page lists these audits with links: AppSec June 2019, Kudelski March 2019, Kudelski
+      October 2019, Scorpiones February 2021, Scorpiones October 2022, CertiK May 2023, and the ZengoWalletChallenge
+      USD 500,000 bounty (January 2024).'
+    sources:
+      - src-zengo-security-page
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/security/
+  - id: ev-071
+    statement:
+      AppSec Labs' report "KZen - iOS application PT" (June 2019) covers a grey-box penetration test with
+      full source access of iOS app version 2019.6.3.72806 and its pentest backend, performed in February 2019, and
+      confirms no open critical, high or medium vulnerabilities at report submission; it lists no individual findings.
+    sources:
+      - src-appseclabs-zengo-ios-pt-2019
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/audit/audit-appsec_june2019.pdf
+  - id: ev-072
+    statement:
+      Kudelski Security's "KZen Curv Security Audit" (final report 1 Mar 2019) audited the curv elliptic-curve
+      library at commit 42ea2b7 and reports 2 medium and 6 low issues plus 17 observations, with fixes in commit 5f2da7f;
+      it is a library audit, not an audit of the app.
+    sources:
+      - src-kudelski-zengo-curv-audit-2019
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/audit/audit-kudelski_march2019.pdf
+  - id: ev-073
+    statement:
+      'The document listed as "Scorpiones audit: February 2021" is an e-mail of 28 Feb 2021 from Scorpiones
+      summarising WordPress hardening of the website (it states the hardening finished on September 22, 2021); it
+      does not concern the app.'
+    sources:
+      - src-scorpiones-zengo-wordpress-2021
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/audit/audit-%20scorpiones_february2021.pdf
+  - id: ev-074
+    statement:
+      Scorpiones' "Mobile Application Security Assessment iOS & Android" (3 Oct 2022, version 2.0) reports
+      a time-boxed grey-box penetration test of the ZenGo iOS and Android apps from 6 to 14 Jun 2022 and confirms
+      no open high-risk or medium-risk vulnerabilities at report submission; the app version is not stated and no
+      findings are listed.
+    sources:
+      - src-scorpiones-zengo-mobile-pt-2022
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/audit/audit-scorpiones_october2022.pdf
+  - id: ev-075
+    statement:
+      CertiK's review slides (listed by the provider as May 2023; no date or app version in the document)
+      state that the device share ("master key 2") is kept in encrypted local storage (react-native-secure-storage)
+      with an encryption key generated and used in the TEE, that a device key used to sign messages to the server
+      is generated and stored in the TEE and cannot be exported, that the JWT token is stored in cleartext in a local
+      SQLite database, and that the device share is in plaintext in memory during signing.
+    sources:
+      - src-certik-zengo-review-2023
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/wp-content/uploads/Zengo-Certik-Audit-2023-.pdf
+  - id: ev-076
+    statement:
+      'The CertiK slides report one resolved issue: enrolling a new device key did not require 3D FaceLock,
+      so a privileged attacker with the device share from memory and the JWT could enrol a key and call the server
+      API; the fix restricted the device-key enrolment API with FaceTec authentication and CertiK states the fix deployment
+      was verified.'
+    sources:
+      - src-certik-zengo-review-2023
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/wp-content/uploads/Zengo-Certik-Audit-2023-.pdf
+  - id: ev-077
+    statement:
+      The Zengo Security and Compliance page (undated, retrieved 29 Oct 2026) states ISO 27001 certification
+      by an unnamed accredited body, yearly independent penetration tests of the consumer and business apps with findings
+      tracked to closure, an active bug bounty, and production hosting on AWS US West (Oregon); no penetration-test
+      report after October 2022 is linked (documentation "on request").
+    sources:
+      - src-zengo-security-and-compliance
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/security-and-compliance/
+  - id: ev-078
+    statement:
+      The Zengo White hats page (retrieved 29 Oct 2026) invites reports by e-mail to a security address,
+      names as areas of interest vulnerabilities that let attackers spend or freeze customers' money and high-severity
+      server attacks, and offers safe harbour; it names no bounty platform, no payout amounts and does not name the
+      mobile app as a scope item. zengo.com/bug-bounty/ returns "page not found".
+    sources:
+      - src-zengo-white-hats
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/white-hats/
+  - id: ev-079
+    statement: NVD keyword searches for "zengo" and "kzen" on 29 Oct 2026 return 0 CVE entries. Updates ev-023.
+    sources:
+      - src-nvd-search-zengo
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=zengo
+  - id: ev-080
+    statement:
+      "Coinspect's Wallet Security Ranking report for ZenGo Android v9.4.1 (last updated 12 Dec 2025, checks
+      dated Oct to Nov 2025) gives a security score of 49.4: the wallet has no manual or automatic lock but enforces
+      biometric authentication for every dApp request; it provides no transaction simulation, does not show spender
+      or amount in ERC-20 approvals, does not parse EIP-712 messages, and does not warn about known phishing dApps
+      or known malicious addresses; it rejects EIP-712 messages with a mismatched chainId and does not support eth_sign."
+    sources:
+      - src-coinspect-report-zengo-android
+    retrieved_on: '2026-10-29'
+    url: https://wallets.coinspect.com/reports/zengo-android/
+  - id: ev-081
+    statement:
+      The FAQ of the Zengo swap page (retrieved 29 Oct 2026) states that every swap includes a 0.5 % processing
+      fee plus a fee included in the spread and possible liquidity fees, deducted and shown on the confirmation screen,
+      and names Changelly and THORChain as swap providers; the help-centre article (ev-031, 8 Dec 2025) states an
+      exchange fee of up to 4 % and names Swaps.xyz and Changelly. The two provider statements differ.
+    sources:
+      - src-zengo-trade-swap-page
+      - src-zengo-help-swap
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/trade-swap/
+  - id: ev-082
+    statement:
+      The Zengo buy page (retrieved 29 Oct 2026) names Banxa, MoonPay and Transak and publishes no Zengo
+      fee rate; the help centre states Pro users get up to 50 % off "Zengo purchase fees", and the User Agreement
+      (June 2026) allows an own Zengo fee disclosed in-app; no published rate for Zengo's own purchase fee was found
+      on the buy page, the fees article, the Pro articles or the terms.
+    sources:
+      - src-zengo-buy-page
+      - src-zengo-help-pro-unlock
+      - src-zengo-help-fees-and-limits
+      - src-zengo-user-agreement
+    retrieved_on: '2026-10-29'
+    url: https://zengo.com/buy/
+  - id: ev-083
+    statement:
+      The ESMA interim MiCA register file CASPS.csv (retrieved 29 Oct 2026) has no entry for Transak, Changelly,
+      THORChain or Swaps.xyz; it lists eToro (Europe) Ltd (LEI 213800GIFQMSV7HROS23), authorised by CySEC on 16 Jan
+      2025. Updates ev-040.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-084
+    statement:
+      eToro's press release of 15 Apr 2026 announces an agreement to acquire Zengo, subject to customary
+      closing conditions, and states that Zengo's non-custodial wallet is separate from eToro's regulated services
+      and that Web3 services in the wallet are not offered by an eToro regulated entity; on 29 Oct 2026 every zengo.com
+      page carries the banner "Zengo is now part of eToro."
+    sources:
+      - src-etoro-press-zengo-acquisition-2026
+      - src-zengo-security-page
+    retrieved_on: '2026-10-29'
+    url: https://www.etoro.com/news-and-analysis/press-releases/etoro-acquires-zengo-to-expand-self-custodial-crypto-capabilities/
+  - id: ev-085
+    statement:
+      Zengo help article on sending and receiving (retrieved 29 Oct 2026) states that before completing a
+      send the user sees a summary screen to review all details; it does not say whether the full address is shown.
+    sources:
+      - src-zengo-help-send-receive
+    retrieved_on: '2026-10-29'
+    url: https://help.zengo.com/en/articles/2603632-how-do-i-send-or-receive-cryptocurrency-from-my-zengo-wallet
+  - id: ev-086
+    statement:
+      Zengo help article on USDT networks warns that USDT sent to a different network may be lost and that
+      networks must match; it describes no in-app warning before sending to an address of another network. The ClearSign
+      Forta article (20 Aug 2023) states ClearSign alerts on suspicious approval requests detected by Forta bots.
+    sources:
+      - src-zengo-help-usdt-networks
+      - src-zengo-help-clearsign-forta
+    retrieved_on: '2026-10-29'
+    url: https://help.zengo.com/en/articles/13867814-how-can-i-manage-usdt-transactions-across-trc20-erc20-and-other-network
+  - id: ev-087
+    statement:
+      Zengo help article on App Connect states that WalletConnect is supported for apps on Ethereum, Optimism,
+      Arbitrum One and Polygon, and that a user who has not backed up the wallet is prompted to back up and sync to
+      a cloud service before using the scanner.
+    sources:
+      - src-zengo-help-walletconnect
+    retrieved_on: '2026-10-29'
+    url: https://help.zengo.com/en/articles/5982315-what-is-app-connect-walletconnect
+  - id: ev-088
+    statement:
+      Zengo help article on lost or compromised devices states that the phone's device security (Face ID,
+      Touch ID or pattern) protects access to the Zengo account and critical actions such as sending.
+    sources:
+      - src-zengo-help-lost-device
+    retrieved_on: '2026-10-29'
+    url: https://help.zengo.com/en/articles/2830607-what-happens-if-i-lose-my-mobile-device-or-my-device-is-compromised
+  - id: ev-089
+    statement:
+      The help.zengo.com sitemap (29 Oct 2026) lists 101 articles, all under /en/; dated articles were updated
+      in 2026 (15), 2025 (11), 2024 (21) and 2023 (47). Full-text search of all 101 articles found no mention of multisig,
+      PSBT, a custom node or RPC, Tor, a hardware wallet, an APK download, seed-phrase export, analytics opt-out,
+      or German-language content (only availability exclusions name Germany).
+    sources:
+      - src-zengo-help-centre-home
+    retrieved_on: '2026-10-29'
+    url: https://help.zengo.com/en/
+  - id: ev-090
+    statement:
+      The trustee letter "Q4 2026" (dated 6 Oct 2026, signed by a Bnei Brak law office as "Trustee in favor
+      of ZenGo Ltd."; OCR read 30 Oct 2026) confirms only that the company "has the financial ability to continue
+      its operations at least until January 15, 2027" and that no action, arbitration, investigation or litigation
+      is pending or threatened against it. It does not describe the escrow of the Master Decryption Key, the release
+      mechanism or how users would combine their shares.
+    sources:
+      - src-zengo-trustee-letter-q4-2026
+      - src-github-zengo-trustee-reports
+    retrieved_on: '2026-10-30'
+    url: https://github.com/Zengo-Trustee/reports/blob/master/zengo%20-%20trustee%20letter%20Q4%202026.pdf
+  - id: ev-091
+    statement:
+      The Swaps.xyz Terms of Service (last updated 3 Nov 2025, read 30 Oct 2026) name Swaps XYZ Ltd, a British
+      Virgin Islands business company, as operator, with BVI law, BVI IAC arbitration in Road Town and the MoonPay
+      Privacy Policy as the governing privacy policy; they state fees are disclosed in the transaction details. On
+      30 Oct 2026 swaps.xyz redirected to moonpay.com/business/trade. No licence or registration is stated; Swaps
+      XYZ Ltd is not in the ESMA MiCA register and not in the BaFin company database.
+    sources:
+      - src-swaps-xyz-terms-of-service
+      - src-esma-mica-search-gap2-g5
+      - src-bafin-unternehmensdatenbank-search-gap2-g5
+    retrieved_on: '2026-10-30'
+    url: https://docs.swaps.xyz/resources/terms-of-service.md
+  - id: ev-092
+    statement:
+      Changelly's Terms of Use (last updated December 2024, read 30 Oct 2026) name the operator only as "Marella.
+      and its affiliates" without country or register number, apply English law, and list Germany and Austria among
+      "Restricted Locations" whose residents may not use the services.
+    sources:
+      - src-changelly-terms-of-use
+    retrieved_on: '2026-10-30'
+    url: https://changelly.com/terms-of-use
+  - id: ev-093
+    statement:
+      The FCA register (read 30 Oct 2026) lists Transak Limited (FRN 928910) as "Registered" since 4 Jan
+      2022 for cryptoasset activities under the Money Laundering Regulations only; Transak's Rest-of-World terms (29
+      Oct 2026) assign EU users to Transak Limited. Transak is not in the ESMA MiCA register.
+    sources:
+      - src-fca-register-transak-limited
+      - src-transak-terms-of-service-row
+    retrieved_on: '2026-10-30'
+    url: https://register.fca.org.uk/s/firm?id=0014G00002WMs6zQAD
+  - id: ev-094
+    statement:
+      'IOSCO I-SCAN (30 Oct 2026): "Zengo" returns one warning, by the UK FCA (26 Jan 2022), on "ZenGo Fx"
+      (no URL linking it to zengo.com); "Swaps.xyz" returns none (Changelly: Quebec AMF 2026 and Malaysia SC 2025;
+      Transak: none, searched 29 Oct 2026). The BaFin company database (data as of 29 Oct 2026) has no entry for Zengo,
+      Transak, Changelly, Marella or Swaps.xyz.'
+    sources:
+      - src-iosco-iscan-search-gap2-g5
+      - src-iosco-iscan-search-bitpay-partners
+      - src-bafin-unternehmensdatenbank-search-gap2-g5
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=Zengo
+  - id: ev-095
+    statement:
+      The help articles "How to use ETH staking with Zengo wallet" and "What is Zengo Earn?" (read 30 Oct
+      2026) describe ETH staking (minimum 0.1 ETH, about 12 days to rewards, about 10 days to withdraw) without naming
+      the staking provider or validator operator; Tezos staking is delegation to a validator the user chooses.
+    sources:
+      - src-zengo-help-eth-staking
+      - src-zengo-help-earn
+    retrieved_on: '2026-10-30'
+    url: https://help.zengo.com/en/articles/9094344-how-to-use-eth-staking-with-zengo-wallet
+  - id: ev-096
+    statement:
+      The help article on sending (read 30 Oct 2026) says a "summary screen" is shown "where you can review
+      all of the details before sending" without stating whether the full destination address and the amount are shown;
+      Coinspect's Android report (v9.4.1, 12 Dec 2025) has no check on full-address display and records that invalid
+      EIP-55 checksums are refused, ERC-20 approvals are shown without spender or amount and EIP-712 is shown raw.
+    sources:
+      - src-zengo-help-send-receive
+      - src-coinspect-report-zengo-android
+    retrieved_on: '2026-10-30'
+    url: https://help.zengo.com/en/articles/2603632-how-do-i-send-or-receive-cryptocurrency-from-my-zengo-wallet
+  - id: ev-097
+    statement:
+      'The latest Exodus Privacy report (version 9.5.8, 12 Feb 2026, Google Play APK) lists 44 permissions
+      and these trackers: Adjust (analytics), Amplitude (analytics, profiling), AppsFlyer (analytics), Braze (formerly
+      Appboy) (analytics, advertisement, location), Bugsnag (crash reporting), Google Analytics (analytics), Google
+      Firebase Analytics (analytics), Google Tag Manager (analytics), Segment (analytics, profiling). Same version
+      and tracker list as ev-058; no newer report.'
+    sources:
+      - src-exodus-privacy-com-zengo-wallet
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.zengo.wallet/latest/
+  - id: ev-098
+    statement:
+      'BaFin consumer warning of 14 Nov 2025 ("Changelly: BaFin warnt vor Website changelly(.)com", read
+      30 Oct 2026): BaFin suspects that the unknown operators of changelly.com offer crypto-asset services without
+      the required authorisation and states that they also advertise an app of the same name through which crypto-asset
+      services are offered (basis section 10 (7) KMAG). Changelly is a swap partner named in Zengo''s help article
+      on swaps (ev-031); Changelly''s own terms list Germany as a restricted location (ev-092).'
+    sources:
+      - src-bafin-changelly-warning-2025-11-14
+    retrieved_on: '2026-10-30'
+    url: https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Verbrauchermitteilung/unerlaubte/2025/meldung_2025_11_14_changelly_com.html
+  - id: ev-099
+    statement:
+      Everstake's partner posts (7 and 8 May 2024, read 5 Nov 2026) state that Everstake became one of the
+      validators for staking via Zengo and the 'exclusive validator for Ethereum staking', and describe Everstake
+      as a non-custodial staking provider. Zengo's own ETH staking article (17 Apr 2024) names no provider. Whether
+      the current app still uses Everstake, and how the stake is held, is not shown by Zengo.
+    sources:
+      - src-everstake-blog-zengo-partnership-2024
+      - src-everstake-blog-how-to-stake-eth-via-zengo
+    retrieved_on: '2026-11-05'
+    url: https://everstake.one/blog/everstake-partners-with-zengo-wallet-to-boost-staking-experience-for-all-their-users
+  - id: ev-100
+    retrieved_on: '2026-11-06'
+    sources:
+      - src-gleif-lei-254900kdfytlk6eee561
+      - src-everstake-blog-zengo-partnership-2024
+      - src-everstake-blog-how-to-stake-eth-via-zengo
+    statement:
+      Updates ev-099 (browser check, 6 Nov 2026). Everstake's terms of use (last update 25 Feb 2026) cover
+      its other websites and forbid using automated tools to access or scrape its services, so the two blog posts
+      behind ev-099, read with curl on 5 Nov 2026 before the terms were read, were not re-read and are left to the
+      client. The terms name Everstake Validation Services LLC (Cayman Islands) as the operator; the GLEIF record
+      254900KDFYTLK6EEE561 lists that entity as active, registered at the Cayman General Registry (RA000086) as HM-5214,
+      fully corroborated, last update 13 May 2026 (a pointer, not the register). Zengo itself still names no staking
+      provider.
+    url: https://api.gleif.org/api/v1/lei-records/254900KDFYTLK6EEE561

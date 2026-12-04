@@ -1,0 +1,438 @@
+product_id: mobile-wallets/best-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 39
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-045
+      - ev-047
+      - ev-053
+      - ev-055
+      - ev-057
+      - ev-059
+      - ev-064
+      - ev-065
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 75
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          "The rated element is the device MPC share: Best Wallet states nothing on how it is stored (179 help articles
+          searched; only the passcode/biometric lock and auto-lock are documented; Fireblocks leaves storage to the integrator).
+          CertiK's pentest lists insecure keystore configuration (GLOBAL-08) and a non-working auto-lock (GLOBAL-04) as acknowledged
+          low findings, without a key extraction or bypass."
+        not_higher:
+          No source, documentation or audit shows the MPC share, or the key protecting it, in Android Keystore or
+          the iOS Keychain/Secure Enclave.
+        evidence:
+          - ev-012
+          - ev-013
+          - ev-045
+          - ev-059
+          - ev-064
+      open-source:
+        reason: No public repository (WalletScrutiny, help centre, website searched); the terms prohibit reverse engineering.
+        not_higher: No part of the app's source, not even a key library or an older version, is public.
+        evidence:
+          - ev-014
+          - ev-047
+      audits:
+        reason:
+          CertiK's 'Best Wallet - Pentesting' report (delivered 1 Jul 2025, on CertiK's Skynet page) covers the Android
+          and iOS apps 2.5.1, the current major version (store 2.22.1), with 12 findings and their fix status (none critical
+          or high; 7 resolved incl. the one medium, 5 low/informational acknowledged). The test was blackbox, without source
+          review. CertiK's 2023 audit covers only the token contract.
+        not_higher: The CertiK pentest did not review the source code, and no source-code audit of the app is published.
+        evidence:
+          - ev-064
+          - ev-015
+          - ev-016
+          - ev-065
+      track-record:
+        reason:
+          "Positive source: CertiK's published blackbox pentest of the app 2.5.1 (Feb-Mar 2025) found no critical or
+          high flaw (ev-064); no CVE (NVD) and no customer-data incident found since 2023-10-30, so the 75 conditions hold.
+          The FCA and CNMV warnings are regulatory, not security incidents."
+        not_higher:
+          No bug-bounty programme or disclosure channel accepts reports (Immunefi, Bugcrowd, Intigriti, YesWeHack,
+          HackenProof, HackerOne searched; no security.txt, ev-057).
+        evidence:
+          - ev-064
+          - ev-055
+          - ev-057
+          - ev-053
+      multisig-support:
+        reason: No multisig documented (help centre and terms searched); key sharing with the provider (MPC) is not multisig.
+        not_higher: No multisig of any kind, including through Best Wallet's own service, is documented.
+        evidence:
+          - ev-006
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-02'
+      open-source:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 25
+    confidence: low
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-019
+      - ev-020
+      - ev-022
+      - ev-044
+      - ev-046
+      - ev-048
+      - ev-058
+    sub_scores:
+      key-control: 25
+      exportability: 25
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          Two-party MPC created at sign-up; the seed-phrase article says the second share 'is handled by Best Wallet
+          and can only be accessed when you approve transactions'. The MPC and backup articles (user's cloud) contradict this,
+          and Fireblocks' server co-signer description is not shown to apply; the shown fault caps (rule 1). No source shows
+          the provider can sign alone.
+        not_higher:
+          The default wallet is two-party MPC with a second share Best Wallet handles; no complete key is generated
+          and held on the phone.
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-046
+          - ev-008
+          - ev-044
+          - ev-058
+      exportability:
+        reason: No seed phrase; only per-chain private keys can be exported for import elsewhere.
+        not_higher: No standard seed is offered or exportable; only per-chain private keys.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-006
+      provider-dependence:
+        reason:
+          An e-mail/Google/Apple account is required and signing needs the provider's MPC service. The terms allow denial
+          of access but contain no freeze or confiscation clause, and private-key export is a documented alternative, so 0
+          is not shown.
+        not_higher: An e-mail, Google or Apple account is required and signing needs the provider's MPC service.
+        evidence:
+          - ev-044
+          - ev-022
+          - ev-048
+          - ev-019
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: low
+    evidence:
+      - ev-025
+      - ev-026
+      - ev-028
+      - ev-029
+      - ev-043
+      - ev-049
+      - ev-052
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free on both stores, no in-app purchases or subscription (ads only); no security or privacy function is paid.
+        evidence:
+          - ev-025
+          - ev-043
+      in-app-fees:
+        reason:
+          The help centre states Best Wallet takes no swap or purchase fee and shows provider fees before confirmation
+          (swaps, Onramper). The June 2026 terms reserve unpublished percentage fees for 'certain DApps or DEX'. For the in-app
+          'Upcoming Tokens' sales, incl. Best Wallet's own token, the fee pages, terms and help centre publish no provider
+          share and no quote was read.
+        not_higher:
+          No provider share is published or quoted for the Upcoming Tokens sales, and the terms' DApp/DEX fees have
+          no published rate.
+        evidence:
+          - ev-026
+          - ev-049
+          - ev-052
+          - ev-028
+          - ev-029
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-030
+      - ev-047
+      - ev-050
+      - ev-053
+      - ev-054
+      - ev-062
+      - ev-063
+    sub_scores:
+      provider-jurisdiction: null
+      built-in-services-compliance: 0
+    reasons:
+      provider-jurisdiction:
+        reason:
+          'The terms name Best Wallet LTD (BVI 2206793) and BVI law. The store sellers Best Wallet EOOD (UIC 208076258,
+          mobile games) and BEST WEB3 Ltd. (UIC 207429563, digital marketing), read in the Bulgarian Commercial Register (2
+          Nov 2026), name neither the BVI company nor any crypto activity. The BVI register (paid VIRRGIN) was not read; OpenCorporates
+          is not official. Not rated: register not checked.'
+        evidence:
+          - ev-047
+          - ev-050
+          - ev-030
+          - ev-062
+          - ev-063
+      built-in-services-compliance:
+        reason:
+          Spain's CNMV (EU supervisor) warned against Best Wallet EOOD/bestwallet.com on 10 Jun 2025 and against the
+          app 'BEST WALLET EOOD (bestwallet.mobile)' on 8 Sep 2025 (I-SCAN). FCA warning (13/19 Mar 2025) named, not scored;
+          terms state the app is not MiCA-regulated. The BaFin site search (30 Oct 2026) has no warning on Best Wallet or
+          Onramper.
+        not_higher: The CNMV warnings of 10 Jun 2025 and 8 Sep 2025 name Best Wallet EOOD and the app itself.
+        evidence:
+          - ev-053
+          - ev-047
+          - ev-054
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-02'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-022
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-042
+      - ev-044
+      - ev-050
+      - ev-061
+    sub_scores:
+      telemetry: 25
+      address-handling: 0
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          Exodus (2.17.1) finds Firebase Analytics, Segment, Singular, Crashlytics and Sentry in a closed-source app
+          with no consent gate shown, and the Play declaration (crash logs only) contradicts the tracker report. No advertising
+          library or declared sharing of addresses for advertising, so not 0.
+        not_higher:
+          No setting is shown to switch off Firebase Analytics, Segment and Singular, and the Play declaration (crash
+          logs only) contradicts the tracker report.
+        evidence:
+          - ev-042
+          - ev-032
+          - ev-033
+          - ev-050
+          - ev-061
+      address-handling:
+        reason:
+          The MPC wallet is created during e-mail/Google/Apple sign-up and restored only through the same login, so
+          the provider links its addresses to that account by default. One BTC address per wallet.
+        not_higher: The MPC wallet's addresses are tied to the e-mail, Google or Apple login by default.
+        evidence:
+          - ev-044
+          - ev-022
+          - ev-035
+      network-connections:
+        reason:
+          The code contains Segment, Singular and Firebase Analytics, which the privacy policy does not name (recipients
+          only by category). Neither Exodus' static signatures nor the policy shows that they cannot be disabled.
+        not_higher: The privacy policy does not name Segment, Singular or Firebase Analytics.
+        evidence:
+          - ev-042
+          - ev-050
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: 23
+    confidence: low
+    evidence:
+      - ev-021
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-043
+      - ev-044
+      - ev-051
+      - ev-060
+    sub_scores:
+      setup: null
+      error-tolerance: 25
+      recovery-flow: 0
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-044
+      error-tolerance:
+        reason:
+          The send guide documents a review step with address and amounts, while dApp, DEX and staking calls appear
+          under a generic 'Smart Contract' label without decoding or simulation (25 fault, rule 1).
+        not_higher: dApp, DEX and staking calls appear under a generic 'Smart Contract' label, without decoding or simulation.
+        evidence:
+          - ev-051
+          - ev-038
+      recovery-flow:
+        reason:
+          The set-up guide ends with passcode, Face ID and notifications, after which the wallet is 'ready for use'
+          to receive and send; the cloud backup is a separate 'next step' started from Settings > Manage Wallets, and no backup
+          prompt or funding block is described (floor on documentation, confidence low).
+        not_higher:
+          The documented setup has no backup step (the cloud backup starts later from Settings); no first-run test
+          checks for a prompt.
+        evidence:
+          - ev-060
+          - ev-044
+          - ev-021
+      documentation:
+        reason:
+          Current help centre (179 articles, updated Mar-Apr 2026) in English only, with live chat and e-mail. Interface
+          languages contested (article lists German and Spanish; App Store lists EN).
+        not_higher:
+          The help centre is in English only, and German and Spanish interface languages are contested (help article
+          vs App Store).
+        evidence:
+          - ev-036
+          - ev-037
+          - ev-043
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 0
+    confidence: low
+    evidence:
+      - ev-006
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-023
+    reasons:
+      recovery:
+        reason:
+          No seed; after loss of the phone, restore needs the same provider login plus the cloud backup and secret word,
+          and even the manual backup-key restore runs in the Best Wallet app; no documented path without the provider. Private-key
+          export helps only while access lasts.
+        not_higher: Recovery after phone loss needs the Best Wallet login and app; no path without the provider is documented.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-006
+          - ev-019
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-038
+      - ev-040
+      - ev-041
+    reasons:
+      compatibility:
+        reason: Bitcoin, EVM networks and Solana on Android and iOS 15+.
+        not_higher: WalletConnect, but no hardware wallet documented.
+        evidence:
+          - ev-040
+          - ev-004
+          - ev-038
+          - ev-041
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'

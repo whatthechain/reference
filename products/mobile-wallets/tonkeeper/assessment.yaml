@@ -1,0 +1,466 @@
+product_id: mobile-wallets/tonkeeper
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 38
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-012
+      - ev-014
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-022
+      - ev-059
+      - ev-061
+      - ev-065
+      - ev-080
+      - ev-081
+    sub_scores:
+      secure-element: 50
+      open-source: 25
+      audits: 0
+      track-record: 75
+      multisig-support: 25
+    reasons:
+      secure-element:
+        reason:
+          Android keeps the vault under a non-exportable AndroidKeyStore key and iOS uses Keychain WhenUnlockedThisDeviceOnly,
+          with the passcode lock on by default.
+        not_higher:
+          The Android Keystore key is not bound to the passcode (setUserAuthenticationRequired(false)); the passcode
+          layer (Argon2) uses a separate key that is not device-limited.
+        evidence:
+          - ev-061
+          - ev-009
+          - ev-010
+          - ev-012
+      open-source:
+        reason:
+          "GPL-3.0 app repositories with tags matching the store versions (Android v26.10.4_1353, iOS 26.10.3), but
+          both apps generate the default wallet's seed, derive keys and sign through ChainKit 26.10.8, published only as
+          binaries built from a non-public repository: the key-management library is not public. No reproducible-build documentation
+          or verdict."
+        not_higher: The source of ChainKit 26.10.8, the seed, key and signing library of both apps, is not public.
+        evidence:
+          - ev-059
+          - ev-014
+          - ev-016
+          - ev-080
+          - ev-081
+      audits:
+        reason:
+          No app audit found after recorded searches (website, help-centre sitemap, READMEs, ten auditor indexes, Coinspect,
+          web); the Trail of Bits review of a TON Foundation multisig contract does not count.
+        not_higher: No statement or report of an audit of the app was found.
+        evidence:
+          - ev-065
+      track-record:
+        reason:
+          A bug-bounty programme accepting e-mail reports covers 'Tonkeeper products and services' (positive source;
+          not paused); no CVE, no critical or high flaw and no customer-data incident on record.
+        not_higher: The mobile app is not named in a scope list and no handled report is on record.
+        evidence:
+          - ev-065
+          - ev-018
+          - ev-017
+      multisig-support:
+        reason: Multisig exists only in Tonkeeper Pro, a separate paid subscription product (desktop, web, separate iOS app).
+        not_higher: The mobile app itself cannot create or join a multisig account with signers on other wallets.
+        evidence:
+          - ev-019
+          - ev-020
+          - ev-022
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      open-source:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-021
+      - ev-023
+      - ev-024
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-032
+      - ev-033
+      - ev-059
+      - ev-060
+      - ev-062
+      - ev-075
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          The 12-word phrase is generated on the device and stays there; the app registers a device key and addresses
+          with the provider's API but no key material; no cloud backup.
+        not_higher: No user-entropy option.
+        evidence:
+          - ev-060
+          - ev-062
+          - ev-023
+          - ev-024
+      exportability:
+        reason:
+          Standard BIP-39 seed; TON and TRON paths are in code, the EVM path sits in an external library (ev-075) and
+          only Native SegWit is documented; Keeper documents import from other wallets but no restore of a Keeper phrase elsewhere
+          (no walletsrecovery.org entry).
+        not_higher:
+          The EVM derivation path is not documented (binary-only library), and no restore of a Keeper phrase in
+          another wallet is documented.
+        evidence:
+          - ev-027
+          - ev-075
+          - ev-028
+          - ev-026
+          - ev-021
+      provider-dependence:
+        reason:
+          No account; balances and broadcasting use keeper.tonapi.io and remote-configured hosts with no own-node or
+          RPC setting. The terms allow suspension of app use; the GitHub APK has no published signing fingerprint.
+        not_higher: No own-node or RPC setting exists for any network family (keeper.tonapi.io and remote-configured hosts).
+        evidence:
+          - ev-033
+          - ev-062
+          - ev-032
+          - ev-059
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 45
+    confidence: medium
+    evidence:
+      - ev-020
+      - ev-030
+      - ev-034
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-058
+      - ev-064
+      - ev-072
+      - ev-073
+    sub_scores:
+      subscription-price: 75
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason:
+          Core functions are free; Battery charge packs are one-off in-app purchases to pay network fees while paying
+          fees in GRAM/TRX stays free. Multisig in the separate Pro subscription is not treated as a core function of comparable
+          mobile wallets.
+        not_higher: Battery charge packs, one-off in-app purchases to pay network fees, are offered.
+        evidence:
+          - ev-034
+          - ev-030
+          - ev-058
+          - ev-020
+      in-app-fees:
+        reason:
+          Keeper's share on MoonPay and Mercuryo purchases and sales was searched for in the help centre, terms, client
+          code, MoonPay's EU pricing disclosure (no Keeper figure) and Mercuryo's help centre, and not found; no quote was
+          read. TON swaps via Omniston carry a referrer fee of 0 in code; whether the app offers Changelly in Germany is open
+          (ruling 1) and does not move the band (ruling 6b).
+        not_higher:
+          Keeper's share on MoonPay and Mercuryo purchases and sales is not published, and no quote showing it was
+          read.
+        evidence:
+          - ev-036
+          - ev-064
+          - ev-072
+          - ev-073
+          - ev-037
+          - ev-038
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-037
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-070
+      - ev-071
+      - ev-076
+      - ev-078
+      - ev-079
+    sub_scores:
+      provider-jurisdiction: 50
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          The terms name Ton Apps UK Ltd (Companies House 15224414, active) and English law; no EU/EEA/CH entity or
+          Art. 27 representative is named. Play and the privacy policy name 'Ton Apps Ltd(.)', a naming inconsistency.
+        not_higher: No EU, EEA or Swiss entity or GDPR Art. 27 representative is named.
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-042
+          - ev-066
+      built-in-services-compliance:
+        reason:
+          "BaFin finds (14 Nov 2025) that Changelly offers crypto-asset services in Germany without authorisation, also
+          via its app; whether Tonkeeper offers it in Germany is not recorded (ruling 1): not rated (rule 6). AvanChange's
+          terms name no legal entity (ruling 3). No EU/EEA warning names Ton Apps, Tonkeeper or another partner (I-SCAN, BaFin
+          30 Oct 2026); SEC Thailand warning named. Walt P2P (Panama) is not in ESMA."
+        evidence:
+          - ev-067
+          - ev-071
+          - ev-076
+          - ev-068
+          - ev-069
+          - ev-070
+          - ev-043
+          - ev-037
+          - ev-039
+          - ev-044
+          - ev-078
+          - ev-079
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+  privacy:
+    score: 18
+    confidence: medium
+    evidence:
+      - ev-028
+      - ev-033
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-062
+      - ev-066
+      - ev-077
+    sub_scores:
+      telemetry: 25
+      address-handling: 25
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          Firebase Analytics, Crashlytics and Aptabase run with no opt-out in the 26.10.4 code (not off until consent),
+          Play declares device IDs shared for analytics, and the App Store 'Data Not Collected' label contradicts the policy.
+          No advertising library or declared sharing of addresses for analytics, so not 0.
+        not_higher:
+          Firebase Analytics, Crashlytics and Aptabase have no opt-out in the code, and the App Store label contradicts
+          the policy.
+        evidence:
+          - ev-045
+          - ev-046
+          - ev-047
+          - ev-048
+          - ev-049
+          - ev-066
+          - ev-077
+      address-handling:
+        reason:
+          A single Native SegWit Bitcoin address is reused by default and the app registers all per-network addresses
+          with the provider's API. The registration is bound to a device key, not an identity, so not 0.
+        not_higher: A single Native SegWit Bitcoin address is reused by default.
+        evidence:
+          - ev-062
+          - ev-028
+          - ev-050
+          - ev-033
+      network-connections:
+        reason:
+          The code includes Firebase Analytics and Aptabase (third-party analytics) and a code search found no setting
+          to disable them; the policy names neither, and there is no Tor or proxy option.
+        not_higher: The code has no setting to disable Firebase Analytics and Aptabase.
+        evidence:
+          - ev-048
+          - ev-066
+          - ev-045
+          - ev-033
+          - ev-077
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: 25
+    confidence: low
+    evidence:
+      - ev-006
+      - ev-052
+      - ev-056
+      - ev-058
+      - ev-060
+      - ev-063
+      - ev-074
+    sub_scores:
+      setup: null
+      error-tolerance: 0
+      recovery-flow: 50
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-052
+          - ev-060
+      error-tolerance:
+        reason:
+          In the default multichain wallet the TON confirmation shows the full address and amount, but the confirmation
+          for its other networks (TxConfirmScreen) shortens the recipient to 4+4 characters, so sends on TRON, Bitcoin and
+          EVM networks do not show the full address (lead's ruling; ruling 12d, rule 14). EVM contract calls appear only as
+          raw 'Signing content'.
+        not_higher: The confirmation for TRON, Bitcoin and EVM sends shows the recipient address shortened to 4+4 characters.
+        evidence:
+          - ev-074
+          - ev-063
+          - ev-060
+      recovery-flow:
+        reason:
+          Code shows the backup screen offered after creation with 'Later'/'Skip', which completes setup without a backup;
+          the check covers three words.
+        not_higher: The backup screen can be skipped ('Later'/'Skip'), so the wallet can be funded before the three-word check.
+        evidence:
+          - ev-060
+          - ev-052
+      documentation:
+        reason: Current Help Scout centre (Sep 2026) in English only, support via the provider's Telegram bot.
+        not_higher: App in EN, DE and ES, but documentation in one language.
+        evidence:
+          - ev-056
+          - ev-058
+          - ev-006
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-024
+      - ev-026
+      - ev-027
+      - ev-055
+      - ev-075
+    reasons:
+      recovery:
+        reason: Standard BIP-39 phrase (12 or 24 words) only.
+        not_higher: No passphrase option (help search and code, ev-075) and no third-party restore documented.
+        evidence:
+          - ev-024
+          - ev-055
+          - ev-027
+          - ev-026
+          - ev-075
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-021
+      - ev-050
+      - ev-058
+    reasons:
+      compatibility:
+        reason: Bitcoin, Ethereum-compatible networks, TON and TRON on Android and iOS.
+        not_higher: Ledger and Keystone sign for TON only and dApps connect via TON Connect, not WalletConnect or Solana MWA.
+        evidence:
+          - ev-007
+          - ev-050
+          - ev-021
+          - ev-006
+          - ev-058
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'

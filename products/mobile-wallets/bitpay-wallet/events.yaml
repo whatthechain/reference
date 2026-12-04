@@ -1,0 +1,43 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: mobile-wallets/bitpay-wallet
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+      - vulnerability
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+events:
+  - id: evt-2018-interface-compromise
+    kind: interface-compromise
+    start: '2018-11'
+    subject: app
+    summary:
+      Malicious flatmap-stream dependency (event-stream) was shipped in Copay 5.0.2-5.1.0, BitPay's predecessor wallet,
+      to harvest keys of large wallets (CVE-2018-1000851); whether the BitPay-branded app was affected is not stated.
+    evidence:
+      - ev-032
+      - ev-045
+  - id: evt-2021-enforcement
+    kind: enforcement
+    start: '2021-02-18'
+    amount: 507375
+    currency: USD
+    amount_basis: authority
+    action: settlement
+    authority:
+      name: OFAC
+      country: US
+    subject: platform
+    summary:
+      'OFAC settlement: BitPay, Inc. paid USD 507,375 for 2,102 apparent sanctions violations (2013-2018) in its merchant
+      payment-processing service; concerns the payment service, not the wallet app.'
+    evidence:
+      - ev-082

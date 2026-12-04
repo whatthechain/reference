@@ -1,0 +1,471 @@
+product_id: mobile-wallets/zengo-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-022
+      - ev-025
+      - ev-069
+      - ev-070
+      - ev-071
+      - ev-074
+      - ev-075
+      - ev-076
+      - ev-078
+      - ev-079
+      - ev-080
+      - ev-088
+      - ev-089
+    sub_scores:
+      secure-element: 50
+      open-source: 25
+      audits: 75
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          CertiK's review shows the device share encrypted with a key generated and used in the TEE and a non-exportable
+          TEE device key (an audit showing hardware-backed storage, 50). No unfixed extraction finding.
+        not_higher:
+          Binding to passcode or biometrics and iOS ThisDeviceOnly are not shown and the app has no own lock (Coinspect),
+          relying on the phone's device lock.
+        evidence:
+          - ev-075
+          - ev-025
+          - ev-069
+          - ev-080
+          - ev-088
+      open-source:
+        reason:
+          The app is closed (WalletScrutiny 'not verifiable'); only MPC libraries are public (multi-party-ecdsa GPL-3.0,
+          gotham-city review-only).
+        not_higher: The app's own source is not public; only the MPC libraries are.
+        evidence:
+          - ev-016
+          - ev-017
+          - ev-018
+          - ev-019
+      audits:
+        reason:
+          CertiK's review of the app (listed May 2023, about 41 months old), the auditor's own document on the provider's
+          site, reports its finding with fix status and verified fix. Scorpiones 2022 and AppSec 2019 are summaries without
+          findings.
+        not_higher: No report within 24 months.
+        evidence:
+          - ev-075
+          - ev-076
+          - ev-070
+          - ev-074
+          - ev-071
+      track-record:
+        reason:
+          "Positive source: Coinspect's independent research on the app (Android v9.4.1, Dec 2025). No CVE (NVD 'zengo',
+          'kzen') and no customer-data incident in a dated search; BitForge (Aug 2023) and the CertiK issue (2023) were
+          fixed and fall before 2023-10-30."
+        not_higher: No bug-bounty programme naming the mobile app in scope (e-mail disclosure policy only).
+        evidence:
+          - ev-080
+          - ev-079
+          - ev-022
+          - ev-078
+          - ev-076
+      multisig-support:
+        reason: Two-party MPC only, which is not multisig; no multisig or PSBT in all 101 help articles or the terms.
+        not_higher: No multisig of any kind is documented (101 help articles, terms); two-party MPC is not multisig.
+        evidence:
+          - ev-006
+          - ev-089
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 10
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-007
+      - ev-011
+      - ev-012
+      - ev-060
+      - ev-061
+      - ev-063
+      - ev-069
+      - ev-089
+    sub_scores:
+      key-control: 25
+      exportability: 0
+      provider-dependence: 0
+    reasons:
+      key-control:
+        reason:
+          "Two-party MPC: the user cannot sign without Zengo's Server Share, and Zengo stores an encrypted copy of
+          the device share."
+        not_higher: In the default and only wallet type the user cannot sign without Zengo's Server Share.
+        evidence:
+          - ev-006
+          - ev-007
+          - ev-060
+          - ev-069
+      exportability:
+        reason:
+          No seed phrase and no key export; funds leave only by sending. The trustee Master Decryption Key is a contingency
+          recovery path, not an export.
+        not_higher: No backup or key can be exported, not even in Zengo's own format with a conversion tool.
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-089
+      provider-dependence:
+        reason:
+          An e-mail account is required, and the terms allow Zengo to 'temporarily or permanently suspend ... or revoke
+          your account' on suspicion; with every transaction needing Zengo's co-signature and server validation this blocks
+          the balance. The trustee key release covers only Zengo ceasing operations.
+        not_higher: The terms allow Zengo to suspend or revoke the required account, and every transaction needs its co-signature.
+        evidence:
+          - ev-060
+          - ev-063
+          - ev-069
+          - ev-061
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-026
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-031
+      - ev-048
+      - ev-065
+      - ev-081
+      - ev-082
+    sub_scores:
+      subscription-price: 50
+      in-app-fees: null
+    reasons:
+      subscription-price:
+        reason:
+          Core functions are free, but a fresh Bitcoin/Dogecoin address after every transaction ('Private transaction
+          mode') and Theft Guard approval limits are only in paid Zengo Pro.
+        not_higher: Fresh addresses per transaction and Theft Guard approval limits are only in paid Zengo Pro.
+        evidence:
+          - ev-048
+          - ev-026
+          - ev-029
+          - ev-028
+      in-app-fees:
+        reason:
+          "Purchases: the User Agreement states Zengo's own fee is disclosed in-app at or before the transaction, without
+          a published schedule. Swaps: two provider statements conflict, a 0.5 % processing fee plus spread (swap page) versus
+          an 'exchange fee of up to 4 %' (help centre), which decides the band if it is Zengo's own fee. No quote was recorded,
+          so the lowest band is not known: not rated."
+        evidence:
+          - ev-065
+          - ev-082
+          - ev-081
+          - ev-031
+          - ev-030
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-032
+      - ev-034
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-038
+      - ev-039
+      - ev-041
+      - ev-064
+      - ev-066
+      - ev-091
+      - ev-092
+      - ev-093
+      - ev-094
+      - ev-095
+      - ev-098
+      - ev-099
+    sub_scores:
+      provider-jurisdiction: 75
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Zengo Ltd. (515857845) is verified in the Israeli companies register; the terms name it and Israeli law; the
+          privacy policy names Prighter (Vienna) as GDPR Art. 27 representative.
+        not_higher: No EU contracting entity.
+        evidence:
+          - ev-041
+          - ev-064
+          - ev-066
+      built-in-services-compliance:
+        reason:
+          'BaFin finds (14 Nov 2025) that Changelly offers crypto-asset services in Germany without authorisation, also
+          via its app; whether Zengo shows Changelly for a German location is not recorded (ruling 1): not rated (rule 6).
+          The ETH staking provider is not named and its screen was not observed (ruling 4b); Swaps XYZ Ltd (BVI) states no
+          licence and is not in ESMA or BaFin. No EU warning names Zengo.'
+        evidence:
+          - ev-032
+          - ev-035
+          - ev-036
+          - ev-037
+          - ev-038
+          - ev-039
+          - ev-093
+          - ev-091
+          - ev-092
+          - ev-094
+          - ev-095
+          - ev-034
+          - ev-098
+          - ev-099
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-11-06'
+  privacy:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-044
+      - ev-045
+      - ev-047
+      - ev-058
+      - ev-060
+      - ev-067
+      - ev-068
+      - ev-089
+      - ev-097
+    sub_scores:
+      telemetry: 0
+      address-handling: 0
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          The App Store label lists identifiers and usage data 'used to track you', Play declares sharing of e-mail,
+          purchase history and device IDs, and Exodus finds Adjust, AppsFlyer, Braze and Segment; no analytics opt-out.
+        not_higher:
+          The App Store label declares identifiers and usage data used to track, and Exodus finds Adjust, AppsFlyer,
+          Braze and Segment.
+        evidence:
+          - ev-045
+          - ev-044
+          - ev-067
+          - ev-058
+          - ev-097
+      address-handling:
+        reason:
+          An e-mail account is required and the privacy policy states Zengo collects all transactions connected to the
+          user's public key, linking addresses to the account by default.
+        not_higher: The required e-mail account is linked to all transactions of the user's public key by default.
+        evidence:
+          - ev-060
+          - ev-067
+          - ev-047
+      network-connections:
+        reason:
+          The privacy policy names Google Analytics, AppsFlyer and Amplitude as tools that 'track and monitor' app use,
+          and the recorded search of policy and help centre found no opt-out except for promotional e-mail. Adjust, Braze,
+          Bugsnag and Segment are unnamed.
+        not_higher:
+          No opt-out from the named trackers Google Analytics, AppsFlyer and Amplitude was found (policy and help
+          centre).
+        evidence:
+          - ev-067
+          - ev-068
+          - ev-058
+          - ev-089
+          - ev-097
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-02'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-008
+      - ev-055
+      - ev-057
+      - ev-059
+      - ev-069
+      - ev-080
+      - ev-085
+      - ev-086
+      - ev-087
+      - ev-089
+      - ev-096
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 75
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-057
+      error-tolerance:
+        reason:
+          "The sending article mentions a summary screen without saying whether the full address and amount are shown,
+          and Coinspect has no such check (lead's ruling: null). Coinspect (v9.4.1) shows approvals without spender or amount
+          and raw EIP-712 data."
+        evidence:
+          - ev-096
+          - ev-085
+          - ev-080
+          - ev-086
+      recovery-flow:
+        reason:
+          "The recovery kit (e-mail plus cloud recovery file) must be created before the first deposit: the provider's
+          own backup written before funding (floor on the documentation; no test)."
+        not_higher: The wallet can be funded without a guided check of the whole backup (for example a dry-run restore).
+        evidence:
+          - ev-008
+          - ev-057
+          - ev-087
+          - ev-069
+      documentation:
+        reason:
+          Current help centre (15 articles updated in 2026) in English only, app interface English only, 24/7 chat and
+          e-mail support.
+        not_higher: Documentation and app interface are in English only.
+        evidence:
+          - ev-089
+          - ev-059
+          - ev-055
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-010
+      - ev-013
+      - ev-061
+      - ev-062
+      - ev-090
+    reasons:
+      recovery:
+        reason:
+          Recovery uses Zengo's own scheme (e-mail, cloud recovery file, optional FaceLock, Zengo-held shares); the
+          terms document a trustee release of a Master Decryption Key as a path without Zengo. The Q4 2026 trustee letter
+          confirms only Zengo's financial ability and does not describe the escrow.
+        not_higher: No standard seed.
+        evidence:
+          - ev-008
+          - ev-010
+          - ev-013
+          - ev-061
+          - ev-062
+          - ev-090
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-051
+      - ev-052
+      - ev-059
+      - ev-087
+      - ev-089
+    reasons:
+      compatibility:
+        reason: Bitcoin, Ethereum and EVM L2s, Solana, Tron, XRP, TON and Tezos on Android and iOS; WalletConnect exists.
+        not_higher: No hardware-wallet support is documented (full-text search).
+        evidence:
+          - ev-051
+          - ev-052
+          - ev-087
+          - ev-089
+          - ev-059
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

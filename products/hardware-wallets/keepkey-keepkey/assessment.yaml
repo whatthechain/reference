@@ -1,0 +1,334 @@
+product_id: hardware-wallets/keepkey-keepkey
+method_version: 1.5.0
+criteria:
+  security:
+    score: 39
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-019
+      - ev-020
+      - ev-026
+      - ev-029
+      - ev-030
+      - ev-078
+      - ev-088
+      - ev-089
+    sub_scores:
+      secure-element: 0
+      open-source: 100
+      audits: 0
+      track-record: 25
+      multisig-support: 75
+    reasons:
+      secure-element:
+        reason:
+          Keys are held in a general-purpose STM32F205 (maker). Kraken's published voltage-glitching attack (2019) extracts
+          the encrypted seed in about 15 minutes, followed by PIN brute force, and Kraken states it cannot be fixed without
+          a hardware redesign.
+        not_higher: The Kraken glitching attack on current devices is not mitigated in the device itself.
+      open-source:
+        reason:
+          Firmware (LGPL-3.0) and KeepKey Vault (MIT) are public, and WhatTheChain reproduced the current release v7.14.1
+          byte-for-byte with the maker's Docker build.
+      audits:
+        reason: No third-party audit report found after a recorded search; the maker points only to independent research.
+        not_higher: No maker statement of an independent audit of the device or its firmware.
+      track-record:
+        reason:
+          Kraken's glitching seed extraction (theft with physical access, so critical) remains unfixed on current hardware
+          but has a published mitigation (passphrase). All CVEs and Reitter findings were disclosed before the 36-month window
+          (latest Jan 2023).
+        not_higher: The Kraken glitching seed extraction is unfixed on current hardware; only a passphrase mitigates it.
+      multisig-support:
+        reason: Sparrow, Electrum, Specter and Nunchuk name the KeepKey as a multisig signer.
+        not_higher: It cannot register descriptors or policies (HWI).
+    basis:
+      secure-element:
+        status: provider_states_none
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-12'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 5
+        checked_on: '2026-10-14'
+  control:
+    score: 69
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. On-device generation with no service receiving key material (maker
+      docs and firmware code, ev-032, ev-082, ev-083) is confirmed by WalletScrutiny (ev-033); the BIP-39 paths and external
+      recovery by walletsrecovery.org (ev-031); Bitcoin-only independent support by the coordinators' own source (ev-030,
+      ev-090). No sub-score changed."
+    evidence:
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-038
+      - ev-040
+      - ev-082
+      - ev-083
+      - ev-090
+      - ev-033
+    sub_scores:
+      key-control: 75
+      exportability: 75
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Seed generated on the device (internal entropy mixed with host entropy) and shown only on the device; no service
+          receives key material.
+        not_higher:
+          The maker's Vault does not use the firmware's display_random option and there is no dice input, so the
+          user cannot verify or add entropy in the default setup.
+      exportability:
+        reason: BIP-39 with standard BIP-44 derivation; walletsrecovery.org marks external recovery documented.
+        not_higher: Restore is not documented in wallets of two other makers, each named.
+      provider-dependence:
+        reason:
+          No account; Bitcoin works with Sparrow, Electrum, Specter, Wasabi and Nunchuk, but Ethereum-compatible and
+          other families need KeepKey Vault and its Pioneer API.
+        not_higher: No independent program names KeepKey for Ethereum-compatible or other non-Bitcoin families.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 6
+        checked_on: '2026-10-14'
+  cost:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-079
+      - ev-080
+    sub_scores:
+      device-price: 100
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason: 'USD 59.95 excl. German VAT = EUR 53.58 at the ECB rate, EUR 63.77 with VAT: at most 80.'
+      in-app-fees:
+        reason:
+          Swaps show provider and network fees per quote, but quotes carry an affiliate-fee field whose level is not
+          published.
+        not_higher: The level of the affiliate fee in each quote is not published.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  regulatory:
+    score: 50
+    confidence: low
+    evidence:
+      - ev-043
+      - ev-045
+      - ev-046
+      - ev-048
+      - ev-049
+      - ev-085
+      - ev-086
+    sub_scores:
+      manufacturer-jurisdiction: null
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason:
+          Key Hodlers, LLC (Delaware law) is named; the only official entry opened is a Colorado foreign-LLC record
+          withdrawn in 2022, which does not verify the entity today; Delaware and Wyoming registers were not queried (CAPTCHA).
+          Not checked in the home register, so not rated.
+      built-in-services-compliance:
+        reason:
+          Swap providers are named (THORChain, Mayachain, Relay, 0x, ChainFlip, ShapeShift) and none was found in the
+          MiCA register; no buy or sell provider is integrated.
+        not_higher:
+          None of the six swap providers is found in an official register, and the evidence does not settle whether
+          these non-custodial protocols need a licence.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+  privacy:
+    score: 50
+    confidence: low
+    evidence:
+      - ev-038
+      - ev-039
+      - ev-050
+      - ev-075
+      - ev-076
+      - ev-077
+      - ev-087
+    sub_scores:
+      telemetry: 50
+      address-handling: null
+      network-connections: 50
+    reasons:
+      telemetry:
+        reason:
+          KeepKey Vault 1.6.1 code posts performance telemetry to api.keepkey.info by default and registers a random
+          'vault:<UUID>' key at start-up; the only switch is offline mode.
+        not_higher:
+          The app registers a random 'vault:<UUID>' key with api.keepkey.info at start-up, and the telemetry is
+          not shown to be limited to anonymised crash or usage data.
+      address-handling:
+        reason:
+          Maker backend learns xpub-based descriptors by default and an own Bitcoin node is configurable, but fresh-address
+          behaviour and other families are undocumented and sync was not observed.
+      network-connections:
+        reason:
+          Hosts seen in the 2026-10-12 traffic test (api.keepkey.info, GitHub, Google Fonts) are named in docs or notices
+          and no unnamed host appeared (partial test); no Tor or proxy option.
+        not_higher: KeepKey Vault offers no Tor or proxy setting.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-056
+      - ev-060
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-071
+      - ev-081
+    sub_scores:
+      setup: null
+      error-tolerance: 50
+      recovery-flow: 50
+      documentation: 50
+    reasons:
+      setup:
+        reason: Emulator counted device screens; no time and no first receipt.
+      error-tolerance:
+        reason:
+          'Emulator (7.14.1): full address and amount on the OLED, but unknown EVM contract data is signable by default
+          after a warning (AdvancedMode off).'
+        not_higher: Unknown EVM contract data can be signed by default; blind signing is not off until the user enables it.
+      recovery-flow:
+        reason: The firmware flow has no word check; the desktop wizard's dry-run check offers 'Skip - I'll verify later'.
+        not_higher: The desktop wizard's dry-run check can be skipped.
+      documentation:
+        reason:
+          Current docs in English only (pages updated Sep 2026), ticket and e-mail support; the Vault UI is in DE and
+          ES, the documentation is not.
+        not_higher: Documentation is in English only; no German or Spanish version.
+    basis:
+      setup:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  recovery:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. BIP-39 with optional passphrase from the maker's docs (ev-034,
+      ev-036); confirmed by walletsrecovery.org (ev-031) and the WhatTheChain emulator restore test (ev-072). Score unchanged."
+    evidence:
+      - ev-031
+      - ev-034
+      - ev-036
+      - ev-072
+    reasons:
+      recovery:
+        reason:
+          BIP-39 with optional passphrase; external recovery documented on walletsrecovery.org; restore tested on the
+          emulator.
+        not_higher: No multi-share backup (SLIP-39 or codex32).
+        evidence:
+          - ev-031
+          - ev-034
+          - ev-036
+          - ev-072
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+  compatibility:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. Sparrow, Electrum, Specter, Wasabi and Nunchuk confirmed by their
+      own source (ev-030, ev-090) against the maker's coin and platform pages (ev-053, ev-063). Score unchanged."
+    evidence:
+      - ev-030
+      - ev-053
+      - ev-063
+      - ev-090
+    reasons:
+      compatibility:
+        reason: At least three independent programs (Sparrow, Electrum, Specter, Wasabi, Nunchuk).
+        not_higher: No Android support recorded (Google Play 'SOON').
+        evidence:
+          - ev-030
+          - ev-053
+          - ev-063
+          - ev-090
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-14'

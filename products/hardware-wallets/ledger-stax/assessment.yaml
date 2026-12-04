@@ -1,0 +1,350 @@
+product_id: hardware-wallets/ledger-stax
+method_version: 1.5.0
+criteria:
+  security:
+    score: 61
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-008
+      - ev-010
+      - ev-014
+      - ev-017
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-031
+      - ev-034
+      - ev-035
+      - ev-088
+      - ev-089
+      - ev-090
+      - ev-091
+      - ev-111
+      - ev-112
+    sub_scores:
+      secure-element: 100
+      open-source: 25
+      audits: 50
+      track-record: 50
+      multisig-support: 100
+    reasons:
+      secure-element:
+        reason:
+          ST33K1M5 matched by model to the EAL6+ chip certificate; ANSSI-CSPN-2025/03 is a valid device-level certificate
+          for the Stax (to 25 Apr 2028, SE ST33K1M5C) with penetration tests finding no exploitable vulnerability; no key-extraction
+          attack on current devices recorded. It covers SE firmware 1.1.0, not 1.11.0.
+      open-source:
+        reason: Ledger OS on the secure element is closed; Ledger Wallet, apps and SDK public.
+        not_higher: The source of Ledger OS, the current firmware on the secure element, is not public.
+      audits:
+        reason:
+          The independent evaluation (CSPN-2025/03, EDSI) is published as a certification report stating outcomes, without
+          a findings list and fix status.
+        not_higher: No audit report with findings and their fix status is published; the CSPN reports state only the outcome.
+      track-record:
+        reason:
+          LSB 024 (High per Ledger) 150 days and LSB 025 (approval signed without display) 119 days to fix within 36
+          months.
+        not_higher: LSB 024 and LSB 025 took 150 and 119 days to fix, more than 90 days.
+      multisig-support:
+        reason:
+          Sparrow, Electrum and HWI/Specter name the Stax; policy registration with on-screen receive addresses and
+          change verification.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-12'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'
+  control:
+    score: 50
+    confidence: low
+    rationale:
+      "Confidence pass 2026-11-05: key control 50 is confirmed by Coincover's own page (ev-118). Exportability follows
+      OneKey's and BitBox's restore guides; it conflicts with the earlier reading of 'standard paths', so confidence is
+      low until the committee confirms the reading."
+    evidence:
+      - ev-039
+      - ev-041
+      - ev-082
+      - ev-084
+      - ev-107
+      - ev-108
+      - ev-109
+      - ev-113
+      - ev-118
+      - ev-115
+      - ev-116
+    sub_scores:
+      key-control: 50
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason: Keys from the SE's TRNG; optional Ledger Recover sends encrypted fragments to providers.
+        not_higher:
+          Optional Ledger Recover can receive encrypted seed fragments, so key material can leave the device to
+          Ledger's providers.
+      exportability:
+        reason:
+          BIP-39 backup; OneKey's and BitBox's restore guides show that Ledger's Ethereum (and Solana) account paths
+          keep some assets from restoring in other makers' wallets by default (rule 1); walletsrecovery.org covers Bitcoin
+          paths only.
+        not_higher:
+          Ethereum and Solana accounts use Ledger's own derivation paths, which other makers' wallets do not restore
+          by default.
+        evidence:
+          - ev-115
+          - ev-116
+      provider-dependence:
+        reason:
+          No account. Independent software covers Bitcoin (Sparrow, Electrum, HWI), Solana (Phantom) and Ethereum by
+          brand.
+        not_higher: No independent software is shown for XRP, Cardano, Tron, Polkadot and other families among its 199 apps.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      exportability:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 6
+        checked_on: '2026-10-14'
+  cost:
+    score: 25
+    confidence: medium
+    evidence:
+      - ev-044
+      - ev-045
+      - ev-047
+      - ev-048
+    sub_scores:
+      device-price: 25
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason: 'EUR 399 incl. VAT (Stax + Recovery Key, the only variant): above 250, at most 400.'
+        not_higher: EUR 399 for the only variant (Stax with Recovery Key), above EUR 250.
+      in-app-fees:
+        reason: Undisclosed 'Ledger Fees' reserved in the terms.
+        not_higher: Ledger publishes no percentage for its own 'Ledger Fees'; whether quotes show them was not measured.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  regulatory:
+    score: 70
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: the entity is verified in an official register and the providers'
+      status rests on the ESMA MiCA register, re-read today with the same result; register and maker statements are independent
+      sources."
+    evidence:
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-054
+      - ev-055
+      - ev-117
+    sub_scores:
+      manufacturer-jurisdiction: 100
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason: Ledger SAS verified in SIRENE/RNE; terms name it and French law.
+      built-in-services-compliance:
+        reason: Providers named; several not found in the MiCA register.
+        not_higher:
+          Transak, Mercuryo, Changelly, Velora, 1inch, Kiln, Lido and other providers were not found in the MiCA
+          register.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 15
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: every sub-score rests on WhatTheChain's traffic test of the companion
+      software (and, for telemetry, the maker's policy and the Exodus Privacy report as an independent source), so each value
+      is confirmed by a WhatTheChain test."
+    evidence:
+      - ev-060
+      - ev-061
+      - ev-064
+      - ev-066
+      - ev-099
+      - ev-100
+      - ev-101
+      - ev-110
+    sub_scores:
+      telemetry: 0
+      address-handling: 50
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          With analytics off by default, Braze (a third-party engagement platform) still received a session-start event
+          with device data at first start before any consent, contrary to the consent-based analytics the policy describes;
+          Exodus finds AdMob and Firebase Analytics.
+        not_higher: Braze receives a session-start event and device data before consent, contrary to the policy.
+      address-handling:
+        reason: Fresh addresses; all addresses go to Ledger's explorer; no own node in Ledger Wallet.
+        not_higher: Ledger Wallet cannot connect to the user's own node or server.
+      network-connections:
+        reason:
+          Braze and Firebase are contacted at start with analytics off (default), so the setting does not disable these
+          tracking endpoints; third parties are unnamed in the policy; no Tor or proxy.
+        not_higher: Braze and Firebase are still contacted with analytics switched off.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      address-handling:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: 82
+    confidence: medium
+    evidence:
+      - ev-069
+      - ev-077
+      - ev-093
+      - ev-094
+      - ev-095
+      - ev-097
+      - ev-098
+      - ev-103
+      - ev-104
+      - ev-105
+      - ev-106
+    sub_scores:
+      setup: null
+      error-tolerance: 75
+      recovery-flow: null
+      documentation: 100
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test.
+      error-tolerance:
+        reason: Full address and amount; blind signing off by default.
+        not_higher: Not every contract/token transaction clear-signed and no change-outside-wallet warning.
+      recovery-flow:
+        reason:
+          Ledger's setup article has the user confirm 'each requested word' without stating how many, and shows no skip;
+          whether the whole backup is checked needs a test on a unit.
+      documentation:
+        reason: Current EN/DE/ES help centre (OS 1.11.0), app in EN/DE/ES, ticket and e-mail support.
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  recovery:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: passphrase option and recovery without the maker rest on the maker's
+      documents and are confirmed by walletsrecovery.org (re-read today, unchanged) and by two other makers' restore guides
+      (OneKey, BitBox); no multi-share standard, as before."
+    evidence:
+      - ev-079
+      - ev-080
+      - ev-081
+      - ev-082
+      - ev-114
+      - ev-115
+      - ev-116
+    reasons:
+      recovery:
+        reason: BIP-39 with passphrase and documented external recovery; Recover and Recovery Key are maker formats.
+        not_higher: No multi-share backup in a published standard (SLIP-39 or codex32).
+        evidence:
+          - ev-079
+          - ev-080
+          - ev-081
+          - ev-082
+          - ev-114
+          - ev-115
+          - ev-116
+    basis:
+      recovery:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 100
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: the deciding facts rest on the maker's own documentation and
+      are confirmed by the independent programs' own source or docs recorded in the evidence (the independent party for this
+      criterion)."
+    evidence:
+      - ev-083
+      - ev-084
+      - ev-112
+      - ev-113
+    reasons:
+      compatibility:
+        reason:
+          Sparrow, Electrum, Phantom and HWI/Specter name the Stax; all five operating systems and Bitcoin, Ethereum-compatible
+          and further families.
+        evidence:
+          - ev-083
+          - ev-084
+          - ev-112
+          - ev-113
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-11-05'

@@ -1,0 +1,1124 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/trezor-safe-3
+items:
+  - id: ev-001
+    statement:
+      Trezor data firmware indexes list 19 releases for model t2b1 (Safe 3 rev. A, from 2.6.3)
+      and 16 for t3b1 (Safe 3 rev. B, from 2.8.3), the latest being 2.12.5 for both.
+    sources:
+      - src-trezor-data-firmware-releases-t2b1
+      - src-trezor-data-firmware-releases-t3b1
+    retrieved_on: '2026-10-09'
+    url: https://data.trezor.io/firmware/t3b1/releases.json
+  - id: ev-002
+    statement:
+      'core/CHANGELOG.md dates firmware 2.12.5 to 16 September 2026 (previous: 2.12.4 of 19 Aug
+      2026, 2.12.2 of 22 Jul 2026); the git tag core/v2.12.5 points to a commit dated 31 Aug 2026. Core
+      firmware covers Model T and Safe 3, 5 and 7.'
+    sources:
+      - src-github-trezor-firmware-core-changelog
+      - src-github-trezor-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trezor/trezor-firmware/blob/main/core/CHANGELOG.md
+  - id: ev-003
+    statement:
+      The Trezor Safe 3 product page (9 Oct 2026) carries a schema.org offer for SKU SLATS3 with
+      availability InStock, seller Trezor company s.r.o., price 59 USD.
+    sources:
+      - src-trezor-safe-3-product-page
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/trezor-safe-3
+  - id: ev-004
+    statement:
+      The Trezor Safe 3 product page offer lists unit prices of 59 EUR, 59 USD, 49 GBP and 49 CHF
+      (among other currencies) on 9 Oct 2026; the page does not state whether the prices include VAT or
+      which country storefront each currency serves.
+    sources:
+      - src-trezor-safe-3-product-page
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/trezor-safe-3
+  - id: ev-005
+    statement:
+      Trezor's support page states that the official shop ships to over 200 countries and territories
+      and that the country list is the drop-down shown at checkout; the list itself is not published on
+      the page (checkout not opened).
+    sources:
+      - src-trezor-shipping-countries
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/support/logistics/shipping-delivery/countries-we-ship-to
+  - id: ev-006
+    statement:
+      Trezor's delivery-times page describes delivery within the UK (Royal Mail via ShipMonk),
+      within the USA (USPS, UPS, FedEx and others), within the EU (Packeta named for Czechia, Slovakia,
+      Poland and Germany; PPL, GLS, DHL, UPS 'depending on country') and to non-EU countries (DHL, UPS).
+    sources:
+      - src-trezor-delivery-times
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/support/logistics/shipping-delivery/expected-delivery-times
+  - id: ev-007
+    statement: The Trezor Safe 3 product page states 'Secure Element protected' and 'Certified Chip EAL6+'.
+    sources:
+      - src-trezor-safe-3-product-page
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/trezor-safe-3
+  - id: ev-008
+    statement:
+      Trezor's article 'Secure Elements in Trezor Safe devices' states that Trezor Safe 3 uses
+      the Infineon OPTIGA Trust M (V3); the secure element stores a secret released only on the correct
+      PIN, which with the PIN encrypts the private keys stored on the main chip; it is erased after 16 incorrect
+      PIN attempts; it also stores a device certificate and contributes entropy.
+    sources:
+      - src-trezor-kb-secure-elements
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/learn/security-privacy/how-trezor-keeps-you-safe/secure-elements-in-trezor-safe-devices
+  - id: ev-009
+    statement:
+      The same article states that the secure element in Safe 3 and Safe 5 is certified to Common
+      Criteria EAL6+; it names no certificate number, scheme or certification body, so the claim covers
+      the chip, not the device.
+    sources:
+      - src-trezor-kb-secure-elements
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/learn/security-privacy/how-trezor-keeps-you-safe/secure-elements-in-trezor-safe-devices
+  - id: ev-010
+    statement:
+      A search of the Common Criteria portal certified-products CSV (9 Oct 2026) for 'OPTIGA' returned
+      Infineon OPTIGA TPM certificates (BSI, EAL4+) but no entry named 'OPTIGA Trust M'; the certificate
+      behind the maker's EAL6+ statement was not identified.
+    sources:
+      - src-ccportal-certified-products-csv
+    retrieved_on: '2026-10-09'
+    url: https://www.commoncriteriaportal.org/products/certified_products.csv
+  - id: ev-011
+    statement:
+      WalletScrutiny's Trezor Safe 3 review quotes the maker that no code runs on the secure element
+      and that it only stores a secret used to decrypt the recovery seed; WalletScrutiny concludes the secure
+      element neither generates nor knows the seed.
+    sources:
+      - src-walletscrutiny-hw-trezorsafe3
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/trezorSafe3/
+  - id: ev-012
+    statement:
+      The Trezor Safe 3 product page lists a 180 MHz ARM Cortex-M4 processor, a 0.96-inch monochrome
+      OLED (128 x 64), two buttons, USB-C, no Bluetooth.
+    sources:
+      - src-trezor-safe-3-product-page
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/trezor-safe-3
+  - id: ev-013
+    statement:
+      Trezor's vulnerability page 'Donjon's Trezor Safe 3 evaluation' (reported 12 Nov 2024) states
+      that Ledger Donjon reused a previously known attack to bypass some supply-chain countermeasures of
+      Trezor Safe 3 and that Safe 5 is not affected because of its newer microcontroller.
+    sources:
+      - src-trezor-vuln-donjon-safe-3-evaluation
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/vulnerability/donjon-s-trezor-safe-3-evaluation
+  - id: ev-014
+    statement:
+      The trezor-firmware README names core as the firmware for Trezor T, Safe 3, Safe 5 and Safe
+      7; LICENSE.md licenses core under GPL-3.0 (crypto mostly MIT, common and python LGPL-3.0); the latest
+      commit on main is dated 9 Oct 2026.
+    sources:
+      - src-github-trezor-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trezor/trezor-firmware
+  - id: ev-015
+    statement:
+      "The maker's reproducible-build document (last changed 5 Sep 2026) gives a Docker build
+      per version tag (build-docker.sh) for model T2B1 (Safe 3 rev. A) and T3B1 (Safe 3 rev. B) and a verification
+      method: zero the 65-byte signature in the official image and compare hashes with the local build."
+    sources:
+      - src-github-trezor-firmware-reproducible-build-doc
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trezor/trezor-firmware/blob/main/docs/common/reproducible-build.md
+  - id: ev-016
+    statement:
+      WalletScrutiny's Trezor Safe 3 page (last updated 9 Oct 2026) shows the verdict 'sourceavailable'
+      and 'Passed all 10 tests'; no firmware version is marked reproducible on the page.
+    sources:
+      - src-walletscrutiny-hw-trezorsafe3
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/trezorSafe3/
+  - id: ev-017
+    statement:
+      The Trezor Suite repository (desktop, web and mobile companion app) is licensed under the
+      Trezor Reference Source License (T-RSL), which allows reference use in read-only form and is not an
+      OSI-approved open-source licence; latest release tag v26.9.3.
+    sources:
+      - src-github-trezor-suite-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trezor/trezor-suite
+  - id: ev-018
+    statement:
+      Besides the Ledger Donjon evaluation summarised on Trezor's security portal (12 Nov 2024),
+      no published third-party audit report of the Safe 3 firmware or of Trezor Suite was found; Trezor's
+      linked blog post (blog.trezor.io) returned HTTP 403.
+    sources:
+      - src-trezor-vuln-donjon-safe-3-evaluation
+      - src-trezor-security-portal
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/vulnerability/donjon-s-trezor-safe-3-evaluation
+  - id: ev-019
+    statement:
+      Trezor's security portal runs a bug bounty covering devices and firmware, Trezor Suite and
+      Connect, Blockbook backends and trezor.io; rewards range from 0-2,000 USD (low) to 1,000-100,000 USD
+      (critical), with 'no upper limit' in exceptionally disastrous cases; reports go to security@satoshilabs.com.
+    sources:
+      - src-trezor-security-portal
+      - src-github-trezor-firmware-repo
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/security
+  - id: ev-020
+    statement:
+      The security portal lists 58 resolved vulnerabilities from 30 Jul 2014 to 16 Aug 2026 with
+      report dates; most entries since 2026 do not name the affected models or the fixing version.
+    sources:
+      - src-trezor-security-portal
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/security
+  - id: ev-021
+    statement:
+      NVD CVE-2026-65058 (published 21 Jul 2026, status Awaiting Analysis, CVSS 3.1 5.3 Medium)
+      states that Trezor Safe 3, Safe 5 and Safe 7 firmware confirmed only the first calldata chunk in Ethereum
+      sign_tx flows, fixed in commit 70c9b0c (author date 14 Feb 2026); core/CHANGELOG 2.11.0 (18 Mar 2026)
+      lists 'Confirm all data during Ethereum transaction hashing'. The report date is not public, so days
+      to fix cannot be computed; the CVE was published 125 days after the fixed release.
+    sources:
+      - src-nvd-cve-2026-65058
+      - src-github-trezor-firmware-fix-70c9b0c
+      - src-github-trezor-firmware-core-changelog
+    retrieved_on: '2026-10-09'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2026-65058
+  - id: ev-022
+    statement:
+      "Trezor's page on a BIP-39 side channel (reported 24 Sep 2025) states that Model T, Safe
+      3 and Safe 5 with universal firmware and a BIP-39 backup were affected (not Safe 7, not bitcoin-only
+      firmware, not SLIP-39 backups), exploitable only with physical possession of an unlocked device; core/CHANGELOG
+      2.10.0 (21 Jan 2026) lists the fix: 119 days from report to fixed release. NVD lists it as CVE-2025-69893
+      (CVSS 3.1 4.6)."
+    sources:
+      - src-trezor-vuln-bip39-side-channel
+      - src-github-trezor-firmware-core-changelog
+      - src-nvd-cve-2025-69893
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/vulnerability/fix-side-channel-in-bip-39-mnemonic-processing-when-unlocked
+  - id: ev-023
+    statement:
+      "Trezor's page 'Bug in multisig verification' (reported 10 Jan 2026) names Model T, Safe
+      3, Safe 5 and Safe 7: a misleading fee-bump confirmation in a multisig wallet if one signer and the
+      other signers' Suite were compromised; core/CHANGELOG 2.11.0 (18 Mar 2026) lists 'Fixed bug in multisig
+      verification': 67 days from report to fixed release."
+    sources:
+      - src-trezor-vuln-multisig-verification
+      - src-github-trezor-firmware-core-changelog
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/vulnerability/bug-in-multisig-verification
+  - id: ev-024
+    statement:
+      'Firmware issues on the portal without model tags, matched by WhatTheChain to core/CHANGELOG
+      security entries that carry no model tag (so they apply to all core models): EIP-712 domain spoofing
+      (reported 21 Mar 2026, fix in 2.12.0 of 21 May 2026, 61 days); Solana ALT recipient mismatch and account
+      misclassification (6 Apr 2026, 2.12.0, 45 days); missing output confirmation in RBF and unverifiable
+      CoinJoin external inputs (7 May 2026, 2.12.2 of 22 Jul 2026, 76 days); Solana token-transfer ALT recipient
+      spoofing (1 Jun 2026, 2.12.2, 51 days).'
+    sources:
+      - src-trezor-vuln-eip712-domain-spoofing
+      - src-trezor-vuln-solana-alt-recipient
+      - src-trezor-vuln-rbf-missing-output-confirmation
+      - src-trezor-vuln-coinjoin-external-inputs
+      - src-github-trezor-firmware-core-changelog
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/security
+  - id: ev-025
+    statement:
+      Trezor's page (reported 26 Nov 2023) states that Trezor Safe 3 returned the ECDHSessionKey
+      (SSH function) without the address confirmation screens; fixed in firmware 2.6.4.
+    sources:
+      - src-trezor-vuln-safe-3-ecdh-session-key
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/vulnerability/missing-confirmation-in-the-ecdh-session-key-call
+  - id: ev-026
+    statement:
+      NVD keyword searches on 9 Oct 2026 returned 6 results for 'trezor' (including CVE-2026-65058,
+      CVE-2025-69893 and a 2024 Trust Wallet CVE about misuse of the trezor-crypto library), 2 for 'trezor
+      safe' and none for 'satoshilabs'.
+    sources:
+      - src-nvd-search-trezor
+      - src-nvd-search-trezor-safe
+      - src-nvd-search-satoshilabs
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=trezor
+  - id: ev-027
+    statement:
+      "Trezor's blog (13 Aug 2026, updated 4 Sep 2026) reports a breach at shipping provider ShipMonk
+      exposing customer order data: 11,742 customers with full exposure and 1,947 with partial exposure,
+      plus about 67,000 US customers from orders of Nov 2019 to Aug 2021 that the maker says should have
+      been deleted."
+    sources:
+      - src-trezor-blog-shipmonk-incident
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/blog/news/recent-customer-data-exposed-in-shipping-provider-incident
+  - id: ev-028
+    statement:
+      Trezor's blog (10 Sep 2026, updated 17 Sep 2026) reports that on 9 Sep 2026 an attacker used
+      Trezor's account at newsletter provider Brevo to send a phishing email asking for wallet backups to
+      about 347,000 subscribers and exported 347,149 email addresses; the maker states about 2,500 people
+      clicked before the domain was blocked.
+    sources:
+      - src-trezor-blog-brevo-incident
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/blog/news/security-incident-at-brevo-our-third-party-email-provider
+  - id: ev-029
+    statement:
+      The HWI device support table column 'Trezor Model T, Safe 3, Safe 5' marks P2SH, P2SH-P2WSH
+      and P2WSH multisig inputs, Taproot inputs (with a footnote) and 'Display on device screen' as supported;
+      HWI's trezorlib models.py lists T2B1 and T3B1 as Safe 3.
+    sources:
+      - src-github-hwi-device-support-table
+      - src-github-hwi-trezorlib-models
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitcoin-core/HWI/blob/master/docs/devices/index.rst
+  - id: ev-030
+    statement:
+      Sparrow's drongo library WalletModel.java lists TREZOR_SAFE_3 among supported hardware wallets,
+      with USB connection (hasUsb).
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-09'
+    url: https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/wallet/WalletModel.java
+  - id: ev-031
+    statement:
+      walletsrecovery.org (data last updated 9 Jun 2026) lists Trezor Safe 3 with BIP44, BIP49,
+      BIP84, BIP48 and BIP86 derivations, PSBT (BIP174) yes, output descriptors 'No', BIP39 passphrase optional
+      and external recovery documented (last verified 2 Jun 2026).
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-032
+    statement:
+      Trezor's multisig article states that Trezor Suite does not manage multisig wallets and that
+      a Trezor can be used as a multisig key with third-party wallets such as Electrum, Sparrow or Casa.
+    sources:
+      - src-trezor-kb-multisig
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/learn/supported-assets/bitcoin/multisig-wallets-how-multi-key-security-protects-your-bitcoin
+  - id: ev-033
+    statement:
+      Trezor's third-party apps guide lists, among others, Sparrow, Electrum, Specter, Wasabi,
+      Exodus, MetaMask, Rabby and Monero GUI as wallets that work with Trezor devices.
+    sources:
+      - src-trezor-kb-third-party-apps
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/third-party-wallet-apps/third-party-wallet-apps-dapps
+  - id: ev-034
+    statement:
+      'The official Trezor Safe 3 setup guide (desktop) has 7 steps: install Trezor Suite, connect
+      and check the device, install firmware (the device ships without firmware; Standard or Bitcoin-only),
+      secure-element authenticity check, create the wallet and write down the backup on the device, set
+      a PIN, finish; it gives about 15 minutes.'
+    sources:
+      - src-trezor-kb-get-started-safe-3
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/trezor-devices/trezor-safe-3/get-started-with-the-trezor-safe-3
+  - id: ev-035
+    statement:
+      The Trezor Safe 3 setup guide states that after the backup words are shown on the device,
+      the device asks the user to select specific words from the backup to verify them, and that backup
+      words should never be entered anywhere other than on the device.
+    sources:
+      - src-trezor-kb-get-started-safe-3
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/trezor-devices/trezor-safe-3/get-started-with-the-trezor-safe-3
+  - id: ev-036
+    statement:
+      'The Safe 3 setup guide states that the default backup type depends on the production date:
+      12 words (BIP-39) for 2023 devices, 20 words (SLIP-39) for 2024+ devices; the user can switch to 20
+      words in the dropdown. PIN: at least 4 and up to 50 digits, wallet erased after 16 incorrect attempts.'
+    sources:
+      - src-trezor-kb-get-started-safe-3
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/trezor-devices/trezor-safe-3/get-started-with-the-trezor-safe-3
+  - id: ev-037
+    statement:
+      "The Safe 3 setup guide and product page state that iOS does not support USB-C connections
+      for this device: setup needs Trezor Suite desktop or Android, and the product page says 'No swap,
+      send, setup or device management on iOS'."
+    sources:
+      - src-trezor-kb-get-started-safe-3
+      - src-trezor-safe-3-product-page
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/trezor-devices/trezor-safe-3/get-started-with-the-trezor-safe-3
+  - id: ev-038
+    statement:
+      Trezor's backup-standards article lists for Trezor Safe 3 the default format SLIP-39 20-word
+      single-share (devices from June 2024; BIP-39 12-word before) and the supported formats BIP-39 (12
+      and 24 words) and SLIP-39 (20-word single-share and multi-share); it states BIP-39 backups are widely
+      supported by other wallets and that BIP-39 cannot be converted to SLIP-39.
+    sources:
+      - src-trezor-kb-wallet-backup-standards
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/learn/security-privacy/personal-security-standards/understanding-trezor-wallet-backups-12-20-or-24-words
+  - id: ev-039
+    statement:
+      Trezor's third-party apps guide states that for the SLIP-39 (Multi-share/20-word) standard,
+      Rabby, Wasabi and Sparrow can be used to recover funds without a Trezor device.
+    sources:
+      - src-trezor-kb-third-party-apps
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/third-party-wallet-apps/third-party-wallet-apps-dapps
+  - id: ev-040
+    statement:
+      The Trezor Safe 3 product page lists passphrase and PIN entry on the device and 12-, 20-
+      and 24-word backups with advanced Multi-share Backup.
+    sources:
+      - src-trezor-safe-3-product-page
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/trezor-safe-3
+  - id: ev-041
+    statement:
+      The official recovery guide for Trezor Safe 3 has the user start recovery in Trezor Suite
+      and enter the words on the device; for Multi-share Backup the device supports staggered entry of shares
+      across sessions.
+    sources:
+      - src-trezor-kb-recover-safe-3
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/backups-recovery/general-standards/recover-wallet-on-trezor-safe-3
+  - id: ev-042
+    statement:
+      The official 'Check backup' guide for Trezor Safe 3 describes a dry-run recovery started
+      from Trezor Suite device settings, in which the device compares the entered backup with the stored
+      one and shows whether they match; it is described as optional and suggested before wiping or updating.
+    sources:
+      - src-trezor-kb-check-backup-safe-3
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/backups-recovery/general-standards/check-backup-on-trezor-safe-3
+  - id: ev-043
+    statement:
+      Trezor's guide on own nodes states that Trezor Suite by default connects to open-source Blockbook
+      servers run by Trezor, and that users can set a custom Blockbook server (all Blockbook coins) or a
+      custom Electrum server (Bitcoin only) on desktop and mobile.
+    sources:
+      - src-trezor-kb-own-node
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/trezor-suite/connect-trezor-suite-to-your-own-node
+  - id: ev-044
+    statement:
+      The Trezor Safe 3 setup guide states that the device ships without firmware and that Trezor
+      Suite installs it during setup, followed by a secure-element authenticity check run from Suite.
+    sources:
+      - src-trezor-kb-get-started-safe-3
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/trezor-devices/trezor-safe-3/get-started-with-the-trezor-safe-3
+  - id: ev-045
+    statement:
+      "Trezor's Trade guide lists the integrated providers: buy (Anycoin, Banxa, BTC Direct, Mercuryo,
+      MoonPay, Paybis, Revolut, Topper), sell (Banxa, BTC Direct, MoonPay), CEX swap (ChangeHero, Changelly,
+      ChangeNOW, Godex, SideShift.ai), DEX swap (1inch, LI.FI) and concierge trades over EUR/USD 50,000
+      (BTC Direct); it states fees are dynamic, cannot be shown in advance and are included in the difference
+      between input and output amounts."
+    sources:
+      - src-trezor-kb-trade
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/sending-receiving-staking-funds/trading-crypto-in-trezor-suite/trade-crypto-in-trezor-suite
+  - id: ev-046
+    statement:
+      Trezor Suite Terms of Use (last updated 1 Jan 2026), clause 5.6, state that third-party service
+      fees are charged by the respective Provider and shown before confirmation and that 'Trezor Company
+      will not charge you any fees for the use of the Third-party services'.
+    sources:
+      - src-trezor-suite-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/documents/suite_terms_of_use.pdf
+  - id: ev-047
+    statement:
+      The Trezor Suite source (develop branch, 9 Oct 2026) defines an offer line 'Trezor fee (incl.)'
+      with the tooltip 'This is Trezor's fee to facilitate your trade (already included in your offer)'
+      (suite/intl/src/messages.ts, TR_TRADING_TREZOR_FEE; used in TradingTrezorFeeInfoItem.tsx); this conflicts
+      with Suite Terms clause 5.6 (contested; whether and when the line is shown was not tested).
+    sources:
+      - src-github-trezor-suite-trading-fee-strings
+      - src-trezor-suite-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trezor/trezor-suite/blob/develop/suite/intl/src/messages.ts
+  - id: ev-048
+    statement:
+      Trezor's ETH staking guide states that staking in Trezor Suite goes through Everstake (minimum
+      0.01 ETH), that staked ETH sits in Everstake's pool and is no longer secured directly by the Trezor,
+      and that users should check Everstake's terms and fees.
+    sources:
+      - src-trezor-kb-staking-eth
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/sending-receiving-staking-funds/staking-assets-in-trezor-suite/staking-ethereum-eth-in-trezor-suite
+  - id: ev-049
+    statement:
+      trezor.io's terms page names Trezor Company s.r.o., Kundratka 2359/17a, 180 00 Prague 8 -
+      Libeň, Czech Republic, company ID 02440032, VAT ID CZ02440032.
+    sources:
+      - src-trezor-terms-of-use-page
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/terms-of-use
+  - id: ev-050
+    statement:
+      'The Czech ARES register lists Trezor Company s.r.o. (IČO 02440032, legal form s.r.o.), registered
+      office Kundratka 2359/17a, Praha 8, entered on 12 Dec 2013 under file C 219483 at the Municipal Court
+      in Prague; name until 30 Sep 2021: SatoshiLabs s.r.o.; shareholders include SatoshiLabs Group a.s.
+      (IČO 08685916).'
+    sources:
+      - src-ares-cz-02440032
+    retrieved_on: '2026-10-09'
+    url: https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty-vr/02440032
+  - id: ev-051
+    statement:
+      Trezor Product Terms of Use (last updated 1 Dec 2025), clause 11, and the Trezor Shop Terms
+      (last updated 16 Jun 2026) choose the laws of the Czech Republic and Czech courts, subject to mandatory
+      consumer law of the user's country.
+    sources:
+      - src-trezor-product-terms-of-use
+      - src-trezor-shop-terms
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/documents/product_terms_of_use.pdf
+  - id: ev-052
+    statement:
+      Trezor Suite Terms of Use clause 5.2 state that third-party services are provided by their
+      Provider, that Trezor only advertises and provides access to them and is not party to the legal relationship;
+      clause 7.1 states services may not be available in all jurisdictions.
+    sources:
+      - src-trezor-suite-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/documents/suite_terms_of_use.pdf
+  - id: ev-053
+    statement:
+      ESMA's interim MiCA CASP register (CASPS.csv, 9 Oct 2026) lists MoonPay Europe B.V. (AFM,
+      30 Dec 2024), BTC Direct Europe B.V. (AFM, 18 Jun 2025), EU Internet Ventures B.V. (Banxa brand, AFM,
+      8 Oct 2025), Revolut Digital Assets (Europe) Ltd (CySEC, 20 Oct 2025), MP Developers s.r.o. (anycoin.cz,
+      CNB, 11 Feb 2026) and SIA Paybis Europe (Latvijas Banka, 12 May 2026); no entry was found for Mercuryo,
+      Topper, ChangeHero, Changelly, ChangeNOW, Godex, SideShift.ai, 1inch, LI.FI or Everstake.
+    sources:
+      - src-esma-mica-register
+      - src-trezor-kb-trade
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-054
+    statement:
+      The same register lists Invity Finance s.r.o. (website invity.io; CNB authorisation of 11
+      Feb 2026) at Kundratka 2359/17a, Prague, the address of Trezor Company s.r.o.; the Trezor Suite mobile
+      trading code imports an 'invity-api' package. Invity is not named as a provider in Trezor's Trade
+      guide.
+    sources:
+      - src-esma-mica-register
+      - src-github-trezor-suite-repo
+      - src-trezor-kb-trade
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-055
+    statement:
+      Trezor Suite's analytics documentation states that usage data are collected only with explicit
+      permission (asked during the initial run), sent as HTTPS requests to an AWS S3 bucket, errors tracked
+      with Sentry only when usage data are enabled, error data kept at least 90 days; the Sentry page notes
+      that an error before Suite loads its storage may be sent before the setting is known.
+    sources:
+      - src-github-trezor-suite-analytics-docs
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trezor/trezor-suite/blob/develop/docs/analytics/index.md
+  - id: ev-056
+    statement:
+      Google Play lists Trezor Suite (io.trezor.suite) by developer Trezor, version 26.9.2 updated
+      24 Sep 2026, 100,000+ installs, no ads, no in-app purchases, privacy policy at data.trezor.io/legal/privacy-policy.html.
+    sources:
+      - src-gplay-listing-io-trezor-suite
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=io.trezor.suite
+  - id: ev-057
+    statement:
+      'The Google Play data-safety section for io.trezor.suite declares no data shared with third
+      parties; data collected: app interactions (optional, analytics), crash logs and diagnostics (optional,
+      analytics), device or other IDs (app functionality); data encrypted in transit; deletion can be requested.'
+    sources:
+      - src-gplay-datasafety-io-trezor-suite
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=io.trezor.suite&hl=en
+  - id: ev-058
+    statement:
+      'The App Store privacy label of Trezor Suite (DE storefront, seller Trezor Company s.r.o.)
+      declares data not linked to the user: usage data (product interaction) and diagnostics (crash, performance)
+      for analytics, and device ID for app functionality.'
+    sources:
+      - src-apple-appstore-page-trezor-suite
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/de/app/trezor-suite/id1631884497
+  - id: ev-059
+    statement:
+      Trezor's Tor article states that Trezor Suite desktop has a built-in Tor toggle (Settings
+      > Application > Privacy), that an onion service of Suite web exists, and that Tor does not hide on-chain
+      transactions.
+    sources:
+      - src-trezor-kb-tor
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/learn/security-privacy/how-trezor-keeps-you-safe/using-tor-in-trezor-suite-to-protect-your-privacy
+  - id: ev-060
+    statement:
+      Trezor Suite's source lists a 'gap-limit' experimental feature that lets the user set a custom
+      gap limit for Bitcoin backends (packages/suite/src/constants/suite/experimental.ts, lines 92-107).
+    sources:
+      - src-github-trezor-suite-experimental-gap-limit
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trezor/trezor-suite/blob/develop/packages/suite/src/constants/suite/experimental.ts
+  - id: ev-061
+    statement: The Trezor Safe 3 product page lists coin control and Tor under privacy features.
+    sources:
+      - src-trezor-safe-3-product-page
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/trezor-safe-3
+  - id: ev-062
+    statement:
+      Trezor's Clear Signing guide states that Model T and Safe 3, 5 and 7 decode EVM smart-contract
+      calls with ERC-7730 descriptors and show action, tokens, amounts and destination on the device; contracts
+      without a descriptor fall back to blind signing ('Data Present') with a warning.
+    sources:
+      - src-trezor-kb-clear-signing
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/guides/sending-receiving-staking-funds/interacting-with-smart-contracts/clear-signing-on-trezor
+  - id: ev-063
+    statement:
+      The trezor-firmware emulator documentation lists build targets t3b1 (Safe 3), t3t1 (Safe
+      5) and t3w1 (Safe 7) for the official Unix-port emulator; it points to Trezor User Env for using the
+      emulator without modifying firmware.
+    sources:
+      - src-github-trezor-firmware-emulator-doc
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trezor/trezor-firmware/blob/main/docs/core/build/emulator.md
+  - id: ev-064
+    statement:
+      The Trezor Safe 3 page is published in English, Czech, Japanese, German, Spanish, French,
+      Portuguese (Brazil), Simplified Chinese and Indonesian (hreflang links).
+    sources:
+      - src-trezor-safe-3-product-page
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/trezor-safe-3
+  - id: ev-065
+    statement:
+      Trezor Suite's language list (suite-common/suite-types/src/languages.ts) has official English,
+      Spanish, Czech, German, French, Indonesian, Japanese, Korean, Portuguese (BR) and Simplified Chinese
+      plus community translations; the mobile app list (suite-native/intl) has nine languages including
+      English, German and Spanish. The iOS App Store listing shows English only.
+    sources:
+      - src-github-trezor-suite-languages
+      - src-apple-lookup-trezor-suite
+    retrieved_on: '2026-10-09'
+    url: https://github.com/trezor/trezor-suite/blob/develop/suite-common/suite-types/src/languages.ts
+  - id: ev-066
+    statement:
+      Trezor's support pages direct users to the 'Chatbot Hal' and the knowledge base; the Google
+      Play listing gives help@trezor.io as developer contact; trezor.io's footer links a community forum
+      (forum.trezor.io).
+    sources:
+      - src-trezor-shipping-countries
+      - src-gplay-listing-io-trezor-suite
+      - src-trezor-security-portal
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/support/logistics/shipping-delivery/countries-we-ship-to
+  - id: ev-067
+    statement:
+      Trezor's coins page lists Bitcoin as supported on all Trezor models, plus Ethereum (44 networks),
+      XRP, Solana, TRON, Zcash, Dogecoin, Cardano, Stellar and Litecoin, with Monero marked 'Some Trezor
+      models' and usable through third-party wallets.
+    sources:
+      - src-trezor-coins-page
+    retrieved_on: '2026-10-09'
+    url: https://trezor.io/coins
+  - id: ev-068
+    statement:
+      The Monero project's downloads page names Trezor Model T, Safe 3 and Safe 5 as hardware wallets
+      supported by Monero.
+    sources:
+      - src-getmonero-downloads
+    retrieved_on: '2026-10-09'
+    url: https://www.getmonero.org/downloads/
+  - id: ev-069
+    statement:
+      The App Store lookup returns Trezor Suite (id 1631884497, seller Trezor Company s.r.o.) version
+      26.9.2 of 1 Oct 2026, minimum iOS 16.4, in the US, GB, DE, AT, CH and ES storefronts.
+    sources:
+      - src-apple-lookup-trezor-suite
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1631884497&country=de
+  - id: ev-070
+    statement:
+      'Exodus Privacy report for io.trezor.suite (the companion app), version 26.6.1, created July
+      1, 2026, 7:24 a.m.: 1 tracker code signature found (Sentry) and 17 declared permissions. Exodus notes
+      that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-io-trezor-suite
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.trezor.suite/latest/
+  - id: ev-071
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), on-device setup with the Trezor Suite 26.9.3 default backup (single-share
+      SLIP-39, 20 words, skip_backup false) took 21 screen actions (24 button presses) from 'Create wallet'
+      to the confirmation that the backup was checked, including the word pages and a 3-word selection check;
+      with BIP-39 12 words it took 18; Suite-side steps and the PIN were not counted (run: test-runs/emulator-usability/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-072
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), the backup can be skipped during setup: on the screen 'Success / Wallet
+      created. It should be backed up now!' the left button is labelled 'Skip'; it leads to 'Skip backup
+      / Are you sure you want to skip the backup?' and a second 'Skip' returns to the home screen with
+      the wallet created and the backup still required (2 extra presses) (run: test-runs/emulator-usability/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-073
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), the check screens ('Select word N of 20:') show three words in a carousel;
+      left and right cycle through the three words and the middle button selects; no cancel or back control
+      is shown (run: test-runs/emulator-usability/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-074
+    statement:
+      Trezor Suite v26.9.3 source (packages/suite/src/views/onboarding/steps/SecurityStep.tsx)
+      creates the wallet and the backup in one ResetDevice call with skip_backup false and also has a skip-backup
+      path that, after a confirmation dialog, sends skip_backup true; default strength for this model is
+      128 bits.
+    sources:
+      - src-github-trezor-suite-onboarding-securitystep
+    retrieved_on: '2026-10-12'
+    url: https://github.com/trezor/trezor-suite/blob/v26.9.3/packages/suite/src/views/onboarding/steps/SecurityStep.tsx
+  - id: ev-075
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), the testnet receive address m/84'/1'/0'/0/0 was shown in full on three
+      lines under 'Receive address' with the buttons cancel, 'Confirm' and 'i' (info) (run: test-runs/emulator-usability/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-076
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), a testnet transaction with one recipient and change showed 'Recipient
+      #1' with the full address, 'Amount #1 0.0005 TEST', then 'Total amount: 0.00051 TEST / Including
+      fee: 0.00001 TEST' with 'Confirm' and an 'i' (info) button; the change output to m/84'/1'/0'/1/0
+      was not listed (run: test-runs/emulator-usability/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-077
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), fees of 20,000 sat (40 % of the amount, about 140 sat/vB) and 650,000
+      sat (13 times the amount, about 4,600 sat/vB) produced no warning; a fee of 2,000,000 sat (14,184
+      sat/vB) produced 'Unusually high fee. 0.02 TEST' with 'Continue'; a mainnet bc1 recipient in a
+      testnet transaction was refused with 'Invalid address' before any screen (run: test-runs/emulator-usability/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-078
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), a Sepolia (chain id 11155111) ETH transfer showed 'Recipient' with the
+      full address and 'Amount: 0.01 tSEP / Maximum fee: 0.00063 tSEP'; an ERC-20 transfer on a Sepolia
+      token without a Trezor token definition showed 'Unknown contract address / Continue only if you know
+      what you are doing!' (buttons: cancel, 'Continue'), then 'Token contract address', 'Recipient'
+      and 'Amount: 5,000,000 Wei UNKN / Maximum fee: 0.0018 tSEP'; a USDT transfer with chain id 1 (signed,
+      not broadcast) showed the amount as '5 USDT' (run: test-runs/emulator-usability/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-079
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), a Sepolia call with an unknown selector to an address without a definition
+      showed 'Data: 36 / 68 bytes' with the hex data (paged, 'Confirm all'), then 'Interaction contract'
+      with the address and 'Amount: 0 Wei tSEP / Maximum fee: 0.0018 tSEP'; no setting had to be enabled
+      before signing (run: test-runs/emulator-usability/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-080
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), wipe took 2 confirmation(s); restore (BIP-39, 12 words) took 19 screens:
+      2 terms screens, word count, 3 instruction screens (one says 'Position of the cursor will change
+      between entries for enhanced security.'), 12 word-entry sequences (letters chosen with the buttons),
+      'Wallet recovery completed'; the 20-word single-share SLIP-39 test vector took 27 screens; after
+      each restore the first testnet address (m/84'/1'/0'/0/0) and EVM address (m/44'/60'/0'/0/0)
+      matched the values before the wipe and an independent derivation with embit 0.8.0, shamir-mnemonic
+      0.3.0 and eth-account 0.14.0 (run: test-runs/recovery-restore/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-081
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), 'Check backup' (dry-run recovery) with the correct test phrase ended
+      with 'The entered wallet backup is valid and matches the one on this device.'; with word 3 replaced
+      it showed 'Please try again / Invalid wallet backup entered.' (SLIP-39: 'Invalid recovery share
+      entered.') and returned to the word-count selection (run: test-runs/recovery-restore/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-082
+    statement:
+      "On the official emulator (not a physical device; Trezor core emulator T3B1 v2.12.5, release
+      build of tag core/v2.12.5), with passphrase protection on and the passphrase typed on the host, the
+      device showed 'Passphrase wallet / The next screen shows your passphrase.' then 'Confirm passphrase
+      / WTC-tesT'; the mistyped passphrase ('WTC-tesT' instead of 'WTC-test') was shown the same way,
+      with no warning, and opened a different wallet (first address tb1q4cgd… instead of tb1qqqxz…) (run:
+      test-runs/recovery-restore/trezor-safe-3/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-083
+    statement:
+      "In Trezor Suite desktop 26.9.3 (Linux AppImage, signature verified; the same companion software
+      for Safe 3, Safe 5 and Safe 7), the first start shows 'Anonymous data collection' with the switch
+      'Allow anonymous data collection' pre-set on and a 'Confirm' button; while this screen was open
+      (120 s) only the Chromium spell-check dictionary (gvt1.com) was fetched; after 'Confirm' with the
+      switch as shipped, data.trezor.io received analytics events as query strings on /suite/log/desktop/stable.log
+      (settings/analytics value=true, suite-ready with language, currency, screen size, tor=false, …; instance
+      and session ids), o117836.ingest.sentry.io received one Sentry error event and earn.trezor.io was
+      queried (run: test-runs/traffic/trezor-safe-5/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-084
+    statement:
+      "In Trezor Suite desktop 26.9.3 (Linux AppImage, signature verified; the same companion software
+      for Safe 3, Safe 5 and Safe 7), with the analytics switch turned off before 'Confirm', data.trezor.io
+      received one event 'settings/analytics value=false' and the remote config; no further analytics
+      events and no Sentry report were sent in 140 s (run: test-runs/traffic/trezor-safe-5/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-085
+    statement:
+      "In Trezor Suite desktop 26.9.3 (Linux AppImage, signature verified; the same companion software
+      for Safe 3, Safe 5 and Safe 7), with Tor switched on, Suite set its proxy rules to the bundled Tor's
+      SOCKS port and no request reached the HTTP proxy in 130 s; the bundled Tor attempted direct connections
+      to 16 relay addresses (it could not bootstrap in the test environment, screen 'Enabling Tor… 14 %')
+      (run: test-runs/traffic/trezor-safe-5/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-086
+    statement:
+      'In Trezor Suite desktop 26.9.3 (Linux AppImage, signature verified; the same companion software
+      for Safe 3, Safe 5 and Safe 7), with the Safe 5 (T3T1) emulator loaded with the published test seed
+      and Bitcoin and Ethereum switched on, account discovery sent 8 extended public keys (zpub/ypub/xpub,
+      incl. the native SegWit account 0 zpub) and receive addresses to btc.trezor.io and the Ethereum address
+      to eth.trezor.io (Blockbook websocket getAccountInfo, getAccountUtxo, getBalanceHistory, subscribeAddresses);
+      fiat rates came from the same servers. The traffic was read on the Tor code path (external SOCKS port
+      forwarded to the interception proxy); with Tor off the backend websocket bypassed the system and command-line
+      proxy and resolved btc.trezor.io, eth.trezor.io and data.trezor.io directly (run: test-runs/traffic/trezor-safe-5/2026-10-12).'
+    sources:
+      - src-wtc-test-traffic-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-087
+    statement:
+      "In Trezor Suite desktop 26.9.3 (Linux AppImage, signature verified; the same companion software
+      for Safe 3, Safe 5 and Safe 7), with Tor set to an external SOCKS port, three Sentry error reports
+      (one 'Firmware hash check failed!') went to o117836.ingest.sentry.io through the command-line HTTP
+      proxy and not through the SOCKS (Tor) port; analytics events (accounts/status, accounts/balance nonZeroBalance=0,
+      …) went to data.trezor.io through the SOCKS port without addresses or xpubs (run: test-runs/traffic/trezor-safe-5/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-trezor-safe-3-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-088
+    statement:
+      On trezor.io/de/trezor-safe-3 with the delivery country set to Germany (currency EUR), the
+      page shows 'Kaufe für EUR 59' for the Trezor Safe 3 (Cosmic Black; the page offers universal and Bitcoin-only
+      firmware at the same price); the cart for one unit shows 'Zwischensumme EUR 49.58', 'Steuer (19%)
+      EUR 9.42', 'Gesamt EUR 59', so the EUR 59 price includes 19 % VAT (14 Oct 2026); 2x 20-Wort Wallet-Backup-Karten
+      are listed in the box. With a US delivery address the same page showed USD 59. Confirms the EUR price
+      of ev-004 and adds the VAT treatment.
+    sources:
+      - src-trezor-safe-3-product-page-de
+    retrieved_on: '2026-10-14'
+    url: https://trezor.io/de/trezor-safe-3
+  - id: ev-089
+    statement:
+      'Trezor Shop Terms (last updated 16 Jun 2026), clauses 5.5 and 6.9: prices are usually displayed
+      both including and excluding VAT, a displayed price counts as excluding VAT unless stated otherwise,
+      and Trezor collects VAT on products sold within the EU and the UK; the German cart states the 19 %
+      tax inside the total.'
+    sources:
+      - src-trezor-shop-terms
+    retrieved_on: '2026-10-14'
+    url: https://trezor.io/documents/trezor_shop_terms_and_conditions.pdf
+  - id: ev-090
+    statement:
+      The 'Get started with the Trezor Safe 3' guide served under trezor.io/de/guides/… and trezor.io/es/guides/…
+      has its title and article text in English (only the site navigation and footer are translated), on
+      14 Oct 2026; the knowledge-base pages show no update date.
+    sources:
+      - src-trezor-kb-get-started-safe-3-de
+      - src-trezor-kb-get-started-safe-3-es
+    retrieved_on: '2026-10-14'
+    url: https://trezor.io/de/guides/trezor-devices/trezor-safe-3/get-started-with-the-trezor-safe-3
+  - id: ev-091
+    statement:
+      "The knowledge-base article 'Install custom firmware on Trezor Safe 3' (English) covers
+      the current firmware: its downgrade table starts with installed firmware 2.12.5, the version current
+      on 14 Oct 2026."
+    sources:
+      - src-trezor-kb-install-custom-firmware-safe-3
+    retrieved_on: '2026-10-14'
+    url: https://trezor.io/support/troubleshooting/device-issues/install-custom-firmware-on-trezor-safe-3
+  - id: ev-092
+    statement:
+      "Trezor's privacy policy (last updated 16 Mar 2026) names Freshworks (Freshdesk) as the
+      ticketing portal used when a customer e-mails support or contacts the virtual agent Hal, and Ada Support
+      for the Hal chat: support runs through tickets and e-mail besides the community forum."
+    sources:
+      - src-trezor-privacy-policy
+    retrieved_on: '2026-10-14'
+    url: https://data.trezor.io/legal/privacy-policy.html
+  - id: ev-093
+    statement:
+      'No feature that moves key material off the device was found for Trezor devices: the setup
+      guide has the backup written down from the device screen and says words are never entered anywhere
+      other than on the device; the knowledge base, Suite documentation and privacy policy describe no cloud,
+      app or maker backup service (search of 14 Oct 2026).'
+    sources:
+      - src-trezor-kb-get-started-safe-3
+      - src-trezor-privacy-policy
+      - src-github-trezor-suite-analytics-docs
+    retrieved_on: '2026-10-14'
+    url: https://trezor.io/guides/trezor-devices/trezor-safe-3/get-started-with-the-trezor-safe-3
+  - id: ev-094
+    statement:
+      Trezor's article on the entropy check states that during setup in Trezor Suite the device
+      commits to its own entropy, combines it with entropy sent by Suite, and reveals the device contribution
+      for randomly chosen discarded candidate wallets so Suite can rebuild them and compare XPUBs; it runs
+      automatically and requires firmware 2.8.7 or later on Safe 3 and Safe 5 (all released Safe 7 firmware).
+      Trezor's entropy article describes no dice-roll or user-entropy input and says a user-chosen backup
+      is possible only by restoring a wallet, which it discourages.
+    sources:
+      - src-trezor-kb-entropy-check
+      - src-trezor-kb-what-is-entropy
+    retrieved_on: '2026-10-14'
+    url: https://trezor.io/learn/security-privacy/how-trezor-keeps-you-safe/entropy-check-how-trezor-suite-verifies-wallet-generation
+  - id: ev-095
+    statement:
+      "trezor-firmware docs: the bootloader checks the integrity and Ed25519 signatures of the
+      firmware before running it; each firmware carries a vendor header signed by SatoshiLabs, and installing
+      firmware from a different vendor (for example a self-built 'UNSAFE, DO NOT USE' vendor header) wipes
+      the device."
+    sources:
+      - src-github-trezor-firmware-boot-doc
+      - src-github-trezor-firmware-update-wipes-doc
+    retrieved_on: '2026-10-14'
+    url: https://github.com/trezor/trezor-firmware/blob/main/docs/core/misc/boot.md
+  - id: ev-096
+    statement:
+      Firmware updates are offered in Trezor Suite (notification or Settings > Device); Suite can
+      also install a firmware .bin file chosen by the user ('Install custom firmware', files from the GitHub
+      repository), and the maker's command-line tool trezorctl ('firmware update -f <file>', 'firmware verify')
+      installs and checks a local file without Trezor's servers, validating the signatures; Suite additionally
+      runs a firmware hash check on each connection.
+    sources:
+      - src-trezor-kb-update-firmware
+      - src-trezor-kb-install-custom-firmware-safe-3
+      - src-github-trezor-firmware-trezorctl-firmware-cli
+      - src-trezor-kb-firmware-hash-check
+    retrieved_on: '2026-10-14'
+    url: https://github.com/trezor/trezor-firmware/blob/main/python/src/trezorlib/cli/firmware.py
+  - id: ev-097
+    statement:
+      "Hosts in the WhatTheChain traffic test of Trezor Suite desktop 26.9.3 (run test-runs/traffic/trezor-safe-5/2026-10-12)
+      against the maker's documentation and privacy policy (16 Mar 2026). Named: btc.trezor.io and eth.trezor.io
+      (Trezor-run Blockbook servers, own-node guide); data.trezor.io (Trezor; Suite docs for updates and
+      remote config; analytics logged to AWS, which the privacy policy names as infrastructure processor);
+      o117836.ingest.sentry.io (Sentry, named in the Suite analytics docs, not in the privacy policy). Not
+      named: earn.trezor.io (Trezor staking information) and redirector.gvt1.com/*.gvt1.com (Google, Chromium
+      spell-check dictionary download; the policy names Google Cloud only for e-mails)."
+    sources:
+      - src-wtc-test-traffic-trezor-safe-3-2026-10-12
+      - src-trezor-privacy-policy
+      - src-trezor-kb-own-node
+      - src-github-trezor-suite-analytics-docs
+      - src-github-trezor-suite-desktop-updates-doc
+      - src-github-trezor-suite-message-system-doc
+    retrieved_on: '2026-10-14'
+    url: https://data.trezor.io/legal/privacy-policy.html
+  - id: ev-098
+    statement:
+      "Severity check (14 Oct 2026): NVD rates CVE-2026-65058 CVSS 3.1 5.3 Medium (CNA) and CVE-2025-69893
+      (BIP-39 side channel) CVSS 3.1 4.6 Medium (CISA ADP). The other entries in the track record have no
+      CVE id in NVD (keyword 'trezor' returns 6 CVEs) and the maker's vulnerability pages give no severity
+      rating: multisig verification (1seal), EIP-712 domain spoofing, Solana ALT recipient, RBF missing
+      output confirmation, CoinJoin external inputs. Safe 3 only: ECDH session key without confirmation
+      (2023) and Donjon's Safe 3 evaluation (2024). The bug bounty bands are reward ranges, not per-issue
+      ratings."
+    sources:
+      - src-nvd-search-trezor
+      - src-trezor-security-portal
+      - src-trezor-vuln-multisig-verification
+      - src-nvd-cve-2025-69893
+    retrieved_on: '2026-10-14'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=trezor
+  - id: ev-099
+    statement:
+      "trezor-firmware protocol docs: for multisig addresses the host passes all participating
+      extended public keys and paths with each GetAddress or SignTx request; a change output is treated
+      as multisig change only if it uses the same extended public keys as all inputs. The device stores
+      no multisig wallet: HWI's Trezor module raises 'The Trezor does not support registering descriptors'
+      and does not support BIP388 wallet policies."
+    sources:
+      - src-github-trezor-firmware-message-workflows
+      - src-github-hwi-trezor-module
+    retrieved_on: '2026-10-14'
+    url: https://github.com/trezor/trezor-firmware/blob/main/docs/common/message-workflows.md
+  - id: ev-100
+    statement:
+      "Coordinators naming the Safe 3 (14 Oct 2026): Sparrow (drongo WalletModel TREZOR_SAFE_3),
+      Electrum (Trezor plugin maps 'Safe 3'; multisig address display), HWI 3.1.0 and later (Safe 3 in
+      trezorlib models; support table: P2SH/P2WSH multisig inputs and display on device), and Specter Desktop
+      through its pinned hwi==3.1.0 (device type 'Trezor'). Nunchuk names the brand 'Trezor' only."
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-electrum-trezor-clientbase
+      - src-github-electrum-trezor-plugin
+      - src-github-hwi-trezorlib-models
+      - src-github-hwi-device-support-table
+      - src-github-specter-desktop-requirements
+      - src-github-specter-desktop-devices
+      - src-github-nunchuk-android-signer-strings
+      - src-github-wasabi-hardwarewalletmodels
+    retrieved_on: '2026-10-14'
+    url: https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/wallet/WalletModel.java
+  - id: ev-101
+    statement:
+      "Independent programs whose own source or docs name the Safe 3 (14 Oct 2026): Bitcoin: Sparrow,
+      Electrum, Wasabi (FriendlyName 'Trezor Safe 3'); Specter and Nunchuk name the brand only. Ethereum-compatible:
+      none by model; MetaMask ('trezor') and Rabby ('Trezor') support the brand without model names
+      in source; Phantom lists Trezor 'All models' as unsupported; Rainbow mobile names only the Ledger
+      Nano X for hardware pairing. Others: none found. Library: HWI 3.1.0 and later name the Safe 3."
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-electrum-trezor-clientbase
+      - src-github-wasabi-hardwarewalletmodels
+      - src-github-metamask-extension-hardware-constants
+      - src-github-rabby-constants
+      - src-phantom-help-supported-hardware-wallets-in-phantom
+      - src-github-rainbow-en-strings
+      - src-github-hwi-trezorlib-models
+    retrieved_on: '2026-10-14'
+    url: https://github.com/spesmilo/electrum/blob/master/electrum/plugins/trezor/clientbase.py
+  - id: ev-102
+    statement:
+      "Sparrow's drongo library (wallet/slip39: Slip39MnemonicCode, Shamir, ShareGroup) and Wasabi
+      Wallet (Wallets/ShamirSecretSharing/Slip39.cs, with SLIP-39 test vectors) implement SLIP-39 share
+      recovery in their own code (read 5 Nov 2026), confirming independently the SLIP-39 restore that the
+      Trezor knowledge base names."
+    sources:
+      - src-github-sparrow-drongo-slip39
+      - src-github-wasabi-slip39
+    retrieved_on: '2026-11-05'
+    url: https://github.com/sparrowwallet/drongo/tree/master/src/main/java/com/sparrowwallet/drongo/wallet/slip39
+  - id: ev-103
+    statement:
+      OneKey's Help Center (16 Apr 2026) documents restoring a Trezor BIP-39 recovery phrase on
+      a OneKey device ('Import Wallet', then compare addresses); it does not cover SLIP-39 (Shamir) backups
+      or passphrases.
+    sources:
+      - src-onekey-help-migration-from-trezor
+    retrieved_on: '2026-11-05'
+    url: https://help.onekey.so/en/articles/14631667-migration-from-a-trezor-hardware-wallet
+  - id: ev-104
+    statement:
+      "ESMA's interim MiCA CASP register (CASPS.csv, file last modified 30 Oct 2026, 392 entries)
+      re-read on 5 Nov 2026: MoonPay Europe B.V., BTC Direct Europe B.V., EU Internet Ventures B.V. (Banxa),
+      Revolut Digital Assets (Europe) Ltd, MP Developers s.r.o. (Anycoin), SIA Paybis Europe and Invity
+      Finance s.r.o. are still listed; no entry for Mercuryo, Topper, Everstake or Trezor."
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-11-05'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-105
+    statement:
+      Trezor's notice on the Mailchimp breach states that four Mailchimp employees were phished, that the
+      final attack on 2 Apr 2022 targeted Trezor's newsletter account (flagged 3 Apr 2022), and that subscriber e-mail
+      addresses, unsubscribed contacts and in some cases names and IP addresses were exposed.
+    sources:
+      - src-trezor-blog-mailchimp-breach-2022
+    retrieved_on: '2026-11-09'
+    url: https://blog.trezor.io/details-of-the-mailchimp-data-breach-a06872caa1fd
+  - id: ev-106
+    statement:
+      Trezor's security alert states that on 17 Jan 2024 it detected unauthorised access to a third-party
+      support ticketing portal; names or nicknames and e-mail addresses of up to 66,000 users who contacted support
+      since Dec 2021 may have been accessed (no postal addresses or phone numbers); 41 users were contacted by the
+      attacker; notification e-mails were sent on 20 Jan 2024; the maker states no user funds were compromised.
+    sources:
+      - src-trezor-blog-support-portal-incident-2024
+    retrieved_on: '2026-11-09'
+    url: https://blog.trezor.io/trezor-security-update-stay-vigilant-against-potential-phishing-attack-bb05015a21f8
+  - id: ev-107
+    statement:
+      Trezor core/CHANGELOG dates firmware 2.13.0 to 21 Oct 2026 and 2.12.5 to 16 Sep 2026; the 2.13.0 security
+      section lists Monero payment-ID confirmation and Cardano datum/reference-script detail prompts among others,
+      and the 2.12.5 security section lists showing the Stellar signer weight in Set options.
+    sources:
+      - src-github-trezor-firmware-core-changelog
+    retrieved_on: '2026-11-09'
+    url: https://github.com/trezor/trezor-firmware/blob/main/core/CHANGELOG.md
+  - id: ev-108
+    statement:
+      Trezor's vulnerability page 'Stellar signer weight not shown when adding a signer' (reported 2026-08-08)
+      describes the issue, names the reporter and a reward of 650 USD, and names firmware 2.12.5 as the fix.
+    sources:
+      - src-trezor-vuln-stellar-signer-weight
+    retrieved_on: '2026-11-09'
+    url: https://trezor.io/vulnerability/stellar-signer-weight-not-shown-when-adding-a-signer
+  - id: ev-109
+    statement:
+      Trezor's vulnerability page 'Cardano output datum and reference script not shown in simple transactions'
+      (reported 2026-08-11) describes the issue, names the reporter and a reward of 2,900 USD; it names no fix version.
+    sources:
+      - src-trezor-vuln-cardano-output-datum
+    retrieved_on: '2026-11-09'
+    url: https://trezor.io/vulnerability/cardano-output-datum-and-reference-script-not-shown-in-simple-transactions
+  - id: ev-110
+    statement:
+      Trezor's vulnerability page 'Missing bounds check in JPEG image decoding' (reported 2026-08-12) describes
+      the issue, names the reporter and a reward of 700 USD, and names firmware 2.13.0 as the fix.
+    sources:
+      - src-trezor-vuln-jpeg-bounds-check
+    retrieved_on: '2026-11-09'
+    url: https://trezor.io/vulnerability/missing-bounds-check-in-jpeg-image-decoding
+  - id: ev-111
+    statement:
+      Trezor's vulnerability page 'Monero payment ID could be signed without being shown' (reported 2026-08-13)
+      describes the issue, names the reporter and a reward of 400 USD, and names firmware 2.13.0 as the fix.
+    sources:
+      - src-trezor-vuln-monero-payment-id
+    retrieved_on: '2026-11-09'
+    url: https://trezor.io/vulnerability/monero-payment-id-could-be-signed-without-being-shown
+  - id: ev-112
+    statement:
+      Trezor's vulnerability page on the ECDHSessionKey call (reported 26 Nov 2023) states the Safe 3 returned
+      the SSH session key without the address confirmation screens and that it was fixed in 2.6.4; core/CHANGELOG
+      dates 2.6.4 to 20 Dec 2023.
+    sources:
+      - src-trezor-vuln-safe-3-ecdh-session-key
+      - src-github-trezor-firmware-core-changelog
+    retrieved_on: '2026-11-09'
+    url: https://trezor.io/vulnerability/missing-confirmation-in-the-ecdh-session-key-call
+  - id: ev-113
+    statement:
+      'Bitcoin.com News (16 Nov 2026): Skladon was breached on 7 Nov, told Trezor on 15 Nov, and Trezor disclosed on 16 Nov that personal
+      data of about 27,000 orders (9 Aug to 7 Nov 2026, US excluded) was exposed; seeds, PINs and Trezor systems not affected.'
+    sources:
+      - src-bitcoin-com-news-trezor-skladon-breach-2026-11-16
+    retrieved_on: '2026-12-02'
+    url: https://news.bitcoin.com/security/hackers-strike-trezor-shipping-partner-exposing-wallet-buyers-personal-details/

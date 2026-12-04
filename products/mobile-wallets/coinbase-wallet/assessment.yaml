@@ -1,0 +1,403 @@
+product_id: mobile-wallets/coinbase-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 41
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-014
+      - ev-035
+      - ev-036
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-046
+    sub_scores:
+      secure-element: na
+      open-source: 0
+      audits: 50
+      track-record: 75
+      multisig-support: na
+    reasons:
+      secure-element:
+        reason:
+          "Not applicable: the default wallet is custodial (key-control 0, rule 10). Named: the phone holds the Temporary
+          Wallet Secret ('generated and stored locally', ev-046) with no source on how it is stored; Coinspect (29.63) found
+          no manual or automatic wallet lock."
+        evidence:
+          - ev-046
+          - ev-041
+          - ev-036
+      open-source:
+        reason:
+          Closed source (WalletScrutiny 'nosource' for 30.14.0), no app repository; the MIT smart-wallet contracts do
+          not count.
+        not_higher: No part of the app's source is public; only the smart-wallet contracts are.
+        evidence:
+          - ev-009
+          - ev-010
+      audits:
+        reason:
+          No audit report on the app (Cantina, Certora, Code4rena cover the smart-wallet contracts only), but Coinspect
+          publishes an independent security test of the app with a published method and per-version results (29.63, Dec 2025).
+        not_higher: No audit report on the app by a named auditor with findings and their fix status is published.
+        evidence:
+          - ev-041
+          - ev-007
+          - ev-011
+      track-record:
+        reason:
+          "Positive source: Coinbase's HackerOne programme names the Base iOS and Android apps in scope, bounty-eligible
+          (15 Oct 2026); no CVE for the wallet (NVD 29 Oct 2026). The May 2025 Coinbase, Inc. data incident concerns Coinbase.com
+          accounts of the affiliate's exchange, another product: named, not scored."
+        not_higher: No handled report on the app on record.
+        evidence:
+          - ev-042
+          - ev-044
+          - ev-043
+      multisig-support:
+        reason:
+          "Not applicable: the default wallet is custodial (key-control 0, rule 10). Named: no threshold multisig documented
+          (help-centre index searched); the smart wallet's owners each act alone (1-of-n)."
+        evidence:
+          - ev-014
+          - ev-035
+    basis:
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+  control:
+    score: 0
+    confidence: low
+    evidence:
+      - ev-017
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-040
+      - ev-046
+      - ev-047
+      - ev-048
+    sub_scores:
+      key-control: 0
+      exportability: 0
+      provider-dependence: 0
+    reasons:
+      key-control:
+        reason:
+          "CDP docs: keys are generated, held and used only in a Coinbase-run Nitro enclave that signs after the user
+          authenticates with the Temporary Wallet Secret on the phone; CDP supports key export, but the Base help centre (30
+          Oct 2026) shows none in the app for the default e-mail/social wallet: custody (rule 10). An older article ('Base
+          wallets explained') says keys are on the device (low confidence)."
+        not_higher: No in-app key export for the default e-mail/social wallet is documented.
+        evidence:
+          - ev-046
+          - ev-047
+          - ev-048
+          - ev-037
+      exportability:
+        reason:
+          No in-app export of the default CDP wallet's keys or a backup is documented in the Base app's help centre
+          (index read 30 Oct 2026); CDP's developer export of individual EVM or Solana keys is not shown in the app, and none
+          is documented for Bitcoin, so funds leave only by sending them (rule 10).
+        not_higher: No in-app export of the default wallet's per-network keys or a backup is documented.
+        evidence:
+          - ev-048
+          - ev-036
+      provider-dependence:
+        reason:
+          The default wallet needs the e-mail login through which CBTL identifies the user, and its keys exist only
+          inside Coinbase's enclave, so sending stops if Coinbase's servers or company cease; the app's documentation names
+          no alternative (no in-app key export), and the terms let CBTL suspend or terminate access for any reason. No own-RPC
+          setting.
+        not_higher:
+          Sending depends on Coinbase's enclave with no documented alternative, and the terms let CBTL suspend access
+          for any reason.
+        evidence:
+          - ev-035
+          - ev-046
+          - ev-048
+          - ev-017
+          - ev-040
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: null
+    confidence: null
+    evidence:
+      - ev-019
+      - ev-020
+      - ev-033
+      - ev-038
+      - ev-054
+      - ev-055
+      - ev-056
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: null
+    reasons:
+      subscription-price:
+        reason: Free on both stores with no in-app purchases; no security or privacy function in a paid tier.
+        evidence:
+          - ev-019
+          - ev-033
+      in-app-fees:
+        reason:
+          "Swaps: published Base fee up to 1 %, shown before confirmation. Buys via a linked Coinbase.com account: Coinbase's
+          fee and spread (group company) show in the order preview, no fixed rate. Account-less card/Apple Pay buys: offered
+          per the help centre, ended 30 Jun 2026 per the CDP docs (US-only replacement); if offered in DE, no entity or share
+          is named: not rated until known. Perps and prediction markets named."
+        evidence:
+          - ev-038
+          - ev-054
+          - ev-055
+          - ev-056
+          - ev-020
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-038
+      - ev-049
+      - ev-050
+      - ev-051
+      - ev-052
+      - ev-053
+      - ev-061
+      - ev-062
+    sub_scores:
+      provider-jurisdiction: null
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          CBTL (Bermuda) is named with California law, but its Registrar of Companies entry (registered-user login)
+          was not read; the BMA list, the 10-K Exhibits 21.1 for 2021-2024 (CBTL not listed) and GLEIF (no CBTL record, 30
+          Oct 2026) are no company-register check. Null (lead ruling).
+        evidence:
+          - ev-022
+          - ev-023
+          - ev-049
+          - ev-050
+          - ev-061
+          - ev-062
+      built-in-services-compliance:
+        reason:
+          "Custody: the provider's own authorisation counts (rule 10): CBTL, which runs the enclave and swaps, is in
+          neither the ESMA file nor the BMA register; LI.FI and 0x have no ESMA entry. Not rated (rule 6): unknown if a German
+          user gets the Hyperliquid perps (no operating entity) or Polymarket. No counting EU warning (I-SCAN: clones); BaFin
+          has impersonation notices and a 2022 § 25a KWG order."
+        evidence:
+          - ev-051
+          - ev-052
+          - ev-049
+          - ev-021
+          - ev-038
+          - ev-053
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  privacy:
+    score: 8
+    confidence: medium
+    evidence:
+      - ev-027
+      - ev-029
+      - ev-030
+      - ev-035
+      - ev-057
+      - ev-060
+    sub_scores:
+      telemetry: 0
+      address-handling: 0
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          Exodus (29.87.0) finds Google AdMob (advertising) among 7 trackers; the App Store label declares identifiers
+          used to track and for third-party advertising; the policy describes targeted ads.
+        not_higher:
+          Google AdMob, an advertising library, is in the app, and the App Store label declares tracking for third-party
+          advertising.
+        evidence:
+          - ev-027
+          - ev-029
+          - ev-030
+          - ev-060
+      address-handling:
+        reason:
+          'The default wallet is tied to an e-mail sign-in and the policy states wallet addresses are collected at sign-up:
+          addresses linked to an identity by default.'
+        not_higher: The default wallet's addresses are collected with the e-mail sign-in.
+        evidence:
+          - ev-030
+          - ev-035
+      network-connections:
+        reason:
+          Amplitude, AppsFlyer, Branch and AdMob are in the code while the policy (8 Sep 2026) names no analytics or
+          attribution vendor. An ad-personalisation opt-out exists in account settings, and no code or traffic test shows
+          the SDKs cannot be disabled.
+        not_higher: The privacy policy (8 Sep 2026) names none of Amplitude, AppsFlyer, Branch or AdMob.
+        evidence:
+          - ev-027
+          - ev-057
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: 50
+    confidence: low
+    evidence:
+      - ev-005
+      - ev-007
+      - ev-032
+      - ev-034
+      - ev-035
+      - ev-041
+    sub_scores:
+      setup: null
+      error-tolerance: 50
+      recovery-flow: na
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test (lead ruling).
+      error-tolerance:
+        reason:
+          Coinspect (29.63) passed simulation, clear approval and signing dialogs and malicious-address detection but
+          failed phishing-dApp detection; the tested version predates 30.18.1 (low).
+        not_higher: No warning before known phishing dApps (Coinspect, 29.63).
+        evidence:
+          - ev-041
+          - ev-007
+      recovery-flow:
+        reason:
+          "Not applicable: the default wallet is custodial and the user holds no backup; access is recovered through
+          the provider's e-mail/social sign-in (rule 10)."
+        evidence:
+          - ev-035
+      documentation:
+        reason:
+          Current English help centre (covers the Aug 2026 changes); app interface English only; chat assistant and
+          e-mail support.
+        not_higher: The help centre and the app interface are in English only.
+        evidence:
+          - ev-034
+          - ev-005
+          - ev-032
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 0
+    confidence: low
+    evidence:
+      - ev-035
+      - ev-046
+      - ev-048
+    reasons:
+      recovery:
+        reason:
+          The default CDP wallet recovers only through the provider's e-mail/social sign-in; no in-app key export is
+          documented, so recovery depends on the provider without an alternative. The mnemonic wallet (12 words, password-encrypted
+          cloud backup) and the passkey smart wallet are other wallet types, named.
+        not_higher: No recovery path for the default wallet without Coinbase's sign-in (key export or own scheme) is documented.
+        evidence:
+          - ev-035
+          - ev-046
+          - ev-048
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-033
+      - ev-035
+      - ev-040
+      - ev-058
+    reasons:
+      compatibility:
+        reason: Bitcoin, Ethereum-compatible networks and Solana for the CDP wallet on Android and iOS 16.4+.
+        not_higher:
+          Ledger only for the browser extension, and WalletConnect is not named (dapps via in-app browser and 'Connect
+          to Base' QR, ev-058).
+        evidence:
+          - ev-040
+          - ev-035
+          - ev-005
+          - ev-033
+          - ev-058
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'

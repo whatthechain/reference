@@ -1,0 +1,887 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/metamask-mobile
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns MetaMask (id 1438144202), version 8.13.0 released 2026-09-29, seller
+      ConsenSys AG, price 0, in each of the storefronts US, GB, DE, AT, CH and ES (title "MetaMask: Billetera cripto"
+      in ES, "MetaMask: Trade Crypto" elsewhere).'
+    sources:
+      - src-apple-lookup-metamask
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1438144202&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for io.metamask shows version 8.12.0, last updated 29 Sep 2026, developer "MetaMask
+      Web3 Wallet", 10,000,000+ installs, released 1 Sep 2020, no in-app purchases; no per-country availability is
+      shown.
+    sources:
+      - src-gplay-listing-io-metamask
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=io.metamask
+  - id: ev-003
+    statement:
+      'App Store page states the app requires iOS 15.1 or later, app size 216.1 MB, languages: English; copyright
+      ConsenSys Software Inc.'
+    sources:
+      - src-apple-appstore-page-metamask
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/metamask-trade-crypto/id1438144202
+  - id: ev-004
+    statement:
+      The metamask-mobile repository has release tags v8.12.0 and v8.13.0 (and v8.12.1, v8.13.1), matching
+      the Android (8.12.0) and iOS (8.13.0) store versions; the default branch package.json reads version 8.17.0 at
+      commit fd1524f (9 Oct 2026).
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-09'
+    url: https://github.com/MetaMask/metamask-mobile/tags
+  - id: ev-005
+    statement:
+      In metamask-mobile app/core/SecureKeychain.ts (commit fd1524f) the wallet password is stored through
+      react-native-keychain with accessible = WHEN_UNLOCKED_THIS_DEVICE_ONLY (line 204) and, for biometric or passcode
+      unlock, access control BIOMETRY_ANY_OR_DEVICE_PASSCODE (lines 181 and 214); the password is encrypted with an
+      Encryptor using PBKDF2 with 5,000 iterations (LEGACY_DERIVATION_OPTIONS) before storage.
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-09'
+    url: https://github.com/MetaMask/metamask-mobile/blob/fd1524feb6dfe5ac502aabec27e259b1ea12455f/app/core/SecureKeychain.ts#L204
+  - id: ev-006
+    statement:
+      In SecureKeychain.ts line 89 the app checks Keychain.SECURITY_LEVEL.SECURE_HARDWARE on Android and
+      only records an analytics event (ANDROID_HARDWARE_KEYSTORE); the code read does not require hardware-backed
+      (StrongBox) storage.
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-09'
+    url: https://github.com/MetaMask/metamask-mobile/blob/fd1524feb6dfe5ac502aabec27e259b1ea12455f/app/core/SecureKeychain.ts#L89
+  - id: ev-007
+    statement:
+      'Coinspect Wallet Security Ranking (last updated 1 Sep 2026) ranks MetaMask iOS 7.56.5 and Android
+      7.56.5 at position 1 among Ethereum wallets; category results: dApp permissions 100%, intent verification 80.4%,
+      threat prevention 83.6%, physical access 83.5% (iOS) and 74.6% (Android). Tested versions are older than 8.12/8.13.'
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-008
+    statement:
+      The metamask-mobile LICENSE file grants "a limited non-exclusive license to inspect and study the code"
+      with no right to reproduce, distribute, modify or create derivative works without consent (© ConsenSys Software
+      Inc, 2021); it is source-available, not an OSI open-source licence, and has no SPDX identifier.
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-09'
+    url: https://github.com/MetaMask/metamask-mobile/blob/fd1524feb6dfe5ac502aabec27e259b1ea12455f/LICENSE
+  - id: ev-009
+    statement:
+      WalletScrutiny review of io.metamask (latest releases checked 8.12.0 / 8.13.0) gives the verdict "sourceavailable",
+      passes all 7 of its checks including source availability and non-obfuscation, and lists the source as public
+      on GitHub; no reproducible-build verdict is given.
+    sources:
+      - src-walletscrutiny-mobile-io-metamask
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/io.metamask/
+  - id: ev-010
+    statement: The latest commit on the metamask-mobile default branch is fd1524f, dated 9 Oct 2026.
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-09'
+    url: https://github.com/MetaMask/metamask-mobile
+  - id: ev-011
+    statement:
+      MetaMask Security Program page lists public audit reports, among them Least Authority April 2019 "Mobile
+      App", Least Authority 2022 "Seed Phrase Implementation" (extension), Cure53 2023-2024 Key-Tree and Snaps reviews,
+      and Consensys Diligence reviews of contracts (2024-2025); the only entry naming the mobile app is from 2019.
+    sources:
+      - src-metamask-security-program
+    retrieved_on: '2026-10-09'
+    url: https://metamask.io/security/metamask-security-program
+  - id: ev-012
+    statement:
+      Least Authority final report "MetaMask Mobile Application" (9 Apr 2019) covers the React Native mobile
+      app reviewed 18 Feb - 7 Mar 2019; it lists issues A-F (incl. "Transaction Validation is Insufficient" and "Password
+      Strength Calculation is Insufficient") and suggestions 1-9. The report is served from the maker CDN.
+    sources:
+      - src-leastauthority-metamask-mobile-audit-2019
+    retrieved_on: '2026-10-09'
+    url: https://assets.ctfassets.net/clixtyxoaeas/21Xl5OpO91qva2H1kRaUqE/2aa6efddfd4e8bf5cbb4e6098ec34445/LeastAuthority-MetaMask-Audit-Report.pdf
+  - id: ev-013
+    statement:
+      'NVD keyword search "MetaMask" (retrieved 9 Oct 2026) returns 10 entries: CVE-2022-32969 (MetaMask
+      extension before 10.11.3, "Demonic" issue, CVSS 3.1 5.9) and nine September 2025 npm supply-chain CVEs for third-party
+      packages; a search for "metamask-mobile" returns 0 entries.'
+    sources:
+      - src-nvd-search-metamask
+      - src-nvd-search-metamask-mobile
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=MetaMask
+  - id: ev-014
+    statement:
+      'CVE-2022-32969 (published 29 Jun 2022) concerns the MetaMask browser extension: Firefox and Chromium
+      session-restore could save the SRP input field to disk; fixed in extension 10.11.3. It does not name the mobile
+      app.'
+    sources:
+      - src-nvd-cve-2022-32969
+    retrieved_on: '2026-10-09'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2022-32969
+  - id: ev-015
+    statement:
+      MetaMask Security Program page and the help article on bug bounties state that vulnerabilities are
+      reported through the HackerOne programme at hackerone.com/metamask; the HackerOne page did not render scope
+      or payouts without JavaScript.
+    sources:
+      - src-metamask-security-program
+      - src-metamask-support-bug-bounty
+    retrieved_on: '2026-10-09'
+    url: https://metamask.io/security/metamask-security-program
+  - id: ev-016
+    statement:
+      MetaMask hardware-wallet guide states that Keystone, Ledger and NGRAVE ZERO are available on MetaMask
+      Mobile (others on Extension only).
+    sources:
+      - src-metamask-support-hardware-wallets
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/more-web3/wallets/hardware-wallet-hub/
+  - id: ev-017
+    statement: MetaMask help article states smart accounts are auto-enabled for new users and can be managed in settings.
+    sources:
+      - src-metamask-support-smart-account
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/accounts/what-is-a-smart-account/
+  - id: ev-018
+    statement:
+      MetaMask SRP guide states that a unique 12-word Secret Recovery Phrase is generated at setup, that
+      accounts are derived from it, and that MetaMask cannot recover a wallet for the user.
+    sources:
+      - src-metamask-support-srp-guide
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/start/user-guide-secret-recovery-phrase-password-and-private-keys/
+  - id: ev-019
+    statement:
+      MetaMask Terms of Use (last updated June 2026) state that MetaMask will not store a backup of, nor
+      be able to discover or recover, the private key or Secret Recovery Phrase.
+    sources:
+      - src-metamask-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://metamask.io/terms-of-use
+  - id: ev-020
+    statement:
+      MetaMask social-login article states that wallets created with Google, Apple or Telegram login store
+      the SRP as encrypted ciphertext in MetaMask's backend, with the encryption key split by Shamir Secret Sharing
+      across key-share holders (TOPRF); the SRP is reconstructed on the device only with both the login and the user
+      password.
+    sources:
+      - src-metamask-support-social-login
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/wallet/social-login/
+  - id: ev-021
+    statement:
+      MetaMask help article describes exporting an account private key on Mobile after entering the wallet
+      password, for import into any compatible wallet.
+    sources:
+      - src-metamask-support-export-private-key
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/accounts/how-to-export-an-accounts-private-key/
+  - id: ev-022
+    statement:
+      MetaMask Bitcoin article states that each account gets a Bitcoin address on the Native SegWit derivation
+      path by default, that imported Bitcoin accounts must also be Native SegWit, and that 12- or 24-word SRPs can
+      be imported.
+    sources:
+      - src-metamask-support-bitcoin
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/networks/bitcoin/
+  - id: ev-023
+    statement:
+      MetaMask restore article states that on Mobile a wallet is restored with "Import using Secret Recovery
+      Phrase" by entering the 12 words, or by logging in with Google, Apple or Telegram and the password.
+    sources:
+      - src-metamask-support-restore
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/wallet/how-to-restore-your-metamask-wallet-from-secret-recovery-phrase/
+  - id: ev-024
+    statement:
+      MetaMask install article states that MetaMask uses Infura nodes by default, that users can choose other
+      nodes, and that Infura blocks regions under US sanctions (Iran, North Korea, Cuba, Syria, Crimea, Donetsk, Luhansk).
+    sources:
+      - src-metamask-support-getting-started
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/start/getting-started-with-metamask/
+  - id: ev-025
+    statement:
+      MetaMask "How to add a network" article describes adding a custom network manually on Mobile and lists
+      the pre-supported networks Ethereum, Bitcoin, Linea, Base, Solana, Tron, Polygon, BNB Chain, Arbitrum, Monad,
+      Robinhood Chain, OP, Sei, Avalanche, zkSync Era, MegaETH, HyperEVM, Arc and Tempo.
+    sources:
+      - src-metamask-support-add-network
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/networks/how-to-add-a-custom-network-rpc/
+  - id: ev-026
+    statement:
+      MetaMask privacy-settings article states that "Basic Functionality" (token and NFT detection, balance
+      and price checks, transaction simulations, security alerts, phishing detection and other third-party lookups)
+      is on by default, can be turned off for SRP-created wallets, and is always on for social-login wallets.
+    sources:
+      - src-metamask-support-privacy-settings
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/privacy/how-to-adjust-metamask-privacy-settings/
+  - id: ev-027
+    statement:
+      MetaMask Terms of Use reserve the right to change, suspend, remove or restrict any Third Party Service
+      without notice and state that the mUSD issuer and its compliance providers may restrict or freeze mUSD for particular
+      addresses.
+    sources:
+      - src-metamask-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://metamask.io/terms-of-use
+  - id: ev-028
+    statement:
+      App Store lookup returns price 0 in all six storefronts and Google Play lists io.metamask as free without
+      in-app purchases.
+    sources:
+      - src-apple-lookup-metamask
+      - src-gplay-listing-io-metamask
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1438144202&country=us
+  - id: ev-029
+    statement:
+      'MetaMask swaps user guide states the fee structure as quote rate, network fee and "MetaMask fee: 0.875%",
+      and that bridges are sourced via LI.FI and Socket and providers such as Across, Stargate, Relay and CCTP.'
+    sources:
+      - src-metamask-support-swaps
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/trade/swap/user-guide-swaps/
+  - id: ev-030
+    statement:
+      MetaMask Terms of Use state that fees for offerings may combine a fee charged by MetaMask and a fee
+      charged by a third-party offering, shown on the site or in the interface.
+    sources:
+      - src-metamask-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://metamask.io/terms-of-use
+  - id: ev-031
+    statement:
+      'MetaMask providers article lists the buy providers available to US users: Banxa, Coinbase Pay, Koywe,
+      Meld, Mercuryo, MeshConnect, MoonPay, Onramp.money, PayPal, Ramp.network, Revolut, Robinhood, Sardine, Stripe,
+      Topper and Transak; availability varies by region.'
+    sources:
+      - src-metamask-support-buy-providers
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/manage-crypto/move-crypto/buy/providers-and-payment-methods/
+  - id: ev-032
+    statement:
+      MetaMask Terms of Use name Consensys Software Inc., doing business as MetaMask, as the contracting
+      party; the Privacy Notice names Consensys Software, Inc. as controller, including for the EEA, Switzerland and
+      the UK.
+    sources:
+      - src-metamask-terms-of-use
+      - src-metamask-privacy-notice
+    retrieved_on: '2026-10-09'
+    url: https://metamask.io/terms-of-use
+  - id: ev-033
+    statement:
+      'MetaMask Terms of Use section 11 set governing law by location: Texas law with JAMS arbitration for
+      the US, England and Wales with LCIA mediation and arbitration for the UK, and Irish law for other territories
+      unless the user elects one of the others.'
+    sources:
+      - src-metamask-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://metamask.io/terms-of-use
+  - id: ev-034
+    statement:
+      The Zefix index lists ConsenSys AG (the App Store seller) with UID CHE-462.543.441, seat Zug, legal
+      form AG, status existing, last SHAB publication 8 Sep 2026.
+    sources:
+      - src-zefix-consensys-ag
+    retrieved_on: '2026-10-09'
+    url: https://www.zefix.ch/ZefixREST/api/v1/firm/search.json
+  - id: ev-035
+    statement:
+      The ESMA interim MiCA CASP register file (last update 7 Oct 2026) lists MoonPay Europe B.V. (AFM),
+      Ramp Swaps (Ireland) Limited (CBI), EU Internet Ventures B.V. trading as Banxa (AFM), Revolut Digital Assets
+      (Europe) Ltd (CySEC, 20 Oct 2025), Robinhood Europe UAB (Bank of Lithuania, 29 May 2025) and Coinbase Luxembourg
+      S.A. (CSSF, 20 Jun 2025); it has no entry naming Mercuryo, Transak, Stripe, PayPal, Meld, Topper, Sardine or
+      Consensys.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-036
+    statement:
+      Exodus Privacy report for io.metamask version 8.12.0 (report created 24 Sep 2026) finds 2 tracker signatures
+      (Branch, Sentry) and 35 permissions, including ACCESS_FINE_LOCATION, RECORD_AUDIO, BLUETOOTH_SCAN, ACTIVITY_RECOGNITION
+      and SYSTEM_ALERT_WINDOW.
+    sources:
+      - src-exodus-privacy-io-metamask
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.metamask/latest/
+  - id: ev-037
+    statement:
+      Google Play data safety section declares purchase history shared (personalisation) and collection of
+      device IDs, web browsing history, crash logs and diagnostics, app interactions, purchase history, e-mail address
+      and approximate location, most marked optional; deletion can be requested.
+    sources:
+      - src-gplay-datasafety-io-metamask
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=io.metamask&hl=en
+  - id: ev-038
+    statement:
+      'App Store privacy label declares only "Data Not Linked to You": coarse location, user ID, product
+      interaction, crash and other diagnostic data (analytics) and customer-support content (app functionality).'
+    sources:
+      - src-apple-appstore-page-metamask
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/metamask-trade-crypto/id1438144202
+  - id: ev-039
+    statement:
+      MetaMask analytics article states that MetaMetrics (Segment and Mixpanel) is opt-in for SRP-created
+      wallets and on by default for social-login wallets, can be turned off and deleted, and may associate events
+      with wallet addresses and transaction hashes.
+    sources:
+      - src-metamask-support-metametrics
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/privacy/how-to-manage-your-metametrics-settings/
+  - id: ev-040
+    statement:
+      In app/components/UI/OptinMetrics/index.tsx (commit fd1524f) the onboarding consent screen initialises
+      the basic-usage checkbox as checked (useState(true), line 114) and the marketing checkbox as unchecked (line
+      113).
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-09'
+    url: https://github.com/MetaMask/metamask-mobile/blob/fd1524feb6dfe5ac502aabec27e259b1ea12455f/app/components/UI/OptinMetrics/index.tsx#L113
+  - id: ev-041
+    statement:
+      metamask-mobile package.json (commit fd1524f) depends on @segment/analytics-react-native (line 458),
+      @sentry/react-native 8.25.0 (line 462), react-native-branch (line 555) and @braze/react-native-sdk 23.0.0 (line
+      281).
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-09'
+    url: https://github.com/MetaMask/metamask-mobile/blob/fd1524feb6dfe5ac502aabec27e259b1ea12455f/package.json#L458
+  - id: ev-042
+    statement:
+      MetaMask Privacy Notice (last revision 30 Sep 2026) states that wallet addresses are processed to provide
+      features under default settings, that IP addresses are processed temporarily, that requests may be proxied to
+      remove device details before reaching third parties, and that Infura is the default RPC provider.
+    sources:
+      - src-metamask-privacy-notice
+    retrieved_on: '2026-10-09'
+    url: https://metamask.io/privacy-notice
+  - id: ev-043
+    statement:
+      MetaMask help article states that "Backup and sync" of account names and contacts across devices is
+      enabled by default for all users and can be managed in settings.
+    sources:
+      - src-metamask-support-backup-sync
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/wallet/account-backup-and-sync/
+  - id: ev-044
+    statement:
+      'MetaMask install article lists the mobile steps as: install from the App Store or Play Store, open
+      the app, follow the prompts to create the wallet, and back up the SRP offline.'
+    sources:
+      - src-metamask-support-getting-started
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/start/getting-started-with-metamask/
+  - id: ev-045
+    statement:
+      In app/components/Views/AccountBackupStep1/index.js (commit fd1524f) the SRP backup step offers a "remind
+      later" path that opens a skip-confirmation sheet (lines 117-130, skip at line 85); ProtectWalletMandatoryModal.tsx
+      (line 55) shows a modal when the seed phrase is not backed up, using balance state.
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-09'
+    url: https://github.com/MetaMask/metamask-mobile/blob/fd1524feb6dfe5ac502aabec27e259b1ea12455f/app/components/Views/AccountBackupStep1/index.js#L85
+  - id: ev-046
+    statement:
+      MetaMask privacy-settings article lists transaction simulations, security alerts on fraud signals and
+      phishing detection as part of Basic Functionality; turning it off removes them.
+    sources:
+      - src-metamask-support-privacy-settings
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/privacy/how-to-adjust-metamask-privacy-settings/
+  - id: ev-047
+    statement:
+      MetaMask Mobile can change its language under Settings > General > Current language; the repository
+      locales/languages folder holds 23 locale files including de.json and es.json.
+    sources:
+      - src-metamask-support-language
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/wallet/language-settings-and-display/
+  - id: ev-048
+    statement:
+      MetaMask contact article names three support channels (help-centre articles with translations in 15+
+      languages, community forum, support agents via chat) and states MetaMask has no phone number.
+    sources:
+      - src-metamask-support-contact
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/start/how-to-contact-metamask-support/
+  - id: ev-049
+    statement:
+      MetaMask testnet article states that Sepolia and previously added testnets are shown by toggling "Show
+      test networks" in the network list, and that further testnets can be added as custom networks.
+    sources:
+      - src-metamask-support-testnets
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/networks/how-to-view-testnets-in-metamask/
+  - id: ev-050
+    statement:
+      Rainbow help article "Export Rainbow into MetaMask" describes importing a Rainbow secret phrase into
+      MetaMask via "No, I already have a seed phrase", i.e. a third-party wallet documents restoring into MetaMask.
+    sources:
+      - src-rainbow-support-export-metamask
+    retrieved_on: '2026-10-09'
+    url: https://rainbow.me/support/app/export-rainbow-into-metamask
+  - id: ev-051
+    statement:
+      App Store release notes for 8.13.0 (29 Sep 2026) describe changes to Perps and Predict order details
+      and to Card, Money and Earn flows.
+    sources:
+      - src-apple-lookup-metamask
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1438144202&country=us
+  - id: ev-052
+    statement:
+      MetaMask help article states that Solana and Bitcoin are supported natively and that other non-EVM
+      networks (e.g. Cosmos, Polkadot, Sui, Starknet, XRP) are reachable through third-party Snaps.
+    sources:
+      - src-metamask-support-non-evm
+    retrieved_on: '2026-10-09'
+    url: https://support.metamask.io/configure/networks/how-to-use-non-evm-networks/
+  - id: ev-053
+    statement:
+      App Store lookup (DE storefront, 29 Oct 2026) returns MetaMask (id 1438144202) version 8.17.0, released
+      26 Oct 2026, seller ConsenSys AG, minimum iOS 16.4, languages EN; Google Play (country de) lists io.metamask
+      version 8.17.0, updated 23 Oct 2026, 10,000,000+ installs. Updates ev-001, ev-002 and ev-003 (minimum iOS was
+      15.1).
+    sources:
+      - src-apple-lookup-metamask
+      - src-gplay-listing-io-metamask
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1438144202&country=de
+  - id: ev-054
+    statement:
+      The metamask-mobile repository has the tag v8.17.0 (commit e8573dd, 23 Oct 2026), matching the 8.17.0
+      store version on both platforms; the GitHub release v8.17.0 (published 26 Oct 2026) carries no APK or other
+      binary assets. Updates ev-004.
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-29'
+    url: https://github.com/MetaMask/metamask-mobile/tree/v8.17.0
+  - id: ev-055
+    statement:
+      At tag v8.17.0 the welcome screen (app/components/Views/Onboarding/index.tsx) shows a primary button
+      "Create a new wallet" and below it a tertiary button "I have an existing wallet"; with SEEDLESS_ONBOARDING_ENABLED,
+      set to true for production builds in builds.yml, either button opens a sheet (OnboardingSheet) listing, in this
+      order and all with the same secondary style, "Continue with Google", "Continue with Apple", "Continue with Telegram"
+      (behind a feature flag), then "or" and "Use Secret Recovery Phrase".
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-29'
+    url: https://github.com/MetaMask/metamask-mobile/blob/v8.17.0/app/components/Views/OnboardingSheet/index.tsx
+  - id: ev-056
+    statement:
+      At tag v8.17.0 app/core/SecureKeychain.ts stores the wallet password in the iOS Keychain / Android
+      Keystore (react-native-keychain) only for the biometric, passcode or device-authentication types, with accessible
+      WHEN_UNLOCKED_THIS_DEVICE_ONLY and access control BIOMETRY_ANY_OR_DEVICE_PASSCODE (lines 204-225); for the password-only
+      type nothing is stored in the keychain. On Android, SECURE_HARDWARE is checked only to send an analytics event
+      (line 90). The vault holding the keys is encrypted with a key derived from the user's password. Updates ev-005
+      and ev-006 (default-branch reading).
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-29'
+    url: https://github.com/MetaMask/metamask-mobile/blob/v8.17.0/app/core/SecureKeychain.ts
+  - id: ev-057
+    statement:
+      At tag v8.17.0 Authentication.checkAuthenticationMethod selects the biometric type by default when
+      the phone supports biometrics and the user has not disabled it, otherwise the passcode type, otherwise password
+      only; ChoosePassword sets the auto-lock time to DEFAULT_LOCK_TIMEOUT (30,000 ms) when the wallet is created
+      (the reducer default is -1, disabled), so the app locks 30 seconds after leaving it unless the user changes
+      the setting.
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-29'
+    url: https://github.com/MetaMask/metamask-mobile/blob/v8.17.0/app/core/Authentication/Authentication.ts
+  - id: ev-058
+    statement:
+      The Least Authority final report on the MetaMask Mobile Application (9 Apr 2019; reviewed 18 Feb -
+      7 Mar 2019) gives a status table in which issues A-F and suggestions 1-8 are marked "Resolved" and suggestion
+      9 ("Do Not Send Regular Logs to Crashlytics") is marked "Void". The auditor's own site lists the audit ("MetaMask
+      – Mobile App", 9 Apr 2019) among its published audits. Updates ev-012 (fix status now read).
+    sources:
+      - src-leastauthority-metamask-mobile-audit-2019
+      - src-leastauthority-blog-metamask-mobile-2019
+    retrieved_on: '2026-10-29'
+    url: https://leastauthority.com/blog/least-authority-audits-metamasks-mobile-app/
+  - id: ev-059
+    statement:
+      The MetaMask HackerOne programme lists io.metamask.Metamask (App Store) and io.metamask (Play Store)
+      as in scope, maximum severity critical, bounty eligible (scope last updated 25 Sep 2026); MetaMask Mobile is
+      a "Wallet Tier" asset with bounties of $500 / $1,250 / $15,000 / $50,000 for low / medium / high / critical.
+      On 29 Oct 2026 the programme page states "MetaMask is taking a break and is not accepting new submissions" (submission
+      state paused). Updates ev-015.
+    sources:
+      - src-hackerone-metamask-program
+    retrieved_on: '2026-10-29'
+    url: https://hackerone.com/metamask
+  - id: ev-060
+    statement:
+      'Customer-data incident search (29 Oct 2026, web search, NVD, HackerOne): the press reports a Consensys
+      notice of 14 Apr 2023 that a third-party customer-support ticketing provider was breached, affecting up to about
+      7,000 users who filed MetaMask tickets between 1 Aug 2021 and 10 Feb 2023; this is before the 36 months to 29
+      Oct 2026. The press also reports (20 Jul 2026) a Consensys statement that an external consultant had access
+      to the MetaMask codebase from 9 Mar to early April 2026, that releases were paused, and that no malicious code
+      was deployed and no customer data or assets were compromised. No provider notice of a customer-data incident
+      within the 36 months was found; the Consensys statements themselves were not read.'
+    sources:
+      - src-cointelegraph-metamask-support-provider-incident-2023
+      - src-kucoin-news-consensys-codebase-access-2026
+    retrieved_on: '2026-10-29'
+    url: https://www.kucoin.com/news/flash/consensys-denies-metamask-user-data-breach-amid-code-access-incident
+  - id: ev-061
+    statement:
+      'NVD keyword search "metamask" (29 Oct 2026) returns 11 entries: CVE-2022-32969 (extension), nine September
+      2025 npm supply-chain CVEs for third-party packages and CVE-2026-107420 (a third-party WooCommerce payment plugin,
+      published 10 Oct 2026); "metamask mobile" returns 0 entries. No CVE names the mobile app. Updates ev-013.'
+    sources:
+      - src-nvd-search-metamask
+      - src-nvd-search-metamask-mobile
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=metamask
+  - id: ev-062
+    statement:
+      MetaMask help article on importing seed phrases states that SRP import supports only the default BIP-44
+      derivation path m/44'/60'/0'/0 for EVM accounts.
+    sources:
+      - src-metamask-support-derivation-path
+    retrieved_on: '2026-10-29'
+    url: https://support.metamask.io/configure/wallet/importing-a-seed-phrase-from-another-wallet-software-derivation-path/
+  - id: ev-063
+    statement:
+      MetaMask Solana article states that every account holds one EVM, one Solana and one Bitcoin address
+      derived from the SRP (multichain accounts since Mobile 7.57), that Solana accounts use Infura as the RPC provider,
+      and that there is "no way currently to navigate Solana with a custom RPC URL".
+    sources:
+      - src-metamask-support-solana
+    retrieved_on: '2026-10-29'
+    url: https://support.metamask.io/configure/networks/navigating-solana/
+  - id: ev-064
+    statement:
+      The Bitcoin snap bundled with MetaMask Mobile 8.17.0 (@metamask/bitcoin-wallet-snap 3.2.0) requests
+      BIP-32 keys under m/44', m/49', m/84' and m/86' (coin types 0 and 1) and is configured with the default Esplora
+      endpoint bitcoin-mainnet.infura.io; the MetaMask Bitcoin article describes one Native SegWit Bitcoin address
+      per account and does not describe a fresh address per receipt or a custom Bitcoin server setting.
+    sources:
+      - src-npm-metamask-bitcoin-wallet-snap-3-2-0
+      - src-metamask-support-bitcoin
+    retrieved_on: '2026-10-29'
+    url: https://registry.npmjs.org/@metamask/bitcoin-wallet-snap/3.2.0
+  - id: ev-065
+    statement:
+      MetaMask security-alerts article states that security alerts are on by default in Extension and Mobile
+      (always on for Google, Apple or Telegram sign-ups), lists the supported networks (EVM networks, Bitcoin and
+      Tron; Solana is not listed), says transactions and signature requests are sent to a MetaMask (EVM) or Blockaid
+      (non-EVM) server for simulation, and that the user can still confirm after a warning.
+    sources:
+      - src-metamask-support-security-alerts
+    retrieved_on: '2026-10-29'
+    url: https://support.metamask.io/configure/wallet/security-alerts/
+  - id: ev-066
+    statement:
+      MetaMask buy FAQ states that MetaMask receives a 1% fee on every buy, calculated on the fiat amount
+      and the same across regions, payment methods, providers and tokens, in addition to the provider's fee and gas;
+      the sell article states MetaMask receives a 1% fee on every sell.
+    sources:
+      - src-metamask-support-buy-faqs
+      - src-metamask-support-sell
+    retrieved_on: '2026-10-29'
+    url: https://support.metamask.io/manage-crypto/move-crypto/buy/faqs/
+  - id: ev-067
+    statement:
+      MetaMask predictions article states a fixed 4% transaction fee to MetaMask and Polymarket on any trade
+      plus a variable Polymarket taker fee of 0% to 7%; at tag v8.17.0 Predict (Polymarket) is geoblocked for DE,
+      RO, ES and IN (app/components/UI/Predict/constants/geoblock.ts).
+    sources:
+      - src-metamask-support-predict-trade
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-29'
+    url: https://support.metamask.io/trade/predict/how-to-trade-predictions/
+  - id: ev-068
+    statement:
+      MetaMask perps article states that perps run on Hyperliquid, that MetaMask takes no fee on deposits,
+      that fees are shown in the order review and that Hyperliquid charges a flat $1 fee; the perps articles read
+      state no MetaMask trading fee as a number. At tag v8.17.0 builds.yml blocks perps for US, CA-ON, GB and BE (Germany
+      not listed).
+    sources:
+      - src-metamask-support-perps-trade
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-29'
+    url: https://support.metamask.io/trade/perps/how-to-trade-perps/
+  - id: ev-069
+    statement:
+      MetaMask Card fee table states 0.875% on spending other cryptocurrencies (e.g. wETH), 0.5% on stablecoins
+      in a currency of neither the cardholder's nor the merchant's country, no fee on local-currency stablecoins,
+      ATM 2% (free tier) and an optional Metal tier at $199 a year; batch sell applies the 0.875% swap fee per token;
+      bridging is sourced via LI.FI and Socket and providers incl. Hop, Celer cBridge, Squid, Across, Stargate, Relay,
+      Mayan and CCTP.
+    sources:
+      - src-metamask-support-card-fees
+      - src-metamask-support-batch-sell
+      - src-metamask-support-swap-hub
+    retrieved_on: '2026-10-29'
+    url: https://support.metamask.io/trade/metamask-card/limits-and-fees/
+  - id: ev-070
+    statement:
+      SEC EDGAR submissions record for ConsenSys Software Inc. (CIK 0001894351) gives state of incorporation
+      DE (Delaware), mailing address Wilmington DE, business address Brooklyn NY, and Form D filings of 18 Nov 2021
+      and 11 Mar 2022.
+    sources:
+      - src-sec-edgar-submissions-cik0001894351
+    retrieved_on: '2026-10-29'
+    url: https://data.sec.gov/submissions/CIK0001894351.json
+  - id: ev-071
+    statement:
+      At tag v8.17.0 the SRP backup step (AccountBackupStep1) offers "Remind me later" with a skip confirmation;
+      the backup check (ManualBackupStep2) asks for 3 missing words of the 12 (DEFAULT_MISSING_WORD_COUNT = 3 in app/util/mnemonic);
+      ProtectWalletMandatoryModal is shown when the wallet holds funds and the SRP is not backed up, and not in the
+      social-login flow. A wallet can therefore receive funds before the backup is checked. Updates ev-045.
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-29'
+    url: https://github.com/MetaMask/metamask-mobile/blob/v8.17.0/app/components/Views/ProtectWalletMandatoryModal/ProtectWalletMandatoryModal.tsx
+  - id: ev-072
+    statement:
+      At tag v8.17.0 package.json depends on @reown/walletkit and @walletconnect/core 2.23 (WalletConnect),
+      @metamask/sdk-communication-layer (MetaMask SDK) and @solana-mobile/mobile-wallet-adapter-protocol; the app
+      has 23 locale files incl. de.json and es.json.
+    sources:
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-29'
+    url: https://github.com/MetaMask/metamask-mobile/blob/v8.17.0/package.json
+  - id: ev-073
+    statement:
+      Recorded searches (29 Oct 2026) of the 453 URLs of the MetaMask Help Center sitemap found no article
+      on multisig, BIP-39 passphrases, user-added entropy, Tor or proxy settings, and no German or Spanish language
+      paths; the article pages read carry lang="en" and no hreflang alternates. A search of the v8.17.0 source for
+      a BIP-39 passphrase option found none.
+    sources:
+      - src-metamask-support-sitemap
+      - src-github-metamask-mobile
+    retrieved_on: '2026-10-29'
+    url: https://support.metamask.io/sitemap.xml
+  - id: ev-074
+    statement:
+      MetaMask Privacy Notice (last revision 1 Oct 2026, read 29 Oct 2026, now at metamask.com) names Consensys
+      Software Inc. as controller, also for the EEA, Turkey, Switzerland and the UK in its supplemental notice, names
+      a Data Protection Officer and no EU or UK representative or EU entity; data are stored in the United States
+      with standard contractual protections. It says service providers are listed on a separate page (not opened)
+      and names Google Analytics, Google Tag Manager, Hubspot, Segment and LinkedIn for consent-based website analytics
+      and advertising; it does not name Branch, Braze, Sentry, Mixpanel or Blockaid. Updates ev-042.
+    sources:
+      - src-metamask-privacy-notice
+    retrieved_on: '2026-10-29'
+    url: https://metamask.com/privacy-notice
+  - id: ev-075
+    statement:
+      'The MetaMask on-ramp API used by the app (29 Oct 2026) lists for region DE the buy providers Coinbase
+      (two integrations), Revolut, Ramp Network, Stripe and MoonPay (v2 endpoint) and additionally Sardine (region
+      endpoint); payment methods offered: Apple Pay, debit or credit card, PayPal, Revolut Pay, SEPA bank transfer
+      and mobile money. The help-centre provider article lists only the US providers.'
+    sources:
+      - src-metamask-onramp-api-region-de
+      - src-metamask-support-buy-providers
+    retrieved_on: '2026-10-29'
+    url: https://on-ramp-cache.api.cx.metamask.io/v2/regions/de/providers?action=buy
+  - id: ev-076
+    statement:
+      The ESMA interim MiCA CASP register file (retrieved 29 Oct 2026) lists Coinbase Luxembourg S.A. (CSSF),
+      Revolut Digital Assets (Europe) Ltd (CySEC), Ramp Swaps (Ireland) Limited (CBI, 2 Dec 2025) and MoonPay Europe
+      B.V. (AFM); it has no entry for Stripe, Sardine, Hyperliquid, Polymarket or Consensys.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-29'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-077
+    statement:
+      'Solflare help article (2 Apr 2026, read 29 Oct 2026) "Can I import a recovery phrase from other wallets
+      like MetaMask, Phantom, Jupiter, or Backpack?" answers yes: any Solana recovery phrase works regardless of the
+      wallet it was created in, with access to all wallets linked to that phrase.'
+    sources:
+      - src-solflare-help-can-i-import-a-recovery-phrase-from-other-wallets-like
+    retrieved_on: '2026-10-29'
+    url: https://help.solflare.com/en/articles/14430013-can-i-import-a-recovery-phrase-from-other-wallets-like-metamask-phantom-jupiter-or-backpack
+  - id: ev-078
+    statement:
+      The Consensys service-provider list linked from section 5 of the MetaMask Privacy Notice (read 30 Oct
+      2026) names 31 unaffiliated providers, among them Blockaid (Web3 security platform, Israel), Branch Metrics,
+      Inc. (mobile linking and attribution), Mixpanel (product analytics), Google (Analytics, Cloud), Cloudflare,
+      Clerk, Twilio, Stripe and Amazon AWS, and nine Consensys group entities (including Consensys Germany GmbH);
+      it does not name Braze, Sentry or Segment.
+    sources:
+      - src-consensys-serviceprovider-list
+    retrieved_on: '2026-10-30'
+    url: https://consensys.com/serviceprovider-list
+  - id: ev-079
+    statement:
+      The MetaMask Privacy Notice (last revision 1 Oct 2026, read 30 Oct 2026) states that for social login
+      it processes the social authentication identifier, e-mail and login metadata; that where the user participates
+      in MetaMetrics, user event data are associated with wallet addresses and transaction hashes and stored pseudonymously;
+      that Infura is the default RPC provider; and that only users onboarded with a Secret Recovery Phrase can turn
+      off the default configurations ("Basic Functionality").
+    sources:
+      - src-metamask-privacy-notice
+    retrieved_on: '2026-10-30'
+    url: https://metamask.io/privacy-notice
+  - id: ev-080
+    statement:
+      The help article "How does social login with MetaMask work?" (read 30 Oct 2026) states that MetaMask
+      stores with a social-login wallet the social authentication identifier, the e-mail, login metadata and "The
+      addresses of all wallets/accounts linked to your social account", that the linked accounts cannot be disconnected,
+      and that users who want wallet activity kept separate from their social identity may use an SRP wallet.
+    sources:
+      - src-metamask-support-social-login
+    retrieved_on: '2026-10-30'
+    url: https://support.metamask.io/configure/wallet/social-login/
+  - id: ev-081
+    statement:
+      'The help article "How to create a new MetaMask wallet" (read 30 Oct 2026) states that "Create a new
+      wallet" leads to a choice between a Secret Recovery Phrase (12 words) and a social account (Google, Apple; Telegram
+      on the extension only), and for social login: "Your account still has an SRP. You can reveal and save it as
+      a fallback option".'
+    sources:
+      - src-metamask-support-create-new-wallet
+    retrieved_on: '2026-10-30'
+    url: https://support.metamask.io/start/creating-a-new-wallet/
+  - id: ev-082
+    statement:
+      The help article "How to reveal your Secret Recovery Phrase safely" (read 30 Oct 2026) describes revealing
+      the SRP via Settings > Security and password > Manage wallet recovery > Reveal, or via Account details, after
+      two questions and the wallet password; the article does not distinguish SRP and social-login wallets.
+    sources:
+      - src-metamask-support-reveal-srp
+    retrieved_on: '2026-10-30'
+    url: https://support.metamask.io/configure/wallet/how-to-reveal-your-secret-recovery-phrase/
+  - id: ev-083
+    statement:
+      The MetaMask Terms of Use (last updated June 2026, read 30 Oct 2026) allow Consensys Software Inc.
+      to suspend access to "any portion or all of the Offerings" immediately if use poses a security risk, could adversely
+      impact its systems, could subject it to liability, could be unlawful, or breaches the agreement (section 5.1),
+      and to terminate for cause immediately if it may suspend, if a third-party partner relationship ends, or to
+      avoid undue risk of violating the law (section 6.2(b)(ii)); section 3.4 states the user is solely responsible
+      for the keys, and the staking appendix states MetaMask has no access to the keys. No clause provides for freezing
+      assets in self-custody wallets; freezing is mentioned only for mUSD by its issuer (section 1.3.2).
+    sources:
+      - src-metamask-terms-of-use
+    retrieved_on: '2026-10-30'
+    url: https://metamask.io/terms-of-use
+  - id: ev-084
+    statement:
+      "Code reading (30 Oct 2026): MetaMask Mobile v8.17.0 depends on @metamask/solana-wallet-snap ^7.1.0,
+      whose bundle derives Solana accounts at m/44'/501'/{index}'/0'."
+    sources:
+      - src-github-metamask-mobile-v8-17-0-package-json
+      - src-npm-metamask-solana-wallet-snap-7-1-0
+    retrieved_on: '2026-10-30'
+    url: https://registry.npmjs.org/@metamask/solana-wallet-snap/-/solana-wallet-snap-7.1.0.tgz
+  - id: ev-085
+    statement:
+      'Code reading (30 Oct 2026): MetaMask Mobile v8.17.0 depends on @metamask/bitcoin-wallet-snap ^3.2.0;
+      in the 3.2.0 bundle an account reveals one address at creation and reports as its address peekAddress(0), the
+      first external address; the bundle does not call next-unused-address, so the code shows one fixed receive address
+      per account. Not confirmed by a test receipt.'
+    sources:
+      - src-github-metamask-mobile-v8-17-0-package-json
+      - src-npm-metamask-bitcoin-wallet-snap-3-2-0
+    retrieved_on: '2026-10-30'
+    url: https://registry.npmjs.org/@metamask/bitcoin-wallet-snap/3.2.0
+  - id: ev-086
+    statement:
+      'The swaps user guide (read 30 Oct 2026) states that bridging is done through MetaMask Swaps on Extension
+      and Mobile, lists the fee structure as quote rate, network fee and "MetaMask fee: 0.875%", and names the bridge
+      sources LI.FI and Socket and the providers Hop, Celer cBridge, Polygon PoS Bridge, Squid (Axelar), Across, Stargate,
+      Relay, Mayan and CCTP; no separate bridge fee rate is stated.'
+    sources:
+      - src-metamask-support-swaps
+    retrieved_on: '2026-10-30'
+    url: https://support.metamask.io/trade/swap/user-guide-swaps/
+  - id: ev-087
+    statement:
+      The help article "How to send tokens from your MetaMask wallet" (read 30 Oct 2026) describes selecting
+      network and token, entering the address and amount, reviewing network fees and "Double-check the recipient address",
+      then Confirm; it states MetaMask warns if an address looks similar to one used before or is new to the user.
+      It does not state whether the full address is shown on the confirmation or whether an address of another network
+      is flagged.
+    sources:
+      - src-metamask-support-send-tokens
+    retrieved_on: '2026-10-30'
+    url: https://support.metamask.io/manage-crypto/move-crypto/send/how-to-send-tokens-from-your-metamask-wallet/
+  - id: ev-088
+    statement:
+      The Stripe onramp terms for EU residents (last updated 1 Apr 2024, read 30 Oct 2026) name Stripe Payments
+      Europe Limited (Ireland, no. 513174), which provides "unregulated technology services" and transmits purchase
+      orders, and Stripe Technology Europe Limited, an electronic money institution authorised by the Central Bank
+      of Ireland (reference C187865), which remits the funds; the crypto is sold and delivered by a third-party "Exchange
+      Provider" not named in the terms. Stripe is not in the ESMA MiCA register (30 Oct 2026).
+    sources:
+      - src-link-stripe-onramp-terms-eu
+      - src-esma-mica-search-gap2-g2
+    retrieved_on: '2026-10-30'
+    url: https://link.com/en-de/terms/crypto-onramp
+  - id: ev-089
+    statement:
+      'IOSCO I-SCAN (searched in a browser 30 Oct 2026): "Consensys", "MetaMask", "Sardine" and "Hyperliquid"
+      return no warnings; "Stripe" returns one entry (Alberta Securities Commission, 6 Dec 2024) with commercial name
+      "Stripe" and no corporate name or URL shown, so its relation to Stripe, Inc. is not established.'
+    sources:
+      - src-iosco-iscan-search-gap2-g2
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=Consensys
+  - id: ev-090
+    statement:
+      'The BaFin company database (searched 30 Oct 2026) returns no entry for Consensys, Stripe, Sardine,
+      MoonPay, Transak or Hyperliquid (control search Coinbase: Coinbase Financial Services Europe Ltd.); the database
+      does not list MiCA-passported CASPs (MoonPay Europe B.V. is in the ESMA register but absent), so absence is
+      not a finding. The BaFin warning search returned HTTP 403.'
+    sources:
+      - src-bafin-unternehmensdatenbank-search-gap2-g2
+    retrieved_on: '2026-10-30'
+    url: https://portal.mvp.bafin.de/database/InstInfo/sucheForm.do?institutName=Consensys&sucheButtonInstitut=Suche
+  - id: ev-091
+    statement:
+      'The latest Exodus Privacy report (version 8.15.0, 24 Oct 2026, Google Play) lists 35 permissions and
+      these trackers: Branch (analytics); Sentry (crash reporting). Updates ev-036 (version 8.12.0); the tracker list
+      is unchanged.'
+    sources:
+      - src-exodus-privacy-io-metamask
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/io.metamask/latest/
+  - id: ev-092
+    statement:
+      Uniswap Labs' help article 'I'm a Metamask user, how do I import my recovery phrase to Uniswap Wallet?'
+      (read 5 Nov 2026) documents finding the recovery phrase in MetaMask and importing it into the Uniswap Wallet
+      (iOS or Android), which lists the addresses derived from it; it names no networks.
+    sources:
+      - src-uniswap-help-import-from-metamask-metamask-mobile
+    retrieved_on: '2026-11-05'
+    url: https://support.uniswap.org/hc/en-us/articles/11302355296525
+  - id: ev-093
+    statement:
+      MetaMask's 'Multichain accounts' article (read 5 Nov 2026; mobile from v7.57) says EVM, Solana and
+      Bitcoin addresses follow the BIP-44 structure from one recovery phrase but states no exact derivation path for
+      any network and does not mention Tron.
+    sources:
+      - src-metamask-support-multichain-accounts-metamask-mobile
+    retrieved_on: '2026-11-05'
+    url: https://support.metamask.io/configure/accounts/multichain-accounts/
+  - id: ev-094
+    statement:
+      Halborn's disclosure of the 'Demonic' vulnerability (CVE-2022-32969, announced 15 Jun 2022) states
+      that Halborn worked with MetaMask, Phantom, Brave, xDefi and others to remediate it; it concerns browser-extension
+      wallets storing the recovery phrase in session-restore data, not mobile apps.
+    sources:
+      - src-halborn-demonic-disclosure
+    retrieved_on: '2026-10-09'
+    url: https://www.halborn.com/disclosures/demonic-vulnerability

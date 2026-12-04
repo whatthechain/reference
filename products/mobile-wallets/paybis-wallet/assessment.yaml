@@ -1,0 +1,369 @@
+product_id: mobile-wallets/paybis-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 0
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-008
+      - ev-010
+      - ev-038
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-043
+    sub_scores:
+      secure-element: na
+      open-source: 0
+      audits: 0
+      track-record: null
+      multisig-support: na
+    reasons:
+      secure-element:
+        reason: 'Custodial: the phone holds no keys or signing share (rules 10 and 8).'
+        evidence:
+          - ev-004
+          - ev-010
+      open-source:
+        reason: WalletScrutiny states the source code is not publicly available.
+        not_higher: WalletScrutiny reports the source is not public; no search for partial sources (libraries, SDKs) is recorded.
+        evidence:
+          - ev-008
+      audits:
+        reason:
+          No audit or penetration-test report of the app or custody found (help centre 'security audit', paybis.com/security
+          404, Coinspect, auditor indexes).
+        not_higher: Paybis does not state that the app was audited, and no report was found.
+        evidence:
+          - ev-039
+          - ev-041
+      track-record:
+        reason:
+          'No CVE or data incident found, but the second pass confirms no positive source: security.txt has only a contact
+          and key (no policy), and no programme on Immunefi, Bugcrowd, Intigriti, YesWeHack or HackenProof (ev-043), and the
+          HackerOne directory search (30 Oct 2026) finds no programme (a searched line, not a positive source); not rated
+          (rule 4).'
+        evidence:
+          - ev-040
+          - ev-038
+          - ev-043
+      multisig-support:
+        reason: Custodial (rule 10); the terms' 'multi-signature arrangements' are Paybis's internal custody control, named.
+        evidence:
+          - ev-004
+          - ev-010
+    basis:
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      multisig-support:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  control:
+    score: 0
+    confidence: high
+    evidence:
+      - ev-004
+      - ev-008
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-031
+    sub_scores:
+      key-control: 0
+      exportability: 0
+      provider-dependence: 0
+    reasons:
+      key-control:
+        reason:
+          Paybis holds the private keys and the user has no seed (help centre, terms clause 5), confirmed by WalletScrutiny's
+          custodial verdict.
+        not_higher: Paybis holds all keys; the user holds no seed or key share.
+        evidence:
+          - ev-004
+          - ev-010
+          - ev-008
+      exportability:
+        reason: 'Custodial account: no seed or key export; funds leave only by withdrawal.'
+        not_higher: No seed, key or backup can be exported from the custodial account.
+        evidence:
+          - ev-004
+      provider-dependence:
+        reason:
+          A verified account is required and the terms allow freezing or restricting assets and suspending the account
+          (cl. 5.6, 11).
+        not_higher: Paybis holds the keys, and its terms allow it to freeze or restrict the assets (cl. 5.6, 11).
+        evidence:
+          - ev-031
+          - ev-011
+          - ev-012
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  cost:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-004
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-044
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 50
+    reasons:
+      subscription-price:
+        reason:
+          App and wallets free; no subscription or holding fee. Clause 7.3's possible outgoing-transfer fee is not shown
+          anywhere, named only.
+        evidence:
+          - ev-004
+          - ev-001
+          - ev-002
+      in-app-fees:
+        reason:
+          "The pricing policy states each order shows Paybis's service fee and the rate before confirmation, with no
+          published percentage (typical minimum USD 2; the German page says 'Gebühren sind enthalten', first purchase without
+          Paybis fee): provider's share shown in each quote by provider statement. No quote was recorded (second pass: the
+          widget needs an amount)."
+        not_higher: Paybis publishes no fee percentage, and no quote was recorded.
+        evidence:
+          - ev-021
+          - ev-022
+          - ev-023
+          - ev-044
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 100
+    confidence: high
+    evidence:
+      - ev-009
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-035
+      - ev-036
+      - ev-037
+      - ev-046
+    sub_scores:
+      provider-jurisdiction: 100
+      built-in-services-compliance: 100
+    reasons:
+      provider-jurisdiction:
+        reason:
+          The terms name SIA 'Paybis Europe' (Latvia, 40203730951) and Latvian law and courts; verified in the Latvijas
+          Banka register and, via GLEIF, the Latvian Register of Enterprises. App Store seller PAYBIS LTD (UK) named.
+        evidence:
+          - ev-009
+          - ev-014
+          - ev-016
+          - ev-036
+      built-in-services-compliance:
+        reason:
+          The custodial provider itself is MiCA-authorised by Latvijas Banka (12 May 2026) for custody, exchange, execution,
+          advice and transfer, passported to DE; no other built-in service for EU readers (Zero Hash serves the US). No warning
+          in I-SCAN, BaFin (site search 30 Oct 2026) or the Estonian FSA alerts; Latvijas Banka (home supervisor) publishes
+          no warning list (bank.lv searched 2 Nov 2026).
+        evidence:
+          - ev-035
+          - ev-015
+          - ev-036
+          - ev-037
+          - ev-046
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+  privacy:
+    score: 8
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-031
+      - ev-032
+      - ev-045
+    sub_scores:
+      telemetry: 0
+      address-handling: 0
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          The App Store label declares usage data 'used to track you' and Play declares device IDs, interactions and
+          location shared for analytics; Exodus (latest report 1.6.20, re-read 2 Nov 2026, ev-045) finds AppsFlyer, MoEngage
+          and Firebase Analytics.
+        not_higher: The App Store label declares usage data 'used to track you', and Play declares device IDs shared for analytics.
+        evidence:
+          - ev-025
+          - ev-024
+          - ev-032
+          - ev-026
+          - ev-045
+      address-handling:
+        reason: 'Custodial: permanent, reusable per-wallet addresses tied to an identity-verified account.'
+        not_higher: Addresses are tied to the identity-verified account.
+        evidence:
+          - ev-005
+          - ev-031
+          - ev-004
+      network-connections:
+        reason:
+          Exodus finds AppsFlyer, Firebase Analytics, MoEngage, Crashlytics and Sentry in the current Android build
+          (1.6.20), while the privacy policy names no analytics SDK; no code or test shows they cannot be disabled.
+        not_higher: The privacy policy names none of the analytics SDKs found in the code.
+        evidence:
+          - ev-032
+          - ev-026
+          - ev-045
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-021
+      - ev-027
+      - ev-028
+      - ev-031
+      - ev-033
+      - ev-042
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: na
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-004
+          - ev-031
+      error-tolerance:
+        reason:
+          The withdrawal guide (second pass) shows a pop-up where the address is pasted and the amount entered, then
+          Send and an SMS code, with no separate review screen; it does not show whether the full address and amount are displayed,
+          so neither the 0 fault nor 25 is shown (lead's ruling).
+        evidence:
+          - ev-042
+          - ev-021
+          - ev-005
+      recovery-flow:
+        reason: Custodial with no user-held backup (rule 10).
+        evidence:
+          - ev-004
+          - ev-005
+      documentation:
+        reason: Current help centre (154 articles, English only) with 24/7 chat and e-mail.
+        not_higher: The iOS app is listed in English only.
+        evidence:
+          - ev-028
+          - ev-027
+          - ev-006
+          - ev-033
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: not_applicable
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 0
+    confidence: high
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-007
+    reasons:
+      recovery:
+        reason: Custodial account recovery through Paybis support only.
+        not_higher: No user-held backup; recovery runs only through Paybis support.
+        evidence:
+          - ev-004
+          - ev-005
+          - ev-007
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-003
+      - ev-027
+    reasons:
+      compatibility:
+        reason:
+          Bitcoin, Ethereum-compatible assets, Solana, XRP, Tron and others on Android and iOS; no hardware wallet or
+          WalletConnect. The Android build dates from Oct 2025.
+        not_higher: No hardware wallet and no WalletConnect.
+        evidence:
+          - ev-003
+          - ev-002
+          - ev-027
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'

@@ -1,0 +1,332 @@
+product_id: hardware-wallets/safepal-s1
+method_version: 1.5.0
+criteria:
+  security:
+    score: 31
+    confidence: low
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-029
+      - ev-074
+    sub_scores:
+      secure-element: 50
+      open-source: 25
+      audits: 0
+      track-record: 50
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason: Maker states an independent secure element protects the keys. Kraken extracted no seed.
+        not_higher:
+          EAL5+ vs EAL6+ wording conflicts and no vendor, model or certificate is named (Kraken could not identify
+          it), so nothing can be matched.
+      open-source:
+        reason:
+          A GPL firmware tree is public but is a partial, unbuildable snapshot lagging the shipped version (WalletScrutiny
+          nosource), and the app repository is stale since 2023.
+        not_higher:
+          'The current firmware source is not public: the published GPL tree is an unbuildable snapshot older than
+          the shipped version.'
+      audits:
+        reason:
+          No hardware or firmware audit report found after a recorded search (448 help articles, security page and others);
+          Kraken's research counts elsewhere.
+        not_higher: No audit of the hardware or firmware, stated or published, was found in the recorded search.
+      track-record:
+        reason:
+          In Aug 2026 SafePal disclosed an order-data exposure of about 39,800 shop customers (name, e-mail, address,
+          phone). Kraken's findings (2020-21) are outside the 36 months.
+        not_higher: The Aug 2026 order-data exposure of about 39,800 shop customers falls within the 36 months.
+      multisig-support:
+        reason:
+          Pairs only with the SafePal App; no multisig, PSBT or coordinator support in 448 help articles; not in HWI
+          or Sparrow (nine places searched).
+        not_higher: The device cannot sign in a multisig setup; no multisig or PSBT support is documented.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  control:
+    score: 54
+    confidence: medium
+    evidence:
+      - ev-017
+      - ev-020
+      - ev-027
+      - ev-030
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-036
+      - ev-070
+      - ev-074
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 25
+    reasons:
+      key-control:
+        reason:
+          Keys generated and held on the offline device; no maker service receives key material (cloud backup is software-wallet
+          only).
+        not_higher: No user entropy option.
+      exportability:
+        reason:
+          BIP-39/44 with published standard paths, but restore is documented only between SafePal devices and there
+          is no walletsrecovery entry.
+        not_higher: No restore in another maker's wallet is documented (no walletsrecovery.org entry).
+      provider-dependence:
+        reason:
+          No account, but the S1 is activated through and works only with the SafePal App, which pulls balances and
+          broadcasts; no independent program names SafePal.
+        not_higher: No independent software supports receiving and signing with the device.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      provider-dependence:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  cost:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-065
+      - ev-066
+    sub_scores:
+      device-price: 100
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason: 'USD 49.99 excl. VAT on the German storefront = EUR 44.68, EUR 53.17 with VAT: at most 80.'
+      in-app-fees:
+        reason:
+          A 0.2 % SafePal swap/bridge fee is published, but for in-app purchases (MoonPay, Simplex, Bifinity) SafePal's
+          share is not published.
+        not_higher: SafePal's share in in-app purchases (MoonPay, Simplex, Bifinity) is not published.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  regulatory:
+    score: 40
+    confidence: medium
+    rationale:
+      'Confidence pass 2026-11-05: MiCA register re-read with the same result; stays medium: the terms give SkyGenesis
+      Holdings Limited no country, and only the Singapore register was searched.'
+    evidence:
+      - ev-039
+      - ev-040
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-071
+      - ev-072
+      - ev-075
+    sub_scores:
+      manufacturer-jurisdiction: 25
+      built-in-services-compliance: 50
+    reasons:
+      manufacturer-jurisdiction:
+        reason:
+          Terms name SkyGenesis Holdings Limited without country, register number or governing law; ACRA searched without
+          a match.
+        not_higher:
+          SkyGenesis Holdings Limited was not found in the one register searched (ACRA, Singapore); the terms give
+          no country or governing law.
+      built-in-services-compliance:
+        reason:
+          Providers named; MoonPay, Simplex and BTC Direct are MiCA-registered, but Binance/Bifinity and MEXC swap channels
+          were searched and not found.
+        not_higher: The Binance/Bifinity and MEXC swap channels were not found in the MiCA register.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+  privacy:
+    score: null
+    confidence: null
+    evidence:
+      - ev-036
+      - ev-045
+      - ev-046
+      - ev-047
+      - ev-050
+      - ev-051
+      - ev-064
+    sub_scores:
+      telemetry: 25
+      address-handling: null
+      network-connections: null
+    reasons:
+      telemetry:
+        reason:
+          Exodus (app 4.11.5, Jul 2026) finds Firebase Analytics and Crashlytics; the privacy policy also lists device
+          data, IP and wallet addresses, contrary to the stores' 'no data collected'.
+        not_higher: The app contains Firebase Analytics, an analytics library per Exodus Privacy.
+      address-handling:
+        reason:
+          Users can switch BTC addresses, but a default fresh address per receipt is not stated; balances are fetched
+          by the app's servers with no own-node option. Not rated until the default address behaviour is read or tested.
+      network-connections:
+        reason: App endpoints undocumented and no traffic test; no Tor or BTC own-node option.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      address-handling:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-10'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-052
+      - ev-053
+      - ev-055
+      - ev-056
+      - ev-058
+      - ev-059
+      - ev-067
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: null
+      documentation: 100
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test.
+      error-tolerance:
+        reason: On-device confirmation with PIN; clear vs blind signing per chain undocumented.
+      recovery-flow:
+        reason: Whether a backup check is enforced at setup is not stated; a separate Seed Verification menu exists.
+      documentation:
+        reason: Help centre in EN/DE/ES (DE/ES edited Jul 2026), device and app in EN/DE/ES, ticket support.
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  recovery:
+    score: 50
+    confidence: low
+    rationale:
+      'Confidence pass 2026-11-05: walletsrecovery.org re-read and a web search found no third-party restore documentation;
+      confidence stays low.'
+    evidence:
+      - ev-031
+      - ev-032
+      - ev-034
+      - ev-035
+    reasons:
+      recovery:
+        reason:
+          BIP-39/44 with passphrase, recoverable without the maker in principle, but no third-party documentation or
+          walletsrecovery entry.
+        not_higher: No third-party wallet documents recovery of a SafePal seed (no walletsrecovery.org entry).
+        evidence:
+          - ev-031
+          - ev-032
+          - ev-034
+          - ev-035
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 25
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium -> high: the deciding facts rest on the maker's own documentation and
+      are confirmed by the independent programs' own source or docs recorded in the evidence (the independent party for this
+      criterion)."
+    evidence:
+      - ev-027
+      - ev-060
+      - ev-062
+      - ev-074
+    reasons:
+      compatibility:
+        reason:
+          "Works only with SafePal's app (iOS, Android) and extension; no independent program: maker software on several
+          platforms."
+        not_higher: No independent wallet program is confirmed for this model.
+        evidence:
+          - ev-027
+          - ev-060
+          - ev-062
+          - ev-074
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'

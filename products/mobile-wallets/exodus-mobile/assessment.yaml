@@ -1,0 +1,415 @@
+product_id: mobile-wallets/exodus-mobile
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 40
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-010
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-035
+      - ev-036
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-055
+      - ev-056
+    sub_scores:
+      secure-element: 25
+      open-source: 25
+      audits: 50
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          'Exodus states the key is encrypted and stored on the device, but no documentation, current source or audit
+          shows where the seed encryption key is held. The SDK keeps only the app-lock PIN and biometric flags as ThisDeviceOnly/BiometryCurrentSet;
+          the lock is offered only after the first backup (Coinspect 25.43.16: manual and automatic lock 0).'
+        not_higher: No documentation, current source or audit shows where the seed encryption key is held (Keychain or Keystore).
+        evidence:
+          - ev-010
+          - ev-055
+          - ev-056
+          - ev-041
+      open-source:
+        reason:
+          Store apps are closed source (WalletScrutiny nosource); only SDK modules incl. @exodus/keychain are public
+          under MIT in ExodusOSS/hydra.
+        not_higher: The source of the store apps is not public; only SDK modules are.
+        evidence:
+          - ev-005
+          - ev-006
+      audits:
+        reason:
+          Cure53 iOS pentest (Mar 2019) with findings but no fix status, older than 60 months; Coinspect per-version
+          test with a published method (25.43.16, Dec 2025).
+        not_higher: No report on the app with findings and their fix status within the last 60 months.
+        evidence:
+          - ev-035
+          - ev-036
+          - ev-041
+      track-record:
+        reason:
+          HackerOne accepts reports with both mobile apps in scope since Dec 2025 (positive source); no CVE and no confirmed
+          customer-data incident since 2023-10-30 (HEROIC e-mail claim unconfirmed, named). Known findings without severity/fix
+          status decide nothing.
+        not_higher: No handled mobile report on record.
+        evidence:
+          - ev-042
+          - ev-026
+          - ev-025
+          - ev-024
+          - ev-043
+      multisig-support:
+        reason: No multisig, PSBT or coordinator feature in the Knowledge Base, hydra or the 10-K (recorded searches).
+        not_higher: No multisig, PSBT or coordinator feature is documented (Knowledge Base, hydra and the 10-K searched).
+        evidence:
+          - ev-006
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-033
+      - ev-038
+      - ev-039
+      - ev-044
+      - ev-048
+      - ev-066
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Seed generated and held on the phone, no account, Exodus retains no key data; the optional passkey backup
+          is encrypted with the user's passkey into the user's own cloud (own storage).
+        not_higher: No user-entropy option.
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-010
+      exportability:
+        reason:
+          12-word BIP-39 key with documented paths, and Trust Wallet documents restoring an Exodus secret phrase, but
+          Cardano, Solana, Stellar and Tezos use non-standard paths (no walletsrecovery.org entry).
+        not_higher: Cardano, Solana, Stellar and Tezos do not use standard derivation paths.
+        evidence:
+          - ev-044
+          - ev-033
+          - ev-012
+          - ev-066
+      provider-dependence:
+        reason:
+          No account and the seed restores elsewhere, but balances and broadcasting use Exodus's own servers with no
+          node or RPC setting.
+        not_higher: No own node or RPC endpoint setting for any network family.
+        evidence:
+          - ev-010
+          - ev-011
+          - ev-012
+          - ev-048
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-015
+      - ev-037
+      - ev-048
+      - ev-049
+      - ev-052
+      - ev-061
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason:
+          Free, no in-app purchases; the optional Paid Services (clause 1.11) are Exodus Pay features and Rewards tiers
+          (ev-061), not security or privacy functions.
+        evidence:
+          - ev-037
+          - ev-002
+          - ev-061
+      in-app-fees:
+        reason:
+          "Exodus's own share is included in the quoted price (10-K) but no number exists: searched in the Knowledge
+          Base swap and buy collections, the Terms, the 10-K and, in the second pass, partner pages (ChangeNOW affiliate page;
+          no partner statement of the Exodus fee), and no quote showing it was read."
+        not_higher: Exodus's share in the quoted price has no published size, and no quote showing it was read.
+        evidence:
+          - ev-052
+          - ev-015
+          - ev-048
+          - ev-049
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-014
+      - ev-018
+      - ev-022
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-062
+      - ev-063
+      - ev-065
+    sub_scores:
+      provider-jurisdiction: 75
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Exodus Movement, Inc. verified in SEC EDGAR (Texas; Texas law in the terms); the privacy policy names the
+          Swiss subsidiary Proper Trust AG as co-controller (subsidiary confirmed in the 10-K; verified in Zefix, CHE-172.540.394,
+          Zug, active, ev-063).
+        not_higher: The contracting entity is the US company.
+        evidence:
+          - ev-022
+          - ev-048
+          - ev-047
+          - ev-018
+          - ev-063
+      built-in-services-compliance:
+        reason:
+          'BaFin warns (14 Nov 2025) that Changelly, an API provider in the 10-K, offers crypto-asset services without
+          authorisation; swap providers vary by location and no source shows Changelly offered in Germany: not rated (rule
+          6). ChangeNOW, SimpleSwap, Exolix and others are not in ESMA or BaFin (home registers not searched). No EU/EEA warning
+          names Exodus or Proper Trust; FCA warning 27295 named.'
+        evidence:
+          - ev-049
+          - ev-050
+          - ev-062
+          - ev-014
+          - ev-065
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+  privacy:
+    score: 15
+    confidence: medium
+    evidence:
+      - ev-007
+      - ev-010
+      - ev-027
+      - ev-028
+      - ev-045
+      - ev-046
+      - ev-059
+      - ev-064
+    sub_scores:
+      telemetry: 0
+      address-handling: 25
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          'The privacy policy lists app service-interaction data with identifiers as sold or shared to advertising partners:
+          personal data shared for advertising. Adjust and Firebase Analytics are in the code; the Share Activity opt-out
+          (default not stated) does not lift the fault.'
+        not_higher: The privacy policy's sharing of app-interaction data with advertising partners would have to end.
+        evidence:
+          - ev-046
+          - ev-059
+          - ev-027
+          - ev-028
+          - ev-064
+      address-handling:
+        reason: Mobile uses one Bitcoin address unless multiple addresses are enabled, and Exodus's servers learn all addresses.
+        not_higher: Bitcoin reuses one address by default unless multiple addresses are enabled.
+        evidence:
+          - ev-045
+          - ev-010
+          - ev-046
+      network-connections:
+        reason:
+          Adjust and Firebase Analytics are in the code (Exodus report) and the SDK analytics uses Segment, while the
+          privacy policy (read 30 Oct 2026) names none of them; whether Share Activity stops them is not stated.
+        not_higher: The privacy policy does not name Adjust, Firebase Analytics or Segment.
+        evidence:
+          - ev-027
+          - ev-059
+          - ev-007
+          - ev-064
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-02'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-037
+      - ev-038
+      - ev-041
+      - ev-053
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 0
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+      error-tolerance:
+        reason:
+          Coinspect (25.43.16) found no transaction simulation, no clear token-approval dialog and no malicious-address
+          detection, but neither it nor the documentation shows the send confirmation screen, so whether the full address
+          and amount are shown (25 vs 0) is open (lead's ruling).
+        evidence:
+          - ev-041
+      recovery-flow:
+        reason:
+          The wallet is created and usable at first open ('start using your wallet right away'); backup is a later optional
+          step.
+        not_higher: Setup has no backup step; the wallet can be funded before any backup.
+        evidence:
+          - ev-038
+      documentation:
+        reason: Current Knowledge Base (Oct 2026) in English only; e-mail and in-app chat support; app in DE and ES.
+        not_higher: Documentation in one language.
+        evidence:
+          - ev-038
+          - ev-053
+          - ev-037
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: high
+    evidence:
+      - ev-012
+      - ev-038
+      - ev-039
+      - ev-044
+      - ev-058
+      - ev-066
+    reasons:
+      recovery:
+        reason:
+          Standard 12-word BIP-39 key plus an optional passkey-encrypted file. Trust Wallet documents restoring an Exodus
+          secret phrase (ev-066).
+        not_higher: Restore and key articles show no BIP-39 passphrase (ev-058).
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-044
+          - ev-012
+          - ev-058
+          - ev-066
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-044
+      - ev-053
+      - ev-057
+      - ev-067
+    reasons:
+      compatibility:
+        reason:
+          Bitcoin, EVM networks, Solana, Cardano and more on Android and iOS 16+; Ledger Nano X/Flex documented for
+          Mobile, but WalletConnect is not available for new wallets created after 22 Apr 2026.
+        not_higher: WalletConnect is not available for wallets created after 22 Apr 2026.
+        evidence:
+          - ev-003
+          - ev-044
+          - ev-053
+          - ev-057
+          - ev-067
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'

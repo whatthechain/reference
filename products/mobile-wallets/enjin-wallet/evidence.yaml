@@ -1,0 +1,522 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-10). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/enjin-wallet
+items:
+  - id: ev-001
+    statement:
+      'The App Store lookup API returns "Enjin: NFT Crypto Wallet" (id 1349078375, seller Enjin PTE LTD,
+      free) at version 3.6.2, released 21 Sep 2026, minimum iOS 16.0, in each of the US, GB, DE, AT, CH and ES storefronts
+      on 10 Oct 2026; first release 12 Mar 2018; release notes "Bug fixes and other improvements".'
+    sources:
+      - src-apple-lookup-enjin-wallet
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1349078375&country=de
+  - id: ev-002
+    statement:
+      'Google Play lists "Enjin: Crypto & NFT Wallet" (com.enjin.mobile.wallet) by Enjin Pte. Ltd. at version
+      3.6.7, updated 6 Aug 2026, 1,000,000+ installs, released 8 Jan 2018, no ads, no in-app purchases; no per-country
+      availability is shown.'
+    sources:
+      - src-gplay-listing-com-enjin-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/details?id=com.enjin.mobile.wallet
+  - id: ev-003
+    statement:
+      The App Store description (3.6.2) calls the wallet "100% self-custodial", names client-side AES-256
+      encryption, a 12-word recovery phrase and fingerprint or PIN unlock, more than 10 blockchains, ENJ staking,
+      Enjin Beam NFT claims, the NFT.io marketplace and WalletConnect/Enjin Connect.
+    sources:
+      - src-apple-lookup-enjin-wallet
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1349078375&country=us
+  - id: ev-004
+    statement:
+      The help article "Where are my Private Keys Stored?" (updated 18 Sep 2025) states private keys and
+      recovery phrases are stored only on the device, encrypted with AES-256 and the device's secure keystore, and
+      are not stored on Enjin's servers.
+    sources:
+      - src-enjin-help-where-are-my-private-keys-stored
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/8568960610065.json
+  - id: ev-005
+    statement:
+      The Oru security review (September 2018, redacted public version hosted on cdn.enjin.io) lists as an
+      approval "Cryptographic material is stored in Android Keystore" for the Android app tested (1.3.0-audit and
+      release 1.2.3), and notes the test assumed a hardware-backed keystore on an unrooted device.
+    sources:
+      - src-oru-enjin-wallet-security-review-2018
+    retrieved_on: '2026-10-10'
+    url: https://cdn.enjin.io/files/pdfs/enjin-wallet-security-audit.pdf
+  - id: ev-006
+    statement:
+      The security-settings article (updated 18 Sep 2025) states the app can be unlocked and transactions
+      signed with the wallet password or device biometrics, and that auto-lock defaults to immediately on close and
+      can be set from 15 seconds to 30 minutes or disabled.
+    sources:
+      - src-enjin-help-updating-security-settings
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10804884879761.json
+  - id: ev-007
+    statement:
+      'WalletScrutiny''s review of Enjin (Android update 2024-07-20: "no updates regarding the public release
+      of its source code"; review 2022-12-17) gives the verdict "not verifiable" because the source code is not available.'
+    sources:
+      - src-walletscrutiny-mobile-com-enjin-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://walletscrutiny.com/mobile/com.enjin.mobile.wallet/
+  - id: ev-008
+    statement:
+      'The Oru review (two consultants) covered the Android APK 1.3.0-audit and release 1.2.3 (black box)
+      and the backend API source (commit aee0eaa): found issues were low or informational (missing tamper/debug detection,
+      insufficient obfuscation, insufficient device binding, logging to Logcat; backend input validation and no authentication
+      between wallet and API); retesting found all low-risk issues addressed. It was the second external test of the
+      Android app; no iOS or 2.x/3.x audit was found.'
+    sources:
+      - src-oru-enjin-wallet-security-review-2018
+    retrieved_on: '2026-10-10'
+    url: https://cdn.enjin.io/files/pdfs/enjin-wallet-security-audit.pdf
+  - id: ev-009
+    statement: The NVD keyword search "enjin" returns no CVE on 10 Oct 2026.
+    sources:
+      - src-nvd-search-enjin
+    retrieved_on: '2026-10-10'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=enjin
+  - id: ev-010
+    statement:
+      None of the 118 Enjin help articles mentions a bug bounty or security disclosure address (keyword search
+      "bounty" returned no article; the only bug-report article points to NFT.io support); the log-snapshot article
+      (updated 3 Sep 2026) describes in-app submission of diagnostic logs to Enjin support with an optional "additional
+      data" toggle.
+    sources:
+      - src-enjin-support-help-center-api-index
+      - src-enjin-help-sending-a-log-snapshot
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles.json
+  - id: ev-011
+    statement:
+      'No Enjin help article mentions multisig (keyword search "multisig" and "multi-sig": 0 of 118 articles);
+      the supported-chains article lists no multisig or PSBT feature.'
+    sources:
+      - src-enjin-support-help-center-api-index
+      - src-enjin-help-supported-tokens-chains
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles.json
+  - id: ev-012
+    statement:
+      The article "Does Enjin have access to my Enjin Wallet?" (updated 18 Sep 2025) states the wallet is
+      non-custodial, private keys, passwords and recovery phrases are never stored on Enjin's servers, and a lost
+      recovery phrase cannot be restored by Enjin.
+    sources:
+      - src-enjin-help-does-enjin-have-access
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/8568982824337.json
+  - id: ev-013
+    statement:
+      The recovery-phrase article (updated 5 Jan 2026) states the wallet is a BIP-44 HD wallet with a 12-word
+      phrase from the BIP-39 English wordlist, from which keys for all chains are derived.
+    sources:
+      - src-enjin-help-what-is-a-recovery-phrase
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/8568985328529.json
+  - id: ev-014
+    statement:
+      The derivation-path article (updated 25 Sep 2025) gives m/44'/60'/0'/0/0 as the default Ethereum path
+      (subsequent indexes for further addresses) and states custom derivation paths can be entered in Power User Mode
+      to import from other wallets; the legacy-accounts article states Enjin Wallet 1.0 (before Mar 2019) used m/44'/60'/0'/0.
+    sources:
+      - src-enjin-help-what-is-a-derivation-path
+      - src-enjin-help-legacy-accounts
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/12655906558481.json
+  - id: ev-015
+    statement:
+      The import article (updated 9 Apr 2024) states a wallet can be imported with a 12-word recovery phrase
+      or a private key, with selectable chains and addresses; the key-storage article states the phrase can be used
+      to import the wallet into other software wallets and devices.
+    sources:
+      - src-enjin-help-importing-a-wallet
+      - src-enjin-help-where-are-my-private-keys-stored
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10877740768913.json
+  - id: ev-016
+    statement:
+      The backup article (updated 5 Aug 2026) states the 12-word phrase of an existing wallet can be shown
+      again under Manage Wallets, Back Up, after entering the password or biometrics.
+    sources:
+      - src-enjin-help-backing-up-an-existing-wallet
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10770476975505.json
+  - id: ev-017
+    statement:
+      The Oru review states the backend API "only serves as a connector to other systems and networks (Bitcoin,
+      Ethereum, Litecoin...)" and relays transactions generated on the device, so the wallet relies on Enjin's backend
+      for chain access (2018 architecture).
+    sources:
+      - src-oru-enjin-wallet-security-review-2018
+    retrieved_on: '2026-10-10'
+    url: https://cdn.enjin.io/files/pdfs/enjin-wallet-security-audit.pdf
+  - id: ev-018
+    statement:
+      The forgotten-password article (updated 3 Sep 2026) states the app password (minimum 6 characters)
+      and biometric data stay on the device, no e-mail or account is needed, and a forgotten password is handled by
+      reinstalling and importing the recovery phrase.
+    sources:
+      - src-enjin-help-forgot-wallet-password
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10804518943377.json
+  - id: ev-019
+    statement:
+      The in-wallet exchange article (updated 26 Sep 2026) states the swap feature, powered by Changelly
+      for Ethereum tokens, "is unavailable until further notice due to restrictions imposed by App Store and Google
+      Play".
+    sources:
+      - src-enjin-help-in-wallet-token-exchange
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10802392341393.json
+  - id: ev-020
+    statement:
+      The functionality-differences article (updated 3 Sep 2026) states buying, selling and trading NFTs
+      is available on Android but disabled on iOS since 7 Dec 2022 (v1.11.0) under App Store rule 3.1.1, the DApp
+      browser is no longer available on either platform, and minimum OS is Android 7.0 (64-bit builds only from 3.5.0)
+      or iOS 16.
+    sources:
+      - src-enjin-help-differences-in-wallet-functionality
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/12033069612817.json
+  - id: ev-021
+    statement:
+      The NFT.io marketplace-fees article (updated 16 May 2025) states a fixed 2.5% network fee on all checkouts
+      plus a creator royalty of 0.1-50% set at minting.
+    sources:
+      - src-enjin-help-marketplace-fees
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/26756847456658.json
+  - id: ev-022
+    statement:
+      The transfer-fees article (updated 19 Dec 2025) states transfer fees are network fees and "Enjin does
+      not charge additional fees or take any portion of them"; presets Slow, Standard (default) and Fast, and manual
+      entry in Advanced mode.
+    sources:
+      - src-enjin-help-transfer-fees
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10781789205521.json
+  - id: ev-023
+    statement:
+      The staking article (updated 6 Jul 2026) states ENJ staking runs through nomination pools on the Enjin
+      Relaychain with variable rewards (no fixed APY), possible slashing, and an unbonding period of about 28 days;
+      no Enjin commission on staking is stated in the article.
+    sources:
+      - src-enjin-help-introduction-to-staking
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/28857102633490.json
+  - id: ev-024
+    statement:
+      'ACRA''s corporate-entity dataset on data.gov.sg (queried 10 Oct 2026) lists ENJIN PTE. LTD., UEN 201201984D,
+      exempt private company limited by shares, live, incorporated 27 Jan 2012, 141 Cecil Street #04-01, Singapore
+      069541, primary activity "software as a service & social network"; a second entity ENJIN APP PTE. LTD. (UEN
+      202316652H, incorporated 30 Apr 2023) shares the address.'
+    sources:
+      - src-acra-datagov-enjin-pte-ltd
+    retrieved_on: '2026-10-10'
+    url: https://data.gov.sg/api/action/datastore_search?resource_id=d_124a9bd407c7a25f8335b93b86e50fdd&q=ENJIN
+  - id: ev-025
+    statement:
+      Both stores name Enjin Pte. Ltd. (App Store seller "Enjin PTE LTD") as developer; the App Store description
+      states Enjin is based in Singapore. The terms of use and privacy policy on enjin.io returned a Cloudflare challenge
+      (HTTP 403) to the shell, so the governing law was not read.
+    sources:
+      - src-apple-lookup-enjin-wallet
+      - src-gplay-listing-com-enjin-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://itunes.apple.com/lookup?id=1349078375&country=us
+  - id: ev-026
+    statement:
+      The Google Play data-safety section (10 Oct 2026) declares sharing of app interactions (analytics,
+      developer communications, advertising or marketing), crash logs and other performance data, and collection of
+      other financial info, device or other IDs, user IDs, optional diagnostics and optional user-generated content;
+      data encrypted in transit; deletion can be requested.
+    sources:
+      - src-gplay-datasafety-com-enjin-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://play.google.com/store/apps/datasafety?id=com.enjin.mobile.wallet&hl=en
+  - id: ev-027
+    statement:
+      'The App Store privacy label (US) declares "Data Used to Track You": usage data; "Data Linked to You":
+      contact info (phone number), user content, identifiers (user ID, device ID), usage data and diagnostics for
+      analytics and app functionality; plus data not linked to the user (usage, diagnostics, crash and performance
+      data).'
+    sources:
+      - src-apple-appstore-page-enjin-wallet
+    retrieved_on: '2026-10-10'
+    url: https://apps.apple.com/us/app/enjin-nft-crypto-wallet/id1349078375
+  - id: ev-028
+    statement:
+      The address-change article (updated 19 Sep 2025) states an Auto-Change Address preference generates
+      a new BTC, LTC or DOGE receive address after each transaction; it is off by default; old addresses remain valid
+      and extended public keys (xpub/ypub/zpub) are available.
+    sources:
+      - src-enjin-help-btc-ltc-doge-address-change
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10802930732561.json
+  - id: ev-029
+    statement:
+      The new-phone article (updated 20 Aug 2025) states the app's data (wallet list, settings, history)
+      is included in iCloud or Google Drive app backups, but the recovery phrase is never backed up, so a restored
+      app runs in watch-only mode until the phrase is imported.
+    sources:
+      - src-enjin-help-restore-full-wallet-access-new-phone
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/28876598698770.json
+  - id: ev-030
+    statement:
+      The getting-started article (updated 6 Aug 2026) documents Create Wallet, a password of at least 6
+      characters, then a "Back up your Wallet" screen offering Skip or Generate Backup; Generate Backup shows 12 words,
+      offers biometrics, and requires re-entering all words in order before "Verify Backup".
+    sources:
+      - src-enjin-help-getting-started-with-your-wallet
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10802598454545.json
+  - id: ev-031
+    statement:
+      The Enjin Connect article (updated 16 May 2026) describes QR-code linking to NFT.io and the Enjin Platform
+      as an in-house alternative to WalletConnect; the DApp-browser article (updated 3 Sep 2026) states the in-app
+      browser was removed and points to WalletConnect.
+    sources:
+      - src-enjin-help-what-is-enjin-connect
+      - src-enjin-help-dapp-browser
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/26722851097234.json
+  - id: ev-032
+    statement:
+      The Enjin Support help centre offers one locale (en-gb) with 118 articles; recent updates include 29
+      Sep, 2 Oct and 9 Oct 2026.
+    sources:
+      - src-enjin-support-help-center-api-index
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles.json
+  - id: ev-033
+    statement:
+      The preferences article states the app language can be changed (examples "English, Spanish, etc.");
+      the App Store lookup returns no language list for the app; the App Store description names support at enjin.io/help
+      and support@enjin.io "24/7".
+    sources:
+      - src-enjin-help-theme-currency-language-preferences
+      - src-apple-lookup-enjin-wallet
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10800720366353.json
+  - id: ev-034
+    statement:
+      The supported-chains article (updated 23 Sep 2025) lists 12 mainnets (Enjin Relaychain, Enjin Matrixchain,
+      Bitcoin, Ethereum, BNB Smart Chain, Dogecoin, Polygon, Polkadot, Kusama, Litecoin, Acala, Karura) and two testnets
+      (Canary Relaychain, Canary Matrixchain), with native coins and standard tokens on them.
+    sources:
+      - src-enjin-help-supported-tokens-chains
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10781953055249.json
+  - id: ev-035
+    statement:
+      The "About the Enjin Wallet" article (updated 20 Mar 2025) describes version 3.0 with multiple wallets,
+      an activity feed, a connected-apps dashboard and ENJ staking.
+    sources:
+      - src-enjin-help-about-the-enjin-wallet
+    retrieved_on: '2026-10-10'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10802295653521.json
+  - id: ev-036
+    statement:
+      'Exodus Privacy report for com.enjin.mobile.wallet (the Android app), version 3.6.7, created Sept.
+      7, 2026, 6:26 a.m.: 4 tracker code signatures found (Google Firebase Analytics, Google Tag Manager, Pusher,
+      Sentry) and 17 declared permissions. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-enjin-mobile-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.enjin.mobile.wallet/latest/
+  - id: ev-037
+    statement:
+      App Store lookup (DE storefront, 29 Oct 2026) still returns version 3.6.2 (released 21 Sep 2026), seller
+      Enjin PTE LTD, free, minimum iOS 16.0, no declared language list; Google Play queried for Germany shows version
+      3.6.7, updated 6 Aug 2026, no ads, no in-app purchases. The app is offered in Germany on both stores.
+    sources:
+      - src-apple-lookup-enjin-wallet
+      - src-gplay-listing-com-enjin-mobile-wallet
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1349078375&country=de
+  - id: ev-038
+    statement:
+      The help article "Getting Started with Your Wallet" (updated 6 Aug 2026, read 29 Oct 2026) states that
+      after installation the first screen offers two options, "Create Wallet" and "Import Wallet"; Create Wallet sets
+      a password (6+ characters) and creates a 12-word seed wallet. No account or social login is offered.
+    sources:
+      - src-enjin-help-getting-started-with-your-wallet
+    retrieved_on: '2026-10-29'
+    url: https://support.enjin.io/hc/en-gb/articles/10802598454545-Getting-Started-with-Your-Wallet
+  - id: ev-039
+    statement:
+      The help article "Where are my Private Keys Stored?" (updated 28 Oct 2026, read 29 Oct 2026) repeats
+      that private keys and recovery phrases are stored only on the device with AES-256 encryption and the device's
+      "secure keystore", described as a hardware security module; it does not state whether the key is device-bound
+      or tied to biometrics. No source code or current audit is public. Updates ev-004.
+    sources:
+      - src-enjin-help-where-are-my-private-keys-stored
+    retrieved_on: '2026-10-29'
+    url: https://support.enjin.io/hc/en-gb/articles/8568960610065-Where-are-my-Private-Keys-Stored
+  - id: ev-040
+    statement:
+      Enjin runs a bug-bounty programme on HackerOne (launched Oct 2020; policy updated 15 Apr 2026, scope
+      updated 5 Oct 2026, read 29 Oct 2026) whose scope names com.enjin.mobile.wallet on the App Store and Google
+      Play as in scope, bounty-eligible up to critical; rewards USD 1,000-1,500 for critical; 102 reports resolved,
+      4 on the iOS app and 13 on the Android app; target resolution within 30 business days. The help article "I Found
+      a Bug" (27 Oct 2026) sends security vulnerabilities there. Updates ev-010, which found no programme in the help
+      centre.
+    sources:
+      - src-hackerone-enjin-program
+      - src-enjin-help-found-a-bug
+    retrieved_on: '2026-10-29'
+    url: https://hackerone.com/enjin/policy_scopes?type=team
+  - id: ev-041
+    statement:
+      NVD keyword search "enjin" (29 Oct 2026) returns 0 CVEs; web searches for Enjin wallet data breaches
+      or security incidents 2024-2026 return only service-status outages, no customer-data incident. No public security-advisories
+      page of Enjin was found (enj.in/security redirects to the HackerOne programme).
+    sources:
+      - src-nvd-search-enjin
+      - src-hackerone-enjin-program
+    retrieved_on: '2026-10-29'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=enjin
+  - id: ev-042
+    statement:
+      The rendered Enjin help-centre search for "multisig" (29 Oct 2026) returns no results; the help-centre
+      API (115 articles) has no article mentioning multisig, Ledger or hardware wallets.
+    sources:
+      - src-enjin-support-search-multisig
+      - src-enjin-support-help-center-api-index
+    retrieved_on: '2026-10-29'
+    url: https://support.enjin.io/hc/en-gb/search?query=multisig
+  - id: ev-043
+    statement:
+      The Enjin Terms of Service (last revised 20 Sep 2021, read 29 Oct 2026) cover the apps of Enjin Pte.
+      Ltd., operated from Singapore; clause 15 reserves the right to "terminate your access, or use of the Services,
+      ban you as a user" with or without cause or notice; clause 16 names the laws of Singapore; clause 17 names Singapore
+      courts and optional SIAC arbitration. The terms contain no clause on freezing or blocking wallet balances.
+    sources:
+      - src-enjin-terms-of-service
+    retrieved_on: '2026-10-29'
+    url: https://enjin.io/terms-of-service/
+  - id: ev-044
+    statement:
+      The Enjin Privacy Policy (last revised 20 Sep 2021, read 29 Oct 2026) covers the Enjin Wallet; it states
+      Enjin uses third-party advertising and technology companies that build preference profiles and shares data with
+      web-analytics providers "such as Google Analytics, Heap, and AppsFlyer", that the IP address, location, device
+      data and usage data are collected, and names a data protection officer in Singapore; no EU representative under
+      GDPR Art. 27 is named.
+    sources:
+      - src-enjin-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://enjin.io/privacy-policy/
+  - id: ev-045
+    statement:
+      The help article "In-wallet Token Exchange" (updated 26 Sep 2026, read via the help-centre API 29 Oct
+      2026) still states the Changelly swap is unavailable until further notice; the help centre names no buy or sell
+      partner. The ESMA register file (29 Oct 2026) has no Changelly entry; IOSCO I-SCAN (29 Oct 2026) returns no
+      warning for "Enjin" and warnings for "Changelly" (Securities Commission Malaysia, 1 Sep 2025) and "Changelly
+      Pro"/Alqentra LLC (AMF Quebec, 20 Apr 2026).
+    sources:
+      - src-enjin-help-in-wallet-token-exchange
+      - src-esma-mica-register
+      - src-iosco-iscan-search-enjin
+    retrieved_on: '2026-10-29'
+    url: https://support.enjin.io/hc/en-gb/articles/10802392341393-In-wallet-Token-Exchange
+  - id: ev-046
+    statement:
+      The help article "Differences in Wallet Functionality" (updated 28 Oct 2026) states NFT trading is
+      Android only, the DApp browser is removed on both platforms (WalletConnect through a web browser instead), minimum
+      Android 7.0 on 64-bit builds (from 3.5.0) and iOS 16; it names no country-specific restriction for Germany or
+      the EU.
+    sources:
+      - src-enjin-help-differences-in-wallet-functionality
+    retrieved_on: '2026-10-29'
+    url: https://support.enjin.io/hc/en-gb/articles/12033069612817-Differences-in-Wallet-Functionality
+  - id: ev-047
+    statement:
+      WalletScrutiny (read 29 Oct 2026) still shows "No Source!" / "not verifiable" for com.enjin.mobile.wallet,
+      latest update 2024-07-20 ("no updates regarding the public release of its source code"); the Coinspect report
+      list (77 reports) has no Enjin report; F-Droid has no Enjin package (API 404).
+    sources:
+      - src-walletscrutiny-mobile-com-enjin-mobile-wallet
+      - src-coinspect-wallet-reports-list
+    retrieved_on: '2026-10-29'
+    url: https://walletscrutiny.com/mobile/com.enjin.mobile.wallet/
+  - id: ev-048
+    statement:
+      'The Enjin help article "What is a Derivation Path?" (updated 25 Sep 2025, read 30 Oct 2026) lists
+      the paths used by Enjin Wallet 2.0 (wallets created after the 2.0 update, December 2022): Ethereum / JumpNet
+      / Polygon / BNB Smart Chain m/44''/60''/0''/0/0; Bitcoin m/84''/0''/0''; Litecoin m/84''/2''/0''; Binance Chain
+      44''/714''/0''/0/0; Dogecoin 44''/3''/0''; Enjin Blockchain (Relaychain and Matrixchain), Polkadot, Kusama,
+      Acala, Karura: sr25519 with an empty path, "to be in sync with Polkadot{.js} which uses an empty path as well".
+      It also lists the 1.0 and legacy paths (Bitcoin m/44''/0''/0'', Polkadot and Kusama ED25519 44''/354''… and
+      44''/434''…) and says custom paths can be added in Power User Mode.'
+    sources:
+      - src-enjin-help-what-is-a-derivation-path
+    retrieved_on: '2026-10-30'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/12655906558481.json
+  - id: ev-049
+    statement:
+      The Enjin help article "Sending Blockchain Assets" (updated 28 Oct 2026) describes a Send To page (paste
+      address, contact or own wallet), a Send page showing the destination wallet address, the asset and fee settings,
+      and a "Verify Send" page to "double-check" the asset, destination address, network and transaction fee before
+      tapping Send and signing; batch sends of up to 100 assets. The article does not say whether the address is shown
+      in full or truncated and mentions no warning for malicious or wrong-network addresses.
+    sources:
+      - src-enjin-help-sending-blockchain-assets
+    retrieved_on: '2026-10-30'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10800903182225.json
+  - id: ev-050
+    statement:
+      The Enjin help article "Sending & Receiving Coins / Tokens" (updated 7 Apr 2024) describes entering
+      the amount and a transfer-fee preset (Advanced mode for gas), tapping "Verify" to verify the send, then entering
+      the password or fingerprint to complete the transaction; it shows example addresses shortened (0xc735...2af3)
+      and mentions no address warning.
+    sources:
+      - src-enjin-help-sending-receiving-coins
+    retrieved_on: '2026-10-30'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10800509090193.json
+  - id: ev-051
+    statement:
+      The Enjin privacy policy (Enjin Pte. Ltd., last revised 20 Sep 2021, read 30 Oct 2026) covers the Enjin
+      Wallet and states that Enjin shares data with web-analytics providers "such as Google Analytics, Heap, and AppsFlyer"
+      and uses third-party advertising companies that collect data through cookies and tracking software; the opt-outs
+      it names are email unsubscribe for marketing, push-notification settings, browser cookie settings and, for EU
+      users, the right to object. It names no in-app setting to disable analytics or advertising tracking.
+    sources:
+      - src-enjin-privacy-policy
+    retrieved_on: '2026-10-30'
+    url: https://enjin.io/privacy-policy/
+  - id: ev-052
+    statement:
+      The Enjin help article "Updating Theme, Currency, & Language Preferences" (updated 28 Mar 2024) lists
+      the Preferences options Theme, Currency and Language; no analytics or data-sharing option is described in it
+      or in any of the 115 English help-centre articles (keyword search "analytics", "crash report", "share data",
+      30 Oct 2026).
+    sources:
+      - src-enjin-help-theme-currency-language-preferences
+      - src-enjin-support-help-center-api-index
+    retrieved_on: '2026-10-30'
+    url: https://support.enjin.io/api/v2/help_center/en-gb/articles/10800720366353.json
+  - id: ev-053
+    statement:
+      The Enjin developer docs "Marketplace Pallet" (read 30 Oct 2026) state that "A protocol fee (currently
+      2.5%) is taken from all sales" on the Matrixchain marketplace and that set_protocol_fee "Can only be called
+      by the ProtocolFeeOrigin set in the config"; the page does not name the account that receives the fee. The help
+      article "Marketplace Fees" calls it a network fee "charged by the network".
+    sources:
+      - src-enjin-docs-marketplace-pallet
+      - src-enjin-help-marketplace-fees
+    retrieved_on: '2026-10-30'
+    url: https://docs.enjin.io/docs/marketplace-pallet
+  - id: ev-054
+    statement:
+      'The latest Exodus Privacy report for com.enjin.mobile.wallet (version 3.6.7, 7 Sep 2026, Google Play
+      build) lists 17 permissions and these trackers: Google Firebase Analytics (analytics), Google Tag Manager (analytics),
+      Pusher (no category shown), Sentry (crash reporting). Same version and tracker list as ev-036.'
+    sources:
+      - src-exodus-privacy-com-enjin-mobile-wallet
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.enjin.mobile.wallet/latest/

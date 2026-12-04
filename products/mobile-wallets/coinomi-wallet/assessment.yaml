@@ -1,0 +1,418 @@
+product_id: mobile-wallets/coinomi-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 24
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-009
+      - ev-010
+      - ev-030
+      - ev-032
+      - ev-033
+      - ev-035
+      - ev-041
+      - ev-042
+      - ev-049
+    sub_scores:
+      secure-element: 25
+      open-source: 0
+      audits: 0
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          The provider states seed and keys are AES-encrypted on the phone with a password-derived key. Android 'supports
+          the TEE for decryption', but no source names the Keychain or Secure Enclave on iOS, and the code is closed.
+        not_higher:
+          No source shows the iOS protecting key in the Keychain or Secure Enclave (the less documented platform
+          decides).
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-049
+      open-source:
+        reason: Closed source since Dec 2017 (WalletScrutiny 'nosource' for 1.68.0/1.68.2); the former repository is not public.
+        not_higher: No part of the app's source has been public since Dec 2017.
+        evidence:
+          - ev-004
+      audits:
+        reason: No audit of the app found after recorded searches (disclosure page, help centre, ten auditor indexes, Coinspect).
+        not_higher: No provider statement that an audit of the app took place was found.
+        evidence:
+          - ev-035
+      track-record:
+        reason:
+          'The responsible-disclosure programme accepts reports with bounty eligibility and app-level scope (PIN/biometric
+          and signing bypass): the positive source; the only CVE is low (3.7, up to 1.7.6, 2017) and the 2019 desktop spell-check
+          loss is another product outside 36 months.'
+        not_higher: No public bounty platform naming the mobile app and no handled report on record.
+        evidence:
+          - ev-030
+          - ev-042
+          - ev-032
+          - ev-033
+      multisig-support:
+        reason: No multisig, PSBT or coordinator support (help-centre search 'multisig' empty).
+        not_higher: No multisig of any kind is documented.
+        evidence:
+          - ev-041
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-011
+      - ev-013
+      - ev-015
+      - ev-019
+      - ev-022
+      - ev-036
+      - ev-038
+      - ev-040
+      - ev-047
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys are generated and kept encrypted on the phone, no accounts, wallet files excluded from system backups
+          and servers hold only blockchain data.
+        not_higher: No user-entropy option documented.
+        evidence:
+          - ev-015
+          - ev-009
+          - ev-011
+          - ev-019
+      exportability:
+        reason:
+          Standard BIP-39 phrase, but Ethereum-based coins use a non-standard account-level path (Edge documents the
+          difference), Solana and XRP default paths are not published, and some networks need Coinomi's own BIP39-tool fork.
+        not_higher: Standard derivation paths are not used for Ethereum-based coins and not published for Solana and XRP.
+        evidence:
+          - ev-013
+          - ev-038
+          - ev-047
+          - ev-040
+          - ev-036
+      provider-dependence:
+        reason:
+          No account and the seed works elsewhere, but balances and broadcasting go through Coinomi's servers ('No Connection'
+          otherwise) with no own-node setting.
+        not_higher: Balances and broadcasting use Coinomi's servers, with no own-node setting for any network.
+        evidence:
+          - ev-015
+          - ev-022
+          - ev-019
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-023
+      - ev-024
+      - ev-025
+      - ev-037
+      - ev-043
+      - ev-053
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free on both stores, no in-app purchases or subscription; no security or privacy function paid.
+        evidence:
+          - ev-037
+          - ev-001
+          - ev-002
+          - ev-023
+      in-app-fees:
+        reason:
+          Coinomi publishes no exchange or buy fee, and its help centre names no swap or buy partner; Changelly is the
+          main swap partner only by its own case study, and its API FAQ states no Coinomi share. Coinomi's share was searched
+          for in its fee pages, terms and help centre and not found, and no quote was read.
+        not_higher: Coinomi's share on swaps and purchases is not published, and no quote was read.
+        evidence:
+          - ev-023
+          - ev-024
+          - ev-025
+          - ev-043
+          - ev-053
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-001
+      - ev-024
+      - ev-025
+      - ev-027
+      - ev-029
+      - ev-034
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-050
+      - ev-052
+    sub_scores:
+      provider-jurisdiction: 25
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          The app runs under Apple's standard EULA, which names no provider, and no Coinomi app terms exist (URL 404);
+          the website terms (Loksias SA, Swiss law) do not state that they cover the app. The App Store seller Loksias SA,
+          Geneva, verified in Zefix (CHE-418.695.596), identifies the entity behind the app (rule 13), with the cap for terms
+          that name no contracting party.
+        not_higher: No terms that govern the app name Loksias SA as the contracting party.
+        evidence:
+          - ev-046
+          - ev-027
+          - ev-029
+          - ev-001
+      built-in-services-compliance:
+        reason:
+          "The help centre shows swaps by unnamed partners; only Changelly's own case study says it runs about 95 %
+          of them (rule 5). BaFin warns (14 Nov 2025) that Changelly offers crypto-asset services in Germany without authorisation,
+          also via its app; its terms do not exclude Germany. Not rated (rule 6): unknown whether the app offers it in Germany.
+          No I-SCAN or BaFin warning on Coinomi or Loksias."
+        evidence:
+          - ev-052
+          - ev-043
+          - ev-044
+          - ev-045
+          - ev-001
+          - ev-024
+          - ev-025
+          - ev-034
+          - ev-050
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-11-05'
+  privacy:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-019
+      - ev-020
+      - ev-022
+      - ev-028
+      - ev-051
+    sub_scores:
+      telemetry: 25
+      address-handling: 50
+      network-connections: 25
+    reasons:
+      telemetry:
+        reason:
+          Exodus (1.68.2, 13 Oct 2026) finds AppsFlyer (classed as analytics), Crashlytics and Firebase Analytics, which
+          the closed source cannot show off until consent, and both store labels declare no data collected, contradicting
+          the report. No advertising library and no declared sharing of addresses or balances.
+        not_higher:
+          AppsFlyer and Firebase Analytics are not shown off until consent or switchable, and the store labels contradict
+          the tracker report.
+        evidence:
+          - ev-051
+          - ev-005
+          - ev-006
+          - ev-007
+          - ev-028
+      address-handling:
+        reason:
+          A new address after each transaction on UTXO coins, but Coinomi's servers learn all addresses and the user
+          cannot change servers.
+        not_higher: The user cannot replace Coinomi's servers with an own node or server.
+        evidence:
+          - ev-020
+          - ev-019
+          - ev-022
+      network-connections:
+        reason:
+          AppsFlyer and Firebase Analytics are in the code, while the privacy policy covers only the website and names
+          no app endpoints; nothing shows they cannot be disabled.
+        not_higher: The privacy policy covers only the website and names none of the app's endpoints.
+        evidence:
+          - ev-005
+          - ev-028
+          - ev-019
+          - ev-051
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-11-02'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-003
+      - ev-008
+      - ev-021
+      - ev-035
+      - ev-048
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 0
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-021
+      error-tolerance:
+        reason:
+          The documentation does not show the send confirmation screen (lead's ruling); only a cross-chain warning is
+          documented.
+        evidence:
+          - ev-021
+          - ev-035
+      recovery-flow:
+        reason:
+          The getting-started guide lists create wallet, encryption and coin selection; the backup 'should be completed
+          as soon as convenient' and is not a setup step, so the wallet can be funded without a backup (floor on documentation).
+        not_higher: Setup has no backup step; the guide defers it to 'as soon as convenient'.
+        evidence:
+          - ev-021
+      documentation:
+        reason: Current help centre (modified Oct 2026) with ticket support, published in English only; the app has 42 languages.
+        not_higher: The help centre is published in English only.
+        evidence:
+          - ev-021
+          - ev-048
+          - ev-008
+          - ev-003
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  recovery:
+    score: 50
+    confidence: high
+    evidence:
+      - ev-013
+      - ev-014
+      - ev-036
+      - ev-040
+      - ev-047
+    reasons:
+      recovery:
+        reason:
+          "BIP-39 phrase with an optional passphrase, but the derivation keeps provider-free recovery to some networks:
+          ETH needs a private-key derivation to restore in Edge (ev-040), several networks need Coinomi's own BIP39-tool
+          fork and SOL/XRP paths are unpublished (ev-047). No walletsrecovery.org entry."
+        not_higher:
+          Recovery without Coinomi is not documented in third-party wallets for its derivation (ETH needs a private-key
+          derivation in Edge; no walletsrecovery.org entry).
+        evidence:
+          - ev-013
+          - ev-014
+          - ev-047
+          - ev-040
+          - ev-036
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-008
+      - ev-026
+      - ev-041
+    reasons:
+      compatibility:
+        reason: Bitcoin, Ethereum-compatible networks, Solana, XRP and more on Android and iOS, with WalletConnect.
+        not_higher: No hardware-wallet signing documented.
+        evidence:
+          - ev-003
+          - ev-026
+          - ev-041
+          - ev-008
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

@@ -1,0 +1,313 @@
+product_id: hardware-wallets/coinkite-coldcard-mk5
+method_version: 1.5.0
+criteria:
+  security:
+    score: 51
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-021
+      - ev-022
+      - ev-028
+      - ev-029
+      - ev-030
+      - ev-071
+      - ev-072
+    sub_scores:
+      secure-element: 50
+      open-source: 75
+      audits: 25
+      track-record: 25
+      multisig-support: 100
+    reasons:
+      secure-element:
+        reason:
+          Two secure elements (ATECC608C, DS28C36B) hold parts of the master secret, so a secure element gates access.
+          The 2023 Donjon laser attack exposed only part of SE2 material, no key extraction, so no 0 fault.
+        not_higher: No CC EAL5+ certificate is named or matched for either chip.
+      open-source:
+        reason:
+          Firmware and bootloader public (MIT + Commons Clause, source-available); no maker companion software; reproducible
+          Docker build documented.
+        not_higher:
+          WalletScrutiny reports local reproductions matching the payload but does not say for which version, so
+          confirmation for the current 5.6.3 is not shown.
+      audits:
+        reason:
+          The maker records a paid private review (Mar 2022, Mk4 pre-release) whose report is unpublished, plus an internal
+          AI-assisted review (2026).
+        not_higher: Neither the Mar 2022 review nor any other independent audit is public, even as a summary.
+      track-record:
+        reason:
+          The July 2026 seed-entropy flaw affected all Mk5 firmware before 5.6.0 (about 72 bits) and attackers stole
+          funds. It was fixed a day after disclosure with a published mitigation (new seed).
+        not_higher: Funds were stolen through the July 2026 seed-entropy flaw, within the last 36 months.
+      multisig-support:
+        reason:
+          Bitcoin Safe names the Mk5 for multisig and Sparrow, Nunchuk and HWI coordinators support Coldcard; the device
+          imports descriptors and verifies addresses and change on its screen.
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      track-record:
+        status: found
+        independent_sources: 3
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'
+  control:
+    score: 91
+    confidence: medium
+    evidence:
+      - ev-029
+      - ev-031
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-038
+      - ev-070
+    sub_scores:
+      key-control: 100
+      exportability: 75
+      provider-dependence: 100
+    reasons:
+      key-control:
+        reason:
+          Keys generated on the device from TRNG and both SEs; no maker service receives key material (Key Teleport
+          is Q-only, Push Tx carries signed transactions); user entropy (key presses, dice, coins) is required.
+      exportability:
+        reason: BIP-39 with standard paths (BIP-44/84/48/86); walletsrecovery.org marks external recovery documented (one).
+        not_higher: No documentation names restore in two other makers' wallets.
+      provider-dependence:
+        reason:
+          No account or maker app; Bitcoin (its only family) works with independent coordinators and HWI; signed firmware
+          files are installed from MicroSD or USB and verified on the device without a maker app or server.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-09'
+  cost:
+    score: 70
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-033
+      - ev-040
+      - ev-063
+      - ev-064
+    sub_scores:
+      device-price: 50
+      in-app-fees: 100
+    reasons:
+      device-price:
+        reason: USD 219 excluding tax on 14 Oct 2026, at the ECB rate of 13 Oct 2026 EUR 195.75, plus 19 % VAT EUR 232.94.
+        not_higher: The price with VAT is EUR 232.94, above EUR 150.
+      in-app-fees:
+        reason: No maker app and no built-in purchase or swap.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+  regulatory:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-033
+      - ev-040
+      - ev-050
+      - ev-065
+      - ev-067
+    sub_scores:
+      manufacturer-jurisdiction: 50
+      built-in-services-compliance: 100
+    reasons:
+      manufacturer-jurisdiction:
+        reason:
+          Coinkite Inc. verified as an Active Ontario corporation (2276493) in Canada's Business Registries; Ontario
+          law in the terms; sells EXW from Canada.
+        not_higher:
+          No EU, EEA or Swiss entity, appointed distributor or representative is named; the 'authorized resellers'
+          list is no longer published and resellers are not shown to be appointed distributors.
+      built-in-services-compliance:
+        reason: The maker offers no built-in service that needs a licence.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  privacy:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-068
+      - ev-069
+    sub_scores:
+      telemetry: 100
+      address-handling: 100
+      network-connections: 100
+    reasons:
+      telemetry:
+        reason:
+          No maker companion app; the device has no network interface (USB/NFC data only, no Wi-Fi/Bluetooth). Telemetry
+          of third-party coordinators is not the maker's.
+      address-handling:
+        reason:
+          "Rated coordinator is the one the Quick Start names first: Sparrow. It derives addresses from the xpub and
+          connects to the user's own Bitcoin Core or Electrum server, covering Bitcoin, the only family."
+      network-connections:
+        reason:
+          Device has no network interface and the maker publishes no network software; the optional NFC Push Tx hands
+          a URL (configurable, default coldcard.com) to the phone browser.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-10'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+  usability:
+    score: 62
+    confidence: medium
+    evidence:
+      - ev-049
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-059
+      - ev-060
+    sub_scores:
+      setup: null
+      error-tolerance: 75
+      recovery-flow: 50
+      documentation: 50
+    reasons:
+      setup:
+        reason: Simulator test counted screens only; no time, no first receipt.
+      error-tolerance:
+        reason:
+          "Emulator: full address in groups, amount, fee and change on one screen; Bitcoin only, so no contract blind
+          signing; 'Big Fee' warning from 5 % of the outputs."
+        not_higher: No warning before change to an address outside the wallet is documented or was seen in the emulator test.
+      recovery-flow:
+        reason:
+          'Emulator: the full-word quiz is the default but can be skipped with the unlabelled key (6) after a warning,
+          so setup can finish without a check.'
+        not_higher: The backup check can be skipped.
+      documentation:
+        reason: Current docs in English only (last update 1 Oct 2026); support via contact page, Telegram and X.
+        not_higher: Documentation is in English only; no German or Spanish version.
+    basis:
+      setup:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  recovery:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. BIP-39 with optional passphrase from the maker's product page
+      and firmware docs (ev-053, ev-035); walletsrecovery.org independently records the passphrase and external recovery (ev-031);
+      WalletScrutiny (read 5 Nov 2026) also lists BIP-39 seed words and passphrases. Score unchanged."
+    evidence:
+      - ev-031
+      - ev-036
+      - ev-053
+    reasons:
+      recovery:
+        reason:
+          BIP-39 with optional passphrase; external recovery documented on walletsrecovery.org. Codex32/Shamir arrived
+          in 5.6.3, but a BIP-39 word wallet splits into the COLDCARD-specific cw1 format.
+        not_higher:
+          No other maker's implementation of the cw1 multi-share format is recorded, so there is no standard multi-share
+          backup.
+        evidence:
+          - ev-031
+          - ev-036
+          - ev-053
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. The three independent programs are confirmed by their own source
+      and docs (Bitcoin Safe, Electrum, Wasabi; ev-073); Bitcoin-only is the maker's statement (ev-052), confirmed by WalletScrutiny
+      (read 5 Nov 2026). Score unchanged."
+    evidence:
+      - ev-052
+      - ev-072
+      - ev-073
+    reasons:
+      compatibility:
+        reason:
+          Three independent programs name the Mk5 (Bitcoin Safe, Electrum, Wasabi), plus generic Coldcard support in
+          Sparrow and others; Bitcoin only by design.
+        not_higher: The Mk5 supports only Bitcoin, with no Ethereum-compatible or further network family.
+        evidence:
+          - ev-052
+          - ev-072
+          - ev-073
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'

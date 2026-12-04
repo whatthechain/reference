@@ -1,0 +1,456 @@
+product_id: mobile-wallets/bitpay-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 39
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-006
+      - ev-015
+      - ev-016
+      - ev-030
+      - ev-039
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-046
+      - ev-049
+    sub_scores:
+      secure-element: 25
+      open-source: 50
+      audits: 0
+      track-record: 75
+      multisig-support: 25
+    reasons:
+      secure-element:
+        reason:
+          Code at v14.48.0 (current store version) AES-encrypts seed and keys with a key kept in the platform keychain,
+          but that key is the device identifier (with a fallback to it if the keychain read fails), so it is derivable without
+          the passcode. The PIN/biometric lock is off by default; no published finding shows extraction.
+        not_higher:
+          The key that encrypts the seed is the device identifier, not a key held only in Android Keystore or the
+          iOS Keychain.
+        evidence:
+          - ev-041
+          - ev-006
+          - ev-042
+      open-source:
+        reason: MIT source with tags v14.48.0 (iOS store) and v14.47.3 (Play).
+        not_higher: No reproducible-build documentation by BitPay and WalletScrutiny's build of 14.47.3 failed.
+        evidence:
+          - ev-039
+          - ev-004
+          - ev-043
+      audits:
+        reason:
+          No app audit or pentest found after the recorded search (help centre, repository, legal pages, ten auditor
+          indexes, Coinspect); the SOC 2 report on BitPay's services is a company assessment, named only.
+        not_higher: No BitPay statement that an audit or pentest of the app took place was found.
+        evidence:
+          - ev-030
+          - ev-049
+      track-record:
+        reason:
+          "Positive source: e-mail bug-bounty programme accepting reports with the mobile app and bws.bitpay.com in
+          scope. No CVE or GitHub advisory names the app (NVD hits concern insight-api and the WooCommerce plugins, other
+          products, named) and no customer-data incident since 2023-10-30 was found; Copay's 2018 event-stream incident is
+          outside 60 months."
+        not_higher: No handled report or advisory on the app on record.
+        evidence:
+          - ev-044
+          - ev-045
+          - ev-030
+      multisig-support:
+        reason:
+          M-of-n multisig (BTC, BCH, DOGE, LTC) and TSS coordinated through BitPay's BWS with copayers in the BitPay
+          app; no PSBT or descriptor export and no third-party co-signer documented (recorded searches), so provider-only.
+        not_higher: Co-signers must use BitPay's apps through BWS; no third-party co-signer or PSBT/descriptor export is documented.
+        evidence:
+          - ev-015
+          - ev-016
+          - ev-046
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-016
+      - ev-017
+      - ev-039
+      - ev-040
+      - ev-042
+      - ev-047
+      - ev-060
+      - ev-061
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Seed generated and held on the phone; BWS receives only extended public keys; no wallet backup to iCloud/Google
+          (allowBackup false); the JSON backup is password-protected and kept by the user.
+        not_higher: No user-entropy option in code.
+        evidence:
+          - ev-016
+          - ev-047
+          - ev-042
+          - ev-060
+          - ev-040
+      exportability:
+        reason:
+          Standard 12-word BIP-39 phrase, but Bitcoin wallets are created native SegWit on the BIP-44 path m/44'/0'/0'
+          rather than BIP-84, and Coinomi's restore of BitPay phrases needs a custom ETH path.
+        not_higher:
+          Standard derivation paths are not used for Bitcoin native SegWit (BIP-44 instead of BIP-84) or for ETH
+          (custom path in Coinomi).
+        evidence:
+          - ev-013
+          - ev-011
+          - ev-061
+          - ev-014
+      provider-dependence:
+        reason:
+          No account needed and BitPay states it cannot freeze or block transactions, but balances and broadcasting
+          run through the hard-coded bws.bitpay.com with no own-server setting.
+        not_higher: Balances and broadcasting use the hard-coded bws.bitpay.com, with no setting for an own server.
+        evidence:
+          - ev-017
+          - ev-014
+          - ev-047
+          - ev-039
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-002
+      - ev-010
+      - ev-022
+      - ev-024
+      - ev-025
+      - ev-051
+      - ev-065
+      - ev-067
+      - ev-079
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 25
+    reasons:
+      subscription-price:
+        reason: Free on both stores, no in-app purchases or subscription; no security or privacy function is paid.
+        evidence:
+          - ev-001
+          - ev-002
+          - ev-010
+      in-app-fees:
+        reason:
+          For DE the app enables Changelly swaps and the buy partners Banxa, MoonPay, Ramp, Sardine, Simplex and Transak.
+          The Changelly quote folds a BitPay fee (apiExtraFee) into one 'Exchange Fee'. BitPay's share was searched for in
+          its help centre, terms and BWS config and on each partner's fee page and not found; Ramp's page was not read (terms
+          forbid automated access; lead 2026-11-06).
+        not_higher:
+          BitPay's share on Changelly swaps and partner purchases is neither shown in a recorded quote nor stated
+          by BitPay.
+        evidence:
+          - ev-051
+          - ev-067
+          - ev-025
+          - ev-022
+          - ev-024
+          - ev-065
+          - ev-079
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+  regulatory:
+    score: 30
+    confidence: high
+    evidence:
+      - ev-029
+      - ev-047
+      - ev-048
+      - ev-049
+      - ev-050
+      - ev-052
+      - ev-053
+      - ev-062
+      - ev-063
+      - ev-064
+      - ev-065
+      - ev-066
+      - ev-067
+      - ev-076
+      - ev-077
+      - ev-078
+      - ev-080
+    sub_scores:
+      provider-jurisdiction: 75
+      built-in-services-compliance: 0
+    reasons:
+      provider-jurisdiction:
+        reason:
+          The Wallet Terms (effective 28 Oct 2026) are with BitPay Software LLC (Delaware), Georgia law, ICC arbitration
+          in Amsterdam for non-North-American users; the Delaware register verifies the LLC (file 10519978, formed 24 Mar
+          2026; status not retrieved). The EU privacy notice and general terms name BitPay B.V. (Amsterdam, KvK 58655891,
+          MiCA) as controller and EEA contracting party.
+        not_higher: The Wallet Terms make the Delaware LLC, not BitPay B.V., the contracting party for the wallet.
+        evidence:
+          - ev-078
+          - ev-047
+          - ev-048
+          - ev-049
+          - ev-029
+      built-in-services-compliance:
+        reason:
+          "BaFin warns (14 Nov 2025) that Changelly offers crypto-asset services in Germany without authorisation, also
+          via its app; the code enables Changelly swaps for DE although Changelly's terms restrict it (rule 5). Other DE
+          partners: Banxa, MoonPay, Ramp, Simplex (MiCA-listed), Transak Limited (FCA registration), SardineAI Payments Inc.
+          (FinCEN MSB only). AMF, SC and SVG warnings on Changelly named."
+        not_higher: BaFin's warning of 14 Nov 2025 names Changelly, a swap provider the app offers in Germany.
+        evidence:
+          - ev-067
+          - ev-052
+          - ev-062
+          - ev-063
+          - ev-064
+          - ev-065
+          - ev-066
+          - ev-053
+          - ev-050
+          - ev-076
+          - ev-077
+          - ev-080
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-06'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 6
+        checked_on: '2026-11-05'
+  privacy:
+    score: 15
+    confidence: low
+    evidence:
+      - ev-016
+      - ev-018
+      - ev-019
+      - ev-020
+      - ev-036
+      - ev-054
+      - ev-055
+      - ev-069
+      - ev-070
+      - ev-071
+      - ev-075
+    sub_scores:
+      telemetry: 0
+      address-handling: 50
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          'The privacy notice states device identifiers were shared with advertising networks and Play declares sharing
+          for advertising or marketing: personal data shared with third parties for advertising.'
+        not_higher:
+          The privacy notice states device identifiers were shared with advertising networks, and the Play declaration
+          lists device IDs for advertising.
+        evidence:
+          - ev-018
+          - ev-020
+          - ev-054
+          - ev-036
+          - ev-075
+      address-handling:
+        reason:
+          No e-mail or identity is tied to the wallet by default (BitPay ID optional). The help article (24 Oct 2026)
+          states UTXO addresses rotate after use; the v14.48.0 code fetches a new address on refresh or a BWS 'NewAddress'
+          notification and shows no reuse. BWS holds the xpubs and learns all addresses.
+        not_higher: BWS learns all addresses and the app has no setting for an own server.
+        evidence:
+          - ev-070
+          - ev-069
+          - ev-055
+          - ev-071
+          - ev-016
+      network-connections:
+        reason:
+          'The code initialises AppsFlyer, Mixpanel and Braze in every release build before the iOS tracking prompt,
+          Mixpanel not opted out, no in-app setting to disable them: tracking endpoints that cannot be disabled, as the code
+          shows.'
+        not_higher: AppsFlyer, Mixpanel and Braze start in every release build and no in-app setting disables them.
+        evidence:
+          - ev-054
+          - ev-019
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  usability:
+    score: 25
+    confidence: low
+    evidence:
+      - ev-011
+      - ev-034
+      - ev-040
+      - ev-056
+      - ev-057
+      - ev-058
+      - ev-073
+    sub_scores:
+      setup: null
+      error-tolerance: 0
+      recovery-flow: 50
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-040
+      error-tolerance:
+        reason:
+          The v14.48.0 send confirmation shows the address shortened to its first and last six characters (the full
+          address only copied on tap), with fee, subtotal and total. WalletConnect scam-domain and unlimited-approval notices
+          are named.
+        not_higher: The send confirmation does not show the full address.
+        evidence:
+          - ev-073
+          - ev-056
+      recovery-flow:
+        reason:
+          The backup step can be skipped ('Skip', then 'LATER') and setup finishes without a check (rule 1). The code
+          keeps a key's wallets closed until backupComplete, with a 3-of-12 word check and a warning that funds cannot be
+          added.
+        not_higher: Whether funding is blocked before the 3-word check on every receive path is untested.
+        evidence:
+          - ev-057
+          - ev-011
+      documentation:
+        reason: Current help centre in English only, with BitBot chat and e-mail support.
+        not_higher: The help centre is in English only, although the app interface has nine languages incl. German and Spanish.
+        evidence:
+          - ev-034
+          - ev-058
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: high
+    evidence:
+      - ev-013
+      - ev-014
+      - ev-061
+      - ev-072
+    reasons:
+      recovery:
+        reason:
+          Standard 12-word BIP-39 phrase plus a password-protected JSON backup, restorable without BitPay and documented
+          in Coinomi.
+        not_higher: Key creation offers no BIP-39 passphrase (the import field is only for legacy keys).
+        evidence:
+          - ev-014
+          - ev-013
+          - ev-061
+          - ev-072
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-012
+      - ev-059
+      - ev-074
+    reasons:
+      compatibility:
+        reason:
+          Bitcoin, EVM chains, Solana, XRP, LTC, DOGE and BCH on iOS 16+ and Android 11+; WalletConnect (Reown WalletKit)
+          and Ledger transports are in the code.
+        not_higher: No help article names Ledger, although Ledger transports are in the code.
+        evidence:
+          - ev-012
+          - ev-003
+          - ev-059
+          - ev-074
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'

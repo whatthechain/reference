@@ -1,0 +1,219 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: hardware-wallets/trezor-safe-5
+coverage:
+  - kinds:
+      - theft
+      - data
+      - restriction
+      - enforcement
+      - vulnerability
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+events:
+  - id: evt-2022-data
+    kind: data
+    start: '2022-04-02'
+    subject: platform
+    summary:
+      Trezor's newsletter account at Mailchimp was accessed after Mailchimp staff were phished; subscriber e-mail addresses
+      (some names and IPs) exposed and used for phishing; no device or funds involvement stated.
+    evidence:
+      - ev-105
+  - id: evt-2024-data
+    kind: data
+    start: '2024-01-17'
+    subject: platform
+    summary:
+      Unauthorised access to a third-party support ticketing portal used by Trezor exposed names and e-mail addresses
+      of up to 66,000 users who had contacted support since Dec 2021; notified 20 Jan 2024; no funds compromised per Trezor.
+    evidence:
+      - ev-106
+  - id: evt-2025-vulnerability
+    kind: vulnerability
+    start: '2025-09-24'
+    disclosed: '2026-01-21'
+    fixed: '2026-01-21'
+    severity: medium
+    subject: device
+    summary:
+      Side channel in BIP-39 mnemonic processing on an unlocked device with universal firmware and BIP-39 backup (physical
+      possession needed; CVE-2025-69893, CVSS 3.1 4.6); reported 24 Sep 2025, fixed in 2.10.0 on 21 Jan 2026 (119 days).
+    evidence:
+      - ev-022
+  - id: evt-2026-vulnerability
+    kind: vulnerability
+    start: '2026-01-10'
+    disclosed: '2026-03-18'
+    fixed: '2026-03-18'
+    subject: device
+    summary:
+      Multisig fee-bump confirmation could mislead if one signer and the other signers' Suite were compromised; reported
+      10 Jan 2026, fixed in 2.11.0 on 18 Mar 2026 (67 days).
+    evidence:
+      - ev-023
+  - id: evt-2026-vulnerability-2
+    kind: vulnerability
+    start: '2026-02'
+    disclosed: '2026-03-18'
+    fixed: '2026-03-18'
+    severity: medium
+    subject: device
+    summary:
+      Ethereum sign_tx confirmed only the first calldata chunk (CVE-2026-65058, CVSS 3.1 5.3 Medium); fix commit 14 Feb
+      2026, released in 2.11.0 on 18 Mar 2026; report date not public; CVE published 21 Jul 2026.
+    evidence:
+      - ev-021
+  - id: evt-2026-vulnerability-3
+    kind: vulnerability
+    start: '2026-03-21'
+    disclosed: '2026-05-21'
+    fixed: '2026-05-21'
+    subject: device
+    summary:
+      EIP-712 domain spoofing; reported 21 Mar 2026, fixed in 2.12.0 on 21 May 2026 (61 days; model match by the desk,
+      the portal entry carries no model tag).
+    evidence:
+      - ev-024
+  - id: evt-2026-vulnerability-4
+    kind: vulnerability
+    start: '2026-04-06'
+    disclosed: '2026-05-21'
+    fixed: '2026-05-21'
+    subject: device
+    summary:
+      Solana address-lookup-table recipient mismatch and account misclassification; reported 6 Apr 2026, fixed in 2.12.0
+      on 21 May 2026 (45 days).
+    evidence:
+      - ev-024
+  - id: evt-2026-vulnerability-5
+    kind: vulnerability
+    start: '2026-04-14'
+    disclosed: '2026-06-17'
+    fixed: '2026-06-17'
+    subject: device
+    summary:
+      Device locking failed with SD-card protection enabled and no PIN, allowing signing after lock or auto-lock; reported
+      14 Apr 2026, fixed in 2.12.1 on 17 Jun 2026 (64 days).
+    evidence:
+      - ev-025
+  - id: evt-2026-vulnerability-6
+    kind: vulnerability
+    start: '2026-05-07'
+    disclosed: '2026-07-22'
+    fixed: '2026-07-22'
+    subject: device
+    summary: Missing output confirmation in RBF transactions; reported 7 May 2026, fixed in 2.12.2 on 22 Jul 2026 (76 days).
+    evidence:
+      - ev-024
+  - id: evt-2026-vulnerability-7
+    kind: vulnerability
+    start: '2026-05-07'
+    disclosed: '2026-07-22'
+    fixed: '2026-07-22'
+    subject: device
+    summary: Unverifiable CoinJoin external inputs; reported 7 May 2026, fixed in 2.12.2 on 22 Jul 2026 (76 days).
+    evidence:
+      - ev-024
+  - id: evt-2026-vulnerability-8
+    kind: vulnerability
+    start: '2026-06-01'
+    disclosed: '2026-07-22'
+    fixed: '2026-07-22'
+    subject: device
+    summary:
+      Solana token-transfer recipient spoofing through address lookup tables; reported 1 Jun 2026, fixed in 2.12.2 on
+      22 Jul 2026 (51 days).
+    evidence:
+      - ev-024
+  - id: evt-2026-data
+    kind: data
+    start: '2026-08'
+    subject: platform
+    summary:
+      'Breach at shipping provider ShipMonk exposed order data of Trezor customers: 11,742 fully and 1,947 partly, plus
+      about 67,000 US customers of 2019-2021 orders that should have been deleted per the maker.'
+    evidence:
+      - ev-027
+  - id: evt-2026-vulnerability-9
+    kind: vulnerability
+    start: '2026-08-08'
+    disclosed: '2026-09-16'
+    fixed: '2026-09-16'
+    subject: device
+    summary:
+      'Stellar Set options: signer weight not shown, so a malicious host could give a new signer more authority; reported
+      8 Aug 2026, fixed in 2.12.5 on 16 Sep 2026 (39 days).'
+    evidence:
+      - ev-108
+      - ev-107
+  - id: evt-2026-vulnerability-10
+    kind: vulnerability
+    start: '2026-08-11'
+    disclosed: '2026-10-21'
+    fixed: '2026-10-21'
+    subject: device
+    summary:
+      Cardano simple transactions could sign an output datum or reference script without showing it; reported 11 Aug
+      2026, fixed in 2.13.0 on 21 Oct 2026 (71 days, version matched by changelog).
+    evidence:
+      - ev-109
+      - ev-107
+  - id: evt-2026-vulnerability-11
+    kind: vulnerability
+    start: '2026-08-12'
+    disclosed: '2026-10-21'
+    fixed: '2026-10-21'
+    subject: device
+    summary:
+      Crafted JPEG could make the image decoder attempt an out-of-bounds write (device crashed, no memory corrupted per
+      maker); reported 12 Aug 2026, fixed in 2.13.0 on 21 Oct 2026 (70 days).
+    evidence:
+      - ev-110
+      - ev-107
+  - id: evt-2026-vulnerability-12
+    kind: vulnerability
+    start: '2026-08-13'
+    disclosed: '2026-10-21'
+    fixed: '2026-10-21'
+    subject: device
+    summary:
+      'Monero: a payment ID could be signed without being shown; reported 13 Aug 2026, fixed in 2.13.0 on 21 Oct 2026
+      (69 days).'
+    evidence:
+      - ev-111
+      - ev-107
+  - id: evt-2026-interface-compromise
+    kind: interface-compromise
+    start: '2026-08-20'
+    subject: partner
+    summary:
+      'Trezor confirmed hardware implants in three Safe 5 units sold by the reseller CryptoBilis (bought 20 Aug to 23
+      Sep 2026): an extra board captured recovery words and passphrases and sent them over a mobile network. Firmware 2.13.1
+      (11 Nov 2026) blocks the capture; seeds captured earlier stay exposed. No losses reported; replacement or refund offered;
+      Trezor cut its reseller network by about 80 %.'
+    evidence:
+      - ev-112
+      - ev-113
+  - id: evt-2026-data-2
+    kind: data
+    start: '2026-09-09'
+    subject: platform
+    summary:
+      Attacker used Trezor's account at newsletter provider Brevo to send a backup-phishing e-mail to about 347,000 subscribers
+      and exported 347,149 addresses; about 2,500 clicked before the domain was blocked.
+    evidence:
+      - ev-028
+  - id: evt-2026-data-3
+    kind: data
+    start: '2026-11-07'
+    end: '2026-11-07'
+    subject: partner
+    summary:
+      A breach at Trezor's shipping partner Skladon on 7 Nov 2026 exposed names, phone numbers, e-mail and delivery addresses
+      and purchase details for about 27,000 orders placed 9 Aug to 7 Nov 2026; customers in the US were not affected. Trezor
+      says devices, recovery phrases and its own systems were not compromised (press of 16 Nov 2026).
+    evidence:
+      - ev-114

@@ -1,0 +1,410 @@
+product_id: mobile-wallets/enjin-wallet
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 39
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-011
+      - ev-039
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-047
+    sub_scores:
+      secure-element: 50
+      open-source: 0
+      audits: 50
+      track-record: 75
+      multisig-support: 0
+    reasons:
+      secure-element:
+        reason:
+          Provider documentation (updated 28 Oct 2026) states keys and phrase are AES-256 encrypted with the device's
+          secure keystore, and the 2018 Oru test confirmed Android Keystore use; auto-lock on close by default.
+        not_higher: Device binding and biometric binding of the key are not documented (second pass searched 115 articles).
+        evidence:
+          - ev-039
+          - ev-004
+          - ev-005
+          - ev-006
+      open-source:
+        reason: No public source; WalletScrutiny 'No Source!/not verifiable'.
+        not_higher:
+          WalletScrutiny reports no public source; no search of Enjin's public repositories for a key library, SDK
+          or older version is recorded.
+        evidence:
+          - ev-047
+          - ev-007
+      audits:
+        reason:
+          Oru's penetration test of the Android app (Sep 2018) has findings and a retest but is older than 60 months;
+          no iOS or 3.x audit.
+        not_higher:
+          The only report with findings and a retest (Oru, Android, Sep 2018) is older than 60 months; no audit
+          of the iOS app or version 3.x was found.
+        evidence:
+          - ev-008
+          - ev-005
+      track-record:
+        reason:
+          HackerOne programme accepting reports names both apps in scope (positive source); no CVE and no customer-data
+          incident in the 36 months from 2023-10-30.
+        not_higher: Only resolved-report counts, no published advisory or disclosed report on the app.
+        evidence:
+          - ev-040
+          - ev-041
+          - ev-009
+      multisig-support:
+        reason: No multisig or PSBT in the help centre or store texts.
+        not_higher:
+          No multisig, not even through Enjin's own apps or service, is documented (118 help articles and store
+          texts searched).
+        evidence:
+          - ev-011
+          - ev-042
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      open-source:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      audits:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      multisig-support:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-004
+      - ev-012
+      - ev-013
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-029
+      - ev-043
+      - ev-047
+      - ev-048
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason: Keys, phrase and password stay on the device; cloud app-data backups exclude the phrase; no account.
+        not_higher: No user-entropy option.
+        evidence:
+          - ev-012
+          - ev-004
+          - ev-018
+          - ev-029
+      exportability:
+        reason:
+          BIP-39 12-word phrase; the second pass found the help article listing standard paths for every network (EVM
+          m/44'/60', BTC m/84'/0', LTC, DOGE, Substrate sr25519 empty path matching Polkadot{.js}).
+        not_higher:
+          No restore in another provider's wallet is documented (the provider's 'in sync with Polkadot{.js}' is
+          not a documented restore; walletsrecovery.org not checked).
+        evidence:
+          - ev-013
+          - ev-048
+          - ev-015
+          - ev-016
+      provider-dependence:
+        reason:
+          No account and no balance-freeze clause; the seed restores elsewhere; chains are reached through Enjin's backend
+          (2018 audit) and no node or RPC setting is documented (searched 30 Oct 2026).
+        not_higher: No own node or RPC endpoint setting is documented for any network family.
+        evidence:
+          - ev-017
+          - ev-018
+          - ev-043
+          - ev-047
+    basis:
+      key-control:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  cost:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-002
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-037
+      - ev-045
+      - ev-053
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 100
+    reasons:
+      subscription-price:
+        reason: Free, no in-app purchases or subscription.
+        evidence:
+          - ev-037
+          - ev-002
+      in-app-fees:
+        reason:
+          The Changelly swap is suspended; transfers and staking carry no Enjin fee. The only purchase, NFT checkout
+          on NFT.io (Android), buys unique NFTs (named, not banded), and its 2.5 % fee is a Matrixchain protocol fee set by
+          a governance origin of the chain and charged by the network, not the provider's own. No counted swap, purchase or
+          sale.
+        evidence:
+          - ev-021
+          - ev-053
+          - ev-019
+          - ev-022
+          - ev-023
+          - ev-045
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  regulatory:
+    score: 80
+    confidence: medium
+    evidence:
+      - ev-019
+      - ev-021
+      - ev-023
+      - ev-024
+      - ev-043
+      - ev-044
+      - ev-045
+    sub_scores:
+      provider-jurisdiction: 50
+      built-in-services-compliance: 100
+    reasons:
+      provider-jurisdiction:
+        reason:
+          Enjin Pte. Ltd. verified in ACRA (Singapore); terms name Singapore law and courts; no EU entity or GDPR representative
+          named.
+        not_higher: No EU, EEA or Swiss entity or GDPR representative is named in the terms or the privacy policy.
+        evidence:
+          - ev-024
+          - ev-043
+          - ev-044
+      built-in-services-compliance:
+        reason:
+          "Nothing built in needs a licence: the Changelly swap is disabled, no buy/sell partner is named, staking is
+          protocol-level nomination pools and NFT trading is Enjin's own marketplace. BaFin's Changelly warning (14 Nov
+          2025) is named, not scored, as the integration is suspended (gap3 ruling). No warning names Enjin, Changelly, NFT.io
+          or Efinity in I-SCAN, BaFin (30 Oct 2026) or MAS (2 Nov 2026)."
+        evidence:
+          - ev-045
+          - ev-019
+          - ev-023
+          - ev-021
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-02'
+  privacy:
+    score: 8
+    confidence: medium
+    evidence:
+      - ev-017
+      - ev-026
+      - ev-027
+      - ev-028
+      - ev-036
+      - ev-044
+      - ev-051
+      - ev-052
+      - ev-054
+    sub_scores:
+      telemetry: 0
+      address-handling: 25
+      network-connections: 0
+    reasons:
+      telemetry:
+        reason:
+          The privacy policy states Enjin works with third-party advertising companies that build preference profiles;
+          Play declares app interactions shared for advertising or marketing; the App Store label lists data used to track.
+        not_higher: The advertising sharing that the privacy policy and both store labels declare would have to end.
+        evidence:
+          - ev-044
+          - ev-026
+          - ev-027
+          - ev-036
+          - ev-054
+      address-handling:
+        reason:
+          Auto-Change Address for BTC, LTC and DOGE is off by default, so one address is reused, and Enjin's backend
+          learns all addresses.
+        not_higher: No fresh address per receipt by default on BTC, LTC and DOGE (Auto-Change Address is off).
+        evidence:
+          - ev-028
+          - ev-017
+      network-connections:
+        reason:
+          The privacy policy names analytics partners the app sends data to (Google Analytics, Heap, AppsFlyer) and
+          third-party advertising companies; the recorded search of the policy and all 115 help articles found no in-app opt-out,
+          only e-mail unsubscribe, push settings, cookies and the GDPR right to object. Pusher, Sentry and Google Tag Manager
+          in the code, not named in the policy, are a lesser fault.
+        not_higher: No in-app opt-out from the named analytics and advertising partners.
+        evidence:
+          - ev-051
+          - ev-052
+          - ev-044
+          - ev-036
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-006
+      - ev-030
+      - ev-032
+      - ev-033
+      - ev-038
+      - ev-049
+      - ev-050
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 50
+      documentation: 50
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-038
+      error-tolerance:
+        reason:
+          The current send article (28 Oct 2026) describes a 'Verify Send' page with destination address, network and
+          fee but not whether the address is shown in full; an older article (Apr 2024) shows shortened example addresses
+          without placing them on the confirmation screen. Not settled (lead's ruling).
+        evidence:
+          - ev-049
+          - ev-050
+          - ev-006
+      recovery-flow:
+        reason:
+          Setup offers 'Back up your Wallet' with a full 12-word check, but 'Skip' lets the user finish setup and fund
+          the wallet unchecked.
+        not_higher: The 12-word check can be skipped, so the wallet can be funded with an unchecked backup.
+        evidence:
+          - ev-030
+          - ev-038
+      documentation:
+        reason: Current help centre (Oct 2026) in English only; e-mail support.
+        not_higher: The help centre is in English only.
+        evidence:
+          - ev-032
+          - ev-033
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-10'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-10'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-013
+      - ev-015
+      - ev-029
+    reasons:
+      recovery:
+        reason:
+          Standard BIP-39 12-word phrase without a passphrase option; cloud app-data backups are watch-only; no third-party
+          restore documented.
+        not_higher: No BIP-39 passphrase option and no restore in a third-party wallet documented.
+        evidence:
+          - ev-013
+          - ev-015
+          - ev-029
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-05'
+  compatibility:
+    score: 75
+    confidence: medium
+    evidence:
+      - ev-001
+      - ev-031
+      - ev-034
+      - ev-046
+    reasons:
+      compatibility:
+        reason: Bitcoin, EVM chains and Substrate chains (Polkadot, Kusama, Enjin) on Android and iOS, with WalletConnect.
+        not_higher: No hardware wallet.
+        evidence:
+          - ev-034
+          - ev-046
+          - ev-031
+          - ev-001
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'

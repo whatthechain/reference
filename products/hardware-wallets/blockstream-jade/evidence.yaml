@@ -1,0 +1,817 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: hardware-wallets/blockstream-jade
+items:
+  - id: ev-001
+    statement:
+      Blockstream/Jade CHANGELOG lists release 1.0.41 dated 2026-08-22 (git tag 1.0.41 dated 21
+      Aug 2026, +12:00); previous releases 1.0.40 (2026-04-30), 1.0.39 (2026-03-06), 1.0.38 (2025-11-26).
+      The README names official targets jade (Jade 1.0, selection wheel) and jade_v1_1 (Jade 1.1, rocker)
+      besides jade_v2 (Jade Plus) and jade_v2c (Jade Core).
+    sources:
+      - src-github-blockstream-jade-changelog
+      - src-github-blockstream-jade-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/Jade/blob/master/CHANGELOG.md
+  - id: ev-002
+    statement:
+      Blockstream Store product "Blockstream Jade Hardware Wallet" (published 1 Sep 2023) on 9
+      Oct 2026 lists five colour variants at 67.00 USD (SKUs BLKS090-094); schema.org availability InStock
+      for Black, Green and Orange, OutOfStock for Blue and Clear.
+    sources:
+      - src-blockstream-store-jade
+      - src-blockstream-store-products-json
+    retrieved_on: '2026-10-09'
+    url: https://store.blockstream.com/products/blockstream-jade-hardware-wallet
+  - id: ev-003
+    statement:
+      With the store country set to each jurisdiction on 9 Oct 2026, the Jade product shows 67.00
+      USD (US), 52.00 GBP (GB), 60.95 EUR (DE, AT, ES) and 57.00 CHF (CH); the page sets Shopify currency
+      rates (e.g. EUR 0.907, GBP 0.767, CHF 0.843 against USD) and does not state whether VAT is included.
+    sources:
+      - src-blockstream-store-jade
+    retrieved_on: '2026-10-09'
+    url: https://store.blockstream.com/products/blockstream-jade-hardware-wallet
+  - id: ev-004
+    statement:
+      The Blockstream Store country selector lists 237 countries including United States (USD),
+      United Kingdom (GBP), Germany, Austria, Spain (EUR) and Switzerland (CHF); the shipping policy states
+      "Ships 1-2 business days after purchase. Customer is liable for all import duties and fees."
+    sources:
+      - src-blockstream-store-shipping-policy
+    retrieved_on: '2026-10-09'
+    url: https://store.blockstream.com/policies/shipping-policy
+  - id: ev-005
+    statement:
+      Blockstream Terms of Use (effective 16 Jan 2018) state that the Blockstream Store ships purchased
+      items to the user's address and that "At this time, we do not allow returns or refunds for purchased
+      items."
+    sources:
+      - src-blockstream-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://blockstream.com/terms
+  - id: ev-006
+    statement:
+      blockstream.com/jade (9 Oct 2026) offers Jade Plus (from 169.99/169.00 USD) and Jade Core
+      (99.00 USD) and does not list the original Jade; the original Jade remains in the store catalogue
+      at 67.00 USD.
+    sources:
+      - src-blockstream-jade-page
+      - src-blockstream-store-products-json
+    retrieved_on: '2026-10-09'
+    url: https://blockstream.com/jade/
+  - id: ev-007
+    statement:
+      'Store specifications for Jade: 60 x 24 x 17 mm, 21 g, plastic, 240 mAh battery, USB Type-C,
+      Espressif ESP32, click-wheel and application button; compatible with Blockstream app (Android via
+      Bluetooth and USB-C, iOS via Bluetooth, desktop via USB-C), BlueWallet, Electrum, Nunchuk, Sparrow,
+      Specter and HWI.'
+    sources:
+      - src-blockstream-store-jade
+    retrieved_on: '2026-10-09'
+    url: https://store.blockstream.com/products/blockstream-jade-hardware-wallet
+  - id: ev-008
+    statement:
+      Blockstream Help Center "Why doesn't Jade have a secure element?" (updated 22 Apr 2026) states
+      Jade has no secure element and instead uses a blind-oracle model the maker calls a "virtual secure
+      element"; users may use Blockstream's oracle or run their own.
+    sources:
+      - src-blockstream-help-why-no-secure-element
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/13745404122265
+  - id: ev-009
+    statement:
+      Blockstream Help Center (updated 22 Apr 2026) states the recovery phrase is encrypted with
+      an AES-256 key derived from the user PIN, a Jade secret and an oracle secret agreed via ECDH; the
+      companion app relays the oracle exchange; three wrong PINs make Jade and the oracle delete their keys.
+    sources:
+      - src-blockstream-help-blind-oracle
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/9639949755673
+  - id: ev-010
+    statement:
+      Blockstream security-model FAQ (updated 22 Apr 2026) states the oracle stores only a hash
+      of the PIN plus a nonce and that the device can be unlocked without the oracle by scanning a SeedQR
+      or entering the recovery phrase.
+    sources:
+      - src-blockstream-help-security-model-faq
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/15884462476953
+  - id: ev-011
+    statement:
+      Blockstream/Jade production configs for jade and jade_v1_1 enable secure boot (CONFIG_SECURE_BOOT=y)
+      and flash encryption (CONFIG_SECURE_FLASH_ENC_ENABLED=y); the production README says the app cannot
+      be flashed without being signed.
+    sources:
+      - src-github-blockstream-jade-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/Jade/tree/master/configs/production
+  - id: ev-012
+    statement:
+      The maker guide "Set up a personal blind oracle" (updated 12 Mar 2026) documents running
+      Blockstream/blind_pin_server in Docker and pointing an uninitialised Jade to it with set_jade_pinserver.py.
+    sources:
+      - src-blockstream-help-personal-blind-oracle
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/12800132096793
+  - id: ev-013
+    statement:
+      WalletScrutiny describes Jade (classic) as using a "virtual Secure Element" architecture
+      and secure boot sequence (page published 4 Aug 2025).
+    sources:
+      - src-walletscrutiny-hw-blockstreamjade
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/blockstreamjade/
+  - id: ev-014
+    statement:
+      The Common Criteria portal certified-products list (9 Oct 2026) has no Blockstream or Jade
+      entry.
+    sources:
+      - src-ccportal-certified-products-csv
+    retrieved_on: '2026-10-09'
+    url: https://www.commoncriteriaportal.org/products/certified_products.csv
+  - id: ev-015
+    statement:
+      Blockstream/Jade is published under the MIT License (copyright 2021 Blockstream Corporation
+      Inc.); last commit 30 Sep 2026; the README also supports DIY ESP32 boards (M5Stack, LilyGO and others).
+    sources:
+      - src-github-blockstream-jade-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/Jade/blob/master/LICENSE
+  - id: ev-016
+    statement:
+      REPRODUCIBLE.md documents a Docker-based build of the tagged source that reproduces the official
+      firmware minus the Blockstream signature block; it notes Docker apt versions may differ slightly.
+    sources:
+      - src-github-blockstream-jade-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/Jade/blob/master/REPRODUCIBLE.md
+  - id: ev-017
+    statement:
+      WalletScrutiny review of Jade (published 4 Aug 2025, last updated 9 Oct 2026) gives the verdict
+      "sourceavailable" and lists no independently verified reproducible build for the current release.
+    sources:
+      - src-walletscrutiny-hw-blockstreamjade
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/blockstreamjade/
+  - id: ev-018
+    statement:
+      The Blockstream app source (Blockstream/green_android) is published under GPL-3.0; latest
+      tag release_5.7.0; last commit 24 Sep 2026.
+    sources:
+      - src-github-blockstream-green-android
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/green_android
+  - id: ev-019
+    statement:
+      The Jade CHANGELOG credits external researchers (DARKNAVY for 1.0.38; Spiral's Loupe tool,
+      0xaudron's Kvazar and others for 1.0.41) and the 1.0.38 disclosure mentions an "internal audit"; no
+      third-party audit report is linked from the repository or help centre.
+    sources:
+      - src-github-blockstream-jade-changelog
+      - src-blockstream-blog-jade-1038-disclosure
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/Jade/blob/master/CHANGELOG.md
+  - id: ev-020
+    statement:
+      'NVD keyword searches on 9 Oct 2026: "blockstream jade" returns 0 results; "blockstream"
+      returns only CVE-2021-41592 (c-lightning).'
+    sources:
+      - src-nvd-search-blockstream-jade
+      - src-nvd-search-blockstream
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=blockstream%20jade
+  - id: ev-021
+    statement:
+      'Blockstream disclosure (16 Dec 2025): a missing size check in the register_descriptor RPC
+      (added in 1.0.24) allowed a stack overflow; firmware 1.0.24-1.0.35 could allow limited code execution
+      and potential key extraction by malware on the host over USB or Bluetooth (not QR mode). DARKNAVY''s
+      report arrived in October 2025; fix 1.0.37 released 13 Nov 2025 ("three weeks after receiving the
+      DARKNAVY report"), 1.0.38 added anti-rollback.'
+    sources:
+      - src-blockstream-blog-jade-1038-disclosure
+      - src-github-blockstream-jade-changelog
+    retrieved_on: '2026-10-09'
+    url: https://blog.blockstream.com/jade-security-disclosure/
+  - id: ev-022
+    statement:
+      The same disclosure states exploitation requires device-specific code for each Jade type
+      (Original Jade, Jade 1.1 and Jade Plus), that the maker knew of no exploitation in the wild, and that
+      issues in the Blockstream app reported by DARKNAVY were fixed within a week.
+    sources:
+      - src-blockstream-blog-jade-1038-disclosure
+    retrieved_on: '2026-10-09'
+    url: https://blog.blockstream.com/jade-security-disclosure/
+  - id: ev-023
+    statement:
+      Blockstream announcement (5 Dec 2025) asks all users to update to 1.0.38 and states the Blockstream
+      app was updated to require 1.0.38; the firmware-update guide (updated 19 Mar 2026) says devices shipped
+      with firmware older than 1.0.38 should be factory reset before or after the first upgrade.
+    sources:
+      - src-blockstream-blog-jade-1038-update
+      - src-blockstream-help-update-firmware
+    retrieved_on: '2026-10-09'
+    url: https://blog.blockstream.com/important-jade-security-update/
+  - id: ev-024
+    statement:
+      CHANGELOG 1.0.41 (2026-08-22) states "This release contains important security updates; All
+      users should upgrade as soon as possible", lists improved stack protection, extra per-device entropy,
+      memory scrubbing and a secure-version increment preventing downgrades; no CVE or affected-version
+      detail is given.
+    sources:
+      - src-github-blockstream-jade-changelog
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/Jade/blob/master/CHANGELOG.md
+  - id: ev-025
+    statement:
+      SECURITY.md asks for private, PGP-encrypted reports to the named maintainer, at least one
+      week to investigate and up to 90 days to fix; no bug-bounty programme or payout is named.
+    sources:
+      - src-github-blockstream-jade-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/Jade/blob/master/SECURITY.md
+  - id: ev-026
+    statement:
+      HWI device-support table lists Blockstream Jade with P2SH, P2SH-P2WSH and P2WSH multisig
+      inputs, bare multisig and arbitrary scripts supported, Taproot inputs not supported in HWI, and display
+      on device screen supported.
+    sources:
+      - src-github-hwi-device-support-table
+      - src-github-hwi-jade-module
+    retrieved_on: '2026-10-09'
+    url: https://github.com/bitcoin-core/HWI/blob/master/docs/devices/index.rst
+  - id: ev-027
+    statement:
+      Blockstream Help Center (updated 12 Mar 2026) states Jade can register up to eight multisig
+      configurations (up to 8-of-8) for receive and change address verification and export them as QR.
+    sources:
+      - src-blockstream-help-multisig-backup
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/20389615544089
+  - id: ev-028
+    statement:
+      'Blockstream Help Center list of companion apps (updated 21 May 2026): Blockstream, Sparrow,
+      Nunchuk, Specter, SideSwap, BlueWallet, Electrum, Liana, Keeper, Wasabi, Bitcoin Safe; Jade also works
+      with HWI and Bitcoin Core. Services listed (15 Apr 2026): Swan Vault, BTCPay Server, SideSwap, Nunchuk,
+      Liana, Bittr, Unchained.'
+    sources:
+      - src-blockstream-help-companion-apps
+      - src-blockstream-help-compatible-services
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/9601453403801
+  - id: ev-029
+    statement:
+      The Electrum plugins directory contains a jade plugin, Specter Desktop has a jade.py device
+      class, and Sparrow's WalletModel includes JADE with USB support.
+    sources:
+      - src-github-electrum-plugins
+      - src-github-specter-desktop-devices
+      - src-github-sparrow-drongo-walletmodel
+    retrieved_on: '2026-10-09'
+    url: https://github.com/spesmilo/electrum/tree/master/electrum/plugins
+  - id: ev-030
+    statement:
+      walletsrecovery.org (last updated 9 Jun 2026, entry verified 2 Jun 2026) lists Jade with
+      BIP-49, 84 and 48 derivation (BIP-44 and BIP-86 not ticked), PSBT Yes, output descriptors No, BIP-39
+      passphrase Optional, external recovery documented.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-031
+    statement:
+      Jade CHANGELOG lists BIP-86 single-key p2tr signing (1.0.34), descriptor export to USB (1.0.39),
+      Liquid PSET signing via sign_psbt (1.0.37) and change validation for Green "Multisig Shield" PSBTs.
+    sources:
+      - src-github-blockstream-jade-changelog
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/Jade/blob/master/CHANGELOG.md
+  - id: ev-032
+    statement:
+      Blockstream Help Center (updated 22 Apr 2026) lists Jade entropy sources (user input, CPU
+      counters, battery, temperature, camera images at boot, hardware RNG, companion-app entropy) mixed
+      in a SHA-512 accumulator for BIP-39 generation; the setup guide states the phrase is generated on
+      the device.
+    sources:
+      - src-blockstream-help-recovery-phrase-generation
+      - src-blockstream-help-set-up-jade
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/9640569620761
+  - id: ev-033
+    statement: WalletScrutiny records Jade custody as "Private keys generated and held by the user".
+    sources:
+      - src-walletscrutiny-hw-blockstreamjade
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/hardware/blockstreamjade/
+  - id: ev-034
+    statement:
+      'Blockstream Help Center (updated 21 May 2026): in the optional "2FA Protected" (formerly
+      Multisig Shield) security policy of the Blockstream app, one key is on the user device and the second
+      on Blockstream app servers behind 2FA; the server key expires after 1 year by default; Jade can be
+      used with either Singlesig or this policy.'
+    sources:
+      - src-blockstream-help-2fa-multisig
+      - src-blockstream-help-jade-vs-app
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/900001391763
+  - id: ev-035
+    statement:
+      Blockstream Help Center (updated 24 Feb 2026) documents restoring 12- or 24-word recovery
+      phrases from Jade, Ledger, Trezor or Coldcard onto Jade, entered with the on-device keyboard or by
+      QR scan.
+    sources:
+      - src-blockstream-help-restore-recovery-phrase
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/18794607053465
+  - id: ev-036
+    statement:
+      Jade supports a BIP-39 passphrase entered on the device (manual keyboard or BIP-39 word-list
+      method) with frequency Disabled, Next Login Only or Always Ask (Help Center, updated 24 Feb 2026).
+    sources:
+      - src-blockstream-help-bip39-passphrase
+      - src-blockstream-help-passphrase-how
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/20138948637337
+  - id: ev-037
+    statement:
+      Jade generates BIP-85 child recovery phrases (12 or 24 words, by index) from the active wallet
+      (Help Center, updated 24 Feb 2026).
+    sources:
+      - src-blockstream-help-bip85-child
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/20269331002009
+  - id: ev-038
+    statement:
+      Jade can calculate valid final words for user-generated (e.g. dice) 11- or 23-word phrases
+      (Help Center, updated 24 Feb 2026).
+    sources:
+      - src-blockstream-help-dice-recovery-phrase
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/20177648363545
+  - id: ev-039
+    statement:
+      Jade can be used as a stateless signer via the Temporary Signer flow (phrase entered each
+      session, no PIN or oracle); Scan SeedQR is marked as Jade Plus only (Help Center, updated 24 Feb 2026).
+    sources:
+      - src-blockstream-help-stateless-signing
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/20144489592857
+  - id: ev-040
+    statement:
+      Blockstream Help Center (updated 30 Mar 2026) states Jade finalises setup only after connecting
+      to a companion app by USB, Bluetooth or QR and creating a 6-digit PIN; the PIN unlock contacts the
+      blind oracle through the app.
+    sources:
+      - src-blockstream-help-connect-companion-app
+      - src-blockstream-help-set-up-jade
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/20103591627033
+  - id: ev-041
+    statement:
+      Firmware updates are offered through the Blockstream app, a WebSerial upgrade portal, or
+      the command-line update_jade_fw.py script from the repository (Help Center, updated 19 Mar 2026).
+    sources:
+      - src-blockstream-help-update-firmware
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/4408030503577
+  - id: ev-042
+    statement:
+      Blockstream app source names default Electrum servers bitcoin-mainnet.blockstream.info:50002
+      and electrum.blockstream.info, and includes settings for a personal Electrum server with TLS and a
+      custom gap limit.
+    sources:
+      - src-github-blockstream-green-android
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/green_android
+  - id: ev-043
+    statement:
+      'Blockstream Help Center (updated 1 May and 12 Mar 2026): the mobile Blockstream app offers
+      BTC/LBTC/Lightning swaps from a Jade account after enabling swaps; fees are shown in the swap review;
+      no fee level is published in the articles. The app source includes a Boltz swap worker.'
+    sources:
+      - src-blockstream-help-enable-swaps-jade
+      - src-blockstream-help-on-chain-swap
+      - src-github-blockstream-green-android
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/55337210713241
+  - id: ev-044
+    statement:
+      Blockstream Help Center "Buy bitcoin" (updated 23 Feb 2026) states the app preselects the
+      exchange it describes as "the best price currently available" among third-party exchanges and redirects
+      to it; partners are not named; the app source includes a Meld (meld.io) provider integration.
+    sources:
+      - src-blockstream-help-buy-bitcoin
+      - src-github-blockstream-green-android
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/46682922987929
+  - id: ev-045
+    statement:
+      Blockstream Terms of Use (effective 16 Jan 2018) name Blockstream Corporation as operator,
+      state the properties are controlled from facilities in the United States, and choose the laws of the
+      State of California; pages carry "Blockstream Corporation Inc."; the App Store seller is "Blockstream
+      Corporation".
+    sources:
+      - src-blockstream-terms-of-use
+      - src-apple-lookup-blockstream-app
+    retrieved_on: '2026-10-09'
+    url: https://blockstream.com/terms
+  - id: ev-046
+    statement:
+      OpenCorporates (pointer only, tier 3) lists BLOCKSTREAM CORPORATION INC. in British Columbia
+      (Canada) and Blockstream USA Corporation in Delaware and California; no official register entry was
+      opened (SEC EDGAR returned 403 to automated requests).
+    sources:
+      - src-opencorporates-search-blockstream-corporation
+    retrieved_on: '2026-10-09'
+    url: https://opencorporates.com/companies?q=blockstream+corporation
+  - id: ev-047
+    statement: The ESMA interim MiCA register (9 Oct 2026) contains no entity named Meld, Boltz or SideSwap.
+    sources:
+      - src-esma-mica-search-meld-boltz
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-048
+    statement:
+      Blockstream Help Center (updated 21 May 2026) states the Blockstream app analytics are opt-in
+      and pseudonymous (language, country, page interactions, OS and app version) and exclude addresses,
+      balances and IP storage; the app source includes the Countly SDK and Firebase messaging.
+    sources:
+      - src-blockstream-help-pseudonymous-data-collection
+      - src-github-blockstream-green-android
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/5988514431897
+  - id: ev-049
+    statement:
+      'Google Play data-safety section of com.greenaddress.greenbits_android_wallet (9 Oct 2026):
+      no data shared; data collected: crash logs and diagnostics (optional), email and phone (optional,
+      app functionality), approximate location (optional, analytics), app interactions (optional), device
+      or other IDs (analytics, developer communications); encrypted in transit; deletion can be requested.'
+    sources:
+      - src-gplay-datasafety-com-greenaddress-greenbits-android-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.greenaddress.greenbits_android_wallet&hl=en
+  - id: ev-050
+    statement:
+      'App Store privacy label of Blockstream BTC Wallet (Green) (DE, 9 Oct 2026): data not linked
+      to the user - identifiers, usage data (analytics), contact info (email, phone), diagnostics (crash,
+      performance) and other data.'
+    sources:
+      - src-apple-appstore-page-blockstream-app
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/de/app/blockstream-btc-wallet-green/id1402243590
+  - id: ev-051
+    statement:
+      The Google Play privacy link blockstream.com/green/privacy/ redirects to the Blockstream
+      Privacy Policy, which states it was last updated on 16 Jan 2018 and covers sites and store; the help
+      article says the policy was updated for the analytics programme.
+    sources:
+      - src-blockstream-privacy-policy
+      - src-gplay-listing-com-greenaddress-greenbits-android-wallet
+      - src-blockstream-help-pseudonymous-data-collection
+    retrieved_on: '2026-10-09'
+    url: https://blockstream.com/privacy/
+  - id: ev-052
+    statement:
+      'Google Play listing (9 Oct 2026): Blockstream Bitcoin Wallet, version 5.6.1, updated 24
+      Sep 2026, 100,000+ installs (373,062), developer Blockstream Inc; App Store: version 5.7.0 of 28 Sep
+      2026, minimum iOS 16.0, present in all six storefronts.'
+    sources:
+      - src-gplay-listing-com-greenaddress-greenbits-android-wallet
+      - src-apple-lookup-blockstream-app
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.greenaddress.greenbits_android_wallet
+  - id: ev-053
+    statement:
+      'Blockstream Help Center (updated 12 Mar 2026): the app generates the receive address and
+      offers "Verify on Device" to confirm it on Jade; the default scan gap limit in the app source is 20.'
+    sources:
+      - src-blockstream-help-receive-bitcoin
+      - src-github-blockstream-green-android
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/20106610904217
+  - id: ev-054
+    statement:
+      Blockstream states the blind oracle does not learn addresses, keys or the actual PIN and
+      can be reached over Tor (Help Center, updated 22 Apr 2026).
+    sources:
+      - src-blockstream-help-security-model-faq
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/15884462476953
+  - id: ev-055
+    statement:
+      Blockstream Help Center (updated 22 Apr 2026) documents a "Connect with Tor" app setting;
+      the app source carries a .onion endpoint and personal Electrum server settings.
+    sources:
+      - src-blockstream-help-connect-to-tor
+      - src-github-blockstream-green-android
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/900002386886
+  - id: ev-056
+    statement:
+      Jade offers a no-radio firmware variant that disables Bluetooth (Help Center overview, updated
+      30 Mar 2026; sdkconfig_noradio in the repository).
+    sources:
+      - src-blockstream-help-jade-overview
+      - src-github-blockstream-jade-repo
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/4407812259225
+  - id: ev-057
+    statement:
+      'Blockstream Help Center "Set up Jade" (updated 30 Mar 2026): power on, Set Up Jade, choose
+      Begin or Advanced Setup, Create New Wallet, write down the phrase and verify by selecting correct
+      words, then connect to a companion app and set a 6-digit PIN (the phrase is saved only after PIN setup).'
+    sources:
+      - src-blockstream-help-set-up-jade
+      - src-blockstream-help-connect-companion-app
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/19629901272345
+  - id: ev-058
+    statement:
+      The desktop quickstart (updated 22 Apr 2026) adds installing a USB driver and updating firmware
+      before setup; the default phrase is 12 words, 24 via Advanced.
+    sources:
+      - src-blockstream-help-quickstart-desktop
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/17478506300825
+  - id: ev-059
+    statement:
+      'Blockstream Help Center (updated 12 Mar 2026): Jade shows the recipient address and amount
+      for confirmation, each field selectable to view the full address.'
+    sources:
+      - src-blockstream-help-send-bitcoin
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/20108421315865
+  - id: ev-060
+    statement:
+      Blockstream Help Center "Perform a Genuine Check with Jade" (updated 24 Feb 2026) states
+      "The following feature is not available with Jade Classic"; WalletScrutiny's Jade (classic) page lists
+      "genuine-device attestation during setup". The two sources disagree (contested).
+    sources:
+      - src-blockstream-help-genuine-check
+      - src-walletscrutiny-hw-blockstreamjade
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/39622772969113
+  - id: ev-061
+    statement:
+      Jade's backup check after setup is an optional Temporary Signer login comparing the 8-character
+      wallet fingerprint (Help Center, updated 15 Apr 2026); the wallet ID is shown on the home screen.
+    sources:
+      - src-blockstream-help-verify-recovery-phrase
+      - src-blockstream-help-wallet-id
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/7916441689881
+  - id: ev-062
+    statement:
+      The Blockstream Help Center API lists one locale (en-us); support requests go through a Help
+      Center ticket (official-channels article, updated 21 May 2026); the iOS app lists 16 languages including
+      DE and ES.
+    sources:
+      - src-blockstream-help-center-api-index
+      - src-blockstream-help-social-channels
+      - src-apple-lookup-blockstream-app
+    retrieved_on: '2026-10-09'
+    url: https://blockstream.zendesk.com/api/v2/help_center/en-us/articles.json
+  - id: ev-063
+    statement:
+      The Jade README documents a QEMU emulator in Docker with a web display ("virtual Jade") on
+      localhost:30122 that jadepy can reach over TCP.
+    sources:
+      - src-github-blockstream-jade-repo
+    retrieved_on: '2026-10-09'
+    url: https://github.com/Blockstream/Jade
+  - id: ev-064
+    statement:
+      Jade works with testnet and regtest; the network is fixed at PIN setup and Temporary Signer
+      allows testnet use (Help Center, updated 23 Feb 2026).
+    sources:
+      - src-blockstream-help-testnet
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/14676912519193
+  - id: ev-065
+    statement:
+      Blockstream describes Jade as a hardware wallet for Bitcoin and Liquid; QR mode supports
+      Bitcoin only (Help Center overview, updated 30 Mar 2026); the jade page comparison marks Jade as Bitcoin-only.
+    sources:
+      - src-blockstream-help-jade-overview
+      - src-blockstream-jade-page
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/4407812259225
+  - id: ev-066
+    statement:
+      Jade connects by USB (desktop, Android), Bluetooth (Android, iOS) or QR (Help Center, updated
+      30 Mar 2026); Blockstream app minimum iOS 16.0.
+    sources:
+      - src-blockstream-help-connect-companion-app
+      - src-apple-lookup-blockstream-app
+    retrieved_on: '2026-10-09'
+    url: https://help.blockstream.com/hc/en-us/articles/20103591627033
+  - id: ev-067
+    statement:
+      'Exodus Privacy report for com.greenaddress.greenbits_android_wallet (the companion app),
+      version 5.6.1, created Sept. 12, 2026, 12:27 p.m.: 1 tracker code signature found (Countly) and 19
+      declared permissions. Exodus notes that static analysis is not proof of tracker activity.'
+    sources:
+      - src-exodus-privacy-com-greenaddress-greenbits-android-wallet
+    retrieved_on: '2026-10-10'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.greenaddress.greenbits_android_wallet/latest/
+  - id: ev-068
+    statement:
+      Ledger Donjon (blog, 15 Feb 2023) reports that an attacker with physical access to an original
+      Blockstream Jade can recover the ESP32-V3 firmware-encryption key by side-channel analysis and inject
+      modified firmware into the external flash (evil-maid attack); the issue was reported to Blockstream
+      and Espressif in October 2021. The technical paper (IACR ePrint 2023/090) describes extracting the
+      hardware AES-256 keys after about 60,000 power measurements. The post does not name a Jade fix version.
+    sources:
+      - src-ledger-donjon-jade-evil-maid-firmware-extraction
+      - src-iacr-eprint-2023-090
+    retrieved_on: '2026-10-12'
+    url: https://www.ledger.com/blog/firmware-extraction-evil-maid-attacks-on-blockstream-jade-hardware-wallet
+  - id: ev-069
+    statement:
+      "In Blockstream app desktop 3.6.0 (formerly Green; Linux AppImage, signed SHA256SUMS verified;
+      the same companion software for Jade and Jade Plus), the first start shows 'Help Us Improve' with
+      'Don't collect data' and 'Allow collection' (no pre-selection); with this screen open for 120
+      s the app resolved and connected directly (not through the system proxy) to bitcoin-mainnet.blockstream.info
+      (Electrum, port 50002) and sent no HTTP request; analytics.ini held a random device_id before the
+      screen was answered (run: test-runs/traffic/blockstream-jade/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-blockstream-jade-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-070
+    statement:
+      'In Blockstream app desktop 3.6.0 (formerly Green; Linux AppImage, signed SHA256SUMS verified;
+      the same companion software for Jade and Jade Plus), the fresh settings.ini has analytics unset, use_tor
+      false, use_proxy false, use_personal_node false with empty Electrum URLs (default servers), enable_electrum_tls
+      true, enable_spv false, gap_limit 20 and remember_devices true (run: test-runs/traffic/blockstream-jade/2026-10-12).'
+    sources:
+      - src-wtc-test-traffic-blockstream-jade-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-071
+    statement:
+      "In Blockstream app desktop 3.6.0 (formerly Green; Linux AppImage, signed SHA256SUMS verified;
+      the same companion software for Jade and Jade Plus), with the app's proxy setting pointed at a local
+      SOCKS port, every connection went through it (bitcoin-mainnet.blockstream.info:50002; after a watch-only
+      testnet import also bitcoin-testnet.blockstream.info:50002) and none resolved outside it; the Electrum
+      TLS rejected a certificate from the test CA ('unknown ca'), so the content (xpub or addresses) was
+      not read; after 'Allow collection' the log showed Countly sessions but no analytics request was
+      seen within 240 s (run: test-runs/traffic/blockstream-jade/2026-10-12)."
+    sources:
+      - src-wtc-test-traffic-blockstream-jade-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-072
+    statement:
+      "On the official QEMU emulator (not a physical device; Blockstream/Jade tag 1.0.41 built
+      for the generic QEMU board with the 240x135 Jade display), setup with the default 'Begin Setup'
+      took 12 screens to a checked 12-word backup (5 screens before the words, 3 pages of 4 words, 4 'Confirm
+      word N' screens, one word of each group of three chosen from 6 candidates on the wheel); 24 words
+      are only offered under 'Advanced Setup' (21 screens, 8 checks); the PIN is then set from the companion
+      app in 3 screens with a request to Blockstream's PIN server (j8d.io); no account or e-mail is asked
+      (run: test-runs/emulator-usability/blockstream-jade/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-blockstream-jade-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-073
+    statement:
+      "On the official QEMU emulator (not a physical device; Blockstream/Jade tag 1.0.41 built
+      for the generic QEMU board with the 240x135 Jade display), the word check offers no skip: a wrong
+      pick shows 'Incorrect. Check your recovery phrase and try again.' and the words are shown again;
+      the back arrow on the first word page discards the words and returns to 'Setup Method' (run: test-runs/emulator-usability/blockstream-jade/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-blockstream-jade-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-074
+    statement:
+      "On the official QEMU emulator (not a physical device; Blockstream/Jade tag 1.0.41 built
+      for the generic QEMU board with the 240x135 Jade display), 'Verify Address' showed the full testnet
+      address on two lines with a back arrow, highlighted by default, and a tick (run: test-runs/emulator-usability/blockstream-jade/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-blockstream-jade-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-075
+    statement:
+      "On the official QEMU emulator (not a physical device; Blockstream/Jade tag 1.0.41 built
+      for the generic QEMU board with the 240x135 Jade display), a testnet PSBT with one recipient and change
+      showed 'Output 1/1' with the first 16 characters of the address ('To: tb1qp7shgcwx3mpz'; the full
+      address after selecting the line) and '0.00050000 BTC', then 'Send Transaction / Fee: 0.00001000
+      BTC' with X highlighted; the change output to the wallet's own path was not shown (run: test-runs/emulator-usability/blockstream-jade/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-blockstream-jade-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-076
+    statement:
+      "On the official QEMU emulator (not a physical device; Blockstream/Jade tag 1.0.41 built
+      for the generic QEMU board with the 240x135 Jade display), a fee of 40 % of the amount sent produced
+      no warning; a fee above the amount sent showed 'Fee amount higher than' (source string 'Fee amount
+      higher than spend amount!'); a P2TR recipient was signed without a warning; change on the mainnet
+      path m/84'/0'/… was listed as 'Output 2/2' with 'Verified wallet output' and 'Unusual receive
+      path: m…' (run: test-runs/emulator-usability/blockstream-jade/2026-10-12)."
+    sources:
+      - src-wtc-test-emulator-usability-blockstream-jade-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-077
+    statement:
+      "On the official QEMU emulator (not a physical device; Blockstream/Jade tag 1.0.41 built
+      for the generic QEMU board with the 240x135 Jade display), restore from the 12-word test phrase used
+      one keyboard screen and one word-list screen per word (the list appeared after two letters; the keyboard
+      highlight starts on a random key for each letter; 285 wheel and select inputs in this run), followed
+      by the PIN set from the app; the first address m/84'/1'/0'/0/0 equalled the BIP-84 test vector
+      tb1q6rz28mcfaxtmd6v789l9rrlrusdprr9pqcpvkl (run: test-runs/recovery-restore/blockstream-jade/2026-10-12)."
+    sources:
+      - src-wtc-test-recovery-restore-blockstream-jade-2026-10-12
+    retrieved_on: '2026-10-12'
+  - id: ev-078
+    statement:
+      Blockstream Store page for Blockstream Jade with the store localised to Germany (retrieved
+      14 Oct 2026; currency EUR) shows EUR 60.95 for the cheapest variant; the page and the store policies
+      opened do not state whether VAT is included; shipping is calculated at checkout.
+    sources:
+      - src-blockstream-store-jade
+    retrieved_on: '2026-10-14'
+    url: https://store.blockstream.com/products/blockstream-jade-hardware-wallet
+  - id: ev-079
+    statement:
+      Canada's Business Registries (ISED, retrieved 14 Oct 2026) list 'Blockstream Corporation
+      Inc.' in the Quebec enterprise register (REQ no. 1169851269, Active, constituted 27 Jan 2014, Saint-Laurent),
+      the federal entry 'BlockStream Corporation' (8425345, Inactive - Discontinued, 13 Dec 2018) and the
+      British Columbia extraprovincial registration 'BLOCKSTREAM CORPORATION INC.' (A0110151, Active, business
+      number 829216373); SEC EDGAR lists filer 'BlockStream Corp' (CIK 0001621139, incorporated in Canada,
+      Montreal address, Form D filed 2 Oct 2014).
+    sources:
+      - src-ised-cbr-search-blockstream
+      - src-sec-edgar-cik-1621139
+    retrieved_on: '2026-10-14'
+    url: https://ised-isde.canada.ca/cbr/srch/api/v1/search?fq=keyword:%7Bblockstream%7D&lang=en&queryaction=fieldquery&sortfield=score&sortorder=desc
+  - id: ev-080
+    statement:
+      "Blockstream Store Terms of Service (retrieved 14 Oct 2026): the store is operated by 'Blockstream',
+      contact 1111 Dr. Frederik-Philips Blvd, Suite #600, Montreal, QC; the terms are governed by the laws
+      of Canada. The website Terms of Use (effective 16 Jan 2018) name Blockstream Corporation and California
+      law (ev-045). No EU entity, distributor or representative is named in the store terms, refund or shipping
+      policies; the buyer pays import duties. The refund policy now offers 14-day returns, which updates
+      the 'no returns or refunds' statement of the 2018 Terms of Use (ev-005)."
+    sources:
+      - src-blockstream-store-terms-of-service
+      - src-blockstream-store-refund-policy
+      - src-blockstream-store-shipping-policy
+      - src-blockstream-terms-of-use
+    retrieved_on: '2026-10-14'
+    url: https://store.blockstream.com/policies/terms-of-service
+  - id: ev-081
+    statement:
+      "Traffic test versus documentation: the WhatTheChain traffic test of Blockstream app desktop
+      3.6.0 (12 Oct 2026) recorded bitcoin-mainnet.blockstream.info and bitcoin-testnet.blockstream.info
+      (port 50002, operator Blockstream). The privacy policy (last updated 16 Jan 2018) names no host or
+      processor, and none of the 193 en-us Help Center articles (API, 14 Oct 2026) names either host or
+      states that the app uses Blockstream's Electrum servers by default; named: none; unnamed: both hosts
+      (operator the maker itself)."
+    sources:
+      - src-wtc-test-traffic-blockstream-jade-2026-10-12
+      - src-blockstream-privacy-policy
+      - src-blockstream-help-center-api-index
+    retrieved_on: '2026-10-14'
+    url: https://blockstream.com/privacy/
+  - id: ev-082
+    statement:
+      "Severity: the register_descriptor stack overflow (DARKNAVY, Oct 2025, fixed in 1.0.37/1.0.38)
+      has no CVE or CVSS score (NVD keywords 'blockstream jade' 0 and 'blockstream' 1 unrelated result,
+      14 Oct 2026) and no rating label; Blockstream's disclosure describes the possible impact as ranging
+      'from griefing the user by destroying stored data, to potentially extracting the user's secrets'.
+      The 1.0.41 security release (Aug 2026) gives no severity. No researcher rating was found."
+    sources:
+      - src-blockstream-blog-jade-1038-disclosure
+      - src-nvd-search-blockstream-jade
+      - src-nvd-search-blockstream
+      - src-github-blockstream-jade-changelog
+    retrieved_on: '2026-10-14'
+    url: https://blog.blockstream.com/jade-security-disclosure/
+  - id: ev-083
+    statement:
+      'Firmware update path: production builds enforce secure boot so only Blockstream-signed firmware
+      runs (ev-011); the open-source update_jade_fw.py installs
+      either a release downloaded from jadefw.blockstream.com (--release) or a local firmware file (--fwfile),
+      over USB, without the Blockstream app.'
+    sources:
+      - src-github-blockstream-jade-update-script
+      - src-github-blockstream-jade-repo
+    retrieved_on: '2026-10-14'
+    url: https://github.com/Blockstream/Jade/blob/master/update_jade_fw.py
+  - id: ev-084
+    statement:
+      "Programs naming Jade (14 Oct 2026): Sparrow (WalletModel JADE), HWI library ('Blockstream
+      Jade'), Specter (devices/jade.py, Liquid support for single-sig), Electrum (jade plugin), Bitcoin
+      Safe ('Jade'), Bitcoin Keeper (SignerType JADE), Nunchuk (website) and Liana's async-hwi (jade
+      module); multisig with registration and on-screen address verification is documented by the maker
+      (ev-027) and supported by HWI-based coordinators. Families: Bitcoin (all), Liquid (Specter); no Ethereum-compatible
+      family. BlueWallet's source has no Jade-specific entry (BlueWallet is named on the maker's list
+      only)."
+    sources:
+      - src-github-sparrow-drongo-walletmodel
+      - src-github-hwi-device-support-table
+      - src-github-specter-desktop-devices
+      - src-github-electrum-plugins
+      - src-github-bitcoin-safe-readme
+      - src-github-bitcoin-keeper-source
+      - src-nunchuk-home
+      - src-github-async-hwi
+      - src-github-bluewallet-multisig-cosigner
+    retrieved_on: '2026-10-14'
+    url: https://github.com/sparrowwallet/drongo/blob/master/src/main/java/com/sparrowwallet/drongo/wallet/WalletModel.java

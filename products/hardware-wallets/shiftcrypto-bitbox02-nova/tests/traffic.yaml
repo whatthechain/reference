@@ -1,0 +1,100 @@
+product_id: hardware-wallets/shiftcrypto-bitbox02-nova
+app:
+  platform: desktop
+  version: 4.52.0
+captured_on: '2026-10-12'
+phases:
+  - id: p1-startup
+    name: fresh profile, welcome screen 'Please connect your BitBox and tap the side to continue.'
+    evidence:
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-081
+    hosts:
+      - host: bitboxapp.shiftcrypto.io
+        kind: maker
+        requests: 2
+        bytes: 204
+      - host: exchangerates.shiftcrypto.io
+        kind: maker
+        requests: 2
+        bytes: 756
+  - id: p3-sync-electrum-decrypted
+    name:
+      as p5, plus the pinned Electrum certificate in config.json replaced by the test CA so the Electrum session could be
+      read
+    evidence:
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-081
+    hosts:
+      - host: bitboxapp.shiftcrypto.io
+        kind: maker
+        requests: 2
+        bytes: 266
+      - host: btc3.shiftcrypto.io
+        kind: maker
+        requests: 0
+        bytes: 133993
+        receives:
+          - address
+      - host: etherscan-api.shiftcrypto.io
+        kind: maker
+        requests: 4
+        bytes: 995
+        receives:
+          - address
+      - host: exchangerates.shiftcrypto.io
+        kind: maker
+        requests: 92
+        bytes: 19880
+  - id: p3a-sync-default
+    name: watch-only accounts, default settings
+    evidence:
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-081
+    hosts:
+      - host: bitboxapp.shiftcrypto.io
+        kind: maker
+        requests: 2
+        bytes: 204
+      - host: etherscan-api.shiftcrypto.io
+        kind: maker
+        requests: 4
+        bytes: 855
+        receives:
+          - address
+      - host: exchangerates.shiftcrypto.io
+        kind: maker
+        requests: 90
+        bytes: 16311
+  - id: p5-proxy-socks
+    name: app proxy setting on (SOCKS5 127.0.0.1:9050)
+    evidence:
+      - ev-066
+      - ev-067
+      - ev-068
+      - ev-069
+      - ev-081
+    hosts:
+      - host: bitboxapp.shiftcrypto.io
+        kind: maker
+        requests: 2
+        bytes: 266
+      - host: etherscan-api.shiftcrypto.io
+        kind: maker
+        requests: 4
+        bytes: 995
+        receives:
+          - address
+      - host: exchangerates.shiftcrypto.io
+        kind: maker
+        requests: 91
+        bytes: 19670

@@ -1,0 +1,39 @@
+# Dated incidents of one product (visual form 3.8, the product lane). Supervisor warnings do not belong here:
+# they arrive later through the register release stream. Exported from the research desk (2026-12-04); not part of a
+# release until reviewed under the four-eyes rule.
+product_id: mobile-wallets/tangem-app
+coverage:
+  - kinds:
+      - theft
+      - data
+      - suspension
+      - restriction
+      - insolvency
+      - enforcement
+      - vulnerability
+      - interface-compromise
+    from: '2014-01-01'
+    to: '2026-12-02'
+events:
+  - id: evt-2024-vulnerability
+    kind: vulnerability
+    start: '2024-11-27'
+    disclosed: '2025-05-15'
+    fixed: '2024-11-28'
+    severity: low
+    subject: app
+    summary:
+      Android SDK before 5.18.3 ignored the offline card genuineness check on first scan (CVE-2025-27839, CVSS 3.1 3.2
+      LOW); reported 27 Nov 2024, fix commit 28 Nov 2024 (1 day), bounty paid; published 15 May 2025.
+    evidence:
+      - ev-019
+      - ev-018
+  - id: evt-2024-data
+    kind: data
+    start: '2024-12'
+    subject: app
+    summary:
+      Private keys of wallets activated with a generated or imported seed phrase were written to app logs sent to support
+      within 7 days of activation; fixed in iOS 5.19.1 / Android 5.19.2, support logs erased, users asked to re-create wallets.
+    evidence:
+      - ev-020

@@ -1,0 +1,660 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/exodus-mobile
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns "Exodus: Crypto & Payments" (id 1414384820) in each of the storefronts
+      US, GB, DE, AT, CH and ES: version 26.10.7 released 2026-10-07, seller Exodus Movement Inc, price 0, minimum
+      iOS 16.0, first released 2019-03-23.'
+    sources:
+      - src-apple-lookup-exodus
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1414384820&country=de
+  - id: ev-002
+    statement:
+      Google Play listing for exodusmovement.exodus shows version 26.10.7, last updated 2 Oct 2026, developer
+      Exodus Movement, Inc., 5,000,000+ installs, released 6 Jun 2019, no in-app purchases and no ads flag; the listing
+      does not state per-country availability.
+    sources:
+      - src-gplay-listing-exodusmovement-exodus
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=exodusmovement.exodus
+  - id: ev-003
+    statement:
+      The Google Play description (version 26.10.7) lists buy, sell and swap across "50+ networks", sending
+      money by phone number, a free Exodus Card through third-party providers, cashback rewards, tokenized stocks
+      via Ondo Finance in selected regions, and staking of ETH, SOL, ADA, ATOM and other assets; it states "your secret
+      key remains on your device" and offers "24/7 live human support".
+    sources:
+      - src-gplay-listing-exodusmovement-exodus
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=exodusmovement.exodus
+  - id: ev-004
+    statement:
+      The App Store release notes of version 26.10.7 state that USDC and USDT on Solana are now part of the
+      Cash balance in Pay, with "zero network fees" for spending, sending or swapping it.
+    sources:
+      - src-apple-lookup-exodus
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1414384820&country=us
+  - id: ev-005
+    statement:
+      WalletScrutiny (page last updated 9 Oct 2026, latest release checked 26.10.2) classifies the app as
+      self-custodial and fails it at "Is the source code publicly available?" (verdict nosource, 5 of 7 tests passed);
+      it reports that Exodus confirmed the app "is and stays closed source"; the iPhone app has the same verdict.
+    sources:
+      - src-walletscrutiny-mobile-exodusmovement-exodus
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/exodusmovement.exodus/
+  - id: ev-006
+    statement:
+      The public repository ExodusOSS/hydra (mirror of the Exodus SDK monorepo, last commit 13 Apr 2026)
+      contains 49 feature and 77 library packages under MIT licence, including @exodus/keychain 9.0.3, @exodus/analytics
+      15.5.1 and @exodus/hardware-wallets; it is not the source of the store apps.
+    sources:
+      - src-github-exodusoss-hydra
+    retrieved_on: '2026-10-09'
+    url: https://github.com/ExodusOSS/hydra
+  - id: ev-007
+    statement:
+      The @exodus/analytics README in hydra describes client-side analytics configured with a Segment (segment.io)
+      API key and event payload validation by default.
+    sources:
+      - src-github-exodusoss-hydra
+    retrieved_on: '2026-10-09'
+    url: https://github.com/ExodusOSS/hydra/tree/master/features/analytics
+  - id: ev-008
+    statement:
+      The @exodus/hardware-wallets README in hydra lists Ledger Nano S, Nano S+, Nano X and Stax as supported
+      and Trezor One, T, Safe 3 and Safe 5 as not supported, for syncing public keys and signing; whether the mobile
+      app exposes this is not stated there.
+    sources:
+      - src-github-exodusoss-hydra
+    retrieved_on: '2026-10-09'
+    url: https://github.com/ExodusOSS/hydra/tree/master/features/hardware-wallets
+  - id: ev-009
+    statement:
+      The @exodus/address-provider README in hydra shows BIP44-style paths (e.g. purpose 44 for bitcoin,
+      m/44'/0'/7'/0/0 for portfolio 7) and a multiAddressMode option returning an unused receive address; application
+      of these settings in the store app is not documented.
+    sources:
+      - src-github-exodusoss-hydra
+    retrieved_on: '2026-10-09'
+    url: https://github.com/ExodusOSS/hydra/tree/master/features/address-provider
+  - id: ev-010
+    statement:
+      The Exodus 10-K for fiscal 2025 (filed 11 Mar 2026) states that the platform encrypts private keys
+      locally on users' devices and that "private key data is not retained by Exodus", and that Exodus hosts and maintains
+      its own server infrastructure for the supported assets.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-011
+    statement:
+      The 10-K states "Because Exodus users do not have accounts, users do not close an account", and measures
+      Monthly Active Users from in-app activity such as opening the app to check prices, reading news or using API
+      Providers.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-012
+    statement:
+      The 10-K states that, where Exodus does not support a network fork, a user can access it by importing
+      the private key or mnemonic seed phrase into another wallet that supports the fork.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-013
+    statement:
+      The 10-K describes the Passkeys Wallet (launched July 2024) as an embeddable self-custody wallet whose
+      private key is encrypted with a key held in the user's Apple or Google passkey store, which Exodus does not
+      store or access; it is a business-to-business product.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-014
+    statement:
+      'The 10-K lists API Providers as of 31 Dec 2025 with jurisdictions: exchange aggregation by 1inch,
+      Aeroswap, ChangeHero, Changelly, ChangeNow, Cripto InterCambio, Dexhunter, Exolix, Jupiter, LI.FI, n.Exchange,
+      Rango, SimpleSwap and Switchain; staking by Everstake (England); fiat onboarding by Blockchain.com, Coinme,
+      MoonPay, Onramper, PayPal, Ramp Swaps, Robinhood and SardineAI.'
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-015
+    statement:
+      The 10-K states that most revenue is earned by charging API Providers fees, generally a percentage
+      of the transaction value for non-US users and a subscription structure for US users, and that the API Provider's
+      fee and spread are included in the price shown to the user.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-016
+    statement:
+      The 10-K states that the Exchange Aggregator selects the API Provider per swap by an Exodus algorithm
+      for price, liquidity and fulfilment time, that Exodus does not charge users for its displayed pricing information
+      (from CoinMarketCap and CoinGecko), and that Exodus does not conduct diligence on the exchanges and market makers
+      its API Providers use.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-017
+    statement:
+      The 10-K states that for fiat on- and off-ramp transactions the user leaves the Exodus platform for
+      the API Provider's platform and must have an account with that provider, including its identity checks; off-ramps
+      are powered by MoonPay, Coinme and Sardine.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-018
+    statement:
+      The 10-K states that Exodus Movement, Inc. was incorporated in Delaware in July 2016 and redomesticated
+      to Texas on 8 Dec 2025, operates fully remotely, and has five subsidiaries including Proper Trust AG (Switzerland)
+      and Osmium Europe B.V., which handles European fiat onboarding agreements.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-019
+    statement:
+      The 10-K reports a settlement with OFAC in fiscal 2025 over potential transactions with individuals
+      in Iran (subpoena of December 2018, voluntary self-disclosure), with a civil penalty of USD 2,473,360 and an
+      additional USD 630,000 for sanctions compliance controls; a 2021 subpoena on North Korean cyber actors was resolved
+      without findings.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-020
+    statement:
+      Item 1C of the 10-K states a NIST-CSF-based cybersecurity programme overseen by the Audit Committee
+      and a Chief Security Officer, regular penetration and vulnerability testing, and engagement of third-party consultants
+      for security assessments and audits; no auditor names or reports are given.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-021
+    statement:
+      The 10-K states that Exodus Pay, announced 9 Dec 2025 for early 2026 inside the Exodus app, connects
+      users with third-party providers for a virtual card or Apple Pay spending, sending stablecoins and rewards.
+      It also reports an agreement to acquire W3C (Monavate and Baanx, card and payment providers) for about USD 175
+      million, expected to close in 2026.
+    sources:
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/Archives/edgar/data/1821534/000182153426000009/exod-20251231.htm
+  - id: ev-022
+    statement:
+      'SEC EDGAR lists Exodus Movement, Inc., CIK 0001821534, state of incorporation TX, business address
+      15418 Weir St. #333, Omaha, NE 68137, ticker EXOD on NYSE, SIC 6199, with a 10-K filed 11 Mar 2026 and a 10-Q
+      filed 11 Aug 2026.'
+    sources:
+      - src-sec-edgar-cik-1821534
+    retrieved_on: '2026-10-09'
+    url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001821534
+  - id: ev-023
+    statement:
+      The HackerOne programme "Exodus" (public since 4 Nov 2020, policy last changed 4 Sep 2026) offers bounties
+      of USD 100 to 100,000 and lists 111 resolved reports; in-scope targets are the public web surface and the Desktop
+      Wallet application, and the mobile apps are not named in scope.
+    sources:
+      - src-hackerone-exodus-program
+    retrieved_on: '2026-10-09'
+    url: https://hackerone.com/exodus
+  - id: ev-024
+    statement:
+      The HackerOne policy lists "known findings" excluded from rewards, including incomplete mnemonic redaction
+      in @exodus/errors sanitizeErrorMessage(), a race between lock() and a pending unlock() in @exodus/keychain,
+      and unauthenticated access to swap order endpoints on exchange.exodus.io and api.xoswap.com; it also says some
+      browser address-bar spoofing issues are known with no patch timeline. Fix status of each item is not stated.
+    sources:
+      - src-hackerone-exodus-program
+    retrieved_on: '2026-10-09'
+    url: https://hackerone.com/exodus
+  - id: ev-025
+    statement:
+      NVD keyword search "exodus" returned 4 CVE records (CVE-2004-1751, CVE-2008-6935, CVE-2008-6936, CVE-2008-6937),
+      all concerning unrelated products (a game and a Jabber client named Exodus); none concerns the Exodus wallet.
+    sources:
+      - src-nvd-search-exodus
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=exodus
+  - id: ev-026
+    statement: NVD keyword search "exodus movement" returned 0 CVE records on 9 Oct 2026.
+    sources:
+      - src-nvd-search-exodus-movement
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=exodus%20movement
+  - id: ev-027
+    statement:
+      Exodus Privacy report for exodusmovement.exodus version 26.9.25 (created 25 Sep 2026) finds 2 tracker
+      signatures (Adjust, Google Firebase Analytics) and 24 permissions, including ACCESS_FINE_LOCATION, READ_CONTACTS,
+      WRITE_CONTACTS, RECORD_AUDIO, CAMERA, SYSTEM_ALERT_WINDOW and Bluetooth scan/connect.
+    sources:
+      - src-exodus-privacy-exodusmovement-exodus
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/exodusmovement.exodus/latest/
+  - id: ev-028
+    statement:
+      'The Google Play data safety section declares no data shared with third parties and data collected:
+      app interactions and other actions (analytics) and device or other IDs (optional, analytics); data is encrypted
+      in transit and "Data can''t be deleted" (no deletion request option).'
+    sources:
+      - src-gplay-datasafety-exodusmovement-exodus
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=exodusmovement.exodus
+  - id: ev-029
+    statement:
+      The App Store privacy label declares usage data (product interaction) not linked to the user, used
+      for analytics, product personalisation and app functionality; no tracking category is declared.
+    sources:
+      - src-apple-appstore-page-exodus
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/id1414384820
+  - id: ev-030
+    statement:
+      The App Store page lists 8 languages (English, Dutch, French, German, Italian, Portuguese, Russian,
+      Spanish), requires iOS 16.0 or later, size 137.1 MB, age rating 16+, seller Exodus Movement Inc.
+    sources:
+      - src-apple-appstore-page-exodus
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/id1414384820
+  - id: ev-031
+    statement:
+      The ESMA interim MiCA register lists MoonPay Europe B.V. (AFM), Ramp Swaps (Ireland) Limited (CBI)
+      and Blockchain.com Operations (Malta) Limited (MFSA) among Exodus's fiat-onboarding API Providers; it has no
+      entry for Onramper, SardineAI, Everstake, any of the 14 named exchange-aggregation providers, Exodus Movement
+      or its subsidiaries.
+    sources:
+      - src-esma-mica-register
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-032
+    statement: The Coinspect Wallet Security Ranking page (retrieved 9 Oct 2026) does not list Exodus.
+    sources:
+      - src-coinspect-wallet-security-ranking
+    retrieved_on: '2026-10-09'
+    url: https://www.coinspect.com/wallets/
+  - id: ev-033
+    statement: The walletsrecovery.org data file (last updated 2026-06-09) contains no entry for Exodus.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-034
+    statement:
+      'WalletScrutiny''s review of 2020-10-12 quotes the then app description: "Exodus encrypts your private
+      keys and transaction data on your device" and "Enable Face or Touch ID to conveniently secure your wallet without
+      having to type your passcode".'
+    sources:
+      - src-walletscrutiny-mobile-exodusmovement-exodus
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/mobile/exodusmovement.exodus/
+  - id: ev-035
+    statement:
+      Cure53's 'Pentest-Report Exodus iOS Mobile App 03.2019' (dated 13 Mar 2019, on cure53.de) documents
+      a white-box penetration test and source audit of the Exodus iOS mobile app by five testers over fifteen person-days,
+      with focus on Microsoft CodePush OTA updates, seed and secret storage, and UI and PIN handling; the report names
+      no app version.
+    sources:
+      - src-cure53-pentest-report-exodus-2019
+    retrieved_on: '2026-10-12'
+    url: https://cure53.de/pentest-report_exodus.pdf
+  - id: ev-036
+    statement:
+      "The Cure53 Exodus report (Mar 2019) lists three findings: EXO-01-001 'react-native-keychain lacks
+      security levels on Android' (Low, later flagged by Cure53 as a false alert from a scope confusion), EXO-01-002
+      'iOS: Passcode & lock observations' (Info) and EXO-01-003 'iOS: Observations about screenshot protections'
+      (Info); fix status is not stated in the report."
+    sources:
+      - src-cure53-pentest-report-exodus-2019
+    retrieved_on: '2026-10-12'
+    url: https://cure53.de/pentest-report_exodus.pdf
+  - id: ev-037
+    statement:
+      'App Store lookup (DE storefront, 29 Oct 2026) returns "Exodus: Krypto-Bitcoin-Wallet" version 26.10.23,
+      released 23 Oct 2026, seller Exodus Movement Inc, free, minimum iOS 16.0, languages NL, EN, FR, DE, IT, PT,
+      RU, ES; Google Play queried for Germany shows version 26.10.23, updated 24 Oct 2026, no ads, no in-app purchases.
+      Updates ev-001 and ev-002.'
+    sources:
+      - src-apple-lookup-exodus
+      - src-gplay-listing-exodusmovement-exodus
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1414384820&country=de
+  - id: ev-038
+    statement:
+      'Exodus Knowledge Base "Getting started with Exodus" (updated 18 Oct 2026, read 29 Oct 2026): no account
+      sign-up; the 12-word secret key and private keys are generated when the wallet is first opened, and "You can
+      start using your wallet right away", buying or receiving crypto; backup is by writing down the 12-word key or,
+      on Mobile, a passkey backup. The passkey article states that on first opening the user taps "Agree and Continue
+      to open the wallet". The first-run wallet is therefore a seed wallet created on the phone without a backup step.'
+    sources:
+      - src-exodus-kb-getting-started
+      - src-exodus-kb-passkey-backup
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/support/en/articles/8598609-getting-started-with-exodus
+  - id: ev-039
+    statement:
+      'Exodus Knowledge Base "How do I back up my wallet with a passkey?" (updated 17 Sep 2026): the optional
+      passkey backup encrypts the secret key and stores it as a file in the user''s iCloud or Google Drive; the passkey
+      in the user''s passkey manager is the only way to decrypt it; Exodus states it has no access to the secret key,
+      backup file or passkey. Backups created before November 2024 used a confirmation email or SMS from Exodus and
+      a 7-day waiting period on restore; these must be upgraded to a passkey backup.'
+    sources:
+      - src-exodus-kb-passkey-backup
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/support/en/articles/8598900-how-do-i-back-up-my-wallet-with-a-passkey
+  - id: ev-040
+    statement:
+      'Exodus Knowledge Base (read 29 Oct 2026): a password can be set after backing up ("Once you have backed
+      up your wallet, you can set a strong password"); the auto-lock article (updated 12 Oct 2026) documents auto-lock
+      for Desktop only, off by default ("Never" selected). Coinspect''s reports for Exodus 25.43.16 (Android 12 Dec
+      2025, iOS 3 Dec 2025) score "Manual wallet lock" and "Automatic wallet lock" 0 of 3.9 each. Storage of the key
+      in the Keychain/Keystore is not documented.'
+    sources:
+      - src-exodus-kb-information-access
+      - src-exodus-kb-auto-lock
+      - src-coinspect-report-exodus-android
+      - src-coinspect-report-exodus-ios
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/support/en/articles/8598647-how-do-i-use-the-auto-lock-feature
+  - id: ev-041
+    statement:
+      'Coinspect Wallet Security Ranking reports (read 29 Oct 2026) test Exodus Android and iOS version 25.43.16
+      (updated 12 Dec 2025 and 3 Dec 2025): security score 45.2 of 100; dApp Permissions 27.3/35, Intent Verification
+      2.8/25 (transaction simulation 0, clear token approval dialog 0, invalid address checksum detection 2.2/2.2),
+      Physical Access 12.3/20 (seed phrase access control 5.4/5.4, robust authentication 3.3/3.3, manual and automatic
+      lock 0), Threat Prevention 2.8/20 (phishing dApp detection 0, malicious address detection 0). Updates ev-032,
+      which found Exodus not listed on 9 Oct 2026.'
+    sources:
+      - src-coinspect-report-exodus-android
+      - src-coinspect-report-exodus-ios
+    retrieved_on: '2026-10-29'
+    url: https://wallets.coinspect.com/reports/exodus-android/
+  - id: ev-042
+    statement:
+      The Exodus HackerOne programme scope (read 29 Oct 2026; scope updated 15 Sep 2026, bounty updated 5
+      Aug 2026) lists under "Client Apps" the Android app (exodusmovement.exodus, Play Store) and the iOS app (id1414384820,
+      App Store), both in scope up to critical and bounty-eligible since 9 Dec 2025, with Client Apps rewards of USD
+      10,000-20,000 for critical; 0 resolved reports on the mobile apps. Updates ev-023, which recorded the mobile
+      apps as outside the scope.
+    sources:
+      - src-hackerone-exodus-program
+    retrieved_on: '2026-10-29'
+    url: https://hackerone.com/exodus/policy_scopes?type=team
+  - id: ev-043
+    statement:
+      'A web search (29 Oct 2026) for Exodus data breaches or incidents 2024-2026 returns one unconfirmed
+      claim: the breach-scanner vendor HEROIC (21 May 2025, tier 3) states that a dark-web list of 101,597 email addresses
+      tied to Exodus surfaced on 15 May 2025; no Exodus notice, regulator notice or 10-K statement confirming it was
+      found. The claim is contested by the absence of any provider confirmation and is recorded as a pointer only.'
+    sources:
+      - src-heroic-exodus-2025-breach-claim
+      - src-sec-edgar-exodus-10k-2025
+    retrieved_on: '2026-10-29'
+    url: https://heroic.com/darkhive-breaches/exodus-2025-crypto-wallet-data-breach/
+  - id: ev-044
+    statement:
+      'Exodus Knowledge Base "Derivation paths in Exodus" (updated 22 Sep 2026): BIP-44/SLIP-44 paths per
+      network, e.g. Bitcoin SegWit m/84''/0''/0''/0/0, Taproot m/86''/0''/0''/0/0, Ethereum and EVM networks m/44''/60''/0''/0/0;
+      Cardano, Solana (m/44''/501''/0''/0/0), Stellar and Tezos are marked non-standard and may not appear when the
+      key is imported elsewhere; Exodus Mobile also scans Solana paths of Phantom, MetaMask, OKX, Math Wallet and
+      Trust Wallet on restore. It names no other wallet whose restore of an Exodus key is documented.'
+    sources:
+      - src-exodus-kb-derivation-paths
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/support/en/articles/8598933-derivation-paths-in-exodus
+  - id: ev-045
+    statement:
+      'Exodus Knowledge Base "How do I see all of my wallet''s addresses?" (updated 22 Sep 2026): in Exodus
+      Mobile multiple addresses can be enabled for Bitcoin (a new address for each receipt when enabled); the article
+      describes this as an option to enable, so a single Bitcoin address is used unless the user enables it.'
+    sources:
+      - src-exodus-kb-wallet-addresses
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/support/en/articles/8598671-how-do-i-see-all-of-my-wallet-s-addresses
+  - id: ev-046
+    statement:
+      'Exodus Knowledge Base (updated 9 Oct 2026 and 18 Feb 2026): Exodus gathers anonymised usage and performance
+      data; Mobile users can switch "Share Activity" off under Settings > Help improve Exodus; the article does not
+      state the default. The Privacy Policy (16 Feb 2026) lists "Service Interaction Data (Blockchain currency management
+      software only)" with identifiers and online identifiers and names "Advertising partners (to facilitate online
+      advertising)" as recipients to whom such data is sold or shared; it states wallet addresses and transaction
+      IDs are logged for exchanges through API providers.'
+    sources:
+      - src-exodus-kb-activity-sharing
+      - src-exodus-kb-information-access
+      - src-exodus-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/privacy
+  - id: ev-047
+    statement:
+      The Exodus Privacy Policy (16 Feb 2026) names Exodus Movement, Inc. and its subsidiary Proper Trust
+      AG as controllers, gives a US postal address and data@exodus.com, and contains a notice for users in the UK,
+      Switzerland and the EEA without naming an EU representative under GDPR Art. 27 or an EU establishment.
+    sources:
+      - src-exodus-privacy-policy
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/privacy
+  - id: ev-048
+    statement:
+      The Exodus Terms of Use (last updated 26 Oct 2026, v38) are an agreement with Exodus Movement, Inc.;
+      clause 9.2 lets Exodus "at any time and for any reason, cease providing any or all of the Software, Site, or
+      Services" and terminate access; clause 1.6 restricts sanctioned persons and countries; 12.6 names the laws of
+      the State of Texas and 12.5 courts in Texas, with an arbitration agreement (section 10). Clause 1.11 introduces
+      optional Paid Services with Service Fees paid to Exodus. The terms state the software is "not supervised, licensed,
+      or endorsed by any financial services authority".
+    sources:
+      - src-exodus-terms-of-use-2026-10-26
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/legal/exodus-tos-20261026-v38.pdf
+  - id: ev-049
+    statement:
+      'Clause 1.7 of the Exodus Terms (26 Oct 2026) names as third-party API providers: swap services 1inch,
+      Aeroswap, ChangeHero, Changelly, ChangeNow, coincrypto.to, Cripto InterCambio, Dexhunter, Exolix, Jupiter, n.Exchange,
+      Ramp Swaps, LI.FI, Rango, SimpleSwap, Switchain, Robinhood, MoonPay, PayPal, Blockchain.com, Coinme and Onramper;
+      other services SardineAI, Everstake, Bitrefill, Magic Eden, Trezor and Wallet of Satoshi, described as a custodial
+      Lightning wallet.'
+    sources:
+      - src-exodus-terms-of-use-2026-10-26
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/legal/exodus-tos-20261026-v38.pdf
+  - id: ev-050
+    statement:
+      'ESMA interim MiCA register file (29 Oct 2026): MoonPay Europe B.V. (NL), Ramp Swaps (Ireland) Limited
+      (IE), Blockchain.com Operations (Malta) Limited (MT) and Robinhood Europe UAB (LT) are listed; no entry for
+      1inch, Aeroswap, ChangeHero, Changelly, ChangeNow, Cripto InterCambio, Dexhunter, Exolix, Jupiter, n.Exchange,
+      LI.FI, Rango, SimpleSwap, Switchain, Coinme, Onramper, SardineAI, Everstake, Bitrefill, Magic Eden or Wallet
+      of Satoshi. IOSCO I-SCAN (29 Oct 2026): warning 27295 by the UK FCA (published 15 Nov 2023, last updated 27
+      Oct 2026) names "Exodus Movement, Inc. / https://www.exodus.com/" as an unregistered/unlicensed entity offering
+      financial products or services (the linked FCA page returned "Page not found"); "Cripto" matches a Chilean CMF
+      warning (2 Sep 2025); "Coinme" matches only a differently named firm; no warning for 1inch, SimpleSwap, Switchain,
+      Onramper, Wallet of Satoshi, Everstake or Aeroswap; Changelly, Godex and Banxa results as recorded for the Edge
+      partners. No BaFin or other EU-authority warning naming Exodus or these partners was found.'
+    sources:
+      - src-esma-mica-register
+      - src-iosco-iscan-warning-27295-exodus
+      - src-iosco-iscan-search-exodus-partners
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?id=27295
+  - id: ev-051
+    statement:
+      'Exodus Knowledge Base "Why can''t I access a feature in Exodus?" (updated 8 Oct 2026): Exodus Markets
+      (tokenized stocks) is unavailable in any EEA member state, Switzerland, the UK and the US; Predictions only
+      in Nigeria, Mexico, UAE, Hong Kong, Bangladesh, Peru and Sweden; buying, the Exodus Card, swap and staking vary
+      by location; selling is through MoonPay.'
+    sources:
+      - src-exodus-kb-features-by-location
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/support/en/articles/15906733-why-can-t-i-access-a-feature-in-exodus
+  - id: ev-052
+    statement:
+      'Exodus Knowledge Base "What is a spread when swapping crypto?" (updated 17 Jun 2025): there is no
+      fixed spread; the app shows the exact amounts sent and received before the swap is confirmed. No published percentage
+      of Exodus''s own fee was found in the knowledge base, the Terms (26 Oct 2026) or the swap collection; the 10-K
+      describes fees from API providers as a percentage of transaction value without a number (ev-015).'
+    sources:
+      - src-exodus-kb-swap-spread
+      - src-exodus-terms-of-use-2026-10-26
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/support/en/articles/8598754-what-is-a-spread-when-swapping-crypto
+  - id: ev-053
+    statement:
+      'Exodus Knowledge Base "Getting started with Exodus" (18 Oct 2026): Exodus Mobile connects to Ledger
+      Nano X and Flex; Trezor only on Desktop; support by email support@exodus.com and in-app chat.'
+    sources:
+      - src-exodus-kb-getting-started
+    retrieved_on: '2026-10-29'
+    url: https://www.exodus.com/support/en/articles/8598609-getting-started-with-exodus
+  - id: ev-054
+    statement:
+      WalletScrutiny (read 29 Oct 2026) shows "Passed 5 of 7 tests" for exodusmovement.exodus (closed source),
+      latest update entry 2024-07-13; F-Droid has no package exodusmovement.exodus (API 404).
+    sources:
+      - src-walletscrutiny-mobile-exodusmovement-exodus
+    retrieved_on: '2026-10-29'
+    url: https://walletscrutiny.com/mobile/exodusmovement.exodus/
+  - id: ev-055
+    statement:
+      'Exodus Knowledge Base "Everything you need to know about your 12-word secret key" (updated 16 Oct
+      2026): the 12-word BIP39 key is generated on the device and "encrypted and stored on your device"; after the
+      first backup on Mobile the user is asked to add a lock by toggling Device Lock (device passcode), Face ID Lock
+      (iOS) or Fingerprint Lock; changing the device''s Face ID/Touch ID or fingerprint settings turns the lock off
+      in Exodus. The article does not say that a lock is on before this step or where the encryption key is held.'
+    sources:
+      - src-exodus-kb-12-word-secret-key
+    retrieved_on: '2026-10-30'
+    url: https://www.exodus.com/support/en/articles/8598627-everything-you-need-to-know-about-your-12-word-secret-key
+  - id: ev-056
+    statement:
+      The provider's SDK module @exodus/auth-mobile (ExodusOSS/hydra, last change 13 Apr 2026) stores the
+      6-digit PIN and the biometric/device-authentication flags in the platform keystore with the option AccessibleWhenUnlockedThisDeviceOnly
+      and the access control BiometryCurrentSet (or UserPresence for device-passcode fallback); a changed biometry
+      set disables biometric unlock. This covers the app lock; the module does not show how the seed encryption key
+      is stored, and that the shipped app uses this SDK version is not stated.
+    sources:
+      - src-github-exodusoss-hydra-auth-mobile
+    retrieved_on: '2026-10-30'
+    url: https://github.com/ExodusOSS/hydra/tree/master/features/auth-mobile
+  - id: ev-057
+    statement:
+      The Exodus Knowledge Base sitemap (read 30 Oct 2026, about 190 English articles in 13 collections)
+      has no article on WalletConnect or on connecting Exodus Mobile to dApps; the Web3 browser-extension article
+      states its support has ended. The provider SDK (ExodusOSS/hydra, libraries/analytics-validation) defines analytics
+      events "WalletConnectConnectionAdded", "...ConnectionDeleted" and "...DisconnectAll" with a dapp_domain field,
+      which indicates a WalletConnect connection feature in an Exodus wallet; the platform is not stated.
+    sources:
+      - src-exodus-kb-sitemap
+      - src-github-exodusoss-hydra
+    retrieved_on: '2026-10-30'
+    url: https://www.exodus.com/support/sitemap.xml
+  - id: ev-058
+    statement:
+      The Exodus restore article (updated 20 Oct 2026) describes Mobile restore as entering the 12 words
+      (Settings > Restore account > Secret Key (Advanced)) with no passphrase field, and the secret-key article (16
+      Oct 2026) states "Exodus secret keys are always 12 words"; neither mentions a BIP-39 passphrase (25th word).
+    sources:
+      - src-exodus-kb-restore-12-word
+      - src-exodus-kb-12-word-secret-key
+    retrieved_on: '2026-10-30'
+    url: https://www.exodus.com/support/en/articles/8598623-how-do-i-restore-from-my-12-word-secret-key
+  - id: ev-059
+    statement:
+      The Exodus Privacy Policy (last reviewed 16 Feb 2026, read 30 Oct 2026) names Google Analytics for
+      the websites and Meta, TikTok and X pixels as advertising partners; it does not name Adjust, Firebase or Segment,
+      and describes app "Service Interaction Data" (event and feature-usage data) without naming its processors.
+    sources:
+      - src-exodus-privacy-policy
+    retrieved_on: '2026-10-30'
+    url: https://www.exodus.com/privacy
+  - id: ev-060
+    statement:
+      The Knowledge Base article "How do I disable anonymous activity sharing?" (updated 9 Oct 2026, read
+      30 Oct 2026) describes the Mobile switch Settings > Help improve Exodus > Share Activity ("When toggled off,
+      anonymized data is not collected from your wallet") and does not state its default.
+    sources:
+      - src-exodus-kb-activity-sharing
+    retrieved_on: '2026-10-30'
+    url: https://www.exodus.com/support/en/articles/8598948-how-do-i-disable-anonymous-activity-sharing
+  - id: ev-061
+    statement:
+      Clause 1.11 of the Exodus Terms (26 Oct 2026) defines Paid Services as optional features, memberships,
+      tiers, subscriptions, products or services, in particular the Exodus Pay features and the Exodus Pay Rewards
+      Program and its tiers, for which a Service Fee is paid directly to Exodus; the fee is shown in the software
+      before payment, may be paid from the self-custodial wallet in a supported asset or with points, and does not
+      renew automatically unless stated. The "What is Exodus Rewards?" article (updated 26 Oct 2026) describes earning
+      and redeeming points but names no paid tier or price.
+    sources:
+      - src-exodus-terms-of-use-2026-10-26
+      - src-exodus-kb-rewards
+    retrieved_on: '2026-10-30'
+    url: https://www.exodus.com/legal/exodus-tos-20261026-v38.pdf
+  - id: ev-062
+    statement:
+      The BaFin Unternehmensdatenbank (30 Oct 2026) has no entry for Exodus, Changelly, ChangeNOW, SimpleSwap
+      or Exolix; it also has none for the MiCA-passported MoonPay, so absence there is not conclusive. The ESMA MiCA
+      files (latest update 29 Oct 2026) still list none of Changelly, ChangeNOW, SimpleSwap or Exolix. The bafin.de
+      warnings search returned HTTP 403.
+    sources:
+      - src-bafin-unternehmensdatenbank-search-gap2-g1
+      - src-esma-mica-search-gap2-g1
+    retrieved_on: '2026-10-30'
+    url: https://portal.mvp.bafin.de/database/InstInfo/sucheForm.do?locale=de_DE&institutName=Changelly&sucheButtonInstitut=Suche
+  - id: ev-063
+    statement:
+      'Zefix (Swiss central business-name index) lists Proper Trust AG ("Proper Trust Ltd"), UID CHE-172.540.394,
+      CH-170-3044458-6, Aktiengesellschaft with seat in Zug, c/o LacMont AG, register office Zug, status "existierend"
+      (active); purpose: services in software and other information technologies; first SHAB publication 2 Apr 2020
+      (new entry), latest 17 Apr 2026 (change of officers). GLEIF LEI 98450096905E5DU99980 carries the same UID (entity
+      ACTIVE).'
+    sources:
+      - src-zefix-proper-trust-ag
+    retrieved_on: '2026-10-30'
+    url: https://www.zefix.ch/ZefixREST/api/v1/firm/1432118.json
+  - id: ev-064
+    statement:
+      'The latest Exodus Privacy report for exodusmovement.exodus (version 26.10.23, 25 Oct 2026, Google
+      Play build) lists 24 permissions and these trackers: Adjust (analytics), Google Firebase Analytics (analytics).
+      Updates ev-027 (version 26.9.25; tracker list unchanged).'
+    sources:
+      - src-exodus-privacy-exodusmovement-exodus
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/exodusmovement.exodus/latest/
+  - id: ev-065
+    statement:
+      "BaFin warns (consumer notice of 14 Nov 2025, 'Changelly: BaFin warnt vor Website changelly(.)com',
+      § 10 Abs. 7 KMAG) against offers of Changelly: it suspects that the unknown operators of changelly.com offer
+      crypto-asset services without the required authorisation, and states that they also advertise on the website
+      the app of the same name, through which crypto-asset services are likewise offered."
+    sources:
+      - src-bafin-changelly-warning-2025-11-14
+    retrieved_on: '2026-10-30'
+    url: https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Verbrauchermitteilung/unerlaubte/2025/meldung_2025_11_14_changelly_com.html
+  - id: ev-066
+    statement:
+      Trust Wallet's guide 'How to import your Exodus wallet to Trust Wallet' (published 16 Oct 2023, updated
+      17 Jul 2026) documents restoring an Exodus wallet in Trust Wallet's multi-coin wallet by entering the Exodus
+      secret phrase; it states no derivation paths and no per-network caveats (some tokens may need to be enabled
+      manually).
+    sources:
+      - src-trustwallet-guide-import-exodus-exodus-mobile
+    retrieved_on: '2026-11-05'
+    url: https://trustwallet.com/en/blog/guides/how-to-import-your-exodus-wallet-to-trust-wallet
+  - id: ev-067
+    statement:
+      Exodus support article 'WalletConnect in Exodus Mobile' (read 5 Nov 2026, no update date shown) documents
+      connecting Exodus Mobile to web3 apps via WalletConnect, but states that WalletConnect is no longer available
+      for new Exodus wallets created after 22 April 2026; wallets created before that date can still use it.
+    sources:
+      - src-exodus-help-walletconnect-exodus-mobile
+    retrieved_on: '2026-11-05'
+    url: https://www.exodus.com/support/article/1777-walletconnect

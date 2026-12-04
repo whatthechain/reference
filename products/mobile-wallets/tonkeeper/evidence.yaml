@@ -1,0 +1,756 @@
+# Research draft (WhatTheChain wallet research, Phase B, 2026-10-09). Not part of reference/ until reviewed under the four-eyes rule.
+product_id: mobile-wallets/tonkeeper
+items:
+  - id: ev-001
+    statement:
+      'App Store lookup API returns Keeper: Crypto Wallet (id 1587742107, bundle com.jbig.tonkeeper), version
+      26.10.1 released 2026-10-03, seller TON APPS UK LTD, price 0, in the storefronts US, DE, AT, CH and ES; the
+      GB storefront returns 0 results; first release 2021-10-12; languages EN, DE, ID, RU, ZH, TR, UK, UZ.'
+    sources:
+      - src-apple-lookup-keeper
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1587742107&country=de
+  - id: ev-002
+    statement:
+      The App Store product page in the GB storefront (apps.apple.com/gb/.../id1587742107) returns HTTP 404
+      on 9 Oct 2026.
+    sources:
+      - src-apple-appstore-page-keeper-gb
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/gb/app/keeper-crypto-wallet/id1587742107
+  - id: ev-003
+    statement:
+      The census lead App Store id 6444443920 returns 0 results in all six storefronts (US, GB, DE, AT, CH,
+      ES) on 9 Oct 2026.
+    sources:
+      - src-apple-lookup-id6444443920
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=6444443920&country=us
+  - id: ev-004
+    statement:
+      'Google Play listing for com.ton_keeper shows Keeper: Crypto Wallet version 26.09.5, last updated 5
+      Oct 2026, developer Ton Apps Limited, 10,000,000+ installs, released 5 Oct 2021, in-app purchases $4.99 - $14.99
+      per item, no ads; no per-country availability is shown.'
+    sources:
+      - src-gplay-listing-com-ton-keeper
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=com.ton_keeper
+  - id: ev-005
+    statement: Google Play returns not found (404) for the census package app.keeper.wallet on 9 Oct 2026.
+    sources:
+      - src-gplay-listing-app-keeper-wallet
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/details?id=app.keeper.wallet
+  - id: ev-006
+    statement:
+      App Store page (US) states the app requires iOS 15.0 or later (macOS 12.0 on Apple M1 or later), size
+      192.1 MB, languages English, German, Indonesian, Russian, Simplified Chinese, Turkish, Ukrainian and Uzbek;
+      in-app purchases Small pack $4.99, Medium pack $9.99, Large pack $14.99; the same seller also lists Tonkeeper
+      Pro, Toncoin Wallet and Signer for Tonkeeper.
+    sources:
+      - src-apple-appstore-page-keeper
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/keeper-crypto-wallet/id1587742107
+  - id: ev-007
+    statement:
+      The App Store description (26.10.1) states "Tonkeeper is now Keeper", one recovery phrase "that never
+      leaves your device" for TON, TRON, Ethereum, Bitcoin, Arbitrum, Base and BSC, Battery-sponsored network fees
+      on TON and TRON, cross-chain swaps, card purchases and GRAM staking.
+    sources:
+      - src-apple-lookup-keeper
+    retrieved_on: '2026-10-09'
+    url: https://itunes.apple.com/lookup?id=1587742107&country=de
+  - id: ev-008
+    statement:
+      The keeperwallet.com homepage (tonkeeper.com redirects there) states "Tonkeeper is now Keeper", lists
+      TON, TRON, Ethereum, Bitcoin, Arbitrum, Base and BNB Chain, onramp/offramp methods (Apple Pay, debit card, PayPal,
+      Revolut Pay, Venmo, Volt, P2P market), tokenized stocks, and "No email, no KYC, no custodian".
+    sources:
+      - src-keeper-homepage
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.com/
+  - id: ev-009
+    statement:
+      In tonkeeper/android commit 16f00a8 (release v26.09.5_1337, 30 Sep 2026), lib/security Security.kt
+      line 47 stores vault data in EncryptedSharedPreferences (AES256-SIV keys, AES256-GCM values) under an AndroidKeyStore
+      key created by KeyHelper.kt, whose key spec sets setUserAuthenticationRequired(false) (line 45).
+    sources:
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-09'
+    url: https://github.com/tonkeeper/android/blob/16f00a8a91ad9e47bee33cd0c9cf404a05e89339/lib/security/src/main/java/com/tonapps/security/Security.kt#L47
+  - id: ev-010
+    statement:
+      In the same commit, vault/PasswordKey.kt line 28 derives the passcode key with Argon2 (Security.argon2Hash)
+      and a 32-byte salt; the master secret that encrypts stored mnemonics is unlocked with this passcode key (vault/Vault.kt).
+    sources:
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-09'
+    url: https://github.com/tonkeeper/android/blob/16f00a8a91ad9e47bee33cd0c9cf404a05e89339/lib/security/src/main/java/com/tonapps/security/vault/PasswordKey.kt#L28
+  - id: ev-011
+    statement:
+      In the same commit, StrongBox is only checked (Security.kt isSupportStrongBox) and shown on a developer
+      screen (DevScreen.kt line 358); the code read does not request StrongBox-backed keys.
+    sources:
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-09'
+    url: https://github.com/tonkeeper/android/blob/16f00a8a91ad9e47bee33cd0c9cf404a05e89339/apps/wallet/instance/app/src/main/java/com/tonapps/tonkeeper/ui/screen/dev/DevScreen.kt#L358
+  - id: ev-012
+    statement:
+      In tonkeeper/ios commit 45e7168 (release ios/26.09.4_1062, 30 Sep 2026), mnemonics are written to the
+      Keychain with kSecAttrAccessibleWhenUnlockedThisDeviceOnly (MnemonicsRawDataStorageKeychainQueryBuilder.swift
+      line 83) and encrypted with an Argon2id-derived key (MnemonicsRepositoryV2.swift line 162).
+    sources:
+      - src-github-tonkeeper-ios
+    retrieved_on: '2026-10-09'
+    url: https://github.com/tonkeeper/ios/blob/45e716855f8f411b632d1d47d190e681cc5b4af5/LocalPackages/KeeperCore/Sources/KeeperCoreSensitive/Mnemonic/Keychain/MnemonicsRawDataStorageKeychainQueryBuilder.swift#L83
+  - id: ev-013
+    statement:
+      Help article "How to secure Keeper?" states the secret key is stored locally on the device and documents
+      a PIN (Settings > Security > Screen Lock), 2FA in Keeper Pro and the Signer app.
+    sources:
+      - src-keeper-help-how-to-secure-tonkeeper
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/121-how-to-secure-tonkeeper
+  - id: ev-014
+    statement:
+      Both tonkeeper/android and tonkeeper/ios carry the GNU General Public License version 3 (SPDX GPL-3.0)
+      in LICENSE; the last commits are 30 Sep 2026 (android 16f00a8, ios 45e7168).
+    sources:
+      - src-github-tonkeeper-android
+      - src-github-tonkeeper-ios
+    retrieved_on: '2026-10-09'
+    url: https://github.com/tonkeeper/android
+  - id: ev-015
+    statement:
+      The android repository's head is release v26.09.5_1337, matching Google Play 26.09.5 and the Exodus-analysed
+      version code 1337; the newest iOS tag is ios/26.09.4_1062 while the App Store ships 26.10.1, so the public iOS
+      source lags the store release.
+    sources:
+      - src-github-tonkeeper-android
+      - src-github-tonkeeper-ios
+      - src-gplay-listing-com-ton-keeper
+      - src-exodus-privacy-com-ton-keeper
+      - src-apple-lookup-keeper
+    retrieved_on: '2026-10-09'
+    url: https://github.com/tonkeeper/ios
+  - id: ev-016
+    statement:
+      WalletScrutiny pages for com.ton_keeper (android and mobile folders) return HTTP 404 on 9 Oct 2026;
+      no reproducible-build verdict is available.
+    sources:
+      - src-walletscrutiny-com-ton-keeper
+    retrieved_on: '2026-10-09'
+    url: https://walletscrutiny.com/android/com.ton_keeper/
+  - id: ev-017
+    statement: NVD CVE API keyword searches "tonkeeper" and "ton keeper" (9 Oct 2026) return 0 CVE entries.
+    sources:
+      - src-nvd-search-tonkeeper
+    retrieved_on: '2026-10-09'
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=tonkeeper
+  - id: ev-018
+    statement:
+      'The Tonkeeper Bug Bounty Program terms (keeperwallet.com/bug-bounty) list discretionary rewards: Top
+      category $0-$30,000, Medium $0-$3,000, Low $0-$200, +25% for beta-only issues; reports go by email; third-party
+      services and host-environment faults (e.g. biometric bypass) are generally out of scope.'
+    sources:
+      - src-keeper-bug-bounty-page
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.com/bug-bounty
+  - id: ev-019
+    statement:
+      Help article "Multisig" states multisig wallets (quorum set as a percentage of participants, 0.1 GRAM
+      to deploy, 0.05 GRAM per request) can only be created with a Tonkeeper Pro subscription.
+    sources:
+      - src-keeper-help-multisig-wallets-in-tonkeeper-pro
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/125-multisig-wallets-in-tonkeeper-pro
+  - id: ev-020
+    statement:
+      Help article "Tonkeeper Pro" states Pro is a subscription on desktop and web and a separate iPhone/iPad
+      app, costing 6.99 GRAM per month ("not fixed"), and includes multi-send, multisig, multi-accounts and priority
+      support.
+    sources:
+      - src-keeper-help-tonkeeper-pro
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/143-tonkeeper-pro
+  - id: ev-021
+    statement:
+      Help article "How to add an existing wallet?" documents importing 12- or 24-word phrases (Trust Wallet,
+      MetaMask named) and connecting Ledger (Bluetooth, TON app) or Keystone (QR); hardware wallets support only the
+      TON network.
+    sources:
+      - src-keeper-help-how-to-log-in-to-the-existing-wallet
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/35-how-to-log-in-to-the-existing-wallet
+  - id: ev-022
+    statement:
+      Help article "Signer" describes Signer, a separate maker app that holds the private key and signs transactions,
+      usable on the same device or offline on another device.
+    sources:
+      - src-keeper-help-signer
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/105-signer
+  - id: ev-023
+    statement:
+      Help article "About Keeper" states Keeper is a non-custodial multichain wallet, that only the user
+      owns the assets and recovery phrase, and that no KYC, email or phone number is required.
+    sources:
+      - src-keeper-help-keeper
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/176-keeper
+  - id: ev-024
+    statement:
+      Help article "What is a recovery phrase?" states the phrase consists of 12 or 24 words, the Keeper
+      team has no access to it, and phone number or email cannot be used to access a wallet.
+    sources:
+      - src-keeper-help-what-is-a-seed-phrase
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/34-what-is-a-seed-phrase
+  - id: ev-025
+    statement:
+      Help article "Two-Factor Authentication" describes an optional W5 wallet extension contract where transactions
+      go to TONAPI and must be approved in the @tonkeeper Telegram bot before broadcast; it is not available in the
+      Keeper mobile apps (Pro on iOS, desktop and web only).
+    sources:
+      - src-keeper-help-2fa
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/139-2fa
+  - id: ev-026
+    statement:
+      Help article "Why did Tonkeeper become Keeper?" states an existing TON wallet with a 24-word phrase
+      cannot be turned into a multichain wallet because TON and multichain wallets use different derivation paths;
+      a migration flow transfers assets instead.
+    sources:
+      - src-keeper-help-rebranding
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/181-rebranding
+  - id: ev-027
+    statement:
+      In tonkeeper/android commit 16f00a8, MnemonicHelper.kt line 163 derives TON keys from a BIP-39 seed
+      at m/44'/607'/0' (ed25519) and KeychainTrxAccountsProvider.kt line 22 uses m/44'/195'/0'/0 for TRON.
+    sources:
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-09'
+    url: https://github.com/tonkeeper/android/blob/16f00a8a91ad9e47bee33cd0c9cf404a05e89339/lib/blockchain/src/main/java/com/tonapps/blockchain/MnemonicHelper.kt#L163
+  - id: ev-028
+    statement: Help article "Bitcoin" states Keeper uses Native SegWit (bc1q) addresses by default.
+    sources:
+      - src-keeper-help-bitcoin
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/174-bitcoin
+  - id: ev-029
+    statement: walletsrecovery.org's data file (last_updated 2026-06-09) contains no Keeper or Tonkeeper entry.
+    sources:
+      - src-walletsrecovery-json
+    retrieved_on: '2026-10-09'
+    url: https://walletsrecovery.org/walletsrecovery.json
+  - id: ev-030
+    statement:
+      Help article "The Battery" states Battery pays network fees by having the maker estimate the required
+      GRAM, credit it to the wallet and deduct charges; charges are bought with tokens or via App Store / Google Play
+      in-app purchases (small, medium, large), refundable within 14 days.
+    sources:
+      - src-keeper-help-what-is-a-battery-and-what-is-it-used-for
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/88-what-is-a-battery-and-what-is-it-used-for
+  - id: ev-031
+    statement:
+      Help article "Gasless" states that for gasless transfers on W5 wallets a maker service receives the
+      signed transaction, pays the fee in GRAM and takes a small token fee.
+    sources:
+      - src-keeper-help-gasless
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/144-gasless
+  - id: ev-032
+    statement:
+      The Terms of Use (12 Feb 2025) allow Ton Apps to suspend the right to use the Website and/or Application
+      immediately if it determines a use violated the Terms.
+    sources:
+      - src-keeper-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.com/terms
+  - id: ev-033
+    statement:
+      In tonkeeper/android commit 16f00a8, API.kt rejects request hosts not in the configured domain list
+      ("Invalid host. Should be tonapi.io", line 277); code references tonapi.io, bridge.tonapi.io, battery.tonkeeper.com,
+      api.tonkeeper.com, api.trongrid.io and blockscout explorers for Ethereum, Base and Arbitrum.
+    sources:
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-09'
+    url: https://github.com/tonkeeper/android/blob/16f00a8a91ad9e47bee33cd0c9cf404a05e89339/apps/wallet/api/src/main/java/com/tonapps/wallet/api/API.kt#L277
+  - id: ev-034
+    statement:
+      'Both stores list in-app purchases for the free app: Google Play $4.99 - $14.99 per item; App Store
+      Small pack $4.99, Medium pack $9.99, Large pack $14.99 (Battery charge packs per the help centre).'
+    sources:
+      - src-gplay-listing-com-ton-keeper
+      - src-apple-appstore-page-keeper
+      - src-keeper-help-what-is-a-battery-and-what-is-it-used-for
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/keeper-crypto-wallet/id1587742107
+  - id: ev-035
+    statement:
+      Help article "TRON" states a USDT (TRC20) transfer fee can be paid with 7-15 TRX, 0.5-2 GRAM or 350-700
+      Battery charges.
+    sources:
+      - src-keeper-help-tron
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/173-tron
+  - id: ev-036
+    statement:
+      Help article "Swap" states the swap fee includes a provider fee built into the exchange rate and a
+      network fee shown before confirmation; no Keeper fee percentage is published.
+    sources:
+      - src-keeper-help-swap
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/186-swap
+  - id: ev-037
+    statement:
+      Help article "How to top up wallet or buy crypto?" names Telegram Wallet P2P market (@wallet), Mercuryo
+      and MoonPay (bank card, Apple Pay) and AvanChange (MIR card, Russia) as purchase routes; providers may require
+      KYC.
+    sources:
+      - src-keeper-help-wallet-top-up
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/184-wallet-top-up
+  - id: ev-038
+    statement:
+      Help article "How to send or sell crypto?" names Mercuryo, MoonPay and AvanChange (Russia) for selling
+      to a card or PayPal.
+    sources:
+      - src-keeper-help-withdrawal
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/185-withdrawal
+  - id: ev-039
+    statement:
+      Help article "Staking" states staking is liquid staking via Tonstakers (tsTON), minimum 1 GRAM, about
+      18 hours to unstake, based on third-party smart contracts.
+    sources:
+      - src-keeper-help-how-to-stake-with-tonkeeper
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/82-how-to-stake-with-tonkeeper
+  - id: ev-040
+    statement:
+      The Terms of Use (last updated 12 Feb 2025) are an agreement with Ton Apps UK Ltd., registered in England
+      and Wales under company no. 15224414, 101 New Cavendish Street, London; they are governed by the laws of England
+      and Wales with exclusive jurisdiction of the English courts.
+    sources:
+      - src-keeper-terms-of-use
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.com/terms
+  - id: ev-041
+    statement:
+      Companies House lists TON APPS UK LIMITED (15224414) as an active private limited company incorporated
+      on 20 October 2023, registered office 101 New Cavendish Street, London, SIC 70229.
+    sources:
+      - src-companies-house-15224414
+    retrieved_on: '2026-10-09'
+    url: https://find-and-update.company-information.service.gov.uk/company/15224414
+  - id: ev-042
+    statement:
+      The Google Play developer name is Ton Apps Limited and the Privacy Policy (effective 5 Oct 2021) names
+      Ton Apps Ltd., while the Terms and the App Store name Ton Apps UK Ltd.
+    sources:
+      - src-gplay-listing-com-ton-keeper
+      - src-keeper-privacy-policy
+      - src-keeper-terms-of-use
+      - src-apple-lookup-keeper
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.com/privacy
+  - id: ev-043
+    statement:
+      In the ESMA interim MiCA CASP register file (retrieved 9 Oct 2026), MoonPay (MoonPay Europe B.V., AFM)
+      appears; Mercuryo, AvanChange, Tonstakers and Backed Finance do not appear; Ton Apps does not appear.
+    sources:
+      - src-esma-mica-register
+      - src-keeper-help-wallet-top-up
+    retrieved_on: '2026-10-09'
+    url: https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv
+  - id: ev-044
+    statement:
+      Help article "Trading" states tokenized stocks and ETFs (e.g. TSLAx, AAPLx, SPYx) are issued and backed
+      by Backed Finance on TON and tradable only against USDT, and that Keeper does not provide brokerage services.
+    sources:
+      - src-keeper-help-trading
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/187-trading
+  - id: ev-045
+    statement:
+      Exodus Privacy report for com.ton_keeper version 26.09.5 (version code 1337, report created 29 Sep
+      2026) finds 2 tracker signatures (Google CrashLytics, Google Firebase Analytics) and 33 permissions, including
+      ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, READ_PHONE_STATE, RECORD_AUDIO, SYSTEM_ALERT_WINDOW and AD_ID.
+    sources:
+      - src-exodus-privacy-com-ton-keeper
+    retrieved_on: '2026-10-09'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.ton_keeper/latest/
+  - id: ev-046
+    statement:
+      Google Play data safety section for com.ton_keeper declares device or other IDs shared and collected
+      for analytics; data encrypted in transit; "Data can't be deleted" (no deletion request mechanism).
+    sources:
+      - src-gplay-datasafety-com-ton-keeper
+    retrieved_on: '2026-10-09'
+    url: https://play.google.com/store/apps/datasafety?id=com.ton_keeper&hl=en
+  - id: ev-047
+    statement:
+      'The App Store privacy label (US page, 9 Oct 2026) declares "Data Not Collected": "The developer does
+      not collect any data from this app."'
+    sources:
+      - src-apple-appstore-page-keeper
+    retrieved_on: '2026-10-09'
+    url: https://apps.apple.com/us/app/keeper-crypto-wallet/id1587742107
+  - id: ev-048
+    statement:
+      The android build configuration (gradle/libs.versions.toml, commit 16f00a8) includes Firebase Analytics,
+      Crashlytics, Performance, Remote Config and Messaging and the Aptabase analytics SDK, configured in RootViewModel.kt
+      lines 406-407.
+    sources:
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-09'
+    url: https://github.com/tonkeeper/android/blob/16f00a8a91ad9e47bee33cd0c9cf404a05e89339/gradle/libs.versions.toml
+  - id: ev-049
+    statement:
+      The Privacy Policy states the app may automatically collect public wallet addresses, the device IP
+      address, browser type, operating system and access times, and uses analytics services such as Google Analytics;
+      this differs from the App Store label "Data Not Collected".
+    sources:
+      - src-keeper-privacy-policy
+      - src-apple-appstore-page-keeper
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.com/privacy
+  - id: ev-050
+    statement:
+      Help article "EVM Networks" states Keeper uses the same 0x address across Ethereum, Arbitrum, Base
+      and BNB Smart Chain.
+    sources:
+      - src-keeper-help-evm-networks
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/175-evm-networks
+  - id: ev-051
+    statement:
+      Help article "Testnet Account" states a testnet wallet is added via Add Wallet > Testnet Account with
+      a 24-word phrase; test coins come from @testgiver_ton_bot.
+    sources:
+      - src-keeper-help-how-switch-to-the-testnet
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/100-how-switch-to-the-testnet
+  - id: ev-052
+    statement:
+      'Help article "How to create a wallet?" lists: Create a new wallet, create a PIN code, write down the
+      recovery phrase, name the wallet, finish setup; no word check is described.'
+    sources:
+      - src-keeper-help-create-new-wallet
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/33-create-new-wallet
+  - id: ev-053
+    statement:
+      Help article "TON Wallet Migration" states that before migrating, a user who has not saved the recovery
+      phrase must save it and complete the verification.
+    sources:
+      - src-keeper-help-migration
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/182-migration
+  - id: ev-054
+    statement:
+      Help article "I forgot my passcode" states there is no limit on passcode attempts when changing it
+      in Settings, or the wallet can be re-imported from the phrase.
+    sources:
+      - src-keeper-help-passcode
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/152-passcode
+  - id: ev-055
+    statement:
+      Help article "I forgot/lost my recovery phrase" states Keeper does not store recovery phrases and cannot
+      restore access without it.
+    sources:
+      - src-keeper-help-i-forgot-lost-my-recovery-phrase-what-should-i-do
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/188-i-forgot-lost-my-recovery-phrase-what-should-i-do
+  - id: ev-056
+    statement:
+      '"About Keeper" lists support via the @tonkeeper Telegram bot and Telegram news channels and chats
+      in English, Russian and Farsi; Tonkeeper Pro adds priority support.'
+    sources:
+      - src-keeper-help-keeper
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/176-keeper
+  - id: ev-057
+    statement:
+      '"How to secure Keeper?" asks users to check the asset and amount before signing; the bug bounty terms
+      describe signing mismatches between dApp requests and wallet confirmation as in scope.'
+    sources:
+      - src-keeper-help-how-to-secure-tonkeeper
+      - src-keeper-bug-bounty-page
+    retrieved_on: '2026-10-09'
+    url: https://keeperwallet.helpscoutdocs.com/article/121-how-to-secure-tonkeeper
+  - id: ev-058
+    statement:
+      'App Store lookup (DE storefront, 29 Oct 2026) returns "Keeper: Krypto Wallet" version 26.10.4, released
+      28 Oct 2026, seller TON APPS UK LTD, minimum iOS 15.0, languages EN, DE, ID, RU, ZH, ES, TR, UK, UZ; Google
+      Play queried for Germany shows version 26.10.4, updated 28 Oct 2026, 10,000,000+ installs, developer Ton Apps
+      Limited, in-app products EUR 5.49-16.99. Offered in Germany on both stores. Updates ev-001, ev-004 and ev-006
+      (Spanish is now listed).'
+    sources:
+      - src-apple-lookup-keeper
+      - src-gplay-listing-com-ton-keeper
+    retrieved_on: '2026-10-29'
+    url: https://itunes.apple.com/lookup?id=1587742107&country=de
+  - id: ev-059
+    statement:
+      'git ls-remote (29 Oct 2026): tonkeeper/android tag v26.10.4_1353 (commit 8597b87, 26 Oct 2026) matches
+      the Play version 26.10.4, and its GitHub release (26 Oct 2026) attaches Tonkeeper.apk (about 150 MB) without
+      a published hash or signing fingerprint; the newest iOS tag is ios/26.10.3_1437 (commit 6924814, 26 Oct 2026),
+      one patch behind App Store 26.10.4. Both repositories are GPL-3.0. Updates ev-014 and ev-015.'
+    sources:
+      - src-github-tonkeeper-android
+      - src-github-tonkeeper-ios
+      - src-github-tonkeeper-android-release-v26-10-4
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tonkeeper/android/releases/tag/v26.10.4_1353
+  - id: ev-060
+    statement:
+      'WhatTheChain code reading of tonkeeper/android v26.10.4_1353 (StartScreen.kt, InitViewModel.kt) and
+      tonkeeper/ios ios/26.10.3_1437 (Localizable.strings): the first-run screen offers "Create New Wallet" and "Import
+      Existing Wallet"; "Create New Wallet" creates a multichain wallet (12-word BIP-39 mnemonic, Mnemonic.create(EntropySize.B128))
+      after a passcode is set when none exists, then shows "Back up your recovery phrase" with a "Later" (Android)
+      / "Skip" (iOS) button; the backup check asks for three words; skipping completes setup without a backup and
+      leads to notifications and wallet naming. No network choice, social login or account sign-up is part of setup.'
+    sources:
+      - src-github-tonkeeper-android
+      - src-github-tonkeeper-ios
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tonkeeper/android/blob/v26.10.4_1353/apps/wallet/instance/app/src/main/java/com/tonapps/tonkeeper/ui/screen/init/InitViewModel.kt
+  - id: ev-061
+    statement:
+      'WhatTheChain code reading at android v26.10.4_1353 and ios/26.10.3_1437: Android keeps the vault in
+      EncryptedSharedPreferences under an AndroidKeyStore AES-GCM key created with setUserAuthenticationRequired(false)
+      (non-exportable, not bound to user authentication; StrongBox not requested), and the mnemonics are additionally
+      encrypted with an Argon2-derived passcode key; iOS stores the encrypted mnemonics in the Keychain with kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
+      with a biometry-protected passcode item using biometryCurrentSet. A passcode is required when the first wallet
+      is created (app lock on by default). Updates ev-009, ev-010 and ev-012.'
+    sources:
+      - src-github-tonkeeper-android
+      - src-github-tonkeeper-ios
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tonkeeper/android/blob/v26.10.4_1353/lib/security/src/main/java/com/tonapps/security/KeyHelper.kt
+  - id: ev-062
+    statement:
+      "WhatTheChain code reading of tonkeeper/android v26.10.4_1353 (McAccountRepository.kt, SecureDeviceRepository.kt):
+      when a multichain wallet is created, the app registers a device key with the provider's multichain API and
+      registers the wallet's per-network addresses (chain, address, address type) with a signed proof bound to the
+      device ID; the wallet keys stay on the device. Balances and broadcasting use keeper.tonapi.io and other hosts
+      from the remote config."
+    sources:
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tonkeeper/android/blob/v26.10.4_1353/apps/wallet/data/multichain/wallet/src/main/kotlin/com/tonapps/wallet/data/multichain/account/McAccountRepository.kt
+  - id: ev-063
+    statement:
+      'WhatTheChain code reading of tonkeeper/android v26.10.4_1353: TON transactions are emulated through
+      tonapi before signing (API.emulate, EmulateMessageToWalletRequest); the app loads a scam-domain list from scam.tonkeeper.com
+      and shows "This domain is flagged as unsafe by multiple security providers" for flagged dApp domains, and blocks
+      transfers to flagged addresses ("Transfers to this address are not supported").'
+    sources:
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-29'
+    url: https://github.com/tonkeeper/android/blob/v26.10.4_1353/apps/wallet/api/src/main/java/com/tonapps/wallet/api/API.kt
+  - id: ev-064
+    statement:
+      The swap help article (last updated 15 Sep 2026) states that the provider fee is built into the exchange
+      rate and the network fee is shown before confirmation, without naming providers or a Keeper fee; the android
+      v26.10.4_1353 code routes TON swaps through Omniston (STON.fi) with a referrer_fee_bps parameter defaulting
+      to 0, and "buy with crypto" through Changelly ("Third-party service provided by Changelly"). No Keeper fee figure
+      is published (help centre and terms searched). Updates ev-036.
+    sources:
+      - src-keeper-help-swap
+      - src-github-tonkeeper-android
+      - src-keeper-terms-of-use
+    retrieved_on: '2026-10-29'
+    url: https://keeperwallet.helpscoutdocs.com/article/186-swap
+  - id: ev-065
+    statement:
+      The Tonkeeper Bug Bounty Program terms (read 29 Oct 2026) cover "Tonkeeper products and services" (third-party
+      services excluded) without a separate scope list naming the mobile apps; submissions by e-mail; discretionary
+      rewards up to USD 30,000; Tonkeeper "may also terminate or pause this Program at any time". No CVE names Tonkeeper
+      or Keeper (NVD, 29 Oct 2026), and a web search found no app audit or customer-data incident.
+    sources:
+      - src-keeper-bug-bounty-page
+      - src-nvd-search-tonkeeper
+    retrieved_on: '2026-10-29'
+    url: https://keeperwallet.com/bug-bounty
+  - id: ev-066
+    statement:
+      The Privacy Policy (effective 5 Oct 2021, read 29 Oct 2026) names Ton Apps Ltd. and Google Analytics
+      as an analytics partner, lists recipients only by category, and offers opt-out by contacting the company; it
+      does not name Firebase, Crashlytics, Aptabase or tonapi.io and names no EU representative. A search of android
+      v26.10.4_1353 for an analytics opt-out setting (setAnalyticsCollectionEnabled, analytics toggle) found none;
+      the code includes an Aptabase analytics event store.
+    sources:
+      - src-keeper-privacy-policy
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-29'
+    url: https://keeperwallet.com/privacy
+  - id: ev-067
+    statement:
+      "IOSCO I-SCAN (read in a browser 29 Oct 2026) returns no warnings for Tonkeeper, Keeper Wallet, Ton
+      Apps, AvanChange, Tonstakers or Backed Finance; for Mercuryo, MoonPay and Changelly see the same searches recorded
+      for the Tangem app (Changelly: Quebec AMF 2026 and Malaysia SC 2025). Mercuryo's EEA exchange service is provided
+      by Criptan Trade, S.L. (CNMV, MiCA register); Changelly's terms exclude German residents. The FCA warning list
+      and register (home supervisor of Ton Apps UK Ltd) are script-only and were not read."
+    sources:
+      - src-iosco-iscan-search-keeper
+      - src-iosco-iscan-search-tangem-app-partners
+      - src-mercuryo-legal
+      - src-esma-mica-search-tangem-swap-partners
+      - src-changelly-terms-of-use
+    retrieved_on: '2026-10-29'
+    url: https://www.iosco.org/i-scan/?Keywords=Tonkeeper
+  - id: ev-068
+    statement:
+      'Walt (formerly Telegram Wallet, wallet.tg) User Agreement (retrieved 30 Oct 2026): services are provided
+      by "Walt Service Provider", defined as TG Wallet Inc. (Panama), not an affiliate of Telegram FZ-LLC; Walt is
+      a custodial service; its Restricted Jurisdictions annex lists the US, the UK and most EU/EEA states (e.g. Austria,
+      France, Netherlands, Poland) but does not list Germany, Italy, Spain or Cyprus, and refers to an FAQ for the
+      current list and to other entities serving other jurisdictions. No licence or register entry is named.'
+    sources:
+      - src-walt-user-agreement
+    retrieved_on: '2026-10-30'
+    url: https://walt.io/docs/user_agreement
+  - id: ev-069
+    statement:
+      AvanChange service agreement (Russian, retrieved 30 Oct 2026) is framed as a public offer under Article
+      437 of the Civil Code of the Russian Federation; it names no legal entity, registration number, licence or excluded
+      countries, and states that the service fee is shown in each order before confirmation.
+    sources:
+      - src-avanchange-terms
+    retrieved_on: '2026-10-30'
+    url: https://avanchange.com/ru/pages/terms.html
+  - id: ev-070
+    statement:
+      Backed Finance AG (Swiss company) operates backed.fi under its Terms of Service (retrieved 30 Oct 2026),
+      which state that tokenized equities are offered by an affiliate only to "Qualified Investors" and not in the
+      United States; Zefix lists Backed Finance AG, UID CHE-410.125.970, seat Zug, status existing (last SHAB publication
+      27 Apr 2026).
+    sources:
+      - src-backed-finance-terms-of-service
+      - src-zefix-backed-finance-ag
+    retrieved_on: '2026-10-30'
+    url: https://backed.fi/website-notices-policies/terms-of-service
+  - id: ev-071
+    statement:
+      'FCA Financial Services Register (read in Chrome 30 Oct 2026): firm search "Ton Apps" returns no results.
+      The FCA warnings search on fca.org.uk showed a bot-verification page and was not read; IOSCO I-SCAN (which carries
+      FCA warnings) has no warning for "Ton Apps" and two for "Tonkeeper" by other authorities (FMA New Zealand, 14
+      Nov 2025, imposter site tokeepert.com; SEC Thailand, 12 Sep 2025).'
+    sources:
+      - src-fca-register-search-gap2-g8
+      - src-iosco-iscan-search-gap2-g8
+    retrieved_on: '2026-10-30'
+    url: https://register.fca.org.uk/s/search?q=Ton%20Apps&type=Companies
+  - id: ev-072
+    statement:
+      'MoonPay Europe Pricing Disclosure (retrieved 30 Oct 2026): for users referred by a partner the MoonPay
+      fee is up to 4.5% (minimum at most EUR 4.50); an "ecosystem fee" set by the partner (at most 10%, typically
+      0-2%) may be charged on its behalf and is shown as a line item before confirmation; MoonPay also pays partners
+      affiliate fees.'
+    sources:
+      - src-moonpay-europe-pricing-disclosure
+    retrieved_on: '2026-10-30'
+    url: https://www.moonpay.com/legal/europe_pricing_disclosure
+  - id: ev-073
+    statement:
+      tonkeeper/android v26.10.4 has no fee, markup or partner parameter for MoonPay or Mercuryo in the client
+      code (ramp providers come from the API); the Mercuryo help centre search "partner fee" (30 Oct 2026) returns
+      only a minimum-amount article. Keeper's share on these purchases is not published.
+    sources:
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-30'
+    url: https://github.com/tonkeeper/android/tree/v26.10.4_1353/apps/wallet/features/ramp
+  - id: ev-074
+    statement:
+      'tonkeeper/android v26.10.4: the TON send confirmation (SendConfirmScreen.kt) shows the recipient name
+      and the full recipient address (up to two lines), network, amount with fiat value and the network fee; the multichain
+      confirmation used for other networks (TxConfirmScreen.kt) shows the recipient address shortened to its first
+      and last four characters (ui.shortAddress), network, amount and fee, labels contract calls "Call contract" and
+      shows the call data only as an expandable raw "Signing content" field.'
+    sources:
+      - src-github-tonkeeper-android
+    retrieved_on: '2026-10-30'
+    url: https://github.com/tonkeeper/android/blob/v26.10.4_1353/apps/wallet/features/confirm/src/main/kotlin/com/tonapps/deposit/multicoin/screens/confirm/tx/TxConfirmScreen.kt
+  - id: ev-075
+    statement:
+      tonkeeper/android v26.10.4 contains derivation paths for TON (m/44'/607'/0') and TRON (m/44'/195'/0'/0);
+      EVM keys come from the external com.tonapps.chainkit library 26.10.8, so the EVM path is not in the repository.
+      No BIP-39 passphrase option was found. Keeper help (search "metamask", "export", "passphrase", "derivation",
+      30 Oct 2026) documents importing phrases from Trust Wallet or MetaMask into Keeper, but no export or restore
+      of a Keeper multichain phrase in another wallet.
+    sources:
+      - src-github-tonkeeper-android
+      - src-keeper-help-rebranding
+      - src-keeper-help-how-to-log-in-to-the-existing-wallet
+    retrieved_on: '2026-10-30'
+    url: https://keeperwallet.helpscoutdocs.com/article/181-rebranding
+  - id: ev-076
+    statement:
+      'IOSCO I-SCAN keyword searches of 30 Oct 2026: no warning for "AvanChange", "Backed Finance" or "Ton
+      Apps". ESMA CASPS.csv (update 29 Oct 2026) has no entry for AvanChange, Walt/TG Wallet, Backed or Ton Apps.'
+    sources:
+      - src-iosco-iscan-search-gap2-g8
+      - src-esma-mica-search-gap2-g8
+    retrieved_on: '2026-10-30'
+    url: https://www.iosco.org/i-scan/?Keywords=AvanChange
+  - id: ev-077
+    statement:
+      'The latest Exodus Privacy report (version 26.10.4, 24 Oct 2026, Google Play) lists 33 permissions
+      and these trackers: Google CrashLytics (crash reporting), Google Firebase Analytics (analytics). Updates ev-045
+      (version 26.09.5; same trackers and permission count).'
+    sources:
+      - src-exodus-privacy-com-ton-keeper
+    retrieved_on: '2026-11-02'
+    url: https://reports.exodus-privacy.eu.org/en/reports/com.ton_keeper/latest/
+  - id: ev-078
+    statement:
+      'BaFin site search of 30 Oct 2026 (Servicesuche format Meldung and Expertensuche, OR queries): no BaFin
+      warning names Tonkeeper, MoonPay, Mercuryo, AvanChange or Backed; the only hit on a Tonkeeper partner is the
+      Changelly warning of 14 Nov 2025 (ev-079). Ton Apps, Tonstakers, Walt/TG Wallet and Criptan were not among the
+      search terms.'
+    sources:
+      - src-bafin-servicesuche-meldung-2026-10-30
+    retrieved_on: '2026-10-30'
+    url: https://www.bafin.de/SiteGlobals/Forms/Suche/Expertensuche/Servicesuche_Formular.html?pageLocale=de&cl2Categories_Format=meldung
+  - id: ev-079
+    statement:
+      'BaFin consumer notice of 14 Nov 2025 ("Changelly: BaFin warnt vor Website changelly(.)com", § 10 Abs.
+      7 KMAG): BaFin warns against offers of Changelly; it suspects that the unknown operators offer crypto-asset
+      services without the required authorisation, and states that the operators also advertise on the website the
+      app of the same name, through which crypto-asset services are offered as well.'
+    sources:
+      - src-bafin-changelly-warning-2025-11-14
+    retrieved_on: '2026-10-30'
+    url: https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Verbrauchermitteilung/unerlaubte/2025/meldung_2025_11_14_changelly_com.html
+  - id: ev-080
+    statement:
+      "WhatTheChain code reading of tonkeeper/android tag v26.10.4_1353 (commit 8597b87, 26 Oct 2026): gradle/libs.versions.toml
+      pins com.tonapps.chainkit 26.10.8 (lib-sdk, core-mnemonic, chain-ethereum, chain-ton and other modules) from
+      the GitHub Packages registry of tonkeeper/chainkit-publishing; the default 'Create New Wallet' path generates
+      the seed with ChainKit's Mnemonic.create(EntropySize.B128) (McAccountRepository.kt) and derives keys and signs
+      through ChainKit types (CryptoWallet.fromMnemonic, WalletKeyPair, CryptoKitClient). The iOS tag ios/26.10.3_1437
+      pins chainkit-publishing 26.10.8 in Package.resolved and links its ChainKit binary target in KeeperCore."
+    sources:
+      - src-github-tonkeeper-android
+      - src-github-tonkeeper-ios
+    retrieved_on: '2026-11-05'
+    url: https://github.com/tonkeeper/android/blob/v26.10.4_1353/gradle/libs.versions.toml
+  - id: ev-081
+    statement:
+      "tonkeeper/chainkit-publishing at tag 26.10.8 contains only Package.swift and one support file: ChainKit
+      is a binary target (xcframework) whose header reads 'ChainKit 26.10.8 (Release)', built from commit ee4a70b
+      of a repository that is not public, with wallet-core 4.8.3; the repository has no licence file. The tonkeeper
+      GitHub organisation (repository list read 5 Nov 2026) has no ChainKit source repository; chainkit-swift is likewise
+      a binary distribution (0.1.29). So the seed, key-derivation and signing library of both store apps is published
+      as binaries only."
+    sources:
+      - src-github-tonkeeper-chainkit-publishing
+      - src-github-tonkeeper-chainkit-swift
+    retrieved_on: '2026-11-05'
+    url: https://github.com/tonkeeper/chainkit-publishing/blob/26.10.8/Package.swift

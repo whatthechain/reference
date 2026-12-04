@@ -1,0 +1,340 @@
+product_id: hardware-wallets/blockstream-jade-plus
+method_version: 1.5.0
+criteria:
+  security:
+    score: 54
+    confidence: medium
+    evidence:
+      - ev-008
+      - ev-009
+      - ev-011
+      - ev-013
+      - ev-014
+      - ev-015
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-019
+      - ev-021
+      - ev-022
+      - ev-023
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-068
+      - ev-069
+      - ev-085
+      - ev-087
+    sub_scores:
+      secure-element: 25
+      open-source: 75
+      audits: 0
+      track-record: 75
+      multisig-support: 100
+    reasons:
+      secure-element:
+        reason:
+          Maker states no secure element; ESP32-S3 with published secure boot, flash encryption and the blind PIN oracle
+          as countermeasures. No published key-extraction attack on the Plus is recorded.
+        not_higher:
+          Jade Plus has no secure element that holds the keys or the secret unlocking them; the blind PIN oracle
+          is a server, not a chip.
+      open-source:
+        reason: Firmware (MIT, target jade_v2) and Blockstream app (GPL-3.0) public; Docker reproducible build documented.
+        not_higher: WalletScrutiny calls reproducibility 'work-in-progress' with no verified reproduction of the current release.
+      audits:
+        reason:
+          No third-party audit report after a recorded search; only researchers credited in release notes and an internal
+          audit after the DARKNAVY report, which is not independent.
+        not_higher: No maker statement that an independent audit of the device took place.
+      track-record:
+        reason:
+          'The register_descriptor overflow (possible secret extraction; no CVSS, so critical) affected the Plus and
+          was fixed in 1.0.37 about three weeks after the report, with a public disclosure. Positive source: maker disclosures
+          and SECURITY.md. No customer-data incident recorded.'
+        not_higher: No bug bounty.
+      multisig-support:
+        reason:
+          Multisig with Sparrow, Specter, Nunchuk and HWI coordinators documented for the Plus; registers multisig configurations
+          and verifies receive and change addresses on screen.
+    basis:
+      secure-element:
+        status: provider_states_none
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      audits:
+        status: not_found
+        independent_sources: 0
+        checked_on: '2026-10-12'
+      track-record:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      multisig-support:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'
+  control:
+    score: 79
+    confidence: medium
+    evidence:
+      - ev-009
+      - ev-012
+      - ev-030
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-035
+      - ev-038
+      - ev-039
+      - ev-070
+      - ev-086
+      - ev-087
+    sub_scores:
+      key-control: 100
+      exportability: 75
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys generated on the device and stored encrypted; the blind oracle holds only a PIN hash and a secret, not
+          key material. The user can add entropy (user input among the sources; final-word calculation for dice-generated
+          phrases). The app's optional '2FA Protected' policy adds a separate Blockstream server key, not the device's key
+          material.
+      exportability:
+        reason:
+          BIP-39 with standard BIP-49/84/48 paths; walletsrecovery.org lists Jade Plus with external recovery documented
+          (one).
+        not_higher: No named restore in two other makers' wallets.
+      provider-dependence:
+        reason:
+          No account, and independent coordinators support Bitcoin and Liquid, but every default PIN unlock needs Blockstream's
+          blind-oracle server through the app. Own oracle, SeedQR stateless use and local-file firmware installs exist as
+          alternatives.
+        not_higher:
+          With the default PIN unlock, signing needs Blockstream's oracle server, not only firmware updates or optional
+          features.
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      exportability:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+      provider-dependence:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-14'
+  cost:
+    score: 55
+    confidence: medium
+    evidence:
+      - ev-003
+      - ev-042
+      - ev-043
+      - ev-081
+    sub_scores:
+      device-price: 75
+      in-app-fees: 25
+    reasons:
+      device-price:
+        reason:
+          Cheapest variant (Black - Plastic) EUR 135.95 shown to German visitors on 14 Oct 2026, counted as including
+          VAT since the shop does not say otherwise.
+        not_higher: The cheapest configuration costs EUR 135.95, above EUR 80.
+      in-app-fees:
+        reason:
+          Swaps and purchases in the app; swap fees are shown in the review, but no fee level is published and the maker's
+          share of the total is unpublished.
+        not_higher: Blockstream does not publish whether it adds a fee of its own or its share of the total.
+    basis:
+      device-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-14'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-042
+      - ev-043
+      - ev-046
+      - ev-082
+      - ev-083
+    sub_scores:
+      manufacturer-jurisdiction: 50
+      built-in-services-compliance: null
+    reasons:
+      manufacturer-jurisdiction:
+        reason:
+          Blockstream Corporation Inc. verified in the Quebec (REQ 1169851269) and BC registers; it sells to EU readers
+          from its Montreal store under Canadian law.
+        not_higher: No EU, EEA or Swiss entity, appointed distributor or representative is named.
+      built-in-services-compliance:
+        reason:
+          Partners not named in maker docs; code names Meld and Boltz (not in the MiCA register); what the app names
+          per country was not observed, so the step cannot be decided.
+    basis:
+      manufacturer-jurisdiction:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+      built-in-services-compliance:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  privacy:
+    score: 46
+    confidence: medium
+    evidence:
+      - ev-041
+      - ev-047
+      - ev-052
+      - ev-054
+      - ev-071
+      - ev-072
+      - ev-073
+      - ev-074
+      - ev-084
+    sub_scores:
+      telemetry: 25
+      address-handling: 75
+      network-connections: null
+    reasons:
+      telemetry:
+        reason:
+          Opt-in analytics without pre-selection (app 3.6.0 tested), but Exodus finds the Countly analytics library
+          in the companion app, which counts whatever the consent default.
+        not_higher: The app contains the Countly analytics library as classified by Exodus.
+      address-handling:
+        reason:
+          Fresh receive addresses (gap limit 20); Blockstream Electrum servers by default; a personal Electrum server
+          is a setting.
+        not_higher:
+          The evidence does not show the personal server covering Liquid as well as Bitcoin, so that no Blockstream
+          server learns any address.
+      network-connections:
+        reason:
+          Only Blockstream's own Electrum hosts were seen in the 2026-10-12 traffic test (no unnamed third party), but
+          neither the privacy policy nor the help centre names them; Tor and proxy settings exist. No step is met in full.
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 2
+        checked_on: '2026-10-12'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      network-connections:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-14'
+  usability:
+    score: 57
+    confidence: low
+    evidence:
+      - ev-056
+      - ev-058
+      - ev-061
+      - ev-075
+      - ev-076
+      - ev-077
+      - ev-078
+      - ev-079
+    sub_scores:
+      setup: null
+      error-tolerance: 50
+      recovery-flow: 75
+      documentation: 50
+    reasons:
+      setup:
+        reason: Emulator test (generic board, not the Plus target) recorded screens but no time and no first receipt.
+      error-tolerance:
+        reason:
+          The send review shows only the first 16 address characters by default (full on selection). Generic-board emulator;
+          Plus layout not tested.
+        not_higher: The send review shows the full address only on selection, not by default.
+      recovery-flow:
+        reason: 'Shared firmware 1.0.41 on the emulator: 4 of 12 words must be confirmed, with no skip.'
+        not_higher: Only 4 of the 12 words are checked, not the whole backup.
+      documentation:
+        reason: Help centre current (updates to June 2026) but English only; ticket support.
+        not_higher: The help centre is in English only; no German or Spanish documentation.
+    basis:
+      setup:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      error-tolerance:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      recovery-flow:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-12'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  recovery:
+    score: 75
+    confidence: high
+    rationale:
+      "Confidence pass 2026-11-05: medium to high. BIP-39 with on-device passphrase from the maker's help centre
+      (ev-035, ev-036); walletsrecovery.org lists Jade Plus separately with passphrase and external recovery (ev-030). Score
+      unchanged."
+    evidence:
+      - ev-030
+      - ev-035
+      - ev-036
+    reasons:
+      recovery:
+        reason: BIP-39 with passphrase; external recovery documented on walletsrecovery.org. No SLIP-39/codex32.
+        not_higher: No multi-share backup (SLIP-39 or codex32).
+        evidence:
+          - ev-030
+          - ev-035
+          - ev-036
+    basis:
+      recovery:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 75
+    confidence: high
+    rationale:
+      'Confidence pass 2026-11-05: medium to high. Bitcoin Safe names Jade Plus and further programs name Jade in
+      their own source (ev-087); maker companion list (ev-028). Score unchanged.'
+    evidence:
+      - ev-028
+      - ev-069
+      - ev-087
+    reasons:
+      compatibility:
+        reason:
+          Three or more independent programs confirmed (Bitcoin Safe names Jade Plus; Sparrow, Specter, Electrum, Keeper
+          and Nunchuk name Jade in post-launch versions; maker guides for Sparrow, Specter, Nunchuk, BlueWallet). Bitcoin
+          and Liquid only by design.
+        not_higher: Jade Plus supports only Bitcoin and Liquid, with no Ethereum-compatible or further network family.
+        evidence:
+          - ev-028
+          - ev-069
+          - ev-087
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 4
+        checked_on: '2026-10-14'

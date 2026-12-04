@@ -1,0 +1,447 @@
+product_id: mobile-wallets/tokenpocket
+method_version: 1.5.0
+rated_for: DE
+criteria:
+  security:
+    score: 32
+    confidence: medium
+    evidence:
+      - ev-005
+      - ev-006
+      - ev-007
+      - ev-008
+      - ev-009
+      - ev-010
+      - ev-011
+      - ev-012
+      - ev-013
+      - ev-014
+      - ev-025
+      - ev-038
+      - ev-039
+      - ev-054
+      - ev-055
+      - ev-056
+      - ev-058
+      - ev-065
+      - ev-071
+      - ev-072
+      - ev-073
+    sub_scores:
+      secure-element: 25
+      open-source: 25
+      audits: 50
+      track-record: 25
+      multisig-support: 50
+    reasons:
+      secure-element:
+        reason:
+          The only protection shown is the 8+ character wallet password with optional biometrics; TokenPocket makes
+          no statement about how keys are stored (help, 617 pages; code; Coinspect), which is 25. Coinspect's weak-password
+          and no-auto-lock findings show no extraction or bypass, so no 0 fault.
+        not_higher: No Keystore/Keychain use is shown.
+        evidence:
+          - ev-005
+          - ev-006
+          - ev-056
+          - ev-065
+          - ev-007
+          - ev-008
+      open-source:
+        reason:
+          Only an early SWTC-only version (TP-Lab, MIT, 2019) is public and does not build the store app; WalletScrutiny
+          'obfuscated'.
+        not_higher: The source of the current store app is not public; only a 2019 SWTC-only version is.
+        evidence:
+          - ev-009
+          - ev-010
+          - ev-056
+      audits:
+        reason:
+          No audit report of the app found (CertiK 'Not Audited', help centre, auditor indexes); Coinspect published
+          an independent test with a method and per-version results (Android 2.11.0, iOS 2.11.1, Dec 2025).
+        not_higher: No audit report on the app by a named auditor, with findings and their fix status, was found.
+        evidence:
+          - ev-011
+          - ev-012
+          - ev-007
+          - ev-008
+          - ev-056
+      track-record:
+        reason:
+          "Transit Swap/Transit Finance is the built-in swap and bridge. In May 2026 it was exploited for about USD
+          1.88 million via a deprecated 2022 TRON contract; 'a limited number of users' were affected and promised compensation
+          (secondary source citing PeckShield): a loss of user funds via a built-in service within 36 months; compensation
+          does not lift it. Not 0: no unfixed critical flaw is shown."
+        not_higher: Users lost funds through the built-in Transit Finance swap in May 2026, within 36 months.
+        evidence:
+          - ev-073
+          - ev-071
+          - ev-072
+          - ev-014
+          - ev-025
+          - ev-054
+          - ev-055
+          - ev-013
+      multisig-support:
+        reason:
+          EVM contract multisigs and Bitcoin P2WSH m-of-n wallets built from public keys entered or scanned from other
+          wallets.
+        not_higher: No descriptor export/import or PSBT exchange with a named coordinator documented (searched).
+        evidence:
+          - ev-038
+          - ev-039
+          - ev-058
+    basis:
+      secure-element:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      open-source:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      audits:
+        status: not_found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      track-record:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-03'
+      multisig-support:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  control:
+    score: 60
+    confidence: medium
+    evidence:
+      - ev-006
+      - ev-018
+      - ev-020
+      - ev-021
+      - ev-052
+      - ev-053
+      - ev-057
+      - ev-066
+    sub_scores:
+      key-control: 75
+      exportability: 50
+      provider-dependence: 50
+    reasons:
+      key-control:
+        reason:
+          Keys and mnemonic generated and stored only on the device; no cloud backup; migration is encrypted between
+          the user's own devices.
+        not_higher: No user-entropy option (searched).
+        evidence:
+          - ev-052
+          - ev-006
+          - ev-020
+      exportability:
+        reason: BIP-39 mnemonic (terms) plus private-key and keystore export; only the EVM derivation path is documented.
+        not_higher:
+          The default Bitcoin, Solana and TRON derivation paths are not documented, and no restore in another wallet
+          is documented.
+        evidence:
+          - ev-052
+          - ev-057
+          - ev-018
+      provider-dependence:
+        reason:
+          No account; default 'official or trusted third-party nodes' with a custom-node feature. The terms reserve
+          the right to 'suspend or limit specific user operations' (named); the off-store APK has no published hash.
+        not_higher: The custom-node feature's networks are not stated, and no Bitcoin node option is documented.
+        evidence:
+          - ev-021
+          - ev-066
+          - ev-052
+          - ev-053
+    basis:
+      key-control:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-10-29'
+      exportability:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      provider-dependence:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  cost:
+    score: 85
+    confidence: medium
+    evidence:
+      - ev-024
+      - ev-025
+      - ev-026
+      - ev-027
+      - ev-052
+    sub_scores:
+      subscription-price: 100
+      in-app-fees: 75
+    reasons:
+      subscription-price:
+        reason:
+          Free on both stores, no in-app purchases; no security or privacy function is paid; TP Card fees are unrelated
+          to protecting funds.
+        evidence:
+          - ev-024
+          - ev-052
+      in-app-fees:
+        reason:
+          Built-in Transit Swap (affiliated) charges a published 0.3 % base fee shown in the swap details before confirmation;
+          the Service Agreement states TokenPocket charges no service or handling fees, which decides third-party purchases
+          via Transit Buy; TP Card top-ups 0.5-1 %.
+        not_higher: The affiliated 0.3 % is a provider-side fee.
+        evidence:
+          - ev-025
+          - ev-052
+          - ev-026
+          - ev-027
+    basis:
+      subscription-price:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+      in-app-fees:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  regulatory:
+    score: null
+    confidence: null
+    evidence:
+      - ev-025
+      - ev-029
+      - ev-052
+      - ev-059
+      - ev-060
+      - ev-061
+      - ev-067
+      - ev-068
+      - ev-070
+      - ev-074
+    sub_scores:
+      provider-jurisdiction: null
+      built-in-services-compliance: null
+    reasons:
+      provider-jurisdiction:
+        reason:
+          'The Service Agreement names TP Global Ltd. and Cayman Islands law but no register number; the CIMA entity
+          search (2 Nov 2026) finds no licensed or registered entity "TP Global", but CIMA is the financial supervisor, not
+          the company register, so it does not verify the entity; the Cayman General Registry (paid, account) was not read;
+          BaFin database has no entry. Register not checked: not rated.'
+        evidence:
+          - ev-052
+          - ev-029
+          - ev-061
+      built-in-services-compliance:
+        reason:
+          "Transit Finance's terms (1 Jan 2023) and privacy policy name no legal entity ('Transit and its affiliates'),
+          so the swap and bridge provider is not named: at most 25 (ruling 3). Not rated: the Transit Buy providers offered
+          to a German user are not known (ruling 1) and could carry a lower fault. No EU/EEA warning names TokenPocket, TP
+          Global, Transit or a partner (I-SCAN; BaFin 30 Oct, 2 Nov 2026)."
+        evidence:
+          - ev-068
+          - ev-067
+          - ev-060
+          - ev-061
+          - ev-059
+          - ev-025
+          - ev-070
+          - ev-074
+    basis:
+      provider-jurisdiction:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-11-06'
+      built-in-services-compliance:
+        status: found
+        independent_sources: 5
+        checked_on: '2026-11-06'
+  privacy:
+    score: null
+    confidence: null
+    evidence:
+      - ev-021
+      - ev-032
+      - ev-033
+      - ev-034
+      - ev-037
+      - ev-049
+      - ev-063
+      - ev-066
+      - ev-069
+    sub_scores:
+      telemetry: 25
+      address-handling: null
+      network-connections: null
+    reasons:
+      telemetry:
+        reason:
+          "The App Store label says 'Data Not Collected' while Play declares location, device IDs and crash logs for
+          analytics and the privacy policy names the Umeng analytics SDK: store declarations contradict the policy. No advertising
+          or address sharing declared, Exodus 2.16.1 finds no tracker signatures, so not 0."
+        not_higher:
+          The App Store's 'Data Not Collected' contradicts the Play declaration and the privacy policy (Umeng analytics
+          SDK).
+        evidence:
+          - ev-032
+          - ev-033
+          - ev-034
+          - ev-049
+          - ev-069
+      address-handling:
+        reason:
+          The default HD wallet includes Bitcoin; Bitcoin wallets use change sub-addresses and user-created addresses,
+          but whether a fresh receive address is shown per receipt is not documented, and the custom-node article does not
+          say which networks (Bitcoin) accept own nodes. The policy's address collection with device serials is not an identity
+          link named for 0. No anchor met in full.
+        evidence:
+          - ev-037
+          - ev-066
+          - ev-034
+          - ev-063
+      network-connections:
+        reason:
+          The default 'official or trusted third-party nodes' are not named; no code reading or traffic test shows unnamed
+          connections. Needs a traffic test.
+        evidence:
+          - ev-066
+          - ev-021
+          - ev-034
+          - ev-049
+          - ev-069
+    basis:
+      telemetry:
+        status: found
+        independent_sources: 1
+        checked_on: '2026-11-02'
+      address-handling:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-30'
+      network-connections:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-30'
+  usability:
+    score: null
+    confidence: null
+    evidence:
+      - ev-040
+      - ev-041
+      - ev-042
+      - ev-043
+      - ev-044
+      - ev-045
+      - ev-051
+      - ev-062
+      - ev-063
+      - ev-064
+    sub_scores:
+      setup: null
+      error-tolerance: null
+      recovery-flow: 50
+      documentation: 75
+    reasons:
+      setup:
+        reason: No WhatTheChain setup test exists (lead's ruling).
+        evidence:
+          - ev-051
+      error-tolerance:
+        reason:
+          "Coinspect (2.11.0) records no simulation and no phishing dApp or address alerts, and clear approval and EIP-712
+          dialogs, but no source shows the send confirmation screen (Coinspect has no full-address check): lead's ruling,
+          null."
+        evidence:
+          - ev-064
+          - ev-041
+          - ev-042
+          - ev-043
+      recovery-flow:
+        reason:
+          The create guide puts mnemonic generation and verification in setup before the asset page (ev-051, ev-063);
+          whether the check can be skipped is not documented, which the 50 anchor names.
+        not_higher: A block on funding before the check, and how many words it covers, are not documented.
+        evidence:
+          - ev-051
+          - ev-063
+          - ev-040
+      documentation:
+        reason:
+          Current GitBook help centre in English and Spanish (no German), app interface in English, German and Spanish,
+          e-mail support.
+        not_higher: No German documentation.
+        evidence:
+          - ev-062
+          - ev-044
+          - ev-045
+    basis:
+      setup:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      error-tolerance:
+        status: needs_test
+        independent_sources: 1
+        checked_on: '2026-10-30'
+      recovery-flow:
+        status: needs_test
+        independent_sources: 0
+        checked_on: '2026-10-29'
+      documentation:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-29'
+  recovery:
+    score: 50
+    confidence: medium
+    evidence:
+      - ev-016
+      - ev-017
+      - ev-018
+      - ev-052
+    reasons:
+      recovery:
+        reason:
+          BIP-39 seed (12-24 words) with a passphrase-hidden wallet type, plus private-key and keystore restore without
+          the maker.
+        not_higher: No restore in a third-party wallet is documented and there is no walletsrecovery.org entry.
+        evidence:
+          - ev-052
+          - ev-016
+          - ev-017
+          - ev-018
+    basis:
+      recovery:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
+  compatibility:
+    score: 100
+    confidence: medium
+    evidence:
+      - ev-046
+      - ev-047
+      - ev-048
+      - ev-050
+    reasons:
+      compatibility:
+        reason:
+          Bitcoin, Ethereum-compatible networks, TRON, Solana, TON, EOS, Aptos, Sui on Android and iOS; Ledger use documented
+          in the help centre (KeyPal is the provider's own, named) and WalletConnect handling shown by Coinspect's test.
+        evidence:
+          - ev-047
+          - ev-046
+          - ev-048
+          - ev-050
+    basis:
+      compatibility:
+        status: found
+        independent_sources: 0
+        checked_on: '2026-10-09'
