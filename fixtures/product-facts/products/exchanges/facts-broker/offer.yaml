@@ -1,10 +1,13 @@
-# Fixture offer (PF-M1): a broker, no pairs (spot_pairs left out). Fictional figures.
+# Fixture offer (PF-M1): a broker, no pairs (spot_pairs left out). The desk values of 7 Dec 2026: a
+# founding year before 1990, CFDs, loans, leveraged tokens, retirement and trust accounts, device-bound
+# 2FA and a national eID, an entity scope without an entity, partial dates. Fictional figures.
 # Test data only: never part of a release.
 product_id: exchanges/facts-broker
 schema: offer/1
 as_of: '2026-12-07'
 market: DE
 profile:
+  founded: { value: 1974, checked_on: '2026-11-20', evidence: [ev-terms] }
   form: { value: broker, checked_on: '2026-11-20', evidence: [ev-terms] }
   custodial: { status: 'yes', checked_on: '2026-11-20', evidence: [ev-terms] }
 breadth:
@@ -17,7 +20,11 @@ breadth:
   fiat_currencies: { value: [EUR], checked_on: '2026-11-20', evidence: [ev-terms] }
 products:
   spot: { status: 'yes', assets: 85, checked_on: '2026-11-20', evidence: [ev-terms] }
+  cfds: { status: 'yes', max_leverage: 2, checked_on: '2026-11-20', evidence: [ev-terms] }
   recurring_buy: { status: 'yes', checked_on: '2026-11-20', evidence: [ev-terms] }
+  loans: { status: 'no', checked_on: '2026-11-20', evidence: [ev-terms] }
+  leveraged_tokens:
+    { status: not-found, reason: not-public, checked_on: '2026-11-20', evidence: [] }
   api: { status: 'no', checked_on: '2026-11-20', evidence: [ev-terms] }
 fees:
   trading:
@@ -30,3 +37,33 @@ fees:
       evidence: [ev-terms]
 access:
   apps: { ios: 'yes', android: 'yes', checked_on: '2026-11-20', evidence: [ev-terms] }
+  account_types:
+    { value: [individual, retirement, trust], checked_on: '2026-11-20', evidence: [ev-terms] }
+account_security:
+  two_fa:
+    {
+      app: 'yes',
+      device_bound: 'yes',
+      national_eid: 'no',
+      checked_on: '2026-11-20',
+      evidence: [ev-terms],
+    }
+trust:
+  certifications:
+    status: 'yes'
+    items: [{ name: ISO/IEC 27001, entity_scope: group }]
+    checked_on: '2026-11-21'
+    evidence: [ev-trust]
+  pen_test:
+    status: published
+    items: [{ firm: Example Security GmbH, date: '2025-04' }]
+    checked_on: '2026-11-21'
+    evidence: [ev-trust]
+  proof_of_reserves:
+    {
+      status: published,
+      method: attestation,
+      latest_date: '2026-11',
+      checked_on: '2026-11-21',
+      evidence: [ev-trust],
+    }

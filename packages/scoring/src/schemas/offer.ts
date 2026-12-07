@@ -10,7 +10,7 @@ import {
   textSchema,
   uniqueList,
 } from './ids.ts';
-import { deskOnlyIssues } from './research.ts';
+import { deskOnlyIssues, partialDateSchema } from './research.ts';
 
 /*
  * products/<category>/<name>/offer.yaml (schema `offer/1`, PF-M1 of the platform): what a product
@@ -42,8 +42,10 @@ export const ENTITY_SCOPES = ['contracting-entity', 'group', 'other'] as const;
 export const OFFER_REASONS = ['needs-test-account', 'page-blocked', 'not-searched', 'not-public'] as const;
 /** How a count was taken. A third-party count never enters the reference (ADR-199, ADR-200). */
 export const COUNT_METHODS = ['public-endpoint', 'provider-list', 'provider-claim'] as const;
-export const PLATFORM_FORMS = ['order-book', 'broker', 'bank-app', 'hybrid'] as const;
-export const ACCOUNT_TYPES = ['individual', 'business'] as const;
+/** `payment-app`: crypto inside a payments or e-money app (a wallet, a card, transfers), no bank account. */
+export const PLATFORM_FORMS = ['order-book', 'broker', 'bank-app', 'payment-app', 'hybrid'] as const;
+/** `retirement`: a tax-advantaged retirement account (an IRA); `trust`: an account held by a trust. */
+export const ACCOUNT_TYPES = ['individual', 'business', 'retirement', 'trust'] as const;
 export const COLD_STORAGE_QUALIFIERS = ['at-least', 'more-than'] as const;
 export const BUG_BOUNTY_TYPES = ['paid', 'disclosure'] as const;
 export const POR_METHODS = ['merkle', 'attestation', 'on-chain-wallets', 'other'] as const;
@@ -63,7 +65,7 @@ export const POR_USER_SCOPES = ['full', 'partial', 'unknown'] as const;
 export const STATEMENT_ACCESS = ['free', 'paid'] as const;
 
 /** The trading products, which may carry asset and pair counts and a maximum leverage. */
-export const TRADING_PRODUCTS = ['spot', 'margin', 'perpetuals', 'futures', 'options'] as const;
+export const TRADING_PRODUCTS = ['spot', 'margin', 'perpetuals', 'futures', 'options', 'cfds'] as const;
 /** The other products, by status only. */
 export const SERVICE_PRODUCTS = [
   'staking',
@@ -75,6 +77,8 @@ export const SERVICE_PRODUCTS = [
   'launchpad',
   'card',
   'recurring_buy',
+  'loans',
+  'leveraged_tokens',
 ] as const;
 export const ACCOUNT_SECURITY_FACTS = [
   'two_fa_mandatory',
@@ -131,7 +135,7 @@ const subField = z.enum(SUB_FIELD_STATUSES).optional();
 /** The shared tail of every leaf fact. */
 const scopeTail = {
   scope: z.enum(OFFER_SCOPES).optional(),
-  /** Only with `scope: region`. */
+  /** Only with `scope: region`; without it the region is not named ("eligible countries"). */
   region: offerRegionSchema.optional(),
 };
 const factTail = { checked_on: dateSchema, evidence: evidenceRefs };
@@ -171,9 +175,6 @@ function checkLeaf(fact: LeafInput, ctx: z.core.$RefinementCtx, rules: LeafRules
     ctx.addIssue({ code: 'custom', message, path });
   if (fact.region !== undefined && fact.scope !== 'region') {
     issue(['region'], 'only with scope region');
-  }
-  if (fact.scope === 'region' && fact.region === undefined) {
-    issue(['region'], 'required with scope region');
   }
   const status = fact.status;
   if (status === undefined) {
@@ -228,17 +229,6 @@ function checkFlatAmount(
   }
 }
 
-/** `entity_scope` says which entity `entity` is: only with it. */
-function checkEntityScope(
-  value: { readonly entity?: string | undefined; readonly entity_scope?: string | undefined },
-  ctx: z.core.$RefinementCtx,
-  path: readonly PropertyKey[] = [],
-): void {
-  if (value.entity_scope !== undefined && value.entity === undefined) {
-    ctx.addIssue({ code: 'custom', message: 'only with entity', path: [...path, 'entity_scope'] });
-  }
-}
-
 /** Reports a list entry whose key (built by `key`) repeats an earlier one. */
 function checkUniqueBy<T>(
   list: readonly T[],
@@ -286,7 +276,7 @@ export const offerProfileSchema = z.strictObject({
   founded: valueFact(
     z
       .int({ error: 'must be a year' })
-      .min(1990, { error: 'must be 1990 or later' })
+      .min(1400, { error: 'must be 1400 or later' })
       .max(2100, { error: 'must be 2100 or earlier' }),
   ).optional(),
   form: valueFact(z.enum(PLATFORM_FORMS)).optional(),
@@ -304,30 +294,45 @@ export const offerProfileSchema = z.strictObject({
 // ---------------------------------------------------------------------------------------------
 // breadth
 
-/** A count of assets or pairs: an integer, or null with the provider's claim. */
+/**
+ * A count of assets or pairs: an integer, or null with the provider's claim. Without a count
+ * (`status: unknown` or `not-found`, with a reason) it carries no value, method or filter.
+ */
 export const offerCountSchema = z
   .strictObject({
-    value: countSchema.nullable(),
+    status: z.enum(UNASSERTED_STATUSES).optional(),
+    reason: z.enum(OFFER_REASONS).optional(),
+    value: countSchema.nullable().optional(),
     claim: textSchema.optional(),
-    method: z.enum(COUNT_METHODS, {
-      error: (issue) =>
-        issue.input === 'third-party'
-          ? 'third-party counts never enter the reference (ADR-199, ADR-200)'
-          : undefined,
-    }),
+    method: z
+      .enum(COUNT_METHODS, {
+        error: (issue) =>
+          issue.input === 'third-party'
+            ? 'third-party counts never enter the reference (ADR-199, ADR-200)'
+            : undefined,
+      })
+      .optional(),
     /** Whether the count is filtered to what the rated market can trade. */
-    market_filtered: z.boolean(),
+    market_filtered: z.boolean().optional(),
     ...scopeTail,
     ...factTail,
   })
   .superRefine((fact, ctx) => {
     checkLeaf(fact as unknown as LeafInput, ctx);
+    const issue = (key: string, message: string) =>
+      ctx.addIssue({ code: 'custom', message, path: [key] });
+    if (fact.status !== undefined) {
+      for (const key of ['value', 'method', 'market_filtered'] as const) {
+        if (fact[key] !== undefined) issue(key, `only without status ${fact.status}`);
+      }
+      return;
+    }
+    if (fact.reason !== undefined) issue('reason', 'only with status unknown or not-found');
+    if (fact.value === undefined) issue('value', 'required without a status (null with a claim)');
+    if (fact.method === undefined) issue('method', 'required with a count');
+    if (fact.market_filtered === undefined) issue('market_filtered', 'required with a count');
     if (fact.value === null && fact.claim === undefined) {
-      ctx.addIssue({
-        code: 'custom',
-        message: "required when value is null (the provider's own words)",
-        path: ['claim'],
-      });
+      issue('claim', "required when value is null (the provider's own words)");
     }
   });
 
@@ -427,6 +432,8 @@ export const offerProductsSchema = z.strictObject({
   perpetuals: tradingProductSchema.optional(),
   futures: tradingProductSchema.optional(),
   options: tradingProductSchema.optional(),
+  /** Contracts for difference on crypto: a derivative, never the asset itself. */
+  cfds: tradingProductSchema.optional(),
   staking: serviceProductSchema.optional(),
   earn: serviceProductSchema.optional(),
   p2p: serviceProductSchema.optional(),
@@ -436,6 +443,9 @@ export const offerProductsSchema = z.strictObject({
   launchpad: serviceProductSchema.optional(),
   card: serviceProductSchema.optional(),
   recurring_buy: serviceProductSchema.optional(),
+  /** Loans against crypto collateral. */
+  loans: serviceProductSchema.optional(),
+  leveraged_tokens: serviceProductSchema.optional(),
   api: apiProductSchema.optional(),
 });
 
@@ -499,7 +509,16 @@ export const offerFeesSchema = z.strictObject({
 // access and account security
 
 const APP_FIELDS = ['ios', 'android', 'web', 'desktop'] as const;
-const TWO_FA_FIELDS = ['app', 'sms', 'email', 'hardware_key', 'passkey'] as const;
+/** `device_bound`: approval in the provider's own app on an enrolled device; `national_eid`: a national eID (BankID, MitID). */
+const TWO_FA_FIELDS = [
+  'app',
+  'sms',
+  'email',
+  'hardware_key',
+  'passkey',
+  'device_bound',
+  'national_eid',
+] as const;
 const languageList = uniqueList(
   z.string().regex(/^[a-z]{2,3}$/, { error: 'must be a BCP 47 primary language tag (en, de)' }),
 ).min(1, { error: 'must name at least one language' });
@@ -534,6 +553,8 @@ export const offerAccountSecuritySchema = z.strictObject({
       email: subField,
       hardware_key: subField,
       passkey: subField,
+      device_bound: subField,
+      national_eid: subField,
       ...scopeTail,
       ...factTail,
     })
@@ -564,10 +585,7 @@ const insuranceItemSchema = z
     entity: textSchema.optional(),
     entity_scope: z.enum(ENTITY_SCOPES).optional(),
   })
-  .superRefine((item, ctx) => {
-    checkFlatAmount(item, ctx);
-    checkEntityScope(item, ctx);
-  });
+  .superRefine((item, ctx) => checkFlatAmount(item, ctx));
 
 const certificationItemSchema = z
   .strictObject({
@@ -577,8 +595,7 @@ const certificationItemSchema = z
     entity_scope: z.enum(ENTITY_SCOPES).optional(),
     auditor: firmNameSchema.optional(),
     period: textSchema.optional(),
-  })
-  .superRefine((item, ctx) => checkEntityScope(item, ctx));
+  });
 
 export const offerTrustSchema = z.strictObject({
   cold_storage_share: statusFact(
@@ -638,7 +655,8 @@ export const offerTrustSchema = z.strictObject({
         .array(
           z.strictObject({
             firm: firmNameSchema.optional(),
-            date: dateSchema.optional(),
+            /** Reduced precision as published (`'2024'`, `'2024-04'`): no day is invented. */
+            date: partialDateSchema.optional(),
             report_public: z.boolean().optional(),
             url: httpUrlSchema.optional(),
           }),
@@ -690,7 +708,8 @@ export const offerTrustSchema = z.strictObject({
     {
       method: z.enum(POR_METHODS).optional(),
       auditor: firmNameSchema.optional(),
-      latest_date: dateSchema.optional(),
+      /** Reduced precision as published (`'2026-11'`). */
+      latest_date: partialDateSchema.optional(),
       cadence: z.enum(POR_CADENCES).optional(),
       liabilities_covered: subField,
       ownership_proof: subField,
@@ -722,9 +741,7 @@ export const offerTrustSchema = z.strictObject({
     entity: textSchema.optional(),
     entity_scope: z.enum(ENTITY_SCOPES).optional(),
     access: z.enum(STATEMENT_ACCESS).optional(),
-  })
-    .superRefine((fact, ctx) => checkEntityScope(fact, ctx))
-    .optional(),
+  }).optional(),
 });
 
 // ---------------------------------------------------------------------------------------------

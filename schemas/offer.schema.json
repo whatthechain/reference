@@ -29,7 +29,7 @@
           "properties": {
             "value": {
               "type": "integer",
-              "minimum": 1990,
+              "minimum": 1400,
               "maximum": 2100
             },
             "checked_on": {
@@ -62,6 +62,7 @@
                 "order-book",
                 "broker",
                 "bank-app",
+                "payment-app",
                 "hybrid"
               ]
             },
@@ -263,6 +264,22 @@
         "spot_assets": {
           "type": "object",
           "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "not-found",
+                "unknown"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "needs-test-account",
+                "page-blocked",
+                "not-searched",
+                "not-public"
+              ]
+            },
             "value": {
               "anyOf": [
                 {
@@ -317,9 +334,6 @@
             }
           },
           "required": [
-            "value",
-            "method",
-            "market_filtered",
             "checked_on",
             "evidence"
           ],
@@ -328,6 +342,22 @@
         "spot_pairs": {
           "type": "object",
           "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "not-found",
+                "unknown"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "needs-test-account",
+                "page-blocked",
+                "not-searched",
+                "not-public"
+              ]
+            },
             "value": {
               "anyOf": [
                 {
@@ -382,9 +412,6 @@
             }
           },
           "required": [
-            "value",
-            "method",
-            "market_filtered",
             "checked_on",
             "evidence"
           ],
@@ -893,6 +920,78 @@
           "additionalProperties": false
         },
         "options": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "not-found",
+                "unknown"
+              ]
+            },
+            "assets": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "pairs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "max_leverage": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "entity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "market",
+                "region",
+                "global"
+              ]
+            },
+            "region": {
+              "type": "string",
+              "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "needs-test-account",
+                "page-blocked",
+                "not-searched",
+                "not-public"
+              ]
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "checked_on",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "cfds": {
           "type": "object",
           "properties": {
             "status": {
@@ -1486,6 +1585,122 @@
           ],
           "additionalProperties": false
         },
+        "loans": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "not-found",
+                "unknown"
+              ]
+            },
+            "entity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "market",
+                "region",
+                "global"
+              ]
+            },
+            "region": {
+              "type": "string",
+              "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "needs-test-account",
+                "page-blocked",
+                "not-searched",
+                "not-public"
+              ]
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "checked_on",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "leveraged_tokens": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "not-found",
+                "unknown"
+              ]
+            },
+            "entity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "market",
+                "region",
+                "global"
+              ]
+            },
+            "region": {
+              "type": "string",
+              "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "needs-test-account",
+                "page-blocked",
+                "not-searched",
+                "not-public"
+              ]
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "checked_on",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
         "api": {
           "type": "object",
           "properties": {
@@ -1943,7 +2158,9 @@
                 "type": "string",
                 "enum": [
                   "individual",
-                  "business"
+                  "business",
+                  "retirement",
+                  "trust"
                 ]
               },
               "uniqueItems": true
@@ -2015,6 +2232,24 @@
               ]
             },
             "passkey": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "not-found",
+                "unknown"
+              ]
+            },
+            "device_bound": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "not-found",
+                "unknown"
+              ]
+            },
+            "national_eid": {
               "type": "string",
               "enum": [
                 "yes",
@@ -2905,8 +3140,8 @@
                   },
                   "date": {
                     "type": "string",
-                    "format": "date",
-                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\\d|3[01]))?)?$",
+                    "description": "ISO 8601 reduced precision: YYYY, YYYY-MM or YYYY-MM-DD (a calendar date)."
                   },
                   "report_public": {
                     "type": "boolean"
@@ -3198,8 +3433,8 @@
             },
             "latest_date": {
               "type": "string",
-              "format": "date",
-              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\\d|3[01]))?)?$",
+              "description": "ISO 8601 reduced precision: YYYY, YYYY-MM or YYYY-MM-DD (a calendar date)."
             },
             "cadence": {
               "type": "string",
@@ -3787,7 +4022,7 @@
                 "properties": {
                   "value": {
                     "type": "integer",
-                    "minimum": 1990,
+                    "minimum": 1400,
                     "maximum": 2100
                   },
                   "checked_on": {
@@ -3820,6 +4055,7 @@
                       "order-book",
                       "broker",
                       "bank-app",
+                      "payment-app",
                       "hybrid"
                     ]
                   },
@@ -4021,6 +4257,22 @@
               "spot_assets": {
                 "type": "object",
                 "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "not-found",
+                      "unknown"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "needs-test-account",
+                      "page-blocked",
+                      "not-searched",
+                      "not-public"
+                    ]
+                  },
                   "value": {
                     "anyOf": [
                       {
@@ -4075,9 +4327,6 @@
                   }
                 },
                 "required": [
-                  "value",
-                  "method",
-                  "market_filtered",
                   "checked_on",
                   "evidence"
                 ],
@@ -4086,6 +4335,22 @@
               "spot_pairs": {
                 "type": "object",
                 "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "not-found",
+                      "unknown"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "needs-test-account",
+                      "page-blocked",
+                      "not-searched",
+                      "not-public"
+                    ]
+                  },
                   "value": {
                     "anyOf": [
                       {
@@ -4140,9 +4405,6 @@
                   }
                 },
                 "required": [
-                  "value",
-                  "method",
-                  "market_filtered",
                   "checked_on",
                   "evidence"
                 ],
@@ -4651,6 +4913,78 @@
                 "additionalProperties": false
               },
               "options": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "not-found",
+                      "unknown"
+                    ]
+                  },
+                  "assets": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "pairs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "max_leverage": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "entity": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "market",
+                      "region",
+                      "global"
+                    ]
+                  },
+                  "region": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "needs-test-account",
+                      "page-blocked",
+                      "not-searched",
+                      "not-public"
+                    ]
+                  },
+                  "checked_on": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "status",
+                  "checked_on",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "cfds": {
                 "type": "object",
                 "properties": {
                   "status": {
@@ -5244,6 +5578,122 @@
                 ],
                 "additionalProperties": false
               },
+              "loans": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "not-found",
+                      "unknown"
+                    ]
+                  },
+                  "entity": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "market",
+                      "region",
+                      "global"
+                    ]
+                  },
+                  "region": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "needs-test-account",
+                      "page-blocked",
+                      "not-searched",
+                      "not-public"
+                    ]
+                  },
+                  "checked_on": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "status",
+                  "checked_on",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "leveraged_tokens": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "not-found",
+                      "unknown"
+                    ]
+                  },
+                  "entity": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "market",
+                      "region",
+                      "global"
+                    ]
+                  },
+                  "region": {
+                    "type": "string",
+                    "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "needs-test-account",
+                      "page-blocked",
+                      "not-searched",
+                      "not-public"
+                    ]
+                  },
+                  "checked_on": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "status",
+                  "checked_on",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
               "api": {
                 "type": "object",
                 "properties": {
@@ -5701,7 +6151,9 @@
                       "type": "string",
                       "enum": [
                         "individual",
-                        "business"
+                        "business",
+                        "retirement",
+                        "trust"
                       ]
                     },
                     "uniqueItems": true
@@ -5773,6 +6225,24 @@
                     ]
                   },
                   "passkey": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "not-found",
+                      "unknown"
+                    ]
+                  },
+                  "device_bound": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "not-found",
+                      "unknown"
+                    ]
+                  },
+                  "national_eid": {
                     "type": "string",
                     "enum": [
                       "yes",
@@ -6663,8 +7133,8 @@
                         },
                         "date": {
                           "type": "string",
-                          "format": "date",
-                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                          "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\\d|3[01]))?)?$",
+                          "description": "ISO 8601 reduced precision: YYYY, YYYY-MM or YYYY-MM-DD (a calendar date)."
                         },
                         "report_public": {
                           "type": "boolean"
@@ -6956,8 +7426,8 @@
                   },
                   "latest_date": {
                     "type": "string",
-                    "format": "date",
-                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\\d|3[01]))?)?$",
+                    "description": "ISO 8601 reduced precision: YYYY, YYYY-MM or YYYY-MM-DD (a calendar date)."
                   },
                   "cadence": {
                     "type": "string",

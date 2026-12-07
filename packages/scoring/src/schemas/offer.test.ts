@@ -113,19 +113,19 @@ describe('offer: refusals', () => {
     ]);
   });
 
-  it('refuses a region without scope region, and scope region without a region', () => {
+  it('refuses a region without scope region and a region that is not EEA, EU or a country', () => {
     expect(
       messages(
         offer({
           products: {
             spot: fact({ region: 'EEA' }),
             margin: fact({ scope: 'region' }),
+            futures: fact({ scope: 'region', region: 'EU' }),
             staking: fact({ scope: 'region', region: 'Europe' }),
           },
         }),
       ),
     ).toEqual([
-      'products.margin.region: required with scope region',
       'products.spot.region: only with scope region',
       'products.staking.region: must be EEA, EU or an ISO 3166-1 alpha-2 code',
     ]);
@@ -193,7 +193,7 @@ describe('offer: refusals', () => {
     ]);
   });
 
-  it('refuses a person where a firm belongs, and an entity scope without an entity', () => {
+  it('refuses a person where a firm belongs, and takes an entity scope without an entity', () => {
     expect(
       messages(
         offer({
@@ -210,9 +210,6 @@ describe('offer: refusals', () => {
       ),
     ).toEqual([
       'trust.certifications.items[0].auditor: must be a firm, not a person (no personal title)',
-      'trust.certifications.items[0].entity_scope: only with entity',
-      'trust.financial_statements.entity_scope: only with entity',
-      'trust.insurance.items[0].entity_scope: only with entity',
       'trust.insurance.items[0].insurer: must be a firm, not a person (no personal title)',
       'trust.pen_test.items[0].firm: must be a firm, not a person (no personal title)',
     ]);
@@ -238,6 +235,83 @@ describe('offer: refusals', () => {
     ]);
     expect(messages(offer({ breadth: { spot_assets: count({ method: 'scraped' }) } }))).toEqual([
       'breadth.spot_assets.method: Invalid option: expected one of "public-endpoint"|"provider-list"|"provider-claim"',
+    ]);
+  });
+
+  it('takes a count that is unknown with a reason, and refuses a count beside the status', () => {
+    const unknown = { status: 'unknown', reason: 'page-blocked', checked_on: DATE, evidence: [] };
+    expect(messages(offer({ breadth: { spot_assets: unknown, spot_pairs: unknown } }))).toEqual([]);
+    expect(
+      messages(
+        offer({
+          breadth: {
+            spot_assets: count({ status: 'not-found', evidence: [] }),
+            spot_pairs: count({ reason: 'not-public' }),
+            top20_coverage: undefined,
+          },
+        }),
+      ),
+    ).toEqual([
+      'breadth.spot_assets.market_filtered: only without status not-found',
+      'breadth.spot_assets.method: only without status not-found',
+      'breadth.spot_assets.value: only without status not-found',
+      'breadth.spot_pairs.reason: only with status unknown or not-found',
+    ]);
+    expect(
+      messages(offer({ breadth: { spot_assets: { checked_on: DATE, evidence: ['ev-1'] } } })),
+    ).toEqual([
+      'breadth.spot_assets.market_filtered: required with a count',
+      'breadth.spot_assets.method: required with a count',
+      'breadth.spot_assets.value: required without a status (null with a claim)',
+    ]);
+    expect(
+      messages(offer({ breadth: { spot_assets: { status: 'yes', checked_on: DATE, evidence: [] } } })),
+    ).toEqual([
+      'breadth.spot_assets.status: Invalid option: expected one of "not-found"|"unknown"',
+    ]);
+  });
+
+  it('takes the desk values of 7 Dec 2026: products, 2FA, forms, account types, dates, years', () => {
+    expect(
+      messages(
+        offer({
+          profile: { founded: value(1974), form: value('payment-app') },
+          products: {
+            cfds: fact({ max_leverage: 2 }),
+            loans: fact(),
+            leveraged_tokens: fact({ status: 'no' }),
+          },
+          access: { account_types: value(['individual', 'retirement', 'trust']) },
+          account_security: {
+            two_fa: { device_bound: 'yes', national_eid: 'yes', checked_on: DATE, evidence: ['ev-1'] },
+          },
+          trust: {
+            pen_test: fact({
+              status: 'published',
+              items: [{ date: '2024-04' }, { date: '2022' }, { date: '2025-02-14' }],
+            }),
+            proof_of_reserves: fact({ status: 'published', latest_date: '2026-11' }),
+          },
+        }),
+      ),
+    ).toEqual([]);
+    expect(
+      messages(
+        offer({
+          profile: { founded: value(1399), form: value('wallet') },
+          access: { account_types: value(['other']) },
+          trust: {
+            pen_test: fact({ status: 'published', items: [{ date: '2024-13' }] }),
+            proof_of_reserves: fact({ status: 'published', latest_date: '2026-02-30' }),
+          },
+        }),
+      ),
+    ).toEqual([
+      'access.account_types.value[0]: Invalid option: expected one of "individual"|"business"|"retirement"|"trust"',
+      'profile.form.value: Invalid option: expected one of "order-book"|"broker"|"bank-app"|"payment-app"|"hybrid"',
+      'profile.founded.value: must be 1400 or later',
+      'trust.pen_test.items[0].date: must be a date (YYYY, YYYY-MM or YYYY-MM-DD)',
+      'trust.proof_of_reserves.latest_date: must be a date (YYYY, YYYY-MM or YYYY-MM-DD)',
     ]);
   });
 
@@ -285,9 +359,9 @@ describe('offer: refusals', () => {
     expect(
       messages(offer({ access: { apps: { ios: 'unknown', checked_on: DATE, evidence: [] } } })),
     ).toEqual([]);
-    expect(messages(offer({ profile: { founded: value(1989, { evidence: [] }) } }))).toEqual([
+    expect(messages(offer({ profile: { founded: value(1399, { evidence: [] }) } }))).toEqual([
       'profile.founded.evidence: must cite at least one evidence item',
-      'profile.founded.value: must be 1990 or later',
+      'profile.founded.value: must be 1400 or later',
     ]);
   });
 
