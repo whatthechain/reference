@@ -226,6 +226,7 @@ describe('loadSensitivityProducts', () => {
       'not-applicable',
       'on-ramps',
       'privacy-assets',
+      'products',
       'publication',
       'publication-brokers',
       'research-data',
@@ -286,7 +287,7 @@ describe('cli sensitivity', () => {
     // Each catalogue of the newest version gets its section (changed, unchanged or new).
     for (const catalogue of catalogues) expect(result.out).toContain(`### \`${catalogue}\` (`);
     expect(result.out).toContain(
-      'Not compared (no catalogue in either version): `brokers`, `privacy-assets`.',
+      'Not compared (no catalogue in either version): `privacy-assets`.',
     );
     // Deterministic: a second run is identical.
     expect(run(['sensitivity', '--root', REFERENCE_ROOT]).out).toBe(result.out);
