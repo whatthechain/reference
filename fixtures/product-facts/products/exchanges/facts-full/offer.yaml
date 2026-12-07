@@ -1,0 +1,308 @@
+# Fixture offer (PF-M1): every section. Fictional figures. Test data only: never part of a release.
+product_id: exchanges/facts-full
+schema: offer/1
+as_of: '2026-12-07'
+market: DE
+profile:
+  founded: { value: 2017, checked_on: '2026-11-22', evidence: [ev-register] }
+  form: { value: order-book, checked_on: '2026-11-20', evidence: [ev-terms] }
+  custodial: { status: 'yes', checked_on: '2026-11-20', evidence: [ev-terms] }
+  own_token: { status: 'yes', symbol: FFX, checked_on: '2026-11-20', evidence: [ev-terms] }
+  terms_url:
+    { value: https://facts-full.example/terms, checked_on: '2026-11-20', evidence: [ev-terms] }
+  help_url:
+    { value: https://facts-full.example/help, checked_on: '2026-11-21', evidence: [ev-help] }
+breadth:
+  spot_assets:
+    value: 240
+    method: public-endpoint
+    market_filtered: true
+    checked_on: '2026-11-21'
+    evidence: [ev-api]
+  spot_pairs:
+    value: 410
+    method: public-endpoint
+    market_filtered: false
+    scope: global
+    checked_on: '2026-11-21'
+    evidence: [ev-api]
+  fiat_currencies: { value: [EUR, GBP], checked_on: '2026-11-20', evidence: [ev-fees] }
+  top20_coverage: { value: 17, of: 20, checked_on: '2026-11-21', evidence: [ev-api] }
+payment_rails:
+  deposit:
+    - { rail: sepa, currency: EUR, status: 'yes', checked_on: '2026-11-20', evidence: [ev-fees] }
+    - {
+        rail: sepa-instant,
+        currency: EUR,
+        status: 'yes',
+        checked_on: '2026-11-20',
+        evidence: [ev-fees],
+      }
+    - { rail: card, currency: EUR, status: 'yes', checked_on: '2026-11-20', evidence: [ev-fees] }
+    - { rail: paypal, currency: EUR, status: 'no', checked_on: '2026-11-20', evidence: [ev-fees] }
+  withdrawal:
+    - { rail: sepa, currency: EUR, status: 'yes', checked_on: '2026-11-20', evidence: [ev-fees] }
+    - {
+        rail: card,
+        currency: EUR,
+        status: not-found,
+        reason: not-public,
+        checked_on: '2026-11-20',
+        evidence: [],
+      }
+products:
+  spot:
+    {
+      status: 'yes',
+      assets: 240,
+      pairs: 410,
+      checked_on: '2026-11-21',
+      evidence: [ev-terms, ev-api],
+    }
+  margin:
+    {
+      status: 'yes',
+      max_leverage: 5,
+      entity: Facts Full Markets Ltd,
+      checked_on: '2026-11-20',
+      evidence: [ev-terms],
+    }
+  perpetuals:
+    {
+      status: 'yes',
+      max_leverage: 50,
+      scope: region,
+      region: EEA,
+      checked_on: '2026-11-20',
+      evidence: [ev-terms],
+    }
+  futures: { status: 'no', checked_on: '2026-11-20', evidence: [ev-terms] }
+  options: { status: unknown, reason: needs-test-account, checked_on: '2026-11-20', evidence: [] }
+  staking: { status: 'yes', checked_on: '2026-11-20', evidence: [ev-terms] }
+  earn: { status: 'yes', checked_on: '2026-11-20', evidence: [ev-terms] }
+  p2p: { status: 'no', checked_on: '2026-11-20', evidence: [ev-terms] }
+  otc: { status: 'yes', checked_on: '2026-11-20', evidence: [ev-terms] }
+  copy_trading: { status: 'no', checked_on: '2026-11-20', evidence: [ev-terms] }
+  trading_bots: { status: 'yes', checked_on: '2026-11-20', evidence: [ev-terms] }
+  launchpad: { status: not-found, reason: not-searched, checked_on: '2026-11-20', evidence: [] }
+  card:
+    {
+      status: 'yes',
+      entity: Facts Full Payments Ltd,
+      checked_on: '2026-11-20',
+      evidence: [ev-terms],
+    }
+  recurring_buy: { status: 'yes', checked_on: '2026-11-20', evidence: [ev-terms] }
+  api:
+    status: 'yes'
+    rest: 'yes'
+    websocket: 'yes'
+    fix: 'no'
+    tickers: 'yes'
+    orderbook: 'yes'
+    trades_history: 'yes'
+    ohlc: 'yes'
+    trading: 'yes'
+    docs_url: https://facts-full.example/api
+    checked_on: '2026-11-21'
+    evidence: [ev-api]
+fees:
+  trading:
+    - label: Tier 1
+      assets: all
+      volume_from: { amount: 0, currency: EUR }
+      maker_pct: 0.2
+      taker_pct: 0.3
+      checked_on: '2026-11-20'
+      evidence: [ev-fees]
+    - label: Tier 2
+      assets: all
+      volume_from: { amount: 50000, currency: EUR }
+      maker_pct: 0.1
+      taker_pct: 0.2
+      checked_on: '2026-11-20'
+      evidence: [ev-fees]
+    - label: Stablecoin pairs
+      assets: [USDC, USDT]
+      volume_from: { amount: 0, currency: EUR }
+      maker_pct: -0.01
+      taker_pct: 0.05
+      checked_on: '2026-11-20'
+      evidence: [ev-fees]
+  withdrawal:
+    - {
+        asset: BTC,
+        network: bitcoin,
+        fee: '0.0001',
+        unit: BTC,
+        checked_on: '2026-11-20',
+        evidence: [ev-fees],
+      }
+    - {
+        asset: USDC,
+        network: ethereum,
+        fee: '2.5',
+        unit: USDC,
+        checked_on: '2026-11-20',
+        evidence: [ev-fees],
+      }
+    - {
+        asset: USDC,
+        network: solana,
+        fee: '0.5',
+        unit: USDC,
+        checked_on: '2026-11-20',
+        evidence: [ev-fees],
+      }
+  deposit:
+    - { rail: sepa, fee_pct: 0, checked_on: '2026-11-20', evidence: [ev-fees] }
+    - {
+        rail: card,
+        fee_pct: 1.5,
+        fee_fixed: { amount: 0.3, currency: EUR },
+        checked_on: '2026-11-20',
+        evidence: [ev-fees],
+      }
+access:
+  apps:
+    {
+      ios: 'yes',
+      android: 'yes',
+      web: 'yes',
+      desktop: 'no',
+      checked_on: '2026-11-21',
+      evidence: [ev-help],
+    }
+  languages: { value: [en, de, fr], checked_on: '2026-11-21', evidence: [ev-help] }
+  support_languages: { value: [en, de], checked_on: '2026-11-21', evidence: [ev-help] }
+  account_types: { value: [individual, business], checked_on: '2026-11-21', evidence: [ev-help] }
+account_security:
+  two_fa:
+    app: 'yes'
+    sms: 'yes'
+    email: 'no'
+    hardware_key: 'yes'
+    passkey: unknown
+    checked_on: '2026-11-21'
+    evidence: [ev-help]
+  two_fa_mandatory: { status: 'yes', checked_on: '2026-11-21', evidence: [ev-help] }
+  withdrawal_allowlist: { status: 'yes', checked_on: '2026-11-21', evidence: [ev-help] }
+  withdrawal_lock: { status: 'yes', checked_on: '2026-11-21', evidence: [ev-help] }
+  withdrawal_lock_after_change: { status: 'yes', checked_on: '2026-11-21', evidence: [ev-help] }
+  anti_phishing_code: { status: 'yes', checked_on: '2026-11-21', evidence: [ev-help] }
+  device_management: { status: 'yes', checked_on: '2026-11-21', evidence: [ev-help] }
+  login_notifications: { status: 'yes', checked_on: '2026-11-21', evidence: [ev-help] }
+  password_rules:
+    { status: unknown, reason: needs-test-account, checked_on: '2026-11-21', evidence: [] }
+trust:
+  cold_storage_share:
+    status: claimed
+    value_pct: 95
+    value_qualifier: at-least
+    claim: Fictional. At least 95 % of customer assets are held offline.
+    checked_on: '2026-11-22'
+    evidence: [ev-trust]
+  custodians:
+    status: 'yes'
+    items: [{ name: Example Custody AG, role: Cold storage custodian }]
+    checked_on: '2026-11-22'
+    evidence: [ev-trust]
+  insurance:
+    status: published
+    items:
+      - cover: Fictional. Assets in hot wallets.
+        amount: 50000000
+        currency: EUR
+        insurer: Example Insurance SE
+        entity: Facts Full Markets Ltd
+        entity_scope: contracting-entity
+    checked_on: '2026-11-22'
+    evidence: [ev-trust]
+  account_guarantee: { status: 'no', checked_on: '2026-11-22', evidence: [ev-trust] }
+  protection_fund:
+    status: claimed
+    name: Fictional Protection Fund
+    amount: 100000000
+    currency: USDC
+    claim: Fictional. A fund of 100 million USDC protects users.
+    checked_on: '2026-11-22'
+    evidence: [ev-trust]
+  pen_test:
+    status: published
+    items:
+      [
+        {
+          firm: Example Security GmbH,
+          date: '2026-06-30',
+          report_public: true,
+          url: https://facts-full.example/pentest,
+        },
+      ]
+    checked_on: '2026-11-22'
+    evidence: [ev-trust]
+  bug_bounty:
+    status: 'yes'
+    type: paid
+    platform: Example Bounty Platform
+    min_payout: { amount: 100, currency: USD }
+    max_payout: { amount: 1000000, currency: USD }
+    last_updated: '2026-10-01'
+    url: https://facts-full.example/bounty
+    checked_on: '2026-11-22'
+    evidence: [ev-trust]
+  certifications:
+    status: 'yes'
+    items:
+      - name: ISO/IEC 27001
+        entity: Facts Full Markets Ltd
+        entity_scope: contracting-entity
+        auditor: Example Audit LLP
+        period: '2026'
+    checked_on: '2026-11-22'
+    evidence: [ev-trust]
+  proof_of_reserves:
+    status: published
+    method: merkle
+    auditor: Example Audit LLP
+    latest_date: '2026-10-31'
+    cadence: monthly
+    liabilities_covered: 'yes'
+    ownership_proof: 'yes'
+    inclusion_check: 'yes'
+    assets_covered: { count: 2, list: [BTC, ETH] }
+    report_access: public
+    wallet_addresses_published: 'yes'
+    user_scope: full
+    asset_composition: { stablecoin_share_pct: 0, own_token_share_pct: 0 }
+    url: https://facts-full.example/por
+    checked_on: '2026-11-22'
+    evidence: [ev-por]
+  listing_policy: { status: published, checked_on: '2026-11-22', evidence: [ev-trust] }
+  leadership_disclosed: { status: 'yes', checked_on: '2026-11-22', evidence: [ev-register] }
+  ownership_disclosed: { status: 'yes', checked_on: '2026-11-22', evidence: [ev-register] }
+  team_page:
+    {
+      status: 'yes',
+      url: https://facts-full.example/team,
+      checked_on: '2026-11-22',
+      evidence: [ev-trust],
+    }
+  status_page:
+    {
+      status: 'yes',
+      url: https://status.facts-full.example,
+      checked_on: '2026-11-22',
+      evidence: [ev-trust],
+    }
+  financial_statements:
+    status: published
+    latest_period: '2025'
+    entity: Facts Full Markets Ltd
+    entity_scope: contracting-entity
+    access: free
+    checked_on: '2026-11-22'
+    evidence: [ev-register]
+by_market:
+  GB:
+    products:
+      staking: { status: 'no', checked_on: '2026-11-23', evidence: [ev-gb] }

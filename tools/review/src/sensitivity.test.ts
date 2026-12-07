@@ -226,6 +226,7 @@ describe('loadSensitivityProducts', () => {
       'not-applicable',
       'on-ramps',
       'privacy-assets',
+      'product-facts',
       'products',
       'publication',
       'publication-brokers',

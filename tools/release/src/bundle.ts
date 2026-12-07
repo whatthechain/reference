@@ -16,6 +16,7 @@ import {
   type BundleMethodTranslation,
   type EventsFile,
   type MethodTranslations,
+  type OfferFile,
   type TrafficFile,
 } from '@whatthechain/scoring/schemas';
 import { compareText, loadValidTree, type Content, type Loaded } from './content.ts';
@@ -188,9 +189,11 @@ function countryData(content: Content): Partial<BundleLibrary> {
 }
 
 /**
- * The research data of the scored products (RD-M1): events, measurement protocols and series,
- * traffic summaries. Each key only when it has entries, so a tree without them bundles
- * byte-identically to before. Protocols only when a bundled series uses them.
+ * The research data of the scored products (RD-M1) and their product facts (PF-M1): events,
+ * measurement protocols, series and snapshots, traffic summaries and offers. Each key only when it
+ * has entries, so a tree without them bundles byte-identically to before. A measurement file's
+ * series go to `measurements` and its snapshots to `measurement_snapshots`; protocols only when a
+ * bundled series or snapshot uses them.
  */
 function researchData(
   content: Content,
@@ -198,22 +201,41 @@ function researchData(
     readonly id: string;
     readonly events: Loaded<EventsFile> | undefined;
     readonly traffic: Loaded<TrafficFile> | undefined;
+    readonly offer: Loaded<OfferFile> | undefined;
   }[],
 ): Partial<BundleLibrary> {
   const scored = new Set(products.map((entry) => entry.id));
   const events = products.flatMap((entry) => (entry.events ? [entry.events.data] : []));
   const traffic = products.flatMap((entry) => (entry.traffic ? [entry.traffic.data] : []));
-  const measurements = content.measurements
+  const offers = products.flatMap((entry) => (entry.offer ? [entry.offer.data] : []));
+  const files = content.measurements
     .map((entry) => entry.data)
     .filter((file) => scored.has(file.product_id))
     .sort((a, b) => compareText(a.protocol, b.protocol) || compareText(a.product_id, b.product_id));
-  const used = new Set(measurements.map((file) => file.protocol));
+  const measurements = files.flatMap(({ snapshots: _, ...file }) =>
+    file.series === undefined ? [] : [file],
+  );
+  const snapshots = files.flatMap((file) =>
+    file.snapshots === undefined
+      ? []
+      : [
+          {
+            product_id: file.product_id,
+            protocol: file.protocol,
+            protocol_version: file.protocol_version,
+            snapshots: file.snapshots,
+          },
+        ],
+  );
+  const used = new Set(files.map((file) => file.protocol));
   const protocols = sortedById(content.measurementProtocols).filter((entry) => used.has(entry.id));
   return {
     ...(events.length > 0 ? { events } : {}),
     ...(protocols.length > 0 ? { measurement_protocols: protocols } : {}),
     ...(measurements.length > 0 ? { measurements } : {}),
     ...(traffic.length > 0 ? { traffic } : {}),
+    ...(offers.length > 0 ? { offers } : {}),
+    ...(snapshots.length > 0 ? { measurement_snapshots: snapshots } : {}),
   };
 }
 

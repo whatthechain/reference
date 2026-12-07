@@ -1,0 +1,42 @@
+# Fixture asset list (PF-M1): two snapshots from the public endpoint and the summary series. Fictional.
+# Test data only: never part of a release.
+product_id: exchanges/facts-full
+protocol: asset-list
+protocol_version: 1.0.0
+series:
+  - metric: listed_assets
+    unit: count
+    periods:
+      - { start: '2026-12-04', end: '2026-12-04', value: 239 }
+      - { start: '2026-12-05', end: '2026-12-05', value: 240 }
+snapshots:
+  - observed_on: '2026-12-04'
+    source: public-endpoint
+    assets:
+      - symbol: BTC
+        name: Bitcoin
+        pairs: [BTC/EUR]
+        networks: [{ network: bitcoin, withdrawable: true, withdrawal_fee: '0.0001', unit: BTC }]
+      - symbol: USDC
+        name: USD Coin
+        pairs: [USDC/EUR]
+        networks:
+          - { network: ethereum, withdrawable: true, withdrawal_fee: '2.5', unit: USDC }
+          - { network: solana, withdrawable: false }
+  - observed_on: '2026-12-05'
+    source: public-endpoint
+    assets:
+      - symbol: BTC
+        name: Bitcoin
+        pairs: [BTC/EUR, BTC/USDC]
+        networks: [{ network: bitcoin, withdrawable: true, withdrawal_fee: '0.0001', unit: BTC }]
+      - symbol: ETH
+        name: Ether
+        pairs: [ETH/EUR]
+        networks: [{ network: ethereum, withdrawable: true, withdrawal_fee: '0.002', unit: ETH }]
+      - symbol: USDC
+        name: USD Coin
+        pairs: [USDC/EUR]
+        networks:
+          - { network: ethereum, withdrawable: true, withdrawal_fee: '2.5', unit: USDC }
+          - { network: solana, withdrawable: true, withdrawal_fee: '0.5', unit: USDC }

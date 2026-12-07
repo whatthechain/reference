@@ -54,6 +54,13 @@ export function researchTree(): string {
   return root;
 }
 
+/** A copy of fixtures/product-facts (PF-M1: offers, the new measurements and snapshots), with its own sources. */
+export function factsTree(): string {
+  const root = tempDir('tree-pf-');
+  cpSync(join(REPO_ROOT, 'fixtures', 'product-facts'), root, { recursive: true });
+  return root;
+}
+
 export function put(root: string, path: string, text: string): void {
   mkdirSync(dirname(join(root, path)), { recursive: true });
   writeFileSync(join(root, path), text);

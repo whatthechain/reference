@@ -1,0 +1,26 @@
+# Fixture web-security snapshot (PF-M1): every check. Fictional.
+# Test data only: never part of a release.
+product_id: exchanges/facts-full
+protocol: web-security
+protocol_version: 1.0.0
+snapshots:
+  - observed_on: '2026-11-23'
+    domain: facts-full.example
+    checks:
+      tls: { version: '1.2', certificate_valid: true }
+      hsts: present
+      csp: absent
+  - observed_on: '2026-11-30'
+    domain: facts-full.example
+    checks:
+      tls: { version: '1.3', certificate_valid: true }
+      hsts: present
+      csp: present
+      x_frame_options: present
+      referrer_policy: present
+      dnssec: absent
+      spf: present
+      dmarc: { status: present, policy: reject }
+      cdn_waf: { status: present, vendor: Example CDN }
+      cookie_flags: [secure, httponly, samesite]
+      blocklists: { status: not-listed, lists_checked: 4 }

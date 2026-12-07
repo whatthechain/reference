@@ -71,14 +71,85 @@ DESK_ONLY = {"tier", "reach", "desk_ceiling", "gaps"}  # ADR-155: never in a rel
 PERSON_KEYS = {"person", "persons", "individual", "individuals"}
 
 
-def leaks(v, at):  # desk-only keys, person keys and `type: person` anywhere below v
+def leaks(v, at, desk=frozenset(), persons=frozenset()):  # desk-only keys, person keys and `type: person` anywhere below v
     if isinstance(v, list):
-        return [e for i, x in enumerate(v) for e in leaks(x, f"{at}[{i}]")]
+        return [e for i, x in enumerate(v) for e in leaks(x, f"{at}[{i}]", desk, persons)]
     if not isinstance(v, dict):
         return []
-    return [f"{at}.{k}: " + ("desk-only field" if k in DESK_ONLY or k.startswith("reach_") else "natural person")
-            for k, x in v.items() if k in DESK_ONLY or k.startswith("reach_") or k in PERSON_KEYS or (k == "type" and x == "person")] + \
-        [e for k, x in v.items() for e in leaks(x, f"{at}.{k}")]
+    is_desk = lambda k: k in DESK_ONLY or k in desk or k.startswith("reach_")
+    return [f"{at}.{k}: " + ("desk-only field" if is_desk(k) else "natural person")
+            for k, x in v.items() if is_desk(k) or k in PERSON_KEYS or k in persons or (k == "type" and x == "person")] + \
+        [e for k, x in v.items() for e in leaks(x, f"{at}.{k}", desk, persons)]
+
+
+# PF-M1: an offer also refuses the desk's search log and notes, and more keys that would name a person
+OFFER_DESK = {"searched", "note"}
+OFFER_PERSONS = {"founder", "founders", "ceo", "director", "directors", "executive", "executives", "team_members",
+                 "people", "employee", "employees", "contact", "contacts"}
+PROTOCOL_METRICS = {"reported-volume": ["volume_24h"], "reserves": ["reserves_value", "liabilities_value", "reserve_ratio"],
+                    "asset-list": ["listed_assets"], "web-security": []}  # a reported metric only in its protocol
+SNAPSHOT_PAYLOAD = {"web-security": ("domain", "checks"), "asset-list": ("source", "assets")}
+
+
+def dicts(v, at):  # every object below v with its path
+    if isinstance(v, list):
+        return [d for i, x in enumerate(v) for d in dicts(x, f"{at}[{i}]")]
+    if not isinstance(v, dict):
+        return []
+    return [(at, v)] + [d for k, x in v.items() for d in dicts(x, f"{at}.{k}")]
+
+
+def due(day, lag):  # the first day a period ending (or a snapshot taken) on `day` may be published
+    y, m, d = map(int, day.split("-"))
+    return (datetime.date(y, m, d) + datetime.timedelta(days=lag)).isoformat()
+
+
+def check_offers(lib, ev, ids):  # PF-M1: offers of scored products, facts only (never a score input)
+    errors, offers = [], lib.get("offers", [])
+    rated = {a["product_id"]: a.get("rated_for") for a in lib["assessments"]}
+    pids = [f["product_id"] for f in offers]
+    errors += [] if pids == sorted(set(pids)) else ["offers: not sorted by product_id or duplicated"]
+    for f in offers:
+        pid, at = f["product_id"], f"offers.{f['product_id']}"
+        errors += leaks(f, at, OFFER_DESK, OFFER_PERSONS)
+        if pid not in ids:
+            errors.append(f"{at}: unknown product")
+            continue
+        errors += [f"{at}.market: {f['market']} is not the assessment's rated_for {rated.get(pid)}"] if f["market"] != rated.get(pid) else []
+        errors += [f"{at}.by_market.{f['market']}: the file's own market"] if f["market"] in f.get("by_market", {}) else []
+        for where, d in dicts(f, at):
+            errors += [f"{where}: unknown evidence id {r}" for r in d.get("evidence", []) if r not in ev.get(pid, set())]
+            errors += [f"{where}: amount without currency"] if "amount" in d and "currency" not in d else []
+            errors += [f"{where}.method: third-party count (never in the reference)"] if d.get("method") == "third-party" else []
+    return errors
+
+
+def check_snapshots(lib, ids, proto, generated_at):  # PF-M1: dated observations under a snapshot protocol
+    errors, files = [], lib.get("measurement_snapshots", [])
+    keys = [(f["protocol"], f["product_id"]) for f in files]
+    errors += [] if keys == sorted(set(keys)) else ["measurement_snapshots: not sorted by protocol and product_id or duplicated"]
+    for f in files:
+        at, pr = f"measurement_snapshots.{f['protocol']}.{f['product_id']}", proto.get(f["protocol"])
+        errors += leaks(f, at) + ([f"{at}: unknown product"] if f["product_id"] not in ids else [])
+        if pr is None or pr["version"] != f["protocol_version"]:
+            errors.append(f"{at}: protocol {f['protocol']} {f['protocol_version']} not in measurement_protocols")
+            continue
+        errors += [f"{at}: protocol {f['protocol']} is not a snapshot protocol"] if pr.get("kind", "series") != "snapshot" else []
+        own = SNAPSHOT_PAYLOAD.get(f["protocol"])
+        errors += [f"{at}: no snapshot payload for protocol {f['protocol']}"] if own is None else []
+        snaps = f["snapshots"]
+        errors += [f"{at}: {len(snaps)} snapshots, at most 12"] if len(snaps) > 12 else []
+        days = [x["observed_on"] for x in snaps]
+        errors += [] if days == sorted(set(days)) else [f"{at}: snapshots not sorted by observed_on or a date twice"]
+        for i, x in enumerate(snaps):
+            errors += [f"{at}.snapshots[{i}]: taken {x['observed_on']}, not closed for publication on {generated_at[:10]}"] \
+                if due(x["observed_on"], pr["published_after_days"]) > generated_at[:10] else []
+            other = {k for p in SNAPSHOT_PAYLOAD.values() for k in p} - set(own or ())
+            errors += [f"{at}.snapshots[{i}]: {k} missing" for k in own or () if k not in x]
+            errors += [f"{at}.snapshots[{i}].{k}: not under {f['protocol']}" for k in sorted(other) if k in x]
+            sym = [a["symbol"] for a in x.get("assets", [])]
+            errors += [] if sym == sorted(set(sym)) else [f"{at}.snapshots[{i}].assets: not sorted by symbol or a symbol twice"]
+    return errors
 
 
 KIND_ONLY = {"compensation": "theft", "action": "enforcement", "authority": "enforcement", "reported": "vulnerability",
@@ -207,17 +278,28 @@ def check_research(lib, generated_at):  # RD-M1: research data beyond the rankin
             for i, x in enumerate(f[items]):
                 errors += cite(f["product_id"], x["evidence"], f"{key}.{f['product_id']}.{items}[{i}]")
     proto = {x["id"]: x for x in lib.get("measurement_protocols", [])}
+    snapped = {(f["protocol"], f["product_id"]) for f in lib.get("measurement_snapshots", [])}
+    owner = {m: p for p, ms in PROTOCOL_METRICS.items() for m in ms}
     for f in lib.get("measurements", []):
         at, pr = f"measurements.{f['protocol']}.{f['product_id']}", proto.get(f["protocol"])
         errors += leaks(f, at) + ([f"{at}: unknown product"] if f["product_id"] not in ids else [])
         if pr is None or pr["version"] != f["protocol_version"]:
             errors.append(f"{at}: protocol {f['protocol']} {f['protocol_version']} not in measurement_protocols")
             continue
+        errors += [f"{at}: snapshots belong in measurement_snapshots"] if "snapshots" in f else []
+        if pr.get("kind", "series") == "snapshot" and (f["protocol"], f["product_id"]) not in snapped:
+            errors.append(f"{at}: protocol {f['protocol']} takes snapshots, the file has none")
+        sizes = [(o["amount"], o["currency"]) for o in pr.get("order_sizes", [])]
         for s in f["series"]:
+            m = s["metric"]
+            errors += [f"{at}: {m} belongs to protocol {owner[m]}"] if m in owner and owner[m] != f["protocol"] else []
+            errors += [f"{at}: {m} is not a metric of protocol {f['protocol']}"] if f["protocol"] in PROTOCOL_METRICS and m not in PROTOCOL_METRICS[f["protocol"]] else []
+            o = s.get("order")
+            errors += [f"{at}: order {o['amount']} {o['currency']} not an order size of {f['protocol']}"] if sizes and o and (o["amount"], o["currency"]) not in sizes else []
             for q in s["periods"]:
-                y, m, d = map(int, q["end"].split("-"))
-                due = (datetime.date(y, m, d) + datetime.timedelta(days=pr["published_after_days"])).isoformat()
-                errors += [f"{at}: period ending {q['end']} not closed for publication on {generated_at[:10]}"] if due > generated_at[:10] else []
+                errors += [f"{at}: period ending {q['end']} not closed for publication on {generated_at[:10]}"] if due(q["end"], pr["published_after_days"]) > generated_at[:10] else []
+    errors += check_snapshots(lib, ids, proto, generated_at)
+    errors += check_offers(lib, ev, ids)
     return errors
 
 

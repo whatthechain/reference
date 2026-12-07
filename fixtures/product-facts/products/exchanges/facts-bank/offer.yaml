@@ -1,0 +1,36 @@
+# Fixture offer (PF-M1): a bank app, no crypto offer in the US, no proof of reserves. Fictional figures.
+# Test data only: never part of a release.
+product_id: exchanges/facts-bank
+schema: offer/1
+as_of: '2026-12-07'
+market: DE
+profile:
+  form: { value: bank-app, checked_on: '2026-11-20', evidence: [ev-terms] }
+  custodial: { status: 'no', checked_on: '2026-11-20', evidence: [ev-terms] }
+breadth:
+  spot_assets:
+    value: 12
+    method: provider-list
+    market_filtered: true
+    checked_on: '2026-11-20'
+    evidence: [ev-terms]
+products:
+  spot: { status: 'yes', assets: 12, checked_on: '2026-11-20', evidence: [ev-terms] }
+  staking: { status: 'no', checked_on: '2026-11-20', evidence: [ev-terms] }
+trust:
+  custodians:
+    status: 'yes'
+    items: [{ name: Example Custody AG, role: Custodian of all crypto assets }]
+    checked_on: '2026-11-21'
+    evidence: [ev-trust]
+  account_guarantee:
+    status: 'yes'
+    amount: 100000
+    currency: EUR
+    claim: Fictional. Cash balances are covered by the statutory deposit guarantee.
+    checked_on: '2026-11-21'
+    evidence: [ev-trust]
+  proof_of_reserves: { status: 'no', checked_on: '2026-11-21', evidence: [ev-trust] }
+by_market:
+  US:
+    offered: { status: 'no', checked_on: '2026-11-20', evidence: [ev-terms] }

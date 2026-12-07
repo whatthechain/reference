@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Measurement",
-  "description": "Closed measurement periods of one product under one protocol.",
+  "description": "Closed measurement periods and dated snapshots of one product under one protocol.",
   "type": "object",
   "properties": {
     "product_id": {
@@ -28,7 +28,12 @@
               "slippage",
               "half_spread",
               "depth_1pct",
-              "quote_cost"
+              "quote_cost",
+              "volume_24h",
+              "reserves_value",
+              "liabilities_value",
+              "reserve_ratio",
+              "listed_assets"
             ]
           },
           "unit": {
@@ -37,7 +42,10 @@
               "bp",
               "EUR",
               "USD",
-              "percent"
+              "percent",
+              "BTC",
+              "count",
+              "asset"
             ]
           },
           "pair": {
@@ -61,6 +69,17 @@
               "currency"
             ],
             "additionalProperties": false
+          },
+          "asset": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{2,10}$"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "report",
+              "on-chain"
+            ]
           },
           "periods": {
             "minItems": 1,
@@ -109,15 +128,15 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
                 }
               },
               "required": [
                 "start",
-                "end",
-                "median",
-                "p90",
-                "n",
-                "not_filled"
+                "end"
               ],
               "additionalProperties": false
             }
@@ -126,8 +145,247 @@
         "required": [
           "metric",
           "unit",
-          "pair",
           "periods"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "snapshots": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observed_on": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "domain": {
+            "type": "string",
+            "pattern": "^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+(?=[a-z0-9-]*[a-z])[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+          },
+          "checks": {
+            "type": "object",
+            "properties": {
+              "tls": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "string",
+                    "enum": [
+                      "1.2",
+                      "1.3"
+                    ]
+                  },
+                  "certificate_valid": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "version",
+                  "certificate_valid"
+                ],
+                "additionalProperties": false
+              },
+              "hsts": {
+                "type": "string",
+                "enum": [
+                  "present",
+                  "absent",
+                  "unknown"
+                ]
+              },
+              "csp": {
+                "type": "string",
+                "enum": [
+                  "present",
+                  "absent",
+                  "unknown"
+                ]
+              },
+              "x_frame_options": {
+                "type": "string",
+                "enum": [
+                  "present",
+                  "absent",
+                  "unknown"
+                ]
+              },
+              "referrer_policy": {
+                "type": "string",
+                "enum": [
+                  "present",
+                  "absent",
+                  "unknown"
+                ]
+              },
+              "dnssec": {
+                "type": "string",
+                "enum": [
+                  "present",
+                  "absent",
+                  "unknown"
+                ]
+              },
+              "spf": {
+                "type": "string",
+                "enum": [
+                  "present",
+                  "absent",
+                  "unknown"
+                ]
+              },
+              "dmarc": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "present",
+                      "absent",
+                      "unknown"
+                    ]
+                  },
+                  "policy": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "quarantine",
+                      "reject"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              },
+              "cdn_waf": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "present",
+                      "absent",
+                      "unknown"
+                    ]
+                  },
+                  "vendor": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              },
+              "cookie_flags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "secure",
+                    "httponly",
+                    "samesite"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "blocklists": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "listed",
+                      "not-listed",
+                      "unknown"
+                    ]
+                  },
+                  "lists_checked": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "status",
+                  "lists_checked"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "public-endpoint",
+              "provider-list"
+            ]
+          },
+          "assets": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "pattern": "^[A-Z0-9]{2,10}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pairs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9]{2,10}\\/[A-Z0-9]{2,10}$"
+                  },
+                  "uniqueItems": true
+                },
+                "networks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "network": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "withdrawable": {
+                        "type": "boolean"
+                      },
+                      "withdrawal_fee": {
+                        "type": "string",
+                        "pattern": "^(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "pattern": "^[A-Z0-9]{2,10}$"
+                      }
+                    },
+                    "required": [
+                      "network"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "symbol"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "observed_on"
         ],
         "additionalProperties": false
       }
@@ -136,8 +394,7 @@
   "required": [
     "product_id",
     "protocol",
-    "protocol_version",
-    "series"
+    "protocol_version"
   ],
   "additionalProperties": false
 }

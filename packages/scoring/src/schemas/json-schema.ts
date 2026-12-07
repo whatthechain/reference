@@ -11,6 +11,7 @@ import {
 } from './countries.ts';
 import { sourceSchema } from './library.ts';
 import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
+import { offerFileSchema } from './offer.ts';
 import {
   assessmentSchema,
   evidenceFileSchema,
@@ -46,6 +47,7 @@ export const FILE_SCHEMAS = {
   'measurement-protocol': measurementProtocolSchema,
   'method-translations': methodTranslationsSchema,
   'method-version': methodVersionSchema,
+  offer: offerFileSchema,
   product: productSchema,
   source: sourceSchema,
   traffic: trafficFileSchema,

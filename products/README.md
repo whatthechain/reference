@@ -11,6 +11,7 @@ kebab-case and is never renamed.
 | `assessment.yaml`    | `product_id`, `method_version`, optional `rated_for` and `rated_offer`, and one entry per criterion: `score` (0–100), `confidence`, `reasons` or a `rationale` (see below), `evidence` ids, optional `sub_scores` and `basis` |
 | `events.yaml`        | Optional: `product_id`, optional per-kind `coverage` and dated `events`, each with evidence ids (see below)                                                                                                                   |
 | `tests/traffic.yaml` | Optional: `product_id`, the app, the capture date and per test phase the hosts contacted, by kind (see below)                                                                                                                 |
+| `offer.yaml`         | Optional: what the product offers in its rated market, fact by fact, each dated and sourced (schema `offer/1`, see "Offer facts" below)                                                                                       |
 
 A criterion that has not been assessed has `score: null` and `confidence: null`: it is shown as "not
 rated", never as 0. The history of a product is the Git history of its directory; every changed
@@ -115,13 +116,80 @@ register release stream.
 - No natural persons: there is no person field, and the keys `person`, `persons`, `individual`, `individuals` and
   `type: person` are refused by name. Only actions against the legal entity are recorded.
 
-Measurement series live outside the product directories, under `measurements/<protocol>/`: a `protocol.yaml` (`id`,
-`version`, `name`, `description`, optional `url`, `published_after_days`: the publication lag) and one
-`<category>/<name>.yaml` per product (`product_id`, `protocol`, `protocol_version`, `series` of `metric`, `unit`,
-`pair`, optional `order` and closed `periods` with `median`, `p90`, `n` and `not_filled`; `median` and `p90` are
-`null` exactly when no snapshot filled). A release refuses a period whose end plus the lag is after its
-`generated_at` date: no live value enters a bundle. Raw snapshots never enter the repository.
+### Measurements
+
+Measurements live outside the product directories, under `measurements/<protocol>/`: a `protocol.yaml` and one
+`<category>/<name>.yaml` per product. No raw capture ever enters the repository.
+
+- **`protocol.yaml`:** `id`, `version`, `name`, `description` (what is measured, how, how often, the lag), optional
+  `url`, `published_after_days` (the publication lag), and optionally `kind` (`series`, assumed when absent, or
+  `snapshot`), `cadence` (`4h`, `daily`, `weekly`, `monthly`, `on_publication`; one value or a list, a bundle carries
+  the list) and `order_sizes` (`[{ amount, currency }]`: every series `order` must be one of them). None of the three
+  has a default, so an older protocol file parses unchanged.
+- **The file:** `product_id`, `protocol`, `protocol_version`, and `series`, `snapshots` or both. A `snapshot`
+  protocol needs `snapshots` (and may keep a summary series, such as `listed_assets`); a `series` protocol refuses
+  them.
+- **A series:** `metric`, `unit`, optional `pair`, `order`, `asset` (an asset symbol) and `basis` (`report`,
+  `on-chain`), and closed `periods`.
+  - The sampled metrics `slippage`, `half_spread`, `depth_1pct`, `quote_cost` need a `pair`; their periods are
+    `{ start, end, median, p90, n, not_filled }`, with `median` and `p90` `null` exactly when no snapshot filled.
+  - The reported metrics `volume_24h` (pair optional: absent is the venue's total), `reserves_value`,
+    `liabilities_value`, `reserve_ratio` (unit `percent`) and `listed_assets` (unit `count`) have one reported figure
+    per period, `{ start, end, value }`; a daily period has start = end. The three reserve metrics take no pair and
+    need a `basis`; no other metric takes one.
+  - Units: `bp`, `EUR`, `USD`, `percent`, `BTC`, `count` and `asset` (in units of the series' own `asset`, which is
+    then required).
+  - A series is identified by metric, pair, order, asset and basis: BTC and ETH reserves are two series.
+  - Each new metric belongs to its protocol: `reported-volume` holds `volume_24h`, `reserves` the three reserve
+    metrics, `asset-list` only `listed_assets`, and `web-security` no series.
+- **Snapshots** (at most 12, the latest, sorted by `observed_on`, each date once): `observed_on` and the payload of
+  the protocol. Any other protocol refuses snapshots.
+  - `web-security` (`LEGAL_REVIEW(passive-scan)`: what any browser or DNS lookup sees, no probing, no login):
+    `domain` (a host name) and `checks`, each optional (absent: unknown): `tls { version: '1.2' | '1.3',
+certificate_valid }`, `hsts`, `csp`, `x_frame_options`, `referrer_policy`, `dnssec`, `spf` (`present`, `absent`,
+    `unknown`), `dmarc { status, policy? }` (policy `none`, `quarantine`, `reject`, only when present), `cdn_waf {
+status, vendor? }` (vendor only when present), `cookie_flags` (`secure`, `httponly`, `samesite`) and `blocklists {
+status: listed | not-listed | unknown, lists_checked }`.
+  - `asset-list`: `source` (`public-endpoint` or `provider-list`: the provider's own, never a third party's) and
+    `assets`, sorted by unique `symbol`: `{ symbol, name?, pairs?, networks?: [{ network, withdrawable?,
+withdrawal_fee?, unit? }] }`, a fee as a decimal string and always with its unit.
+
+A release refuses a period whose end, or a snapshot whose `observed_on`, plus the lag is after its `generated_at`
+date: no live value enters a bundle.
 
 A bundle carries `access`, `entities` and `basis` inline in `library.products` and `library.assessments`, and the
-files as `library.events`, `library.measurement_protocols`, `library.measurements` and `library.traffic`, each only
-when the release has some (`docs/releasing.md`).
+files as `library.events`, `library.measurement_protocols`, `library.measurements` (series only),
+`library.measurement_snapshots`, `library.traffic` and `library.offers`, each only when the release has some
+(`docs/releasing.md`).
+
+### Offer facts
+
+`offer.yaml` (schema `offer/1`, PF-M1 of the platform) holds what a product offers in its rated market. It is not a
+score input: the scoring core never reads it. Every section and fact is optional, and an absent one reads as unknown,
+never as "no". The JSON Schema is `schemas/offer.schema.json`.
+
+- **The file:** `product_id`, `schema: offer/1`, `as_of`, `market` (the assessment's `rated_for`; an offer needs an
+  assessment), the sections `profile`, `breadth`, `payment_rails`, `products`, `fees`, `access`, `account_security`,
+  `trust`, and `by_market`.
+- **Every leaf fact** has `checked_on` and `evidence` (ids from the product's `evidence.yaml`; at least one unless the
+  status is `not-found` or `unknown`). A status fact may carry `scope` (`market`, the default, `region` with a `region`
+  of `EEA`, `EU` or an ISO code, or `global`) and, only with `unknown` or `not-found`, a `reason`
+  (`needs-test-account`, `page-blocked`, `not-searched`, `not-public`).
+- **Status words:** availability (`yes`, `no`, `not-found`, `unknown`) for products, account security, apps, the API,
+  custodians, certifications, bug bounty, disclosures and pages; publication (`published`, `claimed`, `no`,
+  `not-found`, `unknown`) for cold storage, protection fund, listing policy, pen test, financial statements and proof
+  of reserves; all six for `insurance` and `account_guarantee`. `claim` (the provider's own words) is required with
+  `claimed` and allowed only with `yes`, `published` and `claimed`.
+- **Values:** `items`, a token `symbol`, amounts and trading-product counts only with `yes`, `published` or `claimed`;
+  `value_pct` only with `published` or `claimed`. Money is `{ amount, currency }` (currency an ISO 4217 code or an
+  asset symbol); an `amount` beside a `currency` always goes with it. `max_payout` is at least `min_payout`, in the
+  same currency. A count (`spot_assets`, `spot_pairs`) is an integer or `null` with the provider's `claim`, with a
+  `method` (`public-endpoint`, `provider-list`, `provider-claim`) and `market_filtered`; a third-party count is
+  refused (ADR-199, ADR-200 of the platform). Fees are decimals as quoted strings where the provider gives them so
+  (`fee: '0.0001'`).
+- **No natural persons:** `firm`, `auditor`, `insurer`, `custodians[].name` and `platform` must not start with a
+  personal title. Besides the shared desk-only and person keys, an offer refuses `searched` and `note` (the desk's
+  search log and notes) and the keys `founder`, `founders`, `ceo`, `director`, `directors`, `executive`,
+  `executives`, `team_members`, `people`, `employee`, `employees`, `contact`, `contacts`, by name.
+- **`by_market`:** keyed by an ISO code, `EEA` or `EU`, never the file's own market: any section, partially, for a
+  market where the offer differs, or `offered` alone (`status: no` when there is no crypto offer there).

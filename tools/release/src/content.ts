@@ -37,6 +37,7 @@ import {
   parseConflictEntry,
   parseMeasurement,
   parseMeasurementProtocol,
+  parseOffer,
   parseTraffic,
   parseMethodTranslations,
   parseMethodVersion,
@@ -44,6 +45,10 @@ import {
   parseSource,
   parseWordingList,
   productFactEvidence,
+  offerDeskIssues,
+  offerEvidence,
+  orderSizeIssues,
+  protocolKind,
   SchemaError,
   type SchemaIssue,
   toProductInput,
@@ -60,6 +65,7 @@ import {
   type MeasurementProtocol,
   type MethodTranslations,
   type MethodVersion,
+  type OfferFile,
   type Product,
   type Source,
   type TrafficFile,
@@ -127,6 +133,8 @@ export interface ProductEntry {
   readonly events: Loaded<EventsFile> | undefined;
   /** The traffic test summary (tests/traffic.yaml), optional. */
   readonly traffic: Loaded<TrafficFile> | undefined;
+  /** What the product offers in its rated market (offer.yaml, PF-M1), optional. */
+  readonly offer: Loaded<OfferFile> | undefined;
 }
 
 /** One jurisdiction of the country comparison (countries/<cc>/, ADR-193 of the platform). */
@@ -161,7 +169,10 @@ export interface Content {
   readonly translations: ReadonlyMap<string, Loaded<MethodTranslations>>;
   /** Measurement protocols (measurements/<protocol>/protocol.yaml), by id. */
   readonly measurementProtocols: ReadonlyMap<string, Loaded<MeasurementProtocol>>;
-  /** Measurement series (measurements/<protocol>/<category>/<name>.yaml), in path order. */
+  /**
+   * Measurement files (measurements/<protocol>/<category>/<name>.yaml): series, snapshots or both,
+   * in path order.
+   */
   readonly measurements: readonly Loaded<MeasurementFile>[];
   /** The country comparison's catalogue (countries/catalogue.yaml); null when the tree has none. */
   readonly countryCatalogue: Loaded<CountryCatalogue> | null;
@@ -261,12 +272,13 @@ class Collector {
 
   /**
    * Reads and parses a YAML file; null (with issues recorded) when it is not valid. With
-   * `research`, desk-only fields and natural persons are refused by name before the schema runs.
+   * `research`, desk-only fields and natural persons are refused by name before the schema runs
+   * (`deskOnlyIssues`, or the given check: `offerDeskIssues` for an offer).
    */
   read<T>(
     file: string,
     parser: (input: unknown, source?: string) => T,
-    research = false,
+    research: boolean | ((input: unknown) => SchemaIssue[]) = false,
     raw?: (text: string) => SchemaIssue[],
   ): T | null {
     let data: unknown;
@@ -279,8 +291,8 @@ class Collector {
       this.add(file, '(file)', `invalid YAML: ${message ?? ''}`);
       return null;
     }
-    if (research) {
-      const leaked = deskOnlyIssues(data);
+    if (research !== false) {
+      const leaked = research === true ? deskOnlyIssues(data) : research(data);
       for (const issue of leaked) this.add(file, issue.path, issue.message);
       if (leaked.length > 0) return null;
     }
@@ -428,7 +440,7 @@ function load(root: string, out: Collector) {
 
   const products = new Map<string, ProductEntry>();
   const productFile =
-    /^products\/([^/]+)\/([^/]+)\/(?:product|assessment|evidence|events|tests\/traffic)\.yaml$/;
+    /^products\/([^/]+)\/([^/]+)\/(?:product|assessment|evidence|events|offer|tests\/traffic)\.yaml$/;
   const dirs = new Set<string>();
   for (const file of files.filter((f) => f.startsWith('products/'))) {
     const match = productFile.exec(file);
@@ -449,6 +461,7 @@ function load(root: string, out: Collector) {
     const evidencePath = `${dir}/evidence.yaml`;
     const eventsPath = `${dir}/events.yaml`;
     const trafficPath = `${dir}/tests/traffic.yaml`;
+    const offerPath = `${dir}/offer.yaml`;
     const assessment = files.includes(assessmentPath)
       ? out.read(assessmentPath, parseAssessment, true)
       : undefined;
@@ -460,6 +473,9 @@ function load(root: string, out: Collector) {
       : undefined;
     const traffic = files.includes(trafficPath)
       ? out.read(trafficPath, parseTraffic, true)
+      : undefined;
+    const offer = files.includes(offerPath)
+      ? out.read(offerPath, parseOffer, offerDeskIssues)
       : undefined;
     if (product === null) continue;
     if (product.id !== id) {
@@ -474,11 +490,12 @@ function load(root: string, out: Collector) {
       evidence: evidence ? { file: evidencePath, data: evidence } : undefined,
       events: events ? { file: eventsPath, data: events } : undefined,
       traffic: traffic ? { file: trafficPath, data: traffic } : undefined,
+      offer: offer ? { file: offerPath, data: offer } : undefined,
     });
   }
 
-  // Measurements (RD-M1): measurements/<protocol>/protocol.yaml and one series file per product,
-  // measurements/<protocol>/<category>/<name>.yaml.
+  // Measurements (RD-M1, PF-M1): measurements/<protocol>/protocol.yaml and one file per product,
+  // measurements/<protocol>/<category>/<name>.yaml, with series, snapshots or both.
   const measurementProtocols = new Map<string, Loaded<MeasurementProtocol>>();
   const measurements: Loaded<MeasurementFile>[] = [];
   const protocolFile = /^measurements\/([^/]+)\/protocol\.yaml$/;
@@ -725,6 +742,23 @@ function checkReferences(content: Content, out: Collector): void {
         out.add(entry.events.file, formatPath(issue.path), issue.message);
       }
     }
+    if (entry.offer !== undefined) {
+      const { file, data } = entry.offer;
+      if (data.product_id !== entry.id) out.add(file, 'product_id', `must be ${entry.id}`);
+      unknownEvidence(file, offerEvidence(data));
+      if (assessment === undefined) {
+        // A product whose assessment.yaml is present but invalid is reported there.
+        if (!content.files.includes(`${entry.dir}/assessment.yaml`)) {
+          out.add(file, '(file)', 'the product has no assessment, so no release carries its offer');
+        }
+      } else if (assessment.data.rated_for !== data.market) {
+        out.add(
+          file,
+          'market',
+          `must be the assessment's rated_for (${assessment.data.rated_for ?? 'none'})`,
+        );
+      }
+    }
     if (assessment === undefined) continue;
     const ratedFor = assessment.data.rated_for;
     if (ratedFor !== undefined && !product.data.availability.includes(ratedFor)) {
@@ -783,12 +817,24 @@ function checkReferences(content: Content, out: Collector): void {
     const protocol = content.measurementProtocols.get(data.protocol);
     if (protocol === undefined) {
       out.add(file, 'protocol', `no measurements/${data.protocol}/protocol.yaml`);
-    } else if (protocol.data.version !== data.protocol_version) {
-      out.add(
-        file,
-        'protocol_version',
-        `must be the protocol's version (${protocol.data.version})`,
-      );
+    } else {
+      if (protocol.data.version !== data.protocol_version) {
+        out.add(
+          file,
+          'protocol_version',
+          `must be the protocol's version (${protocol.data.version})`,
+        );
+      }
+      const kind = protocolKind(protocol.data);
+      if (kind === 'series' && data.snapshots !== undefined) {
+        out.add(file, 'snapshots', `protocol ${data.protocol} is a series protocol: no snapshots`);
+      }
+      if (kind === 'snapshot' && data.snapshots === undefined) {
+        out.add(file, '(file)', `protocol ${data.protocol} takes snapshots: the file has none`);
+      }
+      for (const issue of orderSizeIssues(data, protocol.data)) {
+        out.add(file, formatPath(issue.path), issue.message);
+      }
     }
     // A product whose own product.yaml failed is reported there, not again here.
     const productFile = `products/${data.product_id}/product.yaml`;

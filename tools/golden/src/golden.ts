@@ -252,9 +252,10 @@ export function serialise(document: unknown): string {
 
 /**
  * Fixtures with a method that are not scoring fixtures: `research-data` (RD-M1 of the platform)
- * pins the research data blocks, not the scoring, and spans two categories. It has no golden file.
+ * pins the research data blocks, not the scoring, and spans two categories; `product-facts` (PF-M1)
+ * pins the offers and the new measurements. Neither has a golden file.
  */
-const NOT_SCORING_FIXTURES = new Set(['research-data']);
+const NOT_SCORING_FIXTURES = new Set(['research-data', 'product-facts']);
 
 /** The scoring fixtures: directories of fixtures/ with a method (fixtures/committee has none). */
 export function fixtureNames(): string[] {

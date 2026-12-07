@@ -1,0 +1,47 @@
+# Fixture measurement series (PF-M1): all four order sizes, the largest never filled. Fictional figures.
+# Test data only: never part of a release.
+product_id: exchanges/facts-full
+protocol: order-book-depth
+protocol_version: 1.0.0
+series:
+  - metric: slippage
+    unit: bp
+    pair: BTC/EUR
+    order: { amount: 100, currency: EUR }
+    periods:
+      - { start: '2026-11-01', end: '2026-11-30', median: 0.5, p90: 0.9, n: 180, not_filled: 0 }
+  - metric: slippage
+    unit: bp
+    pair: BTC/EUR
+    order: { amount: 1000, currency: EUR }
+    periods:
+      - { start: '2026-11-01', end: '2026-11-30', median: 0.75, p90: 1.5, n: 180, not_filled: 0 }
+  - metric: slippage
+    unit: bp
+    pair: BTC/EUR
+    order: { amount: 10000, currency: EUR }
+    periods:
+      - { start: '2026-11-01', end: '2026-11-30', median: 2, p90: 4.5, n: 180, not_filled: 3 }
+  - metric: slippage
+    unit: bp
+    pair: BTC/EUR
+    order: { amount: 100000, currency: EUR }
+    periods:
+      - { start: '2026-11-01', end: '2026-11-30', median: null, p90: null, n: 180, not_filled: 180 }
+  - metric: half_spread
+    unit: bp
+    pair: BTC/EUR
+    periods:
+      - { start: '2026-11-01', end: '2026-11-30', median: 0.25, p90: 0.5, n: 180, not_filled: 0 }
+  - metric: depth_1pct
+    unit: EUR
+    pair: BTC/EUR
+    periods:
+      - {
+          start: '2026-11-01',
+          end: '2026-11-30',
+          median: 420000,
+          p90: 610000,
+          n: 180,
+          not_filled: 0,
+        }

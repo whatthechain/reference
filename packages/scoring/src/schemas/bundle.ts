@@ -35,11 +35,16 @@ import {
   fileEvidence,
   measurementFileSchema,
   measurementProtocolSchema,
+  measurementSnapshotFileSchema,
   openPeriods,
+  openSnapshots,
+  orderSizeIssues,
   productFactEvidence,
+  protocolKind,
   trackerIssues,
   trafficFileSchema,
 } from './research.ts';
+import { offerEvidence, offerFileSchema } from './offer.ts';
 import { bundleMethodTranslationSchema } from './translations.ts';
 
 const bundleProductSchema = z.strictObject({
@@ -115,12 +120,17 @@ function checkSortedKeys(
 
 type ResearchLibrary = {
   readonly products: readonly z.infer<typeof productSchema>[];
+  readonly assessments: readonly z.infer<typeof assessmentSchema>[];
   readonly evidence: readonly z.infer<typeof evidenceFileSchema>[];
   readonly sources: readonly z.infer<typeof sourceSchema>[];
   readonly events?: readonly z.infer<typeof eventsFileSchema>[] | undefined;
   readonly measurement_protocols?: readonly z.infer<typeof measurementProtocolSchema>[] | undefined;
   readonly measurements?: readonly z.infer<typeof measurementFileSchema>[] | undefined;
   readonly traffic?: readonly z.infer<typeof trafficFileSchema>[] | undefined;
+  readonly offers?: readonly z.infer<typeof offerFileSchema>[] | undefined;
+  readonly measurement_snapshots?:
+    | readonly z.infer<typeof measurementSnapshotFileSchema>[]
+    | undefined;
 };
 
 /**
@@ -209,8 +219,11 @@ function checkResearchData(
     ['measurement_protocols'],
     'id',
   );
+  const byProtocol = new Map(protocols.map((entry) => [entry.id, entry]));
   const versions = new Map(protocols.map((entry) => [entry.id, entry.version]));
   const measurements = library.measurements ?? [];
+  const snapshots = library.measurement_snapshots ?? [];
+  const snapshotted = new Set(snapshots.map((file) => `${file.protocol}\u0000${file.product_id}`));
   checkSortedKeys(
     measurements.map((file) => `${file.protocol}\u0000${file.product_id}`),
     ctx,
@@ -239,6 +252,94 @@ function checkResearchData(
         path: ['measurements', index, 'protocol_version'],
       });
     }
+    if (file.snapshots !== undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'a bundle carries snapshots in measurement_snapshots',
+        path: ['measurements', index, 'snapshots'],
+      });
+    }
+    const protocol = byProtocol.get(file.protocol);
+    if (protocol === undefined) return;
+    for (const issue of orderSizeIssues(file, protocol)) {
+      ctx.addIssue({ code: 'custom', message: issue.message, path: ['measurements', index, ...issue.path] });
+    }
+    if (
+      protocolKind(protocol) === 'snapshot' &&
+      !snapshotted.has(`${file.protocol}\u0000${file.product_id}`)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `protocol ${file.protocol} takes snapshots: a series alone is refused`,
+        path: ['measurements', index],
+      });
+    }
+  });
+  checkSortedKeys(
+    snapshots.map((file) => `${file.protocol}\u0000${file.product_id}`),
+    ctx,
+    ['measurement_snapshots'],
+    'protocol and product_id',
+  );
+  snapshots.forEach((file, index) => {
+    const at = ['measurement_snapshots', index];
+    if (!products.has(file.product_id)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `snapshots for unknown product ${JSON.stringify(file.product_id)}`,
+        path: [...at, 'product_id'],
+      });
+    }
+    const protocol = byProtocol.get(file.protocol);
+    if (protocol === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `protocol ${JSON.stringify(file.protocol)} is not in measurement_protocols`,
+        path: [...at, 'protocol'],
+      });
+      return;
+    }
+    if (protocol.version !== file.protocol_version) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `must be the protocol's version (${protocol.version})`,
+        path: [...at, 'protocol_version'],
+      });
+    }
+    if (protocolKind(protocol) !== 'snapshot') {
+      ctx.addIssue({
+        code: 'custom',
+        message: `protocol ${file.protocol} is a series protocol: no snapshots`,
+        path: [...at, 'protocol'],
+      });
+    }
+  });
+  const offers = library.offers ?? [];
+  checkSortedKeys(
+    offers.map((file) => file.product_id),
+    ctx,
+    ['offers'],
+    'product_id',
+  );
+  const ratedFor = new Map(library.assessments.map((entry) => [entry.product_id, entry.rated_for]));
+  offers.forEach((file, index) => {
+    if (!products.has(file.product_id)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `offer for unknown product ${JSON.stringify(file.product_id)}`,
+        path: ['offers', index, 'product_id'],
+      });
+      return;
+    }
+    cite(file.product_id, offerEvidence(file), ['offers', index]);
+    const market = ratedFor.get(file.product_id);
+    if (market !== file.market) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `must be the assessment's rated_for (${market ?? 'none'})`,
+        path: ['offers', index, 'market'],
+      });
+    }
   });
 }
 
@@ -259,6 +360,17 @@ function checkClosedPeriods(bundle: BundleShape, ctx: z.core.$RefinementCtx): vo
         code: 'custom',
         message: `period not closed for publication: publishable on ${open.publishableOn}, the release is of ${on}`,
         path: ['library', 'measurements', index, ...open.path],
+      });
+    }
+  });
+  (bundle.library.measurement_snapshots ?? []).forEach((file, index) => {
+    const lag = lags.get(file.protocol);
+    if (lag === undefined) return;
+    for (const open of openSnapshots(file, lag, on)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `snapshot not closed for publication: publishable on ${open.publishableOn}, the release is of ${on}`,
+        path: ['library', 'measurement_snapshots', index, ...open.path],
       });
     }
   });
@@ -317,6 +429,14 @@ export const bundleLibrarySchema = z
     measurement_protocols: z.array(measurementProtocolSchema).optional(),
     measurements: z.array(measurementFileSchema).optional(),
     traffic: z.array(trafficFileSchema).optional(),
+    /**
+     * Product facts (PF-M1): the offer files of the scored products (by product_id; each market is
+     * the assessment's rated_for) and the snapshots per measurement file (by protocol, then
+     * product_id; snapshot protocols only, each closed for publication). Each is optional and
+     * absent when the release has none. Not score inputs.
+     */
+    offers: z.array(offerFileSchema).optional(),
+    measurement_snapshots: z.array(measurementSnapshotFileSchema).optional(),
     /**
      * The country comparison (ADR-187, ADR-193 of the platform): the facts catalogue, the rows and
      * their facts, evidence and events. Facts only: no row is scored, ranked or in `products`.

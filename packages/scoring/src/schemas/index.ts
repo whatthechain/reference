@@ -19,6 +19,7 @@ import {
 import { parseWith } from './errors.ts';
 import { sourceSchema } from './library.ts';
 import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
+import { offerFileSchema } from './offer.ts';
 import {
   assessmentSchema,
   evidenceFileSchema,
@@ -46,6 +47,7 @@ export * from './json-schema.ts';
 export * from './library.ts';
 export * from './links.ts';
 export * from './method.ts';
+export * from './offer.ts';
 export * from './product.ts';
 export * from './reasons.ts';
 export * from './research.ts';
@@ -91,6 +93,8 @@ export const parseMeasurementProtocol = (input: unknown, source?: string) =>
   parseWith(measurementProtocolSchema, input, source);
 export const parseMeasurement = (input: unknown, source?: string) =>
   parseWith(measurementFileSchema, input, source);
+export const parseOffer = (input: unknown, source?: string) =>
+  parseWith(offerFileSchema, input, source);
 export const parseTraffic = (input: unknown, source?: string) =>
   parseWith(trafficFileSchema, input, source);
 export const parseCountryCatalogue = (input: unknown, source?: string) =>

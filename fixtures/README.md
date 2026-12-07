@@ -92,3 +92,25 @@ criteria (security 50, privacy 50). It carries its own fixture sources (`src-exa
 
 The scores are those of `not-applicable/exchange-closed` (exchanges) and fictional values (the wallet). The release
 tests (`tools/release/src/research.test.ts`) break copies of this tree and expect each refusal by message.
+
+## `product-facts/`
+
+Fictional exchanges for the product facts (PF-M1 of the platform): offer files (`offer.yaml`, schema `offer/1`) and
+the measurements beyond order-book depth: reported volume, reserves, asset-list and web-security snapshots
+(`products/README.md`). Method version `1.5.0+fixture` with only the exchanges catalogue of `research-data/`, so the
+products are scored like there; the scores are fictional, every assessment is rated for `DE`. It carries the fixture
+sources of `research-data/` and copies of the four new protocol files (`order-book-depth` is a fixture protocol with its
+four order sizes). Every period and snapshot is closed for a release of 2026-12-07; the platform's `regenerate.sh`
+builds `bundle-product-facts.json` from it (`ratings-2026-12-07`).
+
+| Product id                | Case                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `exchanges/facts-full`    | An order-book exchange with every offer section (fees, rails, products, the API, account security, trust with proof of reserves) and a `by_market.GB` override; all four depth sizes (the largest never filled), reported volume (total and one pair), reserves (BTC and ETH, report and on-chain, and the total), an asset-list snapshot pair with its `listed_assets` series and two web-security snapshots |
+| `exchanges/facts-partial` | Some sections, `scope: region` (EEA) and `global` values, a count `null` with the provider's claim, a `claimed` pen test, an asset-list snapshot from the provider's list with no networks                                                                                                                                                                                                                    |
+| `exchanges/facts-broker`  | `form: broker`, no pairs (`spot_pairs` left out), no order-book series, a web-security snapshot with empty `checks` (everything unknown)                                                                                                                                                                                                                                                                      |
+| `exchanges/facts-bank`    | `form: bank-app`, `custodial: no`, an account guarantee with an amount, `proof_of_reserves: no` with evidence, `by_market.US.offered: no`                                                                                                                                                                                                                                                                     |
+| `exchanges/facts-unknown` | Only `unknown` and `not-found` facts, each with a `reason`                                                                                                                                                                                                                                                                                                                                                    |
+| `exchanges/facts-none`    | No offer and no measurement file: the empty states                                                                                                                                                                                                                                                                                                                                                            |
+
+It is not a golden fixture. The release tests (`tools/release/src/facts.test.ts`) break copies of this tree and expect
+each refusal by message, and run the Python checker on a bundle with planted problems.

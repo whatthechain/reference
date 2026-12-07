@@ -661,6 +661,22 @@ export function trackerIssues(
 // ---------------------------------------------------------------------------------------------
 // measurements/<protocol>/protocol.yaml and measurements/<protocol>/<category>/<name>.yaml
 
+/** `series` (assumed when absent): closed periods; `snapshot`: dated observations (PF-M1). */
+export const PROTOCOL_KINDS = ['series', 'snapshot'] as const;
+export const PROTOCOL_CADENCES = ['4h', 'daily', 'weekly', 'monthly', 'on_publication'] as const;
+
+/** The kind of a protocol: `series` when it names none. */
+export const protocolKind = (protocol: { readonly kind?: ProtocolKind | undefined }): ProtocolKind =>
+  protocol.kind ?? 'series';
+
+const orderSizeSchema = z.strictObject({
+  amount: z.number({ error: 'must be a number' }).positive({ error: 'must be positive' }),
+  currency: z.string().regex(/^[A-Z]{3}$/, { error: 'must be an ISO 4217 code' }),
+});
+
+const orderKey = (order: { readonly amount: number; readonly currency: string }) =>
+  `${String(order.amount)} ${order.currency}`;
+
 export const measurementProtocolSchema = z
   .strictObject({
     id: kebabIdSchema,
@@ -671,42 +687,128 @@ export const measurementProtocolSchema = z
     url: httpUrlSchema.optional(),
     /** The lag: a period is published only this many days after it closed. */
     published_after_days: z.int({ error: 'must be an integer' }).min(1).max(3650),
+    /** `series` or `snapshot`; absent reads as `series` (no default, so older files parse unchanged). */
+    kind: z.enum(PROTOCOL_KINDS).optional(),
+    /** How often it is taken: one value or a list; parsed as a list. */
+    cadence: z
+      .union([
+        z.enum(PROTOCOL_CADENCES),
+        uniqueList(z.enum(PROTOCOL_CADENCES)).min(1, { error: 'must name at least one cadence' }),
+      ])
+      .transform((value) => (Array.isArray(value) ? value : [value]))
+      .optional(),
+    /** The order sizes of the protocol: every series `order` must be one of them. */
+    order_sizes: z
+      .array(orderSizeSchema)
+      .min(1, { error: 'leave it out instead' })
+      .superRefine((sizes, ctx) => {
+        const seen = new Set<string>();
+        sizes.forEach((size, index) => {
+          if (seen.has(orderKey(size))) {
+            ctx.addIssue({
+              code: 'custom',
+              message: `duplicate order size (${orderKey(size)})`,
+              path: [index],
+            });
+          }
+          seen.add(orderKey(size));
+        });
+      })
+      .optional(),
   })
   .meta({
     title: 'Measurement protocol',
-    description: 'How a measurement series is taken, and its publication lag.',
+    description: 'How a measurement series or snapshot is taken, how often, and its publication lag.',
   });
 
-export const MEASUREMENT_METRICS = ['slippage', 'half_spread', 'depth_1pct', 'quote_cost'] as const;
-export const MEASUREMENT_UNITS = ['bp', 'EUR', 'USD', 'percent'] as const;
+/** Sampled metrics: a median and 90th percentile over the snapshots of a period. */
+export const SAMPLED_METRICS = ['slippage', 'half_spread', 'depth_1pct', 'quote_cost'] as const;
+/** Reported metrics: one reported figure per period (PF-M1). */
+export const REPORTED_METRICS = [
+  'volume_24h',
+  'reserves_value',
+  'liabilities_value',
+  'reserve_ratio',
+  'listed_assets',
+] as const;
+/** The reserve metrics: per `asset` or in total, always with a `basis`. */
+export const RESERVE_METRICS = ['reserves_value', 'liabilities_value', 'reserve_ratio'] as const;
+export const MEASUREMENT_METRICS = [...SAMPLED_METRICS, ...REPORTED_METRICS] as const;
+/** `asset`: in units of the series' own `asset`. */
+export const MEASUREMENT_UNITS = ['bp', 'EUR', 'USD', 'percent', 'BTC', 'count', 'asset'] as const;
+/** Where a reserve figure comes from: the provider's report, or balances read on-chain. */
+export const MEASUREMENT_BASES = ['report', 'on-chain'] as const;
+/** The metrics each PF-M1 protocol holds; a reported metric outside its protocol is refused. */
+export const PROTOCOL_METRICS: Readonly<Record<string, readonly MeasurementMetric[]>> = {
+  'reported-volume': ['volume_24h'],
+  reserves: RESERVE_METRICS,
+  'asset-list': ['listed_assets'],
+  'web-security': [],
+};
+/** The protocols whose files hold snapshots, with the payload each one checks. */
+export const SNAPSHOT_PROTOCOLS = ['web-security', 'asset-list'] as const;
+export const MAX_SNAPSHOTS = 12;
 export const PAIR = /^[A-Z0-9]{2,10}\/[A-Z0-9]{2,10}$/;
+/** A lower-case host name with at least one dot whose last label has a letter (no IP addresses). */
+export const HOST_NAME =
+  /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?=[a-z0-9-]*[a-z])[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 
 const measuredValue = z
   .number({ error: 'must be a number' })
   .min(0, { error: 'must not be negative' });
+const SAMPLED_KEYS = ['median', 'p90', 'n', 'not_filled'] as const;
 
+/**
+ * One closed period, in one of two shapes: sampled `{start, end, median, p90, n, not_filled}`, or
+ * reported `{start, end, value}` (one reported figure; a daily period has start = end). Which shape
+ * a metric takes is checked by the series.
+ */
 export const measurementPeriodSchema = z
   .strictObject({
     start: dateSchema,
     end: dateSchema,
-    /** Null exactly when no snapshot of the period filled (not_filled = n). */
-    median: measuredValue.nullable(),
-    p90: measuredValue.nullable(),
-    /** Snapshots taken in the period. */
-    n: z.int({ error: 'must be an integer' }).min(1),
-    /** Snapshots in which the order could not be filled. */
-    not_filled: z.int({ error: 'must be an integer' }).min(0),
+    /** Sampled: null exactly when no snapshot of the period filled (not_filled = n). */
+    median: measuredValue.nullable().optional(),
+    p90: measuredValue.nullable().optional(),
+    /** Sampled: snapshots taken in the period. */
+    n: z.int({ error: 'must be an integer' }).min(1).optional(),
+    /** Sampled: snapshots in which the order could not be filled. */
+    not_filled: z.int({ error: 'must be an integer' }).min(0).optional(),
+    /** Reported: the figure the source reported for the period. */
+    value: measuredValue.optional(),
   })
   .superRefine((period, ctx) => {
     if (period.end < period.start) {
       ctx.addIssue({ code: 'custom', message: 'must not be before start', path: ['end'] });
     }
-    if (period.not_filled > period.n) {
+    if (period.value !== undefined) {
+      for (const key of SAMPLED_KEYS) {
+        if (period[key] !== undefined) {
+          ctx.addIssue({ code: 'custom', message: 'not in a reported period (value)', path: [key] });
+        }
+      }
+      return;
+    }
+    const missing = SAMPLED_KEYS.filter((key) => period[key] === undefined);
+    for (const key of missing) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'required in a sampled period (a reported period has value only)',
+        path: [key],
+      });
+    }
+    if (missing.length > 0) return;
+    const { median, p90 } = period as SampledPeriod;
+    const { n, not_filled: notFilled } = period as SampledPeriod;
+    if (notFilled > n) {
       ctx.addIssue({ code: 'custom', message: 'must be at most n', path: ['not_filled'] });
     }
-    const none = period.not_filled === period.n;
-    for (const key of ['median', 'p90'] as const) {
-      if ((period[key] === null) !== none) {
+    const none = notFilled === n;
+    for (const [key, value] of [
+      ['median', median],
+      ['p90', p90],
+    ] as const) {
+      if ((value === null) !== none) {
         ctx.addIssue({
           code: 'custom',
           message: none ? 'must be null: no snapshot filled' : 'must be set: some snapshots filled',
@@ -714,51 +816,271 @@ export const measurementPeriodSchema = z
         });
       }
     }
-    if (period.median !== null && period.p90 !== null && period.p90 < period.median) {
+    if (median !== null && p90 !== null && p90 < median) {
       ctx.addIssue({ code: 'custom', message: 'must be at least the median', path: ['p90'] });
     }
   });
+
+/** True for a reported period (`value`), false for a sampled one. */
+export const isReportedPeriod = (period: MeasurementPeriod): period is ReportedPeriod =>
+  period.value !== undefined;
+
+const metricIn = (list: readonly string[], metric: string) => list.includes(metric);
 
 export const measurementSeriesSchema = z
   .strictObject({
     metric: z.enum(MEASUREMENT_METRICS),
     unit: z.enum(MEASUREMENT_UNITS),
-    pair: z.string().regex(PAIR, { error: 'must be <BASE>/<QUOTE> in upper case' }),
-    order: z
-      .strictObject({
-        amount: z.number({ error: 'must be a number' }).positive({ error: 'must be positive' }),
-        currency: z.string().regex(/^[A-Z]{3}$/, { error: 'must be an ISO 4217 code' }),
-      })
+    /** Required for the sampled metrics, optional for volume_24h (absent: the venue's total). */
+    pair: z.string().regex(PAIR, { error: 'must be <BASE>/<QUOTE> in upper case' }).optional(),
+    order: orderSizeSchema.optional(),
+    /** The asset a figure is for (reserves per asset); required with unit asset. */
+    asset: z
+      .string()
+      .regex(/^[A-Z0-9]{2,10}$/, { error: 'must be an asset symbol (2 to 10 A-Z, 0-9)' })
       .optional(),
+    /** The reserve metrics only, and required there. */
+    basis: z.enum(MEASUREMENT_BASES).optional(),
     periods: z.array(measurementPeriodSchema).min(1),
   })
   .superRefine((series, ctx) => {
+    const issue = (path: PropertyKey[], message: string) =>
+      ctx.addIssue({ code: 'custom', message, path });
+    const { metric } = series;
+    const sampled = metricIn(SAMPLED_METRICS, metric);
+    const reserve = metricIn(RESERVE_METRICS, metric);
+    if (sampled && series.pair === undefined) issue(['pair'], `required for ${metric}`);
+    if ((reserve || metric === 'listed_assets') && series.pair !== undefined) {
+      issue(['pair'], `not for ${metric}`);
+    }
+    if (!sampled && series.order !== undefined) issue(['order'], `not for ${metric}`);
+    if (reserve && series.basis === undefined) issue(['basis'], `required for ${metric}`);
+    if (!reserve && series.basis !== undefined) issue(['basis'], `not for ${metric}`);
+    if (series.unit === 'asset' && series.asset === undefined) {
+      issue(['asset'], 'required with unit asset');
+    }
+    if ((metric === 'listed_assets') !== (series.unit === 'count')) {
+      issue(['unit'], metric === 'listed_assets' ? 'must be count' : 'count only for listed_assets');
+    }
+    if (metric === 'reserve_ratio' && series.unit !== 'percent') issue(['unit'], 'must be percent');
     series.periods.forEach((period, index) => {
       const previous = series.periods[index - 1];
       if (previous !== undefined && previous.end >= period.start) {
-        ctx.addIssue({
-          code: 'custom',
-          message: 'periods must be sorted and must not overlap',
-          path: ['periods', index, 'start'],
-        });
+        issue(['periods', index, 'start'], 'periods must be sorted and must not overlap');
+      }
+      if (sampled && isReportedPeriod(period)) {
+        issue(['periods', index], `a ${metric} period is sampled: median, p90, n and not_filled`);
+      } else if (!sampled && !isReportedPeriod(period)) {
+        issue(['periods', index], `a ${metric} period is reported: start, end and value`);
       }
     });
   });
 
-/** The identity of a series inside its file: metric, pair and order. */
+/** The identity of a series inside its file: metric, pair and order, then asset and basis. */
 export const seriesKey = (series: MeasurementSeries) =>
-  [series.metric, series.pair, series.order?.amount ?? '', series.order?.currency ?? ''].join(' ');
+  [
+    series.metric,
+    series.pair ?? '',
+    series.order?.amount ?? '',
+    series.order?.currency ?? '',
+    ...(series.asset === undefined ? [] : [series.asset]),
+    ...(series.basis === undefined ? [] : [series.basis]),
+  ].join(' ');
+
+// Snapshots (PF-M1): dated observations under a snapshot protocol, the payload per protocol id.
+
+export const PRESENCE_STATES = ['present', 'absent', 'unknown'] as const;
+export const TLS_VERSIONS = ['1.2', '1.3'] as const;
+export const DMARC_POLICIES = ['none', 'quarantine', 'reject'] as const;
+export const COOKIE_FLAGS = ['secure', 'httponly', 'samesite'] as const;
+export const BLOCKLIST_STATES = ['listed', 'not-listed', 'unknown'] as const;
+export const ASSET_LIST_SOURCES = ['public-endpoint', 'provider-list'] as const;
+
+const presence = z.enum(PRESENCE_STATES).optional();
+
+/**
+ * LEGAL_REVIEW(passive-scan): what any browser or DNS lookup sees on the provider's public website,
+ * with no probing and no login. Each check is optional: an absent check is unknown.
+ */
+export const webSecurityChecksSchema = z.strictObject({
+  tls: z
+    .strictObject({ version: z.enum(TLS_VERSIONS), certificate_valid: z.boolean() })
+    .optional(),
+  hsts: presence,
+  csp: presence,
+  x_frame_options: presence,
+  referrer_policy: presence,
+  dnssec: presence,
+  spf: presence,
+  dmarc: z
+    .strictObject({ status: z.enum(PRESENCE_STATES), policy: z.enum(DMARC_POLICIES).optional() })
+    .superRefine((dmarc, ctx) => {
+      if (dmarc.policy !== undefined && dmarc.status !== 'present') {
+        ctx.addIssue({ code: 'custom', message: 'only with status present', path: ['policy'] });
+      }
+    })
+    .optional(),
+  cdn_waf: z
+    .strictObject({ status: z.enum(PRESENCE_STATES), vendor: textSchema.optional() })
+    .superRefine((cdn, ctx) => {
+      if (cdn.vendor !== undefined && cdn.status !== 'present') {
+        ctx.addIssue({ code: 'custom', message: 'only with status present', path: ['vendor'] });
+      }
+    })
+    .optional(),
+  cookie_flags: uniqueList(z.enum(COOKIE_FLAGS)).optional(),
+  blocklists: z
+    .strictObject({
+      status: z.enum(BLOCKLIST_STATES),
+      lists_checked: z.int({ error: 'must be an integer' }).min(0),
+    })
+    .optional(),
+});
+
+const assetNetworkSchema = z
+  .strictObject({
+    network: textSchema,
+    withdrawable: z.boolean().optional(),
+    /** A decimal string, never a float; with its unit. */
+    withdrawal_fee: z
+      .string({ error: 'must be a decimal string (quoted)' })
+      .regex(/^(?:0|[1-9]\d*)(?:\.\d+)?$/, { error: 'must be a non-negative decimal string (quoted)' })
+      .optional(),
+    unit: z
+      .string()
+      .regex(/^[A-Z0-9]{2,10}$/, { error: 'must be an asset symbol (2 to 10 A-Z, 0-9)' })
+      .optional(),
+  })
+  .superRefine((network, ctx) => {
+    if ((network.withdrawal_fee === undefined) !== (network.unit === undefined)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'withdrawal_fee and unit go together',
+        path: [network.unit === undefined ? 'unit' : 'withdrawal_fee'],
+      });
+    }
+  });
+
+export const listedAssetSchema = z
+  .strictObject({
+    symbol: z
+      .string()
+      .regex(/^[A-Z0-9]{2,10}$/, { error: 'must be an asset symbol (2 to 10 A-Z, 0-9)' }),
+    name: textSchema.optional(),
+    pairs: uniqueList(
+      z.string().regex(PAIR, { error: 'must be <BASE>/<QUOTE> in upper case' }),
+    ).optional(),
+    networks: z.array(assetNetworkSchema).optional(),
+  })
+  .superRefine((asset, ctx) => {
+    const seen = new Set<string>();
+    (asset.networks ?? []).forEach((network, index) => {
+      if (seen.has(network.network)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `duplicate network ${JSON.stringify(network.network)}`,
+          path: ['networks', index, 'network'],
+        });
+      }
+      seen.add(network.network);
+    });
+  });
+
+/**
+ * One snapshot: `observed_on` and the payload of its protocol (`snapshotIssues`): web-security
+ * `domain` and `checks`; asset-list `source` and `assets`.
+ */
+export const measurementSnapshotSchema = z.strictObject({
+  observed_on: dateSchema,
+  /** web-security: the provider's public host name. */
+  domain: z
+    .string()
+    .regex(HOST_NAME, { error: 'must be a lower-case host name (no IP address)' })
+    .optional(),
+  checks: webSecurityChecksSchema.optional(),
+  /** asset-list: the provider's own public endpoint or published list (never a third party). */
+  source: z.enum(ASSET_LIST_SOURCES).optional(),
+  /** asset-list: sorted by symbol, each once. */
+  assets: z.array(listedAssetSchema).min(1, { error: 'must list at least one asset' }).optional(),
+});
+
+const PAYLOAD_KEYS: Readonly<Record<SnapshotProtocol, readonly ('domain' | 'checks' | 'source' | 'assets')[]>> =
+  {
+    'web-security': ['domain', 'checks'],
+    'asset-list': ['source', 'assets'],
+  };
+
+/**
+ * The snapshots of a file (or a bundle entry) under `protocol`: the protocol must be a snapshot
+ * protocol, each payload is that protocol's, at most 12, sorted by `observed_on`, each date once,
+ * and an asset list sorted by unique symbol. Paths are relative to the snapshot list.
+ */
+export function snapshotIssues(
+  protocol: string,
+  snapshots: readonly MeasurementSnapshot[],
+): { readonly path: readonly PropertyKey[]; readonly message: string }[] {
+  const issues: { path: readonly PropertyKey[]; message: string }[] = [];
+  if (!(SNAPSHOT_PROTOCOLS as readonly string[]).includes(protocol)) {
+    return [
+      {
+        path: [],
+        message: `no snapshots under protocol ${protocol} (only ${SNAPSHOT_PROTOCOLS.join(', ')})`,
+      },
+    ];
+  }
+  const own = PAYLOAD_KEYS[protocol as SnapshotProtocol];
+  const all = Object.values(PAYLOAD_KEYS).flat();
+  if (snapshots.length > MAX_SNAPSHOTS) {
+    issues.push({ path: [], message: `at most ${String(MAX_SNAPSHOTS)} snapshots (the latest)` });
+  }
+  snapshots.forEach((snapshot, index) => {
+    for (const key of all) {
+      const present = snapshot[key] !== undefined;
+      if (own.includes(key) && !present) {
+        issues.push({ path: [index, key], message: `required under ${protocol}` });
+      } else if (!own.includes(key) && present) {
+        issues.push({ path: [index, key], message: `not under ${protocol}` });
+      }
+    }
+    const previous = snapshots[index - 1];
+    if (previous !== undefined && previous.observed_on >= snapshot.observed_on) {
+      issues.push({
+        path: [index, 'observed_on'],
+        message: 'snapshots must be sorted by observed_on, each date once',
+      });
+    }
+    (snapshot.assets ?? []).forEach((asset, a) => {
+      const before = snapshot.assets?.[a - 1];
+      if (before !== undefined && before.symbol >= asset.symbol) {
+        issues.push({
+          path: [index, 'assets', a, 'symbol'],
+          message: 'assets must be sorted by symbol, each once',
+        });
+      }
+    });
+  });
+  return issues;
+}
 
 export const measurementFileSchema = z
   .strictObject({
     product_id: productIdSchema,
     protocol: kebabIdSchema,
     protocol_version: semverSchema,
-    series: z.array(measurementSeriesSchema).min(1),
+    /** Closed periods; a snapshot protocol may keep a summary series here (listed_assets). */
+    series: z.array(measurementSeriesSchema).min(1).optional(),
+    /** Under a snapshot protocol: the latest twelve at most, sorted by observed_on. */
+    snapshots: z.array(measurementSnapshotSchema).min(1).optional(),
   })
   .superRefine((file, ctx) => {
+    if (file.series === undefined && file.snapshots === undefined) {
+      ctx.addIssue({ code: 'custom', message: 'needs series, snapshots or both', path: [] });
+    }
+    const allowed = Object.hasOwn(PROTOCOL_METRICS, file.protocol)
+      ? PROTOCOL_METRICS[file.protocol]
+      : undefined;
     const seen = new Set<string>();
-    file.series.forEach((series, index) => {
+    (file.series ?? []).forEach((series, index) => {
       const key = seriesKey(series);
       if (seen.has(key)) {
         ctx.addIssue({
@@ -768,12 +1090,74 @@ export const measurementFileSchema = z
         });
       }
       seen.add(key);
+      const owner = Object.entries(PROTOCOL_METRICS).find(([, metrics]) =>
+        metrics.includes(series.metric),
+      )?.[0];
+      if (allowed !== undefined && !allowed.includes(series.metric)) {
+        ctx.addIssue({
+          code: 'custom',
+          message:
+            allowed.length === 0
+              ? `protocol ${file.protocol} holds no series`
+              : `not a metric of protocol ${file.protocol} (holds: ${allowed.join(', ')})`,
+          path: ['series', index, 'metric'],
+        });
+      } else if (owner !== undefined && owner !== file.protocol) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `${series.metric} belongs to protocol ${owner}`,
+          path: ['series', index, 'metric'],
+        });
+      }
     });
+    if (file.snapshots !== undefined) {
+      for (const issue of snapshotIssues(file.protocol, file.snapshots)) {
+        ctx.addIssue({ code: 'custom', message: issue.message, path: ['snapshots', ...issue.path] });
+      }
+    }
   })
   .meta({
     title: 'Measurement',
-    description: 'Closed measurement periods of one product under one protocol.',
+    description:
+      'Closed measurement periods and dated snapshots of one product under one protocol.',
   });
+
+/** A bundle's snapshots of one product under one protocol (`library.measurement_snapshots`). */
+export const measurementSnapshotFileSchema = z
+  .strictObject({
+    product_id: productIdSchema,
+    protocol: kebabIdSchema,
+    protocol_version: semverSchema,
+    snapshots: z.array(measurementSnapshotSchema).min(1),
+  })
+  .superRefine((file, ctx) => {
+    for (const issue of snapshotIssues(file.protocol, file.snapshots)) {
+      ctx.addIssue({ code: 'custom', message: issue.message, path: ['snapshots', ...issue.path] });
+    }
+  });
+
+/**
+ * The order sizes a protocol does not list, with the path of each series order (empty when the
+ * protocol has no `order_sizes`).
+ */
+export function orderSizeIssues(
+  file: MeasurementFile,
+  protocol: MeasurementProtocol,
+): { readonly path: readonly PropertyKey[]; readonly message: string }[] {
+  const sizes = protocol.order_sizes;
+  if (sizes === undefined) return [];
+  const known = new Set(sizes.map(orderKey));
+  return (file.series ?? []).flatMap((series, index) =>
+    series.order === undefined || known.has(orderKey(series.order))
+      ? []
+      : [
+          {
+            path: ['series', index, 'order'],
+            message: `not an order size of protocol ${protocol.id} (${sizes.map(orderKey).join(', ')})`,
+          },
+        ],
+  );
+}
 
 /** UTC date `days` after `date` (YYYY-MM-DD). */
 export function addDays(date: string, days: number): string {
@@ -787,11 +1171,11 @@ export function addDays(date: string, days: number): string {
  * protocol's lag is after it. No live value enters a release.
  */
 export function openPeriods(
-  file: MeasurementFile,
+  file: { readonly series?: readonly MeasurementSeries[] | undefined },
   lagDays: number,
   onDate: string,
 ): { readonly path: readonly PropertyKey[]; readonly publishableOn: string }[] {
-  return file.series.flatMap((series, s) =>
+  return (file.series ?? []).flatMap((series, s) =>
     series.periods.flatMap((period, p) => {
       const publishableOn = addDays(period.end, lagDays);
       return publishableOn > onDate
@@ -801,6 +1185,20 @@ export function openPeriods(
   );
 }
 
+/** Snapshots not closed for publication on `onDate`: observed_on plus the lag is after it. */
+export function openSnapshots(
+  file: { readonly snapshots?: readonly MeasurementSnapshot[] | undefined },
+  lagDays: number,
+  onDate: string,
+): { readonly path: readonly PropertyKey[]; readonly publishableOn: string }[] {
+  return (file.snapshots ?? []).flatMap((snapshot, index) => {
+    const publishableOn = addDays(snapshot.observed_on, lagDays);
+    return publishableOn > onDate
+      ? [{ path: ['snapshots', index, 'observed_on'], publishableOn }]
+      : [];
+  });
+}
+
 // ---------------------------------------------------------------------------------------------
 // products/<category>/<name>/tests/traffic.yaml
 
@@ -808,10 +1206,6 @@ export const HOST_KINDS = ['maker', 'address_recipient', 'vendor', 'other'] as c
 export const RECEIVED_DATA = ['address', 'xpub'] as const;
 export const APP_PLATFORMS = ['desktop', 'ios', 'android', 'web', 'extension'] as const;
 export const ANALYTICS_STATES = ['on', 'off', 'not-offered'] as const;
-/** A lower-case host name with at least one dot whose last label has a letter (no IP addresses). */
-export const HOST_NAME =
-  /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?=[a-z0-9-]*[a-z])[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
-
 export const trafficHostSchema = z
   .strictObject({
     host: z.string().regex(HOST_NAME, { error: 'must be a lower-case host name (no IP address)' }),
@@ -898,14 +1292,25 @@ const isDeskOnly = (key: string) =>
 export const PERSON_KEYS = ['person', 'persons', 'individual', 'individuals'] as const;
 const NO_PERSONS = 'no natural persons: an entity is a legal person';
 
+/** Extra keys a file format refuses by name, on top of the desk-only and person keys. */
+export interface DeskOnlyOptions {
+  /** More desk-only keys (an offer's `searched` and `note`). */
+  readonly deskKeys?: readonly string[];
+  /** More keys that would name a natural person (an offer's `founder`, `ceo`, …). */
+  readonly personKeys?: readonly string[];
+}
+
 /**
  * Desk-only fields and natural persons anywhere in a decoded file: each desk-only key (`tier`,
  * `reach`, `reach_*`, `desk_ceiling`, `gaps`), each `type: person` and each person key (`person`,
- * `persons`, `individual`, `individuals`). Runs before the schema, so
- * a desk export that leaks them fails with a clear message, not as an unknown key.
+ * `persons`, `individual`, `individuals`), plus the extra keys of `options`. Runs before the
+ * schema, so a desk export that leaks them fails with a clear message, not as an unknown key.
  */
-export function deskOnlyIssues(input: unknown): SchemaIssue[] {
+export function deskOnlyIssues(input: unknown, options: DeskOnlyOptions = {}): SchemaIssue[] {
   const issues: SchemaIssue[] = [];
+  const desk = (key: string) => isDeskOnly(key) || (options.deskKeys ?? []).includes(key);
+  const person = (key: string) =>
+    (PERSON_KEYS as readonly string[]).includes(key) || (options.personKeys ?? []).includes(key);
   const walk = (value: unknown, path: PropertyKey[]) => {
     if (Array.isArray(value)) {
       value.forEach((item, index) => walk(item, [...path, index]));
@@ -914,12 +1319,12 @@ export function deskOnlyIssues(input: unknown): SchemaIssue[] {
     if (value === null || typeof value !== 'object') return;
     for (const [key, item] of Object.entries(value)) {
       const at = [...path, key];
-      if (isDeskOnly(key)) {
+      if (desk(key)) {
         issues.push({
           path: formatPath(at),
           message: 'desk-only field (ADR-155): never in the reference repository',
         });
-      } else if ((key === 'type' && item === 'person') || (PERSON_KEYS as readonly string[]).includes(key)) {
+      } else if ((key === 'type' && item === 'person') || person(key)) {
         issues.push({ path: formatPath(at), message: NO_PERSONS });
       }
       walk(item, at);
@@ -942,8 +1347,43 @@ export type EventCoverage = z.infer<typeof eventCoverageSchema>;
 export type EventsFile = z.infer<typeof eventsFileSchema>;
 export type MeasurementProtocol = z.infer<typeof measurementProtocolSchema>;
 export type MeasurementPeriod = z.infer<typeof measurementPeriodSchema>;
+/** A sampled period: median, p90, n and not_filled. */
+export type SampledPeriod = {
+  readonly start: string;
+  readonly end: string;
+  readonly median: number | null;
+  readonly p90: number | null;
+  readonly n: number;
+  readonly not_filled: number;
+};
+/** A reported period: one figure. */
+export type ReportedPeriod = {
+  readonly start: string;
+  readonly end: string;
+  readonly value: number;
+};
+export type ProtocolKind = (typeof PROTOCOL_KINDS)[number];
+export type ProtocolCadence = (typeof PROTOCOL_CADENCES)[number];
+export type MeasurementMetric = (typeof MEASUREMENT_METRICS)[number];
+export type MeasurementUnit = (typeof MEASUREMENT_UNITS)[number];
+export type MeasurementBasis = (typeof MEASUREMENT_BASES)[number];
+export type SnapshotProtocol = (typeof SNAPSHOT_PROTOCOLS)[number];
+export type WebSecurityChecks = z.infer<typeof webSecurityChecksSchema>;
+export type ListedAsset = z.infer<typeof listedAssetSchema>;
+export type MeasurementSnapshot = z.infer<typeof measurementSnapshotSchema>;
+/** A web-security snapshot: the host name and what a browser or DNS lookup sees. */
+export type WebSecuritySnapshot = MeasurementSnapshot & {
+  readonly domain: string;
+  readonly checks: WebSecurityChecks;
+};
+/** An asset-list snapshot: the provider's own list. */
+export type AssetListSnapshot = MeasurementSnapshot & {
+  readonly source: (typeof ASSET_LIST_SOURCES)[number];
+  readonly assets: readonly ListedAsset[];
+};
 export type MeasurementSeries = z.infer<typeof measurementSeriesSchema>;
 export type MeasurementFile = z.infer<typeof measurementFileSchema>;
+export type MeasurementSnapshotFile = z.infer<typeof measurementSnapshotFileSchema>;
 export type TrafficHost = z.infer<typeof trafficHostSchema>;
 export type TrafficPhase = z.infer<typeof trafficPhaseSchema>;
 export type TrafficFile = z.infer<typeof trafficFileSchema>;
