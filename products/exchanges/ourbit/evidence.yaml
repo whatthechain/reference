@@ -429,3 +429,83 @@ items:
       - src-mercuryo-api-currencies
     retrieved_on: '2026-11-05'
     url: https://api.mercuryo.io/v1.6/lib/currencies
+  - id: ev-048
+    statement:
+      'Public endpoint api.ourbit.com/api/v3/exchangeInfo, GET 5 Dec 2026 18:16 UTC: 788 spot symbols, all
+      in status ENABLED, on 782 distinct base assets, quoted in USDT (782), USDG (3), USDC (2) and USD1 (1); no fiat
+      quote; isMarginTradingAllowed is false on all symbols; isSpotTradingAllowed (API trading permission) is true
+      on 2 symbols only.'
+    sources:
+      - src-ourbit-api-v3-exchangeinfo
+    retrieved_on: '2026-12-05'
+    url: https://api.ourbit.com/api/v3/exchangeInfo
+  - id: ev-049
+    statement:
+      'Public endpoint futures.ourbit.com/api/v1/contract/detail, GET 5 Dec 2026 18:17 UTC: 760 contracts,
+      all perpetual (futureType 1), all USDT-settled, state 0; BTC_USDT shows maxLeverage 500, maker fee 0.02 %, taker
+      fee 0.04 %; the highest maxLeverage of any contract is 500.'
+    sources:
+      - src-ourbit-futures-contract-detail
+    retrieved_on: '2026-12-05'
+    url: https://futures.ourbit.com/api/v1/contract/detail
+  - id: ev-050
+    statement:
+      The ourbit.com home page (read 5 Dec 2026 with a plain HTTP request, logged out) carries a navigation
+      menu with Spot, Futures (USDT perpetuals), TradFi (stock, forex and commodity futures), Copy Trading, Demo Trading,
+      Simple Earn, Dual Investment, Futures Simple Earn, Super IPO, DEX, Prediction and Proof of Reserves, and language
+      versions en, ar-AE, de-DE, es-ES, fa-IR, fil-PH, fr-FR, id-ID, it-IT, ja-JP, pt-BR, pt-PT, ru-RU, tr-TR, uk-UA,
+      vi-VN, zh-CN and zh-TW; the menu has no margin, P2P, bot, card or recurring-buy item. The Earn page lists Simple
+      Earn with Flexible Savings and Fixed Earn; the Super IPO page offers "priority access to early-stage share subscriptions"
+      through Super IPO Tokens.
+    sources:
+      - src-ourbit-home
+      - src-ourbit-earn
+      - src-ourbit-super-ipo
+    retrieved_on: '2026-12-05'
+    url: https://www.ourbit.com/
+  - id: ev-051
+    statement:
+      The Ourbit Spot API v3 documentation (read 5 Dec 2026) describes REST endpoints under api.ourbit.com/api/v3
+      (market data, sub-accounts, spot trading, wallet) and WebSocket market and user-data streams at wss://wbs.ourbit.com/ws;
+      it mentions no FIX interface.
+    sources:
+      - src-ourbit-api-docs-spot-v3
+    retrieved_on: '2026-12-05'
+    url: https://ourbitdevelop.github.io/apidocs/spot_v3_en
+  - id: ev-052
+    statement:
+      Ourbit public market-data endpoints api.ourbit.com/api/v3/ticker/24hr, /depth, /trades and /klines
+      for BTCUSDT (GET 5 Dec 2026 19:40 UTC) returned a 24-hour ticker, order-book levels, recent trades and daily
+      candles; the Spot API v3 documentation (ev-051) describes the spot order endpoints.
+    sources:
+      - src-ourbit-api-docs-spot-v3
+      - src-ourbit-api-v3-depth
+    retrieved_on: '2026-12-05'
+    url: https://ourbitdevelop.github.io/apidocs/spot_v3_en
+  - id: ev-053
+    statement:
+      'Bugrap programme page "Ourbit" (read through api.bugrap.io/api/v1/companies/Ourbit on 6 Dec 2026;
+      on Bugrap since 2 Sep 2025, 180 reports): in scope *.ourbit.com and the Android and iOS apps, rewards as stated
+      apply to www.ourbit.com and futures.ourbit.com; rewards in USDC: critical 5,000 to 20,000, high 2,000 to 5,000,
+      medium 200 to 1,000, low 10 to 200; the policy shows no update date.'
+    sources:
+      - src-bugrap-ourbit
+    retrieved_on: '2026-12-06'
+    url: https://bugrap.io/bounties/Ourbit
+  - id: ev-054
+    statement:
+      The Ourbit Help Center home page (read 7 Dec 2026 with curl, logged out) lists self-service items Change
+      Login Password, Change/Unlink Mobile, Change/Unlink Google Authentication, Change Email, Freeze Account, Ourbit
+      Verification, Set Anti-phishing Code, Wrong Deposit Return Application and Submit Risk Control Removal Information.
+    sources:
+      - src-ourbit-help-center
+    retrieved_on: '2026-12-07'
+    url: https://www.ourbit.com/support
+  - id: ev-055
+    statement:
+      The Ourbit home page (read 7 Dec 2026 with curl) describes the platform as "Layered with industry-standard
+      infrastructure such as cold wallet storage, 2FA, and anti-phishing codes"; no cold-storage share is given.
+    sources:
+      - src-ourbit-home
+    retrieved_on: '2026-12-07'
+    url: https://www.ourbit.com/

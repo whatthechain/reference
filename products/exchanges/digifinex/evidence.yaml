@@ -534,3 +534,126 @@ items:
       - src-austrac-vasp-register-search-digifinex
     retrieved_on: '2026-11-06'
     url: https://online.apps.austrac.gov.au/rsr/remitters/?searchTerm=Digifinex&page=0&orderBy=legalName&pageSize=20&direction=1&vasprSearch=true
+  - id: ev-061
+    statement:
+      'DigiFinex public endpoints read with unauthenticated GETs on 5 Dec 2026 18:17 UTC: /v3/spot/symbols
+      and /v3/markets each returned exactly 300 symbols (all status TRADING in /v3/spot/symbols), while /v3/ticker
+      returned 493 spot pairs (471 quoted in USDT, 14 BTC, 5 USDC, 2 ETH, 1 BFIC) with 475 distinct base assets, none
+      fiat; all 300 symbols are in the ticker, and 102 of the 193 ticker pairs missing from /v3/spot/symbols (for
+      example KSM_USDT, DYDX_USDT) had 24-hour volume, so the symbols list appears truncated at 300. 337 ticker pairs
+      (326 bases) had non-zero 24-hour volume. The endpoints are global; on 30 Oct 2026 /v3/spot/symbols had listed
+      621 pairs (ev-027).'
+    sources:
+      - src-digifinex-api-v3-spot-symbols
+      - src-digifinex-api-v3-ticker
+    retrieved_on: '2026-12-05'
+    url: https://openapi.digifinex.com/v3/ticker
+  - id: ev-062
+    statement:
+      DigiFinex public endpoint /swap/v2/public/instruments, read on 5 Dec 2026 18:18 UTC, returned 47 USDT-margined
+      perpetual contracts, all with status ONLINE; the highest leverage tier is 200x (BTCUSDTPERP). The endpoint is
+      global.
+    sources:
+      - src-digifinex-api-swap-instruments
+    retrieved_on: '2026-12-05'
+    url: https://openapi.digifinex.com/swap/v2/public/instruments
+  - id: ev-063
+    statement:
+      DigiFinex help article "[Copy Trading] Guidebook of Copy Trading Users (WEB)" (updated 6 Jul 2026,
+      read 5 Dec 2026) describes choosing a principal trader, accepting the copy-trading user agreement and opening
+      a copy-trading sub-account; no market is named.
+    sources:
+      - src-digifinex-copy-trading-guide-users-web
+    retrieved_on: '2026-12-05'
+    url: https://support.digifinex.com/hc/en-us/articles/9854377620761
+  - id: ev-064
+    statement:
+      DigiFinex help article "Advanced Flexible Earning Product Description" (updated 28 Oct 2026, read 5
+      Dec 2026) sets out tiered APR quotas, deposit and withdrawal rules for its flexible earn product (example in
+      USDT); no market is named.
+    sources:
+      - src-digifinex-advanced-flexible-earn
+    retrieved_on: '2026-12-05'
+    url: https://support.digifinex.com/hc/en-us/articles/13591570469017
+  - id: ev-065
+    statement:
+      'DigiFinex announcement "[DiCard] USD Crypto Card Now Available!" (updated 5 Aug 2025, read 5 Dec 2026):
+      a USD-based virtual Mastercard credit card topped up with USDT, usable with Apple Pay and Alipay; issuer and
+      eligible countries are not named.'
+    sources:
+      - src-digifinex-dicard-usd-card
+    retrieved_on: '2026-12-05'
+    url: https://support.digifinex.com/hc/en-us/articles/47214198494489
+  - id: ev-066
+    statement:
+      DigiFinex announcement of 22 Apr 2025 (read 5 Dec 2026) launches margin trading, long or short, for
+      BANK/USDT, VOXEL/USDT and SHELL/USDT; the maximum leverage is not stated (an older help article updated 24 Aug
+      2024 still states up to 3x on five currencies).
+    sources:
+      - src-digifinex-margin-pairs-live-2025
+    retrieved_on: '2026-12-05'
+    url: https://support.digifinex.com/hc/en-us/articles/46057580217497
+  - id: ev-067
+    statement:
+      The DigiFinex help centre contains a tutorial "How to Use Grid tool in Perpetual Swap Trading" (updated
+      24 Aug 2024; found through the help-centre search on 5 Dec 2026), a platform-provided grid trading tool.
+    sources:
+      - src-digifinex-grid-tool-swap
+    retrieved_on: '2026-12-05'
+    url: https://support.digifinex.com/hc/en-us/articles/900002399023
+  - id: ev-068
+    statement:
+      DigiFinex API documentation (spot v3, read 5 Dec 2026) documents a REST API and links a WebSocket API
+      description on GitHub; no FIX API is mentioned.
+    sources:
+      - src-digifinex-api-docs-spot-v3
+    retrieved_on: '2026-12-05'
+    url: https://docs.digifinex.com/en-ww/spot/v3/rest.html
+  - id: ev-069
+    statement:
+      DigiFinex help article "Business Cooperation Listing Program" (updated 23 Aug 2024, read 5 Dec 2026)
+      describes listing tokens "according to the plans proposed by the business partner" after an application form
+      sent by e-mail; it states no listing criteria.
+    sources:
+      - src-digifinex-business-cooperation-listing
+    retrieved_on: '2026-12-05'
+    url: https://support.digifinex.com/hc/en-us/articles/360015303534
+  - id: ev-070
+    statement:
+      DigiFinex spot v3 REST documentation (read 5 Dec 2026) lists the public market-data endpoints /ticker,
+      /order_book, /trades ("Get recent trades") and /kline ("Get candles data") and the signed trading endpoints
+      /{market}/order/new and /{market}/order/batch_new. Unauthenticated GETs on 5 Dec 2026 19:00 UTC to openapi.digifinex.com/v3/ticker,
+      /v3/order_book, /v3/trades and /v3/kline for btc_usdt each returned data (code 0).
+    sources:
+      - src-digifinex-api-docs-spot-v3
+      - src-digifinex-api-v3-market-data
+    retrieved_on: '2026-12-05'
+    url: https://docs.digifinex.com/en-ww/spot/v3/rest.html
+  - id: ev-071
+    statement:
+      'DigiFinex''s security.txt (read with curl on 6 Dec 2026) has one line, "OpenBugBounty: https://openbugbounty.org/bugbounty/winnie/".
+      The Open Bug Bounty page was not read (openbugbounty.org showed a bot check on 6 Dec 2026).'
+    sources:
+      - src-digifinex-security-txt
+    retrieved_on: '2026-12-06'
+    url: https://www.digifinex.com/.well-known/security.txt
+  - id: ev-072
+    statement:
+      DigiFinex help article "Passkey User Guide" (created 21 Mar 2025, updated 31 Mar 2025, read through
+      the help-centre API on 7 Dec 2026) describes creating a passkey under Security Center after e-mail or phone
+      and Google Authenticator verification, stored on the device, another device or a physical USB security key,
+      and used for login and verification.
+    sources:
+      - src-digifinex-help-passkey-guide
+    retrieved_on: '2026-12-07'
+    url: https://support.digifinex.com/hc/en-us/articles/44797001015577
+  - id: ev-073
+    statement:
+      DigiFinex help article "[2FA] How to Close 2FA" (updated 22 Nov 2026, read 7 Dec 2026) states that
+      Google 2FA "verification is mandatory during the withdrawal or selling process" and that disabling 2FA leads
+      to failure of withdrawals or token sales; disabling requires the Google code and an e-mail code, or an identity
+      check with an OTP by SMS or e-mail.
+    sources:
+      - src-digifinex-help-close-2fa
+    retrieved_on: '2026-12-07'
+    url: https://support.digifinex.com/hc/en-us/articles/360007770634

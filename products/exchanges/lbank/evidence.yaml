@@ -471,3 +471,109 @@ items:
       - src-defillama-hacks-api
     retrieved_on: '2026-11-05'
     url: https://hacked.slowmist.io/
+  - id: ev-051
+    statement:
+      'LBank public API currencyPairs (api.lbank.info/v2/currencyPairs.do, GET 5 Dec 2026 18:12 UTC) lists
+      1,345 spot pairs with 1,323 distinct base assets (quotes: USDT 1,294, VUSD 22, USDC 14, USD1 6, BTC 2, USDE
+      2, BRL 2, USDG 2, ETH 1); about 296 bases are leveraged tokens (3L/3S type). The endpoint has no trading-status
+      field, so all listed pairs are counted. Global list, not filtered for Germany.'
+    sources:
+      - src-lbank-api-currency-pairs
+    retrieved_on: '2026-12-05'
+    url: https://api.lbank.info/v2/currencyPairs.do
+  - id: ev-052
+    statement:
+      LBank perpetual futures public API (lbkperp.lbank.com/cfd/openApi/v1/pub/instrument?productGroup=SwapU,
+      GET 5 Dec 2026 18:13 UTC) lists 854 USDT-margined perpetual contracts, 851 with needSuspend 0; maximum leverage
+      200 for BTCUSDT and 500 for GOLDUSDT and XAUTUSDT (most contracts 20x to 75x).
+    sources:
+      - src-lbank-api-perp-instrument
+    retrieved_on: '2026-12-05'
+    url: https://lbkperp.lbank.com/cfd/openApi/v1/pub/instrument?productGroup=SwapU
+  - id: ev-053
+    statement:
+      'LBank home page (read 5 Dec 2026): navigation includes P2P Trading ("over 900 payment methods"), an
+      LBank Card referral, Futures, Copy Trading, Grid, Strategy Marketplace (trading bots), Flash Futures, TradFi
+      stocks spot and futures, Spot Margin, Convert, Spot Earn, Locked Earn and Futures Earn; the FAQ lists Spot,
+      Futures, Copy Trading, Earn and Prediction Markets; the page states a "$100M Protection Fund", hot and cold
+      wallet separation and multi-signature authorisation, and a collaboration with CertiK and SlowMist; footer links
+      API documentation; hreflang languages ar, en, es, fa, fil, fr, id, pt, ro, ru, uk, vi, zh.'
+    sources:
+      - src-lbank-website-home
+    retrieved_on: '2026-12-05'
+    url: https://www.lbank.com/
+  - id: ev-054
+    statement:
+      'LBank API documentation (read 5 Dec 2026): REST endpoints for market data, spot orders, account and
+      wallet functions with API-key authentication, and WebSocket APIs for market data and for assets and orders;
+      no FIX interface mentioned.'
+    sources:
+      - src-lbank-api-docs
+    retrieved_on: '2026-12-05'
+    url: https://www.lbank.com/docs/index.html
+  - id: ev-055
+    statement:
+      'LBank Prepaid Card User Guide & FAQ (Web) (dated 23 Mar 2026, read 5 Dec 2026): a virtual prepaid
+      Visa or Mastercard card funded with USDT from the spot balance, usable with Apple Pay and Google Pay, issued
+      through a third-party page; users in sanctioned or high-risk regions are blocked, with the list shown on the
+      card activation page; no country list in the article.'
+    sources:
+      - src-lbank-prepaid-card-guide
+    retrieved_on: '2026-12-05'
+    url: https://www.lbank.com/support/articles/2035902445690814464
+  - id: ev-056
+    statement:
+      'LBank Locked Earn page (title "LBank Fixed Stakings", read 5 Dec 2026): fixed lock-up products in
+      USDT, BTC, ETH, USDC, SOL, TRX, HYPE, XAUT, NEAR, PAXG and others with stated APYs; the FAQ says returns come
+      from "the platform''s periodic operation of locked assets" and promotional rewards; no on-chain staking is described.'
+    sources:
+      - src-lbank-locked-earn
+    retrieved_on: '2026-12-05'
+    url: https://www.lbank.com/locking-list
+  - id: ev-057
+    statement:
+      'LBank Token Listing page (read 5 Dec 2026): four steps (application after log-in, evaluation within
+      48 hours, business negotiation, listing after integration); no evaluation criteria published.'
+    sources:
+      - src-lbank-token-listing
+    retrieved_on: '2026-12-05'
+    url: https://www.lbank.com/listing
+  - id: ev-058
+    statement:
+      Unauthenticated GET requests on 5 Dec 2026 at 19:46 UTC to the LBank public endpoints api.lbank.info/v2/ticker/24hr.do,
+      depth.do, supplement/trades.do and kline.do (symbol btc_usdt) each returned "Success" with data. The API documentation
+      (ev-054) documents REST market-data and spot order endpoints and WebSocket APIs.
+    sources:
+      - src-lbank-api-market-data
+      - src-lbank-api-docs
+    retrieved_on: '2026-12-05'
+    url: https://api.lbank.info/v2/ticker/24hr.do?symbol=btc_usdt
+  - id: ev-059
+    statement:
+      LBank's press release of 10 Aug 2026 (Chainwire, read in The Block's copy on 5 Dec 2026) announces
+      a Crypto Resilience Initiative with CertiK and refers to "CertiK's penetration testing services and LBank's
+      participation in CertiK's Bug Bounty program"; it names no test date, report or reward amounts and does not
+      mention proof of reserves.
+    sources:
+      - src-chainwire-lbank-certik-resilience-2026-08-10
+    retrieved_on: '2026-12-05'
+    url: https://chainwire.org/2026/08/10/lbank-launches-crypto-resilience-initiative-building-on-its-security-collaboration-with-certik/
+  - id: ev-060
+    statement:
+      'Bugrap programme page "LBank" (read through api.bugrap.io/api/v1/companies/LBank on 6 Dec 2026; on
+      Bugrap since 26 Apr 2023, 160 reports): in scope *.lbank.com and the Android and iOS apps (blog.lbank.com out
+      of scope); rewards in USDC: critical 3,000 to 10,000, high 1,000 to 3,000, medium 300 to 1,000, low 50 to 300;
+      the policy shows no update date.'
+    sources:
+      - src-bugrap-lbank
+    retrieved_on: '2026-12-06'
+    url: https://bugrap.io/bounties/LBank
+  - id: ev-061
+    statement:
+      The LBank Exchange Overview help article (read 7 Dec 2026 with curl) states "LBank employs industry-leading
+      encryption, multi-signature wallets, and cold-hot wallet separation to safeguard user assets from threats";
+      no cold-storage share is given.
+    sources:
+      - src-lbank-exchange-overview
+    retrieved_on: '2026-12-07'
+    url: https://www.lbank.com/support/articles/21281433214105

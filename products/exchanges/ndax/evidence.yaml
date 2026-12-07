@@ -627,3 +627,89 @@ items:
       - src-ciro-dealers-we-regulate
     retrieved_on: '2026-11-06'
     url: https://www.ciro.ca/rules-and-enforcement/enforcement?sort_bef_combine_enforcement_proceeding=title_ASC&field_status_value=All&combine=Ndax
+  - id: ev-067
+    statement:
+      'Ndax public API GetInstruments (api.ndax.io:8443/AP/GetInstruments?OMSId=1, GET 5 Dec 2026 18:21 UTC)
+      lists 90 instruments, all with SessionStatus Running and IsDisable false (quotes: CAD 80, USD 8, USDT 1, USDC
+      1); excluding the USD/CAD FX instrument, 89 crypto pairs with 76 distinct crypto base assets (stablecoins USDT
+      and USDC included). Canadian platform.'
+    sources:
+      - src-ndax-api-getinstruments
+    retrieved_on: '2026-12-05'
+    url: https://api.ndax.io:8443/AP/GetInstruments?OMSId=1
+  - id: ev-068
+    statement:
+      'Ndax home page (read 5 Dec 2026): products Earn ("Stake popular cryptocurrencies ... for up to 13%
+      APY, or turn on Auto-Earn"), Advanced Trading, Simple Trading and Wealth (OTC); business services Treasury Service,
+      Institutional Solutions, Liquidity Provider, White Label, Crypto Mining, Over The Counter Desk and Financial
+      Institutions; site languages en and fr (hreflang).'
+    sources:
+      - src-ndax-home
+    retrieved_on: '2026-12-05'
+    url: https://ndax.io/en
+  - id: ev-069
+    statement:
+      'Ndax staking page (read 5 Dec 2026): staking for Canadian retail users on 18 assets (the intro says
+      13) with "up to 13% APY" before a 20 % administration fee on rewards, slashing protection and unbonding periods
+      per asset.'
+    sources:
+      - src-ndax-staking
+    retrieved_on: '2026-12-05'
+    url: https://ndax.io/en/staking
+  - id: ev-070
+    statement:
+      'Ndax Wealth OTC page (read 5 Dec 2026): institutional-grade execution for large trades "starting at
+      $25,000 CAD", by consultation.'
+    sources:
+      - src-ndax-otc
+    retrieved_on: '2026-12-05'
+    url: https://ndax.io/en/wealth-crypto-otc-exchange
+  - id: ev-071
+    statement:
+      "Ndax Bug Bounty Policy (last updated 3 Jan 2025, read 5 Dec 2026): a Vulnerability Rewards Program
+      by e-mail with a minimum reward of CAD 20 paid in BTC, larger rewards at Ndax's discretion, no maximum stated;
+      the Wall of Fame says nobody has reported a vulnerability yet."
+    sources:
+      - src-ndax-bug-bounty-policy
+    retrieved_on: '2026-12-05'
+    url: https://ndax.io/en/legal/account-agreements/bug-bounty
+  - id: ev-072
+    statement:
+      "Ndax API documentation (apidoc.ndax.io, read 5 Dec 2026): AlphaPoint-based API with user, account,
+      product, instrument, quote and order calls (for example SendOrder), authenticated by API key and signature over
+      the WebSocket gateway wss://api.ndax.io/WSGateway/; an HTTP path exists for the calls (public calls answer over
+      HTTP, as used in ev-067); no FIX interface mentioned. The Ndax API FAQ describes API keys tied to the user's
+      login."
+    sources:
+      - src-ndax-apidoc
+    retrieved_on: '2026-12-05'
+    url: https://apidoc.ndax.io/
+  - id: ev-073
+    statement:
+      Ndax About Us page (read 5 Dec 2026) names its founder and chief executive (Ndax Canada Inc.), calls
+      Ndax "Canadian-owned and operated" without naming shareholders, claims 65+ supported assets and "SOC 2 Type
+      II-aligned controls".
+    sources:
+      - src-ndax-about-us
+    retrieved_on: '2026-12-05'
+    url: https://ndax.io/en/about-us
+  - id: ev-074
+    statement:
+      Unauthenticated GET requests on 5 Dec 2026 at 19:51 UTC to the Ndax public API calls GetLevel1 (best
+      bid, offer and last price), GetL2Snapshot, GetLastTrades and GetTickerHistory (daily candles) for instrument
+      1 (BTC/CAD) at api.ndax.io:8443/AP each returned data. The API documentation (ev-072) lists GetLevel1, GetL2Snapshot,
+      GetTickerHistory and SendOrder.
+    sources:
+      - src-ndax-api-market-data
+      - src-ndax-apidoc
+    retrieved_on: '2026-12-05'
+    url: https://api.ndax.io:8443/AP/GetLevel1?OMSId=1&InstrumentId=1
+  - id: ev-075
+    statement:
+      The Ndax security page (read 5 Dec 2026) states under Vulnerability Management that Ndax "regularly
+      tests controls and procedures to identify potential weaknesses", including penetration testing, vulnerability
+      assessments and process reviews; it names no tester and links no report.
+    sources:
+      - src-ndax-security
+    retrieved_on: '2026-12-05'
+    url: https://ndax.io/en/security
