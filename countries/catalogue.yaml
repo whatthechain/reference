@@ -1,0 +1,1993 @@
+# Exported from the research desk (countries, 2026-12-08) for the reference (ADR-193 of the platform).
+version: 1.0.0
+criteria:
+  - id: legal-status
+    name: Legal status and rule clarity
+    description: How the law treats crypto-assets and how clear and stable the rules are.
+    sub_criteria:
+      - id: holding-trading
+        name: Holding and trading
+        description: Whether private persons may hold, buy and sell crypto-assets; restrictions by investor class, amount or asset.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: permitted
+                label: Permitted
+              - code: restricted
+                label: Restricted
+              - code: prohibited
+                label: Prohibited
+        chart:
+          form: count
+          field: answer
+          question: May private people hold and trade crypto?
+      - id: payments
+        name: Paying with crypto-assets
+        description: Whether crypto-assets may be used to pay for goods and services; legal-tender rules.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: legal-tender
+                label: Legal tender
+              - code: by-agreement
+                label: Allowed where both sides agree
+              - code: restricted
+                label: Restricted
+              - code: prohibited
+                label: Prohibited
+        chart:
+          form: count
+          field: answer
+          question: Can you pay with crypto?
+      - id: regime
+        name: Regulatory regime
+        description: 'The dedicated regime in force: law, date, authority, licence types.'
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: dedicated-regime
+                label: A rulebook for crypto
+              - code: existing-law
+                label: Existing financial law, applied to crypto
+              - code: registration-only
+                label: Registration against money laundering only
+              - code: none-found
+                label: No regime found
+          milestones:
+            type: steps
+            unit: date
+            unit_words: the dates from which the rules apply
+        chart:
+          form: count
+          field: answer
+          question: Which rulebook applies to crypto firms?
+          more:
+            - milestones
+      - id: stablecoins
+        name: Stablecoins
+        description: Rules for issuers and for use; which currencies.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: dedicated-regime
+                label: Rules made for stablecoins
+              - code: existing-law
+                label: Existing law, applied case by case
+              - code: none-found
+                label: No rules found
+        chart:
+          form: count
+          field: answer
+          question: Are there rules for stablecoins?
+      - id: pending-changes
+        name: Pending changes
+        description: Bills and drafts, each with stage and stated effective date.
+        kind: scored-candidate
+        speed: full
+        chart:
+          form: none
+      - id: reversals
+        name: Reversals
+        description: Bans, un-bans and material reversals in the last 36 months, dated.
+        kind: scored-candidate
+        speed: full
+        chart:
+          form: none
+      - id: regulation-model
+        name: Retail protection model
+        description:
+          'How the state protects retail users: purchase caps, suitability tests, product bans, leverage limits, advertising
+          rules.'
+        kind: orientation
+        speed: full
+        dated: true
+        chart:
+          form: none
+  - id: access
+    name: Access to services
+    description: Who may serve residents with crypto-assets and on what terms.
+    sub_criteria:
+      - id: licensed-providers
+        name: Licensed providers
+        description:
+          Number of providers licensed or registered to serve residents, with the register's date; availability counts
+          from our censuses where the country is covered, else unknown.
+        kind: scored-candidate
+        speed: full
+        fields:
+          entries:
+            type: number
+            unit: entries
+            unit_words: entries in the register
+            decimals: 0
+            none_in_law: omit
+          authorised:
+            type: number
+            unit: entries
+            unit_words: firms authorised under the rulebook
+            decimals: 0
+            none_in_law: omit
+          notified:
+            type: number
+            unit: entries
+            unit_words: firms with another licence that notified the regulator
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: tally
+          field: entries
+          question: How many crypto firms does the register list here?
+          more:
+            - authorised
+            - notified
+      - id: bank-access
+        name: Bank access
+        description: Rules or supervisory statements on banks serving crypto users and firms; documented restrictions.
+        kind: scored-candidate
+        speed: full
+        chart:
+          form: none
+      - id: self-custody
+        name: Self-custody
+        description: 'Rules for self-hosted wallets: transfers to and from providers, ownership proof, thresholds.'
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: check-above-threshold
+                label: Checked above an amount
+              - code: check-all
+                label: Checked at any amount
+              - code: no-check-found
+                label: No check found
+          threshold:
+            type: amount
+            per: per transfer
+        chart:
+          form: count
+          field: answer
+          question: Do transfers to your own wallet trigger checks?
+          more:
+            - threshold
+      - id: defi-access
+        name: Decentralised finance
+        description: Whether rules address decentralised protocols or their interfaces.
+        kind: scored-candidate
+        speed: full
+        chart:
+          form: none
+      - id: etf-etp
+        name: Crypto ETFs and ETPs
+        description: Retail access to spot crypto ETFs or ETPs.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: available
+                label: Available
+              - code: restricted
+                label: Restricted
+              - code: not-available
+                label: Not available
+        chart:
+          form: count
+          field: answer
+          question: Can private people buy exchange-traded crypto products?
+      - id: derivatives
+        name: Crypto derivatives
+        description: Retail access to crypto derivatives.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: permitted
+                label: Permitted
+              - code: permitted-with-limits
+                label: Permitted with limits
+              - code: prohibited
+                label: Prohibited
+          margin:
+            type: number
+            unit: percent
+            unit_words: '% of the position put up as margin'
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: count
+          field: answer
+          question: May private people trade crypto with borrowed money?
+          more:
+            - margin
+  - id: crypto-tax
+    name: Tax on crypto
+    description: How an individual's crypto-assets are taxed.
+    sub_criteria:
+      - id: disposal-gains
+        name: Gains on disposal
+        description: 'How gains on disposal are taxed: category, rate or schedule, allowance.'
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          holding:
+            type: steps
+            unit: months
+            unit_words: months held
+          exempt_amount:
+            type: amount
+            per: per year
+          top_rate:
+            type: number
+            unit: percent
+            unit_words: '% on the highest slice of gains'
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: rule
+          field: holding
+          question: When are gains from selling crypto taxed?
+          more:
+            - exempt_amount
+            - top_rate
+      - id: holding-period
+        name: Holding-period relief
+        description: Relief from tax by holding period, or none in law.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: after-holding-period
+                label: Yes, after a holding period
+              - code: no-relief
+                label: No relief
+              - code: not-taxed
+                label: Private gains are not taxed at all
+            none_in_law: no-relief
+          months:
+            type: number
+            unit: months
+            unit_words: months held
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: count
+          field: answer
+          question: Are gains tax-free after a holding period?
+          more:
+            - months
+      - id: crypto-to-crypto
+        name: Crypto-to-crypto swaps
+        description: Whether a swap is a taxable event.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: taxable
+                label: Taxable
+              - code: not-taxable
+                label: Not taxable
+        chart:
+          form: count
+          field: answer
+          question: Is swapping one coin for another taxed?
+      - id: staking-lending-mining
+        name: Staking, lending and mining
+        description: Treatment of rewards and of later disposal.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          staking:
+            type: steps
+            unit: currency
+            unit_words: income a year
+          exempt_amount:
+            type: amount
+            per: per year
+        chart:
+          form: rule
+          field: staking
+          question: Is income from staking taxed?
+          more:
+            - exempt_amount
+      - id: spending
+        name: Spending crypto-assets
+        description: Whether paying with crypto is a disposal; small-amount exemptions.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: disposal
+                label: Yes, a taxable sale
+              - code: not-taxed
+                label: No tax on private gains
+        chart:
+          form: count
+          field: answer
+          question: Is paying with crypto a taxable sale?
+      - id: losses
+        name: Losses
+        description: Offsetting and carry-forward.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: offset-and-carry
+                label: Against gains, also in later years
+              - code: offset-same-year
+                label: Against gains of the same year only
+              - code: not-deductible
+                label: Not deductible
+        chart:
+          form: count
+          field: answer
+          question: Can losses on crypto reduce your tax?
+      - id: withholding
+        name: Withholding
+        description: Tax deducted at source by providers.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: withheld
+                label: Yes, tax is withheld
+              - code: not-withheld
+                label: 'No'
+            none_in_law: not-withheld
+          rate:
+            type: number
+            unit: percent
+            unit_words: '% withheld'
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: count
+          field: answer
+          question: Does a provider deduct tax for you?
+          more:
+            - rate
+      - id: trader-boundary
+        name: Private investor or trader
+        description: Where private investing ends and business or professional trading begins.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: case-by-case
+                label: Case by case
+              - code: stated-criteria
+                label: By stated criteria
+        chart:
+          form: count
+          field: answer
+          question: How does the tax office tell an investor from a trader?
+      - id: reporting
+        name: Reporting duties
+        description: 'Duties of the individual and of providers: CARF, DAC8, national forms, foreign-asset declarations.'
+        kind: scored-candidate
+        speed: full
+        dated: true
+        chart:
+          form: none
+  - id: general-tax
+    name: Tax in general
+    description: The general taxes on individuals
+    sub_criteria:
+      - id: income-tax
+        name: Income tax
+        description:
+          Top marginal rate and the threshold from which it applies, per livelihood scope; local and regional surcharges
+          as a range.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - livelihood
+        fields:
+          top_rate:
+            type: number
+            unit: percent
+            unit_words: '% on the highest slice of income'
+            decimals: 1
+            none_in_law: omit
+          bands:
+            type: steps
+            unit: currency
+            unit_words: taxable income a year
+        chart:
+          form: strip
+          field: top_rate
+          question: What is the highest income tax rate?
+          more:
+            - bands
+      - id: capital-gains-securities
+        name: Gains on securities
+        description: Gains on shares and funds.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          top_rate:
+            type: number
+            unit: percent
+            unit_words: '% on the highest slice of gains'
+            decimals: 1
+            none_in_law: omit
+          allowance:
+            type: amount
+            per: per year
+        chart:
+          form: strip
+          field: top_rate
+          question: How much tax do you pay on gains from shares?
+          more:
+            - allowance
+      - id: wealth-tax
+        name: Wealth tax
+        description: Net-wealth tax, its rate and allowance, or none in law.
+        kind: orientation
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: levied
+                label: Levied
+              - code: not-levied
+                label: Not levied
+              - code: varies
+                label: Varies by region
+            none_in_law: not-levied
+        chart:
+          form: count
+          field: answer
+          question: Is there a tax on what you own?
+      - id: inheritance-gift
+        name: Inheritance and gift tax
+        description: Inheritance and gift tax between spouses and to children.
+        kind: orientation
+        speed: full
+        dated: true
+        fields:
+          child_allowance:
+            type: amount
+            per: per child
+          spouse_allowance:
+            type: amount
+            per: per spouse or registered partner
+        chart:
+          form: recorded
+          field: child_allowance
+          question: How much can family inherit free of tax?
+          more:
+            - spouse_allowance
+      - id: forced-heirship
+        name: Forced heirship
+        description: Shares of an estate fixed by law regardless of a will.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: reserved-share
+                label: Yes, a reserved share
+              - code: none
+                label: 'No'
+              - code: varies
+                label: Varies by region
+        chart:
+          form: count
+          field: answer
+          question: Does the law reserve a share of an estate for family?
+      - id: tax-basis
+        name: Tax basis
+        description: Worldwide, territorial or remittance basis.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: worldwide
+                label: Worldwide income
+              - code: territorial
+                label: Income from the country only
+              - code: remittance
+                label: Foreign income when brought in
+        chart:
+          form: count
+          field: answer
+          question: Which income is taxed?
+      - id: citizenship-taxation
+        name: Taxation by citizenship
+        description: Whether tax follows citizenship.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: by-citizenship
+                label: Yes, by citizenship
+              - code: by-residence
+                label: No, by residence
+        chart:
+          form: count
+          field: answer
+          question: Are citizens taxed wherever they live?
+      - id: newcomer-regimes
+        name: Regimes for new residents
+        description: 'Special regimes for new residents: conditions as the law states them, term, what is exempt.'
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: regime-exists
+                label: A regime exists
+              - code: none
+                label: None
+            none_in_law: none
+        chart:
+          form: count
+          field: answer
+          question: Is there a special tax regime for people who move here?
+      - id: exit-tax
+        name: Exit tax
+        description: 'Tax on leaving: what triggers it and on which assets.'
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: levied
+                label: Levied
+              - code: not-levied
+                label: Not levied
+            none_in_law: not-levied
+        chart:
+          form: count
+          field: answer
+          question: Is there a tax when you move away?
+      - id: social-contributions
+        name: Social contributions
+        description: Rates and ceilings, per livelihood scope.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - livelihood
+        chart:
+          form: none
+      - id: vat
+        name: VAT
+        description: Standard rate.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        fields:
+          standard_rate:
+            type: number
+            unit: percent
+            unit_words: '% added to the price of most goods'
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: standard_rate
+          question: What is the standard rate of sales tax?
+      - id: tax-level
+        name: Tax level
+        description: Tax revenue as a share of GDP.
+        kind: orientation
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: "% of a year's economic output"
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: How much of what the country earns goes to tax?
+      - id: tax-treaties
+        name: Tax treaties
+        description: Double-tax treaty in force with each launch jurisdiction.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        chart:
+          form: none
+  - id: money-banking
+    name: Money and banking
+    description: The currency
+    sub_criteria:
+      - id: currency-regime
+        name: Currency regime
+        description: Currency, peg or float, convertibility.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: own-floating
+                label: Own currency, not tied
+              - code: currency-union
+                label: Shared with other countries
+              - code: pegged
+                label: Tied to another currency
+              - code: foreign-currency
+                label: Another country's currency
+        chart:
+          form: count
+          field: answer
+          question: Whose money is it, and is it tied to another?
+      - id: capital-controls
+        name: Capital controls
+        description: Limits on moving money abroad or holding foreign currency.
+        kind: orientation
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: no-general-limits
+                label: No general limits
+              - code: limits-in-force
+                label: Limits in force
+        chart:
+          form: count
+          field: answer
+          question: Can you move money out freely?
+      - id: deposit-protection
+        name: Deposit protection
+        description: Scheme, limit per depositor and bank, who is covered.
+        kind: scored-candidate
+        speed: full
+        fields:
+          limit:
+            type: amount
+            per: per depositor and bank
+        chart:
+          form: recorded
+          field: limit
+          question: How much of your bank deposit is protected?
+      - id: cash-limits
+        name: Cash payment limits
+        description: Legal limits on cash payments.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: general-limit
+                label: A general limit
+              - code: no-general-limit
+                label: No general limit
+          limit:
+            type: amount
+            per: per payment
+        chart:
+          form: count
+          field: answer
+          question: Is there a limit on paying in cash?
+          more:
+            - limit
+      - id: cash-acceptance
+        name: Acceptance of cash
+        description: Whether acceptance of cash is protected in law.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: duty-to-accept
+                label: Yes, as a rule
+              - code: no-general-duty
+                label: No general duty
+              - code: varies
+                label: Varies by region
+        chart:
+          form: count
+          field: answer
+          question: Must shops accept cash?
+      - id: cbdc-status
+        name: Central bank digital currency
+        description: Research, pilot, launched, halted, or prohibited by law.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: research
+                label: Research
+              - code: preparation
+                label: Preparation
+              - code: law-in-parliament
+                label: Law in parliament
+              - code: pilot
+                label: Pilot
+              - code: issued
+                label: Issued
+              - code: not-pursued
+                label: Not pursued
+              - code: ruled-out
+                label: Ruled out
+        chart:
+          form: stage
+          field: answer
+          question: Is there state digital money for everyone?
+      - id: inflation-10y
+        name: Consumer-price inflation, each of the last ten years.
+        description: Consumer-price inflation, each of the last ten years.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          history:
+            type: series
+            unit: percent
+            unit_words: '% higher prices than a year before'
+            decimals: 1
+        chart:
+          form: history
+          field: history
+          question: How fast have prices risen each year?
+      - id: account-opening
+        name: Opening a bank account
+        description: Rules on bank accounts for new residents and non-residents; a legal right to a basic account.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: right-exists
+                label: Yes, by law
+              - code: no-general-right
+                label: No general right
+        chart:
+          form: count
+          field: answer
+          question: Do you have a right to a basic bank account?
+      - id: sanctions
+        name: Sanctions
+        description: Sanctions regimes that restrict payments to or from the country.
+        kind: scored-candidate
+        speed: full
+        parts:
+          - targeting-country
+          - applied-by-country
+        chart:
+          form: none
+  - id: privacy-property
+    name: Privacy and property rights
+    description: What the state learns about money and how property is protected.
+    sub_criteria:
+      - id: financial-reporting
+        name: Financial reporting to the state
+        description:
+          'What the state learns about accounts without a request: account registers, automatic exchange, reporting
+          thresholds.'
+        kind: orientation
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: central-register
+                label: Yes, a central register
+              - code: none-found
+                label: None found
+        chart:
+          form: count
+          field: answer
+          question: Does the state keep a register of bank accounts?
+      - id: travel-rule
+        name: Travel rule
+        description: Threshold and data required for crypto transfers.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: all-amounts
+                label: At any amount
+              - code: above-threshold
+                label: Above an amount
+          threshold:
+            type: amount
+            per: per transfer
+        chart:
+          form: count
+          field: answer
+          question: Must your name travel with a crypto transfer?
+          more:
+            - threshold
+      - id: data-protection
+        name: Data protection
+        description: General data-protection law and its authority.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: general-law
+                label: Yes, a general law
+              - code: sectoral-only
+                label: Only for some sectors
+        chart:
+          form: count
+          field: answer
+          question: Is there a general data protection law?
+      - id: rule-of-law
+        name: Rule of law
+        description: Two indices of different leanings, side by side.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          wgi_rule_of_law:
+            type: number
+            unit: index
+            unit_words: points on a scale from about -2.5 to +2.5, where 0 is the average of all countries from 1996 to 2025
+            decimals: 2
+            none_in_law: omit
+          vdem_rule_of_law:
+            type: number
+            unit: index
+            unit_words: points on a scale from 0 (low) to 1 (high)
+            decimals: 2
+            none_in_law: omit
+        chart:
+          form: strip
+          field: wgi_rule_of_law
+          question: Do courts and officials follow the law?
+          more:
+            - vdem_rule_of_law
+      - id: expropriation-record
+        name: Expropriation record
+        description: Dated events since 2000 in which the state froze, devalued, converted or seized private money or assets.
+        kind: scored-candidate
+        speed: full
+        chart:
+          form: none
+      - id: court-access
+        name: Access to courts
+        description: Standing of foreigners before courts; investment-treaty protection.
+        kind: scored-candidate
+        speed: full
+        chart:
+          form: none
+      - id: foreign-ownership
+        name: Property ownership by foreigners
+        description: Whether foreigners may own homes and land; restrictions by zone or type; the land register.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: no-restriction
+                label: No restriction by nationality
+              - code: permit-required
+                label: A permit is required
+              - code: varies
+                label: Varies by region
+        chart:
+          form: count
+          field: answer
+          question: Can foreigners buy a home?
+  - id: residency
+    name: Residency and citizenship
+    description: Residence rights
+    sub_criteria:
+      - id: free-movement
+        name: Free movement
+        description: Rights without a permit (EU, EEA, CH and other blocs).
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - passport
+        chart:
+          form: none
+      - id: routes
+        name: Residence routes
+        description:
+          'Permit routes per livelihood scope: conditions as the law states them, government fees, stated processing
+          time, renewal.'
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - passport
+          - livelihood
+        chart:
+          form: none
+      - id: investor-routes
+        name: Investor routes
+        description:
+          "Residence or citizenship by investment: existence, conditions as the law states them, government fees. No
+          agents, no programmes' marketing."
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - passport
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: route-exists
+                label: 'Yes'
+              - code: none
+                label: 'No'
+            none_in_law: none
+          minimum:
+            type: amount
+            per: minimum investment
+        chart:
+          form: count
+          field: answer
+          question: Can you get residence by investing?
+          more:
+            - minimum
+      - id: tax-residency-test
+        name: Tax residency test
+        description: Days, centre of interests, other tests.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - passport
+        chart:
+          form: none
+      - id: permanent-residence
+        name: Permanent residence
+        description: Years and conditions.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - passport
+          - route
+        route_keys:
+          - general
+          - skilled-worker
+          - blue-card
+          - self-employed
+          - family-of-citizen
+          - eu-long-term
+          - eu-eea-permanent-right
+        fields:
+          years:
+            type: number
+            unit: years
+            unit_words: years of residence
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: years
+          question: How many years until you can stay for good?
+      - id: citizenship
+        name: Citizenship
+        description: Years, language and other tests.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - passport
+        fields:
+          years:
+            type: number
+            unit: years
+            unit_words: years of residence
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: years
+          question: How many years until you can become a citizen?
+      - id: dual-citizenship
+        name: Dual citizenship
+        description: Permitted, restricted or prohibited.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - passport
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: permitted
+                label: Permitted
+              - code: restricted
+                label: Restricted
+        chart:
+          form: count
+          field: answer
+          question: May you keep your other passport?
+      - id: passport-reach
+        name: Passport reach
+        description: Visa-free entry of this country's passport to the Schengen area, US, GB, and each first-wave row.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - destination
+        chart:
+          form: none
+      - id: family-reunification
+        name: Family reunification
+        description: 'Who may follow: spouse, children, parents.'
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - passport
+        chart:
+          form: none
+      - id: partner-residence
+        name: Partner residence
+        description: Residence rights of married, unmarried and same-sex partners.
+        kind: scored-candidate
+        speed: full
+        dated: true
+        scope:
+          - passport
+          - partnership
+        chart:
+          form: none
+  - id: living
+    name: Way of living
+    description: Costs
+    sub_criteria:
+      - id: price-level
+        name: Price level
+        description: Price level index for household consumption.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: index
+            unit_words: price level of household spending, where the world average is 100
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: How expensive is daily life?
+      - id: housing-cost
+        name: Housing cost
+        description: Rent and purchase price series where a public one exists.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          price_to_income_ratio:
+            type: number
+            unit: index
+            unit_words: home prices against incomes, where 2015 is 100
+            decimals: 0
+            none_in_law: omit
+          price_to_rent_ratio:
+            type: number
+            unit: index
+            unit_words: home prices against rents, where 2015 is 100
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: price_to_income_ratio
+          question: How much have home prices risen against incomes since 2015?
+          more:
+            - price_to_rent_ratio
+      - id: safety
+        name: Safety
+        description: Intentional homicides per 100,000; a second public measure where one exists.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: per-100k
+            unit_words: homicides per 100,000 people in a year
+            decimals: 2
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: How often are people killed on purpose?
+      - id: health-access
+        name: Access to health care
+        description:
+          'How a new resident enters the public system: waiting periods, contributions, exclusions; whether private
+          cover is required.'
+        kind: scored-candidate
+        speed: full
+        scope:
+          - passport
+          - livelihood
+        chart:
+          form: none
+      - id: health-indicators
+        name: Health indicators
+        description: Life expectancy, doctors and hospital beds per 1,000, health spending.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          life_expectancy:
+            type: number
+            unit: years
+            unit_words: years a newborn can expect to live
+            decimals: 1
+            none_in_law: omit
+          physicians:
+            type: number
+            unit: per-1000
+            unit_words: doctors per 1,000 people
+            decimals: 1
+            none_in_law: omit
+          hospital_beds:
+            type: number
+            unit: per-1000
+            unit_words: hospital beds per 1,000 people
+            decimals: 1
+            none_in_law: omit
+          health_expenditure:
+            type: number
+            unit: percent
+            unit_words: "% of a year's economic output spent on health"
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: life_expectancy
+          question: How long do people live?
+          more:
+            - physicians
+            - hospital_beds
+            - health_expenditure
+      - id: schools
+        name: Schools
+        description: Compulsory years, public schooling for foreign children, language of instruction.
+        kind: scored-candidate
+        speed: full
+        parts:
+          - compulsory-years
+          - foreign-children
+          - language-of-instruction
+        fields:
+          years:
+            type: number
+            unit: years
+            unit_words: years of full-time school
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: years
+          question: How many years must children go to school?
+          part: compulsory-years
+      - id: school-outcomes
+        name: School outcomes
+        description: PISA or an equivalent public assessment.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          pisa_mathematics:
+            type: number
+            unit: points
+            unit_words: points in the PISA test, where the OECD average was 472 in 2022 (500 when the scale was set in 2003)
+            decimals: 0
+            none_in_law: omit
+          pisa_reading:
+            type: number
+            unit: points
+            unit_words: points in the PISA test
+            decimals: 0
+            none_in_law: omit
+          pisa_science:
+            type: number
+            unit: points
+            unit_words: points in the PISA test
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: pisa_mathematics
+          question: How well do 15-year-olds do in mathematics?
+          more:
+            - pisa_reading
+            - pisa_science
+      - id: international-schools
+        name: International schools
+        description: Existence and accreditation as the state records it; no rankings.
+        kind: scored-candidate
+        speed: full
+        chart:
+          form: none
+      - id: home-education
+        name: Home education
+        description: Legal, restricted or prohibited.
+        kind: scored-candidate
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: permitted
+                label: Permitted
+              - code: restricted
+                label: Only in exceptions
+              - code: prohibited
+                label: Not permitted
+              - code: varies
+                label: Varies by region
+        chart:
+          form: count
+          field: answer
+          question: May you teach your children at home?
+      - id: childcare
+        name: Childcare
+        description: Legal entitlement and age; public provision.
+        kind: scored-candidate
+        speed: full
+        fields:
+          entitlement:
+            type: steps
+            unit: years
+            unit_words: age of the child
+          free_from_age:
+            type: number
+            unit: years
+            unit_words: age from which it is free
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: rule
+          field: entitlement
+          question: From what age is there a right to childcare?
+          more:
+            - free_from_age
+      - id: child-benefits
+        name: Child benefits
+        description: Entitlement of new residents.
+        kind: scored-candidate
+        speed: full
+        scope:
+          - passport
+        fields:
+          amount:
+            type: amount
+            per: per child and month
+        chart:
+          form: recorded
+          field: amount
+          question: How much does the state pay per child?
+      - id: climate-zones
+        name: Climate zones
+        description: Köppen zones present, with the main cities in each.
+        kind: scored-candidate
+        speed: bulk
+        chart:
+          form: none
+      - id: air-quality
+        name: Air quality
+        description: Annual mean PM2.5.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: ug-m3
+            unit_words: micrograms of fine dust per cubic metre of air, a year's average
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: How clean is the air?
+      - id: connectivity
+        name: Connectivity
+        description: Fixed broadband and mobile coverage and speeds from a public source.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          fixed_broadband:
+            type: number
+            unit: per-100
+            unit_words: fixed broadband connections per 100 people
+            decimals: 0
+            none_in_law: omit
+          internet_users:
+            type: number
+            unit: percent
+            unit_words: '% of people who use the internet'
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: fixed_broadband
+          question: How many homes have broadband?
+          more:
+            - internet_users
+      - id: languages
+        name: Languages
+        description: Official languages; languages accepted by authorities; English in dealings with the state.
+        kind: scored-candidate
+        speed: full
+        fields:
+          authority_languages:
+            type: languages
+            description:
+              The spoken and written languages a person may use with authorities, as ISO 639 codes; regional where
+              only in part of the country. Sign languages stay in the value.
+        chart:
+          form: none
+      - id: political-stability
+        name: Political stability
+        description: Two public measures.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          wgi_political_stability:
+            type: number
+            unit: index
+            unit_words: points on a scale from about -2.5 to +2.5, where 0 is the average of all countries from 1996 to 2025
+            decimals: 2
+            none_in_law: omit
+          conflict_deaths:
+            type: number
+            unit: count
+            unit_words: deaths in organised violence in a year
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: wgi_political_stability
+          question: How likely is political unrest or violence?
+          more:
+            - conflict_deaths
+  - id: ecosystem
+    name: Talent and ecosystem
+    description: Crypto companies
+    sub_criteria:
+      - id: licensed-companies
+        name: Licensed crypto companies
+        description: Crypto-asset providers seated in the country, from the register, with its date.
+        kind: scored-candidate
+        speed: full
+        fields:
+          entries:
+            type: number
+            unit: entries
+            unit_words: entries in the register
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: tally
+          field: entries
+          question: How many crypto firms are based here?
+      - id: research-presence
+        name: Research presence
+        description: Public research institutions and university programmes on the subject, as they list themselves.
+        kind: scored-candidate
+        speed: full
+        chart:
+          form: none
+      - id: company-formation
+        name: Company formation
+        description: Legal forms, minimum capital, registry fees, stated time.
+        kind: scored-candidate
+        speed: full
+        fields:
+          minimum_capital:
+            type: amount
+            per: for a private limited company
+        chart:
+          form: recorded
+          field: minimum_capital
+          question: How much capital do you need to found a company?
+      - id: corporate-tax
+        name: Corporate tax
+        description: Standard rate; regimes for small or new companies.
+        kind: scored-candidate
+        speed: full
+        fields:
+          rate:
+            type: number
+            unit: percent
+            unit_words: '% of profit'
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: rate
+          question: What tax do companies pay on profit?
+      - id: business-banking
+        name: Banking for crypto companies
+        description: Supervisory statements on accounts for crypto companies.
+        kind: scored-candidate
+        speed: full
+        chart:
+          form: none
+      - id: sandbox
+        name: Regulatory sandbox
+        description: Regulatory sandbox or published contact route for new firms.
+        kind: scored-candidate
+        speed: full
+        parts:
+          - statutory-sandbox
+          - contact-route
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: statutory
+                label: Yes, by law
+              - code: none
+                label: None
+            none_in_law: none
+        chart:
+          form: count
+          field: answer
+          question: Is there a test regime for new financial firms?
+          part: statutory-sandbox
+  - id: state-society
+    name: State and society
+    description: How the state is organised and what it permits
+    sub_criteria:
+      - id: democracy
+        name: Democracy
+        description: Two indices of different leanings; last transfer of power by election.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          vdem_electoral_democracy:
+            type: number
+            unit: index
+            unit_words: points on a scale from 0 (low) to 1 (high)
+            decimals: 2
+            none_in_law: omit
+          vdem_liberal_democracy:
+            type: number
+            unit: index
+            unit_words: points on a scale from 0 (low) to 1 (high)
+            decimals: 2
+            none_in_law: omit
+          lied_lexical_index:
+            type: number
+            unit: index
+            unit_words: steps on a scale from 0 (no elections) to 6 (competitive elections for parliament and government)
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: vdem_electoral_democracy
+          question: How free and fair are elections?
+          more:
+            - vdem_liberal_democracy
+            - lied_lexical_index
+      - id: judicial-independence
+        name: Judicial independence
+        description: Public index component; how judges are appointed.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          vdem_high_court_independence:
+            type: number
+            unit: index
+            unit_words: points on a scale centred on 0, the average of all countries and years, mostly between -5 and +5
+            decimals: 2
+            none_in_law: omit
+          vdem_lower_court_independence:
+            type: number
+            unit: index
+            unit_words: points on a scale centred on 0, the average of all countries and years, mostly between -5 and +5
+            decimals: 2
+            none_in_law: omit
+        chart:
+          form: strip
+          field: vdem_high_court_independence
+          question: Are judges free from the government?
+          more:
+            - vdem_lower_court_independence
+      - id: press-freedom
+        name: Press freedom
+        description: Two indices.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          vdem_freedom_of_expression:
+            type: number
+            unit: index
+            unit_words: points on a scale from 0 (low) to 1 (high)
+            decimals: 2
+            none_in_law: omit
+          wgi_voice_and_accountability:
+            type: number
+            unit: index
+            unit_words: points on a scale from about -2.5 to +2.5, where 0 is the average of all countries from 1996 to 2025
+            decimals: 2
+            none_in_law: omit
+        chart:
+          form: strip
+          field: vdem_freedom_of_expression
+          question: Can people speak and publish freely?
+          more:
+            - wgi_voice_and_accountability
+      - id: corruption
+        name: Corruption
+        description: Two indices.
+        kind: scored-candidate
+        speed: bulk
+        fields:
+          wgi_control_of_corruption:
+            type: number
+            unit: index
+            unit_words: points on a scale from about -2.5 to +2.5, where 0 is the average of all countries from 1996 to 2025
+            decimals: 2
+            none_in_law: omit
+          ti_cpi:
+            type: number
+            unit: index
+            unit_words: points on a scale from 0 (highly corrupt) to 100 (very clean)
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: wgi_control_of_corruption
+          question: How much corruption is there?
+          more:
+            - ti_cpi
+      - id: association-religion-freedom
+        name: Freedom of association and religion
+        description: Constitutional guarantees and statutory limits.
+        kind: scored-candidate
+        speed: full
+        chart:
+          form: none
+      - id: state-size
+        name: Size of the state
+        description: General government spending as a share of GDP.
+        kind: orientation
+        speed: bulk
+        fields:
+          government_expenditure:
+            type: number
+            unit: percent
+            unit_words: "% of a year's economic output"
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: government_expenditure
+          question: How much does the state spend?
+      - id: welfare-scope
+        name: Scope of the welfare state
+        description:
+          Public health coverage; public social spending as a share of GDP; whether pensions and unemployment cover
+          are public.
+        kind: orientation
+        speed: full
+        chart:
+          form: none
+      - id: direct-democracy
+        name: Direct democracy
+        description: 'Referendums and initiatives at national level: binding or advisory, used since 2000.'
+        kind: orientation
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: citizens-initiative
+                label: Yes, by citizens' initiative
+              - code: referendum-only
+                label: Only by referendum others call
+              - code: none-national
+                label: No national vote
+        chart:
+          form: count
+          field: answer
+          question: Can citizens put a law to a national vote?
+      - id: federalism
+        name: Federalism
+        description: Unitary or federal; which taxes sub-national units set.
+        kind: orientation
+        speed: full
+        chart:
+          form: none
+      - id: state-role-in-money
+        name: The state's role in money
+        description:
+          Position derived from cash-acceptance, cash-limits and cbdc-status, plus the law on private currencies and
+          on stablecoins in foreign currencies.
+        kind: orientation
+        speed: full
+        chart:
+          form: none
+      - id: speech-press-law
+        name: Speech and press law
+        description:
+          'Statutory limits on speech and publication: defamation as crime or civil matter, blasphemy, insult of the
+          state, licensing of media.'
+        kind: orientation
+        speed: full
+        parts:
+          - defamation
+          - blasphemy
+          - insult-of-state
+          - incitement-and-denial
+          - media-licensing
+        chart:
+          form: none
+      - id: conscription
+        name: Conscription
+        description: 'Compulsory military or civil service: who, how long, whether it reaches new citizens and residents.'
+        kind: orientation
+        speed: full
+        fields:
+          compulsory_service_in_force:
+            type: boolean
+            description:
+              True when a statute in force calls people up to serve in peacetime, in the armed forces or in a substitute
+              service; a duty to register or attend a medical muster only is false.
+            labels:
+              'true': Compulsory service in force
+              'false': No compulsory service in force
+        chart:
+          form: count
+          field: compulsory_service_in_force
+          question: Is there compulsory military service?
+      - id: immigration-policy
+        name: Immigration policy
+        description: Annual quotas or caps; points systems; naturalisation by right or by discretion.
+        kind: orientation
+        speed: full
+        chart:
+          form: none
+      - id: partnership-recognition
+        name: Partnership recognition
+        description: Marriage and registered partnership, including for same-sex couples; recognition of foreign marriages.
+        kind: orientation
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: any-couple
+                label: Any couple
+              - code: different-sex-only
+                label: A man and a woman only
+        chart:
+          form: count
+          field: answer
+          question: Who may marry?
+      - id: weapons-law
+        name: Weapons law
+        description: Whether private persons may own firearms; licence and stated reason; carrying in public.
+        kind: orientation
+        speed: full
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: right
+                label: A constitutional right
+              - code: licence
+                label: With a licence
+              - code: prohibited
+                label: Prohibited
+        chart:
+          form: count
+          field: answer
+          question: May private people own guns?
+      - id: state-religion
+        name: State and religion
+        description:
+          Whether the constitution names a state religion; religious law in marriage and inheritance; whether leaving
+          or changing religion is lawful; church tax.
+        kind: orientation
+        speed: full
+        parts:
+          - state-church
+          - religious-family-law
+          - leaving-religion
+          - church-tax
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: state-church
+                label: 'Yes'
+              - code: no-state-church
+                label: 'No'
+              - code: varies
+                label: Varies by region
+        chart:
+          form: count
+          field: answer
+          question: Is there a state church?
+          part: state-church
+      - id: drug-law
+        name: Drug law
+        description:
+          Cannabis for medical and for personal use; possession of small amounts of other drugs as crime or administrative
+          matter; maximum penalty for possession.
+        kind: fact-only
+        speed: full
+        chart:
+          form: none
+  - id: economy
+    name: Economy
+    description: How the economy and the state's finances are doing; figures the platform fetches
+    values: platform
+    sub_criteria:
+      - id: gdp-growth
+        name: Real GDP growth, year on year
+        description: The change in the volume of goods and services produced against a year before.
+        kind: fact-only
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: '% more goods and services than a year before'
+            decimals: 1
+            none_in_law: omit
+          history:
+            type: series
+            unit: percent
+            unit_words: '% more goods and services than a year before'
+            decimals: 1
+        chart:
+          form: strip
+          field: figure
+          question: Is the economy growing?
+          more:
+            - history
+      - id: gdp-per-capita-ppp
+        name: GDP per person at purchasing-power parity
+        description: Economic output per person in US dollars, adjusted for price levels.
+        kind: fact-only
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: usd
+            unit_words: US dollars per person, adjusted for local prices
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: How much does the economy produce per person?
+      - id: inflation
+        name: Consumer-price inflation
+        description: The change in consumer prices against a year before, latest month.
+        kind: fact-only
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: '% higher prices than a year before'
+            decimals: 1
+            none_in_law: omit
+          history:
+            type: series
+            unit: percent
+            unit_words: '% higher prices than a year before'
+            decimals: 1
+        chart:
+          form: strip
+          field: figure
+          question: How fast are prices rising?
+          more:
+            - history
+      - id: policy-rate
+        name: Central-bank policy rate
+        description: The interest rate the central bank sets for its operations.
+        kind: fact-only
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: '% a year'
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: What does the central bank charge for money?
+      - id: unemployment
+        name: Unemployment rate
+        description: The share of the labour force without work and looking for it.
+        kind: fact-only
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: '% of people who want work'
+            decimals: 1
+            none_in_law: omit
+          history:
+            type: series
+            unit: percent
+            unit_words: '% of people who want work'
+            decimals: 1
+        chart:
+          form: strip
+          field: figure
+          question: How many people who want work have none?
+          more:
+            - history
+      - id: government-debt
+        name: Government debt to GDP
+        description: General government gross debt as a share of a year's output.
+        kind: fact-only
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: "% of a year's economic output"
+            decimals: 1
+            none_in_law: omit
+          history:
+            type: series
+            unit: percent
+            unit_words: "% of a year's economic output"
+            decimals: 1
+        chart:
+          form: strip
+          field: figure
+          question: How much does the state owe?
+          more:
+            - history
+      - id: budget-balance
+        name: Budget balance to GDP
+        description: The government's revenue minus its spending, as a share of a year's output.
+        kind: fact-only
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: "% of a year's economic output"
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: Does the state spend more than it takes in?
+      - id: current-account
+        name: Current account to GDP
+        description: The balance of the country's trade and income with the rest of the world, as a share of a year's output.
+        kind: fact-only
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: "% of a year's economic output"
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: Does the country earn more abroad than it spends there?
+      - id: fx-reserves
+        name: Foreign-exchange reserves
+        description: The foreign-currency assets the monetary authority holds, in US dollars.
+        kind: fact-only
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: usd
+            unit_words: US dollars
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: How large are the reserves in foreign money?
+      - id: bond-yield-10y
+        name: Ten-year government bond yield
+        description: The yield on the state's ten-year bonds.
+        kind: fact-only
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: '% a year'
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: What does the state pay to borrow for ten years?
