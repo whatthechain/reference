@@ -402,6 +402,8 @@ describe('countries: py-check', () => {
       'by_home_state'
     ]!.rows[0]!['extra'] = 1;
     tax['tax-level']!['shared_from'] = ['eu/no-such-fact'];
+    const surcharge = (tax['income-tax']!['subnational'] as { low: Record<string, unknown> }).low;
+    surcharge['tooltip'] = { top_rate: { value: '1 %', evidence: ['ev-405'] } };
     const result = run(JSON.stringify(raw), 'planted');
     expect(result.status).toBe(1);
     const lines = result.stdout.split('\n').map((line) => line.trim());
@@ -423,6 +425,8 @@ describe('countries: py-check', () => {
       'countries/xd.criteria.tax.wealth-tax: a bulk-depth row records the bulk sub-criteria only',
       "countries.shared.eu.register.fields.by_home_state: rows[0]: keys ['authorised', 'entries', 'extra', 'home_state'] != ['authorised', 'entries', 'home_state']",
       'countries/xa.criteria.tax.tax-level: eu/no-such-fact is not a fact of the shared record',
+      'countries/xa.criteria.tax.income-tax.subnational.low.tooltip.top_rate: not a tooltip field of the chart',
+      'countries/xa.criteria.tax.income-tax: unknown evidence id ev-405',
     ]) {
       expect(lines).toContain(expected);
     }

@@ -312,8 +312,19 @@ def country_cites(f):  # every evidence id a country fact cites: the fact, its p
     ids = list(f.get("evidence", [])) + [e for p in f.get("pending", []) for e in p["evidence"]]
     sn = f.get("subnational") or {}
     for n in ([sn] if "units" in sn else list(sn.values())):
-        ids += n.get("evidence", []) + [e for x in [n.get("low"), n.get("high")] + n.get("values", []) if x for e in x.get("evidence", [])]
+        for x in [n.get("low"), n.get("high")] + n.get("values", []):
+            if x:
+                ids += x.get("evidence", []) + [e for t in (x.get("tooltip") or {}).values() for e in t.get("evidence", [])]
+        ids += n.get("evidence", [])
     return ids
+
+
+def unit_tooltip_issues(f, sub, w):  # countries.ts checkFact: a unit's tooltip keys are the chart's tooltip fields
+    sn, tips, errs = f.get("subnational") or {}, (sub.get("chart") or {}).get("tooltip", []), []
+    for key, n in ([("", sn)] if "units" in sn else [(f".{k}", v) for k, v in sn.items()]):
+        ends = [("low", n.get("low")), ("high", n.get("high"))] + [(f"values[{i}]", x) for i, x in enumerate(n.get("values", []))]
+        errs += [f"{w}.subnational{key}.{at}.tooltip.{name}: not a tooltip field of the chart" for at, x in ends if x for name in (x.get("tooltip") or {}) if name not in tips]
+    return errs
 
 
 MISSING = object()
@@ -527,6 +538,7 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
                         errors.append(f"{w}: law or tax fact without an in-force date")
                     if x["status"] == "found" and sub["speed"] == "bulk" and "data_year" not in x:
                         errors.append(f"{w}: bulk value without data_year")
+                    errors += unit_tooltip_issues(x, sub, w)
                     declared = sub.get("fields") or {}
                     if x.get("fields") and x["status"] in ("not_found", "not_applicable"):
                         errors.append(f"{w}: a {x['status']} fact has no typed value")

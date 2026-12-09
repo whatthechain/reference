@@ -853,6 +853,28 @@ describe('comparability (data model of 2026-12-09, rules R1 to R7)', () => {
     ]);
     expect(check({ ...base, chart: { form: 'none', tooltip: ['small_business_rate'] } })).toEqual(['only with a form other than none']);
     expect(check(corporate({ tooltip: [] })).length).toBeGreaterThan(0);
+
+    // A unit's values carry the tooltip fields (shape (a), 2026-12-09) and its own earlier value.
+    const catalogue = catalogueSample();
+    catalogue.criteria.push({ id: 'ecosystem', name: 'Ecosystem', description: 'Ecosystem.', sub_criteria: [{ ...corporate(), id: 'corporate-tax' } as never] });
+    const unit = (tooltip: Record<string, unknown>, evidence = ['ev-001']) => ({
+      unit: 'ON',
+      value: '11.5 %',
+      evidence: ['ev-001'],
+      previous: '12 % before 2020-01-01',
+      tooltip: Object.fromEntries(Object.entries(tooltip).map(([name, value]) => [name, { value, evidence, previous: '3.2 % before 2026-07-01' }])),
+    });
+    const withUnit = (end: unknown) => {
+      const f = factsSample();
+      f.criteria['ecosystem'] = {
+        'corporate-tax': fact({ subnational: { units: 'provinces', units_total: 1, units_read: ['ON'], year: 2026, basis: 'complete-list', values: [end] } }),
+      };
+      return messages(countryRowIssues(parseCountryCatalogue(catalogue), parseCountryFacts(f), sourceOf));
+    };
+    expect(withUnit(unit({ small_business_rate: '2.2 %' }))).toEqual([]);
+    expect(withUnit(unit({ rate: '11.5 %' }))).toEqual(['rate is not a tooltip field of the chart']);
+    expect(withUnit(unit({ small_business_rate: '2.2 %' }, ['ev-999']))).toEqual(['unknown evidence id "ev-999"']);
+    expect(() => withUnit({ ...unit({}), extra: 1 })).toThrow('unknown key "extra"');
   });
 
   it('R2: part current needs no fixed parts, or parts split by date; rows name their parts by date', () => {

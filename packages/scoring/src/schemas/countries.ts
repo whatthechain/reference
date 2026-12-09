@@ -639,10 +639,22 @@ const componentKey = z
 const factDate = partialDateSchema;
 const dateOrMap = z.union([factDate, z.record(componentKey, factDate.nullable())]);
 
+/** A unit's value of one of the chart's tooltip fields (shape (a), founder and desk, 2026-12-09). */
+const subnationalTooltipSchema = z.strictObject({
+  value: jsonValueSchema,
+  evidence: evidenceRefs.optional(),
+  /** The earlier value, in words: "3.2 % before 2026-07-01". */
+  previous: textSchema.optional(),
+});
+
 const subnationalEndSchema = z.strictObject({
   unit: textSchema,
   value: jsonValueSchema,
   evidence: evidenceRefs.optional(),
+  /** The unit's own earlier value, in words: "16 % before 2025-07-01". */
+  previous: textSchema.optional(),
+  /** The unit's values of the chart's tooltip fields, keyed by field (`chart.tooltip`). */
+  tooltip: z.record(snakeKey, subnationalTooltipSchema).optional(),
 });
 
 export const subnationalNoteSchema = z
@@ -988,7 +1000,10 @@ export function factEvidence(fact: CountryFact): string[] {
     const notes = 'units' in sn ? [sn as z.infer<typeof subnationalNoteSchema>] : Object.values(sn);
     for (const note of notes) {
       ids.push(...(note.evidence ?? []));
-      for (const end of [note.low, note.high, ...(note.values ?? [])]) ids.push(...(end?.evidence ?? []));
+      for (const end of [note.low, note.high, ...(note.values ?? [])]) {
+        ids.push(...(end?.evidence ?? []));
+        for (const tip of Object.values(end?.tooltip ?? {})) ids.push(...(tip.evidence ?? []));
+      }
     }
   }
   return ids;
@@ -1075,6 +1090,26 @@ export function countryRowIssues(
     }
     if (fact.status === 'found' && sub.speed === 'bulk' && fact.data_year === undefined) {
       issues.push({ path: [...path, 'data_year'], message: 'a bulk value needs data_year' });
+    }
+    const sn = fact.subnational;
+    if (sn !== null && sn !== undefined) {
+      const tips = sub.chart?.tooltip ?? [];
+      type Note = z.infer<typeof subnationalNoteSchema>;
+      const named: [PropertyKey[], Note][] = 'units' in sn ? [[[], sn as Note]] : Object.entries(sn as Record<string, Note>).map(([key, note]) => [[key], note]);
+      for (const [key, note] of named) {
+        const ends: [PropertyKey[], Note['low']][] = [
+          [['low'], note.low],
+          [['high'], note.high],
+          ...(note.values ?? []).map((end, i): [PropertyKey[], Note['low']] => [['values', i], end]),
+        ];
+        for (const [where, end] of ends) {
+          for (const name of Object.keys(end?.tooltip ?? {})) {
+            if (!tips.includes(name)) {
+              issues.push({ path: [...path, 'subnational', ...key, ...where, 'tooltip', name], message: `${name} is not a tooltip field of the chart` });
+            }
+          }
+        }
+      }
     }
     const declared = sub.fields ?? {};
     const chartValue = (name: string, value: unknown, at: readonly PropertyKey[], proposed: boolean) => {
