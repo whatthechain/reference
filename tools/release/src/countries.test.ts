@@ -8,7 +8,7 @@ import { parseBundle } from '@whatthechain/scoring/schemas';
 import { buildBundle, renderBundle } from './bundle.ts';
 import { REPO_ROOT } from './cli.ts';
 import { checkTree, formatIssue, inputFiles } from './content.ts';
-import { cleanTemps, fixtureTree } from './test-support.ts';
+import { cleanTemps, fixtureTree, tempDir } from './test-support.ts';
 
 afterAll(cleanTemps);
 
@@ -336,7 +336,7 @@ describe('countries: py-check', () => {
     const root = countriesTree();
     const bundle = renderBundle(buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT }));
     const run = (text: string, name: string) => {
-      const file = join(root, '..', `${name}-bundle.json`);
+      const file = join(tempDir('bundle-'), `${name}-bundle.json`);
       writeFileSync(file, text);
       return spawnSync(
         'python3',

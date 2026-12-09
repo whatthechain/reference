@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { buildBundle, renderBundle } from './bundle.ts';
 import { REPO_ROOT } from './cli.ts';
 import { checkTree, formatIssue } from './content.ts';
-import { cleanTemps, factsTree, FIXTURE, researchTree } from './test-support.ts';
+import { cleanTemps, factsTree, FIXTURE, researchTree, tempDir } from './test-support.ts';
 
 afterAll(cleanTemps);
 
@@ -240,7 +240,7 @@ describe('product facts: py-check', () => {
     const root = factsTree();
     const bundle = renderBundle(buildBundle({ root, tag: TAG, generatedAt: AT }));
     const run = (text: string, name: string) => {
-      const file = join(root, '..', `${name}-bundle.json`);
+      const file = join(tempDir('bundle-'), `${name}-bundle.json`);
       writeFileSync(file, text);
       return spawnSync(
         'python3',
@@ -314,7 +314,7 @@ describe('product facts: py-check', () => {
       snaps[2]!['snapshots'][0].assets = [{ symbol: 'ETH' }, { symbol: 'BTC' }];
       raw.library['measurement_snapshots'] = snaps.slice(1);
       raw.library['measurements']![0]!['snapshots'] = [];
-      const file = join(root, '..', 'payload-bundle.json');
+      const file = join(tempDir('bundle-'), 'payload-bundle.json');
       writeFileSync(file, JSON.stringify(raw));
       const result = spawnSync(
         'python3',

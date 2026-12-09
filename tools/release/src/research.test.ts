@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { buildBundle, renderBundle } from './bundle.ts';
 import { REPO_ROOT } from './cli.ts';
 import { checkTree, formatIssue, inputFiles } from './content.ts';
-import { cleanTemps, FIXTURE, put, researchTree } from './test-support.ts';
+import { cleanTemps, FIXTURE, put, researchTree, tempDir } from './test-support.ts';
 
 afterAll(cleanTemps);
 
@@ -434,7 +434,7 @@ describe('research data: py-check', () => {
     Object.assign(full.criteria['cost']?.reasons?.['spread'] ?? {}, { not_higher: 'More.' });
     Object.assign(full.criteria['security']?.reasons?.['incidents'] ?? {}, { evidence: ['ev-x'] });
     delete full.criteria['control']?.reasons?.['control'];
-    const file = join(root, '..', 'reasons-bundle.json');
+    const file = join(tempDir('bundle-'), 'reasons-bundle.json');
     writeFileSync(file, JSON.stringify(raw));
     const result = spawnSync(
       'python3',
@@ -458,7 +458,7 @@ describe('research data: py-check', () => {
     const root = researchTree();
     const bundle = renderBundle(buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT }));
     const run = (text: string) => {
-      const file = join(root, '..', `${String(text.length)}-bundle.json`);
+      const file = join(tempDir('bundle-'), `${String(text.length)}-bundle.json`);
       writeFileSync(file, text);
       return spawnSync(
         'python3',
