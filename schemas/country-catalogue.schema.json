@@ -186,6 +186,7 @@
                               "per-100",
                               "ug-m3",
                               "usd",
+                              "lcu-per-usd",
                               "count",
                               "entries"
                             ]
@@ -205,6 +206,36 @@
                               "omit",
                               "zero"
                             ]
+                          },
+                          "ends": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                                },
+                                "label": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "end": {
+                                  "type": "string",
+                                  "enum": [
+                                    "low",
+                                    "high"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "code",
+                                "label",
+                                "end"
+                              ],
+                              "additionalProperties": false
+                            }
                           }
                         },
                         "required": [
@@ -238,6 +269,13 @@
                                 "label": {
                                   "type": "string",
                                   "minLength": 1
+                                },
+                                "end": {
+                                  "type": "string",
+                                  "enum": [
+                                    "low",
+                                    "high"
+                                  ]
                                 }
                               },
                               "required": [
@@ -272,6 +310,36 @@
                           "per": {
                             "type": "string",
                             "minLength": 1
+                          },
+                          "ends": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                                },
+                                "label": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "end": {
+                                  "type": "string",
+                                  "enum": [
+                                    "low",
+                                    "high"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "code",
+                                "label",
+                                "end"
+                              ],
+                              "additionalProperties": false
+                            }
                           }
                         },
                         "required": [
@@ -303,6 +371,7 @@
                               "per-100",
                               "ug-m3",
                               "usd",
+                              "lcu-per-usd",
                               "count",
                               "entries"
                             ]
@@ -355,6 +424,60 @@
                           "unit_words"
                         ],
                         "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "table"
+                          },
+                          "description": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "columns": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "pattern": "^[a-z]+(?:_[a-z]+)*$"
+                            },
+                            "uniqueItems": true
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "columns"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "list"
+                          },
+                          "description": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "items": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "pattern": "^[a-z]+(?:_[a-z]+)*$"
+                            },
+                            "uniqueItems": true
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "items"
+                        ],
+                        "additionalProperties": false
                       }
                     ]
                   }
@@ -383,6 +506,10 @@
                       "type": "string",
                       "minLength": 1
                     },
+                    "basis": {
+                      "type": "string",
+                      "minLength": 1
+                    },
                     "more": {
                       "minItems": 1,
                       "type": "array",
@@ -395,6 +522,21 @@
                     "part": {
                       "type": "string",
                       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "order": {
+                      "type": "string",
+                      "const": "scale"
+                    },
+                    "per": {
+                      "type": "string",
+                      "const": "population"
+                    },
+                    "universe": {
+                      "type": "string",
+                      "enum": [
+                        "eu-register",
+                        "national"
+                      ]
                     }
                   },
                   "required": [
@@ -421,6 +563,422 @@
           "sub_criteria"
         ],
         "additionalProperties": false
+      }
+    },
+    "shared_records": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "eu"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fields": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z]+(?:_[a-z]+)*$"
+              },
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "boolean"
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "labels": {
+                        "type": "object",
+                        "properties": {
+                          "true": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "false": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "true",
+                          "false"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "description"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "languages"
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "description"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "number"
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "percent",
+                          "years",
+                          "months",
+                          "index",
+                          "points",
+                          "per-100k",
+                          "per-1000",
+                          "per-100",
+                          "ug-m3",
+                          "usd",
+                          "lcu-per-usd",
+                          "count",
+                          "entries"
+                        ]
+                      },
+                      "unit_words": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "decimals": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4
+                      },
+                      "none_in_law": {
+                        "type": "string",
+                        "enum": [
+                          "omit",
+                          "zero"
+                        ]
+                      },
+                      "ends": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                            },
+                            "label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "end": {
+                              "type": "string",
+                              "enum": [
+                                "low",
+                                "high"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "label",
+                            "end"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "unit",
+                      "unit_words"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "category"
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "answers": {
+                        "minItems": 2,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                            },
+                            "label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "end": {
+                              "type": "string",
+                              "enum": [
+                                "low",
+                                "high"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "label"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "none_in_law": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "answers"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "amount"
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "per": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "ends": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                            },
+                            "label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "end": {
+                              "type": "string",
+                              "enum": [
+                                "low",
+                                "high"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "label",
+                            "end"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "series"
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "percent",
+                          "years",
+                          "months",
+                          "index",
+                          "points",
+                          "per-100k",
+                          "per-1000",
+                          "per-100",
+                          "ug-m3",
+                          "usd",
+                          "lcu-per-usd",
+                          "count",
+                          "entries"
+                        ]
+                      },
+                      "unit_words": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "decimals": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "unit",
+                      "unit_words"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "steps"
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "months",
+                          "years",
+                          "currency",
+                          "date"
+                        ]
+                      },
+                      "unit_words": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "unit",
+                      "unit_words"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "table"
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "columns": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z]+(?:_[a-z]+)*$"
+                        },
+                        "uniqueItems": true
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "columns"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "list"
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "items": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z]+(?:_[a-z]+)*$"
+                        },
+                        "uniqueItems": true
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "items"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "name",
+            "description"
+          ],
+          "additionalProperties": false
+        }
       }
     }
   },

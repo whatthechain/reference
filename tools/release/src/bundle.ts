@@ -170,13 +170,16 @@ function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibr
 
 /**
  * The country comparison (ADR-193 of the platform): the catalogue and every row with its facts,
- * evidence and events, each list sorted by id. Absent when the tree has no row, so a tree without
+ * evidence and events, and the shared records (data model of 2026-12-09, §4), each list sorted by id. Absent when the tree has no row, so a tree without
  * countries bundles byte-identically to before.
  */
 function countryData(content: Content): Partial<BundleLibrary> {
   const rows = [...content.countries.values()].sort((a, b) => compareText(a.id, b.id));
   if (rows.length === 0 || content.countryCatalogue === null) return {};
   const events = rows.flatMap((entry) => (entry.events ? [entry.events.data] : []));
+  const shared = [...content.countryShared.values()]
+    .map((entry) => entry.data)
+    .sort((a, b) => compareText(a.record, b.record));
   return {
     countries: {
       catalogue: content.countryCatalogue.data,
@@ -184,6 +187,7 @@ function countryData(content: Content): Partial<BundleLibrary> {
       facts: rows.flatMap((entry) => (entry.facts ? [entry.facts.data] : [])),
       evidence: rows.flatMap((entry) => (entry.evidence ? [entry.evidence.data] : [])),
       ...(events.length > 0 ? { events } : {}),
+      ...(shared.length > 0 ? { shared } : {}),
     },
   };
 }

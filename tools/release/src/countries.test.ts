@@ -37,7 +37,15 @@ describe('countries: release check', () => {
     const { content, issues } = checkTree(root);
     expect(issues).toEqual([]);
     expect(content.countryCatalogue?.data.criteria).toHaveLength(6);
-    expect([...content.countries.keys()]).toEqual(['countries/xa', 'countries/xb', 'countries/xc']);
+    expect([...content.countries.keys()]).toEqual([
+      'countries/xa',
+      'countries/xb',
+      'countries/xc',
+      'countries/xd',
+    ]);
+    expect(content.countries.get('countries/xd')?.row.data.depth).toBe('bulk');
+    expect(content.countries.get(XA)?.row.data.depth).toBe('researched');
+    expect([...content.countryShared.keys()]).toEqual(['eu']);
     expect(content.countries.get(XA)?.events?.data.events).toHaveLength(2);
     expect(content.countries.get('countries/xb')?.events).toBeUndefined();
     expect(inputFiles(root)).toEqual(
@@ -157,6 +165,127 @@ describe('countries: release check', () => {
   });
 });
 
+describe('countries: comparability (data model of 2026-12-09)', () => {
+  it('reads the chart basis, scale order, part current, declared ends and the shared record', () => {
+    const { content, issues } = checkTree(countriesTree());
+    expect(issues).toEqual([]);
+    const tax = content.countryCatalogue?.data.criteria.find((c) => c.id === 'tax');
+    const holding = tax?.sub_criteria.find((s) => s.id === 'holding-period');
+    expect(holding?.chart).toMatchObject({ order: 'scale', part: 'current' });
+    expect(holding?.chart?.basis).toBe('A private person who buys today and sells later.');
+    expect(content.countryShared.get('eu')?.data.facts['register']?.fields).toHaveProperty(
+      'by_home_state',
+    );
+  });
+
+  it('refuses an undeclared end, an end with a value and parts of part current not named by date', () => {
+    const root = countriesTree();
+    edit(root, `${XA}/facts.yaml`, 'end: no-tax', 'end: no-such-end\n          amount: 0');
+    edit(root, `${XA}/facts.yaml`, 'acquired-before-2021-03-01:', 'before-the-reform:');
+    expect(issuesOf(root)).toEqual(
+      expect.arrayContaining([
+        `${XA}/facts.yaml: criteria.tax.wealth-tax.fields.threshold: amount: an end has no amount`,
+        `${XA}/facts.yaml: criteria.tax.wealth-tax.fields.threshold.end: "no-such-end" is not one of the declared ends (no-tax)`,
+        `${XA}/facts.yaml: criteria.tax.holding-period.parts.before-the-reform: the chart compares today's case: name a part acquired-before-<date> or acquired-from-<date>`,
+      ]),
+    );
+  });
+
+  it('refuses a chart without basis where the new keys need it, and a scale with misplaced ends', () => {
+    const root = countriesTree();
+    edit(
+      root,
+      'countries/catalogue.yaml',
+      '          basis: A private person who buys today and sells later.\n',
+      '',
+    );
+    edit(
+      root,
+      'countries/catalogue.yaml',
+      'Tax-free after a holding period\n',
+      'Tax-free after a holding period\n                end: high\n',
+    );
+    expect(issuesOf(root)).toEqual(
+      expect.arrayContaining([
+        'countries/catalogue.yaml: criteria[0].sub_criteria[2].chart.basis: required with order, part current (R1)',
+        'countries/catalogue.yaml: criteria[0].sub_criteria[2].fields.answer.answers: a scale has at most one low end and one high end',
+      ]),
+    );
+  });
+
+  it('asks a bulk-depth row for the bulk sub-criteria only, and no events', () => {
+    const root = countriesTree();
+    edit(root, 'countries/xd/row.yaml', 'depth: bulk', 'depth: researched');
+    expect(issuesOf(root)).toContain(
+      'countries/xd/facts.yaml: criteria.tax.income-tax: missing: every sub-criterion of the catalogue is recorded',
+    );
+    const extra = countriesTree();
+    edit(
+      extra,
+      'countries/xd/facts.yaml',
+      'criteria:\n  tax:\n',
+      "criteria:\n  tax:\n    wealth-tax:\n      status: not_found\n      summary: Nothing was found for Deltaria.\n      independent_sources: 0\n      checked_on: '2026-12-09'\n",
+    );
+    writeFileSync(
+      join(extra, 'countries/xd/events.yaml'),
+      "product_id: countries/xd\ncoverage:\n  - kinds: [default]\n    from: '2000-01-01'\n    to: '2026-12-09'\nevents: []\n",
+    );
+    expect(issuesOf(extra)).toEqual(
+      expect.arrayContaining([
+        'countries/xd/facts.yaml: criteria.tax.wealth-tax: a bulk-depth row records the bulk sub-criteria only',
+        'countries/xd/events.yaml: events: a bulk-depth row has no events until it is researched',
+      ]),
+    );
+    const empty = countriesTree();
+    edit(empty, 'countries/xd/facts.yaml', '    tax-level:', '    tax-level-gone:');
+    expect(issuesOf(empty)).toEqual(
+      expect.arrayContaining([
+        'countries/xd/facts.yaml: criteria.tax.tax-level: missing: a bulk-depth row records every bulk sub-criterion',
+      ]),
+    );
+  });
+
+  it('checks the shared record against the catalogue and the rows that cite it', () => {
+    const root = countriesTree();
+    edit(root, 'countries/shared/eu/facts.yaml', '            authorised: null\n', '');
+    edit(
+      root,
+      'countries/shared/eu/facts.yaml',
+      '      - src-example-statistics',
+      '      - src-example-nowhere',
+    );
+    edit(root, `${XA}/facts.yaml`, '- eu/register', '- eu/no-such-fact');
+    expect(issuesOf(root)).toEqual(
+      expect.arrayContaining([
+        'countries/shared/eu/facts.yaml: facts.register.fields.by_home_state.rows[1].authorised: required: declared column (null where the source holds nothing)',
+        'countries/shared/eu/facts.yaml: evidence[0].sources[0]: unknown source "src-example-nowhere"',
+        `${XA}/facts.yaml: criteria.tax.tax-level.shared_from[0]: eu/no-such-fact is not a fact of the shared record`,
+      ]),
+    );
+    const moved = countriesTree();
+    edit(moved, 'countries/shared/eu/facts.yaml', 'record: eu', 'record: xx');
+    expect(
+      issuesOf(moved).some((issue) => issue.startsWith('countries/shared/eu/facts.yaml: record')),
+    ).toBe(true);
+    const table = countriesTree();
+    edit(
+      table,
+      'countries/catalogue.yaml',
+      '          more:\n            - threshold\n',
+      '          more:\n            - threshold\n            - firms\n',
+    );
+    edit(
+      table,
+      'countries/catalogue.yaml',
+      '          threshold:\n',
+      '          firms:\n            type: list\n            items:\n              - name\n          threshold:\n',
+    );
+    expect(issuesOf(table)).toContain(
+      'countries/catalogue.yaml: criteria[0].sub_criteria[1].fields.firms: a list field belongs in a shared record, not on a sub-criterion',
+    );
+  });
+});
+
 describe('countries: bundle', () => {
   it('carries the catalogue and every row with its files, and the bundle parses', () => {
     const root = countriesTree();
@@ -166,12 +295,22 @@ describe('countries: bundle', () => {
       'countries/xa',
       'countries/xb',
       'countries/xc',
+      'countries/xd',
     ]);
     expect(countries?.facts.map((file) => file.product_id)).toEqual([
       'countries/xa',
       'countries/xb',
       'countries/xc',
+      'countries/xd',
     ]);
+    expect(countries?.rows.map((row) => row.depth)).toEqual([
+      'researched',
+      'researched',
+      'researched',
+      'bulk',
+    ]);
+    expect(countries?.shared?.map((record) => record.record)).toEqual(['eu']);
+    expect(Object.keys(bundle.checksums)).toContain('countries/shared/eu/facts.yaml');
     expect(countries?.events?.map((file) => file.product_id)).toEqual(['countries/xa']);
     expect(bundle.library.products.some((product) => product.id.startsWith('countries/'))).toBe(
       false,
@@ -247,6 +386,22 @@ describe('countries: py-check', () => {
       'answer'
     ] = 'maybe';
     xa!.criteria['economy'] = { 'gdp-growth': tax['tax-level']! };
+    (tax['wealth-tax']!['fields'] as Record<string, unknown>)['threshold'] = {
+      end: 'no-such-end',
+      period: 2026,
+    };
+    const holding = tax['holding-period']!.parts!;
+    holding['before-the-reform'] = holding['acquired-before-2021-03-01']!;
+    delete holding['acquired-before-2021-03-01'];
+    const xd = raw.library.countries.facts[3]!;
+    xd.criteria['tax']!['wealth-tax'] = xb!.criteria['tax']!['wealth-tax']!;
+    const shared = (
+      raw.library.countries as unknown as { shared: { facts: Record<string, Fact> }[] }
+    ).shared[0]!.facts['register']!;
+    (shared['fields'] as Record<string, { rows: Record<string, unknown>[] }>)[
+      'by_home_state'
+    ]!.rows[0]!['extra'] = 1;
+    tax['tax-level']!['shared_from'] = ['eu/no-such-fact'];
     const result = run(JSON.stringify(raw), 'planted');
     expect(result.status).toBe(1);
     const lines = result.stdout.split('\n').map((line) => line.trim());
@@ -263,6 +418,11 @@ describe('countries: py-check', () => {
       'countries/xa.criteria.tax.tax-level.fields.figure: value must be a number',
       "countries/xa.criteria.general-tax.citizenship-taxation.fields.answer: 'maybe' is not an answer",
       'countries/xa.criteria.economy: the platform fetches this criterion',
+      "countries/xa.criteria.tax.wealth-tax.fields.threshold: end 'no-such-end' is not a declared end",
+      'countries/xa.criteria.tax.holding-period.parts.before-the-reform: not a part named by date',
+      'countries/xd.criteria.tax.wealth-tax: a bulk-depth row records the bulk sub-criteria only',
+      "countries.shared.eu.register.fields.by_home_state: rows[0]: keys ['authorised', 'entries', 'extra', 'home_state'] != ['authorised', 'entries', 'home_state']",
+      'countries/xa.criteria.tax.tax-level: eu/no-such-fact is not a fact of the shared record',
     ]) {
       expect(lines).toContain(expected);
     }

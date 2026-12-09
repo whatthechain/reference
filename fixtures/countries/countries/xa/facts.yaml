@@ -85,6 +85,39 @@ criteria:
       in_force_not_later_than: '2026-11-19'
       fields:
         answer: not-levied
+        threshold:
+          end: no-tax
+          period: 2026
+          coverage: national
+    holding-period:
+      parts:
+        acquired-before-2021-03-01:
+          status: found
+          summary: In Examplia, gains on assets bought before 1 March 2021 are tax-free after 12 months.
+          evidence:
+            - ev-001
+          independent_sources: 1
+          checked_on: '2026-11-19'
+          in_force_from: '2010-01-01'
+          fields:
+            answer: after-holding-period
+            months:
+              value: 12
+              period: 2026
+              coverage: national
+        acquired-from-2021-03-01:
+          status: found
+          summary: In Examplia, gains on assets bought from 1 March 2021 are taxed however long they are held.
+          evidence:
+            - ev-001
+          independent_sources: 1
+          checked_on: '2026-11-19'
+          in_force_from: '2021-03-01'
+          fields:
+            answer: no-relief
+      summary: Examplia splits the rule by the day the asset was bought.
+      independent_sources: 1
+      checked_on: '2026-11-19'
     tax-level:
       status: found
       summary: Examplia collects 38.1 % of GDP in taxes.
@@ -94,11 +127,14 @@ criteria:
       independent_sources: 1
       checked_on: '2026-11-19'
       data_year: 2024
+      shared_from:
+        - eu/register
       fields:
         figure:
           value: 38.1
           period: 2024
           coverage: national
+          definition: national-accounts
   residency:
     permanent-residence:
       status: found

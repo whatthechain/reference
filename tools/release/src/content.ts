@@ -13,10 +13,14 @@ import {
   parseCountryEvents,
   parseCountryFacts,
   parseCountryRow,
+  parseCountrySharedRecord,
+  sharedRecordIssues,
+  sharedRefIssues,
   type CountryCatalogue,
   type CountryEventsFile,
   type CountryFactsFile,
   type CountryRow,
+  type CountrySharedRecord,
   basisIssues,
   reasonsIssues,
   catalogueOf,
@@ -178,6 +182,8 @@ export interface Content {
   readonly countryCatalogue: Loaded<CountryCatalogue> | null;
   /** The country rows (countries/<cc>/), by id. */
   readonly countries: ReadonlyMap<string, CountryEntry>;
+  /** The shared records (countries/shared/<record>/facts.yaml), by record. */
+  readonly countryShared: ReadonlyMap<string, Loaded<CountrySharedRecord>>;
 }
 
 const isDir = (path: string) => existsSync(path) && statSync(path).isDirectory();
@@ -581,8 +587,21 @@ function load(root: string, out: Collector) {
       events,
     });
   }
+  // Shared records (data model of 2026-12-09, §4): countries/shared/<record>/facts.yaml.
+  const countryShared = new Map<string, Loaded<CountrySharedRecord>>();
+  const sharedFile = /^countries\/shared\/([^/]+)\/facts\.yaml$/;
+  for (const file of files) {
+    const match = sharedFile.exec(file);
+    if (match === null) continue;
+    expect(file);
+    const data = out.read(file, parseCountrySharedRecord, true);
+    if (data === null) continue;
+    if (data.record !== match[1])
+      out.add(file, 'record', `must match the directory (${match[1] ?? ''})`);
+    else countryShared.set(data.record, { file, data });
+  }
   if (
-    countries.size > 0 &&
+    (countries.size > 0 || countryShared.size > 0) &&
     countryCatalogue === null &&
     !files.includes('countries/catalogue.yaml')
   ) {
@@ -617,6 +636,7 @@ function load(root: string, out: Collector) {
     measurements,
     countryCatalogue,
     countries,
+    countryShared,
   } satisfies Content;
 }
 
@@ -869,6 +889,22 @@ function checkReferences(content: Content, out: Collector): void {
 
 /** The country rows against the catalogue, their own files and the source register. */
 function checkCountries(content: Content, out: Collector): void {
+  const shared = new Map([...content.countryShared].map(([record, file]) => [record, file.data]));
+  for (const { file, data } of content.countryShared.values()) {
+    data.evidence.forEach((item, index) =>
+      item.sources.forEach((id, i) => {
+        if (!content.sources.has(id))
+          out.add(
+            file,
+            formatPath(['evidence', index, 'sources', i]),
+            `unknown source ${JSON.stringify(id)}`,
+          );
+      }),
+    );
+    if (content.countryCatalogue === null) continue;
+    for (const issue of sharedRecordIssues(content.countryCatalogue.data, data))
+      out.add(file, formatPath(issue.path), issue.message);
+  }
   for (const entry of content.countries.values()) {
     const { facts, evidence, events } = entry;
     for (const name of ['facts', 'evidence'] as const) {
@@ -895,11 +931,14 @@ function checkCountries(content: Content, out: Collector): void {
     if (facts === undefined || evidence === undefined || content.countryCatalogue === null)
       continue;
     const items = new Map(evidence.data.items.map((item) => [item.id, item.sources]));
+    for (const issue of sharedRefIssues(facts.data, shared))
+      out.add(facts.file, formatPath(issue.path), issue.message);
     for (const issue of countryRowIssues(
       content.countryCatalogue.data,
       facts.data,
       (id) => items.get(id),
       events?.data,
+      entry.row.data.depth,
     )) {
       const [head, ...rest] = issue.path;
       if (head === 'events' && events !== undefined)

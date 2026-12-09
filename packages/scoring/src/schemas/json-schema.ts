@@ -8,6 +8,7 @@ import {
   countryEventsFileSchema,
   countryFactsFileSchema,
   countryRowSchema,
+  countrySharedRecordSchema,
 } from './countries.ts';
 import { sourceSchema } from './library.ts';
 import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
@@ -39,6 +40,7 @@ export const FILE_SCHEMAS = {
   'country-events': countryEventsFileSchema,
   'country-facts': countryFactsFileSchema,
   'country-row': countryRowSchema,
+  'country-shared-record': countrySharedRecordSchema,
   criterion: criterionSchema,
   events: eventsFileSchema,
   evidence: evidenceFileSchema,

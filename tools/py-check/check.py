@@ -335,6 +335,18 @@ def field_issues(kind, v):  # catalogue-declared fields (countries.ts fieldValue
 CHART_FORM_TYPES = {"strip": {"number"}, "count": {"category", "boolean"}, "history": {"series"}, "recorded": {"amount"},
                     "rule": {"steps"}, "stage": {"category"}, "tally": {"number"}}
 FILTER_TYPES = {"boolean", "languages"}
+SHARED_TYPES = {"table", "list"}  # shared records only (data model of 2026-12-09, section 4)
+VALUE_REFS = {"definition", "register"}  # R4, R6: optional on every typed value that is a map
+DATED_PART = re.compile(r"acquired-(before|from)-\d{4}-\d{2}-\d{2}")  # D15 part names; chart.part current (R2)
+
+
+def end_issues(field, v):  # R3: {end: <code>} instead of a value, the code declared in the field's ends
+    codes = [e["code"] for e in field.get("ends", [])]
+    if not codes:
+        return ["the field declares no ends"]
+    if v["end"] not in codes:
+        return [f"end {v['end']!r} is not a declared end"]
+    return [] if not ({"value", "low", "high", "amount", "currency", "per"} & set(v)) and v.get("coverage") != "range" else ["an end has no value"]
 
 
 def chart_value_issues(field, v, proposed=False):  # countries.ts fieldValueIssues for chart fields
@@ -342,16 +354,20 @@ def chart_value_issues(field, v, proposed=False):  # countries.ts fieldValueIssu
     if t == "number":
         if proposed and num(v):
             return []
-        if not isinstance(v, dict) or set(v) - {"value", "period", "coverage", "low", "high", "scope_key", "note"}:
+        if not isinstance(v, dict) or set(v) - {"value", "end", "period", "coverage", "low", "high", "scope_key", "note"} - VALUE_REFS:
             return ["not a number value"]
         if v.get("coverage") not in ("national", "federal-only", "range") or "period" not in v:
             return ["coverage or period"]
+        if "end" in v:
+            return end_issues(field, v)
         if v["coverage"] == "range":
             return [] if num(v.get("low")) and num(v.get("high")) and "value" not in v and v["low"] <= v["high"] else ["range needs low <= high and no value"]
         return [] if num(v.get("value")) and "low" not in v and "high" not in v else ["value must be a number"]
     if t == "category":
         return [] if v in [a["code"] for a in field["answers"]] else [f"{v!r} is not an answer"]
     if t == "amount":
+        if isinstance(v, dict) and "end" in v:
+            return end_issues(field, v)
         return [] if isinstance(v, dict) and num(v.get("amount")) and re.fullmatch(r"[A-Z]{3}", str(v.get("currency"))) else ["not an amount"]
     if t == "series":
         s = v.get("series") if isinstance(v, dict) else None
@@ -366,6 +382,12 @@ def chart_value_issues(field, v, proposed=False):  # countries.ts fieldValueIssu
         if any(type(a) is type(b) and b < a for a, b in zip(fr, fr[1:])):
             return ["steps must rise"]
         return ["currency steps need a currency"] if field["unit"] == "currency" and "currency" not in v else []
+    if t in SHARED_TYPES:
+        key, names = ("rows", field["columns"]) if t == "table" else ("items", field["items"])
+        entries = v.get(key) if isinstance(v, dict) else None
+        if not isinstance(entries, list) or "period" not in v or (t == "table" and not entries):
+            return [f"not a {t}"]
+        return [f"{key}[{i}]: keys {sorted(e) if isinstance(e, dict) else e} != {sorted(names)}" for i, e in enumerate(entries) if not isinstance(e, dict) or set(e) != set(names)]
     return [f"type {t}"]
 
 
@@ -373,17 +395,59 @@ def chart_issues(sub, at):  # countries.ts countrySubCriterionSchema chart rules
     ch, fields, errs = sub.get("chart"), sub.get("fields") or {}, []
     if ch is None:
         return errs
+    errs += [f"{at}.fields.{k}: a {f['type']} field belongs in a shared record" for k, f in fields.items() if f["type"] in SHARED_TYPES]
     if ch["form"] == "none":
-        return [f"{at}.chart: {k} only with a form other than none" for k in ("field", "question", "more", "part") if k in ch]
+        return errs + [f"{at}.chart: {k} only with a form other than none" for k in ("field", "question", "basis", "more", "part", "order", "per", "universe") if k in ch]
+    if "basis" not in ch and ({"order", "per", "universe"} & set(ch) or ch.get("part") == "current"):
+        errs.append(f"{at}.chart: basis required (R1)")
+    if "per" in ch and ch["form"] not in ("strip", "tally"):
+        errs.append(f"{at}.chart: per population only on a strip or a tally")
+    drawn = fields.get(ch.get("field"), {})
+    if ch.get("order") == "scale" and drawn.get("type") == "category":
+        ends = [a.get("end") for a in drawn["answers"]]
+        if ends.count("low") > 1 or ends.count("high") > 1 or ("low" in ends and ends[0] != "low") or ("high" in ends and ends[-1] != "high"):
+            errs.append(f"{at}.chart: a scale has one low end first and one high end last at most")
     for name in [ch.get("field"), *ch.get("more", [])]:
         if name not in fields:
             errs.append(f"{at}.chart: field {name} is not declared")
     t = fields.get(ch.get("field"), {}).get("type")
     if t is not None and t not in CHART_FORM_TYPES[ch["form"]]:
         errs.append(f"{at}.chart: form {ch['form']} does not draw {t}")
-    if sub.get("parts") and ch.get("part") not in sub["parts"]:
+    if ch.get("part") == "current":
+        if sub.get("parts") and not all(DATED_PART.fullmatch(p) for p in sub["parts"]):
+            errs.append(f"{at}.chart: part current needs parts split by date")
+    elif sub.get("parts") and ch.get("part") not in sub["parts"]:
         errs.append(f"{at}.chart: names no part of the sub-criterion")
     return errs
+
+
+def shared_issues(c, ev_ok):  # countries.ts sharedRecordIssues and sharedRefIssues: the shared records (eu)
+    errors, decl = [], c["catalogue"].get("shared_records", {})
+    records = {r["record"]: r for r in c.get("shared", [])}
+    ids = [r["record"] for r in c.get("shared", [])]
+    errors += [] if ids == sorted(set(ids)) else ["countries.shared: not sorted or duplicated"]
+    for rid, r in records.items():
+        known = {i["id"]: i["sources"] for i in r["evidence"]}
+        errors += [f"countries.shared.{rid}.evidence.{i['id']}: unknown source {s}" for i in r["evidence"] for s in i["sources"] if not ev_ok(s)]
+        for fid, x in r["facts"].items():
+            at, d = f"countries.shared.{rid}.{fid}", decl.get(rid, {}).get(fid)
+            if d is None:
+                errors.append(f"{at}: not declared in shared_records")
+                continue
+            cited = country_cites(x)
+            errors += [f"{at}: unknown evidence id {e}" for e in cited if e not in known]
+            for k, v in (x.get("fields") or {}).items():
+                f = (d.get("fields") or {}).get(k)
+                errors += [f"{at}.fields.{k}: not declared"] if f is None else [f"{at}.fields.{k}: {e}" for e in chart_value_issues(f, v)]
+    for f in c["facts"]:
+        for cid, entries in f["criteria"].items():
+            for sid, entry in entries.items():
+                for name, x in (entry["parts"] if "parts" in entry else {None: entry}).items():
+                    for ref in x.get("shared_from", []):
+                        rid, fid = ref.split("/", 1)
+                        if rid in records and fid not in records[rid]["facts"]:
+                            errors.append(f"{f['product_id']}.criteria.{cid}.{sid}: {ref} is not a fact of the shared record")
+    return errors
 
 
 def check_countries(lib):  # ADR-193 of the platform: the country comparison's facts (no scores)
@@ -412,8 +476,12 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
     for cr in c["catalogue"]["criteria"]:
         for sub in cr["sub_criteria"]:
             errors += chart_issues(sub, f"countries.catalogue.{cr['id']}.{sub['id']}")
+    errors += shared_issues(c, lambda s: s in srcs)
+    depth = {r["id"]: r.get("depth", "researched") for r in c["rows"]}
+    errors += [f"countries.events.{f['product_id']}: a bulk-depth row has no events" for f in c.get("events", []) if depth.get(f["product_id"]) == "bulk"]
     for f in c["facts"]:
         pid, known = f["product_id"], ev.get(f["product_id"], {})
+        bulk = depth.get(pid) == "bulk"
         errors += [f"{pid}.profile: unknown evidence id {e}" for e in f["profile"]["evidence"] if e not in known]
         seen = set()
         for cid, entries in f["criteria"].items():
@@ -426,6 +494,10 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
                     errors.append(f"{at}: not in the catalogue")
                     continue
                 seen.add((cid, sid))
+                if bulk and sub["speed"] != "bulk":
+                    errors.append(f"{at}: a bulk-depth row records the bulk sub-criteria only")
+                if (sub.get("chart") or {}).get("part") == "current" and "parts" in entry:
+                    errors += [f"{at}.parts.{k}: not a part named by date" for k in entry["parts"] if not DATED_PART.fullmatch(k)]
                 facts = entry["parts"] if "parts" in entry else {None: entry}
                 if sub.get("parts") and set(facts) != set(sub["parts"]):
                     errors.append(f"{at}: parts {sorted(k for k in facts if k)} != {sub['parts']}")
@@ -470,7 +542,7 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
                         errors.append(f"{w}: scope {scope} not a leading part of {sub.get('scope', [])}")
                 if "parts" in entry and entry.get("independent_sources", 0) > len(cited_all):
                     errors.append(f"{at}: independent_sources {entry['independent_sources']} > {len(cited_all)} across the parts")
-        errors += [f"{pid}.criteria.{cid}.{sid}: missing" for (cid, sid) in subs if (cid, sid) not in seen]
+        errors += [f"{pid}.criteria.{cid}.{sid}: missing" for (cid, sid), s in subs.items() if (cid, sid) not in seen and (not bulk or s["speed"] == "bulk")]
     for f in c.get("events", []):
         known = ev.get(f["product_id"], {})
         kinds = {k for x in f["coverage"] for k in x["kinds"]}

@@ -4,13 +4,13 @@ The country comparison (ADR-187 and ADR-193 of the platform): sourced, dated fac
 **Facts only.** No row is scored, ranked or weighted, and no row appears in `products/`. Anchors, weights and
 presets are the rating committee's and come with the second release.
 
-| File                 | Holds                                                                                                                                                                                                                                                                                  |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `catalogue.yaml`     | The facts catalogue: criteria and sub-criteria with `name`, `description`, `kind` (`scored-candidate`, `orientation`, `fact-only`), `speed` (`full`, `bulk`), optional `dated`, `scope` (axes in nesting order), `route_keys`, `parts` and `fields`. No anchors, weights or direction. |
-| `<cc>/row.yaml`      | `id` (`countries/<ISO 3166-1 alpha-2 in lower case>`), `name`, `retired`                                                                                                                                                                                                               |
-| `<cc>/facts.yaml`    | `product_id`, `profile` (official names, ISO code, currency, languages, authorities, sub-national levels, evidence) and `criteria.<criterion>.<sub-criterion>`: one fact, or `parts` with one fact per part                                                                            |
-| `<cc>/evidence.yaml` | The row's evidence items; they may carry `article`, `original_title`, `language` and `translation` (`desk`, `official`, `none`)                                                                                                                                                        |
-| `<cc>/events.yaml`   | Optional: dated events with the country kinds and the `coverage` searched per kind                                                                                                                                                                                                     |
+| File                 | Holds                                                                                                                                                                                                                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `catalogue.yaml`     | The facts catalogue: criteria and sub-criteria with `name`, `description`, `kind` (`scored-candidate`, `orientation`, `fact-only`), `speed` (`full`, `bulk`), optional `dated`, `scope` (axes in nesting order), `route_keys`, `parts` and `fields`; `shared_records` declares the shared records' facts. No anchors, weights or direction. |
+| `<cc>/row.yaml`      | `id` (`countries/<ISO 3166-1 alpha-2 in lower case>`), `name`, `retired`, `depth` (`researched`, the default, or `bulk`)                                                                                                                                                                                                                    |
+| `<cc>/facts.yaml`    | `product_id`, `profile` (official names, ISO code, currency, languages, authorities, sub-national levels, evidence) and `criteria.<criterion>.<sub-criterion>`: one fact, or `parts` with one fact per part                                                                                                                                 |
+| `<cc>/evidence.yaml` | The row's evidence items; they may carry `article`, `original_title`, `language` and `translation` (`desk`, `official`, `none`)                                                                                                                                                                                                             |
+| `<cc>/events.yaml`   | Optional: dated events with the country kinds and the `coverage` searched per kind                                                                                                                                                                                                                                                          |
 
 A fact has `status` (`found`, `none_in_law`, `not_found`, `not_applicable`), `summary`, `value` (plain data, keyed by
 its `scope` axes where it has one), `details` (further components not keyed by the scope: fees, processing times, a note on reading the value), dates (`in_force_from` and `applies_from`, each a date, a year or month where the day is not known, or a map per component; `in_force_not_later_than`, a full date; `data_year`, one year or one per component),
@@ -32,8 +32,25 @@ further fields (`more`) and, for a sub-criterion in parts, the `part` whose fiel
   no `value`). It declares a `unit` token and `unit_words`, the unit as a reader says it.
 - `category`: one code of the declared ordered `answers`. `none_in_law` names the code a none-in-law fact takes.
 - `amount`: `{ amount, currency, per }`, in the source's currency, never converted.
+- A `number` or `amount` field may declare `ends: [{ code, label, end: low | high }]`; its value may then be
+  `{ end: <declared code>, period, coverage }` instead of a value (an answer of "none" drawn at the scale's end).
 - `series`: `{ series: { year: number } }`, at most ten years.
 - `steps`: rising `{ from, rate | rate_from/rate_to | label }`, in `months`, `years`, a `currency` or a `date`.
+
+**Comparability** (data model of 2026-12-09, rules R1 to R7). A chart other than `none` may state its `basis` (one
+sentence printed under it: whose case, which date, what it covers); it is required with `order`, `per`, `universe` or
+`part: current`. `order: scale` orders the drawn category's answers as one scale: an answer may carry `end: low` or
+`end: high`, at most one of each, the low end first and the high end last. `part: current` (on a sub-criterion without
+fixed parts) compares the part whose window holds today, the rows naming their parts `acquired-before-<date>` and
+`acquired-from-<date>`. `per: population` (strips and tallies of a `count` or `entries` number) compares per million
+people; `universe` (`eu-register`, `national`) names the register kind a count comes from. Typed values that are maps
+may carry `definition` (the code of an alternative definition) and `register` (the register counted). Units include
+`lcu-per-usd`. A `bulk`-depth row records the bulk sub-criteria only, all of them, and has no events file.
+
+**Shared records.** `shared/<record>/facts.yaml` (`eu`) holds `record`, `facts` by id and the `evidence` they cite;
+rows cite a fact as `eu/<id>` in `shared_from`. The catalogue's `shared_records` declares each fact's fields, which may
+also be `table` (`columns`; value `{ rows, period }`, every column in each row, `null` where the source holds nothing)
+and `list` (`items`; value `{ items, period }`); these two types are allowed in shared records only.
 
 A fact carries its chart values in `fields`, never required: a value its summary does not state stays untyped. A
 pending item may carry proposed values in `fields`, a bare number for a proposed number. A boolean filter field can

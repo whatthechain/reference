@@ -15,6 +15,7 @@ import {
   countryEventsFileSchema,
   countryFactsFileSchema,
   countryRowSchema,
+  countrySharedRecordSchema,
 } from './countries.ts';
 import { parseWith } from './errors.ts';
 import { sourceSchema } from './library.ts';
@@ -105,3 +106,5 @@ export const parseCountryFacts = (input: unknown, source?: string) =>
   parseWith(countryFactsFileSchema, input, source);
 export const parseCountryEvents = (input: unknown, source?: string) =>
   parseWith(countryEventsFileSchema, input, source);
+export const parseCountrySharedRecord = (input: unknown, source?: string) =>
+  parseWith(countrySharedRecordSchema, input, source);

@@ -17,6 +17,7 @@ criteria:
           form: strip
           field: top_rate
           question: What is the highest income tax rate?
+          basis: A single person with income from employment, national tax only.
           more:
             - bands
         fields:
@@ -39,6 +40,9 @@ criteria:
           form: count
           field: answer
           question: Is there a tax on what you own?
+          basis: A private person resident in the country.
+          more:
+            - threshold
         fields:
           answer:
             type: category
@@ -48,6 +52,47 @@ criteria:
               - code: not-levied
                 label: Not levied
             none_in_law: not-levied
+          threshold:
+            type: amount
+            per: net wealth of one person
+            ends:
+              - code: no-tax
+                label: No wealth tax
+                end: high
+      - id: holding-period
+        name: Holding period
+        description: Whether private gains become tax-free after a holding period.
+        kind: orientation
+        speed: full
+        dated: true
+        chart:
+          form: count
+          field: answer
+          question: Are gains tax-free after a holding period?
+          basis: A private person who buys today and sells later.
+          order: scale
+          part: current
+          more:
+            - months
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: not-taxed
+                label: Private gains are not taxed at all
+                end: low
+              - code: after-holding-period
+                label: Tax-free after a holding period
+              - code: no-relief
+                label: 'No relief: taxed however long you hold'
+                end: high
+            none_in_law: no-relief
+          months:
+            type: number
+            unit: months
+            unit_words: months held before a gain is tax-free
+            decimals: 0
+            none_in_law: omit
       - id: tax-level
         name: Tax level
         description: Tax revenue as a share of GDP.
@@ -57,6 +102,7 @@ criteria:
           form: strip
           field: figure
           question: How much of what the country earns goes to tax?
+          basis: All taxes and social contributions of the latest year; one dataset for every row.
         fields:
           figure:
             type: number
@@ -90,6 +136,7 @@ criteria:
           form: strip
           field: years
           question: How many years must children go to school?
+          basis: A child starting school today.
           part: compulsory-years
         fields:
           years:
@@ -126,6 +173,7 @@ criteria:
           form: count
           field: answer
           question: Are citizens taxed wherever they live?
+          basis: A citizen who lives abroad.
         fields:
           answer:
             type: category
@@ -177,6 +225,7 @@ criteria:
           form: count
           field: compulsory_service_in_force
           question: Is there compulsory military service?
+          basis: The law in force today, in peacetime.
       - id: partnership-recognition
         name: Partnership recognition
         description: Which partnerships the law recognises.
@@ -196,6 +245,7 @@ criteria:
           form: strip
           field: figure
           question: Is the economy growing?
+          basis: Change on the year before; one dataset for every row.
           more:
             - history
         fields:
@@ -209,3 +259,20 @@ criteria:
             unit: percent
             unit_words: '% more goods and services than a year before'
             decimals: 1
+shared_records:
+  eu:
+    register:
+      name: Provider register
+      description: The fictional union register of licensed providers, counted per home state.
+      fields:
+        by_home_state:
+          type: table
+          columns:
+            - home_state
+            - entries
+            - authorised
+        authorised_firms:
+          type: list
+          items:
+            - name
+            - home_state

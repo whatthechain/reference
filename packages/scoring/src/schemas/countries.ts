@@ -11,7 +11,7 @@ import {
   textSchema,
   uniqueList,
 } from './ids.ts';
-import { evidenceFileSchema } from './product.ts';
+import { evidenceFileSchema, evidenceItemSchema } from './product.ts';
 import {
   AMOUNT_BASES,
   CURRENCY,
@@ -27,10 +27,11 @@ import {
  *
  * Files (repository root):
  *   countries/catalogue.yaml          the facts catalogue (no anchors, weights or direction)
- *   countries/<cc>/row.yaml           id, name, retired
+ *   countries/<cc>/row.yaml           id, name, retired, depth
  *   countries/<cc>/facts.yaml         profile and one fact per sub-criterion
  *   countries/<cc>/evidence.yaml      the row's evidence items
  *   countries/<cc>/events.yaml        optional: dated events with the country kinds
+ *   countries/shared/<record>/facts.yaml  a shared record (`eu`): its facts by id and their evidence
  */
 
 // ---------------------------------------------------------------------------------------------
@@ -52,6 +53,16 @@ export const PARTNERSHIP_KEYS = ['all', 'married', 'registered', 'unmarried', 's
 export const PASSPORT_KEY = /^(?:all|EU-EEA-CH|[A-Z]{2})$/;
 /** A destination key: `all`, `schengen` or an ISO alpha-2 code. */
 export const DESTINATION_KEY = /^(?:all|schengen|[A-Z]{2})$/;
+
+/**
+ * How far a row is researched (comparability data model of 2026-12-09, §6): `researched` rows carry
+ * a fact for every sub-criterion; `bulk` rows carry the bulk sub-criteria only, and a count row reads
+ * "not yet researched" for them.
+ */
+export const ROW_DEPTHS = ['researched', 'bulk'] as const;
+export type RowDepth = (typeof ROW_DEPTHS)[number];
+/** The shared records a row may cite (`eu/<fact id>`). */
+export const SHARED_RECORDS = ['eu'] as const;
 
 export const FACT_STATUSES = ['found', 'none_in_law', 'not_found', 'not_applicable'] as const;
 export const PENDING_STAGES = ['drafted', 'in-parliament', 'enacted', 'announced', 'signed'] as const;
@@ -98,15 +109,30 @@ export const LANGUAGE_CODE = /^[a-z]{2,3}$/;
  * with a period and what it covers. `category`: one code of the catalogue's ordered answer list.
  * `amount`: an amount in the source's currency, never converted. `series`: year to number, at most
  * ten years. `steps`: rising thresholds with a label or rate each (a rule bar).
+ *
+ * Shared-record fields (data model of 2026-12-09, §4): `table` (rows keyed by the declared columns)
+ * and `list` (entries keyed by the declared items), allowed only in a shared record's facts, never on
+ * a row's strip (R6).
  */
 export const FILTER_FIELD_TYPES = ['boolean', 'languages'] as const;
 export const CHART_FIELD_TYPES = ['number', 'category', 'amount', 'series', 'steps'] as const;
-export const FIELD_TYPES = [...FILTER_FIELD_TYPES, ...CHART_FIELD_TYPES] as const;
+export const SHARED_FIELD_TYPES = ['table', 'list'] as const;
+export const FIELD_TYPES = [...FILTER_FIELD_TYPES, ...CHART_FIELD_TYPES, ...SHARED_FIELD_TYPES] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
 export type FilterFieldType = (typeof FILTER_FIELD_TYPES)[number];
 export type ChartFieldType = (typeof CHART_FIELD_TYPES)[number];
+export type SharedFieldType = (typeof SHARED_FIELD_TYPES)[number];
 /** The unit tokens of number, series and steps fields; the reader sees `unit_words`, never the token. */
-export const FIELD_UNITS = ['percent', 'years', 'months', 'index', 'points', 'per-100k', 'per-1000', 'per-100', 'ug-m3', 'usd', 'count', 'entries'] as const;
+export const FIELD_UNITS = ['percent', 'years', 'months', 'index', 'points', 'per-100k', 'per-1000', 'per-100', 'ug-m3', 'usd', 'lcu-per-usd', 'count', 'entries'] as const;
+/** The ends of a scale (R3): where a declared end or an end answer is drawn. */
+export const SCALE_ENDS = ['low', 'high'] as const;
+/** The comparison universes of a count (R6): the EU register (ESMA) or a national register. */
+export const CHART_UNIVERSES = ['eu-register', 'national'] as const;
+/**
+ * The part names of a fact split by a date (decision D15): `acquired-before-<date>` and
+ * `acquired-from-<date>`. `chart.part: current` compares the part whose window holds today (R2).
+ */
+export const DATED_PART = /^acquired-(before|from)-(\d{4}-\d{2}-\d{2})$/;
 export const STEP_UNITS = ['months', 'years', 'currency', 'date'] as const;
 /** What a number covers when strips compare it: the whole country, the federal part only, or a range inside it. */
 export const COVERAGES = ['national', 'federal-only', 'range'] as const;
@@ -127,6 +153,34 @@ export const FORM_FIELD_TYPES: Readonly<Record<Exclude<(typeof CHART_FORMS)[numb
   tally: ['number'],
 };
 const snakeKey = z.string().regex(/^[a-z]+(?:_[a-z]+)*$/, { error: 'must be snake_case' });
+
+/**
+ * The part of a date-split fact that applies to a case starting on `day` (R2): the `acquired-from`
+ * part with the latest date not after `day`, else the `acquired-before` part with the earliest date
+ * after `day`. Undefined when no name is a dated part or no window holds the day.
+ */
+export function currentPartOf(names: readonly string[], day: string): string | undefined {
+  let from: [string, string] | undefined;
+  let before: [string, string] | undefined;
+  for (const name of names) {
+    const match = DATED_PART.exec(name);
+    if (match === null) continue;
+    const date = match[2]!;
+    if (match[1] === 'from') {
+      if (date <= day && (from === undefined || date > from[1])) from = [name, date];
+    } else if (date > day && (before === undefined || date < before[1])) before = [name, date];
+  }
+  if (from !== undefined) {
+    // A later split before the day ends this window: `acquired-before-<d>` with from < d <= day.
+    return names.some((name) => {
+      const match = DATED_PART.exec(name);
+      return match !== null && match[1] === 'before' && match[2]! > from[1] && match[2]! <= day;
+    })
+      ? undefined
+      : from[0];
+  }
+  return before?.[0];
+}
 
 /** Plain JSON data (string, number, boolean, null, list, map): a fact's recorded value. */
 const isJson = (value: unknown): boolean =>
@@ -155,9 +209,15 @@ const periodSchema = z.union([z.int().min(1900).max(2100), partialDateSchema]);
 const scopeKeyRef = z.string().regex(/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/, { error: 'must be a scope key' });
 const currencyCode = z.string().regex(/^[A-Z]{3}$/, { error: 'must be an ISO 4217 code' });
 
+/** R4 and R6: the declared alternative definition a value answers, and the register it counts. */
+const definitionRef = kebabIdSchema;
+const registerName = textSchema;
+
 export const numberValueSchema = z
   .strictObject({
     value: finite.optional(),
+    /** R3: a declared end of the field (`ends`) instead of a value, drawn at the scale's end. */
+    end: kebabIdSchema.optional(),
     period: periodSchema,
     coverage: z.enum(COVERAGES),
     /** coverage range only: the lowest and highest value inside the country. */
@@ -165,30 +225,58 @@ export const numberValueSchema = z
     high: finite.optional(),
     /** For a scoped fact: the key whose value this is (`all`, `employed`). */
     scope_key: scopeKeyRef.optional(),
+    definition: definitionRef.optional(),
+    register: registerName.optional(),
     note: textSchema.optional(),
   })
   .superRefine((v, ctx) => {
+    if (v.end !== undefined) {
+      if (v.value !== undefined) ctx.addIssue({ code: 'custom', message: 'an end has no value', path: ['value'] });
+      if (v.low !== undefined || v.high !== undefined) ctx.addIssue({ code: 'custom', message: 'an end has no low and high', path: ['low'] });
+      if (v.coverage === 'range') ctx.addIssue({ code: 'custom', message: 'an end has no range', path: ['coverage'] });
+      return;
+    }
     if (v.coverage === 'range') {
       if (v.value !== undefined) ctx.addIssue({ code: 'custom', message: 'coverage range has low and high, no value', path: ['value'] });
       if (v.low === undefined || v.high === undefined) ctx.addIssue({ code: 'custom', message: 'coverage range needs low and high', path: ['low'] });
       else if (v.low > v.high) ctx.addIssue({ code: 'custom', message: 'low above high', path: ['low'] });
     } else {
-      if (v.value === undefined) ctx.addIssue({ code: 'custom', message: 'required (or coverage range with low and high)', path: ['value'] });
+      if (v.value === undefined) ctx.addIssue({ code: 'custom', message: 'required (or coverage range with low and high, or a declared end)', path: ['value'] });
       if (v.low !== undefined || v.high !== undefined) ctx.addIssue({ code: 'custom', message: 'low and high only with coverage range', path: ['low'] });
     }
   });
-export const amountValueSchema = z.strictObject({
-  amount: finite,
-  currency: currencyCode,
-  per: textSchema.optional(),
-  period: periodSchema.optional(),
-  scope_key: scopeKeyRef.optional(),
-  note: textSchema.optional(),
-});
+export const amountValueSchema = z
+  .strictObject({
+    amount: finite.optional(),
+    currency: currencyCode.optional(),
+    /** R3: a declared end of the field (`ends`) instead of an amount. */
+    end: kebabIdSchema.optional(),
+    per: textSchema.optional(),
+    period: periodSchema.optional(),
+    coverage: z.enum(COVERAGES).optional(),
+    scope_key: scopeKeyRef.optional(),
+    definition: definitionRef.optional(),
+    register: registerName.optional(),
+    note: textSchema.optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.end !== undefined) {
+      for (const key of ['amount', 'currency', 'per'] as const) {
+        if (v[key] !== undefined) ctx.addIssue({ code: 'custom', message: `an end has no ${key}`, path: [key] });
+      }
+      if (v.coverage === 'range') ctx.addIssue({ code: 'custom', message: 'an end has no range', path: ['coverage'] });
+      return;
+    }
+    if (v.amount === undefined) ctx.addIssue({ code: 'custom', message: 'required (or a declared end)', path: ['amount'] });
+    if (v.currency === undefined) ctx.addIssue({ code: 'custom', message: 'required with an amount', path: ['currency'] });
+    if (v.coverage === 'range') ctx.addIssue({ code: 'custom', message: 'an amount has no range', path: ['coverage'] });
+  });
 export const seriesValueSchema = z.strictObject({
   series: z
     .record(z.string().regex(/^\d{4}$/, { error: 'must be a year' }), finite.nullable())
     .refine((s) => Object.keys(s).length >= 1 && Object.keys(s).length <= 10, { error: 'one to ten years' }),
+  definition: definitionRef.optional(),
+  register: registerName.optional(),
   note: textSchema.optional(),
 });
 const stepSchema = z.strictObject({
@@ -205,6 +293,27 @@ export const stepsValueSchema = z.strictObject({
   currency: currencyCode.optional(),
   period: periodSchema.optional(),
   scope_key: scopeKeyRef.optional(),
+  definition: definitionRef.optional(),
+  register: registerName.optional(),
+  note: textSchema.optional(),
+});
+/** One cell of a table row or list entry: text, a number, or null where the source holds nothing (R7). */
+const cellSchema = z.union([z.string(), finite, z.null()]);
+const cellRecord = z.record(snakeKey, cellSchema);
+/** A shared record's table: one row per entry, keyed by the declared columns; `period` the snapshot. */
+export const tableValueSchema = z.strictObject({
+  rows: z.array(cellRecord).min(1),
+  period: periodSchema,
+  definition: definitionRef.optional(),
+  register: registerName.optional(),
+  note: textSchema.optional(),
+});
+/** A shared record's list: one entry per item, keyed by the declared item keys; `period` the snapshot. */
+export const listValueSchema = z.strictObject({
+  items: z.array(cellRecord),
+  period: periodSchema,
+  definition: definitionRef.optional(),
+  register: registerName.optional(),
   note: textSchema.optional(),
 });
 
@@ -219,6 +328,8 @@ const fieldValueSchemas = {
   amount: amountValueSchema,
   series: seriesValueSchema,
   steps: stepsValueSchema,
+  table: tableValueSchema,
+  list: listValueSchema,
 } as const satisfies Record<FieldType, z.ZodType>;
 
 const issueText = (issue: { path: readonly PropertyKey[]; message: string }) =>
@@ -233,7 +344,14 @@ export function fieldValueIssues(type: FieldType, value: unknown): string[] {
 const unitWords = textSchema.refine((text) => !/\b(?:GDP|PPP|CPI)\b/.test(text), {
   error: 'say the unit as a reader does: no bare GDP, PPP or CPI',
 });
-const answerSchema = z.strictObject({ code: kebabIdSchema, label: textSchema });
+/** One answer of a category; `end`: the answer is an end of the scale (R3), first (low) or last (high). */
+const answerSchema = z.strictObject({ code: kebabIdSchema, label: textSchema, end: z.enum(SCALE_ENDS).optional() });
+/** A declared end of a number or amount field (R3): an answer of "none" recorded as `{end: <code>}`. */
+const fieldEndSchema = z.strictObject({ code: kebabIdSchema, label: textSchema, end: z.enum(SCALE_ENDS) });
+const fieldEnds = z
+  .array(fieldEndSchema)
+  .min(1)
+  .refine((list) => new Set(list.map((e) => e.code)).size === list.length, { error: 'each code once' });
 
 export const countryFieldSchema = z
   .discriminatedUnion('type', [
@@ -253,6 +371,8 @@ export const countryFieldSchema = z
       decimals: z.int().min(0).max(4).optional(),
       /** A none-in-law fact: no value and the reason printed (`omit`), or a real 0 (`zero`). */
       none_in_law: z.enum(['omit', 'zero']).optional(),
+      /** R3: the answers of "none" this field records as `{end: <code>}`, drawn at the scale's end. */
+      ends: fieldEnds.optional(),
     }),
     z.strictObject({
       type: z.literal('category'),
@@ -265,7 +385,7 @@ export const countryFieldSchema = z
       /** The code a none-in-law fact takes. */
       none_in_law: kebabIdSchema.optional(),
     }),
-    z.strictObject({ type: z.literal('amount'), description: textSchema.optional(), per: textSchema.optional() }),
+    z.strictObject({ type: z.literal('amount'), description: textSchema.optional(), per: textSchema.optional(), ends: fieldEnds.optional() }),
     z.strictObject({
       type: z.literal('series'),
       description: textSchema.optional(),
@@ -274,6 +394,10 @@ export const countryFieldSchema = z
       decimals: z.int().min(0).max(4).optional(),
     }),
     z.strictObject({ type: z.literal('steps'), description: textSchema.optional(), unit: z.enum(STEP_UNITS), unit_words: unitWords }),
+    /** Shared records only: the columns of each row, in the order the reader sees them. */
+    z.strictObject({ type: z.literal('table'), description: textSchema.optional(), columns: uniqueList(snakeKey).min(1) }),
+    /** Shared records only: the keys of each entry. */
+    z.strictObject({ type: z.literal('list'), description: textSchema.optional(), items: uniqueList(snakeKey).min(1) }),
   ])
   .superRefine((field, ctx) => {
     if (field.type === 'category' && field.none_in_law !== undefined && !field.answers.some((a) => a.code === field.none_in_law)) {
@@ -289,11 +413,29 @@ export const countryChartSchema = z.strictObject({
   field: snakeKey.optional(),
   /** The chart's title: the question a newcomer would ask, in plain words. */
   question: textSchema.optional(),
+  /**
+   * R1: the comparison basis in one sentence, printed under the chart (whose case, which date, what
+   * it covers). Only with a form other than none; required with any of order, per, universe or part
+   * current, and on every chart once the exported catalogue carries it.
+   */
+  basis: textSchema.optional(),
   /** The further fields the card shows under it. */
   more: uniqueList(snakeKey).min(1).optional(),
-  /** For a sub-criterion in parts: the part whose fields the chart shows. */
+  /**
+   * For a sub-criterion in parts: the part whose fields the chart shows. `current` (R2): the part
+   * whose date window (`acquired-before-<date>`, `acquired-from-<date>`) holds today, resolved by the
+   * platform; only on a sub-criterion without fixed parts, whose rows may split a fact by date.
+   */
   part: kebabIdSchema.optional(),
+  /** R3: the answers (or a number's declared ends) are positions on one scale, from low to high. */
+  order: z.literal('scale').optional(),
+  /** R5: a count compared per million people (the row's population of the same year). */
+  per: z.literal('population').optional(),
+  /** R6: the register kind the counts come from; only counts of one universe share a strip. */
+  universe: z.enum(CHART_UNIVERSES).optional(),
 });
+/** The chart keys of the comparability rules (data model of 2026-12-09) that need a stated basis. */
+const BASIS_KEYS = ['order', 'per', 'universe'] as const;
 
 // ---------------------------------------------------------------------------------------------
 // countries/catalogue.yaml
@@ -327,6 +469,11 @@ export const countrySubCriterionSchema = z
     if (sub.fields !== undefined && Object.keys(sub.fields).length === 0) {
       ctx.addIssue({ code: 'custom', message: 'declare at least one field, or leave fields out', path: ['fields'] });
     }
+    for (const [name, field] of Object.entries(fields)) {
+      if ((SHARED_FIELD_TYPES as readonly string[]).includes(field.type)) {
+        ctx.addIssue({ code: 'custom', message: `a ${field.type} field belongs in a shared record, not on a sub-criterion`, path: ['fields', name] });
+      }
+    }
     if (sub.parts !== undefined) {
       for (const [name, field] of Object.entries(fields)) {
         if ((FILTER_FIELD_TYPES as readonly string[]).includes(field.type)) {
@@ -340,7 +487,7 @@ export const countrySubCriterionSchema = z
     const chart = sub.chart;
     if (chart !== undefined) {
       if (chart.form === 'none') {
-        for (const key of ['field', 'question', 'more', 'part'] as const) {
+        for (const key of ['field', 'question', 'basis', 'more', 'part', 'order', 'per', 'universe'] as const) {
           if (chart[key] !== undefined) ctx.addIssue({ code: 'custom', message: 'only with a form other than none', path: ['chart', key] });
         }
       } else {
@@ -354,8 +501,41 @@ export const countrySubCriterionSchema = z
         if (drawn !== undefined && !FORM_FIELD_TYPES[chart.form].includes(drawn.type)) {
           ctx.addIssue({ code: 'custom', message: `form ${chart.form} draws ${FORM_FIELD_TYPES[chart.form].join(' or ')}, not ${drawn.type}`, path: ['chart', 'field'] });
         }
-        if (chart.part !== undefined && !(sub.parts ?? []).includes(chart.part)) {
+        if (chart.part === 'current') {
+          if (sub.parts !== undefined && !sub.parts.every((name) => DATED_PART.test(name))) {
+            ctx.addIssue({ code: 'custom', message: 'current only where the parts are split by date (acquired-before-<date>, acquired-from-<date>)', path: ['chart', 'part'] });
+          }
+        } else if (chart.part !== undefined && !(sub.parts ?? []).includes(chart.part)) {
           ctx.addIssue({ code: 'custom', message: `${chart.part} is not a part of the sub-criterion`, path: ['chart', 'part'] });
+        }
+        const needsBasis = [...BASIS_KEYS.filter((key) => chart[key] !== undefined), ...(chart.part === 'current' ? ['part current'] : [])];
+        if (chart.basis === undefined && needsBasis.length > 0) {
+          ctx.addIssue({ code: 'custom', message: `required with ${needsBasis.join(', ')} (R1)`, path: ['chart', 'basis'] });
+        }
+        if (chart.per !== undefined) {
+          if (chart.form !== 'strip' && chart.form !== 'tally') {
+            ctx.addIssue({ code: 'custom', message: 'per population only on a strip or a tally', path: ['chart', 'per'] });
+          } else if (drawn !== undefined && drawn.type === 'number' && drawn.unit !== 'count' && drawn.unit !== 'entries') {
+            ctx.addIssue({ code: 'custom', message: 'per population divides a count (unit count or entries)', path: ['chart', 'per'] });
+          }
+        }
+        if (chart.order === 'scale' && drawn !== undefined) {
+          if (drawn.type === 'category') {
+            const ends = drawn.answers.map((a) => a.end);
+            const lows = ends.filter((end) => end === 'low').length;
+            const highs = ends.filter((end) => end === 'high').length;
+            if (lows > 1 || highs > 1) {
+              ctx.addIssue({ code: 'custom', message: 'a scale has at most one low end and one high end', path: ['fields', chart.field!, 'answers'] });
+            }
+            if (lows === 1 && ends[0] !== 'low') {
+              ctx.addIssue({ code: 'custom', message: 'the low end comes first on a scale', path: ['fields', chart.field!, 'answers'] });
+            }
+            if (highs === 1 && ends[ends.length - 1] !== 'high') {
+              ctx.addIssue({ code: 'custom', message: 'the high end comes last on a scale', path: ['fields', chart.field!, 'answers'] });
+            }
+          } else if (drawn.type !== 'number' && drawn.type !== 'amount') {
+            ctx.addIssue({ code: 'custom', message: `order scale orders a category or a number, not ${drawn.type}`, path: ['chart', 'order'] });
+          }
         }
         if (sub.parts !== undefined && chart.part === undefined) {
           ctx.addIssue({ code: 'custom', message: 'a sub-criterion in parts names the part its chart shows', path: ['chart', 'part'] });
@@ -388,11 +568,28 @@ export const countryCriterionSchema = z
   })
   .superRefine((criterion, ctx) => checkUniqueIds(criterion.sub_criteria, ctx, ['sub_criteria']));
 
+/** A fact of a shared record (data model of 2026-12-09, §4): what it records and its typed fields. */
+export const sharedFactDeclarationSchema = z
+  .strictObject({
+    name: textSchema,
+    description: textSchema,
+    fields: z.record(snakeKey, countryFieldSchema).optional(),
+  })
+  .superRefine((decl, ctx) => {
+    for (const [name, field] of Object.entries(decl.fields ?? {})) {
+      if ((FILTER_FIELD_TYPES as readonly string[]).includes(field.type)) {
+        ctx.addIssue({ code: 'custom', message: 'a shared record has no filter fields', path: ['fields', name] });
+      }
+    }
+  });
+
 /** The facts catalogue: no anchors, weights or direction (the committee's, second release). */
 export const countryCatalogueSchema = z
   .strictObject({
     version: semverSchema,
     criteria: z.array(countryCriterionSchema).min(1),
+    /** The facts of the shared records (`eu`), by record and fact id; rows cite them as `eu/<id>`. */
+    shared_records: z.partialRecord(z.enum(SHARED_RECORDS), z.record(kebabIdSchema, sharedFactDeclarationSchema)).optional(),
   })
   .superRefine((catalogue, ctx) => checkUniqueIds(catalogue.criteria, ctx, ['criteria']))
   .meta({
@@ -408,6 +605,8 @@ export const countryRowSchema = z
     id: countryIdSchema,
     name: textSchema,
     retired: z.boolean().default(false),
+    /** `bulk`: the row carries the bulk sub-criteria only (not yet researched). */
+    depth: z.enum(ROW_DEPTHS).default('researched'),
   })
   .meta({ title: 'Country row', description: 'One jurisdiction of the country comparison.' });
 
@@ -694,6 +893,31 @@ export const countryEventsFileSchema = z
 export type CountryEventsFile = z.infer<typeof countryEventsFileSchema>;
 
 // ---------------------------------------------------------------------------------------------
+// countries/shared/<record>/facts.yaml
+
+/**
+ * A shared record (data model of 2026-12-09, §4): facts that hold for several rows at once (the EU
+ * register), carried as a record of its own so the platform can read them; rows cite them as
+ * `eu/<fact id>` in `shared_from`. Its typed values may use the shared field types `table` and
+ * `list`. The record carries the evidence its facts cite.
+ */
+export const countrySharedRecordSchema = z
+  .strictObject({
+    record: z.enum(SHARED_RECORDS),
+    /** Fact id → fact. */
+    facts: z
+      .record(kebabIdSchema, countryFactSchema)
+      .refine((facts) => Object.keys(facts).length > 0, { error: 'must hold at least one fact' }),
+    evidence: z.array(evidenceItemSchema),
+  })
+  .superRefine((file, ctx) => checkUniqueIds(file.evidence, ctx, ['evidence']))
+  .meta({
+    title: 'Country shared record',
+    description: 'Facts shared by several country rows (the EU record), with their evidence; rows cite them as eu/<fact id>.',
+  });
+export type CountrySharedRecord = z.infer<typeof countrySharedRecordSchema>;
+
+// ---------------------------------------------------------------------------------------------
 // The countries of a release (bundle `library.countries`)
 
 export const countriesLibrarySchema = z.strictObject({
@@ -706,6 +930,8 @@ export const countriesLibrarySchema = z.strictObject({
   evidence: z.array(evidenceFileSchema),
   /** Sorted by product_id; optional per row. */
   events: z.array(countryEventsFileSchema).optional(),
+  /** The shared records, sorted by record; absent when the release carries none. */
+  shared: z.array(countrySharedRecordSchema).optional(),
 });
 export type CountriesLibrary = z.infer<typeof countriesLibrarySchema>;
 export type CountryCatalogue = z.infer<typeof countryCatalogueSchema>;
@@ -753,16 +979,68 @@ export function factEvidence(fact: CountryFact): string[] {
 }
 
 /**
+ * The problems of a typed value against its declaration (empty: valid), with paths relative to the
+ * value: the type's shape (`fieldValueIssues`), a category's code in its answers, a number's or an
+ * amount's end among its declared ends, a table's columns and a list's item keys, rising steps. A
+ * proposed number (a pending change) may be a bare number.
+ */
+export function declaredValueIssues(field: CountryField, value: unknown, proposed = false): CountryIssue[] {
+  if (proposed && field.type === 'number' && typeof value === 'number') return [];
+  const issues: CountryIssue[] = fieldValueIssues(field.type, value).map((message) => ({ path: [], message }));
+  const record = typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined;
+  if (field.type === 'category' && typeof value === 'string' && !field.answers.some((a) => a.code === value)) {
+    issues.push({ path: [], message: `${JSON.stringify(value)} is not one of ${field.answers.map((a) => a.code).join(', ')}` });
+  }
+  if ((field.type === 'number' || field.type === 'amount') && typeof record?.['end'] === 'string') {
+    const end = record['end'];
+    const ends = field.ends ?? [];
+    if (ends.length === 0) issues.push({ path: ['end'], message: 'the field declares no ends' });
+    else if (!ends.some((e) => e.code === end)) {
+      issues.push({ path: ['end'], message: `${JSON.stringify(end)} is not one of the declared ends (${ends.map((e) => e.code).join(', ')})` });
+    }
+  }
+  if ((field.type === 'table' || field.type === 'list') && record !== undefined) {
+    const [key, names] = field.type === 'table' ? (['rows', field.columns] as const) : (['items', field.items] as const);
+    const entries = record[key];
+    if (Array.isArray(entries)) {
+      entries.forEach((entry, i) => {
+        if (typeof entry !== 'object' || entry === null) return;
+        const keys = Object.keys(entry);
+        for (const name of names) if (!keys.includes(name)) issues.push({ path: [key, i, name], message: `required: declared ${field.type === 'table' ? 'column' : 'item'} (null where the source holds nothing)` });
+        for (const name of keys) if (!names.includes(name)) issues.push({ path: [key, i, name], message: `not a declared ${field.type === 'table' ? 'column' : 'item'}` });
+      });
+    }
+  }
+  if (field.type === 'steps' && record !== undefined && Array.isArray(record['steps'])) {
+    const froms = (record['steps'] as { from?: unknown }[]).map((step) => step.from);
+    const numeric = field.unit !== 'date';
+    froms.forEach((from, i) => {
+      if (numeric !== (typeof from === 'number')) issues.push({ path: ['steps', i, 'from'], message: numeric ? 'a number' : 'a date' });
+      const prev = froms[i - 1];
+      if (i > 0 && typeof from === typeof prev && (from as number | string) < (prev as number | string)) {
+        issues.push({ path: ['steps', i, 'from'], message: 'steps must rise' });
+      }
+    });
+    if (field.unit === 'currency' && record['currency'] === undefined) {
+      issues.push({ path: ['currency'], message: 'currency steps need a currency' });
+    }
+  }
+  return issues;
+}
+
+/**
  * The rules across a row's files: the facts follow the catalogue (every sub-criterion, its parts,
  * its scope keys, dated law and tax facts, bulk years), cite evidence of the row, and count no more
  * independent sources than the distinct source entries they cite; events cite evidence of the row.
- * `sourceOf` gives an evidence item's source ids (undefined: unknown item).
+ * `sourceOf` gives an evidence item's source ids (undefined: unknown item). A `bulk`-depth row
+ * records the bulk sub-criteria only, all of them, and has no events file yet.
  */
 export function countryRowIssues(
   catalogue: Catalogue,
   facts: CountryFactsFile,
   sourceOf: (evidenceId: string) => readonly string[] | undefined,
   events?: CountryEventsFile,
+  depth: RowDepth = 'researched',
 ): CountryIssue[] {
   const issues: CountryIssue[] = [];
   const cite = (ids: readonly string[], path: readonly PropertyKey[]) => {
@@ -785,31 +1063,21 @@ export function countryRowIssues(
     const declared = sub.fields ?? {};
     const chartValue = (name: string, value: unknown, at: readonly PropertyKey[], proposed: boolean) => {
       const field = declared[name];
-      if (field === undefined || (FILTER_FIELD_TYPES as readonly string[]).includes(field.type)) {
-        issues.push({ path: at, message: field === undefined ? `field ${name} is not declared for this sub-criterion` : `${name} is a filter field: it belongs in details` });
+      if (field === undefined || !(CHART_FIELD_TYPES as readonly string[]).includes(field.type)) {
+        issues.push({
+          path: at,
+          message:
+            field === undefined
+              ? `field ${name} is not declared for this sub-criterion`
+              : (FILTER_FIELD_TYPES as readonly string[]).includes(field.type)
+                ? `${name} is a filter field: it belongs in details`
+                : `${name} is a ${field.type} field: it belongs in a shared record`,
+        });
         return;
       }
-      if (proposed && field.type === 'number' && typeof value === 'number') return;
-      for (const message of fieldValueIssues(field.type, value)) issues.push({ path: at, message });
-      if (field.type === 'category' && typeof value === 'string' && !field.answers.some((a) => a.code === value)) {
-        issues.push({ path: at, message: `${JSON.stringify(value)} is not one of ${field.answers.map((a) => a.code).join(', ')}` });
-      }
+      for (const issue of declaredValueIssues(field, value, proposed)) issues.push({ path: [...at, ...issue.path], message: issue.message });
       if (field.type === 'category' && !proposed && fact.status === 'none_in_law' && field.none_in_law !== undefined && value !== field.none_in_law) {
         issues.push({ path: at, message: `a none-in-law fact takes ${field.none_in_law}` });
-      }
-      if (field.type === 'steps' && typeof value === 'object' && value !== null && Array.isArray((value as { steps?: unknown }).steps)) {
-        const froms = ((value as { steps: { from?: unknown }[] }).steps).map((step) => step.from);
-        const numeric = field.unit !== 'date';
-        froms.forEach((from, i) => {
-          if (numeric !== (typeof from === 'number')) issues.push({ path: [...at, 'steps', i, 'from'], message: numeric ? 'a number' : 'a date' });
-          const prev = froms[i - 1];
-          if (i > 0 && typeof from === typeof prev && (from as number | string) < (prev as number | string)) {
-            issues.push({ path: [...at, 'steps', i, 'from'], message: 'steps must rise' });
-          }
-        });
-        if (field.unit === 'currency' && (value as { currency?: unknown }).currency === undefined) {
-          issues.push({ path: [...at, 'currency'], message: 'currency steps need a currency' });
-        }
       }
     };
     for (const [name, value] of Object.entries(fact.fields ?? {})) chartValue(name, value, [...path, 'fields', name], false);
@@ -875,12 +1143,22 @@ export function countryRowIssues(
         continue;
       }
       recorded.add(`${criterionId}.${subId}`);
+      if (depth === 'bulk' && sub.speed !== 'bulk') {
+        issues.push({ path, message: 'a bulk-depth row records the bulk sub-criteria only' });
+      }
       if (!isFactParts(entry)) {
         if (sub.parts !== undefined) issues.push({ path, message: `must be recorded in parts (${sub.parts.join(', ')})` });
         checkFact(entry, sub, path);
         continue;
       }
       const names = Object.keys(entry.parts);
+      if (sub.chart?.part === 'current') {
+        for (const name of names) {
+          if (!DATED_PART.test(name)) {
+            issues.push({ path: [...path, 'parts', name], message: 'the chart compares today\'s case: name a part acquired-before-<date> or acquired-from-<date>' });
+          }
+        }
+      }
       if (sub.parts !== undefined) {
         for (const name of sub.parts) if (!names.includes(name)) issues.push({ path: [...path, 'parts'], message: `part ${name} missing` });
         for (const name of names) if (!sub.parts.includes(name)) issues.push({ path: [...path, 'parts', name], message: `unknown part ${JSON.stringify(name)}` });
@@ -902,18 +1180,80 @@ export function countryRowIssues(
   for (const criterion of catalogue.criteria) {
     if (criterion.values === 'platform') continue;
     for (const sub of criterion.sub_criteria) {
+      if (depth === 'bulk' && sub.speed !== 'bulk') continue;
       if (!recorded.has(`${criterion.id}.${sub.id}`)) {
-        issues.push({ path: ['criteria', criterion.id, sub.id], message: 'missing: every sub-criterion of the catalogue is recorded' });
+        issues.push({
+          path: ['criteria', criterion.id, sub.id],
+          message: depth === 'bulk' ? 'missing: a bulk-depth row records every bulk sub-criterion' : 'missing: every sub-criterion of the catalogue is recorded',
+        });
       }
     }
   }
   if (events !== undefined) {
+    if (depth === 'bulk') issues.push({ path: ['events'], message: 'a bulk-depth row has no events until it is researched' });
     events.events.forEach((event, index) => cite(event.evidence, ['events', index, 'evidence']));
   }
   return issues;
 }
 
+/**
+ * The rules of a shared record against the catalogue: every fact declared under the record in
+ * `shared_records`, its typed values valid against their declarations (table and list included),
+ * its evidence ids among the record's items, and no more independent sources than it cites.
+ */
+export function sharedRecordIssues(catalogue: Catalogue, file: CountrySharedRecord): CountryIssue[] {
+  const issues: CountryIssue[] = [];
+  const declared = catalogue.shared_records?.[file.record] ?? {};
+  const byId = new Map(file.evidence.map((item) => [item.id, item.sources]));
+  for (const [id, fact] of Object.entries(file.facts)) {
+    const path = ['facts', id] as const;
+    const decl = declared[id];
+    if (decl === undefined) {
+      issues.push({ path, message: `${file.record}/${id} is not declared in the catalogue's shared_records` });
+      continue;
+    }
+    const cited = factEvidence(fact);
+    for (const ref of cited) if (!byId.has(ref)) issues.push({ path: [...path, 'evidence'], message: `unknown evidence id ${JSON.stringify(ref)}` });
+    const distinct = new Set(cited.flatMap((ref) => byId.get(ref) ?? [])).size;
+    if (fact.independent_sources > distinct) {
+      issues.push({ path: [...path, 'independent_sources'], message: `${String(fact.independent_sources)} is more than the ${String(distinct)} source entries cited` });
+    }
+    for (const [name, value] of Object.entries(fact.fields ?? {})) {
+      const field = decl.fields?.[name];
+      if (field === undefined) {
+        issues.push({ path: [...path, 'fields', name], message: `field ${name} is not declared for ${file.record}/${id}` });
+        continue;
+      }
+      for (const issue of declaredValueIssues(field, value)) issues.push({ path: [...path, 'fields', name, ...issue.path], message: issue.message });
+    }
+  }
+  return issues;
+}
+
 const compareText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/**
+ * A row's `shared_from` citations against the shared records a release carries: a citation of a
+ * carried record names one of its facts. Citations of a record the release does not carry are
+ * inlined at export and not checked here.
+ */
+export function sharedRefIssues(facts: CountryFactsFile, shared: ReadonlyMap<string, CountrySharedRecord>): CountryIssue[] {
+  const issues: CountryIssue[] = [];
+  const check = (fact: CountryFact, path: readonly PropertyKey[]) =>
+    (fact.shared_from ?? []).forEach((ref, i) => {
+      const [record, id] = ref.split('/') as [string, string];
+      const file = shared.get(record);
+      if (file !== undefined && !(id in file.facts)) issues.push({ path: [...path, 'shared_from', i], message: `${ref} is not a fact of the shared record` });
+    });
+  for (const [criterionId, subs] of Object.entries(facts.criteria)) {
+    for (const [subId, entry] of Object.entries(subs)) {
+      const path = ['criteria', criterionId, subId];
+      if (isFactParts(entry)) for (const [name, fact] of Object.entries(entry.parts)) check(fact, [...path, 'parts', name]);
+      else check(entry, path);
+    }
+  }
+  return issues;
+}
 
 /**
  * The countries of a release agree with themselves and with the library's sources: lists sorted,
@@ -933,6 +1273,16 @@ export function countriesIssues(countries: CountriesLibrary, sourceIds: Readonly
   sorted(countries.facts.map((file) => file.product_id), 'facts');
   sorted(countries.evidence.map((file) => file.product_id), 'evidence');
   sorted((countries.events ?? []).map((file) => file.product_id), 'events');
+  sorted((countries.shared ?? []).map((file) => file.record), 'shared');
+  const shared = new Map((countries.shared ?? []).map((file) => [file.record, file]));
+  (countries.shared ?? []).forEach((file, index) => {
+    for (const issue of sharedRecordIssues(countries.catalogue, file)) issues.push({ path: ['shared', index, ...issue.path], message: issue.message });
+    file.evidence.forEach((item, i) =>
+      item.sources.forEach((source, s) => {
+        if (!sourceIds.has(source)) issues.push({ path: ['shared', index, 'evidence', i, 'sources', s], message: `unknown source ${JSON.stringify(source)}` });
+      }),
+    );
+  });
   const rows = new Set(countries.rows.map((row) => row.id));
   const facts = new Map(countries.facts.map((file) => [file.product_id, file]));
   const evidence = new Map(countries.evidence.map((file) => [file.product_id, file]));
@@ -960,7 +1310,8 @@ export function countriesIssues(countries: CountriesLibrary, sourceIds: Readonly
     }
     const byId = new Map(items.items.map((item) => [item.id, item.sources]));
     const at = countries.facts.indexOf(file);
-    for (const issue of countryRowIssues(countries.catalogue, file, (id) => byId.get(id), events.get(row.id))) {
+    for (const issue of sharedRefIssues(file, shared)) issues.push({ path: ['facts', at, ...issue.path], message: issue.message });
+    for (const issue of countryRowIssues(countries.catalogue, file, (id) => byId.get(id), events.get(row.id), row.depth)) {
       const head = issue.path[0] === 'events' ? ['events', (countries.events ?? []).indexOf(events.get(row.id)!)] : ['facts', at];
       const rest = issue.path;
       issues.push({ path: [...head, ...rest], message: issue.message });

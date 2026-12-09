@@ -9,7 +9,11 @@ import {
   countryFactsFileSchema,
   countryRowIssues,
   countrySubCriterionSchema,
+  countrySharedRecordSchema,
+  currentPartOf,
+  declaredValueIssues,
   EVENT_KINDS,
+  FIELD_UNITS,
   FIELD_TYPES,
   FILTER_FIELD_TYPES,
   fieldValueIssues,
@@ -20,11 +24,13 @@ import {
   parseCountryEvents,
   parseCountryFacts,
   parseCountryRow,
+  parseCountrySharedRecord,
   parseEvidenceItem,
   parseSource,
+  sharedRecordIssues,
   validate,
 } from './index.ts';
-import type { CountriesLibrary, CountryFact, CountryFactsFile } from './countries.ts';
+import type { CountriesLibrary, CountryFact, CountryFactsFile, CountryField } from './countries.ts';
 import { APPENDIX_A_BUNDLE } from './samples.test-data.ts';
 
 const SOURCE_ID = 'src-vendor-release-notes-2-3';
@@ -507,7 +513,7 @@ describe('catalogue-declared fields (filters decide without prose)', () => {
 
   it('accepts typed values in details, and none on a not-found fact', () => {
     expect(FILTER_FIELD_TYPES).toEqual(['boolean', 'languages']);
-    expect(FIELD_TYPES).toHaveLength(7);
+    expect(FIELD_TYPES).toHaveLength(9);
     expect(
       issues(
         facts(
@@ -765,7 +771,7 @@ describe('countries in a release bundle', () => {
   it('refuses unknown sources, unsorted lists, files without a row and rows without files', () => {
     const library = librarySample();
     library.evidence[0]!.items[0]!.sources = ['src-nowhere'];
-    library.rows.push({ id: 'countries/ab', name: 'Ab', retired: false });
+    library.rows.push({ id: 'countries/ab', name: 'Ab', retired: false, depth: 'researched' });
     library.facts.push({ ...library.facts[0]!, product_id: 'countries/zz' });
     const issues = countriesIssues(library, SOURCES);
     expect(messages(issues)).toEqual(
@@ -796,5 +802,284 @@ describe('countries in a release bundle', () => {
         { path: ['facts', 0, 'profile', 'evidence'], message: 'unknown evidence id "ev-998"' },
       ]),
     );
+  });
+});
+
+describe('comparability (data model of 2026-12-09, rules R1 to R7)', () => {
+  const base = { id: 'x', name: 'X', description: 'X.', kind: 'fact-only', speed: 'full' };
+  const months = { type: 'number', unit: 'months', unit_words: 'months held before a gain is tax-free', decimals: 0, none_in_law: 'omit' };
+  const scale = {
+    type: 'category',
+    answers: [
+      { code: 'not-taxed', label: 'Not taxed at all', end: 'low' },
+      { code: 'after-holding-period', label: 'Tax-free after a holding period' },
+      { code: 'no-relief', label: 'No relief', end: 'high' },
+    ],
+    none_in_law: 'no-relief',
+  };
+  const holding = (chart: Record<string, unknown> = {}, extra: Record<string, unknown> = {}) => ({
+    ...base,
+    chart: { form: 'count', field: 'answer', question: 'Are gains tax-free after a holding period?', basis: 'A private person who buys crypto today and sells it later.', order: 'scale', part: 'current', more: ['months'], ...chart },
+    fields: { answer: scale, months },
+    ...extra,
+  });
+  const check = (sub: unknown) => messages(validate(countrySubCriterionSchema, sub));
+
+  it('R1: a chart states its basis, only with a form other than none, and needs it with the new keys', () => {
+    expect(check(holding())).toEqual([]);
+    const { basis: _basis, ...noBasis } = holding().chart;
+    expect(check({ ...holding(), chart: noBasis })).toEqual(['required with order, part current (R1)']);
+    const strip = { form: 'strip', field: 'n', question: 'How many?' };
+    const count = { type: 'number', unit: 'entries', unit_words: 'register entries', decimals: 0 };
+    expect(check({ ...base, chart: strip, fields: { n: count } })).toEqual([]);
+    expect(check({ ...base, chart: { ...strip, universe: 'national' }, fields: { n: count } })).toEqual(['required with universe (R1)']);
+    expect(check({ ...base, chart: { form: 'none', basis: 'Anyone.' } })).toEqual(['only with a form other than none']);
+    expect(check({ ...base, chart: { ...strip, basis: '' }, fields: { n: count } }).length).toBeGreaterThan(0);
+  });
+
+  it('R2: part current needs no fixed parts, or parts split by date; rows name their parts by date', () => {
+    expect(check(holding({}, { parts: ['acquired-before-2021-03-01', 'acquired-from-2021-03-01'] }))).toEqual([]);
+    expect(check(holding({}, { parts: ['compulsory-years', 'language'] }))).toEqual([
+      'current only where the parts are split by date (acquired-before-<date>, acquired-from-<date>)',
+    ]);
+    expect(check(holding({ part: 'acquired-from-2021-03-01' }))).toEqual(['acquired-from-2021-03-01 is not a part of the sub-criterion']);
+    const names = ['acquired-before-2021-03-01', 'acquired-from-2021-03-01'];
+    expect(currentPartOf(names, '2026-12-09')).toBe('acquired-from-2021-03-01');
+    expect(currentPartOf(names, '2021-03-01')).toBe('acquired-from-2021-03-01');
+    expect(currentPartOf(names, '2020-06-30')).toBe('acquired-before-2021-03-01');
+    expect(currentPartOf(['acquired-before-2030-01-01'], '2026-12-09')).toBe('acquired-before-2030-01-01');
+    expect(currentPartOf(['acquired-from-2030-01-01'], '2026-12-09')).toBeUndefined();
+    expect(currentPartOf(['acquired-from-2020-01-01', 'acquired-before-2024-01-01'], '2026-12-09')).toBeUndefined();
+    expect(currentPartOf(['employed', 'self-employed'], '2026-12-09')).toBeUndefined();
+
+    const catalogue = catalogueSample();
+    catalogue.criteria.push({ id: 'crypto-tax', name: 'Crypto tax', description: 'Crypto.', sub_criteria: [{ ...holding(), id: 'holding-period', dated: true } as never] });
+    const f = factsSample();
+    const part = (code: string) => fact({ fields: { answer: code } });
+    f.criteria['crypto-tax'] = { 'holding-period': { parts: { 'acquired-before-2021-03-01': part('after-holding-period'), 'acquired-from-2021-03-01': part('no-relief') }, checked_on: '2026-12-09' } };
+    const issuesOf = (file: CountryFactsFile) => messages(countryRowIssues(parseCountryCatalogue(catalogue), file, sourceOf));
+    expect(issuesOf(f)).toEqual([]);
+    f.criteria['crypto-tax'] = { 'holding-period': { parts: { 'before-2021': part('after-holding-period'), 'acquired-from-2021-03-01': part('no-relief') } } };
+    expect(issuesOf(f)).toEqual(["the chart compares today's case: name a part acquired-before-<date> or acquired-from-<date>"]);
+    f.criteria['crypto-tax'] = { 'holding-period': part('not-taxed') };
+    expect(issuesOf(f)).toEqual([]);
+  });
+
+  it('R3: order scale puts at most one low end first and one high end last', () => {
+    const answers = (ends: (string | undefined)[]) => ({ ...scale, answers: ends.map((end, i) => ({ code: `a-${String(i)}`, label: `A ${String(i)}`, ...(end ? { end } : {}) })), none_in_law: undefined });
+    const withAnswers = (ends: (string | undefined)[]) => ({ ...holding(), fields: { answer: answers(ends), months } });
+    expect(check(withAnswers(['low', undefined, 'high']))).toEqual([]);
+    expect(check(withAnswers([undefined, 'high']))).toEqual([]);
+    expect(check(withAnswers(['low', 'low', 'high']))).toEqual(['a scale has at most one low end and one high end']);
+    expect(check(withAnswers([undefined, 'low', 'high']))).toEqual(['the low end comes first on a scale']);
+    expect(check(withAnswers(['low', 'high', undefined]))).toEqual(['the high end comes last on a scale']);
+    expect(check({ ...withAnswers(['low', 'high', undefined]), chart: { ...holding().chart, order: undefined, part: undefined } })).toEqual([]);
+    expect(check({ ...withAnswers([undefined, undefined]), fields: { answer: { ...answers([undefined, 'middle']) }, months } }).length).toBeGreaterThan(0);
+    expect(check({ ...holding(), chart: { ...holding().chart, order: 'size' } }).length).toBeGreaterThan(0);
+    const steps = { type: 'steps', unit: 'months', unit_words: 'months held' };
+    expect(check({ ...base, chart: { form: 'rule', field: 's', question: 'When?', basis: 'Anyone.', order: 'scale' }, fields: { s: steps } })).toEqual([
+      'order scale orders a category or a number, not steps',
+    ]);
+  });
+
+  const limit = { type: 'number', unit: 'usd', unit_words: 'largest cash payment allowed', decimals: 0, ends: [{ code: 'no-general-limit', label: 'No general limit on cash payments', end: 'high' }] };
+  const allowance = { type: 'amount', ends: [{ code: 'no-tax', label: 'No inheritance or gift tax', end: 'high' }, { code: 'exempt', label: 'Exempt', end: 'high' }] };
+
+  it('R3: number and amount fields declare ends; a value may be a declared end instead of a value', () => {
+    expect(check({ ...base, chart: { form: 'strip', field: 'limit', question: 'How much cash?', basis: 'A payment by a private person.', order: 'scale' }, fields: { limit, allowance } })).toEqual([]);
+    expect(check({ ...base, fields: { limit: { ...limit, ends: [] } } }).length).toBeGreaterThan(0);
+    expect(check({ ...base, fields: { limit: { ...limit, ends: [{ code: 'x', label: 'X', end: 'middle' }] } } }).length).toBeGreaterThan(0);
+    expect(check({ ...base, fields: { limit: { ...limit, ends: [{ code: 'x', label: 'X', end: 'low' }, { code: 'x', label: 'Y', end: 'high' }] } } })).toEqual(['each code once']);
+    expect(check({ ...base, fields: { months: { type: 'series', unit: 'months', unit_words: 'months', ends: [] } } }).length).toBeGreaterThan(0);
+
+    const numberField = limit as unknown as CountryField;
+    const amountField = allowance as unknown as CountryField;
+    const issueMessages = (field: CountryField, value: unknown) => messages(declaredValueIssues(field, value));
+    expect(issueMessages(numberField, { end: 'no-general-limit', period: 2026, coverage: 'national' })).toEqual([]);
+    expect(issueMessages(numberField, { value: 10000, period: 2026, coverage: 'national' })).toEqual([]);
+    expect(issueMessages(numberField, { end: 'no-limit', period: 2026, coverage: 'national' })).toEqual(['"no-limit" is not one of the declared ends (no-general-limit)']);
+    expect(issueMessages(numberField, { end: 'no-general-limit', value: 0, period: 2026, coverage: 'national' })).toEqual(['value: an end has no value']);
+    expect(issueMessages(numberField, { end: 'no-general-limit', low: 1, high: 2, period: 2026, coverage: 'range' })).toEqual(['low: an end has no low and high', 'coverage: an end has no range']);
+    expect(issueMessages(numberField, { end: 'no-general-limit', coverage: 'national' }).length).toBeGreaterThan(0);
+    expect(issueMessages(months as unknown as CountryField, { end: 'no-general-limit', period: 2026, coverage: 'national' })).toEqual(['the field declares no ends']);
+    expect(issueMessages(amountField, { end: 'exempt', period: 2026, coverage: 'national' })).toEqual([]);
+    expect(issueMessages(amountField, { amount: 400000, currency: 'EUR', period: 2026 })).toEqual([]);
+    expect(issueMessages(amountField, { end: 'none', period: 2026 })).toEqual(['"none" is not one of the declared ends (no-tax, exempt)']);
+    expect(issueMessages(amountField, { end: 'exempt', amount: 0, currency: 'EUR' })).toEqual(['amount: an end has no amount', 'currency: an end has no currency']);
+    expect(issueMessages(amountField, { currency: 'EUR' })).toEqual(['amount: required (or a declared end)']);
+    expect(issueMessages(amountField, { amount: 1 })).toEqual(['currency: required with an amount']);
+    expect(issueMessages(amountField, { amount: 1, currency: 'EUR', coverage: 'range' })).toEqual(['coverage: an amount has no range']);
+    expect(issueMessages(amountField, { end: 'exempt', coverage: 'range' })).toEqual(['coverage: an end has no range']);
+    expect(fieldValueIssues('number', { end: 'Not A Code', period: 2026, coverage: 'national' }).length).toBeGreaterThan(0);
+
+    const catalogue = catalogueSample();
+    catalogue.criteria.push({ id: 'money-banking', name: 'Money', description: 'Money.', sub_criteria: [{ ...base, id: 'cash-limits', fields: { limit } } as never] });
+    const f = factsSample();
+    f.criteria['money-banking'] = { 'cash-limits': fact({ status: 'none_in_law', value: null, in_force_from: undefined, fields: { limit: { end: 'no-general-limit', period: 2026, coverage: 'national' } } }) };
+    const rows = (file: CountryFactsFile) => messages(countryRowIssues(parseCountryCatalogue(catalogue), file, sourceOf));
+    expect(rows(f)).toEqual([]);
+    f.criteria['money-banking'] = { 'cash-limits': fact({ in_force_from: undefined, fields: { limit: { end: 'none', value: 3, period: 2026, coverage: 'national' } } }) };
+    expect(rows(f)).toEqual(['value: an end has no value', '"none" is not one of the declared ends (no-general-limit)']);
+  });
+
+  it('R4 to R6: per population on strips and tallies of counts, universe, definition and register', () => {
+    const count = { type: 'number', unit: 'entries', unit_words: 'register entries', decimals: 0 };
+    const tally = { form: 'tally', field: 'entries', question: 'How many firms does the register list?', basis: 'Firms in the EU register whose home is this country.', per: 'population', universe: 'eu-register' };
+    expect(check({ ...base, chart: tally, fields: { entries: count } })).toEqual([]);
+    expect(check({ ...base, chart: { ...tally, form: 'strip' }, fields: { entries: { ...count, unit: 'count' } } })).toEqual([]);
+    expect(check({ ...base, chart: { ...tally, form: 'strip' }, fields: { entries: { ...count, unit: 'percent' } } })).toEqual(['per population divides a count (unit count or entries)']);
+    expect(check({ ...base, chart: { ...tally, form: 'count', field: 'answer' }, fields: { entries: count, answer: scale } })).toEqual(['per population only on a strip or a tally']);
+    expect(check({ ...base, chart: { ...tally, per: 'area' }, fields: { entries: count } }).length).toBeGreaterThan(0);
+    expect(check({ ...base, chart: { ...tally, universe: 'world' }, fields: { entries: count } }).length).toBeGreaterThan(0);
+    expect(check({ ...base, chart: { ...tally, universe: 'national' }, fields: { entries: count } })).toEqual([]);
+
+    expect(fieldValueIssues('number', { value: 131, period: '2026-12-01', coverage: 'national', register: 'ESMA interim MiCA register' })).toEqual([]);
+    expect(fieldValueIssues('number', { value: 30.1, period: 2025, coverage: 'national', definition: 'national-measure' })).toEqual([]);
+    expect(fieldValueIssues('number', { value: 30.1, period: 2025, coverage: 'national', definition: 'National Measure' }).length).toBeGreaterThan(0);
+    expect(fieldValueIssues('number', { value: 30.1, period: 2025, coverage: 'national', register: '' }).length).toBeGreaterThan(0);
+    expect(fieldValueIssues('amount', { amount: 1, currency: 'EUR', definition: 'gross', register: 'Land register' })).toEqual([]);
+    expect(fieldValueIssues('series', { series: { '2024': 1 }, definition: 'broad-money' })).toEqual([]);
+    expect(fieldValueIssues('steps', { steps: [{ from: 0 }], register: 'Tax tables' })).toEqual([]);
+    expect(fieldValueIssues('series', { series: { '2024': 1 }, source: 'elsewhere' }).length).toBeGreaterThan(0);
+  });
+
+  it('adds the unit lcu-per-usd for a currency against the dollar', () => {
+    expect(FIELD_UNITS).toContain('lcu-per-usd');
+    const history = { type: 'series', unit: 'lcu-per-usd', unit_words: 'units of the local currency per US dollar, yearly average' };
+    expect(check({ ...base, speed: 'bulk', chart: { form: 'history', field: 'history', question: 'What has the currency done against the dollar?', basis: 'Yearly average official exchange rate.' }, fields: { history } })).toEqual([]);
+    expect(check({ ...base, fields: { history: { ...history, unit: 'eur-per-usd' } } }).length).toBeGreaterThan(0);
+  });
+
+  it('R7 and depth: a bulk-depth row records the bulk sub-criteria only, all of them, and no events', () => {
+    expect(parseCountryRow({ id: 'countries/xa', name: 'Examplia' }).depth).toBe('researched');
+    expect(parseCountryRow({ id: 'countries/xd', name: 'Delta', depth: 'bulk' }).depth).toBe('bulk');
+    expect(() => parseCountryRow({ id: 'countries/xd', name: 'Delta', depth: 'partial' })).toThrow();
+    const catalogue = parseCountryCatalogue(catalogueSample());
+    const bulk = factsSample();
+    bulk.criteria = { tax: { 'tax-level': fact({ value: 38.1, in_force_from: undefined, data_year: 2024 }) } };
+    expect(countryRowIssues(catalogue, bulk, sourceOf, undefined, 'bulk')).toEqual([]);
+    expect(messages(countryRowIssues(catalogue, bulk, sourceOf))).toEqual(
+      expect.arrayContaining(['missing: every sub-criterion of the catalogue is recorded']),
+    );
+    expect(messages(countryRowIssues(catalogue, { ...bulk, criteria: {} }, sourceOf, undefined, 'bulk'))).toEqual([
+      'missing: a bulk-depth row records every bulk sub-criterion',
+    ]);
+    expect(messages(countryRowIssues(catalogue, factsSample(), sourceOf, undefined, 'bulk'))).toEqual(
+      Array(4).fill('a bulk-depth row records the bulk sub-criteria only'),
+    );
+    const events = parseCountryEvents(eventsSample());
+    expect(messages(countryRowIssues(catalogue, bulk, sourceOf, events, 'bulk'))).toEqual(['a bulk-depth row has no events until it is researched']);
+
+    const library = librarySample();
+    library.rows = [{ ...library.rows[0]!, depth: 'bulk' }];
+    library.events = undefined;
+    expect(messages(countriesIssues(library, SOURCES))).toContain('a bulk-depth row records the bulk sub-criteria only');
+    library.facts = [{ ...library.facts[0]!, criteria: bulk.criteria }];
+    expect(countriesIssues(library, SOURCES)).toEqual([]);
+  });
+
+  const registerDecl = {
+    name: 'MiCA register',
+    description: 'The ESMA interim MiCA register, counted per home state.',
+    fields: {
+      by_home_state: { type: 'table', columns: ['home_state', 'entries', 'authorised'] },
+      authorised_firms: { type: 'list', items: ['name', 'lei', 'home_state'] },
+      total: { type: 'number', unit: 'entries', unit_words: 'register entries', decimals: 0 },
+    },
+  };
+  const sharedRecord = () => ({
+    record: 'eu',
+    facts: {
+      'casp-register': {
+        status: 'found',
+        summary: 'In the EU and EEA, the ESMA interim MiCA register lists 3 entries in 2 states.',
+        fields: {
+          by_home_state: { rows: [{ home_state: 'XA', entries: 2, authorised: 1 }, { home_state: 'XB', entries: 1, authorised: null }], period: '2026-12-01', register: 'ESMA interim MiCA register' },
+          authorised_firms: { items: [{ name: 'Example Exchange AG', lei: '529900EXAMPLE0000001', home_state: 'XA' }], period: '2026-12-01' },
+          total: { value: 3, period: '2026-12-01', coverage: 'national', register: 'ESMA interim MiCA register' },
+        },
+        evidence: ['ev-eu-001'],
+        independent_sources: 1,
+        checked_on: '2026-12-09',
+        data_year: 2026,
+      },
+    },
+    evidence: [{ ...ev('ev-eu-001'), language: 'en', translation: 'none', original_title: undefined, article: undefined }],
+  });
+  const withShared = () => {
+    const c = catalogueSample() as ReturnType<typeof catalogueSample> & { shared_records?: unknown };
+    c.shared_records = { eu: { 'casp-register': registerDecl } };
+    return parseCountryCatalogue(c);
+  };
+
+  it('shared records: table and list fields only there, checked against their declaration', () => {
+    expect(withShared().shared_records?.eu?.['casp-register']?.fields?.['by_home_state']?.type).toBe('table');
+    expect(check({ ...base, fields: { by_home_state: registerDecl.fields.by_home_state } })).toEqual([
+      'a table field belongs in a shared record, not on a sub-criterion',
+    ]);
+    expect(check({ ...base, fields: { firms: registerDecl.fields.authorised_firms } })).toEqual(['a list field belongs in a shared record, not on a sub-criterion']);
+    expect(check({ ...base, chart: { form: 'tally', field: 'firms', question: 'How many?', basis: 'Anyone.' }, fields: { firms: registerDecl.fields.authorised_firms } })).toEqual(
+      expect.arrayContaining(['form tally draws number, not list']),
+    );
+    const bad = (decl: unknown) => validate(countryCatalogueSchema, { ...catalogueSample(), shared_records: { eu: { 'casp-register': decl } } }).length;
+    expect(bad({ ...registerDecl, fields: { t: { type: 'table', columns: [] } } })).toBeGreaterThan(0);
+    expect(bad({ ...registerDecl, fields: { t: { type: 'list', items: ['a', 'a'] } } })).toBeGreaterThan(0);
+    expect(bad({ ...registerDecl, fields: { b: { type: 'boolean', description: 'A flag.' } } })).toBeGreaterThan(0);
+    expect(validate(countryCatalogueSchema, { ...catalogueSample(), shared_records: { us: { x: registerDecl } } }).length).toBeGreaterThan(0);
+
+    const file = parseCountrySharedRecord(sharedRecord());
+    expect(sharedRecordIssues(withShared(), file)).toEqual([]);
+    expect(fieldValueIssues('table', { rows: [], period: 2026 })).toEqual(['rows: Too small: expected array to have >=1 items']);
+    expect(fieldValueIssues('table', { rows: [{ home_state: { nested: 1 } }], period: 2026 }).length).toBeGreaterThan(0);
+    expect(fieldValueIssues('list', { items: [], period: 2026 })).toEqual([]);
+    expect(fieldValueIssues('list', { items: [] }).length).toBeGreaterThan(0);
+
+    const broken = sharedRecord();
+    const fields = broken.facts['casp-register'].fields as Record<string, { rows?: unknown[]; items?: unknown[] }>;
+    fields['by_home_state']!.rows = [{ home_state: 'XA', entries: 2, notified: 1 }];
+    fields['authorised_firms']!.items = [{ name: 'Example Exchange AG', home_state: 'XA', lei: null }];
+    (broken.facts as Record<string, unknown>)['other-register'] = { ...broken.facts['casp-register'], fields: undefined };
+    (broken.facts['casp-register'] as Record<string, unknown>)['evidence'] = ['ev-eu-404'];
+    expect(sharedRecordIssues(withShared(), parseCountrySharedRecord(broken))).toEqual([
+      { path: ['facts', 'casp-register', 'evidence'], message: 'unknown evidence id "ev-eu-404"' },
+      { path: ['facts', 'casp-register', 'independent_sources'], message: '1 is more than the 0 source entries cited' },
+      { path: ['facts', 'casp-register', 'fields', 'by_home_state', 'rows', 0, 'authorised'], message: 'required: declared column (null where the source holds nothing)' },
+      { path: ['facts', 'casp-register', 'fields', 'by_home_state', 'rows', 0, 'notified'], message: 'not a declared column' },
+      { path: ['facts', 'other-register'], message: 'eu/other-register is not declared in the catalogue\'s shared_records' },
+    ]);
+    const undeclared = sharedRecord();
+    (undeclared.facts['casp-register'].fields as Record<string, unknown>)['extra'] = { value: 1, period: 2026, coverage: 'national' };
+    expect(messages(sharedRecordIssues(withShared(), parseCountrySharedRecord(undeclared)))).toEqual(['field extra is not declared for eu/casp-register']);
+    expect(validate(countrySharedRecordSchema, { ...sharedRecord(), facts: {} }).length).toBeGreaterThan(0);
+    expect(validate(countrySharedRecordSchema, { ...sharedRecord(), record: 'us' }).length).toBeGreaterThan(0);
+    expect(validate(countrySharedRecordSchema, { ...sharedRecord(), evidence: [sharedRecord().evidence[0], sharedRecord().evidence[0]] }).length).toBeGreaterThan(0);
+  });
+
+  it('shared records in a release: sorted, sources known, and rows cite facts the record holds', () => {
+    const library = librarySample();
+    library.catalogue = withShared();
+    library.shared = [parseCountrySharedRecord(sharedRecord())];
+    const tax = library.facts[0]!.criteria['tax']!;
+    (tax['wealth-tax'] as CountryFact).shared_from = ['eu/casp-register'];
+    expect(countriesIssues(library, SOURCES)).toEqual([]);
+    (tax['wealth-tax'] as CountryFact).shared_from = ['eu/nothing-here'];
+    library.shared[0]!.evidence[0]!.sources = ['src-nowhere'];
+    library.shared.push(library.shared[0]!);
+    expect(countriesIssues(library, SOURCES)).toEqual(
+      expect.arrayContaining([
+        { path: ['shared', 1], message: 'duplicate "eu"' },
+        { path: ['shared', 0, 'evidence', 0, 'sources', 0], message: 'unknown source "src-nowhere"' },
+        { path: ['facts', 0, 'criteria', 'tax', 'wealth-tax', 'shared_from', 0], message: 'eu/nothing-here is not a fact of the shared record' },
+      ]),
+    );
+    const parts = librarySample();
+    const schools = parts.facts[0]!.criteria['residency']!['schools'] as { parts: Record<string, CountryFact> };
+    schools.parts['compulsory-years']!.shared_from = ['eu/nothing-here'];
+    parts.catalogue = withShared();
+    parts.shared = [parseCountrySharedRecord(sharedRecord())];
+    expect(messages(countriesIssues(parts, SOURCES))).toEqual(['eu/nothing-here is not a fact of the shared record']);
+    const notCarried = librarySample();
+    (notCarried.facts[0]!.criteria['tax']!['wealth-tax'] as CountryFact).shared_from = ['eu/anything'];
+    expect(countriesIssues(notCarried, SOURCES)).toEqual([]);
   });
 });
