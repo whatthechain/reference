@@ -608,9 +608,13 @@ describe('chart declarations and typed chart values (desk prompt of 2026-12-02)'
 
   it('accepts typed values and proposed values, and needs none', () => {
     const income = fact({ ...plain, fields: { top_rate: { value: 45, period: 2026, coverage: 'national' }, bands: { steps: [{ from: 0, rate: 0 }, { from: 12348, rate_from: 14, rate_to: 42 }], currency: 'EUR' } },
-      pending: [{ stage: 'in-parliament', effective: '2027-01-01', summary: 'A bill.', evidence: ['ev-001'], fields: { top_rate: 47 } }] });
+      pending: [
+        { stage: 'in-parliament', effective: '2027-01-01', summary: 'A bill.', evidence: ['ev-001'], fields: { top_rate: 47 } },
+        { stage: 'decided', effective: '2027-01-01', summary: 'An administrative rule decided with a date.', evidence: ['ev-001'] },
+      ] });
     expect(issues(facts(income, fact({ ...plain, status: 'none_in_law', value: null, fields: { answer: 'not-levied' } })))).toEqual([]);
     expect(issues(facts(fact(plain), fact(plain)))).toEqual([]);
+    expect(messages(validate(countryFactSchema, fact({ pending: [{ stage: 'proposed', effective: null, summary: 'X.', evidence: ['ev-001'] }] }))).length).toBeGreaterThan(0);
   });
 
   it('refuses undeclared, mistyped and misplaced typed values', () => {

@@ -65,7 +65,8 @@ export type RowDepth = (typeof ROW_DEPTHS)[number];
 export const SHARED_RECORDS = ['eu'] as const;
 
 export const FACT_STATUSES = ['found', 'none_in_law', 'not_found', 'not_applicable'] as const;
-export const PENDING_STAGES = ['drafted', 'in-parliament', 'enacted', 'announced', 'signed'] as const;
+/** `decided`: an administrative rule decided with a date, not a bill (founder decision of 2026-12-09, item 9). */
+export const PENDING_STAGES = ['drafted', 'in-parliament', 'enacted', 'announced', 'signed', 'decided'] as const;
 export const SUBNATIONAL_BASES = ['read', 'derived', 'complete-list'] as const;
 
 export const COUNTRY_EVENT_KINDS = [
