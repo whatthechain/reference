@@ -14,6 +14,9 @@ import {
   sourceIdSchema,
   textSchema,
   uniqueList,
+  ASSET_SYMBOL,
+  ASSET_SYMBOL_RULE,
+  ASSET_SYMBOL_SOURCE,
 } from './ids.ts';
 
 /*
@@ -747,8 +750,16 @@ export const PROTOCOL_METRICS: Readonly<Record<string, readonly MeasurementMetri
 };
 /** The protocols whose files hold snapshots, with the payload each one checks. */
 export const SNAPSHOT_PROTOCOLS = ['web-security', 'asset-list'] as const;
-export const MAX_SNAPSHOTS = 12;
-export const PAIR = /^[A-Z0-9]{2,10}\/[A-Z0-9]{2,10}$/;
+/**
+ * The snapshots a file keeps (the latest): twelve passive web-security scans; four asset lists,
+ * whose full snapshot is weekly (about 3.4 MB across 44 exchanges each) while the daily
+ * `listed_assets` count carries the days between (asset-list protocol 1.1.0).
+ */
+export const MAX_SNAPSHOTS: Readonly<Record<SnapshotProtocol, number>> = {
+  'web-security': 12,
+  'asset-list': 4,
+};
+export const PAIR = new RegExp(`^${ASSET_SYMBOL_SOURCE}/${ASSET_SYMBOL_SOURCE}$`);
 /** A lower-case host name with at least one dot whose last label has a letter (no IP addresses). */
 export const HOST_NAME =
   /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?=[a-z0-9-]*[a-z])[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
@@ -837,7 +848,7 @@ export const measurementSeriesSchema = z
     /** The asset a figure is for (reserves per asset); required with unit asset. */
     asset: z
       .string()
-      .regex(/^[A-Z0-9]{2,10}$/, { error: 'must be an asset symbol (2 to 10 A-Z, 0-9)' })
+      .regex(ASSET_SYMBOL, { error: ASSET_SYMBOL_RULE })
       .optional(),
     /** The reserve metrics only, and required there. */
     basis: z.enum(MEASUREMENT_BASES).optional(),
@@ -948,7 +959,7 @@ const assetNetworkSchema = z
       .optional(),
     unit: z
       .string()
-      .regex(/^[A-Z0-9]{2,10}$/, { error: 'must be an asset symbol (2 to 10 A-Z, 0-9)' })
+      .regex(ASSET_SYMBOL, { error: ASSET_SYMBOL_RULE })
       .optional(),
   })
   .superRefine((network, ctx) => {
@@ -965,7 +976,7 @@ export const listedAssetSchema = z
   .strictObject({
     symbol: z
       .string()
-      .regex(/^[A-Z0-9]{2,10}$/, { error: 'must be an asset symbol (2 to 10 A-Z, 0-9)' }),
+      .regex(ASSET_SYMBOL, { error: ASSET_SYMBOL_RULE }),
     name: textSchema.optional(),
     pairs: uniqueList(
       z.string().regex(PAIR, { error: 'must be <BASE>/<QUOTE> in upper case' }),
@@ -1012,7 +1023,7 @@ const PAYLOAD_KEYS: Readonly<Record<SnapshotProtocol, readonly ('domain' | 'chec
 
 /**
  * The snapshots of a file (or a bundle entry) under `protocol`: the protocol must be a snapshot
- * protocol, each payload is that protocol's, at most 12, sorted by `observed_on`, each date once,
+ * protocol, each payload is that protocol's, at most `MAX_SNAPSHOTS` of it, sorted by `observed_on`, each date once,
  * and an asset list sorted by unique symbol. Paths are relative to the snapshot list.
  */
 export function snapshotIssues(
@@ -1030,8 +1041,9 @@ export function snapshotIssues(
   }
   const own = PAYLOAD_KEYS[protocol as SnapshotProtocol];
   const all = Object.values(PAYLOAD_KEYS).flat();
-  if (snapshots.length > MAX_SNAPSHOTS) {
-    issues.push({ path: [], message: `at most ${String(MAX_SNAPSHOTS)} snapshots (the latest)` });
+  const max = MAX_SNAPSHOTS[protocol as SnapshotProtocol];
+  if (snapshots.length > max) {
+    issues.push({ path: [], message: `at most ${String(max)} snapshots (the latest)` });
   }
   snapshots.forEach((snapshot, index) => {
     for (const key of all) {

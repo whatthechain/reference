@@ -127,3 +127,14 @@ export function checkUniqueIds(
     seen.add(item.id);
   });
 }
+
+/**
+ * An asset symbol as an exchange lists it, upper case: 1 to 15 of A-Z and 0-9, with a dot inside
+ * but not at either end (OKX's `A`, `BRK.B`, long memecoin tickers). The one pattern for assets,
+ * pairs, reserves and amounts.
+ */
+export const ASSET_SYMBOL = /^[A-Z0-9](?:[A-Z0-9.]{0,13}[A-Z0-9])?$/;
+/** The same, as the source of a pattern to compose (`PAIR`). */
+export const ASSET_SYMBOL_SOURCE = '[A-Z0-9](?:[A-Z0-9.]{0,13}[A-Z0-9])?';
+/** What an error says the symbol must be. */
+export const ASSET_SYMBOL_RULE = 'must be an asset symbol (1 to 15 of A-Z, 0-9, a dot inside)';

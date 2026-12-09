@@ -9,6 +9,8 @@ import {
   productIdSchema,
   textSchema,
   uniqueList,
+  ASSET_SYMBOL,
+  ASSET_SYMBOL_RULE,
 } from './ids.ts';
 import { deskOnlyIssues, partialDateSchema } from './research.ts';
 
@@ -91,10 +93,9 @@ export const ACCOUNT_SECURITY_FACTS = [
   'password_rules',
 ] as const;
 
+export { ASSET_SYMBOL };
 /** ISO 4217 or an asset symbol (USDT, USDC, BTC): what an amount is counted in. */
-export const MONEY_CURRENCY = /^[A-Z0-9]{2,10}$/;
-/** An asset symbol, upper case. */
-export const ASSET_SYMBOL = /^[A-Z0-9]{2,10}$/;
+export const MONEY_CURRENCY = ASSET_SYMBOL;
 /** `by_market` keys and `region`: EEA, EU or an ISO 3166-1 alpha-2 code. */
 export const OFFER_REGION = /^(?:[A-Z]{2}|EEA|EU)$/;
 /** A personal title at the start of a name (`Dr. Example`): a person, not a firm. */
@@ -105,11 +106,13 @@ export const DECIMAL_STRING = /^(?:0|[1-9]\d*)(?:\.\d+)?$/;
 const evidenceRefs = uniqueList(evidenceIdSchema);
 const currencySchema = z
   .string()
-  .regex(MONEY_CURRENCY, { error: 'must be an ISO 4217 code or an asset symbol (2 to 10 A-Z, 0-9)' });
+  .regex(MONEY_CURRENCY, {
+    error: 'must be an ISO 4217 code or an asset symbol (1 to 15 of A-Z, 0-9, a dot inside)',
+  });
 const iso4217Schema = z.string().regex(/^[A-Z]{3}$/, { error: 'must be an ISO 4217 code' });
 export const assetSymbolSchema = z
   .string()
-  .regex(ASSET_SYMBOL, { error: 'must be an asset symbol (2 to 10 A-Z, 0-9)' });
+  .regex(ASSET_SYMBOL, { error: ASSET_SYMBOL_RULE });
 const offerRegionSchema = z
   .string()
   .regex(OFFER_REGION, { error: 'must be EEA, EU or an ISO 3166-1 alpha-2 code' });

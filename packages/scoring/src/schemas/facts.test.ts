@@ -19,6 +19,8 @@ import {
   snapshotIssues,
   validate,
 } from './index.ts';
+import { ASSET_SYMBOL } from './ids.ts';
+import { PAIR } from './research.ts';
 import { APPENDIX_A_BUNDLE } from './samples.test-data.ts';
 
 const sorted = (schema: Parameters<typeof validate>[0], input: unknown) =>
@@ -74,9 +76,9 @@ describe('measurement protocols', () => {
     });
     expect(parsed.cadence).toEqual(['weekly']);
     expect(protocolKind(parsed)).toBe('snapshot');
-    expect(parseMeasurementProtocol({ ...PROTOCOL, cadence: ['daily', 'monthly'] }).cadence).toEqual(
-      ['daily', 'monthly'],
-    );
+    expect(
+      parseMeasurementProtocol({ ...PROTOCOL, cadence: ['daily', 'monthly'] }).cadence,
+    ).toEqual(['daily', 'monthly']);
   });
 
   it('refuses an unknown kind, an empty or repeated cadence and duplicate order sizes', () => {
@@ -132,9 +134,26 @@ describe('measurement series: new metrics', () => {
   it('parses reported periods, reserve series per asset and basis, and a volume without a pair', () => {
     const parsed = parseMeasurement(
       file('reserves', [
-        { metric: 'reserves_value', unit: 'asset', asset: 'BTC', basis: 'report', periods: [reported('2026-10-31')] },
-        { metric: 'reserves_value', unit: 'asset', asset: 'BTC', basis: 'on-chain', periods: [reported('2026-11-01')] },
-        { metric: 'reserve_ratio', unit: 'percent', basis: 'report', periods: [reported('2026-10-31', 101)] },
+        {
+          metric: 'reserves_value',
+          unit: 'asset',
+          asset: 'BTC',
+          basis: 'report',
+          periods: [reported('2026-10-31')],
+        },
+        {
+          metric: 'reserves_value',
+          unit: 'asset',
+          asset: 'BTC',
+          basis: 'on-chain',
+          periods: [reported('2026-11-01')],
+        },
+        {
+          metric: 'reserve_ratio',
+          unit: 'percent',
+          basis: 'report',
+          periods: [reported('2026-10-31', 101)],
+        },
       ]),
     );
     const [first, second] = parsed.series ?? [];
@@ -142,7 +161,9 @@ describe('measurement series: new metrics', () => {
     expect(second && seriesKey(second)).toBe('reserves_value    BTC on-chain');
     expect(first?.periods[0] && isReportedPeriod(first.periods[0])).toBe(true);
     const volume = parseMeasurement(
-      file('reported-volume', [{ metric: 'volume_24h', unit: 'EUR', periods: [reported('2026-12-01')] }]),
+      file('reported-volume', [
+        { metric: 'volume_24h', unit: 'EUR', periods: [reported('2026-12-01')] },
+      ]),
     );
     expect(volume.series?.[0]?.pair).toBeUndefined();
     expect(openPeriods(volume, 1, '2026-12-02')).toEqual([]);
@@ -189,9 +210,11 @@ describe('measurement series: new metrics', () => {
     expect(
       sorted(
         measurementFileSchema,
-        file('asset-list', [{ metric: 'listed_assets', unit: 'percent', periods: [reported('2026-11-01')] }], [
-          list('2026-11-01'),
-        ]),
+        file(
+          'asset-list',
+          [{ metric: 'listed_assets', unit: 'percent', periods: [reported('2026-11-01')] }],
+          [list('2026-11-01')],
+        ),
       ),
     ).toEqual(['series[0].unit: must be count']);
   });
@@ -204,7 +227,10 @@ describe('measurement series: new metrics', () => {
           {
             metric: 'volume_24h',
             unit: 'EUR',
-            periods: [{ ...reported('2026-12-01'), n: 3 }, { start: '2026-12-02', end: '2026-12-02' }],
+            periods: [
+              { ...reported('2026-12-01'), n: 3 },
+              { start: '2026-12-02', end: '2026-12-02' },
+            ],
           },
         ]),
       ),
@@ -222,7 +248,9 @@ describe('measurement series: new metrics', () => {
     expect(
       sorted(
         measurementFileSchema,
-        file('order-book-depth', [{ metric: 'volume_24h', unit: 'EUR', periods: [reported('2026-12-01')] }]),
+        file('order-book-depth', [
+          { metric: 'volume_24h', unit: 'EUR', periods: [reported('2026-12-01')] },
+        ]),
       ),
     ).toEqual(['series[0].metric: volume_24h belongs to protocol reported-volume']);
     expect(
@@ -238,9 +266,11 @@ describe('measurement series: new metrics', () => {
     expect(
       sorted(
         measurementFileSchema,
-        file('web-security', [{ metric: 'listed_assets', unit: 'count', periods: [reported('2026-12-01')] }], [
-          web('2026-11-30'),
-        ]),
+        file(
+          'web-security',
+          [{ metric: 'listed_assets', unit: 'count', periods: [reported('2026-12-01')] }],
+          [web('2026-11-30')],
+        ),
       ),
     ).toEqual(['series[0].metric: protocol web-security holds no series']);
   });
@@ -272,7 +302,10 @@ describe('measurement snapshots', () => {
       parseMeasurement(
         file('asset-list', undefined, [
           list('2026-12-05', [
-            { symbol: 'BTC', networks: [{ network: 'bitcoin', withdrawal_fee: '0.0001', unit: 'BTC' }] },
+            {
+              symbol: 'BTC',
+              networks: [{ network: 'bitcoin', withdrawal_fee: '0.0001', unit: 'BTC' }],
+            },
             { symbol: 'ETH', pairs: ['ETH/EUR'] },
           ]),
         ]),
@@ -284,9 +317,7 @@ describe('measurement snapshots', () => {
     expect(sorted(measurementFileSchema, file('web-security'))).toEqual([
       '(root): needs series, snapshots or both',
     ]);
-    const thirteen = Array.from({ length: 13 }, (_, i) =>
-      web(`2026-11-${String(i + 10)}`),
-    );
+    const thirteen = Array.from({ length: 13 }, (_, i) => web(`2026-11-${String(i + 10)}`));
     expect(sorted(measurementFileSchema, file('web-security', undefined, thirteen))).toEqual([
       'snapshots: at most 12 snapshots (the latest)',
     ]);
@@ -308,11 +339,15 @@ describe('measurement snapshots', () => {
     expect(
       sorted(
         measurementFileSchema,
-        file('order-book-depth', [{ metric: 'half_spread', unit: 'bp', pair: 'BTC/EUR', periods: [sampled()] }], [
-          web('2026-11-30'),
-        ]),
+        file(
+          'order-book-depth',
+          [{ metric: 'half_spread', unit: 'bp', pair: 'BTC/EUR', periods: [sampled()] }],
+          [web('2026-11-30')],
+        ),
       ),
-    ).toEqual(['snapshots: no snapshots under protocol order-book-depth (only web-security, asset-list)']);
+    ).toEqual([
+      'snapshots: no snapshots under protocol order-book-depth (only web-security, asset-list)',
+    ]);
   });
 
   it('refuses unsorted assets, fees without units, repeated networks and odd checks', () => {
@@ -373,6 +408,33 @@ describe('measurement snapshots', () => {
     expect(snapshotIssues('asset-list', [])).toEqual([]);
   });
 
+  it('keeps four asset lists and takes the symbols exchanges list', () => {
+    const lists = (n: number) =>
+      Array.from({ length: n }, (_, i) => list(`2026-11-${String(i + 10)}`, [{ symbol: 'BTC' }]));
+    expect(sorted(measurementFileSchema, file('asset-list', undefined, lists(4)))).toEqual([]);
+    expect(sorted(measurementFileSchema, file('asset-list', undefined, lists(5)))).toEqual([
+      'snapshots: at most 4 snapshots (the latest)',
+    ]);
+    const symbols = ['A', 'BRK.B', 'X2Y2', 'ABCDEFGHIJKLMNO'];
+    expect(
+      sorted(
+        measurementFileSchema,
+        file('asset-list', undefined, [
+          list(
+            '2026-12-05',
+            symbols.sort().map((symbol) => ({ symbol, pairs: [`${symbol}/USDT`] })),
+          ),
+        ]),
+      ),
+    ).toEqual([]);
+    for (const symbol of ['', '.A', 'A.', 'ABCDEFGHIJKLMNOP', 'btc', 'A-B']) {
+      expect(ASSET_SYMBOL.test(symbol), symbol).toBe(false);
+      expect(PAIR.test(`${symbol}/EUR`), symbol).toBe(false);
+    }
+    expect(PAIR.test('A/USDT')).toBe(true);
+    expect(PAIR.test('BRK.B/USD')).toBe(true);
+  });
+
   it('checks a bundle entry like a file', () => {
     expect(
       sorted(measurementSnapshotFileSchema, {
@@ -387,7 +449,9 @@ describe('measurement snapshots', () => {
 
 describe('desk-only options', () => {
   it('adds desk and person keys', () => {
-    expect(deskOnlyIssues({ note: 'x', ceo: 'y' }, { deskKeys: ['note'], personKeys: ['ceo'] })).toEqual([
+    expect(
+      deskOnlyIssues({ note: 'x', ceo: 'y' }, { deskKeys: ['note'], personKeys: ['ceo'] }),
+    ).toEqual([
       { path: 'note', message: 'desk-only field (ADR-155): never in the reference repository' },
       { path: 'ceo', message: 'no natural persons: an entity is a legal person' },
     ]);
@@ -456,14 +520,16 @@ describe('bundle product facts', () => {
     lib['offers'][0].market = 'AT';
     lib['offers'].push({ ...lib['offers'][0], product_id: 'hardware-wallets/gone', market: 'DE' });
     lib['offers'].push({ ...lib['offers'][0] });
-    expect(sorted(bundleSchema, bundle)).toEqual([
-      "library.offers[0].market: must be the assessment's rated_for (DE)",
-      'library.offers[0].products.spot.evidence[0]: unknown evidence id "ev-404"',
-      "library.offers[2].market: must be the assessment's rated_for (DE)",
-      'library.offers[2].product_id: must be sorted by product_id ("hardware-wallets/example-a" after "hardware-wallets/gone")',
-      'library.offers[2].products.spot.evidence[0]: unknown evidence id "ev-404"',
-      'library.offers[1].product_id: offer for unknown product "hardware-wallets/gone"',
-    ].sort());
+    expect(sorted(bundleSchema, bundle)).toEqual(
+      [
+        "library.offers[0].market: must be the assessment's rated_for (DE)",
+        'library.offers[0].products.spot.evidence[0]: unknown evidence id "ev-404"',
+        "library.offers[2].market: must be the assessment's rated_for (DE)",
+        'library.offers[2].product_id: must be sorted by product_id ("hardware-wallets/example-a" after "hardware-wallets/gone")',
+        'library.offers[2].products.spot.evidence[0]: unknown evidence id "ev-404"',
+        'library.offers[1].product_id: offer for unknown product "hardware-wallets/gone"',
+      ].sort(),
+    );
     const none = factsBundle();
     delete none.library.assessments[0]!['rated_for'];
     expect(sorted(bundleSchema, none)).toEqual([
@@ -477,17 +543,21 @@ describe('bundle product facts', () => {
     lib['measurement_protocols'][1].kind = undefined;
     lib['measurement_snapshots'][0].protocol_version = '2.0.0';
     lib['measurement_snapshots'][0].snapshots = [web('2026-10-10')];
-    lib['measurement_snapshots'].push(
-      { ...lib['measurement_snapshots'][0], protocol: 'zz-web', product_id: 'hardware-wallets/gone' },
+    lib['measurement_snapshots'].push({
+      ...lib['measurement_snapshots'][0],
+      protocol: 'zz-web',
+      product_id: 'hardware-wallets/gone',
+    });
+    expect(sorted(bundleSchema, bundle)).toEqual(
+      [
+        "library.measurement_snapshots[0].protocol_version: must be the protocol's version (1.0.0)",
+        'library.measurement_snapshots[0].protocol: protocol web-security is a series protocol: no snapshots',
+        'library.measurement_snapshots[0].snapshots[0].observed_on: snapshot not closed for publication: publishable on 2026-10-17, the release is of 2026-10-15',
+        'library.measurement_snapshots[1].product_id: snapshots for unknown product "hardware-wallets/gone"',
+        'library.measurement_snapshots[1].protocol: protocol "zz-web" is not in measurement_protocols',
+        'library.measurement_snapshots[1].snapshots: no snapshots under protocol zz-web (only web-security, asset-list)',
+      ].sort(),
     );
-    expect(sorted(bundleSchema, bundle)).toEqual([
-      "library.measurement_snapshots[0].protocol_version: must be the protocol's version (1.0.0)",
-      'library.measurement_snapshots[0].protocol: protocol web-security is a series protocol: no snapshots',
-      'library.measurement_snapshots[0].snapshots[0].observed_on: snapshot not closed for publication: publishable on 2026-10-17, the release is of 2026-10-15',
-      'library.measurement_snapshots[1].product_id: snapshots for unknown product "hardware-wallets/gone"',
-      'library.measurement_snapshots[1].protocol: protocol "zz-web" is not in measurement_protocols',
-      'library.measurement_snapshots[1].snapshots: no snapshots under protocol zz-web (only web-security, asset-list)',
-    ].sort());
   });
 
   it('refuses snapshots inside measurements, a series alone under a snapshot protocol and an odd order', () => {
@@ -501,10 +571,12 @@ describe('bundle product facts', () => {
       snapshots: [web('2026-10-01')],
     });
     lib['measurement_snapshots'] = [];
-    expect(sorted(bundleSchema, bundle)).toEqual([
-      'library.measurements[0].series[0].order: not an order size of protocol order-book-depth (100 EUR)',
-      'library.measurements[1].snapshots: a bundle carries snapshots in measurement_snapshots',
-      'library.measurements[1]: protocol web-security takes snapshots: a series alone is refused',
-    ].sort());
+    expect(sorted(bundleSchema, bundle)).toEqual(
+      [
+        'library.measurements[0].series[0].order: not an order size of protocol order-book-depth (100 EUR)',
+        'library.measurements[1].snapshots: a bundle carries snapshots in measurement_snapshots',
+        'library.measurements[1]: protocol web-security takes snapshots: a series alone is refused',
+      ].sort(),
+    );
   });
 });

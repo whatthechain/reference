@@ -188,7 +188,7 @@ describe('offer: refusals', () => {
         }),
       ),
     ).toEqual([
-      'trust.account_guarantee.currency: must be an ISO 4217 code or an asset symbol (2 to 10 A-Z, 0-9)',
+      'trust.account_guarantee.currency: must be an ISO 4217 code or an asset symbol (1 to 15 of A-Z, 0-9, a dot inside)',
       'trust.bug_bounty.max_payout.currency: must be the currency of min_payout',
     ]);
   });
