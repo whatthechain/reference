@@ -422,6 +422,12 @@ export const countryChartSchema = z.strictObject({
   /** The further fields the card shows under it. */
   more: uniqueList(snakeKey).min(1).optional(),
   /**
+   * Figures shown as a tooltip to the drawn value, row by row: a lower rate that applies up to a
+   * limit, beside the general rate (founder decision of 2026-12-09). Number or amount fields only;
+   * never the drawn field or one under `more`.
+   */
+  tooltip: uniqueList(snakeKey).min(1).optional(),
+  /**
    * For a sub-criterion in parts: the part whose fields the chart shows. `current` (R2): the part
    * whose date window (`acquired-before-<date>`, `acquired-from-<date>`) holds today, resolved by the
    * platform; only on a sub-criterion without fixed parts, whose rows may split a fact by date.
@@ -487,7 +493,7 @@ export const countrySubCriterionSchema = z
     const chart = sub.chart;
     if (chart !== undefined) {
       if (chart.form === 'none') {
-        for (const key of ['field', 'question', 'basis', 'more', 'part', 'order', 'per', 'universe'] as const) {
+        for (const key of ['field', 'question', 'basis', 'more', 'tooltip', 'part', 'order', 'per', 'universe'] as const) {
           if (chart[key] !== undefined) ctx.addIssue({ code: 'custom', message: 'only with a form other than none', path: ['chart', key] });
         }
       } else {
@@ -496,6 +502,16 @@ export const countrySubCriterionSchema = z
         else if (!chart.question.trim().endsWith('?')) ctx.addIssue({ code: 'custom', message: 'must be a question', path: ['chart', 'question'] });
         for (const name of [chart.field, ...(chart.more ?? [])]) {
           if (name !== undefined && !(name in fields)) ctx.addIssue({ code: 'custom', message: `field ${name} is not declared`, path: ['chart'] });
+        }
+        for (const name of chart.tooltip ?? []) {
+          const declared = fields[name];
+          if (declared === undefined) ctx.addIssue({ code: 'custom', message: `tooltip field ${name} is not declared`, path: ['chart', 'tooltip'] });
+          else if (declared.type !== 'number' && declared.type !== 'amount') {
+            ctx.addIssue({ code: 'custom', message: `a tooltip shows a number or an amount, not ${declared.type}`, path: ['chart', 'tooltip'] });
+          }
+          if (name === chart.field || (chart.more ?? []).includes(name)) {
+            ctx.addIssue({ code: 'custom', message: `${name} is drawn or listed under more, not a tooltip`, path: ['chart', 'tooltip'] });
+          }
         }
         const drawn = chart.field === undefined ? undefined : fields[chart.field];
         if (drawn !== undefined && !FORM_FIELD_TYPES[chart.form].includes(drawn.type)) {

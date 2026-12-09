@@ -837,6 +837,24 @@ describe('comparability (data model of 2026-12-09, rules R1 to R7)', () => {
     expect(check({ ...base, chart: { ...strip, basis: '' }, fields: { n: count } }).length).toBeGreaterThan(0);
   });
 
+  it('tooltip: number or amount fields beside the drawn value, declared, neither drawn nor under more', () => {
+    const rate = (words: string) => ({ type: 'number', unit: 'percent', unit_words: words, decimals: 1, none_in_law: 'omit' });
+    const corporate = (chart: Record<string, unknown> = {}, fields: Record<string, unknown> = {}) => ({
+      ...base,
+      chart: { form: 'strip', field: 'rate', question: 'What tax do companies pay on profit?', tooltip: ['small_business_rate'], ...chart },
+      fields: { rate: rate('% of profit'), small_business_rate: rate('% of profit up to the small business limit'), ...fields },
+    });
+    expect(check(corporate())).toEqual([]);
+    expect(check(corporate({ tooltip: ['missing'] }))).toEqual(['tooltip field missing is not declared']);
+    expect(check(corporate({ tooltip: ['rate'] }))).toEqual(['rate is drawn or listed under more, not a tooltip']);
+    expect(check(corporate({ more: ['small_business_rate'] }))).toEqual(['small_business_rate is drawn or listed under more, not a tooltip']);
+    expect(check(corporate({}, { small_business_rate: { type: 'category', answers: [{ code: 'yes', label: 'Yes' }, { code: 'no', label: 'No' }] } }))).toEqual([
+      'a tooltip shows a number or an amount, not category',
+    ]);
+    expect(check({ ...base, chart: { form: 'none', tooltip: ['small_business_rate'] } })).toEqual(['only with a form other than none']);
+    expect(check(corporate({ tooltip: [] })).length).toBeGreaterThan(0);
+  });
+
   it('R2: part current needs no fixed parts, or parts split by date; rows name their parts by date', () => {
     expect(check(holding({}, { parts: ['acquired-before-2021-03-01', 'acquired-from-2021-03-01'] }))).toEqual([]);
     expect(check(holding({}, { parts: ['compulsory-years', 'language'] }))).toEqual([

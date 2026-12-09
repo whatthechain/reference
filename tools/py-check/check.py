@@ -397,7 +397,7 @@ def chart_issues(sub, at):  # countries.ts countrySubCriterionSchema chart rules
         return errs
     errs += [f"{at}.fields.{k}: a {f['type']} field belongs in a shared record" for k, f in fields.items() if f["type"] in SHARED_TYPES]
     if ch["form"] == "none":
-        return errs + [f"{at}.chart: {k} only with a form other than none" for k in ("field", "question", "basis", "more", "part", "order", "per", "universe") if k in ch]
+        return errs + [f"{at}.chart: {k} only with a form other than none" for k in ("field", "question", "basis", "more", "tooltip", "part", "order", "per", "universe") if k in ch]
     if "basis" not in ch and ({"order", "per", "universe"} & set(ch) or ch.get("part") == "current"):
         errs.append(f"{at}.chart: basis required (R1)")
     if "per" in ch and ch["form"] not in ("strip", "tally"):
@@ -410,6 +410,13 @@ def chart_issues(sub, at):  # countries.ts countrySubCriterionSchema chart rules
     for name in [ch.get("field"), *ch.get("more", [])]:
         if name not in fields:
             errs.append(f"{at}.chart: field {name} is not declared")
+    for name in ch.get("tooltip", []):  # countries.ts: a number or amount field, neither drawn nor under more
+        if name not in fields:
+            errs.append(f"{at}.chart: tooltip field {name} is not declared")
+        elif fields[name]["type"] not in ("number", "amount"):
+            errs.append(f"{at}.chart: a tooltip shows a number or an amount, not {fields[name]['type']}")
+        if name == ch.get("field") or name in ch.get("more", []):
+            errs.append(f"{at}.chart: {name} is drawn or listed under more, not a tooltip")
     t = fields.get(ch.get("field"), {}).get("type")
     if t is not None and t not in CHART_FORM_TYPES[ch["form"]]:
         errs.append(f"{at}.chart: form {ch['form']} does not draw {t}")
