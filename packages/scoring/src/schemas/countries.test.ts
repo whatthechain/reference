@@ -472,6 +472,12 @@ describe('country row and facts', () => {
         'unknown route key "investor"',
       ]),
     );
+    scoped.criteria['residency']!['permanent-residence'] = fact({
+      scope: ['passport'],
+      value: { SG: 'citizen', 'permanent-resident': 'resident', all: 'other' },
+      in_force_from: undefined,
+    });
+    expect(messages(rowIssues(scoped)).filter((m) => m.includes('passport key'))).toEqual([]);
   });
 });
 

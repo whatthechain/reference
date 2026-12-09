@@ -49,8 +49,12 @@ export const SCOPE_AXES = ['livelihood', 'passport', 'destination', 'partnership
 export type ScopeAxis = (typeof SCOPE_AXES)[number];
 export const LIVELIHOOD_KEYS = ['all', 'employed', 'remote', 'self-employed', 'savings-pension'] as const;
 export const PARTNERSHIP_KEYS = ['all', 'married', 'registered', 'unmarried', 'same-sex'] as const;
-/** A passport key: `all`, `EU-EEA-CH` (any EU, EEA or Swiss passport) or an ISO alpha-2 code. */
-export const PASSPORT_KEY = /^(?:all|EU-EEA-CH|[A-Z]{2})$/;
+/**
+ * A passport key: `all`, `EU-EEA-CH` (any EU, EEA or Swiss passport), `permanent-resident` (a
+ * permanent resident, whatever the passport; founder decision of 2026-12-09, item 9) or an ISO
+ * alpha-2 code.
+ */
+export const PASSPORT_KEY = /^(?:all|EU-EEA-CH|permanent-resident|[A-Z]{2})$/;
 /** A destination key: `all`, `schengen` or an ISO alpha-2 code. */
 export const DESTINATION_KEY = /^(?:all|schengen|[A-Z]{2})$/;
 
