@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-08) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-09) for the reference (ADR-193 of the platform).
 product_id: countries/de
 profile:
   official_name: Bundesrepublik Deutschland
@@ -324,6 +324,10 @@ criteria:
           other_home_serving_DE_distinct: 198
           counted_by: countries/tools/esma_count.py (decision D14)
       fields:
+        serving_from_elsewhere:
+          value: 198
+          period: '2026-11-26'
+          coverage: national
         entries:
           value: 131
           period: '2026-11-26'
@@ -353,7 +357,7 @@ criteria:
       evidence:
         - ev-1302
       independent_sources: 0
-      checked_on: '2026-11-27'
+      checked_on: '2026-12-09'
     self-custody:
       status: found
       summary:
@@ -800,6 +804,37 @@ criteria:
           45 % from EUR 277,826 (2026) on pension income within the schedule; 25 % on private income from capital;
           solidarity surcharge 5.5 % of the tax
       fields:
+        bands:
+          period: 2026
+          currency: EUR
+          scope_key: employed
+          steps:
+            - from: 0
+              rate: 0
+              note: basic allowance (Grundfreibetrag), taxable income up to EUR 12,348
+            - from: 12349
+              rate_from: 14
+              rate_to: 23.97
+              note:
+                'linear-progressive zone 1, EUR 12,349 to 17,799: tax (914.51 · y + 1,400) · y, y = (income − 12,348) /
+                10,000; marginal rates derived by the desk from the formula'
+            - from: 17800
+              rate_from: 23.97
+              rate_to: 42
+              note:
+                'linear-progressive zone 2, EUR 17,800 to 69,878: tax (173.10 · z + 2,397) · z + 1,034.87, z = (income −
+                17,799) / 10,000; marginal rates derived by the desk from the formula'
+            - from: 69879
+              rate: 42
+              note: tax 0.42 · x − 11,135.63
+            - from: 277826
+              rate: 45
+              note: tax 0.45 · x − 19,470.38
+          note:
+            'Coverage: national. Single person (basic schedule, § 32a Abs. 1 EStG). Under joint assessment (splitting,
+            § 32a Abs. 5) the thresholds double. The solidarity surcharge (5.5 % of the income tax, once that tax exceeds
+            EUR 20,350) and church tax are not in these bands. Taxable income is rounded down to the full euro, and so is
+            the tax.'
         top_rate:
           value: 45
           period: 2026
@@ -855,6 +890,7 @@ criteria:
         - ev-618
         - ev-619
         - ev-1001
+        - ev-1215
       independent_sources: 1
       checked_on: '2026-11-19'
     capital-gains-securities:
@@ -1006,7 +1042,7 @@ criteria:
       subnational: null
       evidence: []
       independent_sources: 0
-      checked_on: '2026-11-27'
+      checked_on: '2026-12-09'
     exit-tax:
       status: found
       summary:
@@ -1103,6 +1139,16 @@ criteria:
         - ev-951
       independent_sources: 1
       checked_on: '2026-11-19'
+    wage-tax:
+      status: not_found
+      summary:
+        'No value is recorded for Germany: the publisher refused the download of Taxing Wages (series AV_RITEESSC)
+        on 2026-12-09.'
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-09'
     tax-treaties:
       status: found
       summary:
@@ -1273,6 +1319,13 @@ criteria:
             10 July 2027; Member States may adopt lower limits after consulting the European Central Bank, and the limit does
             not apply to payments between natural persons not acting in a professional capacity.
       fields:
+        limit:
+          end: no-general-limit
+          period: 2026
+          coverage: national
+          note:
+            real estate may not be paid in cash; EUR 10,000 (EUR 2,000 high-value goods) are due-diligence triggers, not
+            limits
         answer: no-general-limit
       pending:
         - stage: enacted
@@ -1423,6 +1476,102 @@ criteria:
         - ev-952
       independent_sources: 1
       checked_on: '2026-11-19'
+    account-ownership:
+      status: found
+      summary:
+        In Germany, the share of people aged 15 and over with an account at a financial institution or with a mobile-money
+        provider was 98.3 % in 2024 (World Development Indicators).
+      value: 98.298
+      fields:
+        share:
+          value: 98.298
+          period: 2024
+          coverage: national
+      data_year: 2024
+      subnational: null
+      evidence:
+        - ev-1205
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    currency-10y:
+      status: found
+      summary:
+        In Germany, the official exchange rate, in local currency units per US dollar, averaged 0.903 in 2016, 0.885
+        in 2017, 0.847 in 2018, 0.893 in 2019, 0.876 in 2020, 0.845 in 2021, 0.950 in 2022, 0.925 in 2023, 0.924 in 2024,
+        0.885 in 2025 (World Development Indicators).
+      value:
+        '2016': 0.903
+        '2017': 0.885
+        '2018': 0.847
+        '2019': 0.893
+        '2020': 0.876
+        '2021': 0.845
+        '2022': 0.95
+        '2023': 0.925
+        '2024': 0.924
+        '2025': 0.885
+      fields:
+        history:
+          series:
+            '2016': 0.903
+            '2017': 0.885
+            '2018': 0.847
+            '2019': 0.893
+            '2020': 0.876
+            '2021': 0.845
+            '2022': 0.95
+            '2023': 0.925
+            '2024': 0.924
+            '2025': 0.885
+        ten_year_change:
+          value: -2.0
+          period: 2025
+          coverage: national
+          note: 2016 to 2025
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1206
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    money-growth:
+      status: found
+      summary:
+        In Germany, the euro area's money stock M3 (December, twelve-month growth) was 2.9 % more than a year before
+        in 2025 (ECB Data Portal).
+      value:
+        broad_money_growth:
+          value: null
+          year: null
+          unit: annual % change of broad money
+          series: FM.LBL.BMNY.ZG
+          source: src-worldbank-wdi
+        euro_area_money_growth:
+          value: 2.864
+          year: 2025
+          unit: annual % change of euro-area M3, December
+          series: BSI.M.U2.Y.V.M30.X.I.U2.2300.Z01.A
+          source: src-ecb-monetary-aggregates
+      fields:
+        euro_area_money:
+          definition: euro-area-m3
+          value: 2.864
+          period: 2025
+          coverage: national
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1207
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    real-interest-rate:
+      status: not_found
+      summary: No value for Germany was found in World Development Indicators (series FR.INR.RINR), checked on 2026-12-09.
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-09'
     account-opening:
       status: found
       summary:
@@ -1562,6 +1711,11 @@ criteria:
             obtains and holds that information and, above EUR 1,000, takes adequate measures to assess whether its customer
             owns or controls the address. The regulation applies from 30 December 2024.
       fields:
+        threshold:
+          end: from-first-unit
+          period: 2026
+          coverage: national
+          note: Regulation (EU) 2023/1113 from 2024-12-30; EUR 1,000 is the self-hosted ownership check
         answer: all-amounts
       in_force_from: '2024-12-30'
       subnational: null
@@ -1666,6 +1820,21 @@ criteria:
         - ev-954
       independent_sources: 2
       checked_on: '2026-11-19'
+    property-rights:
+      status: found
+      summary: In Germany, the V-Dem property rights index (scale 0 to 1) was 0.968 in 2025 (V-Dem Dataset v16 (country-year)).
+      value: 0.968
+      fields:
+        figure:
+          value: 0.968
+          period: 2025
+          coverage: national
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1208
+      independent_sources: 1
+      checked_on: '2026-12-09'
     expropriation-record:
       status: found
       summary:
@@ -2010,7 +2179,7 @@ criteria:
         - ev-364
         - ev-374
       independent_sources: 0
-      checked_on: '2026-11-28'
+      checked_on: '2026-12-09'
     tax-residency-test:
       status: found
       summary:
@@ -2334,19 +2503,79 @@ criteria:
       status: found
       summary:
         In Germany, the price level index for household consumption (world = 100) was 133.1 in 2021 (International
-        Comparison Program (ICP) 2021).
-      value: 133.142
+        Comparison Program (ICP) 2021). In Germany, the price level index for housing, water, electricity, gas and other fuels
+        (world = 100) was 168.9 in 2021 (International Comparison Program (ICP) 2021). In Germany, the price level index for
+        food and non-alcoholic beverages (world = 100) was 122.0 in 2021 (International Comparison Program (ICP) 2021). In
+        Germany, the price level index for health (world = 100) was 117.5 in 2021 (International Comparison Program (ICP)
+        2021). In Germany, the price level index for education (world = 100) was 149.5 in 2021 (International Comparison Program
+        (ICP) 2021).
+      value:
+        price_level_index:
+          value: 133.142
+          year: 2021
+          unit: index, world = 100
+          series: 9100000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_housing:
+          value: 168.917
+          year: 2021
+          unit: index, world = 100
+          series: 9060000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_food:
+          value: 121.999
+          year: 2021
+          unit: index, world = 100
+          series: 1101000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_health:
+          value: 117.521
+          year: 2021
+          unit: index, world = 100
+          series: 9080000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_education:
+          value: 149.453
+          year: 2021
+          unit: index, world = 100
+          series: 9120000/PX.WL
+          source: src-worldbank-icp-2021
       fields:
         figure:
           value: 133.142
           period: 2021
           coverage: national
-      data_year: 2021
+        housing:
+          value: 168.917
+          period: 2021
+          coverage: national
+        food:
+          value: 121.999
+          period: 2021
+          coverage: national
+        health:
+          value: 117.521
+          period: 2021
+          coverage: national
+        education:
+          value: 149.453
+          period: 2021
+          coverage: national
+      data_year:
+        price_level_index: 2021
+        price_level_housing: 2021
+        price_level_food: 2021
+        price_level_health: 2021
+        price_level_education: 2021
       subnational: null
       evidence:
         - ev-955
+        - ev-1211
+        - ev-1212
+        - ev-1213
+        - ev-1214
       independent_sources: 1
-      checked_on: '2026-11-19'
+      checked_on: '2026-12-09'
     housing-cost:
       status: found
       summary:
@@ -3691,6 +3920,57 @@ criteria:
         - ev-972
       independent_sources: 2
       checked_on: '2026-11-19'
+    governance-quality:
+      status: found
+      summary:
+        In Germany, the World Bank WGI regulatory quality estimate (scale about -2.5 to +2.5) was 1.22 in 2025 and
+        the World Bank WGI government effectiveness estimate (scale about -2.5 to +2.5) was 1.49 in 2025 (Worldwide Governance
+        Indicators).
+      value:
+        wgi_regulatory_quality:
+          value: 1.216
+          year: 2025
+          unit: governance estimate, about -2.5 to +2.5
+          series: RQ.EST
+          source: src-worldbank-wgi
+        wgi_government_effectiveness:
+          value: 1.49
+          year: 2025
+          unit: governance estimate, about -2.5 to +2.5
+          series: GE.EST
+          source: src-worldbank-wgi
+      fields:
+        regulatory_quality:
+          value: 1.216
+          period: 2025
+          coverage: national
+        government_effectiveness:
+          value: 1.49
+          period: 2025
+          coverage: national
+      data_year:
+        wgi_regulatory_quality: 2025
+        wgi_government_effectiveness: 2025
+      subnational: null
+      evidence:
+        - ev-1209
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    population:
+      status: found
+      summary: In Germany, the mid-year population was 83,491,249 people in 2025 (World Development Indicators).
+      value: 83491249.0
+      fields:
+        figure:
+          value: 83491249.0
+          period: 2025
+          coverage: national
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1210
+      independent_sources: 1
+      checked_on: '2026-12-09'
     association-religion-freedom:
       status: found
       summary:

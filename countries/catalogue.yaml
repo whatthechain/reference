@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-08) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-09) for the reference (ADR-193 of the platform).
 version: 1.0.0
 criteria:
   - id: legal-status
@@ -149,13 +149,25 @@ criteria:
             unit_words: firms with another licence that notified the regulator
             decimals: 0
             none_in_law: omit
+          serving_from_elsewhere:
+            type: number
+            unit: entries
+            unit_words: firms from other EU countries that may serve customers here
+            decimals: 0
+            none_in_law: omit
         chart:
           form: tally
           field: entries
+          per: population
+          universe: eu-register
           question: How many crypto firms does the register list here?
+          basis:
+            Firms in the EU register (ESMA) whose home is this country; countries outside the EU are listed beside the chart
+            with their own register.
           more:
             - authorised
             - notified
+            - serving_from_elsewhere
       - id: bank-access
         name: Bank access
         description: Rules or supervisory statements on banks serving crypto users and firms; documented restrictions.
@@ -281,23 +293,28 @@ criteria:
           answer:
             type: category
             answers:
-              - code: after-holding-period
-                label: Yes, after a holding period
-              - code: no-relief
-                label: No relief
               - code: not-taxed
                 label: Private gains are not taxed at all
+                end: low
+              - code: after-holding-period
+                label: Tax-free after a holding period
+              - code: no-relief
+                label: 'No relief: taxed however long you hold'
+                end: high
             none_in_law: no-relief
           months:
             type: number
             unit: months
-            unit_words: months held
+            unit_words: months held before a gain is tax-free
             decimals: 0
             none_in_law: omit
         chart:
           form: count
           field: answer
+          order: scale
+          part: current
           question: Are gains tax-free after a holding period?
+          basis: A private person who buys crypto today and sells it later.
           more:
             - months
       - id: crypto-to-crypto
@@ -513,9 +530,23 @@ criteria:
           child_allowance:
             type: amount
             per: per child
+            ends:
+              - code: no-tax
+                label: No inheritance or gift tax
+                end: high
+              - code: exempt
+                label: Exempt
+                end: high
           spouse_allowance:
             type: amount
             per: per spouse or registered partner
+            ends:
+              - code: no-tax
+                label: No inheritance or gift tax
+                end: high
+              - code: exempt
+                label: Exempt
+                end: high
         chart:
           form: recorded
           field: child_allowance
@@ -661,6 +692,24 @@ criteria:
           form: strip
           field: figure
           question: How much of what the country earns goes to tax?
+      - id: wage-tax
+        name: Tax on an average wage
+        description:
+          Income tax and employee contributions paid by a single person without children on the average wage, as a
+          share of the gross wage (OECD members).
+        kind: orientation
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: '% of the gross wage paid in income tax and employee contributions'
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: What does an average wage pay in tax?
       - id: tax-treaties
         name: Tax treaties
         description: Double-tax treaty in force with each launch jurisdiction.
@@ -740,6 +789,10 @@ criteria:
           limit:
             type: amount
             per: per payment
+            ends:
+              - code: no-general-limit
+                label: No general limit on cash payments
+                end: high
         chart:
           form: count
           field: answer
@@ -807,6 +860,81 @@ criteria:
           form: history
           field: history
           question: How fast have prices risen each year?
+      - id: account-ownership
+        name: Account ownership
+        description: The share of people aged 15 and over with an account at a bank or a mobile money provider.
+        kind: orientation
+        speed: bulk
+        fields:
+          share:
+            type: number
+            unit: percent
+            unit_words: '% of people aged 15 and over with an account at a bank or a mobile money provider'
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: share
+          question: How many adults have an account?
+      - id: currency-10y
+        name: The currency against the US dollar, ten years
+        description: The yearly average official exchange rate against the US dollar, each of the last ten years.
+        kind: orientation
+        speed: bulk
+        fields:
+          history:
+            type: series
+            unit: lcu-per-usd
+            unit_words: units of the local currency per US dollar, yearly average
+            decimals: 3
+          ten_year_change:
+            type: number
+            unit: percent
+            unit_words: '% change in the local price of one US dollar from the first to the last year of the series'
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: history
+          field: history
+          question: What has the currency done against the dollar?
+          more:
+            - ten_year_change
+      - id: money-growth
+        name: Money growth
+        description: The change in broad money against a year before; for the euro area, the euro-area money stock M3.
+        kind: orientation
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: '% more broad money in the economy than a year before'
+            decimals: 1
+            none_in_law: omit
+          euro_area_money:
+            type: number
+            unit: percent
+            unit_words: '% more M3 in the euro area than a year before (December)'
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: How fast is money being created?
+      - id: real-interest-rate
+        name: Real interest rate
+        description: The lending interest rate adjusted for inflation by the GDP deflator.
+        kind: orientation
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: percent
+            unit_words: '% a year above (or below) the rise in prices'
+            decimals: 1
+            none_in_law: omit
+        chart:
+          form: none
       - id: account-opening
         name: Opening a bank account
         description: Rules on bank accounts for new residents and non-residents; a legal right to a basic account.
@@ -873,6 +1001,10 @@ criteria:
           threshold:
             type: amount
             per: per transfer
+            ends:
+              - code: from-first-unit
+                label: Applies from the first unit
+                end: low
         chart:
           form: count
           field: answer
@@ -920,6 +1052,22 @@ criteria:
           question: Do courts and officials follow the law?
           more:
             - vdem_rule_of_law
+      - id: property-rights
+        name: Property rights
+        description: An expert-coded index of how well private property is protected.
+        kind: orientation
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: points
+            unit_words: points on a scale from 0 to 1
+            decimals: 2
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: Is private property safe?
       - id: expropriation-record
         name: Expropriation record
         description: Dated events since 2000 in which the state froze, devalued, converted or seized private money or assets.
@@ -1132,10 +1280,39 @@ criteria:
             unit_words: price level of household spending, where the world average is 100
             decimals: 0
             none_in_law: omit
+          housing:
+            type: number
+            unit: index
+            unit_words: price level of housing, water, electricity and fuels, where the world average is 100
+            decimals: 0
+            none_in_law: omit
+          food:
+            type: number
+            unit: index
+            unit_words: price level of food and non-alcoholic drinks, where the world average is 100
+            decimals: 0
+            none_in_law: omit
+          health:
+            type: number
+            unit: index
+            unit_words: price level of health, where the world average is 100
+            decimals: 0
+            none_in_law: omit
+          education:
+            type: number
+            unit: index
+            unit_words: price level of education, where the world average is 100
+            decimals: 0
+            none_in_law: omit
         chart:
           form: strip
           field: figure
           question: How expensive is daily life?
+          more:
+            - housing
+            - food
+            - health
+            - education
       - id: housing-cost
         name: Housing cost
         description: Rent and purchase price series where a public one exists.
@@ -1619,6 +1796,46 @@ criteria:
           question: How much corruption is there?
           more:
             - ti_cpi
+      - id: governance-quality
+        name: Quality of government
+        description: Expert assessments of how well rules are made and applied and how well public services work.
+        kind: orientation
+        speed: bulk
+        fields:
+          regulatory_quality:
+            type: number
+            unit: points
+            unit_words: points on a scale from about −2.5 to 2.5
+            decimals: 2
+            none_in_law: omit
+          government_effectiveness:
+            type: number
+            unit: points
+            unit_words: points on a scale from about −2.5 to 2.5
+            decimals: 2
+            none_in_law: omit
+        chart:
+          form: strip
+          field: regulatory_quality
+          question: How well are rules made and applied?
+          more:
+            - government_effectiveness
+      - id: population
+        name: Population
+        description: The mid-year population.
+        kind: orientation
+        speed: bulk
+        fields:
+          figure:
+            type: number
+            unit: count
+            unit_words: people
+            decimals: 0
+            none_in_law: omit
+        chart:
+          form: strip
+          field: figure
+          question: How many people live here?
       - id: association-religion-freedom
         name: Freedom of association and religion
         description: Constitutional guarantees and statutory limits.

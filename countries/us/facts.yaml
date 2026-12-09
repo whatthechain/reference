@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-08) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-09) for the reference (ADR-193 of the platform).
 product_id: countries/us
 profile:
   official_name: United States of America
@@ -379,19 +379,23 @@ criteria:
     licensed-providers:
       status: found
       summary:
-        In the United States there is no single federal register of crypto-asset service providers; on 2026-11-26 New
-        York's Department of Financial Services lists 39 regulated virtual currency entities (15 virtual currency and money
-        transmitter licences, 11 virtual currency licences, 13 limited purpose trust charters), counted by a desk script.
+        In the United States no single federal register of crypto-asset service providers was found; on 2026-12-09
+        New York's Department of Financial Services lists 40 regulated virtual currency entities (15 virtual currency and
+        money transmitter licences, 12 virtual currency licences, 13 limited purpose trust charters), a count for New York
+        only.
       value:
         register:
           name: New York Department of Financial Services, regulated virtual currency entities
-          date: '2026-11-26'
-          entries: 39
+          date: '2026-12-09'
+          entries: 40
           vc_and_money_transmitter_licences: 15
-          vc_licence: 11
+          vc_licence: 12
           limited_purpose_trust_charter: 13
+          latest_grant: 2026-11
           scope: New York only
-          counted_by: desk script runs/2026-11-19/batch1/us-d/scripts/count_nydfs.py over one download (not by hand)
+          counted_by:
+            fetch-tool read of the page's table, names listed per category (the desk script's download was refused,
+            HTTP 403)
         federal_register: FinCEN money services business registrant search not queried (search form, no count published)
       subnational:
         units: states and DC
@@ -402,13 +406,13 @@ criteria:
         basis: read
         values:
           - unit: NY
-            value: 39 regulated virtual currency entities (2026-11-26)
+            value: 40 regulated virtual currency entities (2026-12-09)
             evidence:
-              - ev-601
+              - ev-1212
       evidence:
-        - ev-601
+        - ev-1212
       independent_sources: 1
-      checked_on: '2026-11-26'
+      checked_on: '2026-12-09'
     bank-access:
       status: found
       summary:
@@ -868,6 +872,36 @@ criteria:
           37 % over USD 640,600 (unmarried) / USD 768,700 (joint), 2026 on taxable pensions and ordinary investment
           income; long-term gains and qualified dividends at 0 %, 15 %, 20 %; net investment income tax 3.8 %
       fields:
+        bands:
+          period: 2026
+          currency: USD
+          scope_key: employed
+          steps:
+            - from: 0
+              rate: 10
+            - from: 12400
+              rate: 12
+              note: over USD 12,400
+            - from: 50400
+              rate: 22
+              note: over USD 50,400
+            - from: 105700
+              rate: 24
+              note: over USD 105,700
+            - from: 201775
+              rate: 32
+              note: over USD 201,775
+            - from: 256225
+              rate: 35
+              note: over USD 256,225
+            - from: 640600
+              rate: 37
+              note: over USD 640,600
+          note:
+            'Coverage: federal only. Unmarried individuals other than surviving spouses and heads of households (single
+            filer), taxable years beginning in 2026, Rev. Proc. 2025-32 § 4.01 Table 3 (IRC § 1(j)(2)(C)). Federal income
+            tax only: states and some cities levy their own income taxes. Net investment income tax and additional Medicare
+            tax are not in these bands.'
         top_rate:
           value: 37
           period: 2026
@@ -955,6 +989,7 @@ criteria:
         - ev-1014
         - ev-1015
         - ev-1016
+        - ev-1213
       independent_sources: 2
       checked_on: '2026-11-20'
     capital-gains-securities:
@@ -1036,6 +1071,22 @@ criteria:
           allowance: annual exclusion USD 19,000 per recipient (2026); basic exclusion USD 15,000,000 per transferor (2026)
           rates: up to 40 % above USD 1,000,000 of taxable transfers in the rate table
         taxpayer: the transferor or the estate
+      fields:
+        child_allowance:
+          amount: 15000000
+          currency: USD
+          per: per transferor (basic exclusion)
+          period: 2026
+          note:
+            federal estate and gift tax; no separate allowance for children was found; gifts to a child excluded up to
+            USD 19,000 a year per recipient; state death and gift taxes (24 of 51 units) not included
+        spouse_allowance:
+          end: exempt
+          period: 2026
+          coverage: federal-only
+          note:
+            transfers to a citizen spouse deductible without limit; for a non-citizen spouse only through a qualified
+            domestic trust, gifts excluded up to USD 194,000 a year
       in_force_from:
         exclusion-amounts-2026: '2026-01-01'
         rate-table: null
@@ -1169,7 +1220,7 @@ criteria:
       evidence:
         - ev-1134
       independent_sources: 0
-      checked_on: '2026-11-27'
+      checked_on: '2026-12-09'
     exit-tax:
       status: found
       summary:
@@ -1304,6 +1355,16 @@ criteria:
         - ev-951
       independent_sources: 1
       checked_on: '2026-11-19'
+    wage-tax:
+      status: not_found
+      summary:
+        'No value is recorded for the United States: the publisher refused the download of Taxing Wages (series AV_RITEESSC)
+        on 2026-12-09.'
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-09'
     tax-treaties:
       status: found
       summary:
@@ -1428,6 +1489,11 @@ criteria:
           financial_institutions: currency transactions of more than USD 10,000 (31 U.S.C. 5313; 31 CFR 1010.311)
           trade_or_business: receipts of more than USD 10,000 in coins or currency (31 U.S.C. 5331; 26 U.S.C. 6050I)
       fields:
+        limit:
+          end: no-general-limit
+          period: 2026
+          coverage: federal-only
+          note: federal statutes read; USD 10,000 is a reporting threshold, not a limit
         answer: no-general-limit
       in_force_not_later_than: '2026-11-20'
       subnational: null
@@ -1639,6 +1705,96 @@ criteria:
         - ev-952
       independent_sources: 1
       checked_on: '2026-11-26'
+    account-ownership:
+      status: found
+      summary:
+        In the United States, the share of people aged 15 and over with an account at a financial institution or with
+        a mobile-money provider was 97.0 % in 2024 (World Development Indicators).
+      value: 97.023
+      fields:
+        share:
+          value: 97.023
+          period: 2024
+          coverage: national
+      data_year: 2024
+      subnational: null
+      evidence:
+        - ev-1201
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    currency-10y:
+      status: found
+      summary:
+        In the United States, the official exchange rate, in local currency units per US dollar, averaged 1.000 in
+        2016, 1.000 in 2017, 1.000 in 2018, 1.000 in 2019, 1.000 in 2020, 1.000 in 2021, 1.000 in 2022, 1.000 in 2023, 1.000
+        in 2024, 1.000 in 2025 (World Development Indicators).
+      value:
+        '2016': 1.0
+        '2017': 1.0
+        '2018': 1.0
+        '2019': 1.0
+        '2020': 1.0
+        '2021': 1.0
+        '2022': 1.0
+        '2023': 1.0
+        '2024': 1.0
+        '2025': 1.0
+      fields:
+        history:
+          series:
+            '2016': 1.0
+            '2017': 1.0
+            '2018': 1.0
+            '2019': 1.0
+            '2020': 1.0
+            '2021': 1.0
+            '2022': 1.0
+            '2023': 1.0
+            '2024': 1.0
+            '2025': 1.0
+        ten_year_change:
+          value: 0.0
+          period: 2025
+          coverage: national
+          note: 2016 to 2025
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1202
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    money-growth:
+      status: found
+      summary: In the United States, broad money was 6.0 % more than a year before in 2025 (World Development Indicators).
+      value: 6.044
+      fields:
+        figure:
+          value: 6.044
+          period: 2025
+          coverage: national
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1203
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    real-interest-rate:
+      status: found
+      summary:
+        In the United States, the real interest rate (lending rate adjusted for inflation by the GDP deflator) was
+        -1.3 % in 2021 (World Development Indicators).
+      value: -1.256
+      fields:
+        figure:
+          value: -1.256
+          period: 2021
+          coverage: national
+      data_year: 2021
+      subnational: null
+      evidence:
+        - ev-1204
+      independent_sources: 1
+      checked_on: '2026-12-09'
     account-opening:
       status: found
       summary:
@@ -1918,6 +2074,21 @@ criteria:
         - ev-954
       independent_sources: 2
       checked_on: '2026-11-19'
+    property-rights:
+      status: found
+      summary: In the United States, the V-Dem property rights index (scale 0 to 1) was 0.844 in 2025 (V-Dem Dataset v16 (country-year)).
+      value: 0.844
+      fields:
+        figure:
+          value: 0.844
+          period: 2025
+          coverage: national
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1205
+      independent_sources: 1
+      checked_on: '2026-12-09'
     expropriation-record:
       status: found
       summary:
@@ -2849,19 +3020,79 @@ criteria:
       status: found
       summary:
         In the United States, the price level index for household consumption (world = 100) was 152.0 in 2021 (International
-        Comparison Program (ICP) 2021).
-      value: 152.021
+        Comparison Program (ICP) 2021). In the United States, the price level index for housing, water, electricity, gas and
+        other fuels (world = 100) was 214.6 in 2021 (International Comparison Program (ICP) 2021). In the United States, the
+        price level index for food and non-alcoholic beverages (world = 100) was 116.5 in 2021 (International Comparison Program
+        (ICP) 2021). In the United States, the price level index for health (world = 100) was 207.9 in 2021 (International
+        Comparison Program (ICP) 2021). In the United States, the price level index for education (world = 100) was 254.7
+        in 2021 (International Comparison Program (ICP) 2021).
+      value:
+        price_level_index:
+          value: 152.021
+          year: 2021
+          unit: index, world = 100
+          series: 9100000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_housing:
+          value: 214.62
+          year: 2021
+          unit: index, world = 100
+          series: 9060000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_food:
+          value: 116.516
+          year: 2021
+          unit: index, world = 100
+          series: 1101000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_health:
+          value: 207.91
+          year: 2021
+          unit: index, world = 100
+          series: 9080000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_education:
+          value: 254.723
+          year: 2021
+          unit: index, world = 100
+          series: 9120000/PX.WL
+          source: src-worldbank-icp-2021
       fields:
         figure:
           value: 152.021
           period: 2021
           coverage: national
-      data_year: 2021
+        housing:
+          value: 214.62
+          period: 2021
+          coverage: national
+        food:
+          value: 116.516
+          period: 2021
+          coverage: national
+        health:
+          value: 207.91
+          period: 2021
+          coverage: national
+        education:
+          value: 254.723
+          period: 2021
+          coverage: national
+      data_year:
+        price_level_index: 2021
+        price_level_housing: 2021
+        price_level_food: 2021
+        price_level_health: 2021
+        price_level_education: 2021
       subnational: null
       evidence:
         - ev-955
+        - ev-1208
+        - ev-1209
+        - ev-1210
+        - ev-1211
       independent_sources: 1
-      checked_on: '2026-11-19'
+      checked_on: '2026-12-09'
     housing-cost:
       status: found
       summary:
@@ -3833,9 +4064,9 @@ criteria:
     licensed-companies:
       status: found
       summary:
-        The United States has no single federal register of crypto-asset service providers; on 2026-11-26 New York's
-        Department of Financial Services lists 39 regulated virtual currency entities (15 virtual currency and money transmitter
-        licences, 13 limited purpose trust charters, 11 virtual currency licences). At federal level, the OCC announced on
+        The United States has no single federal register of crypto-asset service providers; on 2026-12-09 New York's
+        Department of Financial Services lists 40 regulated virtual currency entities (15 virtual currency and money transmitter
+        licences, 13 limited purpose trust charters, 12 virtual currency licences). At federal level, the OCC announced on
         12 December 2025 conditional approval of five national trust bank charters, two of them for institutions with 'Digital
         Currency' or 'Digital Assets' in their names; New York is the one state read. In California, the DFPI lists 113 companies
         whose applications under the Digital Financial Assets Law (licence or completed application required from 1 July 2026)
@@ -3843,13 +4074,15 @@ criteria:
       value:
         federal_register: null
         ny_dfs_register:
-          date: '2026-11-26'
-          entries: 39
+          date: '2026-12-09'
+          entries: 40
           vc_and_money_transmitter_licences: 15
           limited_purpose_trust_charter: 13
-          vc_licence: 11
-          latest_grant: 2026-07
-          counted_by: desk script over the page text (not by hand)
+          vc_licence: 12
+          latest_grant: 2026-11
+          counted_by:
+            fetch-tool read of the page's table, names listed per category (the desk script's download was refused,
+            HTTP 403)
           scope: New York only
         occ_conditional_trust_charters_2025_12_12:
           conditional_approvals: 5
@@ -3872,18 +4105,18 @@ criteria:
             evidence:
               - ev-1060
           - unit: NY
-            value: 39 regulated virtual currency entities
+            value: 40 regulated virtual currency entities (2026-12-09)
             evidence:
-              - ev-601
+              - ev-1212
         note:
           Two units read (CA applicants and NY regulated entities, not the same measure); Texas (HTTP 404) not read. No
           range across states is implied.
       evidence:
-        - ev-601
+        - ev-1212
         - ev-602
         - ev-1060
       independent_sources: 2
-      checked_on: '2026-11-27'
+      checked_on: '2026-12-09'
     research-presence:
       status: found
       summary:
@@ -4425,6 +4658,57 @@ criteria:
         - ev-975
       independent_sources: 2
       checked_on: '2026-11-19'
+    governance-quality:
+      status: found
+      summary:
+        In the United States, the World Bank WGI regulatory quality estimate (scale about -2.5 to +2.5) was 1.01 in
+        2025 and the World Bank WGI government effectiveness estimate (scale about -2.5 to +2.5) was 1.19 in 2025 (Worldwide
+        Governance Indicators).
+      value:
+        wgi_regulatory_quality:
+          value: 1.006
+          year: 2025
+          unit: governance estimate, about -2.5 to +2.5
+          series: RQ.EST
+          source: src-worldbank-wgi
+        wgi_government_effectiveness:
+          value: 1.191
+          year: 2025
+          unit: governance estimate, about -2.5 to +2.5
+          series: GE.EST
+          source: src-worldbank-wgi
+      fields:
+        regulatory_quality:
+          value: 1.006
+          period: 2025
+          coverage: national
+        government_effectiveness:
+          value: 1.191
+          period: 2025
+          coverage: national
+      data_year:
+        wgi_regulatory_quality: 2025
+        wgi_government_effectiveness: 2025
+      subnational: null
+      evidence:
+        - ev-1206
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    population:
+      status: found
+      summary: In the United States, the mid-year population was 341,784,857 people in 2025 (World Development Indicators).
+      value: 341784857.0
+      fields:
+        figure:
+          value: 341784857.0
+          period: 2025
+          coverage: national
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1207
+      independent_sources: 1
+      checked_on: '2026-12-09'
     association-religion-freedom:
       status: found
       summary:

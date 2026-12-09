@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-08) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-09) for the reference (ADR-193 of the platform).
 product_id: countries/es
 profile:
   official_name: Reino de España
@@ -358,6 +358,10 @@ criteria:
             authorisation without a separate CASP authorisation, if they notify their home competent authority at least 40
             working days before the first service.
       fields:
+        serving_from_elsewhere:
+          value: 202
+          period: '2026-11-26'
+          coverage: national
         entries:
           value: 17
           period: '2026-11-26'
@@ -817,6 +821,35 @@ criteria:
           'pensions: general scale as income from work; savings income (interest, dividends, gains on transfers):
           19 % to 30 %'
       fields:
+        bands:
+          period: 2026
+          currency: EUR
+          scope_key: employed
+          steps:
+            - from: 0
+              rate: 9.5
+            - from: 12450
+              rate: 12
+              note: cuota EUR 1,182.75 at EUR 12,450
+            - from: 20200
+              rate: 15
+              note: cuota EUR 2,112.75 at EUR 20,200
+            - from: 35200
+              rate: 18.5
+              note: cuota EUR 4,362.75 at EUR 35,200
+            - from: 60000
+              rate: 22.5
+              note: cuota EUR 8,950.75 at EUR 60,000
+            - from: 300000
+              rate: 24.5
+              note: cuota EUR 62,950.75 at EUR 300,000
+          note:
+            'Coverage: the state half of the scale only. State scale of the general taxable base only (escala estatal,
+            Art. 63.1.1º Ley 35/2006, wording of Ley 11/2020, in force since 1 January 2021); applies regardless of the place
+            of residence. Each autonomous community adds its own scale (the autonomous half), so the total marginal rate is
+            about twice these figures and differs by community; the Basque Country and Navarre apply their own foral income
+            tax. The scale is applied to the general taxable base and then, separately, to the personal and family minimum,
+            and the second amount is deducted (Art. 63.1.2º). Savings income has its own scale.'
         top_rate:
           period: 2025
           coverage: range
@@ -957,6 +990,8 @@ criteria:
         - ev-156
         - ev-157
         - ev-158
+        - ev-1211
+        - ev-1212
       independent_sources: 2
       checked_on: '2026-11-20'
     capital-gains-securities:
@@ -1500,6 +1535,16 @@ criteria:
         - ev-951
       independent_sources: 1
       checked_on: '2026-11-19'
+    wage-tax:
+      status: not_found
+      summary:
+        'No value is recorded for Spain: the publisher refused the download of Taxing Wages (series AV_RITEESSC) on
+        2026-12-09.'
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-09'
     tax-treaties:
       status: found
       summary:
@@ -1872,6 +1917,102 @@ criteria:
         - ev-952
       independent_sources: 1
       checked_on: '2026-11-19'
+    account-ownership:
+      status: found
+      summary:
+        In Spain, the share of people aged 15 and over with an account at a financial institution or with a mobile-money
+        provider was 98.4 % in 2024 (World Development Indicators).
+      value: 98.381
+      fields:
+        share:
+          value: 98.381
+          period: 2024
+          coverage: national
+      data_year: 2024
+      subnational: null
+      evidence:
+        - ev-1201
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    currency-10y:
+      status: found
+      summary:
+        In Spain, the official exchange rate, in local currency units per US dollar, averaged 0.903 in 2016, 0.885
+        in 2017, 0.847 in 2018, 0.893 in 2019, 0.876 in 2020, 0.845 in 2021, 0.950 in 2022, 0.925 in 2023, 0.924 in 2024,
+        0.885 in 2025 (World Development Indicators).
+      value:
+        '2016': 0.903
+        '2017': 0.885
+        '2018': 0.847
+        '2019': 0.893
+        '2020': 0.876
+        '2021': 0.845
+        '2022': 0.95
+        '2023': 0.925
+        '2024': 0.924
+        '2025': 0.885
+      fields:
+        history:
+          series:
+            '2016': 0.903
+            '2017': 0.885
+            '2018': 0.847
+            '2019': 0.893
+            '2020': 0.876
+            '2021': 0.845
+            '2022': 0.95
+            '2023': 0.925
+            '2024': 0.924
+            '2025': 0.885
+        ten_year_change:
+          value: -2.0
+          period: 2025
+          coverage: national
+          note: 2016 to 2025
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1202
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    money-growth:
+      status: found
+      summary:
+        In Spain, the euro area's money stock M3 (December, twelve-month growth) was 2.9 % more than a year before
+        in 2025 (ECB Data Portal).
+      value:
+        broad_money_growth:
+          value: null
+          year: null
+          unit: annual % change of broad money
+          series: FM.LBL.BMNY.ZG
+          source: src-worldbank-wdi
+        euro_area_money_growth:
+          value: 2.864
+          year: 2025
+          unit: annual % change of euro-area M3, December
+          series: BSI.M.U2.Y.V.M30.X.I.U2.2300.Z01.A
+          source: src-ecb-monetary-aggregates
+      fields:
+        euro_area_money:
+          definition: euro-area-m3
+          value: 2.864
+          period: 2025
+          coverage: national
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1203
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    real-interest-rate:
+      status: not_found
+      summary: No value for Spain was found in World Development Indicators (series FR.INR.RINR), checked on 2026-12-09.
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-09'
     account-opening:
       status: found
       summary:
@@ -2046,6 +2187,11 @@ criteria:
             obtains and holds that information and, above EUR 1,000, takes adequate measures to assess whether its customer
             owns or controls the address. The regulation applies from 30 December 2024.
       fields:
+        threshold:
+          end: from-first-unit
+          period: 2026
+          coverage: national
+          note: Regulation (EU) 2023/1113 from 2024-12-30; EUR 1,000 is the self-hosted ownership check
         answer: all-amounts
       in_force_from:
         eu-regulation: '2024-12-30'
@@ -2176,6 +2322,21 @@ criteria:
         - ev-954
       independent_sources: 2
       checked_on: '2026-11-19'
+    property-rights:
+      status: found
+      summary: In Spain, the V-Dem property rights index (scale 0 to 1) was 0.954 in 2025 (V-Dem Dataset v16 (country-year)).
+      value: 0.954
+      fields:
+        figure:
+          value: 0.954
+          period: 2025
+          coverage: national
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1204
+      independent_sources: 1
+      checked_on: '2026-12-09'
     expropriation-record:
       status: found
       summary:
@@ -2942,19 +3103,78 @@ criteria:
       status: found
       summary:
         In Spain, the price level index for household consumption (world = 100) was 118.8 in 2021 (International Comparison
-        Program (ICP) 2021).
-      value: 118.766
+        Program (ICP) 2021). In Spain, the price level index for housing, water, electricity, gas and other fuels (world =
+        100) was 148.5 in 2021 (International Comparison Program (ICP) 2021). In Spain, the price level index for food and
+        non-alcoholic beverages (world = 100) was 114.5 in 2021 (International Comparison Program (ICP) 2021). In Spain, the
+        price level index for health (world = 100) was 122.8 in 2021 (International Comparison Program (ICP) 2021). In Spain,
+        the price level index for education (world = 100) was 105.1 in 2021 (International Comparison Program (ICP) 2021).
+      value:
+        price_level_index:
+          value: 118.766
+          year: 2021
+          unit: index, world = 100
+          series: 9100000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_housing:
+          value: 148.489
+          year: 2021
+          unit: index, world = 100
+          series: 9060000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_food:
+          value: 114.499
+          year: 2021
+          unit: index, world = 100
+          series: 1101000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_health:
+          value: 122.812
+          year: 2021
+          unit: index, world = 100
+          series: 9080000/PX.WL
+          source: src-worldbank-icp-2021
+        price_level_education:
+          value: 105.12
+          year: 2021
+          unit: index, world = 100
+          series: 9120000/PX.WL
+          source: src-worldbank-icp-2021
       fields:
         figure:
           value: 118.766
           period: 2021
           coverage: national
-      data_year: 2021
+        housing:
+          value: 148.489
+          period: 2021
+          coverage: national
+        food:
+          value: 114.499
+          period: 2021
+          coverage: national
+        health:
+          value: 122.812
+          period: 2021
+          coverage: national
+        education:
+          value: 105.12
+          period: 2021
+          coverage: national
+      data_year:
+        price_level_index: 2021
+        price_level_housing: 2021
+        price_level_food: 2021
+        price_level_health: 2021
+        price_level_education: 2021
       subnational: null
       evidence:
         - ev-955
+        - ev-1207
+        - ev-1208
+        - ev-1209
+        - ev-1210
       independent_sources: 1
-      checked_on: '2026-11-19'
+      checked_on: '2026-12-09'
     housing-cost:
       status: found
       summary:
@@ -4386,6 +4606,57 @@ criteria:
         - ev-975
       independent_sources: 2
       checked_on: '2026-11-19'
+    governance-quality:
+      status: found
+      summary:
+        In Spain, the World Bank WGI regulatory quality estimate (scale about -2.5 to +2.5) was 0.42 in 2025 and the
+        World Bank WGI government effectiveness estimate (scale about -2.5 to +2.5) was 1.13 in 2025 (Worldwide Governance
+        Indicators).
+      value:
+        wgi_regulatory_quality:
+          value: 0.419
+          year: 2025
+          unit: governance estimate, about -2.5 to +2.5
+          series: RQ.EST
+          source: src-worldbank-wgi
+        wgi_government_effectiveness:
+          value: 1.13
+          year: 2025
+          unit: governance estimate, about -2.5 to +2.5
+          series: GE.EST
+          source: src-worldbank-wgi
+      fields:
+        regulatory_quality:
+          value: 0.419
+          period: 2025
+          coverage: national
+        government_effectiveness:
+          value: 1.13
+          period: 2025
+          coverage: national
+      data_year:
+        wgi_regulatory_quality: 2025
+        wgi_government_effectiveness: 2025
+      subnational: null
+      evidence:
+        - ev-1205
+      independent_sources: 1
+      checked_on: '2026-12-09'
+    population:
+      status: found
+      summary: In Spain, the mid-year population was 49,355,143 people in 2025 (World Development Indicators).
+      value: 49355143.0
+      fields:
+        figure:
+          value: 49355143.0
+          period: 2025
+          coverage: national
+      data_year: 2025
+      subnational: null
+      evidence:
+        - ev-1206
+      independent_sources: 1
+      checked_on: '2026-12-09'
     association-religion-freedom:
       status: found
       summary:
