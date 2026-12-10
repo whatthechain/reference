@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-09) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-10) for the reference (ADR-193 of the platform).
 version: 1.0.0
 criteria:
   - id: legal-status
@@ -39,6 +39,8 @@ criteria:
                 label: Legal tender
               - code: by-agreement
                 label: Allowed where both sides agree
+              - code: not-prohibited
+                label: Not prohibited, no rule on payments
               - code: restricted
                 label: Restricted
               - code: prohibited
@@ -589,6 +591,8 @@ criteria:
                 label: Income from the country only
               - code: remittance
                 label: Foreign income when brought in
+              - code: split
+                label: Worldwide for some residents, foreign income when brought in for others
         chart:
           form: count
           field: answer
@@ -607,6 +611,8 @@ criteria:
                 label: Yes, by citizenship
               - code: by-residence
                 label: No, by residence
+              - code: by-source
+                label: No, only income from the country is taxed
         chart:
           form: count
           field: answer
@@ -737,6 +743,8 @@ criteria:
                 label: Shared with other countries
               - code: pegged
                 label: Tied to another currency
+              - code: managed-band
+                label: Managed against a basket of currencies
               - code: foreign-currency
                 label: Another country's currency
         chart:
@@ -1656,10 +1664,18 @@ criteria:
             unit_words: '% of profit'
             decimals: 1
             none_in_law: omit
+          small_business_rate:
+            type: number
+            unit: percent
+            unit_words: '% of profit up to the small business limit'
+            decimals: 1
+            none_in_law: omit
         chart:
           form: strip
           field: rate
           question: What tax do companies pay on profit?
+          tooltip:
+            - small_business_rate
       - id: business-banking
         name: Banking for crypto companies
         description: Supervisory statements on accounts for crypto companies.
@@ -1881,6 +1897,8 @@ criteria:
                 label: Yes, by citizens' initiative
               - code: referendum-only
                 label: Only by referendum others call
+              - code: repeal-vote
+                label: Only to repeal a law already passed
               - code: none-national
                 label: No national vote
         chart:
@@ -1999,6 +2017,8 @@ criteria:
                 label: 'Yes'
               - code: no-state-church
                 label: 'No'
+              - code: official-religion
+                label: An official religion, no established church
               - code: varies
                 label: Varies by region
         chart:
@@ -2208,3 +2228,121 @@ criteria:
           form: strip
           field: figure
           question: What does the state pay to borrow for ten years?
+shared_records:
+  eu:
+    mica:
+      name: The EU crypto-asset rulebook (MiCA)
+      description: 'Regulation (EU) 2023/1114: who it covers and what it requires of issuers and service providers.'
+    mica-stablecoin-issuers:
+      name: Stablecoin issuers under MiCA
+      description: Who may offer e-money and asset-referenced tokens to the public in the EU.
+    mica-emt-non-member-currency:
+      name: Tokens in a non-EU currency
+      description: Limits on asset-referenced and e-money tokens denominated in a currency that is not an EU currency.
+    mica-retail-rules:
+      name: Retail protections under MiCA
+      description: Withdrawal rights and other protections for retail holders buying crypto-assets in the EU.
+    mica-decentralised-services:
+      name: Fully decentralised services
+      description: Whether MiCA covers crypto-asset services provided without any intermediary.
+    transfer-of-funds-regulation:
+      name: The EU travel rule for crypto transfers
+      description: 'Regulation (EU) 2023/1113: originator and beneficiary information on crypto-asset transfers.'
+    amlr-anonymous-accounts:
+      name: Ban on anonymous accounts
+      description: 'Regulation (EU) 2024/1624: anonymous accounts and anonymous crypto-asset accounts.'
+    amlr-cash-limit:
+      name: EU cash payment limit
+      description: 'Regulation (EU) 2024/1624: the EU-wide limit on cash payments for goods and services.'
+    digital-euro-proposal:
+      name: Digital euro proposal
+      description: The state of the proposed regulation establishing a digital euro.
+    legal-tender-cash-proposal:
+      name: Legal tender of euro cash proposal
+      description: The state of the proposed regulation on the legal tender of euro banknotes and coins.
+    euro-legal-tender:
+      name: The euro as legal tender
+      description: The legal-tender status of euro banknotes and coins in the euro area.
+    euro-exchange-rate-policy:
+      name: Euro exchange rate policy
+      description: "How the euro's exchange rate is managed: no target, foreign exchange operations by the Eurosystem."
+    tfeu-capital-movements:
+      name: Free movement of capital in the EU
+      description: Article 63 TFEU on restrictions on capital movements and payments.
+    eu-citizen-travel:
+      name: Travel for EU citizens
+      description: Where EU nationals may travel with a passport or identity card.
+    gdpr:
+      name: EU data protection (GDPR)
+      description: Regulation (EU) 2016/679 on the processing of personal data.
+    dac8:
+      name: Crypto reporting to tax authorities (DAC8)
+      description: 'Directive (EU) 2023/2226: reporting by crypto-asset service providers and exchange between tax authorities.'
+    free-movement-directive:
+      name: Free movement of EU citizens
+      description: 'Directive 2004/38/EC: residence rights of Union citizens and their families in another Member State.'
+    mica-transitional-period:
+      name: MiCA transitional period
+      description: How long providers authorised under national law may continue before MiCA authorisation.
+    mica-art-60-notification:
+      name: Notification by licensed firms
+      description: 'Article 60 MiCA: banks and other licensed firms providing crypto-asset services after notification.'
+    mica-product-intervention:
+      name: EU product intervention powers
+      description: ESMA and EBA powers to prohibit or restrict crypto-asset products and services.
+    eu-visa-list:
+      name: Schengen visa list
+      description: 'Regulation (EU) 2018/1806: which nationals need a visa for short stays.'
+    etias:
+      name: ETIAS travel authorisation
+      description: 'Regulation (EU) 2018/1240: the travel authorisation for visa-exempt third-country nationals.'
+    eu-cash-controls:
+      name: Cash declarations at EU borders
+      description: 'Regulation (EU) 2018/1672: declaring cash of EUR 10,000 or more when entering or leaving the EU.'
+    deposit-guarantee-directive:
+      name: EU deposit guarantee
+      description: 'Directive 2014/49/EU: protection of deposits up to EUR 100,000 per depositor and bank.'
+    withdrawal-agreement-residence:
+      name: Residence of UK nationals after Brexit
+      description: Part Two of the EU-UK Withdrawal Agreement on residence rights.
+    social-security-coordination-scope:
+      name: EU social security coordination
+      description: 'Regulations (EC) No 883/2004 and 987/2009: whom the coordination covers.'
+    social-security-applicable-legislation:
+      name: Which country's social security applies
+      description: The rule of one applicable legislation at a time under Regulation (EC) No 883/2004.
+    social-security-telework-framework-agreement:
+      name: Cross-border telework agreement
+      description: The multilateral framework agreement on habitual cross-border telework.
+    social-security-sickness-residence:
+      name: Health care when living in another state
+      description: Benefits in kind for insured persons residing in another Member State.
+    social-security-family-benefits:
+      name: Family benefits across borders
+      description: Family benefits for family members living in another Member State.
+    eu-asset-freeze:
+      name: EU asset freezes
+      description: Council Regulation (EU) No 269/2014 and the freezing of listed persons' funds.
+    casp-register:
+      name: EU register of crypto-asset service providers
+      description:
+        The ESMA interim MiCA register counted per EU and EEA home state, with each state's population for counts
+        per million people, and the firms authorised under Article 63.
+      fields:
+        by_home_state:
+          type: table
+          columns:
+            - home_state
+            - entries
+            - authorised
+            - notified
+            - basis_not_stated
+            - serving_from_elsewhere
+            - population
+            - population_year
+        authorised_firms:
+          type: list
+          items:
+            - name
+            - lei
+            - home_state
