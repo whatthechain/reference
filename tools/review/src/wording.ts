@@ -69,9 +69,16 @@ export const FIELD_RULES: readonly FieldRule[] = [
     fields: [
       p('rated_offer'),
       p('criteria.*.rationale'),
+      p('criteria.*.reasons.*.headline'),
       p('criteria.*.reasons.*.reason'),
       p('criteria.*.reasons.*.not_higher'),
     ],
+  },
+  // An offer fact's line under its name (PP-M3 of the platform), at any depth of the sections
+  // and of `by_market`. Every other offer field is a status word, a value, a name or a URL.
+  {
+    file: /^products\/[^/]+\/[^/]+\/offer\.yaml$/,
+    fields: [p('*.*.detail'), p('*.*.*.detail'), p('*.*.*.*.detail'), p('*.*.*.*.*.detail')],
   },
   {
     file: /^products\/[^/]+\/[^/]+\/evidence\.yaml$/,

@@ -141,7 +141,16 @@ const scopeTail = {
   /** Only with `scope: region`; without it the region is not named ("eligible countries"). */
   region: offerRegionSchema.optional(),
 };
-const factTail = { checked_on: dateSchema, evidence: evidenceRefs };
+/** A fact's line under its name on the product page ("30 assets, daily to monthly"; PP-M3). */
+export const FACT_DETAIL_MAX = 80;
+const factTail = {
+  /** Shown under the fact; the desk's `note` stays desk-only and is refused. */
+  detail: textSchema
+    .max(FACT_DETAIL_MAX, { error: `must be at most ${String(FACT_DETAIL_MAX)} characters` })
+    .optional(),
+  checked_on: dateSchema,
+  evidence: evidenceRefs,
+};
 const statusTail = {
   ...scopeTail,
   /** Only with `unknown` or `not-found`. */
@@ -290,6 +299,8 @@ export const offerProfileSchema = z.strictObject({
     { symbol: assetSymbolSchema.optional() },
     { positive: ['symbol'] },
   ).optional(),
+  /** Where the provider has its head office (PP-M3): a city and an ISO code. */
+  head_office: valueFact(z.strictObject({ city: textSchema, country: jurisdictionSchema })).optional(),
   terms_url: valueFact(httpUrlSchema).optional(),
   help_url: valueFact(httpUrlSchema).optional(),
 });
@@ -339,7 +350,27 @@ export const offerCountSchema = z
     }
   });
 
+/**
+ * The desk's test assets in the rated market (PP-M3): how many it could withdraw, how many are
+ * listed but not withdrawable, and which are not listed. Counted against the desk's test list,
+ * which the method does not carry, so a fact rather than a value the platform computes.
+ */
+export const offerTestAssetsSchema = z
+  .strictObject({
+    withdrawable: countSchema,
+    listed_not_withdrawable: countSchema,
+    not_listed: uniqueList(assetSymbolSchema),
+    ...factTail,
+  })
+  .superRefine((fact, ctx) => {
+    checkLeaf(fact as unknown as LeafInput, ctx);
+    if (fact.withdrawable + fact.listed_not_withdrawable + fact.not_listed.length === 0) {
+      ctx.addIssue({ code: 'custom', message: 'must count at least one test asset', path: [] });
+    }
+  });
+
 export const offerBreadthSchema = z.strictObject({
+  test_assets: offerTestAssetsSchema.optional(),
   spot_assets: offerCountSchema.optional(),
   spot_pairs: offerCountSchema.optional(),
   fiat_currencies: valueFact(

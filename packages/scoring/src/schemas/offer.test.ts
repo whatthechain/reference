@@ -315,6 +315,48 @@ describe('offer: refusals', () => {
     ]);
   });
 
+  it('takes a detail line, the head office and test assets (PP-M3), within their limits', () => {
+    expect(
+      messages(
+        offer({
+          profile: { head_office: value({ city: 'Amsterdam', country: 'NL' }) },
+          breadth: {
+            test_assets: {
+              checked_on: DATE,
+              evidence: ['ev-1'],
+              withdrawable: 14,
+              listed_not_withdrawable: 2,
+              not_listed: ['XMR', 'ZEC'],
+            },
+          },
+          products: { recurring_buy: fact({ detail: '30 assets, daily to monthly' }) },
+        }),
+      ),
+    ).toEqual([]);
+    expect(
+      messages(
+        offer({
+          profile: { head_office: value({ city: 'Amsterdam', country: 'Netherlands' }) },
+          breadth: {
+            test_assets: {
+              checked_on: DATE,
+              withdrawable: 0,
+              listed_not_withdrawable: 0,
+              not_listed: [],
+              evidence: [],
+            },
+          },
+          products: { recurring_buy: fact({ detail: 'x'.repeat(81) }) },
+        }),
+      ),
+    ).toEqual([
+      'breadth.test_assets.evidence: must cite at least one evidence item',
+      'breadth.test_assets: must count at least one test asset',
+      'products.recurring_buy.detail: must be at most 80 characters',
+      expect.stringMatching(/^profile\.head_office\.value\.country: /),
+    ]);
+  });
+
   it('refuses duplicate rails and withdrawal fees, a deposit fee without a fee and a float fee', () => {
     const rail = fact({ rail: 'sepa', currency: 'EUR' });
     const fee = { asset: 'BTC', network: 'bitcoin', fee: '0.1', unit: 'BTC', checked_on: DATE, evidence: ['ev-1'] };

@@ -30,6 +30,19 @@ import {
 const evidenceRefs = uniqueList(evidenceIdSchema);
 const someEvidence = evidenceRefs.min(1, { error: 'must cite at least one evidence item' });
 
+const PARTIAL_DATE = /^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/;
+
+export const QUOTED_DATE_MESSAGE = "must be a quoted date ('2021', '2021-05' or '2021-05-14')";
+
+export const partialDateSchema = z
+  .string({ error: QUOTED_DATE_MESSAGE })
+  .regex(PARTIAL_DATE, { error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)' })
+  .refine((date) => date.length !== 10 || dateSchema.safeParse(date).success, {
+    error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)',
+  })
+  .meta({ description: 'ISO 8601 reduced precision: YYYY, YYYY-MM or YYYY-MM-DD (a calendar date).' });
+
+
 // ---------------------------------------------------------------------------------------------
 // product.yaml → access
 
@@ -125,8 +138,37 @@ const legalEntityShape = {
 /** A legal person (never a natural person): a name, a country and optionally its register keys. */
 export const legalEntitySchema = z.strictObject(legalEntityShape);
 
-export const CONTRACTING_ROLES = ['terms', 'fiat-funds', 'app-publisher'] as const;
+/**
+ * `service-provider`: an affiliate that provides single products of the brand under its own
+ * licence (Bitvavo Custody B.V.: lending and margin), with the `services` it provides (PP-M3).
+ */
+export const CONTRACTING_ROLES = ['terms', 'fiat-funds', 'app-publisher', 'service-provider'] as const;
 export const ALL_JURISDICTIONS = 'all';
+
+/**
+ * A licence, authorisation or registration an entity holds (PP-M3 of the platform): the regime
+ * (`mica`, `vasp-registration`, `e-money`, …), its type in words, the supervising authority, the
+ * services it covers, the register entry, since when, and the jurisdictions it is passported to.
+ * A fact with evidence, never a judgement of whether the licence suffices.
+ */
+export const licenceSchema = z
+  .strictObject({
+    regime: kebabIdSchema,
+    /** In words: "CASP authorisation", "VASP registration". */
+    type: textSchema,
+    /** The authority's name as it calls itself ("AFM", "BaFin"). */
+    supervisor: textSchema,
+    /** What the licence covers, as kebab ids (`custody`, `exchange`, `transfer`, …). */
+    services: uniqueList(kebabIdSchema).min(1, { error: 'must name at least one service' }).optional(),
+    register: registerKeySchema.optional(),
+    since: partialDateSchema.optional(),
+    /** ISO codes of the jurisdictions the licence is passported to (never the home country). */
+    passported_to: uniqueList(jurisdictionSchema)
+      .min(1, { error: 'must name at least one jurisdiction' })
+      .optional(),
+    evidence: someEvidence,
+  })
+  .meta({ description: 'A licence, authorisation or registration a contracting entity holds.' });
 
 export const contractingEntitySchema = z
   .strictObject({
@@ -136,16 +178,35 @@ export const contractingEntitySchema = z
     }),
     role: z.enum(CONTRACTING_ROLES).default('terms'),
     ...legalEntityShape,
+    /** Only with `service-provider`: the brand's products it provides (`lending`, `margin`, …). */
+    services: uniqueList(kebabIdSchema).min(1, { error: 'must name at least one service' }).optional(),
+    licences: z.array(licenceSchema).min(1, { error: 'must name at least one licence' }).optional(),
     evidence: someEvidence,
   })
   .superRefine((entry, ctx) => {
+    const issue = (path: PropertyKey[], message: string) =>
+      ctx.addIssue({ code: 'custom', message, path });
     if (entry.jurisdictions.includes(ALL_JURISDICTIONS) && entry.jurisdictions.length > 1) {
-      ctx.addIssue({
-        code: 'custom',
-        message: 'all stands alone',
-        path: ['jurisdictions'],
-      });
+      issue(['jurisdictions'], 'all stands alone');
     }
+    if (entry.role === 'service-provider' && entry.services === undefined) {
+      issue(['services'], 'required with role service-provider (the products it provides)');
+    }
+    if (entry.role !== 'service-provider' && entry.services !== undefined) {
+      issue(['services'], 'only with role service-provider');
+    }
+    const seen = new Set<string>();
+    (entry.licences ?? []).forEach((licence, index) => {
+      if (licence.passported_to?.includes(entry.country) === true) {
+        issue(
+          ['licences', index, 'passported_to'],
+          `must not name the entity's own country (${entry.country})`,
+        );
+      }
+      const key = `${licence.regime}\u0000${licence.type}\u0000${licence.supervisor}`;
+      if (seen.has(key)) issue(['licences', index], 'the same licence twice');
+      seen.add(key);
+    });
   });
 
 /** An infrastructure provider or custodian: a product of the tree, or a named legal entity. */
@@ -266,11 +327,19 @@ export function productFactEvidence(product: {
   }
   const entities = product.entities;
   if (entities !== undefined) {
-    entities.contracting.forEach((entry, index) =>
+    entities.contracting.forEach((entry, index) => {
       entry.evidence.forEach((id, i) =>
         out.push({ id, path: ['entities', 'contracting', index, 'evidence', i] }),
-      ),
-    );
+      );
+      (entry.licences ?? []).forEach((licence, l) =>
+        licence.evidence.forEach((id, i) =>
+          out.push({
+            id,
+            path: ['entities', 'contracting', index, 'licences', l, 'evidence', i],
+          }),
+        ),
+      );
+    });
     for (const role of PARTY_ROLES) {
       for (const { party, path } of partiesOf(entities, role)) {
         party.evidence.forEach((id, i) => out.push({ id, path: [...path, 'evidence', i] }));
@@ -414,7 +483,6 @@ const wholeAmount = z
  * unquoted `2021` is a number (refused here), and the release check refuses any unquoted `start` or
  * `end` (`QUOTED_DATE_MESSAGE`).
  */
-const PARTIAL_DATE = /^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/;
 
 export const DATE_PRECISIONS = ['year', 'month', 'day'] as const;
 export type DatePrecision = (typeof DATE_PRECISIONS)[number];
@@ -437,16 +505,6 @@ export function periodLastDay(date: string): string {
   const last = new Date(Date.UTC(year, month, 0)).getUTCDate();
   return `${date}-${String(last).padStart(2, '0')}`;
 }
-
-export const QUOTED_DATE_MESSAGE = "must be a quoted date ('2021', '2021-05' or '2021-05-14')";
-
-export const partialDateSchema = z
-  .string({ error: QUOTED_DATE_MESSAGE })
-  .regex(PARTIAL_DATE, { error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)' })
-  .refine((date) => date.length !== 10 || dateSchema.safeParse(date).success, {
-    error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)',
-  })
-  .meta({ description: 'ISO 8601 reduced precision: YYYY, YYYY-MM or YYYY-MM-DD (a calendar date).' });
 
 const isPartialDate = (date: unknown) => partialDateSchema.safeParse(date).success;
 

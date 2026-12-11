@@ -139,6 +139,55 @@ describe('entities', () => {
     expect(productFactEvidence({})).toEqual([]);
   });
 
+  it('takes licences per entity and an affiliate that provides single products (PP-M3)', () => {
+    const licence = (extra: Record<string, unknown> = {}) => ({
+      regime: 'mica',
+      type: 'CASP authorisation',
+      supervisor: 'AFM',
+      services: ['custody', 'exchange'],
+      register: { source: 'src-example-register', entry: 'NL-1' },
+      since: '2024-12',
+      passported_to: ['DE', 'AT'],
+      evidence: ['ev-004'],
+      ...extra,
+    });
+    const parsed = entitiesSchema.parse({
+      contracting: [
+        contracting({ country: 'NL', licences: [licence()] }),
+        contracting({
+          role: 'service-provider',
+          name: 'Example Custody B.V.',
+          country: 'NL',
+          services: ['lending', 'margin'],
+        }),
+      ],
+    });
+    expect(parsed.contracting[0]?.licences?.[0]?.since).toBe('2024-12');
+    expect(productFactEvidence({ entities: parsed }).map((ref) => ref.path.join('.'))).toEqual([
+      'entities.contracting.0.evidence.0',
+      'entities.contracting.0.licences.0.evidence.0',
+      'entities.contracting.1.evidence.0',
+    ]);
+    expect(
+      messages(entitiesSchema, {
+        contracting: [
+          contracting({
+            country: 'NL',
+            services: ['lending'],
+            licences: [licence({ passported_to: ['NL'] }), licence({ evidence: [] })],
+          }),
+          contracting({ role: 'service-provider', name: 'Other B.V.' }),
+        ],
+      }).sort(),
+    ).toEqual([
+      'contracting[0].licences[0].passported_to: must not name the entity\'s own country (NL)',
+      'contracting[0].licences[1].evidence: must cite at least one evidence item',
+      'contracting[0].licences[1]: the same licence twice',
+      'contracting[0].services: only with role service-provider',
+      'contracting[1].services: required with role service-provider (the products it provides)',
+    ]);
+  });
+
   it('accepts joint counterparties and several providers, with a path per party', () => {
     const parsed = entitiesSchema.parse({
       contracting: [

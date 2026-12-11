@@ -170,7 +170,8 @@
                 "enum": [
                   "terms",
                   "fiat-funds",
-                  "app-publisher"
+                  "app-publisher",
+                  "service-provider"
                 ]
               },
               "name": {
@@ -202,6 +203,94 @@
                   "entry"
                 ],
                 "additionalProperties": false
+              },
+              "services": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                },
+                "uniqueItems": true
+              },
+              "licences": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "regime": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "supervisor": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "services": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "uniqueItems": true
+                    },
+                    "register": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "string",
+                          "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+                        },
+                        "entry": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "entry"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "since": {
+                      "type": "string",
+                      "pattern": "^\\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\\d|3[01]))?)?$",
+                      "description": "ISO 8601 reduced precision: YYYY, YYYY-MM or YYYY-MM-DD (a calendar date)."
+                    },
+                    "passported_to": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{2}$"
+                      },
+                      "uniqueItems": true
+                    },
+                    "evidence": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                      },
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "regime",
+                    "type",
+                    "supervisor",
+                    "evidence"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A licence, authorisation or registration a contracting entity holds."
+                }
               },
               "evidence": {
                 "minItems": 1,

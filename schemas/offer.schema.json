@@ -32,6 +32,11 @@
               "minimum": 1400,
               "maximum": 2100
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -65,6 +70,11 @@
                 "payment-app",
                 "hybrid"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -119,6 +129,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -178,6 +193,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -199,12 +219,64 @@
           ],
           "additionalProperties": false
         },
+        "head_office": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "country": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                }
+              },
+              "required": [
+                "city",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "value",
+            "checked_on",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
         "terms_url": {
           "type": "object",
           "properties": {
             "value": {
               "type": "string",
               "format": "uri"
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -234,6 +306,11 @@
               "type": "string",
               "format": "uri"
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -261,6 +338,55 @@
     "breadth": {
       "type": "object",
       "properties": {
+        "test_assets": {
+          "type": "object",
+          "properties": {
+            "withdrawable": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "listed_not_withdrawable": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "not_listed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z0-9](?:[A-Z0-9.]{0,13}[A-Z0-9])?$"
+              },
+              "uniqueItems": true
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "checked_on": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "withdrawable",
+            "listed_not_withdrawable",
+            "not_listed",
+            "checked_on",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
         "spot_assets": {
           "type": "object",
           "properties": {
@@ -318,6 +444,11 @@
             "region": {
               "type": "string",
               "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -397,6 +528,11 @@
               "type": "string",
               "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -428,6 +564,11 @@
                 "pattern": "^[A-Z]{3}$"
               },
               "uniqueItems": true
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -462,6 +603,11 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 9007199254740991
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -534,6 +680,11 @@
                   "not-public"
                 ]
               },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
               "checked_on": {
                 "type": "string",
                 "format": "date",
@@ -600,6 +751,11 @@
                   "not-searched",
                   "not-public"
                 ]
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
               },
               "checked_on": {
                 "type": "string",
@@ -682,6 +838,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -753,6 +914,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -826,6 +992,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -897,6 +1068,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -970,6 +1146,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -1042,6 +1223,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -1099,6 +1285,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -1158,6 +1349,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -1215,6 +1411,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -1274,6 +1475,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -1331,6 +1537,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -1390,6 +1601,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -1447,6 +1663,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -1506,6 +1727,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -1563,6 +1789,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -1622,6 +1853,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -1679,6 +1915,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -1810,6 +2051,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -1891,6 +2137,11 @@
                 "minimum": -100,
                 "maximum": 100
               },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
               "checked_on": {
                 "type": "string",
                 "format": "date",
@@ -1937,6 +2188,11 @@
               "unit": {
                 "type": "string",
                 "pattern": "^[A-Z0-9](?:[A-Z0-9.]{0,13}[A-Z0-9])?$"
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
               },
               "checked_on": {
                 "type": "string",
@@ -1994,6 +2250,11 @@
                   "currency"
                 ],
                 "additionalProperties": false
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
               },
               "checked_on": {
                 "type": "string",
@@ -2062,6 +2323,11 @@
                 "unknown"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -2093,6 +2359,11 @@
                 "pattern": "^[a-z]{2,3}$"
               },
               "uniqueItems": true
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -2126,6 +2397,11 @@
                 "pattern": "^[a-z]{2,3}$"
               },
               "uniqueItems": true
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -2164,6 +2440,11 @@
                 ]
               },
               "uniqueItems": true
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -2270,6 +2551,11 @@
               "type": "string",
               "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -2322,6 +2608,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -2377,6 +2668,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -2430,6 +2726,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -2485,6 +2786,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -2538,6 +2844,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -2593,6 +2904,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -2647,6 +2963,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -2700,6 +3021,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -2778,6 +3104,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -2853,6 +3184,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -2955,6 +3291,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -3022,6 +3363,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -3093,6 +3439,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -3178,6 +3529,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -3289,6 +3645,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -3383,6 +3744,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -3570,6 +3936,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -3625,6 +3996,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -3679,6 +4055,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -3732,6 +4113,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -3791,6 +4177,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -3848,6 +4239,11 @@
                 "not-searched",
                 "not-public"
               ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
             },
             "checked_on": {
               "type": "string",
@@ -3927,6 +4323,11 @@
                 "not-public"
               ]
             },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
             "checked_on": {
               "type": "string",
               "format": "date",
@@ -3993,6 +4394,11 @@
                   "not-public"
                 ]
               },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
               "checked_on": {
                 "type": "string",
                 "format": "date",
@@ -4024,6 +4430,11 @@
                     "type": "integer",
                     "minimum": 1400,
                     "maximum": 2100
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -4058,6 +4469,11 @@
                       "payment-app",
                       "hybrid"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -4112,6 +4528,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -4171,6 +4592,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -4192,12 +4618,64 @@
                 ],
                 "additionalProperties": false
               },
+              "head_office": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "object",
+                    "properties": {
+                      "city": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "country": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{2}$"
+                      }
+                    },
+                    "required": [
+                      "city",
+                      "country"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "checked_on": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "value",
+                  "checked_on",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
               "terms_url": {
                 "type": "object",
                 "properties": {
                   "value": {
                     "type": "string",
                     "format": "uri"
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -4227,6 +4705,11 @@
                     "type": "string",
                     "format": "uri"
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -4254,6 +4737,55 @@
           "breadth": {
             "type": "object",
             "properties": {
+              "test_assets": {
+                "type": "object",
+                "properties": {
+                  "withdrawable": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "listed_not_withdrawable": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "not_listed": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Z0-9](?:[A-Z0-9.]{0,13}[A-Z0-9])?$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "checked_on": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^ev-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "withdrawable",
+                  "listed_not_withdrawable",
+                  "not_listed",
+                  "checked_on",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
               "spot_assets": {
                 "type": "object",
                 "properties": {
@@ -4311,6 +4843,11 @@
                   "region": {
                     "type": "string",
                     "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -4390,6 +4927,11 @@
                     "type": "string",
                     "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -4421,6 +4963,11 @@
                       "pattern": "^[A-Z]{3}$"
                     },
                     "uniqueItems": true
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -4455,6 +5002,11 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 9007199254740991
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -4527,6 +5079,11 @@
                         "not-public"
                       ]
                     },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
                     "checked_on": {
                       "type": "string",
                       "format": "date",
@@ -4593,6 +5150,11 @@
                         "not-searched",
                         "not-public"
                       ]
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
                     },
                     "checked_on": {
                       "type": "string",
@@ -4675,6 +5237,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -4746,6 +5313,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -4819,6 +5391,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -4890,6 +5467,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -4963,6 +5545,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -5035,6 +5622,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -5092,6 +5684,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -5151,6 +5748,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -5208,6 +5810,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -5267,6 +5874,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -5324,6 +5936,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -5383,6 +6000,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -5440,6 +6062,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -5499,6 +6126,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -5556,6 +6188,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -5615,6 +6252,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -5672,6 +6314,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -5803,6 +6450,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -5884,6 +6536,11 @@
                       "minimum": -100,
                       "maximum": 100
                     },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
                     "checked_on": {
                       "type": "string",
                       "format": "date",
@@ -5930,6 +6587,11 @@
                     "unit": {
                       "type": "string",
                       "pattern": "^[A-Z0-9](?:[A-Z0-9.]{0,13}[A-Z0-9])?$"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
                     },
                     "checked_on": {
                       "type": "string",
@@ -5987,6 +6649,11 @@
                         "currency"
                       ],
                       "additionalProperties": false
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
                     },
                     "checked_on": {
                       "type": "string",
@@ -6055,6 +6722,11 @@
                       "unknown"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -6086,6 +6758,11 @@
                       "pattern": "^[a-z]{2,3}$"
                     },
                     "uniqueItems": true
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -6119,6 +6796,11 @@
                       "pattern": "^[a-z]{2,3}$"
                     },
                     "uniqueItems": true
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -6157,6 +6839,11 @@
                       ]
                     },
                     "uniqueItems": true
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -6263,6 +6950,11 @@
                     "type": "string",
                     "pattern": "^(?:[A-Z]{2}|EEA|EU)$"
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -6315,6 +7007,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -6370,6 +7067,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -6423,6 +7125,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -6478,6 +7185,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -6531,6 +7243,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -6586,6 +7303,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -6640,6 +7362,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -6693,6 +7420,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -6771,6 +7503,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -6846,6 +7583,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -6948,6 +7690,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -7015,6 +7762,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -7086,6 +7838,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -7171,6 +7928,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -7282,6 +8044,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -7376,6 +8143,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -7563,6 +8335,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -7618,6 +8395,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -7672,6 +8454,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -7725,6 +8512,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -7784,6 +8576,11 @@
                       "not-public"
                     ]
                   },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
                   "checked_on": {
                     "type": "string",
                     "format": "date",
@@ -7841,6 +8638,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",
@@ -7919,6 +8721,11 @@
                       "not-searched",
                       "not-public"
                     ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
                   },
                   "checked_on": {
                     "type": "string",

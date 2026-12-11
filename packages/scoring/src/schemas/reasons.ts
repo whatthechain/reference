@@ -8,7 +8,10 @@ import { evidenceIdSchema, kebabIdSchema, textSchema, uniqueList } from './ids.t
 export const REASON_MAX = 900;
 export const REASON_SOFT_MAX = 400;
 export const NOT_HIGHER_MAX = 600;
-export const NOT_HIGHER_SOFT_MAX = 200;
+/** The opened Rating rows of the product page show it whole (PP-M3 of the platform). */
+export const NOT_HIGHER_SOFT_MAX = 90;
+/** One line on the product page's In short (decision 7 of 2026-12-10). */
+export const HEADLINE_MAX = 60;
 
 /**
  * A reference to one of the desk's assessors by letter ("B applied 25", "A and B agree") or to
@@ -32,6 +35,10 @@ const assessorFree = () =>
 
 /** Why one sub-criterion (or a criterion without sub-criteria) sits at its step, for this product. */
 export const reasonSchema = z.strictObject({
+  /** The fact in plain words, one line: what the product page's In short shows (PP-M3). */
+  headline: assessorFree()
+    .max(HEADLINE_MAX, { error: `must be at most ${String(HEADLINE_MAX)} characters` })
+    .optional(),
   reason: assessorFree().max(REASON_MAX, {
     error: `must be at most ${String(REASON_MAX)} characters`,
   }),

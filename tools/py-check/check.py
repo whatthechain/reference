@@ -257,6 +257,10 @@ def check_research(lib, generated_at):  # RD-M1: research data beyond the rankin
         ent = p.get("entities", {})
         for i, x in enumerate(ent.get("contracting", [])):
             errors += cite(at, x["evidence"], f"{at}.entities.contracting[{i}]")
+            for l, y in enumerate(x.get("licences", [])):  # PP-M3: licences per entity
+                errors += cite(at, y["evidence"], f"{at}.entities.contracting[{i}].licences[{l}]")
+            if (x.get("role") == "service-provider") != ("services" in x):
+                errors.append(f"{at}.entities.contracting[{i}]: services go with role service-provider, and only with it")
         for k in ("infrastructure_provider", "custodian"):
             parties = ent.get(k, [])
             # One party, or a list of them.

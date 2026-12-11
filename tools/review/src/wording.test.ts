@@ -65,14 +65,44 @@ describe('wording', () => {
     );
   });
 
-  it('lints the reasons of a criterion, reason and not_higher', () => {
+  it('lints the reasons of a criterion, headline, reason and not_higher', () => {
     const r = repo();
     r.set(ASSESSMENT, ['criteria', 'privacy', 'reasons'], {
-      privacy: { reason: 'We recommend it.', not_higher: 'The best choice otherwise.' },
+      privacy: {
+        headline: 'Our pick for privacy.',
+        reason: 'We recommend it.',
+        not_higher: 'The best choice otherwise.',
+      },
     });
     expect(hits(r).map(([, field]) => field)).toEqual([
+      'criteria.privacy.reasons.privacy.headline',
       'criteria.privacy.reasons.privacy.reason',
       'criteria.privacy.reasons.privacy.not_higher',
+    ]);
+  });
+
+  it("lints an offer fact's detail at any depth, and no other offer field (PP-M3)", () => {
+    const r = repo();
+    r.write(
+      'products/hardware-wallets/hardware-a/offer.yaml',
+      [
+        'product_id: hardware-wallets/hardware-a',
+        'products:',
+        '  recurring_buy:',
+        '    status: yes',
+        '    detail: Our pick for savings.',
+        '    claim: The best choice.',
+        'by_market:',
+        '  AT:',
+        '    products:',
+        '      staking:',
+        '        detail: We recommend it.',
+        '',
+      ].join('\n'),
+    );
+    expect(hits(r).map(([file, field]) => [file, field])).toEqual([
+      ['products/hardware-wallets/hardware-a/offer.yaml', 'products.recurring_buy.detail'],
+      ['products/hardware-wallets/hardware-a/offer.yaml', 'by_market.AT.products.staking.detail'],
     ]);
   });
 

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { ASSESSOR_REFERENCE, reasonsIssues, type Reason } from './reasons.ts';
+import {
+  ASSESSOR_REFERENCE,
+  HEADLINE_MAX,
+  reasonSchema,
+  reasonsIssues,
+  type Reason,
+} from './reasons.ts';
 
 const security = {
   id: 'security',
@@ -95,8 +101,8 @@ describe('reasonsIssues', () => {
         score: 25,
         sub_scores: { audits: 0, custody: 25, multisig: 50 },
         reasons: {
-          audits: why({ reason: 'x'.repeat(401), not_higher: 'y'.repeat(201) }),
-          custody: why({ reason: 'x'.repeat(400), not_higher: 'y'.repeat(200) }),
+          audits: why({ reason: 'x'.repeat(401), not_higher: 'y'.repeat(91) }),
+          custody: why({ reason: 'x'.repeat(400), not_higher: 'y'.repeat(90) }),
           multisig: why(),
         },
       },
@@ -105,7 +111,7 @@ describe('reasonsIssues', () => {
     expect(of(issues, 'error')).toEqual([]);
     expect(of(issues, 'warning')).toEqual([
       ['criteria.security.reasons.audits.reason', '401 characters (aim for at most 400)'],
-      ['criteria.security.reasons.audits.not_higher', '201 characters (aim for at most 200)'],
+      ['criteria.security.reasons.audits.not_higher', '91 characters (aim for at most 90)'],
       [
         'criteria.security.reasons.multisig.not_higher',
         'missing: say what the next anchor needs (the sub-score is 50)',
@@ -150,5 +156,19 @@ describe('ASSESSOR_REFERENCE', () => {
     'An A rated bond.',
   ])('passes %j', (text) => {
     expect(ASSESSOR_REFERENCE.test(text)).toBe(false);
+  });
+});
+
+describe('reasonSchema headline', () => {
+  it('takes one line of at most 60 characters that names no assessor', () => {
+    expect(reasonSchema.safeParse({ reason: 'x', headline: 'y'.repeat(HEADLINE_MAX) }).success).toBe(
+      true,
+    );
+    const long = reasonSchema.safeParse({ reason: 'x', headline: 'y'.repeat(HEADLINE_MAX + 1) });
+    expect(long.error?.issues[0]?.message).toBe('must be at most 60 characters');
+    expect(reasonSchema.safeParse({ reason: 'x', headline: 'A and B agree on 75' }).success).toBe(
+      false,
+    );
+    expect(reasonSchema.safeParse({ reason: 'x' }).success).toBe(true);
   });
 });
