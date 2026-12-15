@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-10) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-15) for the reference (ADR-193 of the platform).
 product_id: countries/pr
 profile:
   official_name: Estado Libre Asociado de Puerto Rico
@@ -18,16 +18,1090 @@ profile:
     tax_authority: Departamento de Hacienda de Puerto Rico
   subnational: Municipalities, created and organised by the Legislative Assembly, which may tax as it provides.
   evidence:
-    - ev-1001
-    - ev-1002
-    - ev-1003
-    - ev-1004
     - ev-1005
     - ev-1006
     - ev-1007
     - ev-1008
 criteria:
+  legal-status:
+    holding-trading:
+      status: found
+      summary:
+        In Puerto Rico, the Office of the Commissioner of Financial Institutions (OCIF) requires businesses that exchange
+        or transmit convertible virtual currency to hold a money services licence under Act 136-2010; no Puerto Rico or federal
+        rule read restricts private persons from holding, buying or selling crypto-assets. United States Executive Order 14178,
+        which applies to federal agencies, sets as policy protecting the ability of individuals to use open public blockchains
+        and to keep self-custody of digital assets.
+      value:
+        permitted; licensing addresses businesses (money services under Act 136-2010); no restriction on private holders
+        found in the sources read
+      fields:
+        answer: permitted
+      in_force_from:
+        ocif-cc-2021-03: '2021-04-22'
+        executive-order-14178: '2025-01-23'
+      subnational: null
+      evidence:
+        - ev-101
+        - ev-105
+        - ev-1107
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    payments:
+      status: found
+      summary:
+        In Puerto Rico, legal tender is United States coins and currency (31 U.S.C. 5103), and OCIF's 2021 circular
+        describes convertible virtual currency as not recognised as legal tender by the government of the United States. No
+        Puerto Rico or federal rule read forbids accepting crypto-assets as payment; businesses that transmit virtual currency
+        for others need an OCIF money services licence.
+      value: not legal tender; no rule forbidding acceptance found in the sources read
+      fields:
+        answer: not-prohibited
+      in_force_from:
+        ocif-cc-2021-03: '2021-04-22'
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-102
+        - ev-101
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    regime:
+      status: found
+      summary:
+        'In Puerto Rico, no statute made for crypto-asset service providers was found: OCIF applies Act 136-2010 on
+        money services businesses to businesses that exchange or transmit convertible virtual currency (licence required,
+        Circular Letter CIF-CC-2021-03 of 22 April 2021, with 90 days for unlicensed bitcoin teller machine operators), and
+        such businesses also register with FinCEN as money services businesses. Federal payment stablecoin law (the GENIUS
+        Act, whose definition of State includes each territory) takes effect in Puerto Rico as in the states, not later than
+        18 January 2027.'
+      value:
+        law:
+          - Act 136-2010 (money services businesses), as applied by OCIF to convertible virtual currency
+          - Bank Secrecy Act rules for money services businesses (federal)
+          - GENIUS Act (12 U.S.C. 5901 et seq.) for payment stablecoins (federal)
+        authority:
+          - OCIF (Oficina del Comisionado de Instituciones Financieras)
+          - FinCEN (registration)
+        licence_types:
+          - OCIF money services business licence (Act 136-2010)
+          - FinCEN money services business registration (FinCEN Form 107)
+        single_crypto_regime: false
+      fields:
+        answer: existing-law
+        milestones:
+          steps:
+            - from: '2021-04-22'
+              label: 'OCIF: money services licence required for virtual currency businesses (Act 136-2010)'
+            - from: '2027-01-18'
+              label: GENIUS Act takes effect (payment stablecoins), at the latest
+      in_force_from:
+        ocif-cc-2021-03: '2021-04-22'
+        genius-act-enacted: '2025-07-18'
+      subnational: null
+      evidence:
+        - ev-101
+        - ev-106
+        - ev-103
+        - ev-104
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    stablecoins:
+      status: found
+      summary:
+        'In Puerto Rico, the federal GENIUS Act (Pub. L. 119-27 of 18 July 2025) applies: its definition of State includes
+        each territory of the United States, only permitted payment stablecoin issuers may issue payment stablecoins in the
+        United States, and from 18 July 2028 digital asset service providers may not offer or sell payment stablecoins of
+        non-permitted issuers to persons in the United States. The Act takes effect on the earlier of 18 January 2027 or 120
+        days after final implementing regulations. The Act counts an issuer organised under the laws of or domiciled in Puerto
+        Rico that is not a permitted issuer as a foreign payment stablecoin issuer. No Puerto Rico stablecoin rule was found.'
+      value:
+        issuer: permitted payment stablecoin issuer (12 U.S.C. 5902(a))
+        offer_by_service_providers: only payment stablecoins of permitted issuers, from 2028-07-18
+        territorial_scope: State includes each territory (12 U.S.C. 5901(28))
+        puerto_rico_rule: null
+        puerto_rico_issuers:
+          an issuer organised or domiciled in Puerto Rico that is not a permitted issuer is a foreign payment
+          stablecoin issuer (Pub. L. 119-27, s. 2(12))
+      fields:
+        answer: dedicated-regime
+      in_force_from:
+        genius-act-enacted: '2025-07-18'
+      applies_from:
+        genius-act-enacted: '2027-01-18'
+      subnational: null
+      evidence:
+        - ev-103
+        - ev-104
+        - ev-1103
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    pending-changes:
+      status: found
+      summary:
+        "In Puerto Rico, the Legislative Assembly's tracking system shows one bill on digital assets in the current
+        session: P. del S. 1299 (filed 27 May 2026), a digital assets fiduciary administration act on access to and custody
+        of digital assets by authorised persons, which the Senate Legal Affairs Committee recommended against on 20 October
+        2026. Federal bills and proposals were not re-read for this row (congress.gov and federalregister.gov refused)."
+      pending:
+        - stage: in-parliament
+          effective: null
+          summary:
+            Puerto Rico bill P. del S. 1299 would create a Digital Assets Fiduciary Administration Act regulating access,
+            preservation, handling and disclosure of digital assets by legally authorised persons and duties of digital custodians;
+            the Senate Legal Affairs Committee reported against it on 20 October 2026.
+          evidence:
+            - ev-110
+      subnational: null
+      evidence:
+        - ev-110
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    reversals:
+      status: found
+      summary:
+        "In the 36 months before 11 December 2026, no Puerto Rico rule change on crypto-assets was found; these federal
+        changes, which apply in Puerto Rico, were read again: Executive Order 14178 (23 January 2025); FDIC FIL-7-2025 withdrawing
+        prior notification for crypto activities (28 March 2025); the Federal Reserve's withdrawal of its 2022 and 2023 letters
+        (24 April 2025); the GENIUS Act enacted (18 July 2025). No ban of crypto-assets was found."
+      value:
+        - date: '2025-01-23'
+          event: Executive Order 14178 (federal)
+          evidence:
+            - ev-105
+        - date: '2025-03-28'
+          event: FDIC FIL-7-2025 rescinds FIL-16-2022 (federal)
+          evidence:
+            - ev-107
+        - date: '2025-04-24'
+          event: Federal Reserve withdraws 2022 and 2023 supervisory letters (federal)
+          evidence:
+            - ev-108
+        - date: '2025-07-18'
+          event: GENIUS Act enacted (Pub. L. 119-27; federal)
+          evidence:
+            - ev-104
+      subnational: null
+      evidence:
+        - ev-105
+        - ev-107
+        - ev-108
+        - ev-104
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    regulation-model:
+      status: found
+      summary:
+        In Puerto Rico, no local retail rule for crypto-assets (purchase caps, suitability tests, product bans) was
+        found; retail protection runs through federal law and OCIF licensing of money services businesses. Under the federal
+        Commodity Exchange Act, which reaches commerce within territories, leveraged, margined or financed commodity transactions
+        with retail customers are treated as futures unless delivered within 28 days, and retail swaps are allowed only on
+        designated contract markets.
+      value:
+        purchase_caps: null
+        suitability_test: null
+        leverage:
+          retail leveraged, margined or financed commodity transactions treated as futures unless actual delivery
+          within 28 days (7 U.S.C. 2(c)(2)(D)); retail swaps only on a designated contract market (7 U.S.C. 2(e))
+        local_rules: OCIF money services licence for virtual currency businesses (Act 136-2010)
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-109
+        - ev-101
+      independent_sources: 2
+      checked_on: '2026-12-11'
+  access:
+    licensed-providers:
+      status: found
+      summary:
+        In Puerto Rico, businesses exchanging or transmitting convertible virtual currency need an OCIF money services
+        licence under Law 136-2010. OCIF's licensee search listed 48 active licensees of the type "TRANSF. MONETARIA - DA"
+        on 15 December 2026; OCIF's pages read do not say what "DA" stands for, and the desk reads it as the money transmitter
+        licences marked for digital assets. Puerto Rico is outside the EU register.
+      value:
+        register:
+          name:
+            OCIF licensee search (Búsqueda de Concesionarios), licence type "TRANSF. MONETARIA - DA" (money services businesses,
+            Law 136-2010)
+          entries: 48
+          date: '2026-12-15'
+          url: https://concesionarios.ocif.pr.gov/
+          basis:
+            'the site''s own list by licence type (Filas: 48, all ACTIVA); "DA" not explained on the OCIF pages read
+            (desk reading: digital assets)'
+          shared_count: one count with ecosystem.licensed-companies
+      fields:
+        entries:
+          value: 48
+          period: '2026-12-15'
+          coverage: national
+          note:
+            OCIF licensees of type "TRANSF. MONETARIA - DA", all with status ACTIVA, as the licensee search listed them
+            on 2026-12-15; the meaning of "DA" is the desk's reading
+        authorised:
+          value: 48
+          period: '2026-12-15'
+          coverage: national
+          note: licensed by OCIF as money services businesses under Law 136-2010
+      subnational: null
+      evidence:
+        - ev-101
+        - ev-1651
+        - ev-1652
+      independent_sources: 3
+      checked_on: '2026-12-15'
+    bank-access:
+      status: found
+      summary:
+        "In Puerto Rico, no OCIF statement on banks and crypto-assets was found; the federal supervisors' 2025 statements
+        apply to the institutions they supervise there: the FDIC states that all FDIC-supervised institutions may engage in
+        permissible crypto-related activities without prior FDIC approval (FIL-7-2025, 28 March 2025), and the Federal Reserve
+        withdrew its advance-notification expectation for state member banks (24 April 2025)."
+      value:
+        prior_notice_or_approval: withdrawn by the FDIC and the Federal Reserve in 2025 (federal)
+        local_statement: null
+      in_force_from:
+        fdic-fil-7-2025: '2025-03-28'
+        federal-reserve-withdrawal: '2025-04-24'
+      subnational: null
+      evidence:
+        - ev-107
+        - ev-108
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    self-custody:
+      status: found
+      summary:
+        In Puerto Rico, no local or federal rule read requires checks on transfers between providers and self-hosted
+        wallets. The federal GENIUS Act excludes self-custodial software interfaces from the term digital asset service provider,
+        and Executive Order 14178 sets protecting self-custody of digital assets as federal policy. The status of FinCEN's
+        2020 unhosted-wallet proposal could not be re-read (federalregister.gov refused).
+      value:
+        threshold: null
+        duty: null
+      fields:
+        answer: no-check-found
+      in_force_from:
+        executive-order-14178: '2025-01-23'
+      subnational: null
+      evidence:
+        - ev-103
+        - ev-105
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    defi-access:
+      status: found
+      summary:
+        In Puerto Rico, no local rule on decentralised protocols was found; the federal GENIUS Act excludes distributed
+        ledger protocols, their development and operation, and immutable self-custodial software interfaces from the term
+        digital asset service provider. No rule read licenses or prohibits decentralised protocols as such.
+      value:
+        no rule found that licenses or prohibits decentralised protocols; excluded from the GENIUS Act service-provider
+        term
+      subnational: null
+      evidence:
+        - ev-103
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    etf-etp:
+      status: found
+      summary:
+        In Puerto Rico, United States federal securities law applies, the Securities Exchange Act defining "State"
+        to include Puerto Rico, and spot bitcoin exchange-traded products have been listed on United States national securities
+        exchanges since the SEC approved them on 10 January 2024. No Puerto Rico rule restricting such products was found
+        in OCIF's securities material read; the federal layer is the one read for this fact, as on the US row.
+      value:
+        spot_bitcoin_etp: listed on national securities exchanges since SEC approval of 2024-01-10 (Release 34-99306)
+        federal_application: 'Securities Exchange Act: "State" includes Puerto Rico (15 U.S.C. 78c(a)(16))'
+        retail_access: exchange-listed shares
+        puerto_rico_rule: none found in OCIF's securities material read (Uniform Securities Act listings)
+        basis: federal layer (as the US row, ev-162 and ev-163 there); the SEC order re-read in its GPO edition on govinfo
+      fields:
+        answer: available
+      in_force_from:
+        spot-bitcoin-approval: '2024-01-10'
+      subnational: null
+      evidence:
+        - ev-1601
+        - ev-1602
+      independent_sources: 2
+      checked_on: '2026-12-15'
+    derivatives:
+      status: found
+      summary:
+        'In Puerto Rico, the federal Commodity Exchange Act applies to commerce within territories: retail customers
+        may trade crypto derivatives on CFTC-designated contract markets, leveraged, margined or financed commodity transactions
+        with retail customers are treated as futures unless delivered within 28 days, and retail swaps are allowed only on
+        designated contract markets. No Puerto Rico rule on crypto derivatives was found.'
+      value:
+        venue_for_retail: designated contract market
+        leveraged_spot: treated as futures unless actual delivery within 28 days
+        swaps: retail only on a designated contract market
+      fields:
+        answer: permitted
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-109
+      independent_sources: 1
+      checked_on: '2026-12-11'
+  crypto-tax:
+    disposal-gains:
+      status: found
+      summary:
+        "In Puerto Rico, gains of a resident individual from selling property held as a capital asset are taxed under
+        the Internal Revenue Code of 2011: gains on assets held for more than one year at a special rate of 15 % (or at the
+        regular rates if lower), and gains on assets held one year or less with other income at the regular rates of 0 % to
+        33 %, the regular tax being 95 % of the table amount (92 % where gross income is not over USD 100,000), with a 5 %
+        gradual adjustment above USD 500,000. The Code has no provision on crypto-assets; applying the capital gains rules
+        to them is the desk's reading, consistent with Hacienda's own texts (Administrative Determination 23-03 defines
+        crypto-assets for reporting, and the 2025 return asks about digital-asset disposals). In Puerto Rico, a resident's
+        gain on movable property is Puerto Rico-source income, and appreciation accrued before becoming resident is foreign-source.
+        Federal part: a bona fide resident of Puerto Rico excludes Puerto Rico-source income from federal gross income (26
+        U.S.C. 933), and the IRS sources gains on personal property at the seller's tax home; 26 CFR 1.937-2(f)(1) keeps
+        gains on certain property owned before becoming a bona fide resident (by a person who was a United States citizen
+        or resident in any of the 10 preceding years) outside Puerto Rico-source income. Resident Individual Investors under
+        Act 60-2019 have their own rates (see general-tax.newcomer-regimes). Labelled: rests on the Internal Revenue Code
+        of 2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda publishes on its own
+        site (the tax administration's published text, founder decision 31 (1)); the law as enacted and the amending laws
+        were not read."
+      value:
+        long_term:
+          15 % on net long-term capital gain (held more than one year), or regular rates if lower (Code 1023.02,
+          1034.01)
+        short_term: regular rates 0 % to 33 % (Code 1021.01), tax at 95 % of the table
+        crypto_specific_rule: null
+        source_rule:
+          resident's gain on movable property is Puerto Rico-source; pre-residence appreciation foreign-source
+          (Code 1035.03(a), (f))
+        federal: Puerto Rico-source income of bona fide residents excluded (26 U.S.C. 933)
+        basis: Hacienda's published consolidation of the Code (labelled); application to crypto-assets the desk's reading
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      fields:
+        holding:
+          steps:
+            - from: 0
+              rate_from: 0
+              rate_to: 33
+              label: regular rates (held one year or less)
+            - from: 12
+              rate: 15
+              label: 15 % on net long-term capital gain, or the regular rates if lower
+          period: 2026
+          note:
+            "Puerto Rico Internal Revenue Code of 2011 as amended to 2026-05-28 (Hacienda's published consolidation,
+            labelled); regular tax 95 % of the table (92 % at gross income up to USD 100,000); 5 % gradual adjustment above
+            USD 500,000; crypto-assets as capital assets: desk's reading"
+        top_rate:
+          value: 33
+          period: 2026
+          coverage: national
+          note:
+            gains held one year or less at the regular rates (top bracket above USD 61,500; tax computed at 95 % of the
+            table amount); long-term 15 %; the 5 % gradual adjustment above USD 500,000 not included
+      in_force_from:
+        long-term-rate-15: '2014-07-01'
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-114
+        - ev-111
+        - ev-112
+        - ev-113
+        - ev-126
+        - ev-1700
+        - ev-1701
+        - ev-1705
+        - ev-1706
+        - ev-1714
+        - ev-1716
+      independent_sources: 7
+      checked_on: '2026-12-15'
+    holding-period:
+      status: found
+      summary:
+        "In Puerto Rico, no holding period makes gains tax-free: gains on capital assets held for more than one year
+        are taxed at 15 % (or the regular rates if lower), and gains on assets held one year or less at the regular rates
+        of up to 33 % (Internal Revenue Code of 2011, sections 1023.02 and 1034.01). Under Act 38-2026, a Resident Individual
+        Investor's gain on appreciation before moving, recognised after ten years of residence, is taxed at 5 % (see general-tax.newcomer-regimes).
+        Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento
+        de Hacienda publishes on its own site (the tax administration's published text, founder decision 31 (1)); the law
+        as enacted and the amending laws were not read."
+      value:
+        long_term_threshold: more than one year (sales after 2014-06-30)
+        long_term_rate: 15 % or regular rates if lower
+        tax_free_after: null
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      fields:
+        answer: no-relief
+      in_force_from:
+        one-year-threshold: '2014-07-01'
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-121
+        - ev-1701
+        - ev-1700
+      independent_sources: 2
+      checked_on: '2026-12-15'
+    crypto-to-crypto:
+      status: found
+      summary:
+        "In Puerto Rico, the Internal Revenue Code of 2011 recognises the whole gain or loss on every sale or exchange
+        of property (section 1034.04(a)), but recognises none where property held for investment or productive use is exchanged
+        solely for property of a similar class (section 1034.04(b)(1)); that exception excludes stock in trade, shares, bonds
+        and other securities, but its text does not name crypto-assets, and no Hacienda statement was found on whether exchanging
+        one crypto-asset for another is such an exchange. Federal part read: an exchange of virtual currency for other property
+        gives taxable gain or loss (IRS Notice 2014-21, Q&A-6); for a bona fide resident of Puerto Rico, Puerto Rico-source
+        gains are excluded from federal gross income (26 U.S.C. 933). Labelled: rests on the Internal Revenue Code of 2011
+        as amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda publishes on its own site (the
+        tax administration's published text, founder decision 31 (1)); the law as enacted and the amending laws were not
+        read."
+      value:
+        general_rule: gain or loss recognised on sale or exchange (Code 1034.04(a))
+        exception:
+          exchange solely for property of a similar class held for investment or productive use; shares, bonds and
+          other securities excluded (Code 1034.04(b)(1))
+        crypto_statement: null
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read. Whether crypto-for-crypto exchanges can be like-kind
+          exchanges is for counsel."
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-114
+        - ev-111
+        - ev-1704
+        - ev-1716
+      independent_sources: 4
+      checked_on: '2026-12-15'
+    staking-lending-mining:
+      status: found
+      summary:
+        "In Puerto Rico, the Internal Revenue Code of 2011 includes in gross income all income, gain or profit from
+        any source (section 1031.01(a)) and has no provision on staking, lending or mining crypto-assets; that such rewards
+        are income when received is the desk's reading, and no Hacienda statement on them was found. Federal part read: mined
+        virtual currency is gross income at fair market value on receipt (Notice 2014-21) and staking rewards are gross income
+        when the taxpayer gains dominion and control (Revenue Ruling 2023-14); for a bona fide resident of Puerto Rico, Puerto
+        Rico-source income is excluded from federal gross income (26 U.S.C. 933). Labelled: rests on the Internal Revenue
+        Code of 2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda publishes on its
+        own site (the tax administration's published text, founder decision 31 (1)); the law as enacted and the amending
+        laws were not read."
+      value:
+        staking: gross income from any source (Code 1031.01(a)), desk's reading
+        mining: same
+        lending: null
+        hacienda_statement: null
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read. Application to staking, lending and mining is the
+          desk's reading."
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-114
+        - ev-115
+        - ev-111
+        - ev-1705
+      independent_sources: 4
+      checked_on: '2026-12-15'
+    spending:
+      status: found
+      summary:
+        "In Puerto Rico, paying with a crypto-asset is a disposal on the desk's reading of the Internal Revenue Code
+        of 2011: the whole gain or loss on a sale or exchange of property is recognised (section 1034.04(a)); the like-kind
+        exception (section 1034.04(b)(1)) needs property of a similar class held for investment or productive use, which goods
+        and services bought are not. No Hacienda statement on paying with crypto-assets was found. Federal part read: exchanging
+        virtual currency for other property gives taxable gain or loss (Notice 2014-21, Q&A-6), with Puerto Rico-source income
+        of bona fide residents excluded federally (26 U.S.C. 933). Labelled: rests on the Internal Revenue Code of 2011 as
+        amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda publishes on its own site (the tax
+        administration's published text, founder decision 31 (1)); the law as enacted and the amending laws were not read."
+      value:
+        rule: gain or loss recognised on an exchange of property (Code 1034.04(a)); desk's reading for payments with crypto-assets
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read. Application to payments is the desk's reading."
+      fields:
+        answer: disposal
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-114
+        - ev-111
+        - ev-1704
+      independent_sources: 3
+      checked_on: '2026-12-15'
+    losses:
+      status: found
+      summary:
+        "In Puerto Rico, an individual's capital losses offset capital gains of the same year, and any excess is deductible
+        only up to the lesser of net income or USD 1,000; a net capital loss is carried forward as a short-term capital loss
+        to each of the seven following years, and from 2019 a carried loss may offset at most 90 % of the net capital gain
+        of the year it is carried to (Internal Revenue Code of 2011, section 1034.01(c) and (d)); no carryback for individuals.
+        That crypto-assets held as capital assets follow these rules is the desk's reading. Under 26 U.S.C. 933(1), a bona
+        fide resident of Puerto Rico gets no federal deduction allocable to excluded Puerto Rico-source income. Labelled:
+        rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento
+        de Hacienda publishes on its own site (the tax administration's published text, founder decision 31 (1)); the law
+        as enacted and the amending laws were not read."
+      value:
+        offset: against capital gains of the year, plus up to the lesser of net income or USD 1,000
+        carry_forward: 7 years, as short-term capital loss, up to 90 % of the net capital gain of the later year (from 2019)
+        carry_back: null
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      fields:
+        answer: offset-and-carry
+      in_force_from:
+        seven-year-carryforward: '2013-01-01'
+        ninety-percent-limit: '2019-01-01'
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-111
+        - ev-1703
+      independent_sources: 2
+      checked_on: '2026-12-15'
+    withholding:
+      status: found
+      summary:
+        "In Puerto Rico, no rule requires providers to withhold income tax on a resident's crypto-asset disposals:
+        the Internal Revenue Code of 2011's withholding provisions (sections 1062.01 to 1062.13) cover wages, indemnities,
+        payments for services, payments to non-residents, certain interest and dividends and pass-through shares, not the
+        proceeds of a resident's sale of movable property; the absence is the desk's reading of the section titles and of
+        the sections on the point, labelled. Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026
+        in the OGP consolidation that the Departamento de Hacienda publishes on its own site (the tax administration's published
+        text, founder decision 31 (1)); the law as enacted and the amending laws were not read."
+      value:
+        withholding_on_disposals: null
+        basis: withholding subchapter of the Code (1062.01-1062.13), desk's reading
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read. The absence is the desk's reading."
+      fields:
+        answer: not-withheld
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-1707
+      independent_sources: 1
+      checked_on: '2026-12-15'
+    trader-boundary:
+      status: found
+      summary:
+        "In Puerto Rico, the Internal Revenue Code of 2011 separates capital assets from stock in trade and property
+        held primarily for sale to customers in the ordinary course of a trade or business (section 1034.01(a)(1)), whose
+        gains are ordinary business income; it sets no test or threshold for telling an investor from a trader, and no Hacienda
+        statement on crypto traders was found, so the line is drawn case by case (desk's reading). Labelled: rests on the
+        Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda
+        publishes on its own site (the tax administration's published text, founder decision 31 (1)); the law as enacted
+        and the amending laws were not read."
+      value:
+        test:
+          capital asset unless stock in trade, inventory or property held primarily for sale to customers (Code 1034.01(a)(1));
+          no stated criteria or threshold
+        basis: desk's reading, labelled
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read. case-by-case is the desk's reading of a definition
+          without stated criteria."
+      fields:
+        answer: case-by-case
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-1702
+      independent_sources: 1
+      checked_on: '2026-12-15'
+    reporting:
+      status: found
+      summary:
+        "In Puerto Rico, the 2025 individual income tax return asks every filer whether during the year they acquired
+        a digital asset (including as a reward or compensation) or sold, exchanged, gave away or otherwise disposed of one;
+        resident individuals also report foreign financial accounts, including crypto-asset accounts, on Schedule CFF where
+        the accounts' aggregate maximum value exceeds USD 10,000 (Internal Revenue Code section 1061.25, from taxable year
+        2022); Hacienda's Administrative Determination 23-03 counts a crypto-asset account as foreign unless held at a United
+        States-regulated exchange or custodian or in a wallet kept in Puerto Rico or the United States, so accounts on other
+        exchanges or decentralised exchanges are reported. No Puerto Rico information return by crypto-asset providers was
+        found in the Code. Federal part read: brokers that take possession of digital assets report gross proceeds on Form
+        1099-DA for transactions from 1 January 2025, and a bona fide resident must notify the IRS when taking the position
+        of becoming or ceasing to be a bona fide resident (26 U.S.C. 937(c)). Labelled: rests on the Internal Revenue Code
+        of 2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda publishes on its own
+        site (the tax administration's published text, founder decision 31 (1)); the law as enacted and the amending laws
+        were not read."
+      value:
+        taxpayer:
+          digital-asset question on Form 482 (2025, question 1); Schedule CFF for crypto-asset accounts outside United
+          States-regulated custody above USD 10,000 aggregate maximum (Code 1061.25; DA 23-03)
+        providers:
+          no Puerto Rico information return on crypto-asset transactions found in the Code (1063.06 covers interest
+          and dividends); federal Form 1099-DA for custodial brokers
+        basis:
+          Code (Hacienda's published consolidation), Hacienda's 2025 return instructions and DA 23-03 (the tax administration's
+          statements, labelled)
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      in_force_from:
+        foreign-financial-accounts: '2022-01-01'
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-124
+        - ev-113
+        - ev-112
+        - ev-1714
+        - ev-1708
+        - ev-1716
+        - ev-1707
+      independent_sources: 6
+      checked_on: '2026-12-15'
   general-tax:
+    income-tax:
+      status: found
+      summary:
+        "In Puerto Rico, resident individuals pay income tax on net taxable income at 0 % up to USD 9,000, 7 %, 14
+        % and 25 % in the middle brackets and 33 % above USD 61,500 (Internal Revenue Code of 2011, section 1021.01, for years
+        after 2012); a gradual adjustment adds 5 % of net taxable income above USD 500,000, capped, and since 2019 the tax
+        is 95 % of the resulting amount (92 % for gross income not over USD 100,000), so the marginal rate on the top bracket
+        is 31.35 % before the adjustment. Hacienda's 2025 return instructions give the same table. An alternate basic tax
+        (section 1021.02) applies where higher (not read in detail). Federal part read: a bona fide resident of Puerto Rico
+        excludes Puerto Rico-source income from federal gross income (26 U.S.C. 933) and pays federal income tax on income
+        from other sources (IRS Publication 570). A Puerto Rico bill in committee would set a new rate table (see pending).
+        Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento
+        de Hacienda publishes on its own site (the tax administration's published text, founder decision 31 (1)); the law
+        as enacted and the amending laws were not read."
+      value:
+        table: 0 % to USD 9,000; 7 %; 14 %; 25 %; 33 % above USD 61,500
+        reduction: tax is 95 % of the table and gradual adjustment (92 % at gross income up to USD 100,000) from 2019/2020
+        gradual_adjustment: 5 % of net taxable income above USD 500,000, capped at USD 8,895 plus 33 % of exemptions
+        alternate_basic_tax: section 1021.02, not read in detail
+        federal: 26 U.S.C. 933 exclusion of Puerto Rico-source income for bona fide residents
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      fields:
+        top_rate:
+          value: 33
+          period: 2026
+          coverage: national
+          scope_key: employed
+          note:
+            top bracket of the table (section 1021.01(a)(3)); the tax is 95 % of the table amount (marginal 31.35 %);
+            a 5 % gradual adjustment above USD 500,000, capped, stays in the value; LEGAL_REVIEW(tax-pr)
+        bands:
+          steps:
+            - from: 0
+              rate: 0
+            - from: 9000
+              rate: 7
+              note: over USD 9,000
+            - from: 25000
+              rate: 14
+              note: over USD 25,000
+            - from: 41500
+              rate: 25
+              note: over USD 41,500
+            - from: 61500
+              rate: 33
+              note: over USD 61,500
+          currency: USD
+          period: 2026
+          scope_key: employed
+          note:
+            Puerto Rico normal tax on individuals, taxable years beginning after 2012 (section 1021.01(a)(3)); tax = 95
+            % of table plus gradual adjustment (92 % at gross income up to USD 100,000); federal income tax on non-Puerto
+            Rico-source income not included
+      in_force_from:
+        table-after-2012: '2013-01-01'
+        ninety-five-percent: '2019-01-01'
+      in_force_not_later_than: '2026-05-28'
+      pending:
+        - stage: in-parliament
+          effective: null
+          summary:
+            'Puerto Rico bill P. de la C. 1014 (identical P. del S. 912, filed 12 January 2026) would add to section
+            1021.01 of the Internal Revenue Code a table for taxable years beginning after 31 December 2024: 0 % up to USD 12,500
+            of net taxable income, 6 % to USD 25,000, 12 % to USD 50,000, 24 % to USD 100,000, 29 % to USD 150,000 and 33 %
+            above USD 150,000, indexed to the IRS inflation adjustments from 2026; the bill takes effect on approval. Both bills
+            were in committee after public hearings in January 2026.'
+          evidence:
+            - ev-123
+      subnational: null
+      evidence:
+        - ev-111
+        - ev-113
+        - ev-123
+        - ev-1700
+        - ev-1714
+      independent_sources: 5
+      checked_on: '2026-12-15'
+    capital-gains-securities:
+      status: found
+      summary:
+        "In Puerto Rico, a resident individual's net long-term capital gain on shares and funds held more than one
+        year is taxed at 15 %, or at the regular rates if lower; gains on assets held one year or less are taxed with other
+        income at the regular rates up to 33 % (Internal Revenue Code of 2011, sections 1023.02 and 1034.01); there is no
+        annual allowance. Appreciation accrued before becoming resident is foreign-source income (section 1035.03(f)). Federal
+        part read: a bona fide resident excludes Puerto Rico-source income federally (26 U.S.C. 933); the IRS states that
+        gains on stocks and similar investment property owned before becoming a bona fide resident by a person who was a United
+        States citizen or resident in any of the 10 preceding years are not Puerto Rico-source income. Resident Individual
+        Investors under Act 60-2019 have their own rates (see newcomer-regimes). Labelled: rests on the Internal Revenue Code
+        of 2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda publishes on its own
+        site (the tax administration's published text, founder decision 31 (1)); the law as enacted and the amending laws
+        were not read."
+      value:
+        long_term: 15 % (or regular rates if lower)
+        short_term: regular rates up to 33 %
+        allowance: null
+        pre_residence_appreciation: foreign-source (Code 1035.03(f))
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      fields:
+        top_rate:
+          value: 15
+          period: 2026
+          coverage: national
+          note:
+            net long-term capital gain (held more than one year), section 1023.02; gains held one year or less at the
+            regular rates up to 33 % (tax at 95 % of the table)
+      in_force_from:
+        long-term-rate-15: '2014-07-01'
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-111
+        - ev-113
+        - ev-126
+        - ev-1701
+        - ev-1706
+        - ev-1703
+      independent_sources: 4
+      checked_on: '2026-12-15'
+    wealth-tax:
+      status: found
+      summary:
+        "Puerto Rico's Internal Revenue Code of 2011, administered by Hacienda, levies no tax on net wealth: its subtitles
+        cover income, estates and gifts, excises, sales and use tax, the consumption-tax surcharge, beverages and administration.
+        Municipal property taxes under the Municipal Code (Law 107-2020) were not read, so the answer is not typed (as GE).
+        No federal net-wealth tax applies (no such subtitle in Title 26). Labelled: rests on the Internal Revenue Code of
+        2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda publishes on its own site
+        (the tax administration's published text, founder decision 31 (1)); the law as enacted and the amending laws were
+        not read."
+      value:
+        net_wealth_tax: none in the Internal Revenue Code of 2011
+        municipal_property_tax: not read (Law 107-2020)
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-1713
+      independent_sources: 1
+      checked_on: '2026-12-15'
+    inheritance-gift:
+      status: found
+      summary:
+        "In Puerto Rico, no estate or gift tax applies to deaths or gifts after 31 December 2017: the Internal Revenue
+        Code of 2011 levies its 10 % estate tax only on deaths from 2011 to 2017 and its 10 % gift tax only on gifts before
+        1 January 2018, estates staying subject to the filing and administration rules (sections 2021.01(d) and 2041.01(c)).
+        Federal part read: a decedent who was a United States citizen resident in Puerto Rico and acquired citizenship solely
+        by being a citizen of Puerto Rico or by birth or residence there is treated for the federal estate tax as a nonresident
+        not a citizen (26 U.S.C. 2209); other United States citizens resident in Puerto Rico remain under the federal estate
+        and gift tax (US row: basic exclusion USD 15,000,000). Labelled: rests on the Internal Revenue Code of 2011 as amended
+        to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda publishes on its own site (the tax administration's
+        published text, founder decision 31 (1)); the law as enacted and the amending laws were not read."
+      value:
+        estate_tax: none for deaths after 2017-12-31 (10 % for 2011-2017)
+        gift_tax: none for gifts after 2017-12-31 (10 % before)
+        federal:
+          26 U.S.C. 2209 for citizens by Puerto Rico citizenship, birth or residence; federal estate and gift tax for
+          other United States citizens
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      fields:
+        child_allowance:
+          end: no-tax
+          period: 2026
+          coverage: national
+          note:
+            Puerto Rico's own estate and gift tax does not apply after 2017-12-31 (Code 2021.01(d), 2041.01(c)); the federal
+            estate and gift tax still reaches United States citizens resident in Puerto Rico other than those covered by 26
+            U.S.C. 2209 (see the US row); LEGAL_REVIEW(tax-pr)
+        spouse_allowance:
+          end: no-tax
+          period: 2026
+          coverage: national
+          note:
+            Puerto Rico's own estate and gift tax does not apply after 2017-12-31 (Code 2021.01(d), 2041.01(c)); the federal
+            estate and gift tax still reaches United States citizens resident in Puerto Rico other than those covered by 26
+            U.S.C. 2209 (see the US row); LEGAL_REVIEW(tax-pr)
+      in_force_from:
+        repeal-for-deaths-and-gifts: '2018-01-01'
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-116
+        - ev-1709
+      independent_sources: 2
+      checked_on: '2026-12-15'
+    forced-heirship:
+      status: found
+      summary:
+        "Puerto Rico's Civil Code of 2020 (Law 55-2020) reserves part of an estate (the legítima) for forced heirs:
+        the descendants, the surviving spouse and, failing these, the ascendants; a person with forced heirs may freely dispose
+        of half of the estate, and one without forced heirs of all of it. Read in the Office of Management and Budget's consolidation
+        (revision of 2 May 2022) that the Department of State re-hosts, labelled as evidence of current wording; the law as
+        enacted is cited from the Department of State's library record, whose text was not opened."
+      value:
+        entitled:
+          - descendants
+          - surviving spouse
+          - ascendants (failing descendants and spouse)
+        share:
+          free disposal of one half where there are forced heirs (art. 1623); the size of each heir's share follows the
+          intestate rules (art. 1624, not read in full)
+        wording_source:
+          OGP consolidation (re-hosted by the Departamento de Estado), Rev. 02 de mayo de 2022; law as enacted
+          from the Department of State library (record only)
+      details:
+        note:
+          "Labelled: the wording rests on the OGP consolidation re-hosted by the Departamento de Estado (decision 21 (2));
+          the law as enacted is cited from the library record only. The 2026-12-11 lead_ogp_copy value is dropped (now evidence
+          ev-1141). in_force_not_later_than is the consolidation's revision date (the entry-into-force article was not read).
+          If the lead requires the enacted articles, revert to needs_manual_read until the library PDF or the OSL edition
+          (arts. 1621 to 1623) is read."
+      fields:
+        answer: reserved-share
+      in_force_not_later_than: '2022-05-02'
+      subnational: null
+      evidence:
+        - ev-1141
+        - ev-1142
+      independent_sources: 2
+      checked_on: '2026-12-14'
+    tax-basis:
+      status: found
+      summary:
+        "In Puerto Rico, resident individuals (domiciled in Puerto Rico, presumed after 183 days of presence in the
+        year) are taxed on gross income from any source, and non-residents only on Puerto Rico-source income: Hacienda's
+        2025 return instructions require residents to file on all income and state that income from sources outside Puerto
+        Rico of a person not resident during the whole year is not taxed in Puerto Rico (Internal Revenue Code of 2011, sections
+        1010.01(a)(30), 1031.01(a), 1091.01). Federal part read: a bona fide resident excludes Puerto Rico-source income from
+        federal gross income and is taxed federally on income from other sources (26 U.S.C. 933). Labelled: rests on the Internal
+        Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda publishes
+        on its own site (the tax administration's published text, founder decision 31 (1)); the law as enacted and the amending
+        laws were not read."
+      value:
+        residents: gross income from any source (Code 1031.01(a))
+        non_residents: Puerto Rico-source income (Code 1091.01; return instructions)
+        residence_test: domicile; presumption after 183 days of presence (Code 1010.01(a)(30))
+        federal: 26 U.S.C. 933
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      fields:
+        answer: worldwide
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-113
+        - ev-111
+        - ev-1705
+        - ev-1714
+      independent_sources: 4
+      checked_on: '2026-12-15'
+    citizenship-taxation:
+      status: found
+      summary:
+        Puerto Ricans are United States citizens, and United States citizens are taxed federally on worldwide income
+        wherever they live; a citizen who is a bona fide resident of Puerto Rico excludes Puerto Rico-source income from federal
+        tax (26 U.S.C. 933). The IRS describes Puerto Rico's own income tax as reaching non-residents on Puerto Rico-source
+        income only; Puerto Rico's Internal Revenue Code itself could not be read.
+      value:
+        taxed_by_citizenship: federal income tax (United States citizenship)
+        puerto_rico_tax: by residence and source as described by the IRS; Puerto Rico Code not read
+        puerto_rico_source_exclusion: 26 U.S.C. 933 for bona fide residents
+      fields:
+        answer: by-citizenship
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-125
+        - ev-111
+        - ev-113
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    newcomer-regimes:
+      status: found
+      summary:
+        "Puerto Rico's Incentives Code (Act 60-2019) grants Resident Individual Investors a decree: as amended by
+        Act 38-2026 (in force 10 March 2026), for decrees applied for on or before 31 December 2026, interest, dividends and
+        net capital gain on appreciation after moving earned before 1 January 2036 are exempt from Puerto Rico income tax,
+        and for decrees applied for from 1 January 2027, the same income earned before 1 January 2056 is taxed at a fixed
+        rate of 4 %; gain on appreciation before moving, recognised after ten years of residence, is taxed at 5 %. In Puerto
+        Rico, applicants must not have been resident between 17 January 2006 and 17 January 2012 (from 2027, not in the six
+        years before moving) and must buy a principal residence in Puerto Rico within two years of the decree. Federal tax
+        still reaches non-Puerto Rico-source income (26 U.S.C. 933); the other decree conditions of Act 60-2019 (annual donation,
+        fees, reports) were not read at the issuer."
+      value:
+        name: Resident Individual Investor (Individuo Residente Inversionista), Act 60-2019 sections 2022.01 and 2022.02
+        decrees_applied_by_2026_12_31: interest, dividends and post-move capital gains exempt until 2035-12-31
+        decrees_applied_from_2027_01_01: 4 % on interest, dividends and post-move capital gains until 2055-12-31
+        pre_move_appreciation: 5 % if recognised after 10 years of residence (before 2036 or 2056)
+        conditions_read:
+          - not resident 2006-01-17 to 2012-01-17; from 2027 not resident in the 6 years before moving
+          - buy a principal residence in Puerto Rico within 2 years of the decree
+        crypto_assets: whether crypto-assets are 'Valores u Otros Activos' under Act 60-2019 is not settled in the text read
+      fields:
+        answer: regime-exists
+      in_force_from:
+        act-38-2026: '2026-03-10'
+      subnational: null
+      evidence:
+        - ev-121
+        - ev-122
+        - ev-111
+        - ev-113
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    exit-tax:
+      status: found
+      summary:
+        "No Puerto Rico tax on unrealised gains when a resident leaves was found: a search of the whole Internal Revenue
+        Code of 2011 (Hacienda's published consolidation) found no such provision, the only residence-change rule being that
+        appreciation accrued before becoming resident is foreign-source income on a later sale (section 1035.03(f)); no text
+        states the absence, so the answer is not typed (as IN). Federal part read: the federal expatriation tax (26 U.S.C.
+        877A, mark to market for covered expatriates) applies to citizens who give up United States citizenship, not to a
+        move from Puerto Rico to elsewhere in the United States; a citizen who was a bona fide resident for at least two years
+        keeps the federal exclusion for Puerto Rico-source income earned before moving (26 U.S.C. 933(2)). Labelled: rests
+        on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda
+        publishes on its own site (the tax administration's published text, founder decision 31 (1)); the law as enacted
+        and the amending laws were not read."
+      value:
+        puerto_rico_exit_tax: none found (term search)
+        entry_rule: pre-residence appreciation foreign-source (Code 1035.03(f))
+        federal: 26 U.S.C. 877A for those giving up citizenship only
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-117
+        - ev-111
+        - ev-1713
+        - ev-1706
+      independent_sources: 2
+      checked_on: '2026-12-15'
+    social-contributions:
+      status: found
+      summary:
+        "In Puerto Rico, federal social security and Medicare taxes apply as in the states (the Internal Revenue Code's
+        employment tax chapter counts Puerto Rico as a State): employees pay 6.2 % of wages for old-age, survivors and disability
+        insurance and 1.45 % for hospital insurance, employers pay the same, and employees pay a further 0.9 % on wages above
+        USD 200,000 (USD 250,000 joint); in Puerto Rico, the self-employed pay 12.4 % and 2.9 % on self-employment income,
+        also when they have no federal income tax filing duty. The annual wage ceiling (Social Security Administration) and
+        Puerto Rico's own payroll insurances (disability, unemployment) were not read."
+      value:
+        employed:
+          6.2 % employee + 6.2 % employer (OASDI, up to the annual ceiling, not read); 1.45 % + 1.45 % hospital insurance;
+          additional 0.9 % above USD 200,000 (USD 250,000 joint)
+        self-employed:
+          12.4 % OASDI and 2.9 % hospital insurance on self-employment income, plus 0.9 % above USD 200,000 (USD
+          250,000 joint)
+        remote: null
+        savings-pension: null
+      scope:
+        - livelihood
+      in_force_from:
+        additional-medicare-tax: '2013-01-01'
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-118
+        - ev-113
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    vat:
+      status: found
+      summary:
+        "In Puerto Rico, the sales and use tax (IVU) on most goods and taxable services is 11.5 %: 6 % under the Internal
+        Revenue Code of 2011 (section 4020.01) plus the 4.5 % surcharge of Subtitle DDD (section 4210.01), with services to
+        other merchants and designated professional services at 4 %, and the municipal IVU of 1 %, which Hacienda now collects
+        for 73 participating municipalities (Circular Letter 26-13). The 11.5 % adds the uniform municipal 1 % to the 10.5
+        % state rate (top-rate rule). Puerto Rico's value added tax (Subtitle DD) was repealed by Law 54-2016 before taking
+        effect; the United States has no federal value added tax. Labelled: rests on the Internal Revenue Code of 2011 as
+        amended to 28 May 2026 in the OGP consolidation that the Departamento de Hacienda publishes on its own site (the tax
+        administration's published text, founder decision 31 (1)); the law as enacted and the amending laws were not read."
+      value:
+        state: 10.5 % (6 % + 4.5 %)
+        municipal: 1 %
+        reduced: 4 % on services to merchants and designated professional services (section 4210.01(c))
+        vat: Subtitle DD repealed (Law 54-2016)
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read. The municipal 1 % rests on Hacienda's circular
+          letter."
+      fields:
+        standard_rate:
+          value: 11.5
+          period: 2026
+          coverage: national
+          note:
+            state IVU 6 % (section 4020.01) plus 4.5 % (section 4210.01) plus the uniform municipal IVU of 1 % (Hacienda
+            CC RI 26-13); 4 % on business-to-business and designated professional services
+      in_force_from:
+        six-percent: '2014-02-01'
+        surcharge-4-5: '2015-07-01'
+      in_force_not_later_than: '2026-06-30'
+      subnational: null
+      evidence:
+        - ev-1710
+        - ev-1717
+      independent_sources: 2
+      checked_on: '2026-12-15'
     tax-level:
       status: not_found
       summary:
@@ -48,7 +1122,190 @@ criteria:
       evidence: []
       independent_sources: 0
       checked_on: '2026-12-09'
+    tax-treaties:
+      status: found
+      summary:
+        "United States income tax treaties do not cover Puerto Rico: the treaties with Austria and Germany read define
+        the United States as not including Puerto Rico, the Virgin Islands, Guam or other possessions, and the Internal Revenue
+        Code uses 'United States' in a geographical sense for the States and the District of Columbia only. No income tax
+        treaty of Puerto Rico's own was found."
+      value:
+        AT: 'US-Austria convention: United States excludes Puerto Rico'
+        DE: 'US-Germany convention: United States excludes Puerto Rico'
+        GB: null
+        ES: null
+        CH: null
+        puerto_rico_own_treaties: null
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-120
+        - ev-119
+      independent_sources: 3
+      checked_on: '2026-12-11'
   money-banking:
+    currency-regime:
+      status: found
+      summary:
+        "Puerto Rico has no currency of its own: United States coins and currency, including Federal Reserve notes,
+        are legal tender for all debts, public charges, taxes and dues, and federal statutes not locally inapplicable have
+        the same force in Puerto Rico as in the United States. Puerto Rico lies in the Second Federal Reserve District, and
+        a Federal Reserve Bank of New York report states that the dollar is Puerto Rico's official currency."
+      value:
+        currency: USD
+        issuer: Federal Reserve System (notes) and US Treasury (coins), as for the United States; no Puerto Rico issuer
+        legal_tender: United States coins and currency (31 U.S.C. 5103), applicable in Puerto Rico through 48 U.S.C. 734
+        exchange_rate_arrangement: 'none of its own: Puerto Rico uses the US dollar'
+      fields:
+        answer: foreign-currency
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-303
+        - ev-302
+        - ev-1007
+        - ev-1008
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    capital-controls:
+      status: found
+      summary:
+        No general limit on moving money out of Puerto Rico or on holding foreign currency was found in the federal
+        statutes read; Puerto Rico's own statutes were not read at their issuer. In Puerto Rico, as in the rest of the United
+        States, monetary instruments of more than USD 10,000 carried or received across the US border are reported, the FinCEN
+        regulations count the territories as part of the United States, and the President may regulate or prohibit foreign
+        exchange transactions, payments and currency movements and block property under the International Emergency Economic
+        Powers Act during a declared national emergency.
+      value:
+        general_limits: none in the federal statutes read; Puerto Rico statutes not read
+        reporting:
+          cash_at_border:
+            monetary instruments of more than USD 10,000 at one time into or out of the United States (31 U.S.C.
+            5316); the United States includes the territories in the FinCEN regulations (31 CFR 1010.100(hhh)), so the report
+            concerns places outside the United States
+        restrictions_possible: by the President under IEEPA (50 U.S.C. 1702) in a declared national emergency
+      fields:
+        answer: no-general-limits
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-306
+        - ev-304
+        - ev-305
+        - ev-307
+        - ev-302
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    deposit-protection:
+      status: found
+      summary:
+        "In Puerto Rico, bank deposits are insured by the Federal Deposit Insurance Corporation as in the States, since
+        the Federal Deposit Insurance Act counts Puerto Rico as a State: USD 250,000 per depositor, per insured bank, for
+        each account ownership category, paid as soon as possible after a bank closes, with stocks, bonds, mutual funds, Treasury
+        and municipal securities and crypto assets not covered. In Puerto Rico, shares and deposits at savings and credit
+        cooperatives are insured by COSSEC, Puerto Rico's public cooperative supervision and insurance corporation, up to
+        USD 250,000, as COSSEC states."
+      value:
+        limit:
+          USD 250,000 per depositor, per insured bank, per ownership category (FDIC); USD 250,000 at savings and credit
+          cooperatives (COSSEC, as stated on its page)
+        schemes:
+          - Federal Deposit Insurance Corporation (banks; Puerto Rico is a State under 12 U.S.C. 1813(a)(3))
+          - COSSEC Share and Deposit Insurance Fund (savings and credit cooperatives under Law 255-2002)
+        payout: as soon as possible (12 U.S.C. 1821(f)(1)); COSSEC payout terms not read
+        excluded: stocks, bonds, mutual funds, Treasury and municipal securities, crypto assets (FDIC)
+        backing:
+          Deposit Insurance Fund backed by the full faith and credit of the United States government (FDIC); COSSEC
+          backing not read
+      fields:
+        limit:
+          amount: 250000
+          currency: USD
+          per: per depositor, per insured bank, per ownership category
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-308
+        - ev-309
+        - ev-310
+        - ev-311
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    cash-limits:
+      status: found
+      summary:
+        No general limit on cash payments was found in the federal statutes read for Puerto Rico; Puerto Rico's own
+        statutes were not read at their issuer. In Puerto Rico, as in the rest of the United States, banks report currency
+        transactions above the threshold set by regulation, and a person in a trade or business who receives more than USD
+        10,000 in coins or currency in one transaction or related transactions reports it to FinCEN.
+      value:
+        general_limit: null
+        reporting:
+          financial_institutions:
+            currency transactions as the Secretary prescribes (31 U.S.C. 5313); the USD 10,000 amount
+            of 31 CFR 1010.311 was not re-read
+          trade_or_business: receipts of more than USD 10,000 in coins or currency (31 U.S.C. 5331)
+        puerto_rico_law: not read
+      fields:
+        limit:
+          end: no-general-limit
+          period: 2026
+          coverage: federal-only
+          note: federal statutes read; Puerto Rico statutes not read; USD 10,000 is a reporting threshold, not a limit
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-312
+        - ev-313
+        - ev-305
+        - ev-302
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    cash-acceptance:
+      status: found
+      summary:
+        In Puerto Rico, US coins and currency are legal tender for all debts, public charges, taxes and dues, and the
+        Federal Reserve Board states that no federal statute requires a private business to accept cash. In Puerto Rico, Law
+        42 of 2015 requires every provider of services that need a licence or legal authorisation to offer clients at least
+        two payment alternatives, cash being one possible choice among cards, cheques, money orders, transfers and online
+        payment, and to post a sign listing them; a breach is a misdemeanour with fines of USD 500 to 3,000, and USD 5,000
+        to 10,000 for later offences. No Puerto Rico rule read requires cash to be accepted. Read in Law 42-2015 as enacted;
+        a 2025 Senate bill (not law) would amend it.
+      value:
+        federal_acceptance_duty: 'none (Federal Reserve Board: no federal statute)'
+        legal_tender: US coins and currency (31 U.S.C. 5103)
+        puerto_rico_law:
+          'Law 42-2015: licensed or authorised service providers offer at least two payment alternatives (cash
+          optional); fines USD 500-3,000, then 5,000-10,000 (arts. 1, 3, 5); Senate Bill 675 of 2025 pending'
+        general_duty: none found
+      fields:
+        answer: no-general-duty
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-303
+        - ev-314
+        - ev-315
+        - ev-1203
+      independent_sources: 4
+      checked_on: '2026-12-14'
+    cbdc-status:
+      status: found
+      summary:
+        In Puerto Rico, as in the rest of the United States, Executive Order 14178 of 23 January 2025 prohibits federal
+        agencies, except as required by law, from any action to establish, issue or promote a central bank digital currency
+        within the jurisdiction of the United States or abroad, and orders ongoing agency CBDC plans terminated. Puerto Rico
+        has no central bank of its own; it lies in the Second Federal Reserve District.
+      value: prohibited by executive order for federal agencies (no statute read); not issued
+      fields:
+        answer: ruled-out
+      in_force_from: '2025-01-23'
+      subnational: null
+      evidence:
+        - ev-316
+        - ev-1007
+      independent_sources: 2
+      checked_on: '2026-12-11'
     inflation-10y:
       status: not_found
       summary: No value for Puerto Rico was found in World Development Indicators (series FP.CPI.TOTL.ZG), checked on 2026-12-09.
@@ -122,7 +1379,143 @@ criteria:
       evidence: []
       independent_sources: 0
       checked_on: '2026-12-09'
+    account-opening:
+      status: found
+      summary:
+        In Puerto Rico, as in the rest of the United States, a bank collects before opening an account at least the
+        customer's name, date of birth, address and an identification number under its customer identification programme,
+        which rests on 31 U.S.C. 5318(l). No federal statutory right to a basic bank account was found in the provisions read,
+        and Puerto Rico's own statutes were not read at their issuer.
+      value:
+        identification: name, date of birth, address, identification number (31 CFR 1020.220(a)(2)(i))
+        basic_account_right: no federal statutory right found in the provisions read; Puerto Rico statutes not read
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-317
+        - ev-318
+        - ev-305
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    sanctions:
+      parts:
+        targeting-country:
+          status: found
+          summary:
+            Puerto Rico, as part of the United States, is not the target of a regime in the United Kingdom Government's
+            list of current UK sanctions regimes read on 11 December 2026. For Puerto Rico, the United Nations Security Council
+            and FATF lists could not be read on 11 December 2026 and the EU sanctions map was not tried, so those values are
+            not recorded here.
+          value:
+            GB: none
+            US: not applicable (Puerto Rico is a US territory)
+            UN: null
+            EU: null
+            FATF: null
+          evidence:
+            - ev-320
+          independent_sources: 1
+          checked_on: '2026-12-11'
+        applied-by-country:
+          status: found
+          summary:
+            Puerto Rico applies the United States' sanctions programmes, since federal statutes not locally inapplicable
+            have the same force there as in the United States and the International Emergency Economic Powers Act reaches
+            persons and property subject to US jurisdiction; the Office of Foreign Assets Control listed 36 active programmes
+            on 11 December 2026, among them Belarus, Burma, Cuba, Iran, North Korea, Russia and Venezuela. Puerto Rico has
+            no sanctions programmes of its own in the sources read.
+          value:
+            programmes:
+              36 OFAC programmes (country and thematic), among them Belarus, Burma, Cuba, Iran, North Korea, Russian
+              Harmful Foreign Activities, Ukraine-/Russia-related and Venezuela-related
+            basis_in_puerto_rico: 48 U.S.C. 734; IEEPA (50 U.S.C. 1702)
+            own_measures: none found
+          evidence:
+            - ev-319
+            - ev-307
+            - ev-302
+          independent_sources: 3
+          checked_on: '2026-12-11'
+      independent_sources: 4
+      checked_on: '2026-12-11'
   privacy-property:
+    financial-reporting:
+      status: found
+      summary:
+        In Puerto Rico, as in the rest of the United States, financial institutions report currency transactions as
+        the Treasury prescribes, businesses report cash receipts of more than USD 10,000, and cross-border transports of monetary
+        instruments of more than USD 10,000 are reported, the FinCEN regulations counting the territories as part of the United
+        States. No register of all bank accounts was found for Puerto Rico in the federal provisions read; Puerto Rico's own
+        statutes were not read at their issuer.
+      value:
+        currency_transaction_reports: as prescribed by the Secretary (31 U.S.C. 5313)
+        cash_received_in_business: more than USD 10,000 (31 U.S.C. 5331)
+        cash_at_border: more than USD 10,000 (31 U.S.C. 5316)
+        territorial_scope: United States includes the Territories and Insular Possessions (31 CFR 1010.100(hhh))
+        account_register: none found in the provisions read
+        puerto_rico_law: not read
+      fields:
+        answer: none-found
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-312
+        - ev-313
+        - ev-306
+        - ev-305
+        - ev-304
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    travel-rule:
+      status: found
+      summary:
+        In Puerto Rico, as in the rest of the United States, a financial institution that sends or passes on a transmittal
+        of funds of USD 3,000 or more includes the transmittor's name, account number and address, the amount, the execution
+        date, the recipient's institution and, as received, the recipient's name, address and account number or identifier;
+        the FinCEN regulations count the territories as part of the United States. For Puerto Rico, the regulation text read
+        does not name virtual currency, and no Puerto Rico rule on crypto transfers was found in the sources read.
+      value:
+        threshold: USD 3,000
+        data:
+          transmittor name, account number, address; amount; execution date; recipient institution; recipient name, address,
+          account number or identifier as received (31 CFR 1010.410(f))
+        crypto_coverage:
+          'not stated in 31 CFR 1010.410 as read; FinCEN guidance applies the rule to convertible virtual currency
+          (lead note 2026-12-11); that guidance was not read for this row: read at merge if reachable, else in the browser
+          pass'
+        puerto_rico_rule: 'none found (OCIF pages read: no rule on crypto transfers)'
+      fields:
+        answer: above-threshold
+        threshold:
+          amount: 3000
+          currency: USD
+          per: per transfer
+          period: 2026
+      in_force_not_later_than: '2025-07-01'
+      subnational: null
+      evidence:
+        - ev-321
+        - ev-305
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    data-protection:
+      status: found
+      summary:
+        In Puerto Rico, federal data-protection rules apply sector by sector as in the rest of the United States, among
+        them the Gramm-Leach-Bliley Act obligation of financial institutions to protect customers' nonpublic personal information
+        under standards set by the financial regulators. Puerto Rico's own data laws (among them Law 111-2005 on information
+        security breaches) were not read at their issuer, so whether Puerto Rico has a general data-protection law is not
+        recorded here.
+      value:
+        federal_law: sectoral (for example Gramm-Leach-Bliley Act, 15 U.S.C. 6801)
+        puerto_rico_law: not read (Law 111-2005 located only in copies on other hosts)
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-322
+        - ev-302
+      independent_sources: 2
+      checked_on: '2026-12-11'
     rule-of-law:
       status: found
       summary:
@@ -166,6 +1559,469 @@ criteria:
       evidence: []
       independent_sources: 0
       checked_on: '2026-12-09'
+    expropriation-record:
+      status: found
+      summary:
+        "Puerto Rico's constitutional rule on takings and its expropriation law were not read at their issuer. Dated
+        event found since 2000 in the sources read: the federal PROMESA act of 30 June 2016 established a Financial Oversight
+        and Management Board for Puerto Rico and, on enactment, stayed actions by all entities against the Government of Puerto
+        Rico to recover liabilities such as bonds and loans."
+      value:
+        - date: '2016-06-30'
+          event:
+            'PROMESA (Pub. L. 114-187): Financial Oversight and Management Board established for Puerto Rico; enactment
+            stays actions against the Government of Puerto Rico to recover a liability such as a bond or loan (48 U.S.C. 2121,
+            2194)'
+          subject: holders
+          evidence:
+            - ev-323
+            - ev-324
+      subnational: null
+      evidence:
+        - ev-323
+        - ev-324
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    court-access:
+      status: found
+      summary:
+        In Puerto Rico, federal district courts hear civil claims above USD 75,000 between citizens of a State and
+        citizens or subjects of a foreign state, the word States including Puerto Rico for this rule, and all pleadings and
+        proceedings in the United States District Court for the District of Puerto Rico are conducted in English. The language
+        and costs rules of Puerto Rico's own courts were not read at their issuer.
+      value:
+        standing: alienage jurisdiction above USD 75,000 in the federal district court (28 U.S.C. 1332(a)(2), (e))
+        court_language:
+          federal_district_court: English (48 U.S.C. 864)
+          puerto_rico_courts: null
+        security_for_costs: null
+        investment_treaties: not read for this row
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-325
+        - ev-326
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    foreign-ownership:
+      status: found
+      summary:
+        No federal statute barring foreign natural persons from owning homes or land was found for Puerto Rico in the
+        provisions read; a foreign person who acquires or transfers an interest in agricultural land reports it to the Secretary
+        of Agriculture within 90 days, and this reporting law counts Puerto Rico as a State. Puerto Rico's own land laws and
+        its Constitution were not read at their issuer.
+      value:
+        homes_and_land_federal: no federal bar found in the provisions read
+        agricultural_land_federal: reporting within 90 days (AFIDA, 7 U.S.C. 3501; Puerto Rico a State under 7 U.S.C. 3508(6))
+        puerto_rico_law: not read
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-327
+      independent_sources: 1
+      checked_on: '2026-12-11'
+  residency:
+    free-movement:
+      status: found
+      summary:
+        Puerto Rico applies the federal immigration law, under which the United States in the geographical sense includes
+        Puerto Rico; persons born in Puerto Rico are US citizens, and the rights, privileges and immunities of US citizens
+        are respected in Puerto Rico as though it were a State. Puerto Rico grants nationals of other states no right of residence
+        or work without a federal status, and nationals of Visa Waiver Program countries may visit without a visa for up to
+        90 days; the State Department's list of those countries refused automated reading on 11 December 2026.
+      value:
+        US:
+          US citizens (including persons born in Puerto Rico) live and work in Puerto Rico without a permit (48 U.S.C. 737;
+          8 U.S.C. 1402)
+        GB:
+          no free-movement right; visitor entry without a visa for up to 90 days only if the passport state is designated
+          for the Visa Waiver Program (8 U.S.C. 1187); the designation list was not read (travel.state.gov HTTP 403)
+        DE:
+          no free-movement right; visitor entry without a visa for up to 90 days only if the passport state is designated
+          for the Visa Waiver Program (8 U.S.C. 1187); the designation list was not read (travel.state.gov HTTP 403)
+        AT:
+          no free-movement right; visitor entry without a visa for up to 90 days only if the passport state is designated
+          for the Visa Waiver Program (8 U.S.C. 1187); the designation list was not read (travel.state.gov HTTP 403)
+        CH:
+          no free-movement right; visitor entry without a visa for up to 90 days only if the passport state is designated
+          for the Visa Waiver Program (8 U.S.C. 1187); the designation list was not read (travel.state.gov HTTP 403)
+        ES:
+          no free-movement right; visitor entry without a visa for up to 90 days only if the passport state is designated
+          for the Visa Waiver Program (8 U.S.C. 1187); the designation list was not read (travel.state.gov HTTP 403)
+        EU-EEA-CH:
+          no free-movement right; visitor entry without a visa for up to 90 days only if the passport state is designated
+          for the Visa Waiver Program (8 U.S.C. 1187); the designation list was not read (travel.state.gov HTTP 403)
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-301
+        - ev-328
+        - ev-339
+        - ev-329
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    routes:
+      status: found
+      summary:
+        "Puerto Rico has no immigration routes of its own: the federal Immigration and Nationality Act applies, the
+        United States in the geographical sense including Puerto Rico. Foreign nationals working in Puerto Rico therefore
+        need a federal status, such as H-1B for specialty occupations (65,000 a year plus 20,000 for holders of a US master's
+        or higher degree), L for intracompany transferees, O for extraordinary ability or E for treaty traders and investors."
+      value:
+        US:
+          all: not applicable (US citizens, including persons born in Puerto Rico)
+        GB:
+          employed:
+            "federal categories apply in Puerto Rico (8 U.S.C. 1101(a)(38)): H-1B specialty occupation (employer petition;
+            65,000 a year plus 20,000 US master's exemption); L intracompany transferee; O extraordinary ability (8 U.S.C.
+            1101(a)(15), 1184(g)); fees not re-read for this row"
+          self-employed:
+            E treaty investor where the passport state has a treaty (treaty list not read); EB-5 investor (see
+            investor-routes)
+          remote: no Puerto Rico category; the federal categories read name none for working for a foreign employer
+          savings-pension: no Puerto Rico category; none among the federal categories read
+        DE:
+          employed:
+            "federal categories apply in Puerto Rico (8 U.S.C. 1101(a)(38)): H-1B specialty occupation (employer petition;
+            65,000 a year plus 20,000 US master's exemption); L intracompany transferee; O extraordinary ability (8 U.S.C.
+            1101(a)(15), 1184(g)); fees not re-read for this row"
+          self-employed:
+            E treaty investor where the passport state has a treaty (treaty list not read); EB-5 investor (see
+            investor-routes)
+          remote: no Puerto Rico category; the federal categories read name none for working for a foreign employer
+          savings-pension: no Puerto Rico category; none among the federal categories read
+        AT:
+          employed:
+            "federal categories apply in Puerto Rico (8 U.S.C. 1101(a)(38)): H-1B specialty occupation (employer petition;
+            65,000 a year plus 20,000 US master's exemption); L intracompany transferee; O extraordinary ability (8 U.S.C.
+            1101(a)(15), 1184(g)); fees not re-read for this row"
+          self-employed:
+            E treaty investor where the passport state has a treaty (treaty list not read); EB-5 investor (see
+            investor-routes)
+          remote: no Puerto Rico category; the federal categories read name none for working for a foreign employer
+          savings-pension: no Puerto Rico category; none among the federal categories read
+        CH:
+          employed:
+            "federal categories apply in Puerto Rico (8 U.S.C. 1101(a)(38)): H-1B specialty occupation (employer petition;
+            65,000 a year plus 20,000 US master's exemption); L intracompany transferee; O extraordinary ability (8 U.S.C.
+            1101(a)(15), 1184(g)); fees not re-read for this row"
+          self-employed:
+            E treaty investor where the passport state has a treaty (treaty list not read); EB-5 investor (see
+            investor-routes)
+          remote: no Puerto Rico category; the federal categories read name none for working for a foreign employer
+          savings-pension: no Puerto Rico category; none among the federal categories read
+        ES:
+          employed:
+            "federal categories apply in Puerto Rico (8 U.S.C. 1101(a)(38)): H-1B specialty occupation (employer petition;
+            65,000 a year plus 20,000 US master's exemption); L intracompany transferee; O extraordinary ability (8 U.S.C.
+            1101(a)(15), 1184(g)); fees not re-read for this row"
+          self-employed:
+            E treaty investor where the passport state has a treaty (treaty list not read); EB-5 investor (see
+            investor-routes)
+          remote: no Puerto Rico category; the federal categories read name none for working for a foreign employer
+          savings-pension: no Puerto Rico category; none among the federal categories read
+        EU-EEA-CH:
+          employed:
+            "federal categories apply in Puerto Rico (8 U.S.C. 1101(a)(38)): H-1B specialty occupation (employer petition;
+            65,000 a year plus 20,000 US master's exemption); L intracompany transferee; O extraordinary ability (8 U.S.C.
+            1101(a)(15), 1184(g)); fees not re-read for this row"
+          self-employed:
+            E treaty investor where the passport state has a treaty (treaty list not read); EB-5 investor (see
+            investor-routes)
+          remote: no Puerto Rico category; the federal categories read name none for working for a foreign employer
+          savings-pension: no Puerto Rico category; none among the federal categories read
+      scope:
+        - passport
+        - livelihood
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-301
+        - ev-330
+        - ev-331
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    investor-routes:
+      status: found
+      summary:
+        'In Puerto Rico, the federal EB-5 immigrant category applies as in the States: permanent residence for investors
+        of USD 1,050,000, or USD 800,000 in a targeted employment area or infrastructure project, in a new commercial enterprise
+        that creates at least 10 full-time jobs, with the amounts adjusting from 1 January 2027. Puerto Rico grants no residence
+        status of its own; its Act 60-2019 incentives were not read for this fact, and there is no citizenship by investment
+        in the federal statutes read.'
+      value:
+        all:
+          eb5:
+            USD 1,050,000, or USD 800,000 in a targeted employment area or infrastructure project; at least 10 full-time
+            jobs; capital expected to stay invested at least 2 years (8 U.S.C. 1153(b)(5))
+          puerto_rico_route: 'none of its own (immigration is federal: 8 U.S.C. 1101(a)(38))'
+        US: not applicable (US citizens)
+      fields:
+        answer: route-exists
+        minimum:
+          amount: 800000
+          currency: USD
+          per: minimum investment
+          scope_key: all
+          note:
+            'federal EB-5, lowest route: a targeted employment area or infrastructure project; USD 1,050,000 otherwise;
+            amounts adjust on 1 January 2027'
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-332
+        - ev-301
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    tax-residency-test:
+      status: found
+      summary:
+        For federal tax, a person is a bona fide resident of Puerto Rico who is present there at least 183 days in
+        the year, or meets another presence-test alternative such as 549 days over three years with at least 60 in each, and
+        has no tax home outside Puerto Rico and no closer connection to the United States or a foreign country. The IRS states
+        that bona fide residents of Puerto Rico generally pay tax to Puerto Rico on worldwide income, and that US citizens
+        and resident aliens among them file a US return that excludes Puerto Rico source income; nonresident aliens use the
+        substantial presence test instead of the presence-test alternatives. Puerto Rico's own residence definition in its
+        Internal Revenue Code of 2011 was not read, because the Departamento de Hacienda's site did not answer.
+      value:
+        US:
+          federal_test:
+            'federal bona fide residence test: at least 183 days in Puerto Rico in the year (or another presence-test
+            alternative of 26 CFR 1.937-1(c)), no tax home outside Puerto Rico and no closer connection to the United States
+            or a foreign country (26 U.S.C. 937(a))'
+          federal_tax_consequence:
+            Puerto Rico source income excluded from US gross income for bona fide residents for the
+            entire year (26 U.S.C. 933(1)); US return on other worldwide income
+          puerto_rico_code_test: null
+        GB:
+          federal_test:
+            'federal bona fide residence test: at least 183 days in Puerto Rico in the year (or another presence-test
+            alternative of 26 CFR 1.937-1(c)), no tax home outside Puerto Rico and no closer connection to the United States
+            or a foreign country (26 U.S.C. 937(a)); nonresident aliens of the United States meet the substantial presence
+            test instead of the presence-test alternatives (IRS Publication 570)'
+          puerto_rico_code_test: null
+        DE:
+          federal_test:
+            'federal bona fide residence test: at least 183 days in Puerto Rico in the year (or another presence-test
+            alternative of 26 CFR 1.937-1(c)), no tax home outside Puerto Rico and no closer connection to the United States
+            or a foreign country (26 U.S.C. 937(a)); nonresident aliens of the United States meet the substantial presence
+            test instead of the presence-test alternatives (IRS Publication 570)'
+          puerto_rico_code_test: null
+        AT:
+          federal_test:
+            'federal bona fide residence test: at least 183 days in Puerto Rico in the year (or another presence-test
+            alternative of 26 CFR 1.937-1(c)), no tax home outside Puerto Rico and no closer connection to the United States
+            or a foreign country (26 U.S.C. 937(a)); nonresident aliens of the United States meet the substantial presence
+            test instead of the presence-test alternatives (IRS Publication 570)'
+          puerto_rico_code_test: null
+        CH:
+          federal_test:
+            'federal bona fide residence test: at least 183 days in Puerto Rico in the year (or another presence-test
+            alternative of 26 CFR 1.937-1(c)), no tax home outside Puerto Rico and no closer connection to the United States
+            or a foreign country (26 U.S.C. 937(a)); nonresident aliens of the United States meet the substantial presence
+            test instead of the presence-test alternatives (IRS Publication 570)'
+          puerto_rico_code_test: null
+        ES:
+          federal_test:
+            'federal bona fide residence test: at least 183 days in Puerto Rico in the year (or another presence-test
+            alternative of 26 CFR 1.937-1(c)), no tax home outside Puerto Rico and no closer connection to the United States
+            or a foreign country (26 U.S.C. 937(a)); nonresident aliens of the United States meet the substantial presence
+            test instead of the presence-test alternatives (IRS Publication 570)'
+          puerto_rico_code_test: null
+        EU-EEA-CH:
+          federal_test:
+            'federal bona fide residence test: at least 183 days in Puerto Rico in the year (or another presence-test
+            alternative of 26 CFR 1.937-1(c)), no tax home outside Puerto Rico and no closer connection to the United States
+            or a foreign country (26 U.S.C. 937(a)); nonresident aliens of the United States meet the substantial presence
+            test instead of the presence-test alternatives (IRS Publication 570)'
+          puerto_rico_code_test: null
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-333
+        - ev-334
+        - ev-335
+        - ev-336
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    permanent-residence:
+      status: found
+      summary:
+        'In Puerto Rico, lawful permanent residence is federal and granted by category, not after a number of years
+        of residence: immediate relatives of US citizens without numerical limit, family preference categories with annual
+        numbers, employment-based categories (priority workers, advanced-degree professionals and skilled workers, each up
+        to 28.6 percent of the employment-based level) and investors. Puerto Rico has no permanent residence status of its
+        own.'
+      value:
+        all:
+          general: no route by length of residence alone found in the sections read (8 U.S.C. 1151, 1153)
+          skilled-worker:
+            EB-2 or EB-3 immigrant visa without a residence period, each up to 28.6 percent of the employment-based
+            level (8 U.S.C. 1153(b)(2), (3))
+          self-employed: EB-5 investor (see investor-routes)
+          family-of-citizen:
+            immediate relatives (spouse, child, parent of a citizen aged 21 or more) without numerical limit
+            (8 U.S.C. 1151(b)(2)(A)(i))
+          blue-card: null
+          eu-long-term: null
+        US:
+          all: not applicable (US citizens)
+      scope:
+        - passport
+        - route
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-337
+        - ev-338
+        - ev-332
+        - ev-301
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    citizenship:
+      status: found
+      summary:
+        Persons born in Puerto Rico on or after 13 January 1941 are US citizens at birth, and US citizens who have
+        resided in Puerto Rico for one year are also citizens of Puerto Rico under federal law. In Puerto Rico, a foreign
+        national becomes a citizen by federal naturalisation after five years of continuous residence in the United States
+        as a lawful permanent resident, with physical presence for at least half of that time, three months in the State or
+        district (Puerto Rico counting as a State), good moral character and attachment to the principles of the Constitution.
+      value:
+        all:
+          years:
+            5 years as lawful permanent resident; half physically present; 3 months in the State or district (8 U.S.C.
+            1427(a); Puerto Rico is a State under 8 U.S.C. 1101(a)(36))
+          puerto_rico_citizenship: US citizens resident in Puerto Rico for one year (48 U.S.C. 733a)
+        US: not applicable (US citizens); persons born in Puerto Rico from 1941-01-13 are US citizens at birth (8 U.S.C. 1402)
+      fields:
+        years:
+          value: 5
+          period: 2026
+          coverage: national
+          scope_key: all
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-340
+        - ev-301
+        - ev-339
+        - ev-341
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    dual-citizenship:
+      status: found
+      summary:
+        In Puerto Rico, US nationality is lost only by voluntarily performing a listed act, such as naturalising in
+        another state after age 18, with the intention of relinquishing it, so acquiring another nationality does not by itself
+        end the US citizenship of a person born in Puerto Rico under the statute read. For Puerto Rico, whether a foreign
+        national naturalising in the United States must give up a former nationality was not found in the sources read.
+      value:
+        all: not prohibited by the federal statute read; loss of the other nationality depends on that state's law (not read)
+        US:
+          US citizens keep US nationality unless they perform a listed act voluntarily with intent to relinquish (8 U.S.C.
+          1481(a))
+      fields:
+        answer: permitted
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-342
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    passport-reach:
+      status: not_applicable
+      summary:
+        Puerto Rico issues no passport of its own; persons born in Puerto Rico are US citizens and travel on the US
+        passport, whose reach is recorded on the US row.
+      reason:
+        'Puerto Rico issues no passport of its own: persons born in Puerto Rico are US citizens (8 U.S.C. 1402, ev-339)
+        and US passports are issued only to persons owing allegiance to the United States (22 U.S.C. 212, ev-343); the reach
+        of the US passport is recorded on the US row.'
+      value: null
+      subnational: null
+      evidence:
+        - ev-339
+        - ev-343
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    family-reunification:
+      status: found
+      summary:
+        'In Puerto Rico, family reunification follows the federal rules: a US citizen may bring a spouse, children
+        and, from age 21, parents as immediate relatives without numerical limit, and a lawful permanent resident may bring
+        a spouse, children and unmarried sons and daughters through a family preference category with annual numbers.'
+      value:
+        US: 'immediate relatives: spouse, child, parent if the citizen is 21 or older, without numerical limit (8 U.S.C. 1151(b)(2)(A)(i))'
+        GB:
+          'as a lawful permanent resident: spouse and children (F2A) and unmarried sons and daughters (F2B) through family
+          preference with annual numbers (8 U.S.C. 1153(a)(2)); nonimmigrant derivatives and parents not re-read for this
+          row'
+        DE:
+          'as a lawful permanent resident: spouse and children (F2A) and unmarried sons and daughters (F2B) through family
+          preference with annual numbers (8 U.S.C. 1153(a)(2)); nonimmigrant derivatives and parents not re-read for this
+          row'
+        AT:
+          'as a lawful permanent resident: spouse and children (F2A) and unmarried sons and daughters (F2B) through family
+          preference with annual numbers (8 U.S.C. 1153(a)(2)); nonimmigrant derivatives and parents not re-read for this
+          row'
+        CH:
+          'as a lawful permanent resident: spouse and children (F2A) and unmarried sons and daughters (F2B) through family
+          preference with annual numbers (8 U.S.C. 1153(a)(2)); nonimmigrant derivatives and parents not re-read for this
+          row'
+        ES:
+          'as a lawful permanent resident: spouse and children (F2A) and unmarried sons and daughters (F2B) through family
+          preference with annual numbers (8 U.S.C. 1153(a)(2)); nonimmigrant derivatives and parents not re-read for this
+          row'
+        EU-EEA-CH:
+          'as a lawful permanent resident: spouse and children (F2A) and unmarried sons and daughters (F2B) through
+          family preference with annual numbers (8 U.S.C. 1153(a)(2)); nonimmigrant derivatives and parents not re-read for
+          this row'
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-337
+        - ev-338
+        - ev-301
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    partner-residence:
+      status: found
+      summary:
+        'In Puerto Rico, partner residence follows the federal rules: federal law treats a marriage between two individuals
+        as a marriage if it is valid where it was entered into, so same-sex spouses fall under the same spouse categories
+        as other spouses. For Puerto Rico, the sections of the Immigration and Nationality Act read give no category to unmarried
+        partners, and the treatment of registered partnerships was not re-read for this row.'
+      value:
+        all:
+          married:
+            'spouse category of the sponsor: immediate relative of a citizen (8 U.S.C. 1151(b)(2)(A)(i)) or F2A of
+            a permanent resident (8 U.S.C. 1153(a)(2))'
+          same-sex: as married (1 U.S.C. 7)
+          unmarried: no category found in the sections read
+          registered: null
+      scope:
+        - passport
+        - partnership
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-344
+        - ev-337
+        - ev-338
+      independent_sources: 2
+      checked_on: '2026-12-11'
   living:
     price-level:
       status: not_found
@@ -200,6 +2056,86 @@ criteria:
         - ev-955
       independent_sources: 1
       checked_on: '2026-12-09'
+    health-access:
+      status: found
+      summary:
+        In Puerto Rico, the federal Social Security Act applies with Puerto Rico as a State, with federal Medicaid
+        payments to Puerto Rico capped each fiscal year; ASES, created by Law 72 of 1993, states that it runs the Government
+        Health Plan (Plan Vital) with the aim of access for all residents regardless of economic condition, and the eligibility
+        rules of the Department of Health's Medicaid office were not read. In Puerto Rico, federal Medicaid funding from 1
+        October 2026 covers citizens and nationals, lawful permanent residents, Cuban and Haitian entrants and Compact of
+        Free Association residents (most qualified aliens after a five-year bar), bona fide residents are treated as having
+        minimum essential coverage and the federal payment for being uninsured is USD 0; federal law let Puerto Rico elect
+        an Exchange by 1 October 2013, and no individual Exchange for Puerto Rico was found in the sources read.
+      value:
+        US:
+          all:
+            Plan Vital (Medicaid-funded Government Health Plan) under the eligibility rules of the Department of Health
+            (not read); Medicare under the Social Security Act, with the Medicare Platino supplement for Medicaid-eligible
+            beneficiaries aged 65 or over; bona fide residents treated as having minimum essential coverage; no federal payment
+            for being uninsured (USD 0)
+        GB:
+          all:
+            federally funded Medicaid from 2026-10-01 only for lawful permanent residents, Cuban and Haitian entrants and
+            Compact of Free Association residents, after a five-year bar for most qualified aliens who entered on or after
+            1996-08-22 (emergency care and the option for lawfully residing children and pregnant women excepted); Medicare
+            Platino requires US citizenship or legal presence; Puerto Rico's own eligibility rules for Plan Vital not read
+        DE:
+          all:
+            federally funded Medicaid from 2026-10-01 only for lawful permanent residents, Cuban and Haitian entrants and
+            Compact of Free Association residents, after a five-year bar for most qualified aliens who entered on or after
+            1996-08-22 (emergency care and the option for lawfully residing children and pregnant women excepted); Medicare
+            Platino requires US citizenship or legal presence; Puerto Rico's own eligibility rules for Plan Vital not read
+        AT:
+          all:
+            federally funded Medicaid from 2026-10-01 only for lawful permanent residents, Cuban and Haitian entrants and
+            Compact of Free Association residents, after a five-year bar for most qualified aliens who entered on or after
+            1996-08-22 (emergency care and the option for lawfully residing children and pregnant women excepted); Medicare
+            Platino requires US citizenship or legal presence; Puerto Rico's own eligibility rules for Plan Vital not read
+        CH:
+          all:
+            federally funded Medicaid from 2026-10-01 only for lawful permanent residents, Cuban and Haitian entrants and
+            Compact of Free Association residents, after a five-year bar for most qualified aliens who entered on or after
+            1996-08-22 (emergency care and the option for lawfully residing children and pregnant women excepted); Medicare
+            Platino requires US citizenship or legal presence; Puerto Rico's own eligibility rules for Plan Vital not read
+        ES:
+          all:
+            federally funded Medicaid from 2026-10-01 only for lawful permanent residents, Cuban and Haitian entrants and
+            Compact of Free Association residents, after a five-year bar for most qualified aliens who entered on or after
+            1996-08-22 (emergency care and the option for lawfully residing children and pregnant women excepted); Medicare
+            Platino requires US citizenship or legal presence; Puerto Rico's own eligibility rules for Plan Vital not read
+        EU-EEA-CH:
+          all:
+            federally funded Medicaid from 2026-10-01 only for lawful permanent residents, Cuban and Haitian entrants and
+            Compact of Free Association residents, after a five-year bar for most qualified aliens who entered on or after
+            1996-08-22 (emergency care and the option for lawfully residing children and pregnant women excepted); Medicare
+            Platino requires US citizenship or legal presence; Puerto Rico's own eligibility rules for Plan Vital not read
+      details:
+        waiting_periods:
+          'Medicaid: five years for qualified aliens entering on or after 1996-08-22 (8 U.S.C. 1613), with
+          exceptions; Plan Vital residence and income rules of the Department of Health not read'
+        private_cover_required:
+          no federal payment for being uninsured (USD 0); bona fide residents of a possession treated
+          as having minimum essential coverage (26 U.S.C. 5000A(f)(4)(B)); Puerto Rico rules not found
+      scope:
+        - passport
+        - livelihood
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-501
+        - ev-502
+        - ev-503
+        - ev-504
+        - ev-505
+        - ev-506
+        - ev-507
+        - ev-508
+        - ev-509
+        - ev-510
+        - ev-511
+      independent_sources: 7
+      checked_on: '2026-12-11'
     health-indicators:
       status: found
       summary: In Puerto Rico, life expectancy at birth was 81.9 years in 2024 (World Development Indicators).
@@ -239,6 +2175,92 @@ criteria:
         - ev-956
       independent_sources: 1
       checked_on: '2026-12-09'
+    schools:
+      parts:
+        compulsory-years:
+          status: found
+          summary:
+            In Puerto Rico, the Education Reform Act (Law 85-2018, as enacted) makes school attendance compulsory from
+            age five to eighteen, thirteen years, with exceptions for alternative primary and secondary programmes or their
+            equivalent, adult secondary education and those who have taken the high-school equivalency examination; a parent
+            who tolerates three or more consecutive days of unjustified absence after a warning commits a misdemeanour (fine
+            up to USD 1,000 or community service). Read in the law as enacted; the library flags it as amended and the amendments
+            were not read.
+          value:
+            ages: 5 to 18
+            full_time_years: 13
+            exceptions:
+              alternative primary and secondary programmes or equivalent; adult secondary education; high-school
+              equivalency examination taken
+            parent_penalty:
+              'misdemeanour: fine up to USD 1,000 or at least 100 hours of community service, or both (art.
+              1.04)'
+            basis:
+              Law 85-2018 art. 1.04 as enacted (amendments not read); years computed by the desk from the ages (5 to
+              18)
+          fields:
+            years:
+              value: 13
+              period: 2026
+              coverage: national
+          in_force_from:
+            law-85-2018: null
+          in_force_not_later_than: '2026-12-15'
+          evidence:
+            - ev-1603
+          independent_sources: 1
+          checked_on: '2026-12-15'
+        foreign-children:
+          status: found
+          summary:
+            In Puerto Rico, the Department of Education states that its Equivalency Studies Unit authorises provisional
+            enrolment of students coming from the United States or other countries in public or private schools and validates
+            their studies, asking a student from abroad for a birth certificate, the transcript and a passport or residence
+            card; its programme for immigrant students and learners of Spanish (federal Title III-A) serves children not born
+            in Puerto Rico or the United States. The Department's pages read state no rule on immigration status. In Puerto
+            Rico as in the States, federal law bars student (F-1) status for public elementary schools and limits it to 12
+            months, with full cost reimbursement, at public secondary schools.
+          value:
+            enrolment:
+              "yes: provisional enrolment of students from the United States or other countries in public or private
+              schools is authorised by the Department's Equivalency Studies Unit, which validates their studies"
+            documents:
+              'for a student from abroad: temporary enrolment certification, transcript (apostilled and legalised
+              from ninth grade), birth certificate, photograph, passport or residence card'
+            immigrant_support:
+              Spanish as a second language and integration services for immigrant students (AEI programme,
+              ESSA Title III-A)
+            immigration_status_rule: null
+            f1_status:
+              not for public elementary schools; public secondary schools at most 12 months with full per capita
+              cost reimbursed (8 U.S.C. 1184(m))
+            basis: the Department of Education's own pages (no regulation read); Plyler v. Doe not read for Puerto Rico
+          evidence:
+            - ev-523
+            - ev-508
+            - ev-1653
+            - ev-1656
+          independent_sources: 3
+          checked_on: '2026-12-15'
+        language-of-instruction:
+          status: found
+          summary:
+            In Puerto Rico, the Official Languages Act (Law 1-1993) states in its statement of motives that it leaves
+            unchanged the rule that public-school teaching is in Spanish, with English taught as a second language, and the
+            Education Reform Act (Law 85-2018, as enacted) sets as public policy that schools seek oral and written mastery
+            of Spanish and English so that students are truly bilingual. The rule on the language of instruction rests on
+            a statement of motives, not an operative article; the Department of Education's regulations were not read.
+          value:
+            public_schools: 'Spanish, with English taught as a second language (Law 1-1993, statement of motives: labelled)'
+            policy_goal: oral and written mastery of Spanish and English (Law 85-2018 art. 1.02, as enacted)
+            department_rules: null
+          evidence:
+            - ev-1201
+            - ev-1604
+          independent_sources: 2
+          checked_on: '2026-12-15'
+      independent_sources: 5
+      checked_on: '2026-12-15'
     school-outcomes:
       status: not_found
       summary: No value for Puerto Rico was found in PISA 2022 Results (Volume I) (series Table I.B1.2.1), checked on 2026-12-09.
@@ -247,6 +2269,152 @@ criteria:
       evidence: []
       independent_sources: 0
       checked_on: '2026-12-09'
+    international-schools:
+      status: found
+      summary:
+        In Puerto Rico, private schools at elementary and secondary level are not licensed but must file each year,
+        by 30 April, a certification of compliance with the Department of State under Law 212-2018 (academic programme, teachers
+        of core subjects with at least a bachelor's degree, permits, records), with a USD 250 fee; the Department issues a
+        Certificate of Compliance and publishes each year, by 30 June, a Register of the institutions holding one, listing
+        grades, accreditations and teaching modality. Church-schools under Law 33-2017 and schools inside United States military
+        establishments are excepted, and operating in violation of the law is a felony with a USD 5,000 fine. The Register
+        itself was not read, so no count is recorded.
+      value:
+        exist: null
+        count: null
+        regime:
+          annual certification of compliance and Register of basic education institutions at the Department of State
+          (Law 212-2018 secs. 10, 12)
+        fee: USD 250 a year (sec. 12)
+        exceptions: church-schools (Law 33-2017); schools inside US military establishments (secs. 10, 16)
+        penalty: felony, USD 5,000 fine (sec. 17)
+        register: 'published by the Department of State by 30 June each year (sec. 12): not read'
+      in_force_from:
+        law-212-2018: '2018-08-12'
+      subnational: null
+      evidence:
+        - ev-1605
+      independent_sources: 1
+      checked_on: '2026-12-15'
+    home-education:
+      status: found
+      summary:
+        "In Puerto Rico, the Department of Education states a procedure for a parent to withdraw a child from its schools
+        to continue studies at home: a meeting at the school, a commitment and certification form to educate the minor at
+        home and the handing over of the official transcript, after which the child is formally withdrawn. Children coming
+        from homeschooling are evaluated on a book list, a portfolio and their last transcript to enter a public school, and
+        children with disabilities educated at home may receive equitable special-education services. No statute or regulation
+        on home education was read; the Education Reform Act's attendance article does not name it."
+      value:
+        "permitted: withdrawal from a public school to home education on a parent's request, with a meeting at the school
+        and a commitment and certification form to educate the minor at home (Department procedure); re-entry evaluated on
+        a book list, portfolio and transcript; equitable special-education services for home-educated children with disabilities;
+        no registration, approval, curriculum or assessment rule found in a statute or regulation read"
+      fields:
+        answer: permitted
+      subnational: null
+      evidence:
+        - ev-1654
+        - ev-1655
+      independent_sources: 2
+      checked_on: '2026-12-15'
+    childcare:
+      status: found
+      summary:
+        "In Puerto Rico, no statute read gives a legal claim to a childcare place: federal Child Care and Development
+        Block Grant assistance applies with Puerto Rico as a State (children under 13, family income up to 85 per cent of
+        the State median, working or training parents) and is administered by ACUDEN, and Head Start serves children of low-income
+        families up to 4 years 11 months by points-based selection for the places available. In Puerto Rico, ACUDEN states
+        on its services page that it also runs ACUDEN ContiGO, a childcare incentive from Puerto Rico funds for working families
+        who do not qualify for federal aid; the Department of Education's pre-school rules were not read."
+      value:
+        entitlement_from_age: null
+        federal:
+          Child Care and Development Block Grant (under 13, income up to 85 % of the State median, parents working
+          or training; vouchers, delegated and own centres) and Head Start / Early Head Start (low-income families, birth
+          to 4 years 11 months, points-based selection); no individual entitlement found
+        puerto_rico:
+          ACUDEN ContiGO childcare incentive from Puerto Rico funds for working families not qualifying for federal
+          aid (USD 15 million; procedures manual revised March 2026)
+      subnational: null
+      evidence:
+        - ev-517
+        - ev-518
+        - ev-519
+        - ev-520
+        - ev-521
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    child-benefits:
+      status: found
+      summary:
+        "In Puerto Rico, bona fide residents are allowed the federal child tax credit for taxable years from 2022:
+        USD 2,200 per qualifying child under 17 for 2026, of which up to USD 1,700 is refundable, and a resident without a
+        US filing requirement claims the refundable part on Form 1040-SS or 1040 (PR) where social security and Medicare taxes
+        were paid. In Puerto Rico, the credit requires social security numbers of the taxpayer (or one spouse) and of the
+        child issued to a citizen or under the authority to work, and the child must be a US citizen, national or resident;
+        Puerto Rico's own income tax allowances for dependants were not read."
+      value:
+        US:
+          'federal child tax credit for bona fide residents of Puerto Rico: USD 2,200 per qualifying child under 17 (2026),
+          refundable up to USD 1,700, claimable without a US filing requirement as the additional child tax credit if social
+          security and Medicare taxes were paid; social security numbers of the taxpayer (or one spouse) and the child required;
+          the child must be a US citizen, national or resident'
+        GB:
+          the same federal child tax credit where the taxpayer (or one spouse) has a social security number issued before
+          the return due date under the authority to work (or to a citizen), and the child is a US citizen, national or resident
+          with such a number; bona fide residence in Puerto Rico under 26 U.S.C. 937(a) is required; Puerto Rico's own dependant
+          allowances not read
+        DE:
+          the same federal child tax credit where the taxpayer (or one spouse) has a social security number issued before
+          the return due date under the authority to work (or to a citizen), and the child is a US citizen, national or resident
+          with such a number; bona fide residence in Puerto Rico under 26 U.S.C. 937(a) is required; Puerto Rico's own dependant
+          allowances not read
+        AT:
+          the same federal child tax credit where the taxpayer (or one spouse) has a social security number issued before
+          the return due date under the authority to work (or to a citizen), and the child is a US citizen, national or resident
+          with such a number; bona fide residence in Puerto Rico under 26 U.S.C. 937(a) is required; Puerto Rico's own dependant
+          allowances not read
+        CH:
+          the same federal child tax credit where the taxpayer (or one spouse) has a social security number issued before
+          the return due date under the authority to work (or to a citizen), and the child is a US citizen, national or resident
+          with such a number; bona fide residence in Puerto Rico under 26 U.S.C. 937(a) is required; Puerto Rico's own dependant
+          allowances not read
+        ES:
+          the same federal child tax credit where the taxpayer (or one spouse) has a social security number issued before
+          the return due date under the authority to work (or to a citizen), and the child is a US citizen, national or resident
+          with such a number; bona fide residence in Puerto Rico under 26 U.S.C. 937(a) is required; Puerto Rico's own dependant
+          allowances not read
+        EU-EEA-CH:
+          the same federal child tax credit where the taxpayer (or one spouse) has a social security number issued
+          before the return due date under the authority to work (or to a citizen), and the child is a US citizen, national
+          or resident with such a number; bona fide residence in Puerto Rico under 26 U.S.C. 937(a) is required; Puerto Rico's
+          own dependant allowances not read
+      details:
+        amount: USD 2,200 per qualifying child (2026), refundable part up to USD 1,700 (2026)
+      fields:
+        amount:
+          amount: 2200
+          currency: USD
+          per: per qualifying child and year (tax credit)
+          period: 2026
+          scope_key: US
+          note:
+            federal child tax credit for a child under 17, up to USD 1,700 refundable; a bona fide resident without a
+            US filing requirement claims the refundable part only (additional child tax credit); yearly amount as the source
+            gives it, not converted
+      scope:
+        - passport
+      in_force_from: '2022-01-01'
+      subnational: null
+      evidence:
+        - ev-512
+        - ev-513
+        - ev-514
+        - ev-515
+        - ev-516
+      independent_sources: 3
+      checked_on: '2026-12-11'
     climate-zones:
       status: found
       summary:
@@ -367,6 +2535,33 @@ criteria:
         - ev-960
       independent_sources: 1
       checked_on: '2026-12-09'
+    languages:
+      status: found
+      summary:
+        In Puerto Rico, Law 1 of 1993 establishes Spanish and English as the official languages of the Government of
+        Puerto Rico, usable interchangeably in all departments, municipalities, agencies, public corporations and offices
+        of the Executive, Legislative and Judicial Branches; government bodies may also use other languages where convenient,
+        and no document is void for being in either official language. Its statement of motives says it leaves unchanged Spanish
+        as the language of public-school teaching and of Puerto Rico court proceedings. Read in the law as enacted (the library
+        lists it without an amended or repealed status). In Puerto Rico, federal law requires all pleadings and proceedings
+        in the United States District Court for the District of Puerto Rico to be conducted in English (48 U.S.C. 864).
+      value:
+        federal_court: English in the US District Court for the District of Puerto Rico (48 U.S.C. 864)
+        law_1_1993:
+          Spanish and English official, used interchangeably by all three branches (art. 1); other languages allowed
+          where convenient (art. 5); in force on approval (art. 10)
+      details:
+        authority_languages:
+          - code: es
+          - code: en
+      in_force_from: '1993-01-28'
+      subnational: null
+      evidence:
+        - ev-1201
+        - ev-1104
+        - ev-522
+      independent_sources: 3
+      checked_on: '2026-12-14'
     political-stability:
       status: found
       summary:
@@ -396,6 +2591,178 @@ criteria:
         - ev-961
       independent_sources: 1
       checked_on: '2026-12-09'
+  ecosystem:
+    licensed-companies:
+      status: found
+      summary:
+        In Puerto Rico, OCIF requires every money services business, including those that exchange or transmit convertible
+        virtual currency and operators of bitcoin teller machines, to hold an OCIF licence under Law 136-2010 (Circular Letter
+        CIF-CC-2021-03 of 22 April 2021; Regulation 9393). OCIF's licensee search listed 48 active licensees of the type "TRANSF.
+        MONETARIA - DA" on 15 December 2026; OCIF's pages read do not say what "DA" stands for, and the desk reads it as the
+        money transmitter licences marked for digital assets.
+      value:
+        register: OCIF licensee search (concesionarios.ocif.pr.gov), licence type "TRANSF. MONETARIA - DA", read 2026-12-15
+        licensing_basis:
+          Law 136-2010 (money services businesses), as applied to virtual currency by OCIF Circular Letter
+          CIF-CC-2021-03 and Regulation 9393
+        entries: 48
+        as_of: '2026-12-15'
+        basis:
+          'the site''s own list by licence type (Filas: 48, all ACTIVA); "DA" not explained on the OCIF pages read (desk
+          reading: digital assets)'
+        shared_count: one count with access.licensed-providers
+      fields:
+        entries:
+          value: 48
+          period: '2026-12-15'
+          coverage: national
+          note: the same OCIF count as access.licensed-providers
+      subnational: null
+      evidence:
+        - ev-618
+        - ev-1651
+        - ev-1652
+      independent_sources: 3
+      checked_on: '2026-12-15'
+    research-presence:
+      status: found
+      summary:
+        In Puerto Rico, the Puerto Rico Science, Technology & Research Trust (established under Act 214-2004 as an
+        autonomous entity) offers a Certificate in Emerging Technologies that includes blockchain, and the Department of Mathematics
+        of the University of Puerto Rico, Río Piedras, lists a 2018 undergraduate project on the algebraic theory behind Bitcoin's
+        blockchain. The list is a sample of two Puerto Rico institutions as they describe themselves, not a census.
+      value:
+        institutions:
+          - 'Puerto Rico Science, Technology & Research Trust (Act 214-2004): Certificate in Emerging Technologies (cloud, blockchain,
+            IoT, AI)'
+          - "University of Puerto Rico, Río Piedras, Department of Mathematics: undergraduate project page on Bitcoin's blockchain
+            (2018)"
+        university_programmes: null
+        complete: false
+      subnational: null
+      evidence:
+        - ev-623
+        - ev-624
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    company-formation:
+      status: found
+      summary:
+        In Puerto Rico, companies are formed under the General Corporations Act (Act 164-2009) and registered in the
+        Department of State's Electronic Registry of Corporations and Entities; as the Department of State's services page
+        states, corporations file an annual report by 15 April, and limited liability companies in Puerto Rico file none but
+        pay an annual fee of USD 150 by 15 April. As the Department of State's registry help page states, a certificate of
+        incorporation costs a stock valuation fee on the authorised capital with a minimum of USD 140 plus USD 10 for the
+        certificate (USD 150 in its example; an earlier example gives a USD 100 minimum). Any minimum capital in Puerto Rico
+        was not read at the issuer.
+      value:
+        law: Act 164-2009 (General Corporations Act), named by the Department of State; text not read at the issuer
+        registry: Department of State, Electronic Registry of Corporations and Entities (Regulation 8688)
+        corporation_annual_report: due 15 April (Chapter 15)
+        llc_annual_fee: USD 150, due 15 April (Chapter 21)
+        formation_fee:
+          'corporation: stock valuation fee (USD 0.01 per USD 100 of authorised capital up to 20,000 taxable
+          stocks, lower above), minimum USD 140 plus USD 10 certificate (registry help page, guidance; the page also gives
+          a USD 100 minimum in another example); LLC formation fee not stated'
+        minimum_capital: null
+        stated_time: null
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-619
+        - ev-1106
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    corporate-tax:
+      status: found
+      summary:
+        "In Puerto Rico, a regular corporation pays a normal tax of 18.5 % of net income (from 2019) and an additional
+        tax rising from 5 % to 19 % on net income above a USD 25,000 deduction (19 % on the excess over USD 275,000), so the
+        combined rate on the top slice is 37.5 % (Internal Revenue Code of 2011, sections 1022.01 and 1022.02); the 37.5 %
+        adds the graduated additional tax to the normal tax, as BR's 25 % adds its additional IRPJ. Corporations earning
+        at least 80 % of gross income from services subject to withholding may opt for a tax of 6 % to 20 % on gross income
+        instead (section 1022.07). A corporate alternative minimum tax (section 1022.03) was not read. Under 48 U.S.C. § 734,
+        the United States internal revenue laws are excepted from the federal laws that apply in Puerto Rico as in the United
+        States. Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+        the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+        31 (1)); the law as enacted and the amending laws were not read."
+      value:
+        normal_tax: 18.5 % (from 2019)
+        additional_tax: 5 % to 19 % on net income less USD 25,000
+        combined_top: 37.5 %
+        service_corporation_option: 6 % to 20 % of gross income (section 1022.07)
+        alternative_minimum_tax: section 1022.03, not read
+      details:
+        note:
+          "Labelled: rests on the Internal Revenue Code of 2011 as amended to 28 May 2026 in the OGP consolidation that
+          the Departamento de Hacienda publishes on its own site (the tax administration's published text, founder decision
+          31 (1)); the law as enacted and the amending laws were not read."
+      fields:
+        rate:
+          value: 37.5
+          period: 2026
+          coverage: national
+          note:
+            normal tax 18.5 % (section 1022.01(b)) plus additional tax up to 19 % (section 1022.02(b)(2)), the BR precedent
+            of adding a graduated additional corporate income tax; LEGAL_REVIEW(tax-pr)
+      in_force_from:
+        normal-18-5: '2019-01-01'
+      in_force_not_later_than: '2026-05-28'
+      subnational: null
+      evidence:
+        - ev-605
+        - ev-1711
+      independent_sources: 2
+      checked_on: '2026-12-15'
+    business-banking:
+      status: found
+      summary:
+        In Puerto Rico, where federal statutes not locally inapplicable have the same force as in the United States
+        (48 U.S.C. § 734), an OCC and FDIC final rule in force since 9 June 2026 bars those agencies from requiring, instructing
+        or encouraging institutions to close or refuse accounts on the basis of political, social, cultural or religious views,
+        protected speech, or solely on the basis of politically disfavoured but lawful business activities perceived to present
+        reputation risk. No statement of OCIF or of Puerto Rico law on business accounts for crypto firms was found.
+      value:
+        federal_reputation_risk_rule: OCC and FDIC final rule (91 FR 18279, FR Doc. 2026-06947), in force 2026-06-09
+        pr_statement_on_crypto_business_accounts: null
+        statutory_right_to_business_account: null
+      in_force_from:
+        reputation-risk-rule: '2026-06-09'
+      subnational: null
+      evidence:
+        - ev-1101
+        - ev-605
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    sandbox:
+      parts:
+        statutory-sandbox:
+          status: not_found
+          summary:
+            No statutory sandbox for financial firms was found in Puerto Rico law or in OCIF's published laws, regulations
+            and circular letters; United States federal sandboxes were not researched for this row.
+          value: null
+          evidence: []
+          independent_sources: 0
+          checked_on: '2026-12-11'
+        contact-route:
+          status: found
+          summary:
+            In Puerto Rico, the United States federal contact points apply as for the rest of the United States, among
+            them the OCC's Office of Financial Technology (since March 2023) as the central contact point for financial technology
+            requests, and the CFTC's Innovation Task Force, which takes emails and meeting requests. No innovation office
+            or fintech contact point of OCIF was found.
+          value:
+            OCC: Office of Financial Technology (federal)
+            CFTC: Innovation Task Force (federal)
+            OCIF: null
+          evidence:
+            - ev-621
+            - ev-622
+          independent_sources: 2
+          checked_on: '2026-12-11'
+      independent_sources: 2
+      checked_on: '2026-12-11'
   state-society:
     democracy:
       status: not_found
@@ -535,6 +2902,37 @@ criteria:
         - ev-953
       independent_sources: 1
       checked_on: '2026-12-09'
+    association-religion-freedom:
+      status: found
+      summary:
+        In Puerto Rico, the Constitution (read in the Senate of Puerto Rico's edition, accepted under founder decision
+        27, labelled) forbids any law respecting the establishment of a religion or prohibiting the free exercise of worship
+        and provides for complete separation of church and state (Art. II § 3), forbids laws abridging speech, the press,
+        peaceable assembly and petition (§ 4), lets persons associate and organise freely for any lawful purpose except in
+        military or quasi-military organisations (§ 6) and forbids discrimination for political or religious ideas (§ 1).
+        In Puerto Rico, federal law (48 U.S.C. § 737) requires the rights, privileges and immunities of United States citizens
+        to be respected as though Puerto Rico were a State.
+      value:
+        religion: Constitution Art. II § 3 (no establishment, free exercise, complete separation of church and state)
+        association: Constitution Art. II § 6 (free association for any lawful purpose)
+        assembly_and_speech: Constitution Art. II § 4
+        limits: military or quasi-military organisations excluded from the right of association (Art. II § 6)
+        non_discrimination: political or religious ideas (Art. II § 1)
+        federal: 48 U.S.C. § 737 (privileges and immunities of United States citizens)
+        tax_status: null
+        basis:
+          Constitution of Puerto Rico Art. II §§ 1, 3, 4, 6 (Senate copy, decision 27, labelled); 48 U.S.C. § 737 read
+          at the issuer
+      in_force_from:
+        constitution: '1952-07-25'
+      subnational: null
+      evidence:
+        - ev-1607
+        - ev-1608
+        - ev-604
+        - ev-606
+      independent_sources: 2
+      checked_on: '2026-12-15'
     state-size:
       status: not_found
       summary:
@@ -545,3 +2943,584 @@ criteria:
       evidence: []
       independent_sources: 0
       checked_on: '2026-11-19'
+    welfare-scope:
+      status: found
+      summary:
+        In Puerto Rico, federal Social Security covers employment as in a State (42 U.S.C. § 410(h)), the Federal Unemployment
+        Tax Act treats Puerto Rico as a State, and the Department of Labor states (press release of 31 August 2026) that it
+        runs unemployment insurance and temporary non-occupational disability insurance (SINOT). Supplemental Security Income
+        does not reach Puerto Rico, since that subchapter defines the United States as the 50 States and the District of Columbia;
+        in Puerto Rico the former aid subchapters I, X and XIV continue to apply, and the Government Health Plan Vital, administered
+        by ASES with eligibility decided by the Medicaid Program, serves 1.6 million people.
+      value:
+        pension: federal Social Security, Puerto Rico a State for coverage (42 U.S.C. § 410(h))
+        unemployment:
+          Puerto Rico unemployment insurance run by the Department of Labor (DTRH), within the Federal Unemployment
+          Tax Act (26 U.S.C. § 3306(j))
+        disability: SINOT (temporary non-occupational disability), employer obligations administered by the DTRH
+        health: Government Health Plan Vital (ASES), Medicaid eligibility; 1.6 million people served, as ASES states
+        social_assistance:
+          SSI not applicable (42 U.S.C. § 1382c(e)); aid subchapters I, X, XIV continue for Puerto Rico (42
+          U.S.C. § 1301(a)(1))
+        public_social_spending_share_of_gdp: null
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-612
+        - ev-613
+        - ev-614
+        - ev-615
+        - ev-616
+        - ev-617
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    direct-democracy:
+      status: found
+      summary:
+        In Puerto Rico, the Constitution (read in the Senate of Puerto Rico's edition, accepted under founder decision
+        27, labelled) puts every amendment proposed by two thirds of each chamber of the Legislative Assembly to the voters
+        in a referendum, ratified by a majority of those voting, with no more than three proposals in one referendum (Art.
+        VII § 1); the Assembly may consult the voters on calling a constitutional convention, and any revision goes to a special
+        referendum (Art. VII § 2); laws abolishing or consolidating municipalities need a referendum in each municipality
+        concerned (Art. VI § 1). No citizens' initiative was found in the Articles read. In Puerto Rico, the State Elections
+        Commission put a plebiscite on status alternatives on the ballot of the general election of 5 November 2024; in the
+        general count statehood received 58.61 %, sovereignty in free association 29.57 % and independence 11.82 % of valid
+        votes.
+      value:
+        constitutional_referendum:
+          'mandatory for amendments proposed by two thirds of each chamber: special referendum, or
+          with the next general election if three fourths of each chamber so resolve; at most three proposals per referendum;
+          majority of those voting (Art. VII § 1)'
+        convention_referendum:
+          consultation on a constitutional convention by two thirds of each chamber, held with a general
+          election; a revision goes to a special referendum (Art. VII § 2)
+        local_referendum: abolition or consolidation of municipalities (Art. VI § 1)
+        citizens_initiative: none found in the Articles read (II, VI, VII)
+        status_plebiscites:
+          'plebiscite at the general election of 2024-11-05 (CEE proclamation); general count: statehood
+          58.61 %, free association 29.57 %, independence 11.82 % of 1,059,212 valid votes (CEE results)'
+        binding: null
+        used_since_2000: null
+        basis:
+          Constitution of Puerto Rico Arts. VI § 1 and VII (Senate copy, decision 27, labelled); the 2024 plebiscite
+          from the CEE proclamation and results
+      fields:
+        answer: referendum-only
+      in_force_from:
+        constitution: '1952-07-25'
+      subnational: null
+      evidence:
+        - ev-1610
+        - ev-1609
+        - ev-611
+        - ev-1105
+        - ev-606
+      independent_sources: 4
+      checked_on: '2026-12-15'
+    federalism:
+      status: found
+      summary:
+        Puerto Rico is a territory of the United States with its own constitution, adopted in the nature of a compact
+        under a 1950 Act of Congress and in force since 25 July 1952; federal statutes not locally inapplicable have the same
+        force in Puerto Rico as in the United States, except the internal revenue laws. The Constitution's provisions that
+        the Legislative Assembly sets taxes, which must be uniform, and creates and organises municipalities, which tax as
+        it authorises (Art. VI §§ 1-3), were read only in the Senate's edition, a copy held under decision 13, and are leads
+        until read at the Departamento de Estado; since 2016 a Financial Oversight and Management Board for Puerto Rico, created
+        by Congress under the Constitution's territory clause and appointed by the President, approves fiscal plans and budgets.
+      value:
+        form: territory of the United States with its own constitution (Estado Libre Asociado; 48 U.S.C. §§ 731b, 731d)
+        federal_law:
+          statutes not locally inapplicable apply as in the United States, internal revenue laws excepted (48 U.S.C.
+          § 734)
+        taxes_set_by:
+          'Legislative Assembly of Puerto Rico; uniform rules (Constitution Art. VI §§ 2, 3) (lead: held Senate
+          copy of the Constitution; to read at the Departamento de Estado)'
+        local_level:
+          'municipalities created and organised by the Legislative Assembly, taxing as it authorises (Art. VI §§
+          1, 2) (lead: held Senate copy of the Constitution; to read at the Departamento de Estado)'
+        oversight: Financial Oversight and Management Board (48 U.S.C. § 2121), seven members appointed by the President
+        shared_revenue: null
+      in_force_from:
+        constitution: '1952-07-25'
+        oversight-board: '2016-06-30'
+      subnational: null
+      evidence:
+        - ev-605
+        - ev-606
+        - ev-607
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    state-role-in-money:
+      status: found
+      summary:
+        In Puerto Rico, the statutory laws of the United States that are not locally inapplicable have the same force
+        as in the United States, and under them United States coins and currency, Federal Reserve notes included, are legal
+        tender for all debts, public charges, taxes and dues, while foreign gold or silver coins are not. In Puerto Rico,
+        no currency of its own and no Puerto Rico law on legal tender were found in the sources read; the Federal Reserve's
+        issue of notes and the federal bar on a central bank digital currency are recorded on the US row and were not re-read
+        for this row.
+      value:
+        currency: US dollar (row profile)
+        federal_law_in_puerto_rico:
+          statutory laws of the United States not locally inapplicable have the same force as in
+          the United States, federal internal revenue laws excepted (48 U.S.C. 734)
+        legal_tender:
+          US coins and currency, Federal Reserve notes included; foreign gold or silver coins not legal tender
+          (31 U.S.C. 5103)
+        own_currency_or_legal_tender_law: null
+      in_force_from:
+        48-usc-734: null
+        31-usc-5103: null
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-701
+        - ev-702
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    speech-press-law:
+      parts:
+        defamation:
+          status: found
+          summary:
+            In Puerto Rico, the Penal Code of 2012, read in full as enacted, contains no offence of defamation, libel,
+            calumny or insult against a person's honour; the related offences it keeps are contempt of court for injurious
+            or defamatory criticism of a court's decisions or proceedings that tends to discredit the court or a judge, and
+            breach of the peace by insulting words, both less serious offences (up to six months, a fine of up to USD 5,000,
+            or both). In Puerto Rico, the Constitution (Senate of Puerto Rico's edition, accepted under founder decision 27,
+            labelled) forbids any law abridging freedom of speech or of the press; the civil law of defamation was not read.
+            Amendments to the Code since 2012 were not read.
+          value:
+            criminal_defamation:
+              'none: no defamation, libel, calumny or insult offence in the Penal Code of 2012 as enacted
+              (Arts. 1-309 read in full)'
+            related_offences:
+              'contempt by injurious or defamatory criticism of court decisions tending to discredit the court
+              or a judge, and knowingly false reports of judicial proceedings (Art. 279 (d), (e)); breach of the peace by
+              offensive or insulting words (Art. 241): less serious offences, up to 6 months or USD 5,000 or both (Art. 16)'
+            insult_of_politicians: no offence of insulting officials found in the Code (see insult-of-state)
+            civil_claims: null
+            basis:
+              the Penal Code of 2012 as enacted (Department of State library file read by OCR, founder decision 27 (1),
+              labelled; later amending laws not read)
+          in_force_from:
+            penal-code-2012: '2012-09-01'
+          evidence:
+            - ev-1763
+            - ev-1764
+            - ev-1765
+            - ev-1762
+            - ev-1761
+            - ev-1608
+          independent_sources: 2
+          checked_on: '2026-12-15'
+        blasphemy:
+          status: found
+          summary:
+            In Puerto Rico, the Penal Code of 2012, read in full as enacted, contains no blasphemy offence and no offence
+            of insulting religion or religious feelings; it punishes profaning a corpse (three years) and profaning a burial
+            place or interrupting a funeral (a less serious offence), interrupting any lawful and peaceful meeting, and refusing
+            service or equal treatment because of religious belief (less serious offences), and makes prejudice against the
+            victim's religion an aggravating circumstance (penalty up to 25 % higher). In Puerto Rico, the Constitution (Senate
+            of Puerto Rico's edition, accepted under founder decision 27, labelled) forbids any law respecting the establishment
+            of religion or prohibiting the free exercise of worship. Amendments to the Code since 2012 were not read.
+          value:
+            blasphemy:
+              'no blasphemy offence: none in the Penal Code of 2012 as enacted (Arts. 1-309 read in full); no religious-feelings
+              offence either'
+            related_offences:
+              'profaning a corpse: 3 years (Art. 128); profaning a burial place or interrupting a funeral:
+              less serious offence (Art. 129); interrupting a lawful peaceful meeting: less serious offence (Art. 179); discrimination
+              for religious belief: less serious offence (Art. 180); religious prejudice as an aggravating circumstance, up
+              to +25 % (Arts. 66 (q), 67)'
+            basis:
+              the Penal Code of 2012 as enacted (Department of State library file read by OCR, founder decision 27 (1),
+              labelled; later amending laws not read)
+          in_force_from:
+            penal-code-2012: '2012-09-01'
+          evidence:
+            - ev-1763
+            - ev-1766
+            - ev-1767
+            - ev-1762
+            - ev-1761
+            - ev-1607
+          independent_sources: 2
+          checked_on: '2026-12-15'
+        insult-of-state:
+          status: found
+          summary:
+            "In Puerto Rico, the Penal Code of 2012, read in full as enacted, contains no offence of insulting the
+            state, the Governor, officials, or the flag or other symbols; contempt (a less serious offence: up to six months,
+            a fine of up to USD 5,000, or both) covers contemptuous or insolent conduct toward a court or judge during proceedings,
+            injurious or defamatory criticism of a court's decisions or proceedings that tends to discredit the court or
+            a judge, and knowingly false reports of judicial proceedings. In Puerto Rico, insulting words that disturb the
+            peace are a less serious offence, with a fine of USD 1,000 to 1,500 when committed in government, legislative
+            or court premises, and using violence or intimidation against a public officer carries three years. Federal offences
+            on the flag and threats against the President were not re-read for this row."
+          value:
+            insult_of_head_of_state: no offence in the Penal Code of 2012 as enacted (Arts. 1-309 read in full)
+            insult_of_state_and_symbols: no offence in the Code (no article on the flag, coat of arms or other symbols)
+            contempt_of_court:
+              'less serious offence (up to 6 months or USD 5,000 or both): contemptuous or insolent conduct
+              toward a court or judge during proceedings; injurious or defamatory criticism of court decisions or proceedings
+              tending to discredit the court or a judge; knowingly false reports of judicial proceedings (Art. 279 (a), (d),
+              (e); Art. 16)'
+            insults_in_public_premises:
+              'breach of the peace by insulting words: less serious offence; fine USD 1,000 to 1,500
+              in government, legislative or court premises (Art. 241)'
+            violence_against_officials: '3 years (Art. 245); resistance or obstruction: less serious offence (Art. 246)'
+            federal: null
+            basis:
+              the Penal Code of 2012 as enacted (Department of State library file read by OCR, founder decision 27 (1),
+              labelled; later amending laws not read)
+          in_force_from:
+            penal-code-2012: '2012-09-01'
+          evidence:
+            - ev-1763
+            - ev-1764
+            - ev-1765
+            - ev-1762
+            - ev-1761
+            - ev-1608
+          independent_sources: 2
+          checked_on: '2026-12-15'
+        incitement-and-denial:
+          status: found
+          summary:
+            In Puerto Rico, federal criminal law applies, Title 18 defining the United States in a territorial sense
+            to include all places subject to its jurisdiction; direct and public incitement to genocide is punishable by up
+            to five years or a fine of up to USD 500,000, and travelling or using interstate facilities with intent to incite
+            a riot by up to five years. In Puerto Rico, the Penal Code of 2012, read in full as enacted, punishes genocide
+            with 99 years and crimes against humanity, including persecution of a group, with 25 or 99 years, without limitation
+            period, but contains no offence of incitement to genocide, of incitement to hatred or violence against groups,
+            or of denying or trivialising genocide; prejudice against the victim's race, religion, origin, sexual orientation
+            or other listed ground is an aggravating circumstance (penalty up to 25 % higher), and taking part in a riot carries
+            three years. Amendments to the Code since 2012 were not read.
+          value:
+            federal_application: Title 18 applies in places subject to US jurisdiction (18 U.S.C. 5)
+            incitement_to_genocide: 'crime: up to 5 years or USD 500,000 or both (18 U.S.C. 1091(c))'
+            incitement_to_riot: 'crime: up to 5 years (18 U.S.C. 2101(a))'
+            puerto_rico_penal_code:
+              no offence of incitement to genocide, incitement to hatred or violence against groups,
+              or denial or trivialisation of genocide in the Penal Code of 2012 as enacted (Arts. 1-309 read in full); genocide
+              99 years (Art. 299); crimes against humanity 25 or 99 years (Art. 300); not time-barred (Art. 88); riot participation
+              3 years (Art. 242)
+            hate_motive_aggravation:
+              'prejudice for race, colour, sex, sexual orientation, gender, gender identity, origin,
+              ethnic origin, religion, political ideology and other listed grounds: penalty up to +25 % (Arts. 66 (q), 67)'
+            basis:
+              18 U.S.C. 5, 1091, 2101 (read at the issuer); the Penal Code of 2012 as enacted (Department of State library
+              file read by OCR, founder decision 27 (1), labelled; later amending laws not read)
+          in_force_from:
+            18-usc-1091: null
+            18-usc-2101: null
+            penal-code-2012: '2012-09-01'
+          in_force_not_later_than: '2026-12-02'
+          evidence:
+            - ev-710
+            - ev-711
+            - ev-712
+            - ev-1768
+            - ev-1767
+            - ev-1769
+            - ev-1763
+            - ev-1761
+          independent_sources: 2
+          checked_on: '2026-12-15'
+        media-licensing:
+          status: found
+          summary:
+            In Puerto Rico, no press licence was found in the sources read; the Constitution, read in the Senate of
+            Puerto Rico's edition (accepted under founder decision 27, labelled), forbids any law abridging freedom of speech
+            or of the press (Art. II § 4). In Puerto Rico, radio transmission, broadcasting included, requires a federal licence
+            under the Communications Act, whose "State" includes the Territories and possessions, and the Federal Communications
+            Commission has no power of censorship over radio communications.
+          value:
+            broadcast_licence: federal licence required for radio transmission (47 U.S.C. 301; 47 U.S.C. 153(47))
+            censorship: FCC has no power of censorship (47 U.S.C. 326)
+            press_freedom:
+              no law may abridge freedom of speech or of the press (Constitution of Puerto Rico Art. II § 4;
+              Senate copy, decision 27, labelled)
+            press_licence: none found in the sources read
+          in_force_from:
+            47-usc-301: null
+          in_force_not_later_than: '2026-12-02'
+          evidence:
+            - ev-713
+            - ev-714
+            - ev-715
+            - ev-1608
+          independent_sources: 2
+          checked_on: '2026-12-15'
+      independent_sources: 4
+      checked_on: '2026-12-15'
+    conscription:
+      status: found
+      summary:
+        In Puerto Rico, the federal Military Selective Service Act applies, its "United States" including Puerto Rico,
+        so male citizens and other male persons residing in Puerto Rico aged 18 to 26, nonimmigrants in status excepted, must
+        register with the Selective Service System, and failing to do so is punishable by up to five years or USD 10,000.
+        In Puerto Rico, as elsewhere in the United States, no one may be inducted into the Armed Forces after 1 July 1973
+        except formerly deferred persons, and no Puerto Rico law on military service was found in the sources read.
+      value:
+        compulsory_service: no induction after 1973-07-01 except formerly deferred persons (50 U.S.C. 3815(c))
+        compulsory_steps_in_force: registration
+        geographic_scope: the Act's "United States" includes Puerto Rico (50 U.S.C. 3814(b))
+        penalty: up to 5 years or USD 10,000 or both (50 U.S.C. 3811(a))
+        who:
+          male citizens and other male persons residing in the United States, Puerto Rico included, aged 18 to 26; nonimmigrants
+          in status excluded (50 U.S.C. 3802(a))
+        women: not named in the registration duty (50 U.S.C. 3802(a))
+      details:
+        compulsory_service_in_force: false
+      in_force_from:
+        induction_end: '1973-07-01'
+        registration: null
+      in_force_not_later_than: '2026-12-02'
+      pending:
+        - stage: enacted
+          effective: '2026-12-18'
+          summary:
+            Pub. L. 119-60 (18 December 2025), § 535, replaces the registration duty with automatic registration by the
+            Director of the Selective Service System of male citizens and other male persons residing in the United States,
+            Puerto Rico included, aged 18 to 26, nonimmigrants in status excluded, effective one year after enactment.
+          evidence:
+            - ev-707
+            - ev-704
+      subnational: null
+      evidence:
+        - ev-703
+        - ev-704
+        - ev-705
+        - ev-706
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    immigration-policy:
+      status: found
+      summary:
+        'In Puerto Rico, federal immigration law applies, the Immigration and Nationality Act defining the United States
+        in a geographical sense and "State" to include Puerto Rico, so the federal numerical levels govern immigration to
+        Puerto Rico: 480,000 family-sponsored immigrants a year less computed numbers and not less than 226,000, 140,000 employment-based
+        immigrants plus a computed number and 55,000 diversity immigrants, with immediate relatives of citizens outside the
+        limits. In Puerto Rico, no immigration law or quota of its own was found in the sources read; the federal refugee
+        ceilings, entry suspensions and H-1B selection rules recorded on the US row were not re-read for this row.'
+      value:
+        annual_caps:
+          diversity: 55,000 (8 U.S.C. 1151(e))
+          employment_based: 140,000 plus a computed number (8 U.S.C. 1151(d))
+          family_sponsored: 480,000 minus computed numbers; not less than 226,000 (8 U.S.C. 1151(c))
+          immediate_relatives_of_citizens: not subject to the worldwide levels (8 U.S.C. 1151(b))
+        federal_scope:
+          Puerto Rico is within the "United States" and a "State" under the Immigration and Nationality Act (8
+          U.S.C. 1101(a)(36), (38))
+        own_immigration_law: none found in the sources read
+        points_system: none found in the statutes read
+      in_force_from:
+        ina-numerical-levels: null
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-708
+        - ev-709
+        - ev-701
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    partnership-recognition:
+      status: found
+      summary:
+        In Puerto Rico, the Civil Code of 2020 defines marriage as a civil institution arising from a civil contract
+        between two natural persons and states that natural persons have the right to marry with full legal equality. In Puerto
+        Rico, a marriage needs medical examinations, a sworn statement of capacity, a marriage licence and celebration before
+        a representative of a religion accredited by the congregation, a notary or a listed judge; the Code as printed sets
+        majority at 21 (the comment beneath art. 97 says the article lowers it to 18) and lets a minor who has reached 18
+        marry with parental or guardian consent or a court's authorisation. In Puerto Rico, no registered partnership or civil
+        union was found in the sources read.
+      value:
+        form:
+          civil contract; medical examinations, sworn statement of capacity, marriage licence, celebration before an authorised
+          person (Civil Code arts. 377, 384, 392)
+        marriage: two natural persons, with full legal equality (Civil Code art. 376)
+        minimum_age:
+          majority 21 (art. 97 as printed); from 18 with consent of the persons with parental authority or guardianship,
+          or a court's authorisation (art. 381); the comment beneath art. 97 says the article lowers majority to 18 (recorded
+          as printed, contradiction not resolved)
+        officiants:
+          representatives of any religion accredited by their congregation, notaries, judges of the General Court
+          of Justice, listed federal judges (art. 392)
+        registered_partnership: none found in the sources read
+      fields:
+        answer: any-couple
+      in_force_from:
+        codigo-civil-2020: null
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-719
+        - ev-720
+        - ev-721
+        - ev-722
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    weapons-law:
+      status: found
+      summary:
+        In Puerto Rico, the Puerto Rico Weapons Act of 2020 (Law 168-2019, as enacted) declares in its title and statement
+        of motives that possessing and bearing firearms is a fundamental, individual right, as in the rest of the Nation under
+        the Second Amendment, which the state may regulate, and replaces the earlier licensing law (Law 404-2000) that treated
+        it as a privilege. In Puerto Rico, federal firearms law applies, its "State" including the Commonwealth of Puerto
+        Rico, so the federal bars on possession by listed persons apply there. The Act's licensing articles are not in the
+        Department of State library's file, so licence conditions are not recorded.
+      value:
+        private_ownership:
+          'fundamental individual right, subject to state regulation (Law 168-2019, title and statement of
+          motives: labelled)'
+        licensing: null
+        federal: federal prohibited-person categories apply, "State" including Puerto Rico (18 U.S.C. 921(a)(2), 922(g))
+        repealed: Law 404-2000 (Puerto Rico Weapons Act)
+      fields:
+        answer: right
+      in_force_from:
+        law-168-2019: null
+      in_force_not_later_than: '2026-12-15'
+      subnational: null
+      evidence:
+        - ev-1606
+        - ev-723
+        - ev-724
+      independent_sources: 2
+      checked_on: '2026-12-15'
+    state-religion:
+      parts:
+        state-church:
+          status: found
+          summary:
+            In Puerto Rico, the Constitution (read in the Senate of Puerto Rico's edition, accepted under founder decision
+            27, labelled) forbids any law respecting the establishment of any religion or prohibiting the free exercise of
+            worship and provides for complete separation of church and state (Art. II § 3); public instruction is wholly non-sectarian
+            and public property or funds may not support schools other than the State's (Art. II § 5). The Constitution has
+            been in force since 25 July 1952 (U.S. Code note).
+          value:
+            'none: complete separation of church and state (Constitution of Puerto Rico Art. II § 3; non-sectarian public
+            instruction, Art. II § 5)'
+          fields:
+            answer: no-state-church
+          in_force_from:
+            pr-constitution-art-ii-3: '1952-07-25'
+          evidence:
+            - ev-1607
+            - ev-1611
+            - ev-730
+          independent_sources: 2
+          checked_on: '2026-12-15'
+        religious-family-law:
+          status: found
+          summary:
+            In Puerto Rico, marriage is a civil institution under the Civil Code, and representatives of any religion
+            accredited by their congregation may celebrate it beside notaries and judges; no provision applying religious
+            law to marriage was found in the sources read.
+          value:
+            religious_law_in_inheritance: null
+            religious_law_in_marriage: none found; civil marriage, religious or civil celebration (Civil Code arts. 376, 392)
+          in_force_not_later_than: '2026-12-11'
+          evidence:
+            - ev-719
+            - ev-720
+          independent_sources: 1
+          checked_on: '2026-12-15'
+        leaving-religion:
+          status: found
+          summary:
+            In Puerto Rico, the Constitution (read in the Senate of Puerto Rico's edition, accepted under founder decision
+            27, labelled) protects the free exercise of worship (Art. II § 3) and forbids discrimination on grounds of religious
+            ideas (Art. II § 1); no register of religious membership or procedure for leaving a religion was found in the
+            sources read.
+          value:
+            lawful:
+              'yes: free exercise of worship and no discrimination for religious ideas (Constitution of Puerto Rico
+              Art. II §§ 1, 3)'
+            state_procedure: null
+          in_force_from:
+            pr-constitution-art-ii: '1952-07-25'
+          evidence:
+            - ev-1607
+          independent_sources: 1
+          checked_on: '2026-12-15'
+        church-tax:
+          status: found
+          summary:
+            "In Puerto Rico, no tax levied by the state for religious bodies was found: the Internal Revenue Code of
+            2011 (Hacienda's published consolidation, labelled) exempts churches, associations of churches and religious
+            organisations operated exclusively for religious purposes from income tax (section 1101.01(a)(1)), and levies
+            no church tax among its subtitles. The Constitution (read in the Senate of Puerto Rico's edition, accepted under
+            founder decision 27, labelled) provides for complete separation of church and state (Art. II § 3) and lets public
+            funds be used only for public purposes by authority of law (Art. VI § 9)."
+          value:
+            church_tax: null
+            religious_bodies: exempt from Puerto Rico income tax (Code 1101.01(a)(1))
+          in_force_not_later_than: '2026-05-28'
+          evidence:
+            - ev-1712
+            - ev-1713
+          independent_sources: 1
+          checked_on: '2026-12-15'
+      independent_sources: 4
+      checked_on: '2026-12-15'
+    drug-law:
+      status: not_read
+      summary:
+        In Puerto Rico, the federal Controlled Substances Act applies, its "State" including any commonwealth or territory,
+        so marijuana is in federal schedule I and possessing a controlled substance without a prescription is a federal crime
+        punishable by up to one year and a minimum fine of USD 1,000; the Act leaves Puerto Rico law in place unless the two
+        positively conflict. In Puerto Rico, since 28 April 2026 marijuana held under a medical marijuana licence issued by
+        a federal territorial entity, as by a state entity, is in federal schedule III. In Puerto Rico, the medical cannabis
+        law (Law 42-2017, read as enacted) puts cannabis in schedule II of Puerto Rico's Controlled Substances Act (Law 4
+        of 1971), allows medicinal use only on an authorised physician's recommendation with the Board's photo identification,
+        in homes and private places, and with sales only in authorised dispensaries; smoking cannabis is prohibited, and recreational
+        use or possession outside the law is punished under Law 4 of 1971. Law 4 of 1971 has no file in the Department of
+        State's library, so the Puerto Rico penalties are not recorded and the fact still waits for it (lead ruling 2026-12-11);
+        the federal layer above stands.
+      reason:
+        Puerto Rico's own drug penalties were not read. Its Controlled Substances Act (Law 4 of 1971) is listed in the
+        Department of State's legal library without a file, and no other official text was found. The federal rules and Puerto
+        Rico's medical cannabis law (Law 42-2017) were read.
+      value:
+        cannabis_federal:
+          schedule I (21 U.S.C. 812); FDA-approved marijuana products and marijuana under a state or territorial
+          medical marijuana licence in schedule III since 2026-04-28
+        cannabis_medical:
+          "Puerto Rico: permitted on an authorised physician's recommendation with the Board's photo identification,
+          private places only, dispensary sales only, smoking prohibited (Law 42-2017 arts. 8-10, as enacted); federal schedule
+          III covers licences issued by a federal territorial entity (21 CFR 1300.01 as amended)"
+        cannabis_personal:
+          'federal: possession a crime (21 U.S.C. 844(a)); Puerto Rico: recreational use and possession outside
+          Law 42-2017 punished under Law 4 of 1971 (penalties not read)'
+        federal_state_relation:
+          no field pre-emption; local law stands unless in positive conflict (21 U.S.C. 903); "State"
+          includes any commonwealth or territory (21 U.S.C. 802(26))
+        maximum_penalty_possession:
+          'federal simple possession: up to 1 year and a minimum fine of USD 1,000; higher after
+          a prior drug conviction (21 U.S.C. 844(a))'
+        puerto_rico_law:
+          Law 4 of 1971 (cannabis in schedule II; text not available in the library); Law 42-2017 (medical
+          cannabis, as enacted; amended since)
+        puerto_rico_penal_code:
+          'the Penal Code of 2012 defines no general drug offence: it refers to Arts. 401, 405, 411
+          and 411(a) of Law 4 of 1971 for aggravated habitual recidivism (99 years, Art. 73 (c)), punishes bringing controlled
+          substances to inmates (3 years, Art. 277) and leaves special laws in force (Art. 306) (as enacted, labelled)'
+      in_force_from:
+        csa-schedules-and-possession: null
+        medical-marijuana-schedule-iii: '2026-04-28'
+        law-42-2017: null
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-725
+        - ev-726
+        - ev-727
+        - ev-728
+        - ev-1102
+        - ev-1202
+        - ev-1770
+      independent_sources: 4
+      checked_on: '2026-12-15'

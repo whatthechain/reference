@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-10) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-15) for the reference (ADR-193 of the platform).
 product_id: countries/ru
 profile:
   official_name: Российская Федерация
@@ -19,17 +19,815 @@ profile:
     Federal subjects (republics, krais, oblasts, federal cities, autonomous oblast, autonomous okrugs), and local
     self-government bodies that introduce local taxes and fees.
   evidence:
-    - ev-1001
-    - ev-1002
-    - ev-1003
-    - ev-1004
-    - ev-1005
+    - ev-1101
+    - ev-1106
+    - ev-1162
     - ev-1006
     - ev-1007
     - ev-1008
     - ev-1009
 criteria:
+  legal-status:
+    holding-trading:
+      status: found
+      summary:
+        'In Russia, Federal Law No. 282-FZ "On digital currencies and digital rights" (4 August 2026, in force from
+        1 September 2026) lets private persons buy cryptocurrencies through regulated intermediaries: in Russia a broker,
+        crypto exchanger or manager may buy for a non-qualified investor only after a passed test (free, valid one year),
+        the risk notice, within an annual limit per intermediary set by the Bank of Russia, and only currencies admitted to
+        public trading on the Bank of Russia list; qualified investors need the test and notice only (Arts. 31(1)-(3), (13)-(15),
+        32). In Russia from 1 July 2027 residents other than intermediaries may deal in digital currencies only through or
+        with intermediaries (Art. 30(1), in force under Art. 56(2)), so direct transactions between individuals end then.
+        The Bank of Russia states the annual limit as RUB 300,000 and the listed currencies (Bitcoin, Ether, USDT from 2026-11-17).
+        Basis: the Law''s official text read at actual.pravo.gov.ru; the limit and list rest on the Bank of Russia''s statements.'
+      value:
+        holding_by_individuals: permitted
+        purchase_route:
+          brokers, managers, crypto exchangers (Bank of Russia register), organised trading; test (Art. 32)
+          and risk notice (Art. 31(10)) for every individual
+        non_qualified_investors:
+          'currencies admitted to public trading on the Bank of Russia list (Art. 31(1)(4), (13));
+          annual limit per intermediary set by the Bank of Russia (Art. 31(1)(3)): RUB 300,000 and Bitcoin, Ether, USDT (from
+          2026-11-17) as the Bank of Russia states'
+        qualified_investors: any cryptocurrency, no amount limit
+        p2p_between_individuals: possible until 2027-07-01 (Art. 30(1) in force from that date, Art. 56(2))
+      fields:
+        answer: restricted
+      in_force_from: '2026-09-01'
+      pending:
+        - stage: enacted
+          effective: '2027-07-01'
+          summary:
+            'In Russia, from 1 July 2027 residents other than intermediaries may make transactions in digital currencies
+            only through or with persons organising their circulation (Art. 30(1) of 282-FZ, in force under Art. 56(2)); only
+            the persons named in Arts. 14-18 may organise circulation (Art. 1(3)); residents trading systematically for their
+            own account must be registered as crypto exchangers by then (Art. 55(28): until 30 June 2027).'
+          evidence:
+            - ev-1142
+            - ev-1146
+        - stage: enacted
+          effective: '2027-09-01'
+          summary:
+            In Russia, from 1 September 2027 a digital depository may credit a resident who is not a qualified investor
+            with digital currency held before at an address no depository administers only if it is admitted to public trading
+            by a Russian trading organiser (Arts. 31(5)(10), 55(23) of 282-FZ).
+          evidence:
+            - ev-1144
+      subnational: null
+      evidence:
+        - ev-101
+        - ev-102
+        - ev-103
+        - ev-108
+        - ev-1142
+        - ev-1143
+      independent_sources: 4
+      checked_on: '2026-12-14'
+    payments:
+      status: found
+      summary:
+        "In Russia it is prohibited to accept digital currencies and digital rights as payment for goods, work, services,
+        information or intellectual property, unless Federal Law No. 282-FZ provides otherwise (Art. 1(6)); in Russia the
+        ban does not cover payment under foreign-trade contracts between residents and non-residents, receipt of digital currency
+        from mining, or network fees (Art. 1(7)), and foreign-trade payments are also outside the intermediary-only rule (Art.
+        30(1)(2)) and the purchase conditions (Art. 31(4)). In Russia the Bank of Russia proposed in June 2026 to keep the
+        ban on using digital financial assets and stablecoins in settlements between residents. Basis: the Law's official
+        text read at actual.pravo.gov.ru."
+      value:
+        legal_tender: false
+        domestic_payments: prohibited (Art. 1(6))
+        cross_border_settlements: permitted under foreign-trade contracts (Art. 1(7)(1), 30(1)(2), 31(4))
+      fields:
+        answer: prohibited
+      in_force_from: '2026-09-01'
+      subnational: null
+      evidence:
+        - ev-102
+        - ev-113
+        - ev-101
+        - ev-1141
+      independent_sources: 3
+      checked_on: '2026-12-14'
+    regime:
+      status: found
+      summary:
+        'Russia has a dedicated law for crypto firms: Federal Law No. 282-FZ "On digital currencies and digital rights",
+        in force from 1 September 2026, under which crypto exchangers and digital depositories must be entered in Bank of
+        Russia registers and exchanges, brokers and managers act under their existing licences, with a transition period to
+        1 July 2027. In Russia the Bank of Russia set the list of cryptocurrencies open to non-qualified investors from 17
+        November 2026; the 2020 law on digital financial assets and digital currency (No. 259-FZ) preceded it. Basis: the
+        Bank of Russia''s statements of the law; the text of Federal Law No. 282-FZ was not read (image-only PDF at the official
+        portal).'
+      value:
+        law: Federal Law No. 282-FZ of 2026-08-04 (in force 2026-09-01); earlier Federal Law No. 259-FZ of 2020-07-31
+        authority: Bank of Russia (Центральный банк Российской Федерации)
+        licence_types:
+          - crypto exchanger (register)
+          - digital depository (register)
+          - broker, manager, trading organiser (securities licences)
+        transition_end: '2027-07-01'
+      fields:
+        answer: dedicated-regime
+        milestones:
+          steps:
+            - from: '2026-09-01'
+              label: Federal Law No. 282-FZ in force
+            - from: '2026-11-17'
+              label: Bank of Russia list of cryptocurrencies for non-qualified investors in force
+      in_force_from:
+        law-282-fz: '2026-09-01'
+        non-qualified-list: '2026-11-17'
+      subnational: null
+      evidence:
+        - ev-101
+        - ev-102
+        - ev-103
+        - ev-108
+        - ev-121
+      independent_sources: 5
+      checked_on: '2026-12-11'
+    stablecoins:
+      status: found
+      summary:
+        'Russian law has no definition of "stablecoin": the Bank of Russia explains that a foreign stablecoin is a
+        digital currency or a foreign digital instrument under Federal Law No. 282-FZ and that the 282-FZ requirements for
+        digital currencies apply to it either way; in Russia USDT may be admitted to organised trading and is on the list
+        open to non-qualified investors. In Russia the Bank of Russia consulted in June 2026 on whether rules for rouble stablecoins
+        are needed (digital financial assets with stablecoin characteristics may be issued but not used for domestic settlements);
+        no bill was read. Basis: the Bank of Russia''s statements of the law; the text of Federal Law No. 282-FZ was not read
+        (image-only PDF at the official portal).'
+      value:
+        definition: none in law
+        foreign_stablecoins: treated under the 282-FZ rules for digital currencies (Art. 1(4))
+        usdt: admissible to organised trading; on the non-qualified list
+        rouble_stablecoins: consultation of 2026-06-25, no bill read
+      fields:
+        answer: existing-law
+      in_force_from: '2026-09-01'
+      subnational: null
+      evidence:
+        - ev-105
+        - ev-108
+        - ev-113
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    pending-changes:
+      status: found
+      summary:
+        "Russia has these changes on record in the sources read: the staged provisions of Federal Law No. 282-FZ (enacted):
+        from 1 July 2027 only listed intermediaries may organise circulation, residents deal in digital currencies through
+        or with them alone and banks must refuse transfers to unauthorised organisers (Arts. 1(3), 21, 30(1); Art. 56(2));
+        from 1 September 2027 depositories credit non-qualified investors' own external currency only if admitted to public
+        trading (Art. 55(23)), existing participants must have conformed (Art. 55(3)-(12)), and the duties against transactions
+        without the client's voluntary consent apply (Art. 45; Art. 56(3)); and the Bank of Russia's December 2025 statement
+        that liability for illegal activity of crypto intermediaries is planned from 1 July 2027, whose legal text was not
+        located. Basis: the Law's official text read at actual.pravo.gov.ru."
+      value: null
+      pending:
+        - stage: enacted
+          effective: '2027-07-01'
+          summary:
+            In Russia, from 1 July 2027 only the persons named in Arts. 14-18 of 282-FZ may organise digital-currency
+            circulation (Art. 1(3)), residents other than intermediaries deal only through or with them (Art. 30(1)), and banks
+            must refuse residents' transfers to unauthorised organisers (Art. 21) (Art. 56(2)).
+          evidence:
+            - ev-1142
+            - ev-1148
+        - stage: enacted
+          effective: '2027-09-01'
+          summary:
+            In Russia, from 1 September 2027 depositories credit non-qualified investors' own external digital currency
+            only if admitted to public trading by a Russian organiser (Arts. 31(5)(10), 55(23) of 282-FZ), registered participants
+            must have brought their activity into line (Art. 55(3)-(12)), and Art. 45 (preventing transactions without the client's
+            voluntary consent) applies (Art. 56(3)).
+          evidence:
+            - ev-1144
+            - ev-1146
+            - ev-1147
+        - stage: announced
+          effective: '2027-07-01'
+          summary:
+            In Russia the Bank of Russia stated in December 2025 that liability for illegal activity of intermediaries
+            on the cryptocurrency market is planned from 1 July 2027, by analogy with liability for illegal banking; no bill
+            or law text on it was read.
+          evidence:
+            - ev-112
+      subnational: null
+      evidence:
+        - ev-102
+        - ev-103
+        - ev-107
+        - ev-112
+        - ev-1142
+        - ev-1144
+        - ev-1146
+        - ev-1147
+        - ev-1148
+      independent_sources: 4
+      checked_on: '2026-12-14'
+    reversals:
+      status: not_found
+      summary:
+        No ban, or lifting of a ban, on holding cryptocurrency in Russia between December 2021 and December 2026 was
+        found in the sources read. In Russia the change of that period, Federal Law No. 282-FZ (in force from 1 September
+        2026), opened purchases through regulated intermediaries and limits transfers to self-hosted wallets and direct trades
+        between individuals; it is recorded under the regime, holding-trading and self-custody facts, not as a reversal.
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    regulation-model:
+      status: found
+      summary:
+        "In Russia every investor must pass a test (eight questions, seven correct answers to pass, valid for one year)
+        and read a risk notice before buying cryptocurrency, under Federal Law No. 282-FZ and the basic standards the Bank
+        of Russia approved in November 2026. In Russia non-qualified investors may buy the cryptocurrencies on the Bank of
+        Russia list (Bitcoin, Ether and USDT, from 17 November 2026) up to RUB 300,000 a year per intermediary, counted cumulatively
+        over the calendar year, while qualified investors face no list or amount limit. Basis: the Bank of Russia's statements
+        of the law; the text of Federal Law No. 282-FZ was not read (image-only PDF at the official portal)."
+      value:
+        knowledge_test: every investor; 8 questions, 7 to pass, valid 1 year (basic standards approved 2026-11-26)
+        risk_notice: mandatory before acquisition
+        eligible_assets_non_qualified: Bitcoin, Ether, USDT (from 2026-11-17)
+        purchase_caps: RUB 300,000 a year per intermediary for non-qualified investors (cumulative in the calendar year)
+        qualified_investors: any cryptocurrency, no cap; existing all-transactions qualified status carries over
+        leverage_limits: null
+        advertising_rules: null
+      in_force_from:
+        law-282-fz: '2026-09-01'
+        non-qualified-list: '2026-11-17'
+      subnational: null
+      evidence:
+        - ev-108
+        - ev-109
+        - ev-107
+        - ev-120
+        - ev-102
+      independent_sources: 4
+      checked_on: '2026-12-11'
+  access:
+    licensed-providers:
+      status: found
+      summary:
+        For Russia, the Bank of Russia register of organisations exchanging digital currencies lists 36 organisations
+        and its register of digital depositories 11 (11 December 2026). In Russia brokers, managers and trading organisers
+        deal in digital currencies under their securities-market licences and are not in these two registers.
+      value:
+        register:
+          name: 'Bank of Russia: Реестр организаций, осуществляющих обмен цифровых валют (crypto exchangers)'
+          count: 36
+          counted_by:
+            "one count shared with ecosystem.licensed-companies: ru-d scripts/count_cbr_registers.py over the register
+            workbook (rows with a 13-digit OGRN; read in /tmp and removed); ru-a's separate count (also 36 and 11) is not
+            kept"
+          date: '2026-12-11'
+          status: read
+        digital_depositories:
+          name: 'Bank of Russia: Реестр цифровых депозитариев'
+          count: 11
+          date: '2026-12-11'
+          counted_by: same single count (ru-d), ev-603
+      fields:
+        entries:
+          value: 36
+          period: '2026-12-11'
+          coverage: national
+          note: crypto exchangers register; digital depositories (11) in the value
+      subnational: null
+      evidence:
+        - ev-604
+        - ev-603
+        - ev-103
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    bank-access:
+      status: found
+      summary:
+        "In Russia credit institutions may hold digital currency and act as crypto intermediaries under Federal Law
+        No. 282-FZ: the Bank of Russia explains how a credit institution records acquired digital currency and USDT in its
+        accounts, and existing financial organisations join the intermediaries for cryptocurrency. In Russia the Bank of Russia
+        recommended in May 2025 that credit institutions cover crypto-linked instruments fully with capital and set a separate
+        limit for them. Basis: the Bank of Russia's statements of the law; the text of Federal Law No. 282-FZ was not read
+        (image-only PDF at the official portal)."
+      value:
+        banks_as_intermediaries: permitted (existing financial organisations among the intermediaries)
+        prudential_treatment: full capital cover and a separate limit recommended for crypto-linked instruments (2025-05-28)
+      in_force_not_later_than: '2026-12-10'
+      subnational: null
+      evidence:
+        - ev-118
+        - ev-102
+        - ev-111
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    self-custody:
+      status: found
+      summary:
+        "In Russia a digital depository may transfer a resident individual's digital currency to an address no Russian
+        depository administers only after a passed test and the risk notice (Art. 31(8)(5) of Federal Law No. 282-FZ), and
+        then only to an address administered by a foreign organisation entitled to administer third parties' addresses (Art.
+        31(9)), so a transfer to one's own non-custodial wallet is not among the permitted cases. In Russia a depository
+        may credit a resident with currency held before at an address no depository administers without change of holder (for
+        non-qualified investors from 1 September 2027 only currencies admitted to public trading by a Russian organiser; Arts.
+        31(5)(8)-(10), 55(23)); transfers from another person are credited only in the listed cases (Art. 31(5)). In Russia
+        depositaries obtain payer and payee information under Art. 7.2-1 of Federal Law No. 115-FZ, as the Bank of Russia
+        states. Basis: the Law's official text read at actual.pravo.gov.ru; the reading that own non-custodial wallets fall
+        outside Art. 31(9) is the desk's, matching the Bank of Russia's statement."
+      value:
+        transfer_to_own_self_hosted_wallet:
+          'not permitted (Art. 31(8)-(9): only to addresses administered by an authorised
+          foreign organisation)'
+        transfer_between_individuals: credited only in the cases listed in Art. 31(5)
+        deposit_from_own_self_hosted_address:
+          permitted without change of holder (Art. 31(5)(8)-(10)); for non-qualified investors
+          from 2027-09-01 only currencies admitted to public trading by a Russian organiser (Art. 55(23))
+        payer_payee_information: Art. 7.2-1 Federal Law No. 115-FZ
+      in_force_from: '2026-09-01'
+      subnational: null
+      evidence:
+        - ev-104
+        - ev-107
+        - ev-1144
+      independent_sources: 2
+      checked_on: '2026-12-14'
+    defi-access:
+      status: found
+      summary:
+        "In Russia the Bank of Russia explains that a crypto exchanger may make transactions in digital currencies
+        on DeFi protocols and hold them at addresses no digital depository administers, because such transactions are not
+        circulation of digital currencies under Art. 2(1)(3) of Federal Law No. 282-FZ. In Russia residents other than intermediaries
+        may deal directly with each other until 1 July 2027 and afterwards through or with intermediaries alone; no rule on
+        individuals using DeFi protocols directly was read. Basis: the Bank of Russia's statements of the law; the text of
+        Federal Law No. 282-FZ was not read (image-only PDF at the official portal)."
+      value:
+        exchangers_on_defi: permitted; not circulation (Art. 2(1)(3))
+        taxpayers: no specific rule read; P2P possible until 2027-07-01, then intermediaries only
+      in_force_from: '2026-09-01'
+      subnational: null
+      evidence:
+        - ev-106
+        - ev-103
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    etf-etp:
+      status: found
+      summary:
+        In Russia financial organisations may offer qualified investors securities and digital financial assets whose
+        return is linked to the value of cryptocurrency, provided there is no actual delivery of cryptocurrency, as the Bank
+        of Russia stated in May 2025. In Russia no exchange-traded crypto product open to non-qualified investors was found
+        in the sources read.
+      value:
+        qualified_investors: crypto-linked securities and digital financial assets without delivery (2025-05-28)
+        non_qualified_investors: none found
+      fields:
+        answer: restricted
+      in_force_not_later_than: '2025-05-28'
+      subnational: null
+      evidence:
+        - ev-111
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    derivatives:
+      status: found
+      summary:
+        "In Russia financial organisations may offer qualified investors derivative financial instruments whose return
+        is linked to the value of cryptocurrency, without actual delivery of cryptocurrency, as the Bank of Russia stated
+        in May 2025. In Russia Federal Law No. 282-FZ lets brokers, managers, crypto exchangers and clearing organisations,
+        and no other persons, lend digital currency (Art. 30(4) as the Bank of Russia states); no margin rate for retail clients
+        was read. Basis: the Bank of Russia's statements of the law; the text of Federal Law No. 282-FZ was not read (image-only
+        PDF at the official portal)."
+      value:
+        qualified_investors: cash-settled crypto-linked derivatives (2025-05-28)
+        non_qualified_investors: none found
+        crypto_loans: 'lenders: brokers, managers, crypto exchangers, clearing organisations (Art. 30(4))'
+      fields:
+        answer: permitted-with-limits
+      in_force_not_later_than: '2025-05-28'
+      subnational: null
+      evidence:
+        - ev-111
+        - ev-119
+      independent_sources: 2
+      checked_on: '2026-12-11'
+  crypto-tax:
+    disposal-gains:
+      status: found
+      summary:
+        'In Russia income from the acquisition, sale and other disposal of digital currency forms a separate tax base
+        among the bases of Tax Code Art. 210(6) (sub-item 13, from Federal Law No. 418-FZ of 2024), reduced by documented
+        acquisition expenses and taxed for residents at 13 % on the total of the Art. 210(6) bases up to RUB 2.4 million and
+        15 % above (Art. 224(1.1)). The Federal Tax Service''s statement that digital-currency income belongs to the Art.
+        210(2.1) bases taxed at 13-22 % (ev-114) does not match the Code as read: the Code governs. Basis: the Tax Code part
+        two as consolidated in the official portal''s legal information system (redaction 878 as at 30 November 2026), marked
+        there "provided for information"; the reading of the Code is the desk''s.'
+      value:
+        base: Art. 210(6)(13), separate base
+        rate: 13 % up to RUB 2.4 million of the Art. 210(6) bases, 15 % above (Art. 224(1.1))
+        expenses: documented acquisition expenses (Art. 220(1)(2), (2)(2))
+      fields:
+        top_rate:
+          value: 15
+          period: 2026
+          coverage: national
+      in_force_from: '2025-01-01'
+      subnational: null
+      evidence:
+        - ev-114
+        - ev-1149
+      independent_sources: 2
+      checked_on: '2026-12-14'
+    holding-period:
+      status: found
+      summary:
+        'In Russia income from digital currency gets no holding-period exemption: the exemption for property held for
+        the minimum holding period (Tax Code Art. 217(17.1)) does not apply to income from the sale of securities or digital
+        currency (fifth paragraph as worded by Federal Law No. 425-FZ of 2025, from 1 January 2026), and the RUB 250,000 deduction
+        for other property held under three years excludes digital currency (Art. 220(1)(1)). Basis: the Tax Code part two
+        as consolidated in the official portal''s legal information system (redaction 878 as at 30 November 2026), marked
+        there "provided for information"; the reading of the Code is the desk''s.'
+      value:
+        exemption_after_holding: none for digital currency (Art. 217(17.1))
+      fields:
+        answer: no-relief
+      in_force_from: '2026-01-01'
+      subnational: null
+      evidence:
+        - ev-1150
+        - ev-1149
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    crypto-to-crypto:
+      status: found
+      summary:
+        'In Russia income from the acquisition, sale and other disposal of digital currency forms its own tax base
+        (Tax Code Art. 210(6)(13), from Federal Law No. 418-FZ of 2024), so exchanging one digital currency for another is
+        a taxable disposal on the desk''s reading; the Code has no separate rule for crypto-to-crypto exchanges. Basis: the
+        Tax Code part two as consolidated in the official portal''s legal information system (redaction 878 as at 30 November
+        2026), marked there "provided for information"; the reading of the Code is the desk''s.'
+      value:
+        basis: 'Art. 210(6)(13): income from acquisition, sale and other disposal of digital currency'
+      fields:
+        answer: taxable
+      in_force_not_later_than: '2026-11-30'
+      subnational: null
+      evidence:
+        - ev-1149
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    staking-lending-mining:
+      status: found
+      summary:
+        'In Russia digital currency received from mining is taxable income from Russian sources, valued at its market
+        quotation on the date the miner may dispose of it, forming its own tax base, with a deduction for documented mining
+        expenses (Tax Code Arts. 208(1)(9.3), 210, 211(1), 220(1)(5), 223(13), from Federal Law No. 418-FZ of 2024). In Russia
+        Chapter 23 of the Code names no rule for staking or lending income (desk count of the passages naming digital currency).
+        Basis: the Tax Code part two as consolidated in the official portal''s legal information system (redaction 878 as
+        at 30 November 2026), marked there "provided for information"; the reading of the Code is the desk''s.'
+      value:
+        mining:
+          income in kind at market quotation (Art. 211(1)); own tax base (Art. 210); mining-expense deduction (Art.
+          220(1)(5))
+        staking: null
+        lending:
+          only brokers, managers, crypto exchangers and clearing organisations may lend digital currency (282-FZ Art.
+          30(4)); tax treatment not stated
+      fields: {}
+      in_force_not_later_than: '2026-11-30'
+      subnational: null
+      evidence:
+        - ev-1151
+        - ev-1145
+      independent_sources: 2
+      checked_on: '2026-12-14'
+    spending:
+      status: found
+      summary:
+        'In Russia paying with digital currency inside the country is prohibited (Federal Law No. 282-FZ Art. 1(6);
+        legal-status.payments); where it is permitted (foreign-trade contracts), income from any disposal of digital currency
+        falls in the separate tax base of Tax Code Art. 210(6)(13), so spending is a taxable disposal on the desk''s reading.
+        Basis: the Tax Code part two as consolidated in the official portal''s legal information system (redaction 878 as
+        at 30 November 2026), marked there "provided for information"; the reading of the Code is the desk''s.'
+      value:
+        domestic_spending: prohibited (282-FZ Art. 1(6))
+        tax: disposal in the base of Art. 210(6)(13)
+      fields:
+        answer: disposal
+      in_force_not_later_than: '2026-11-30'
+      subnational: null
+      evidence:
+        - ev-1149
+        - ev-1141
+      independent_sources: 2
+      checked_on: '2026-12-14'
+    losses:
+      status: found
+      summary:
+        'In Russia the digital-currency tax base (Tax Code Art. 210(6)(13)) is determined separately from the other
+        bases of Art. 210(6) and is reduced by the documented acquisition expenses (Arts. 210(6), 220(1)(2), 220(2)(2)); the
+        Code read has no carry-forward of digital-currency losses, and the deductions Art. 210(6) lets cross bases are not
+        carried to the next period, so losses count only against digital-currency gains of the same year on the desk''s reading.
+        Basis: the Tax Code part two as consolidated in the official portal''s legal information system (redaction 878 as
+        at 30 November 2026), marked there "provided for information"; the reading of the Code is the desk''s.'
+      value:
+        offset: within the digital-currency base of the same year (desk reading)
+        carry_forward: none read
+      fields:
+        answer: offset-same-year
+      in_force_not_later_than: '2026-11-30'
+      subnational: null
+      evidence:
+        - ev-1149
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    withholding:
+      status: found
+      summary:
+        'In Russia no tax-agent rule for digital-currency income was found: in Chapter 23 of the Tax Code digital currency
+        is named only in Arts. 208, 210, 211, 212, 217, 220 and 223, not in the tax-agent articles (Arts. 226-226.2), so intermediaries
+        are not required to withhold on it on the desk''s reading, and residents declare it themselves. Basis: the Tax Code
+        part two as consolidated in the official portal''s legal information system (redaction 878 as at 30 November 2026),
+        marked there "provided for information"; the reading of the Code is the desk''s.'
+      value:
+        rule: no digital-currency rule in Arts. 226-226.2 (desk count)
+      fields:
+        answer: not-withheld
+      in_force_not_later_than: '2026-11-30'
+      subnational: null
+      evidence:
+        - ev-1151
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    trader-boundary:
+      status: found
+      summary:
+        "In Russia the Tax Code draws no line between an investor and a trader in digital currency: every individual's
+        income from operations with digital currency forms one separate tax base taxed at 13 % up to RUB 2.4 million and 15
+        % above. In Russia, residents may trade digital currency systematically for their own account without entry in the
+        register of crypto exchangers only until 30 June 2027 under Federal Law No. 282-FZ, a licensing rather than a tax
+        boundary. Basis: the Tax Code part two as consolidated in the official portal's legal information system (marked
+        there as provided for information) and the official text of Law No. 282-FZ."
+      value:
+        'same rule for investors and traders: one separate base for digital-currency income (Tax Code Art. 210(6)(13))
+        at 13 % / 15 % (Art. 224(1.1)); no investor-trader criteria in Part Two; mining excluded from the agricultural, simplified
+        and patent regimes; systematic own-account trading unregistered only until 2027-06-30 (282-FZ Art. 55(28))'
+      in_force_not_later_than: '2026-11-30'
+      subnational: null
+      evidence:
+        - ev-1146
+        - ev-1149
+        - ev-1625
+      independent_sources: 2
+      checked_on: '2026-12-15'
+    reporting:
+      status: found
+      summary:
+        "In Russia tax residents declare income from sources outside the country themselves, as the Federal Tax Service
+        states. In Russia Federal Law No. 282-FZ requires residents to notify the tax authorities of cryptocurrency they hold
+        abroad, as the Bank of Russia states; the date from which this applies and the form were not read, so it is recorded
+        as a pending item. Basis: the Bank of Russia's statements of the law; the text of Federal Law No. 282-FZ was not
+        read (image-only PDF at the official portal)."
+      value:
+        foreign_source_income: self-declared by residents
+        foreign_crypto_holdings: notification to the tax authorities under 282-FZ (start date not read; pending item)
+        provider_reporting: null
+      in_force_not_later_than: '2026-12-11'
+      pending:
+        - stage: enacted
+          effective: null
+          summary:
+            In Russia residents must notify the tax authorities of cryptocurrency held abroad under Federal Law No. 282-FZ,
+            as the Bank of Russia states; the provision, its start date and the form were not read.
+          evidence:
+            - ev-102
+      subnational: null
+      evidence:
+        - ev-115
+        - ev-102
+      independent_sources: 2
+      checked_on: '2026-12-11'
   general-tax:
+    income-tax:
+      status: found
+      summary:
+        In Russia residents' employment and other income in the bases of Tax Code Article 210(2.1) is taxed at 13 %
+        up to RUB 2.4 million a year, 15 % up to 5 million, 18 % up to 20 million, 20 % up to 50 million and 22 % above 50
+        million, for income received from 2025, as the Federal Tax Service states. In Russia the same scale applies to remote
+        work for an employer; the rates for individual entrepreneurs and the professional income tax of the self-employed
+        were not read.
+      value:
+        employed:
+          13 % up to RUB 2.4 million, 15 % to 5 million, 18 % to 20 million, 20 % to 50 million, 22 % above 50 million
+          (residents, Art. 210(2.1) bases)
+        remote:
+          13 % up to RUB 2.4 million, 15 % to 5 million, 18 % to 20 million, 20 % to 50 million, 22 % above 50 million
+          (residents, Art. 210(2.1) bases)
+        self-employed: null
+        savings-pension: null
+      fields:
+        top_rate:
+          value: 22
+          period: 2026
+          coverage: national
+          scope_key: employed
+        bands:
+          steps:
+            - from: 0
+              rate: 13
+            - from: 2400000
+              rate: 15
+            - from: 5000000
+              rate: 18
+            - from: 20000000
+              rate: 20
+            - from: 50000000
+              rate: 22
+          currency: RUB
+          period: 2026
+      scope:
+        - livelihood
+      in_force_from: '2025-01-01'
+      subnational: null
+      evidence:
+        - ev-114
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    capital-gains-securities:
+      status: found
+      summary:
+        In Russia income from operations with securities and from the sale of property (the bases of Tax Code Article
+        210(6)) is taxed for residents at 13 % up to RUB 2.4 million a year and 15 % above, for income received from 2025,
+        as the Federal Tax Service states. In Russia exemptions for securities held over a period were not read.
+      value:
+        rates: 13 % up to RUB 2.4 million, 15 % above
+        allowance: null
+      fields:
+        top_rate:
+          value: 15
+          period: 2026
+          coverage: national
+      in_force_from: '2025-01-01'
+      subnational: null
+      evidence:
+        - ev-114
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    wealth-tax:
+      status: found
+      summary:
+        The Federal Tax Service's list of taxes in force in Russia names no net-wealth tax; in Russia the local individuals'
+        property tax and land tax are levied on real estate and land owned. In Russia the Tax Code's own list of taxes was
+        not read.
+      value:
+        net_wealth_tax: none in the FNS list
+        taxes_on_property_owned: individuals' property tax (local), land tax (local), transport tax (regional)
+      in_force_not_later_than: '2024-12-13'
+      subnational: null
+      evidence:
+        - ev-116
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    inheritance-gift:
+      status: found
+      summary:
+        Russia levies no inheritance or gift tax in the Federal Tax Service's list of taxes in force, and in Russia
+        income received by inheritance and gifts from family members and close relatives (spouse, parents and children, grandparents
+        and grandchildren, siblings) are exempt from personal income tax under Tax Code Article 217, as the FNS states. In
+        Russia gifts from other persons are income of the recipient; the rate on them was not read.
+      value:
+        inheritance: exempt from personal income tax (Art. 217)
+        gifts_from_family: exempt (spouse, parents, children, grandparents, grandchildren, siblings)
+        gifts_from_others: income of the recipient (rate not read)
+        separate_inheritance_or_gift_tax: none in the FNS list
+      fields:
+        child_allowance:
+          end: exempt
+          period: 2026
+          coverage: national
+        spouse_allowance:
+          end: exempt
+          period: 2026
+          coverage: national
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-115
+        - ev-116
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    forced-heirship:
+      status: found
+      summary:
+        "In Russia minor or disabled children, a disabled spouse and parents and disabled dependants of the deceased
+        inherit, regardless of the will, at least half of their intestate share (compulsory share), satisfied first from the
+        part not disposed of by will; a court may reduce or refuse it in listed cases (Civil Code Art. 1149). Basis: the Civil
+        Code part three, official text in the official portal's legal information system."
+      value:
+        reserved_heirs: minor or disabled children, disabled spouse and parents, disabled dependants
+        share: at least half of the intestate share
+      fields:
+        answer: reserved-share
+      in_force_not_later_than: '2026-11-02'
+      subnational: null
+      evidence:
+        - ev-1154
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    tax-basis:
+      status: found
+      summary:
+        In Russia tax residents are taxed on worldwide income and declare income from sources outside Russia themselves,
+        while non-residents are taxed on income received in Russia, as the Federal Tax Service states. In Russia residence
+        means actual presence for at least 183 calendar days in 12 consecutive months.
+      value:
+        residents: worldwide income (foreign-source income self-declared)
+        non_residents: income received in Russia
+      fields:
+        answer: worldwide
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-115
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    citizenship-taxation:
+      status: found
+      summary:
+        'Russia taxes individuals by residence, not citizenship: the Federal Tax Service states that tax residents
+        are persons present in Russia for at least 183 calendar days in 12 consecutive months and that non-residents pay personal
+        income tax on income received in Russia. In Russia the Tax Code text (Art. 207) was not read.'
+      value:
+        test: 183 days in 12 consecutive months
+        citizens_abroad: taxed as non-residents on Russian income (as the FNS states)
+      fields:
+        answer: by-residence
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-115
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    newcomer-regimes:
+      status: not_found
+      summary:
+        No special tax regime for individuals moving to Russia was found in the sources read; in Russia the FNS lists
+        certain non-resident workers (highly qualified specialists, participants of the resettlement programme for compatriots,
+        refugees, EAEU citizens) as taxed at the resident scale, which is a rate rule for non-residents, not a newcomer regime.
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    exit-tax:
+      status: not_found
+      summary:
+        No tax on individuals leaving Russia was found in the sources read; in Russia the Tax Code was not read at
+        an issuer, so the absence is not confirmed.
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    social-contributions:
+      status: found
+      summary:
+        'In Russia employers pay insurance contributions for pension, sickness-and-maternity and medical insurance
+        at a single tariff of 30 % of pay within the single maximum base and 15.1 % above it (Tax Code Art. 425(3), from 2023),
+        with reduced tariffs for listed payers (Art. 427). An Art. 425.1 is added from 1 January 2027 by Federal Law No. 363-FZ
+        of 30 November 2026 (not read). Basis: the Tax Code part two as consolidated in the official portal''s legal information
+        system, marked there "provided for information"; nalog.gov.ru refused (HTTP 403).'
+      value:
+        employer_single_tariff: 30 % within the single maximum base, 15.1 % above (Art. 425(3))
+        reduced_tariffs: Art. 427 (listed payers)
+        pending: Art. 425.1 from 2027-01-01 (Law No. 363-FZ of 2026, not read)
+      in_force_from: '2023-01-01'
+      subnational: null
+      evidence:
+        - ev-1152
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    vat:
+      status: found
+      summary:
+        'In Russia, the standard VAT rate is 22 per cent: Federal Law No. 425-FZ of 28 November 2025 replaced "20 per
+        cent" with "22 per cent" in Tax Code Art. 164(3), in force one month after publication but not earlier than the first
+        day of the next tax period (Art. 25(3)). The date 1 January 2026 is the desk''s reading of that clause with the quarterly
+        VAT period (Tax Code Art. 163, not read).'
+      value:
+        standard_rate: 22 % (Tax Code Art. 164(3) as amended by 425-FZ Art. 2 point 8(v))
+        previous_rate: 20 %
+      fields:
+        standard_rate:
+          value: 22
+          period: 2026
+          coverage: national
+      in_force_from: '2026-01-01'
+      subnational: null
+      evidence:
+        - ev-116
+        - ev-1116
+      independent_sources: 2
+      checked_on: '2026-12-11'
     tax-level:
       status: not_found
       summary:
@@ -50,7 +848,205 @@ criteria:
       evidence: []
       independent_sources: 0
       checked_on: '2026-12-09'
+    tax-treaties:
+      status: found
+      summary:
+        In Russia, Presidential Decree No. 585 of 8 August 2023 and Federal Law No. 598-FZ of 19 December 2023 suspend
+        the operative provisions (the articles allocating taxing rights and the relief articles) of Russia's tax treaties
+        with 38 States, among them Austria, Germany, Spain, Switzerland, the United Kingdom and the United States, until those
+        States remedy what Russia calls violations of its interests or the treaties cease to apply. In Russia, the full list
+        of tax treaties in force was not read (the Ministry of Finance's site restricted access).
+      value:
+        AT:
+          'convention of 2000-04-13: Arts. 5-22, 24, 26.1, 26.2 and listed Protocol provisions suspended (Decree No. 585
+          of 2023-08-08; Law No. 598-FZ, in force not later than 2023-12-30)'
+        CH: 'agreement of 1995-11-15: Arts. 5-22, 24, 25b and Protocol points 3-6 suspended (same acts)'
+        DE: 'agreement of 1996-05-29: Arts. 5-22, 24 and Protocol points 2-7 suspended (same acts)'
+        ES: 'convention of 1998-12-16: Arts. 5-22, 24 and Protocol points II-VIII suspended (same acts)'
+        GB: 'convention of 1994-02-15: Arts. 5-21, 23, 24 and points a-f of the exchange of notes suspended (same acts)'
+        US: 'treaty of 1992-06-17: Art. 1(4), Arts. 5-21, 23 and the Protocol suspended (same acts)'
+        suspended_partners:
+          Poland, United States, Korea, Bulgaria, Sweden, Luxembourg, Romania, United Kingdom, Hungary,
+          Ireland, Slovakia, Albania, Belgium, Slovenia, Croatia, Canada, Montenegro (Yugoslav treaty), Switzerland, Czech
+          Republic, Denmark, Norway, Italy, Finland, Germany, France, North Macedonia (treaty with "Macedonia"), Cyprus, Spain,
+          Lithuania, Iceland, Austria, Portugal, Greece, New Zealand, Australia, Singapore, Malta, Japan (38)
+        count: null
+      in_force_not_later_than: '2023-12-30'
+      subnational: null
+      evidence:
+        - ev-117
+        - ev-1620
+        - ev-1621
+      independent_sources: 3
+      checked_on: '2026-12-15'
   money-banking:
+    currency-regime:
+      status: found
+      summary:
+        Russia's currency is the rouble (RUB), and the Bank of Russia states that a floating exchange-rate regime is
+        in force, with no target for the rouble's level or rate of change and no interventions to steer the rate in normal
+        conditions, while it may operate in foreign currency to support financial stability. In Russia, the Bank of Russia
+        moved to the floating regime in November 2014, after a managed float with an operational band; the Central Bank Law
+        and the IMF's classification were not read.
+      value:
+        currency: RUB
+        exchange_rate_arrangement:
+          floating; no level or rate-of-change target; no interventions to influence the rate in
+          normal conditions; foreign-currency operations possible for financial stability (Bank of Russia statement)
+        monetary_policy: inflation targeting
+        previous: managed floating with an operational band, October 2010 to 10 November 2014 (Bank of Russia statement)
+        legal_basis: Federal Law No. 86-FZ (Central Bank Law), not read at its issuer
+      fields:
+        answer: own-floating
+      in_force_from: 2014-11
+      subnational: null
+      evidence:
+        - ev-301
+        - ev-851
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    capital-controls:
+      status: found
+      summary:
+        In Russia, the Bank of Russia keeps restrictions on transfers abroad by non-residents from States it calls
+        unfriendly until 7 June 2027 (salary transfers only for those working in Russia, a ban for others and for companies
+        from those States), and keeps until 9 March 2027 the limits on cash foreign currency (withdrawals up to USD 10,000
+        of balances held on 9 March 2022, the rest in roubles). In Russia, the Bank of Russia removed the limits on transfers
+        of foreign currency abroad by Russian citizens and non-residents from other States from 8 December 2025; the presidential
+        decrees and the currency control law behind these measures were not read.
+      value:
+        residents: no limit on foreign-currency transfers abroad for Russian citizens since 2025-12-08 (Bank of Russia statement)
+        cash_foreign_currency:
+          withdrawals up to USD 10,000 (or the euro equivalent) of balances held on 2022-03-09, the rest
+          in roubles; extended to 2027-03-09
+        non_residents_unfriendly_states:
+          'individuals working in Russia: salary transfers only; other individuals and companies
+          from those States: transfers abroad banned; to 2027-06-07 inclusive'
+        non_residents_other_states: no limit since 2025-12-08
+        legal_basis: presidential decrees of 2022 and Federal Law No. 173-FZ on currency regulation, not read at their issuer
+      fields:
+        answer: limits-in-force
+      in_force_from:
+        cash-foreign-currency: '2022-03-09'
+        non-resident-transfers: '2026-12-08'
+      subnational: null
+      evidence:
+        - ev-854
+        - ev-858
+        - ev-859
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    deposit-protection:
+      status: found
+      summary:
+        In Russia, deposits and accounts of individuals, including card accounts, and of small businesses are insured
+        up to RUB 1.4 million in each bank, paid when a bank's licence is revoked or a moratorium is imposed, according to
+        the Bank of Russia. In Russia, the deposit insurance law gives increased compensation up to RUB 10 million in listed
+        circumstances (for example the sale of a home, an inheritance or a court award) and separately up to RUB 10 million
+        on property escrow accounts; the law and the Deposit Insurance Agency's pages were not read.
+      value:
+        limit: RUB 1,400,000 per depositor per bank, all insured accounts together
+        increased_limit:
+          up to RUB 10,000,000 for funds from listed circumstances (sale of a home or land with buildings,
+          inheritance, court decision, compensation for harm, employment payments, maternity capital and other unseizable
+          funds, grants)
+        escrow:
+          up to RUB 10,000,000 each on escrow accounts for property purchases and for shared-construction contracts,
+          separately
+        covered: individuals, sole traders and small businesses
+        scheme: State corporation Deposit Insurance Agency (Агентство по страхованию вкладов)
+        law: Federal Law on insurance of deposits in banks of the Russian Federation (not read at its issuer)
+      fields:
+        limit:
+          amount: 1400000
+          currency: RUB
+          per: per depositor and bank
+      in_force_not_later_than: '2024-03-18'
+      subnational: null
+      evidence:
+        - ev-302
+        - ev-303
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    cash-limits:
+      status: found
+      summary:
+        In Russia, the Bank of Russia's Directive No. 5348-U, in force since 27 April 2020, limits cash settlements
+        between legal entities and sole traders to RUB 100,000 (or the foreign-currency equivalent) under one contract on
+        the date of settlement, according to the Bank's explanations. In Russia, the directive sets no limit on settlements
+        between those participants and individuals made with cash drawn from the participant's bank account; no general limit
+        on cash payments by individuals was found in the texts read.
+      value:
+        general_limit: null
+        business_to_business:
+          RUB 100,000 or foreign-currency equivalent per contract on the settlement date, between legal
+          entities and sole traders (point 4)
+        business_to_individual: no limit set by the directive for cash drawn from the participant's bank account
+        legal_basis: Bank of Russia Directive No. 5348-U of 2019-12-09 (Central Bank Law art. 82.3)
+      fields:
+        answer: no-general-limit
+        limit:
+          end: no-general-limit
+          period: 2026
+          coverage: national
+          note:
+            RUB 100,000 per contract only for cash settlements between legal entities and sole traders (Directive No.
+            5348-U, point 4)
+      in_force_from: '2020-04-27'
+      subnational: null
+      evidence:
+        - ev-304
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    cash-acceptance:
+      status: found
+      summary:
+        In Russia, the rouble is legal tender that must be accepted at face value throughout the country (Civil Code
+        Article 140), and Bank of Russia banknotes and coins are the only legal tender for cash payments and must be accepted
+        at face value for all kinds of payments (Federal Law No. 86-FZ, Articles 29 and 30), according to the Bank of Russia.
+        In Russia, consumer-market compliance is supervised by Rospotrebnadzor; the Civil Code and the Central Bank Law were
+        not read at their issuer.
+      value:
+        duty:
+          banknotes and coins must be accepted at face value for all kinds of payments, crediting to accounts and deposits
+          and transfers (Bank of Russia statement of Civil Code art. 140 and Federal Law No. 86-FZ arts. 29 and 30)
+        supervision: Rospotrebnadzor (consumer markets)
+        digital_rouble: 'acceptance duty for sellers in stages from 2026-09-01: see state-society.state-role-in-money'
+      fields:
+        answer: duty-to-accept
+      in_force_not_later_than: '2019-12-16'
+      subnational: null
+      evidence:
+        - ev-305
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    cbdc-status:
+      status: found
+      summary:
+        In Russia, the Bank of Russia issues the digital rouble as a form of the national currency and states that
+        its wide use began in September 2026, when the largest banks and retailers opened transfers and payments in digital
+        roubles to clients, after a pilot with real digital roubles from August 2023. In Russia, a digital-rouble account
+        is opened by choice through a participating bank by an adult Russian citizen with a confirmed Gosuslugi account; the
+        digital-rouble law was not read at its issuer.
+      value:
+        name: digital rouble (цифровой рубль)
+        stage:
+          wide use from September 2026 (largest banks and retailers); pilot with 13 banks from August 2023, expanded
+          September 2024; prototype December 2021
+        access:
+          adult citizens of the Russian Federation with a confirmed Gosuslugi account who are clients of a participating
+          bank; accounts opened only on the person's choice
+        features: held only on the Bank of Russia platform; no interest; no lending in digital roubles
+        law: digital-rouble legislation not read at its issuer
+      fields:
+        answer: issued
+      in_force_from: 2026-09
+      subnational: null
+      evidence:
+        - ev-306
+        - ev-307
+      independent_sources: 2
+      checked_on: '2026-12-11'
     inflation-10y:
       status: found
       summary:
@@ -177,7 +1173,149 @@ criteria:
         - ev-954
       independent_sources: 1
       checked_on: '2026-12-09'
+    account-opening:
+      status: found
+      summary:
+        'In Russia, a bank may not refuse a social bank account or social deposit to a citizen who receives social
+        support of the kinds listed by the Government, unless the citizen is not its client; systemically important banks
+        open them from 1 July 2025 and other credit institutions from 1 January 2027, through the Gosuslugi portal only, according
+        to the Bank of Russia. For Russia, a general right to a bank account for everyone was not established: the Civil Code
+        and the anti-money-laundering law were not read at their issuer.'
+      value:
+        social_bank_account:
+          banks may not refuse recipients of listed social support who are their clients; from 2025-07-01
+          (systemically important banks), from 2027-01-01 (other credit institutions); contract through Gosuslugi only
+        general_right: null
+      in_force_from: '2025-07-01'
+      pending:
+        - stage: enacted
+          effective: '2027-01-01'
+          summary:
+            In Russia, credit institutions that are not systemically important must also open social bank accounts and
+            deposits for recipients of listed social support from 1 January 2027 (Bank of Russia statement).
+          evidence:
+            - ev-308
+      subnational: null
+      evidence:
+        - ev-308
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    sanctions:
+      parts:
+        targeting-country:
+          status: found
+          summary:
+            The United States lists Russia-related programmes among its active sanctions programmes (Russian Harmful
+            Foreign Activities, Ukraine-/Russia-related, and the CAATSA programme), the United Kingdom runs a sanctions regime
+            in relation to Russia under the Russia (Sanctions) (EU Exit) Regulations 2019, and Canada applies the Special
+            Economic Measures (Russia) Regulations of 2014. For Russia, the European Union, United Nations and FATF positions
+            were not read at their issuers today.
+          value:
+            US:
+              Russian Harmful Foreign Activities Sanctions (EO 14024), Ukraine-/Russia-related Sanctions, CAATSA-related
+              sanctions (OFAC active programmes)
+            GB: Russia sanctions regime, Russia (Sanctions) (EU Exit) Regulations 2019 (SI 2019/855)
+            CA: Special Economic Measures (Russia) Regulations (SOR/2014-58)
+            EU: null
+            UN: null
+            FATF: null
+          evidence:
+            - ev-309
+            - ev-864
+            - ev-865
+            - ev-866
+          independent_sources: 4
+          checked_on: '2026-12-15'
+        applied-by-country:
+          status: found
+          summary:
+            In Russia, Federal Law No. 281-FZ provides for coercive measures to implement UN Security Council resolutions
+            and for special economic measures, including bans on financial operations and the freezing of funds of blocked
+            persons, that the President decides against foreign States, organisations or persons in response to what Russia
+            deems wrongful or unfriendly acts. In Russia, organisations must freeze the funds of persons on the UN Security
+            Council's terrorism and proliferation lists immediately and not later than twenty hours after the authorised body's
+            notice (Federal Law No. 115-FZ of 2001, Art. 7.5). In Russia, no basis for applying other States' or the EU's
+            sanctions was found in the laws read; the 2022 decrees restrict dealings with persons of States Russia calls unfriendly.
+          value:
+            UN:
+              coercive measures to implement UN Security Council resolutions (281-FZ Art. 1(3)); freeze of funds of persons
+              on the UNSC terrorism and proliferation lists, at the latest 20 hours after the authorised body's notice (115-FZ
+              of 2001 Art. 7.5(1)-(2)); domestic freezes of suspected terrorist, extremist or sabotage financing by an interagency
+              body (Art. 7.4(1))
+            own_measures:
+              "special economic measures against foreign States, organisations or persons decided by the President
+              on the Security Council's proposals: bans on financial and foreign-trade operations, freezes (281-FZ Arts.
+              1(2), 3(2)-(2.3), 4); 2022-2023 decrees on persons of States Russia calls unfriendly (permits for securities
+              and real-estate deals, Decree No. 81; temporary management, Decree No. 302)"
+            other_states_regimes: no basis for applying other States' or EU sanctions found in 281-FZ or 115-FZ
+          in_force_not_later_than: '2026-12-15'
+          evidence:
+            - ev-1613
+            - ev-1614
+            - ev-1610
+            - ev-1612
+          independent_sources: 4
+          checked_on: '2026-12-15'
+      independent_sources: 8
+      checked_on: '2026-12-15'
   privacy-property:
+    financial-reporting:
+      status: found
+      summary:
+        'In Russia banks must report to the tax authority within three days the opening and closing of accounts and
+        deposits of organisations, entrepreneurs and individuals, and the digital-rouble operator those of digital-rouble
+        accounts (Tax Code Art. 86(1.1)); banks give certificates of accounts and statements on the tax authority''s reasoned
+        request (Art. 86(2)). The register the tax authority keeps from these reports was not read. Basis: the Tax Code part
+        one as consolidated in the official portal''s legal information system, marked there "provided for information".'
+      value:
+        account_reporting: banks report openings and closings of all accounts to the tax authority (Art. 86(1.1))
+        requests: statements on reasoned request (Art. 86(2))
+      fields:
+        answer: central-register
+      subnational: null
+      evidence:
+        - ev-1153
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    travel-rule:
+      status: found
+      summary:
+        In Russia, Article 7.2-1 of Federal Law No. 115-FZ provides for information on the payer and the recipient
+        of digital-currency transfers, and a digital depositary that receives none or incomplete information may obtain it
+        from any lawful source, including its client, according to the Bank of Russia's answer of 23 November 2026. For Russia,
+        the article's text, any threshold and its in-force date were not read at the issuer.
+      value:
+        rule:
+          payer and recipient information for digital-currency transfers (Federal Law No. 115-FZ art. 7.2-1, as the Bank
+          of Russia cites it)
+        missing_information: the receiving digital depositary may obtain it from any lawful source, including its client
+        threshold: null
+      in_force_not_later_than: '2026-11-23'
+      subnational: null
+      evidence:
+        - ev-310
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    data-protection:
+      status: found
+      summary:
+        "Russia has a general personal data law, Federal Law No. 152-FZ: personal data of Russian citizens collected,
+        including online, must be recorded, stored and retrieved using databases in Russia, save listed exceptions (Art. 18(5));
+        cross-border transfer follows the Law and treaties, with a list of adequate States set by the authorised body (Art.
+        12); the authorised body is the federal executive body supervising processing (Art. 23(1)). Basis: the consolidated
+        text in the official portal's legal information system; Roskomnadzor's site not read."
+      value:
+        law: Federal Law No. 152-FZ of 2006
+        localisation: Art. 18(5)
+        cross_border: Art. 12
+        supervisor: federal executive body under Art. 23(1)
+      fields:
+        answer: general-law
+      subnational: null
+      evidence:
+        - ev-1158
+      independent_sources: 1
+      checked_on: '2026-12-14'
     rule-of-law:
       status: found
       summary:
@@ -236,6 +1374,326 @@ criteria:
         - ev-957
       independent_sources: 1
       checked_on: '2026-12-09'
+    expropriation-record:
+      status: found
+      summary:
+        In Russia, the Constitution allows no one to be deprived of property except by a court decision and allows
+        compulsory taking for state needs only with prior and equivalent compensation, and the Civil Code limits compulsory
+        taking to listed grounds and sets compensation for land taken for state or municipal needs at market value plus losses,
+        including lost profit. In Russia, Presidential Decree No. 302 of 25 April 2023 places listed property in Russia of
+        persons connected with States Russia calls unfriendly under temporary state management, the manager exercising the
+        owner's powers except disposal (evt-012).
+      value:
+        constitution:
+          no deprivation of property except by a court decision; compulsory alienation for state needs only with
+          prior and equivalent compensation (Art. 35(3))
+        land_rule:
+          compulsory taking only on listed grounds (Civil Code Art. 235(2)); land for state or municipal needs by
+          decision of federal, regional or local executive bodies, compensation at market value plus losses including lost
+          profit, prior and equivalent (Arts. 279, 281)
+        temporary_management:
+          "Decree No. 302 of 2023-04-25: listed property, securities and shares in Russia of persons of
+          States Russia calls unfriendly under temporary management by the state property agency or a person the President
+          designates; owner's powers except disposal; ends by the President's decision (paras. 1-8)"
+        events:
+          - evt-012
+      in_force_not_later_than: '2026-12-15'
+      subnational: null
+      evidence:
+        - ev-1103
+        - ev-1611
+        - ev-1612
+      independent_sources: 3
+      checked_on: '2026-12-15'
+    court-access:
+      status: found
+      summary:
+        In Russia, arbitrazh courts hear economic disputes involving foreign companies, foreign citizens, stateless
+        persons in business and foreign States within the powers of Chapter 4 of the Arbitrazh Procedure Code, and proceedings
+        are conducted in Russian (Code Article 12), with certified translations of documents, according to the Supreme Court's
+        plenary resolution No. 23 of 27 June 2017. For Russia, court fees, legal aid, the Civil Procedure Code and later amendments
+        (including the 2020 rules on sanctions-related disputes) were not read.
+      value:
+        standing_of_foreigners:
+          foreign organisations, international organisations, foreign citizens, stateless persons in
+          business and foreign States are parties before arbitrazh courts within APC Chapter 4 (court's statement)
+        language: Russian (APC art. 12); certified translations
+        costs: null
+        legal_aid: null
+        courts_of_general_jurisdiction: Civil Procedure Code not read
+      in_force_not_later_than: '2017-06-27'
+      subnational: null
+      evidence:
+        - ev-311
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    foreign-ownership:
+      status: found
+      summary:
+        In Russia no general bar on foreigners owning homes was found, but since 2 March 2022 a resident's transaction
+        that gives a person connected with a State Russia calls unfriendly ownership of real estate needs a permit of the
+        Government Commission for the Control of Foreign Investment, and from 5 November 2026 natural persons who do not show
+        citizenship or residence of another State count as such persons. In Russia, foreigners may not own land in the border
+        territories the President lists, and foreigners and companies more than half foreign-owned may hold agricultural land
+        only on lease.
+      value:
+        homes:
+          no general nationality bar found in the texts read; transactions creating real-estate ownership with persons
+          of States Russia calls unfriendly need a Government Commission permit (Decree No. 81 paras. 1(a)-(b), 1.1); the
+          Government's list of those States not read
+        border_territories:
+          no land ownership by foreign citizens, stateless persons or foreign legal entities in border territories
+          listed by the President and other specially established territories (Land Code Art. 15(3))
+        agricultural_land:
+          lease only for foreigners, stateless persons and companies over 50 % foreign-owned (Law No. 101-FZ
+          Art. 3)
+      in_force_not_later_than: '2026-12-15'
+      subnational: null
+      evidence:
+        - ev-1608
+        - ev-1609
+        - ev-1610
+      independent_sources: 3
+      checked_on: '2026-12-15'
+  residency:
+    free-movement:
+      status: found
+      summary:
+        In Russia, workers who are nationals of the other Eurasian Economic Union states (Armenia, Belarus, Kazakhstan
+        and Kyrgyzstan) need no work permit and fall under no quota, may work in all fields except strategic sectors, the
+        civil service and law enforcement, and may stay 30 days without registration, according to the Eurasian Economic Commission.
+        For Russia, the entry rules for nationals of the United States, the United Kingdom, Germany, Austria, Switzerland,
+        Spain and other EU and EEA states were not read at the issuer (the consular department refused), so their keys stay
+        empty.
+      value:
+        US: null
+        GB: null
+        DE: null
+        AT: null
+        CH: null
+        ES: null
+        EU-EEA-CH: null
+        RU: not applicable (own nationals)
+        all:
+          'Eurasian Economic Union nationals (AM, BY, KZ, KG): access to the labour market without permits or quotas, except
+          strategic sectors, civil service and law enforcement; 30 days without registration, then registration for the contract
+          term (Eurasian Economic Commission statement); other nationals not read'
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-312
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    routes:
+      status: found
+      summary:
+        'In Russia a foreigner usually first obtains a temporary residence permit within the quota the Government sets
+        each year, valid three years (Law No. 115-FZ Art. 6(1)-(2)), and after one year on it may obtain a residence permit
+        (Art. 8(1)); listed groups obtain the residence permit directly, among them skilled specialists after one year of
+        work in a listed profession, accredited-IT-company specialists and investors (Art. 8(2)(10), (16), (17)); separate
+        regimes exist for highly qualified specialists (Art. 13.2) and for workers entering visa-free (Art. 13.3, patents).
+        Basis: the consolidated text in the official portal''s legal information system, marked there "provided for information";
+        Arts. 13.2 and 13.3 were seen as headings only.'
+      value:
+        temporary_residence: permit within the annual quota, 3 years (Art. 6)
+        residence_permit: after 1 year on a temporary permit (Art. 8(1)) or directly for listed groups (Art. 8(2))
+        work: 'highly qualified specialists (Art. 13.2), visa-free entrants with patents (Art. 13.3): not read beyond headings'
+        eaeu: see residency.free-movement
+      in_force_not_later_than: '2026-10-25'
+      subnational: null
+      evidence:
+        - ev-1156
+        - ev-1157
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    investor-routes:
+      status: found
+      summary:
+        'In Russia a foreign citizen who has made investments in Russia, with listed family members, obtains a residence
+        permit without first holding a temporary residence permit, under criteria the Government sets (Law No. 115-FZ Art.
+        8(2)(17)); the criteria and amounts were not read. Basis: the consolidated text in the official portal''s legal information
+        system, marked there "provided for information".'
+      value:
+        route: residence permit for investors and family (Art. 8(2)(17))
+        minimum: null
+      fields:
+        answer: route-exists
+      in_force_not_later_than: '2026-10-25'
+      subnational: null
+      evidence:
+        - ev-1157
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    tax-residency-test:
+      status: found
+      summary:
+        In Russia, tax residents are persons actually present in the country for at least 183 calendar days within
+        12 consecutive months, and residents must declare income from sources outside Russia themselves, according to the
+        Federal Tax Service. For Russia, Tax Code Article 207 itself was not read at its issuer.
+      value:
+        all:
+          actual presence in Russia for at least 183 calendar days within 12 consecutive months (Federal Tax Service statement
+          of the Tax Code)
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-115
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    permanent-residence:
+      status: found
+      summary:
+        'In Russia a residence permit (вид на жительство) may be issued after at least one year in Russia on a temporary
+        residence permit, which is itself issued within the annual quota (Law No. 115-FZ Arts. 6(1), 8(1)), or without one
+        for listed groups (Art. 8(2)); it is issued without limit of validity, as a card valid 10 years where the card form
+        is used (Art. 8(3)). Basis: the consolidated text in the official portal''s legal information system, marked there
+        "provided for information".'
+      value:
+        general: 1 year on a temporary residence permit (Art. 8(1))
+        validity: unlimited; card form 10 years (Art. 8(3))
+        direct_groups: Art. 8(2)
+      fields:
+        years:
+          value: 1
+          period: 2026
+          coverage: national
+          scope_key: general
+      in_force_not_later_than: '2026-10-25'
+      subnational: null
+      evidence:
+        - ev-1156
+        - ev-1157
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    citizenship:
+      status: found
+      summary:
+        "In Russia, under Federal Law No. 138-FZ of 2023 a foreign citizen or stateless person may apply for citizenship
+        after five years of permanent residence counted from the decision to issue a residence permit, with knowledge of Russian,
+        of Russian history and of the basics of Russian law, an undertaking to observe the Constitution and the oath; the
+        Law may waive these requirements for certain categories. Basis: the Law's official text as enacted; the current redaction
+        and the simplified routes (Art. 16) were not read. The Law is in force from 26 October 2023 (180 days after publication
+        on 28 April 2023, Art. 47; the date is the desk's count)."
+      value:
+        general_route:
+          five years of permanent residence from the residence permit decision; Russian language; history and
+          basics of law; oath (138-FZ Art. 15(1))
+        exceptions: categories exempted where the Law provides (Art. 15(2)); simplified routes not read
+      fields:
+        years:
+          value: 5
+          period: 2026
+          coverage: national
+          scope_key: all
+          note: five years of permanent residence counted from the residence permit decision (Law as enacted)
+      in_force_from: '2023-10-26'
+      subnational: null
+      evidence:
+        - ev-1109
+        - ev-1108
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    dual-citizenship:
+      status: found
+      summary:
+        "In Russia, a citizen may hold a foreign citizenship (dual citizenship) in accordance with federal law or a
+        treaty (Constitution Art. 62(1)); under Federal Law No. 138-FZ of 2023 acquiring a foreign citizenship does not end
+        Russian citizenship, the holder is regarded only as a Russian citizen, federal law may restrict holders of another
+        citizenship or a foreign residence permit, and each foreign citizenship or residence permit must be notified to the
+        internal affairs authority. In Russia, the naturalisation requirements of Art. 15(1) of the Law as enacted contain
+        no duty to renounce a foreign citizenship. Basis: the Law's official text as enacted; the current redaction was not
+        read. The Law is in force from 26 October 2023 (180 days after publication on 28 April 2023, Art. 47; the date is
+        the desk's count)."
+      value:
+        citizens_acquiring_foreign:
+          permitted; Russian citizenship is kept and the foreign one is disregarded (138-FZ Art.
+          10(1)-(2)); notification duty (Art. 11); restrictions by federal law possible (Art. 10(5)), e.g. for state and municipal
+          posts (Constitution Art. 71(t))
+        naturalisation: no renunciation requirement in Art. 15(1) of the Law as enacted
+      fields:
+        answer: permitted
+      in_force_from: '2023-10-26'
+      subnational: null
+      evidence:
+        - ev-1105
+        - ev-1108
+        - ev-1109
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    passport-reach:
+      status: found
+      summary:
+        For holders of an ordinary Russian passport, the United Kingdom lists Russia among visa nationals and Singapore
+        lists Russia among the countries whose travel documents require a visa, while China admits them without a visa for
+        up to 30 days under a policy extended to 31 December 2027. For Russia, the Schengen, US, UAE and Swiss rules were
+        not read at those destinations' issuers.
+      value:
+        GB: visa required (Appendix Visitor visa national list)
+        SG: visa required (ICA list); Visa Free Transit Facility possible for CIS nationals
+        CN:
+          visa-free up to 30 days for business, tourism, family visits, exchanges and transit, to 2027-12-31 (China's foreign
+          ministry)
+        US: null
+        schengen: null
+        DE: null
+        AT: null
+        ES: null
+        CH: null
+        AE: null
+      scope:
+        - destination
+      in_force_not_later_than: '2026-12-10'
+      subnational: null
+      evidence:
+        - ev-313
+        - ev-314
+        - ev-315
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    family-reunification:
+      status: found
+      summary:
+        'In Russia minor children of foreign citizens holding a temporary residence permit or a residence permit obtain
+        the same status without the quota or without a temporary permit (Law No. 115-FZ Arts. 6(3)(2)-(3), 8(2)(2)-(3)), and
+        investors'' and highly qualified specialists'' family members follow them (Art. 8(2)(17), 8(3)); a general route for
+        spouses of resident foreigners was not found in the parts read. In Russia family members of a worker from another
+        Eurasian Economic Union state may stay for the term of the worker''s contract. Basis: the consolidated text in the
+        official portal''s legal information system, marked there "provided for information".'
+      value:
+        children: without quota / without temporary permit (Arts. 6(3)(2)-(3), 8(2)(2)-(3))
+        spouses_of_foreign_residents: no general route found in Arts. 6 and 8 as read
+        investor_family: Art. 8(2)(17)
+        eaeu: term of the worker's contract (ev-312)
+      in_force_not_later_than: '2026-10-25'
+      subnational: null
+      evidence:
+        - ev-312
+        - ev-1156
+        - ev-1157
+      independent_sources: 2
+      checked_on: '2026-12-14'
+    partner-residence:
+      status: found
+      summary:
+        "In Russia a foreign spouse of a Russian citizen permanently residing in Russia obtains a temporary residence
+        permit without the quota after at least three years of marriage, or earlier with a common child (Law No. 115-FZ Art.
+        6(3)(4)); only a marriage of a man and a woman registered at the civil registry is recognised (Family Code Arts. 1(2)-(3),
+        12(1)), so unmarried and same-sex partners have no route. Basis: the consolidated texts in the official portal's
+        legal information system."
+      value:
+        RU: 'spouse: temporary permit without quota after 3 years of marriage or with a common child (Art. 6(3)(4))'
+        partners: no route (marriage of a man and a woman only)
+      in_force_not_later_than: '2026-10-25'
+      subnational: null
+      evidence:
+        - ev-1156
+        - ev-1155
+      independent_sources: 2
+      checked_on: '2026-12-14'
   living:
     price-level:
       status: found
@@ -385,6 +1843,32 @@ criteria:
         - ev-966
       independent_sources: 1
       checked_on: '2026-12-09'
+    health-access:
+      status: found
+      summary:
+        "In Russia, medical care in state and municipal institutions is free of charge for citizens (Constitution Art.
+        41(1)); everyone has the right to medical care in the guaranteed volume without charge under the programme of state
+        guarantees, and to paid services and voluntary insurance; the right of resident and staying foreign citizens to medical
+        care is set by legislation and treaties, stateless permanent residents have equal rights with citizens, and the Government
+        sets the procedure for foreigners (Law No. 323-FZ Art. 19). In Russia compulsory medical insurance covers citizens
+        and foreign citizens and stateless persons permanently or temporarily residing in Russia (except non-working family
+        members of highly qualified specialists and workers under Art. 13.5 of Law No. 115-FZ) (Law No. 326-FZ Art. 10(1)).
+        Basis: the consolidated text in the official portal's legal information system."
+      value:
+        citizens:
+          free care in state and municipal institutions (Const. Art. 41(1)); compulsory medical insurance (326-FZ
+          Art. 10)
+        residents: foreigners with temporary or permanent residence are insured (326-FZ Art. 10(1))
+        others: set by legislation and treaties; paid services and voluntary insurance (323-FZ Art. 19)
+      subnational: null
+      evidence:
+        - ev-507
+        - ev-508
+        - ev-1104
+        - ev-1113
+        - ev-1159
+      independent_sources: 4
+      checked_on: '2026-12-14'
     health-indicators:
       status: found
       summary:
@@ -447,6 +1931,77 @@ criteria:
         - ev-970
       independent_sources: 1
       checked_on: '2026-12-09'
+    schools:
+      parts:
+        compulsory-years:
+          status: found
+          summary:
+            'In Russia, the Federal Law on education makes primary general, basic general and secondary general education
+            compulsory levels of education, and the Constitution makes basic general education compulsory and requires parents
+            to ensure it. In Russia, the Law states no number of years per level: the federal state educational standards
+            set the terms of study, and they were not read, so no number of years is recorded.'
+          value:
+            constitution: basic general education compulsory, parents ensure it (Art. 43(4))
+            law: primary general, basic general and secondary general education are compulsory levels (273-FZ Art. 66(5))
+            full_time_years: null
+          in_force_not_later_than: '2026-12-02'
+          evidence:
+            - ev-1615
+            - ev-1616
+            - ev-509
+            - ev-512
+          independent_sources: 4
+          checked_on: '2026-12-15'
+        foreign-children:
+          status: found
+          summary:
+            In Russia, foreign children have the same right as citizens to free primary, basic and secondary general
+            education in state and municipal schools, but since Federal Law No. 544-FZ they are admitted only on a document
+            confirming lawful stay and after passing a free test of Russian in a state or municipal school; those who fail
+            are not admitted. In Russia, the test procedure (Ministry of Enlightenment Order No. 170 of 2025) was not read.
+          value:
+            'equal rights with citizens to free general education in state and municipal schools (273-FZ Art. 78(2));
+            admission on a document confirming lawful stay and a passed free Russian-language test, failing which no admission
+            (Art. 78(2.1)-(2.3), added by 544-FZ); test procedure: Order No. 170 of 2025 (not read)'
+          details:
+            fees: free in state and municipal schools on the same basis as citizens (Art. 78(2))
+          in_force_not_later_than: '2026-12-02'
+          evidence:
+            - ev-1617
+            - ev-510
+            - ev-511
+            - ev-509
+          independent_sources: 4
+          checked_on: '2026-12-15'
+        language-of-instruction:
+          status: found
+          summary:
+            In Russia, the Law on education guarantees education in Russian, the state language, and requires educational
+            activity in Russian unless the Law provides otherwise; state languages of republics may be taught in state and
+            municipal schools in those republics, citizens may receive education up to basic general level in a native language
+            of the peoples of Russia within the system's possibilities, and education may be received in a foreign language
+            under the school's programme and local acts.
+          value:
+            state_language:
+              'Russian: education in Russian guaranteed; teaching in Russian unless Art. 14 provides otherwise
+              (273-FZ Art. 14(1)-(2); Constitution Art. 68(1))'
+            regional:
+              republic state languages may be taught in state and municipal schools in the republics, not to the detriment
+              of Russian (Art. 14(3)); native-language preschool, primary and basic general education within the system's
+              possibilities (Art. 14(4))
+            foreign_language:
+              education may be received in a foreign language under the programme and the school's local acts;
+              languages set by local acts on parents' applications (Art. 14(5)-(6))
+          in_force_not_later_than: '2026-12-02'
+          evidence:
+            - ev-1618
+            - ev-1106
+            - ev-513
+            - ev-509
+          independent_sources: 4
+          checked_on: '2026-12-15'
+      independent_sources: 7
+      checked_on: '2026-12-15'
     school-outcomes:
       status: not_found
       summary: No value for Russia was found in PISA 2022 Results (Volume I) (series Table I.B1.2.1), checked on 2026-12-09.
@@ -455,6 +2010,120 @@ criteria:
       evidence: []
       independent_sources: 0
       checked_on: '2026-12-09'
+    international-schools:
+      status: found
+      summary:
+        "In Russia, the Law on education sets no status or category of international school: every school needs a licence
+        for educational activity by level of education from the federal education supervisor or a regional body with delegated
+        powers, and education may be given in a foreign language under the school's programme and local acts. In Russia,
+        the licence register was not read, so how many schools teach foreign curricula is not recorded."
+      value:
+        exist: null
+        state_categories: 'none: no international-school status in Law No. 273-FZ (article headings read)'
+        licensing:
+          licence for educational activity by kind and level of education from the federal education supervisor or
+          a regional body with delegated powers (Art. 91(1)-(3))
+        language: education may be given in a foreign language under the programme and the school's local acts (Art. 14(5)-(6))
+        national_register: 'licence register of the federal education supervisor (obrnadzor.gov.ru): not read'
+      in_force_not_later_than: '2026-12-02'
+      subnational: null
+      evidence:
+        - ev-1619
+        - ev-1618
+      independent_sources: 1
+      checked_on: '2026-12-15'
+    home-education:
+      status: found
+      summary:
+        "In Russia, general education may be obtained outside schools in the form of family education, and secondary
+        general education also by self-education; parents choose the form, taking the child's opinion into account, inform
+        the local self-government body, and the child may take intermediate and final state attestation at a school (Law No.
+        273-FZ on education, Arts. 17 and 63). Basis: the Law's official text as enacted; the current redaction was not read."
+      value:
+        family_education:
+          permitted for general education (273-FZ Art. 63(2)); parents choose (Art. 63(4)); notify the local
+          self-government body (Art. 63(5)); attestation at a school (Art. 17(3))
+        self_education: secondary general education (Art. 63(2))
+      fields:
+        answer: permitted
+      subnational: null
+      evidence:
+        - ev-509
+        - ev-1104
+        - ev-1110
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    childcare:
+      status: found
+      summary:
+        "In Russia, the Constitution guarantees generally accessible and free pre-school education in state or municipal
+        institutions (Art. 43(2)); pre-school education may begin at two months of age, and the founder of a pre-school organisation
+        may charge parents a fee for supervision and care, with no fee for disabled children and orphans and a regional compensation
+        of at least 20, 50 and 70 per cent of the average fee for the first, second and third child (Law No. 273-FZ, Arts.
+        65, 67). Basis: the Law's official text as enacted; the current redaction was not read; no individual claim to a
+        place at a given age was read."
+      value:
+        access:
+          pre-school education may begin at two months (273-FZ Art. 67(1)); generally accessible and free pre-school
+          education guaranteed (Constitution Art. 43(2))
+        fee:
+          parental fee for supervision and care set by the founder (Art. 65(2)); none for disabled children, orphans and
+          children without parental care (Art. 65(3)); regional compensation of at least 20 / 50 / 70 % of the average fee
+          (Art. 65(5))
+      fields:
+        entitlement:
+          steps:
+            - from: 0
+              label:
+                pre-school education in organisations may begin at two months of age (Law No. 273-FZ Art. 67(1)); general
+                accessibility guaranteed by the Constitution (Art. 43(2)); no individual claim at a given age read
+          period: 2026
+      subnational: null
+      evidence:
+        - ev-509
+        - ev-512
+        - ev-1104
+        - ev-1111
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    child-benefits:
+      status: found
+      summary:
+        In Russia, the Social Fund states that the unified benefit is paid for each child up to age 17 to low-income
+        families (income per person not above the regional subsistence minimum, earnings of at least 8 minimum wages per working-age
+        member over 12 months or a listed reason, property criteria) at 50 %, 75 % or 100 % of the regional child subsistence
+        minimum, where the applicant and the children are Russian citizens permanently residing in Russia; the Fund names
+        Government Decree No. 2330 of 2022 as the basis, whose text was not read. In Russia, the Social Fund states 2026 amounts
+        from 1 February 2026 of RUB 28,450.45 for the one-off birth benefit, RUB 10,669.64 to RUB 83,021.18 a month for the
+        childcare allowance until 1.5 years (40 % of earnings for insured parents; RUB 10,669.64 income-tested for non-working
+        parents) and RUB 728,921.90 or RUB 963,243.17 of maternity capital; the birth benefit and the non-working childcare
+        allowance are also granted to foreigners and stateless persons permanently residing in Russia and to refugees.
+      value:
+        RU:
+          unified benefit (income-tested; 50 %, 75 % or 100 % of the regional child subsistence minimum per child aged 0
+          to 17, 12 months at a time; applicant and child citizens permanently residing in Russia); one-off birth benefit
+          RUB 28,450.45; childcare allowance to 1.5 years 40 % of average earnings (insured; RUB 10,669.64 to 83,021.18 a
+          month) or RUB 10,669.64 (non-working, income-tested); maternity capital RUB 728,921.90 (first child from 2020) or
+          RUB 963,243.17 (second child from 2020, or a third or later child without an earlier right); amounts from 2026-02-01,
+          regional coefficients added where they apply
+        all:
+          'foreign citizens and stateless persons permanently residing in Russia and refugees: one-off birth benefit and
+          non-working childcare allowance as for citizens; employed foreign citizens: childcare allowance depending on their
+          status of stay; the unified benefit requires Russian citizenship of applicant and child; maternity capital is described
+          as a programme for Russian families (its eligibility page was not read)'
+      scope:
+        - passport
+      in_force_from: '2026-02-01'
+      subnational: null
+      evidence:
+        - ev-501
+        - ev-502
+        - ev-503
+        - ev-504
+        - ev-505
+        - ev-506
+      independent_sources: 6
+      checked_on: '2026-12-11'
     climate-zones:
       status: found
       summary:
@@ -608,6 +2277,32 @@ criteria:
         - ev-974
       independent_sources: 1
       checked_on: '2026-12-09'
+    languages:
+      status: found
+      summary:
+        In Russia, Russian is the state language throughout the territory (Constitution Art. 68(1)); republics may
+        establish their own state languages, used alongside Russian in their state bodies, local self-government bodies and
+        state institutions (Art. 68(2)). In Russia, since Federal Law No. 52-FZ of 2023 the Law on the state language requires
+        Russian in official relations and correspondence of state bodies and of organisations of all forms of ownership with
+        citizens, foreign citizens and stateless persons. The Law on the languages of the peoples (No. 1807-I) was not read.
+      value:
+        state_language: Russian (Constitution Art. 68(1))
+        official_use:
+          republics' own state languages alongside Russian in the republics (Art. 68(2)); Russian obligatory in
+          official relations of authorities and organisations with citizens and foreigners (Law No. 53-FZ Art. 3(1)(6) as
+          amended by 52-FZ)
+        english: no rule read
+      details:
+        authority_languages:
+          - code: ru
+      subnational: null
+      evidence:
+        - ev-512
+        - ev-513
+        - ev-1106
+        - ev-1112
+      independent_sources: 2
+      checked_on: '2026-12-11'
     political-stability:
       status: found
       summary:
@@ -642,6 +2337,196 @@ criteria:
         - ev-976
       independent_sources: 2
       checked_on: '2026-12-09'
+  ecosystem:
+    licensed-companies:
+      status: found
+      summary:
+        In Russia, the Bank of Russia's register of organisations exchanging digital currencies (crypto exchangers
+        admitted under the law "On digital currencies and digital rights", in force from 2026-09-01) lists 36 organisations
+        on 2026-12-11; its register of digital depositories lists 11. Russia's separate registers under Federal Law No. 259-FZ
+        on digital financial assets hold 23 operators of information systems and 1 operator of exchange of digital financial
+        assets on the same day. An organisation may appear in more than one register.
+      value:
+        register:
+          name:
+            Bank of Russia, register of organisations exchanging digital currencies (Реестр организаций, осуществляющих
+            обмен цифровых валют)
+          count: 36
+          date: '2026-12-11'
+          counted_by:
+            scripts/count_cbr_registers.py over the register workbook (rows with a 13-digit OGRN; read in /tmp and
+            removed); the single count, shared with access.licensed-providers
+          status: read
+        digital_depositories: 11 in the Bank of Russia register of digital depositories (2026-12-11)
+        dfa_information_system_operators:
+          23 current (25 entries, 2 with a recorded exclusion) in the register under Federal
+          Law No. 259-FZ (2026-12-11)
+        dfa_exchange_operators: 1 current (2 entries, 1 excluded on 2026-11-20) (2026-12-11)
+        overlap: not de-duplicated across registers; at least one bank appears in both the exchanger and depository registers
+        transition:
+          from 2027-07-01 only the persons named in Arts. 14-18 of 282-FZ may organise circulation (Art. 1(3), Art.
+          56(2)); experimental-regime participants, DFA information-system operators, credit institutions and brokers apply
+          before 2027-09-01 for entry in the registers and must conform by 2027-09-01 (Art. 55(3)-(12)); DFA operators under
+          Law No. 259-FZ conform by 2028-09-01 (Art. 55(13)); residents trading systematically for their own account may do
+          so unregistered until 2027-06-30 (Art. 55(28)); the Bank of Russia statements of 2026-07-21 (2027-07-01) and 2026-10-06
+          (2027-09-01) each describe one of these dates
+      fields:
+        entries:
+          value: 36
+          period: '2026-12-11'
+          coverage: national
+      subnational: null
+      evidence:
+        - ev-604
+        - ev-603
+        - ev-601
+        - ev-602
+        - ev-605
+        - ev-606
+        - ev-607
+        - ev-1146
+      independent_sources: 8
+      checked_on: '2026-12-14'
+    research-presence:
+      status: found
+      summary:
+        In Russia, St Petersburg State University hosts the National Technology Initiative competence centre "Distributed
+        Ledger Technologies Centre", which it won the contest to create at the end of 2017, and Innopolis University's centre
+        received the status of Leading Research Center for Blockchain Technology in 2019. The list is a sample of two universities
+        as they describe themselves, not a census of Russia.
+      value:
+        public_institutions:
+          - 'St Petersburg State University: Distributed Ledger Technologies Centre (NTI competence centre, created after a
+            contest won at the end of 2017)'
+          - 'Innopolis University: Leading Research Center for Blockchain Technology (status awarded 2019; laboratories for
+            formal methods, a crypto protocol and distributed systems)'
+        university_programmes: []
+        private_institutions_noted: []
+        not_read:
+          - 'Moscow Institute of Physics and Technology blockchain page (blockchain.mipt.ru: no connection, status 000)'
+          - Higher School of Economics news item of 2026 (article text not in the served page)
+        complete: false
+      subnational: null
+      evidence:
+        - ev-609
+        - ev-610
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    company-formation:
+      status: found
+      summary:
+        "In Russia a limited liability company must have a charter capital of at least RUB 10,000, stated in roubles
+        (Federal Law No. 14-FZ Art. 14(1)); the state registration fee (Tax Code Art. 333.33) was not read in this round.
+        Basis: the consolidated text in the official portal's legal information system."
+      value:
+        form: obshchestvo s ogranichennoy otvetstvennostyu (LLC)
+        minimum_capital: RUB 10,000 (Art. 14(1))
+        registration_fee: null
+      fields:
+        minimum_capital:
+          amount: 10000
+          currency: RUB
+          per: limited liability company
+      subnational: null
+      evidence:
+        - ev-1160
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    corporate-tax:
+      status: found
+      summary:
+        In Russia, the corporate profit tax rate is 25 % from 2025, 8 % to the federal and 17 % to the regional budgets
+        (7 % and 18 % from 2031), as a regional office of the Federal Tax Service states in an archived 2025 publication;
+        IT companies pay 5 % federal and 0 % regional in 2025 to 2030, and regional laws may reduce the regional part for
+        registered small technological companies. Tax Code art. 284 itself was not read at the issuer.
+      value:
+        rate: 25 % (8 % federal, 17 % regional; 7 % and 18 % from 2031)
+        it_companies: 5 % federal, 0 % regional in 2025 to 2030
+        small_technological_companies: regional laws may set a reduced regional rate in 2025 to 2030
+        other_rates:
+          20 % for profit from certain subsoil licence areas; 40 % for trunk-pipeline oil transport by natural
+          monopolies
+        basis:
+          FNS regional office news item (labelled archival by the FNS); Tax Code art. 284 as amended by Federal Laws
+          No. 176-FZ (2024-07-12) and No. 416-FZ (2024-11-29) not read
+        local_corporate_tax: none researched
+      fields:
+        rate:
+          value: 25
+          period: 2026
+          coverage: national
+      in_force_from: '2025-01-01'
+      subnational: null
+      evidence:
+        - ev-611
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    business-banking:
+      status: found
+      summary:
+        No statutory right of companies in Russia to a bank account was read; the Bank of Russia states that its "Know
+        Your Customer" platform rates legal entities and individual entrepreneurs as low, medium or high risk, that a bank
+        may not refuse a low-risk client an account or an operation, and that a high-risk rating can be challenged at the
+        Bank of Russia, then at its interagency commission, then in court.
+      value:
+        statutory_right_to_business_account: null
+        low_risk_clients: a bank may not refuse account opening or an operation (Bank of Russia statement)
+        challenge_route:
+          Bank of Russia (15 working days), interagency commission at the Bank of Russia (within six months),
+          court
+        basis: Bank of Russia FAQ (updated 2024-10-01); Federal Law No. 115-FZ art. 7 not read
+      in_force_not_later_than: '2024-10-01'
+      subnational: null
+      evidence:
+        - ev-612
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    sandbox:
+      parts:
+        statutory-sandbox:
+          status: found
+          summary:
+            Russia's Federal Law No. 258-FZ of 2020-07-31 provides for experimental legal regimes in which, for up
+            to 5 years, selected statutory requirements do not apply or special rules apply; on the financial market the Bank
+            of Russia sets them and approves their programmes, as the Bank of Russia states. Since 2024 the Bank of Russia
+            has described cross-border crypto settlements by exporters and importers as possible only within such a regime;
+            its July 2026 release says the new crypto law allows them without restrictions. The statute itself was not read
+            at the issuer.
+          value:
+            framework:
+              experimental legal regimes in digital innovation (экспериментальные правовые режимы, ЭПР), Federal
+              Law No. 258-FZ of 2020-07-31; Bank of Russia implementing instructions from No. 5678-U of 2020-12-25
+            duration: up to 5 years
+            initiators: Russian legal entities or individual entrepreneurs (not foreign legal entities)
+            crypto_cross_border:
+              within an EPR per the 2024 law (Bank of Russia, 2024-07-30); "without restrictions" under
+              the law in force from 2026-09-01 (Bank of Russia, 2026-07-21)
+            legal_basis: statute named by the Bank of Russia; not read at pravo.gov.ru
+          fields:
+            answer: statutory
+          in_force_not_later_than: '2020-12-25'
+          evidence:
+            - ev-613
+            - ev-614
+            - ev-615
+            - ev-605
+          independent_sources: 4
+          checked_on: '2026-12-11'
+        contact-route:
+          status: found
+          summary:
+            In Russia, proposals for an experimental legal regime on the financial market are sent through the participant's
+            personal account on the Bank of Russia's site, and the Bank of Russia names the institutional address sandbox@cbr.ru
+            for questions; its Department of Financial Technologies is responsible.
+          value:
+            personal account of a participant in information exchange on cbr.ru; institutional e-mail sandbox@cbr.ru;
+            Department of Financial Technologies
+          evidence:
+            - ev-613
+          independent_sources: 1
+          checked_on: '2026-12-11'
+      independent_sources: 4
+      checked_on: '2026-12-11'
   state-society:
     democracy:
       status: found
@@ -893,6 +2778,42 @@ criteria:
         - ev-956
       independent_sources: 1
       checked_on: '2026-12-09'
+    association-religion-freedom:
+      status: found
+      summary:
+        In Russia, the Constitution guarantees freedom of conscience and religion, speech, association and peaceful
+        assembly and makes the State secular. In Russia, the federal laws read let citizens form public associations without
+        prior permission, registered or not, let religious groups act without registration while religious organisations register
+        as legal entities, and require organisers of public events to notify the authorities 10 to 15 days ahead (single-person
+        pickets without structures excepted). In Russia, a federal law of 2022 lets the authorities enter persons under foreign
+        influence in a register of foreign agents, which bars them from public office among other restrictions; freedom of
+        conscience may be restricted by federal law to protect the constitutional order, security and other listed aims.
+      value:
+        assembly:
+          written notice to the regional or local executive body 10-15 days before a public event; single-person picket
+          without a quickly erected structure exempt (54-FZ Art. 7(1); Constitution Art. 31)
+        association:
+          public associations without prior permission, with or without registration (82-FZ Art. 3); religious
+          groups without registration, religious organisations registered as legal entities (125-FZ Arts. 7(1), 8(1), 11(1));
+          associations whose aims contradict the law prohibited (125-FZ Art. 6(4))
+        registers:
+          register of foreign agents (persons under foreign influence carrying out listed activities); listed natural
+          persons barred from public office and electoral commissions, among other limits (255-FZ Arts. 1, 5, 11)
+        religion:
+          freedom of conscience, incl. changing beliefs (Constitution Art. 28; 125-FZ Art. 3(1)); restrictable by
+          federal law only as necessary for listed aims (Art. 3(2)); secular State (Constitution Art. 14; 125-FZ Art. 4(1))
+      in_force_not_later_than: '2026-12-15'
+      subnational: null
+      evidence:
+        - ev-1102
+        - ev-1162
+        - ev-1605
+        - ev-1606
+        - ev-1622
+        - ev-1623
+        - ev-1624
+      independent_sources: 6
+      checked_on: '2026-12-15'
     state-size:
       status: found
       summary:
@@ -922,3 +2843,440 @@ criteria:
         - ev-986
       independent_sources: 1
       checked_on: '2026-11-19'
+    welfare-scope:
+      status: found
+      summary:
+        In Russia, the Social Fund states that a pension is guaranteed to all citizens and that the system has three
+        levels (compulsory pension insurance, state pension provision including social pensions, and non-state provision);
+        it pays sick-leave benefit under compulsory social insurance and a means-tested unified monthly benefit for children
+        of Russian citizens permanently resident in Russia, at 50 %, 75 % or 100 % of the regional child subsistence minimum.
+        Health insurance, unemployment benefit and contribution rates were not read.
+      value:
+        pension:
+          three levels (compulsory pension insurance, state pension provision incl. social pensions, non-state); insurance,
+          state and funded pensions paid by the Social Fund
+        sickness:
+          temporary incapacity benefit on an electronic sick-leave certificate (compulsory social insurance); voluntary
+          entry possible
+        family:
+          unified monthly benefit, means-tested, each child up to 17, applicant and children Russian citizens permanently
+          resident in Russia, 50/75/100 % of the regional child subsistence minimum; childcare allowance up to 1.5 years for
+          non-working persons RUB 10,669.64 from 2026-02-01
+        health: not read (compulsory medical insurance; ffoms.gov.ru not tried)
+        unemployment: not read
+        contributions: not read (FNS pages refused)
+        public_social_spending_share_of_gdp: null
+        share_of_population_in_public_health_insurance: null
+      details:
+        note:
+          Social Fund guidance only; the federal laws on compulsory pension insurance, social insurance and state benefits
+          were not read at the issuer (pravo.gov.ru no connection).
+      in_force_from:
+        childcare-allowance-amount: '2026-02-01'
+      subnational: null
+      evidence:
+        - ev-616
+        - ev-617
+        - ev-618
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    direct-democracy:
+      status: found
+      summary:
+        'In Russia at least two million citizens entitled to vote, with no more than 50,000 in any one federal subject
+        or abroad, may initiate a national referendum on questions of federal or joint jurisdiction, by collecting two million
+        signatures (Federal Constitutional Law No. 5-FKZ Arts. 6(4)-(5), 14(1)(1), 17(1)); the President calls the referendum
+        (Constitution Arts. 3(3), 84(v)). Whether a valid initiative obliges the President to call the vote (Arts. 15-18 of
+        the Law) was not read. Basis: the consolidated texts in the official portal''s legal information system, marked there
+        "provided for information".'
+      value:
+        initiative: 2 million citizens, max 50,000 per subject (Arts. 14(1)(1), 17(1))
+        called_by: President (Const. Art. 84(v))
+      fields: {}
+      subnational: null
+      evidence:
+        - ev-1161
+        - ev-1162
+        - ev-1101
+      independent_sources: 3
+      checked_on: '2026-12-14'
+    federalism:
+      status: found
+      summary:
+        'Russia is a federation of republics, krais, oblasts, federal cities, an autonomous oblast and autonomous okrugs,
+        equal subjects with their own constitutions or charters, on the basis of state integrity, a single system of state
+        power and divided jurisdiction (Constitution Art. 5); local self-government in municipal units manages municipal property,
+        adopts local budgets and introduces local taxes and fees (Arts. 130-132). The 25 % corporate profit tax is split 8
+        % federal and 17 % regional, as the Federal Tax Service states. The list of subjects in Art. 65 is not recorded here
+        (territories internationally recognised as part of Ukraine are never RU units). Basis: the Constitution as consolidated
+        in the official portal''s legal information system, marked there "provided for information", and as officially published
+        on 6 October 2022.'
+      value:
+        levels: federation, federal subjects, local self-government (Arts. 5, 130-132)
+        subnational_taxes: regional share of corporate profit tax (ev-611); local taxes and fees (Art. 132(1))
+      in_force_from:
+        profit-tax-split: '2025-01-01'
+      subnational: null
+      evidence:
+        - ev-611
+        - ev-1162
+      independent_sources: 2
+      checked_on: '2026-12-14'
+    state-role-in-money:
+      status: found
+      summary:
+        In Russia, the Bank of Russia states that the digital rouble is a new form of the national currency that it
+        issues and that cash, non-cash and digital roubles are equal, and that sellers to consumers must accept digital roubles
+        in stages from 1 September 2026 by revenue size. In Russia, the Bank of Russia's explanations state that Federal Law
+        No. 282-FZ of 4 August 2026 governs the circulation of digital currencies, including foreign stablecoins, with no
+        definition of stablecoin in Russian law; the Central Bank Law, the Constitution's currency article and the law's own
+        text were not read at the issuer.
+      value:
+        legal_tender: null
+        cash_acceptance: null
+        private_currencies:
+          digital currencies circulate under Federal Law No. 282-FZ (Bank of Russia explanations); after
+          2027-09-01 depositors who are not qualified investors may be credited only with digital currencies admitted on a
+          Russian organised market; crypto exchanges may settle in digital currencies used as a means of payment under foreign
+          trade contracts (art. 34(11), from 2026-09-01); a rule on domestic payment in digital currency was not read
+        stablecoins:
+          no definition in Russian law; foreign stablecoins treated under the law's rules for digital currencies
+          (Bank of Russia explanations)
+        cbdc:
+          'digital rouble: rouble in three equal forms, cash, non-cash and digital; the digital rouble is issued by the
+          Bank of Russia and held only on its platform; no interest, no lending in digital roubles (Bank of Russia statement);
+          acceptance: sellers of goods and services for personal needs must accept digital roubles not later than 1 September
+          2026, 2027 or 2028 by prior-year revenue (RUB 120 million, RUB 30 million, RUB 20 million thresholds, with bank-contract
+          conditions); sellers below RUB 20 million, outlets under RUB 5 million a year and points without internet access
+          exempt (Bank of Russia statement); the CBDC status itself in money-banking.cbdc-status (group b, not yet researched)'
+      in_force_from:
+        digital-rouble-acceptance-first-stage: '2026-09-01'
+        foreign-trade-settlement-rule: '2026-09-01'
+      subnational: null
+      evidence:
+        - ev-701
+        - ev-702
+        - ev-703
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    speech-press-law:
+      parts:
+        defamation:
+          status: found
+          summary:
+            "In Russia, according to the Supreme Court's plenary resolution of 24 February 2005, citizens may sue
+            under Civil Code Art. 152 for retraction of untrue information that defames their honour, dignity or business
+            reputation, and legal entities for their business reputation, without a prior out-of-court step. In Russia, the
+            criminal offence of defamation (Criminal Code Art. 128.1) was not read. Basis: the Supreme Court's statement
+            of the statute wording in its plenary resolution on vsrf.ru (the court's own publication), in force not later
+            than the resolution's last amendment read; the statute itself was not read at the issuer."
+          value:
+            criminal_defamation: null
+            civil_protection:
+              court retraction of untrue defamatory information, and a right of reply in the same mass medium
+              (Civil Code Art. 152 as quoted in Supreme Court plenary resolution No. 3 of 2005, points 1, 4)
+          in_force_not_later_than: '2005-02-24'
+          evidence:
+            - ev-704
+          independent_sources: 1
+          checked_on: '2026-12-15'
+        blasphemy:
+          status: found
+          summary:
+            No offence of blasphemy as such was found for Russia in the texts read; insulting the religious feelings
+            of believers is punished instead. In Russia, the Criminal Code punishes public actions expressing clear disrespect
+            for society committed to insult believers' religious feelings with a fine of up to RUB 300,000 or up to one year,
+            and up to RUB 500,000 or three years in places of worship, and the Code of Administrative Offences fines the public
+            desecration of religious literature and objects of veneration.
+          value:
+            blasphemy:
+              'no offence of blasphemy as such; religious-feelings offence instead: Criminal Code Art. 148(1)-(2)
+              (fine up to RUB 300,000 or up to 1 year; in places of worship up to RUB 500,000 or up to 3 years); Code of Administrative
+              Offences Art. 5.26(2) (public desecration of religious literature or objects: fine RUB 30,000-50,000 for citizens
+              or up to 120 hours of compulsory work)'
+          in_force_not_later_than: '2026-08-15'
+          evidence:
+            - ev-1601
+            - ev-1603
+          independent_sources: 2
+          checked_on: '2026-12-15'
+        insult-of-state:
+          status: found
+          summary:
+            In Russia, the Criminal Code punishes public insult of a representative of authority in office with a fine
+            of up to RUB 40,000 and desecration of the State coat of arms or flag with up to one year, and no offence specific
+            to insulting the head of state was found in the articles read. In Russia, online indecent expression of clear
+            disrespect for society, the State, its symbols, the Constitution or state bodies is fined up to RUB 100,000 (up
+            to RUB 300,000 or arrest on repetition), discrediting the use of the Armed Forces is fined and, after an earlier
+            penalty within a year, is a crime punished by up to five or seven years, and knowingly false information on the
+            Armed Forces is punished by up to fifteen years.
+          value:
+            insult_of_head_of_state:
+              'no offence specific to the head of state found in the articles read; public insult of
+              a representative of authority in office: fine up to RUB 40,000, compulsory work or correctional labour (Criminal
+              Code Art. 319)'
+            insult_of_state_and_symbols:
+              "desecration of the State coat of arms or flag: up to 1 year (Criminal Code Art.
+              329); online indecent clear disrespect for society, the State, state symbols, the Constitution or state bodies:
+              fine RUB 30,000-100,000, repeat RUB 100,000-300,000 or up to 15 days' arrest (Code of Administrative Offences
+              Art. 20.1(3)-(5)); discrediting the use of the Armed Forces: fine RUB 30,000-100,000 for citizens (CAO Art.
+              20.3.3), a crime after a penalty within a year, up to 5 or 7 years (Criminal Code Art. 280.3); knowingly false
+              information on the Armed Forces: up to 5, 10 or 15 years (Art. 207.3)"
+          in_force_not_later_than: '2026-08-15'
+          evidence:
+            - ev-1602
+            - ev-1604
+          independent_sources: 2
+          checked_on: '2026-12-15'
+        incitement-and-denial:
+          status: found
+          summary:
+            "In Russia, according to the Supreme Court's plenary resolution of 28 June 2011, public calls to extremist
+            activity, including on the internet, are a crime (Criminal Code Art. 280), and actions aimed at inciting hatred
+            or enmity or humiliating dignity on grounds of sex, race, nationality, language, origin, attitude to religion
+            or social group are a crime under Art. 282(1) only when committed publicly or through the media; the resolution
+            states that criticism of organisations, beliefs or customs is not in itself such an action. In Russia, later amendments
+            to Art. 282 and the offence on rehabilitating Nazism (Art. 354.1) were not read. Basis: the Supreme Court's statement
+            of the statute wording in its plenary resolution on vsrf.ru (the court's own publication), in force not later
+            than the resolution's last amendment read; the statute itself was not read at the issuer."
+          value:
+            incitement_against_groups:
+              public or media actions aimed at inciting hatred or enmity or humiliating dignity on
+              listed grounds, direct intent required (Criminal Code Art. 282(1) as explained in plenary resolution No. 11
+              of 2011, points 7, 8); public calls to extremist activity (Art. 280, point 4); freedom of thought and speech,
+              with propaganda or agitation inciting social, racial, national or religious hatred prohibited (Constitution
+              as quoted in the resolution's preamble)
+            denial_or_trivialisation: null
+            false_news: null
+          in_force_not_later_than: '2011-06-28'
+          evidence:
+            - ev-705
+          independent_sources: 1
+          checked_on: '2026-12-15'
+        media-licensing:
+          status: found
+          summary:
+            'In Russia, according to the Supreme Court''s plenary resolution of 15 June 2010, a mass medium must be
+            registered with the state before an editorial office produces and issues it, save the exemptions of the Law "On
+            mass media", a broadcasting licence is needed for over-the-air, wire or cable broadcasting, and the grounds for
+            refusing registration are exhaustive; under the law as it stood then, internet sites could register as mass media
+            voluntarily. In Russia, later amendments to the Law "On mass media" were not read. Basis: the Supreme Court''s
+            statement of the statute wording in its plenary resolution on vsrf.ru (the court''s own publication), in force
+            not later than the resolution''s last amendment read; the statute itself was not read at the issuer.'
+          value:
+            press_licence:
+              'state registration of a mass medium before production and issue, exemptions in Art. 12 (Law "On
+              mass media" Arts. 2, 8 as explained in plenary resolution No. 16 of 2010, point 5); refusal of registration
+              only on the exhaustive grounds of Art. 13(1) (point 10); online media: voluntary registration of internet sites
+              as online media under the law as then in force (point 6); current rules not read'
+            broadcast_licence: required where over-the-air, wire or cable broadcasting equipment is used (Art. 31, point 6)
+          in_force_not_later_than: '2012-02-09'
+          evidence:
+            - ev-706
+          independent_sources: 1
+          checked_on: '2026-12-15'
+      independent_sources: 5
+      checked_on: '2026-12-15'
+    conscription:
+      status: found
+      summary:
+        "In Russia, according to the Supreme Court's plenary resolution of 3 April 2008, the Constitution makes defence
+        of the Fatherland a citizen's duty, with military service under federal law and a right to replace it with alternative
+        civil service (Art. 59), and male citizens liable under Federal Law No. 53-FZ are called up for military service,
+        with evasion of call-up and of alternative civil service a crime (Criminal Code Art. 328). In Russia, the length of
+        conscript service and the current call-up rules in Federal Law No. 53-FZ were not read. Basis: the Supreme Court's
+        statement of the statute wording in its plenary resolution on vsrf.ru (the court's own publication), in force not
+        later than the resolution's last amendment read; the statute itself was not read at the issuer."
+      value:
+        compulsory_service_in_peacetime:
+          defence of the Fatherland a duty and obligation of citizens; military service under
+          federal law (Constitution Art. 59 as quoted in plenary resolution No. 3 of 2008); call-up of male citizens for military
+          service by conscription under Federal Law No. 53-FZ of 1998-03-28; voluntary contract service beside it (resolution
+          preamble, point 2); evasion of call-up a crime under Criminal Code Art. 328(1) (point 2)
+        civil_alternative:
+          alternative civil service under Federal Law No. 113-FZ of 2002-07-25; evasion a crime under Criminal
+          Code Art. 328(2) (preamble, point 20)
+        length: null
+        women: null
+        foreign_residents: null
+      details:
+        compulsory_service_in_force: true
+      in_force_not_later_than: '2010-12-23'
+      subnational: null
+      evidence:
+        - ev-707
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    immigration-policy:
+      status: found
+      summary:
+        'In Russia the Government approves each year a quota of temporary residence permits on the regions'' proposals,
+        taking account of each region''s demography and capacity (Law No. 115-FZ Art. 6(1)-(2)); listed groups are exempt
+        from the quota (Art. 6(3)) or obtain a residence permit directly (Art. 8(2)), and separate regimes cover highly qualified
+        specialists and patent workers (Arts. 13.2, 13.3; headings only). No points system was found. Basis: the consolidated
+        text in the official portal''s legal information system, marked there "provided for information".'
+      value:
+        caps: annual temporary-residence quota by region (Art. 6(1)-(2))
+        points_system: null
+        labour: highly qualified specialists, patents (Arts. 13.2, 13.3; not read beyond headings)
+      subnational: null
+      evidence:
+        - ev-1156
+        - ev-1157
+      independent_sources: 1
+      checked_on: '2026-12-14'
+    partnership-recognition:
+      status: found
+      summary:
+        "In Russia, the Constitution (as published on 6 October 2022) places the protection of the institution of marriage
+        as a union of a man and a woman in the joint jurisdiction of the Federation and its subjects (Art. 72(1)(zh.1)); no
+        registered partnership was read. Basis: the Constitution text and the Family Code (only a marriage registered at the
+        civil registry is recognised, Art. 1(2); the principle of a voluntary marital union of a man and a woman, Art. 1(3);
+        marriage requires the consent of the man and the woman, Art. 12(1)). In Russia, according to the Supreme Court's
+        plenary resolution of 5 November 1998, divorce is effected by the civil registry offices or the courts under the Family
+        Code."
+      value:
+        marriage: a man and a woman (Constitution Art. 72(1)(zh.1); Family Code Arts. 1(3), 12(1))
+        registered_partnership: null
+        form:
+          civil registry offices or courts for divorce (Family Code Art. 19 as quoted in plenary resolution No. 15 of
+          1998, point 2)
+      fields:
+        answer: different-sex-only
+      subnational: null
+      evidence:
+        - ev-709
+        - ev-1107
+        - ev-1155
+      independent_sources: 3
+      checked_on: '2026-12-14'
+    weapons-law:
+      status: found
+      summary:
+        "In Russia, private people may own guns only with a licence: under the Federal Law on weapons, citizens acquire
+        civilian weapons by kind on licences from the federal body in charge of weapons circulation, smooth-bore long guns
+        for self-defence without the right to carry, hunting guns with a hunting licence and rifled hunting guns only after
+        at least three years of owning a smooth-bore hunting gun or for professional hunters. In Russia, foreigners may buy
+        civilian weapons only on a licence issued at their embassy's request and must export them within ten days; no constitutional
+        right to bear arms was found."
+      value:
+        constitutional_right: none found (desk reading; the Constitution was not searched in full for this point)
+        licensing:
+          licence by kind of weapon from the federal executive body for weapons circulation; for gas and signal weapons
+          the licence is also the five-year storage and carrying permit; smooth-bore long guns for self-defence without the
+          right to carry; hunting guns with a hunting licence; rifled hunting long guns after 3 years' continuous ownership
+          of smooth-bore hunting long guns or for professional hunters (150-FZ Art. 13)
+        private_ownership: permitted for citizens on licence, by kind of weapon (Art. 13)
+        foreigners:
+          acquisition only on licences issued on the petition of their diplomatic mission; export within ten days
+          (Art. 14)
+      fields:
+        answer: licence
+      in_force_not_later_than: '2026-07-04'
+      subnational: null
+      evidence:
+        - ev-1607
+      independent_sources: 1
+      checked_on: '2026-12-15'
+    state-religion:
+      parts:
+        state-church:
+          status: found
+          summary:
+            "Russia has no state church: the Constitution and the Federal Law on freedom of conscience make Russia
+            a secular State in which no religion may be established as state or obligatory religion and religious associations
+            are separate from the State and equal before the law. In Russia, the Law's preamble recognises the special role
+            of Orthodoxy in the country's history and culture."
+          value:
+            secular State; no state or obligatory religion; religious associations separate from the State and equal
+            (Constitution Art. 14; 125-FZ Art. 4(1)); preamble of 125-FZ recognises the special role of Orthodoxy and respects
+            Christianity, Islam, Buddhism and Judaism
+          fields:
+            answer: no-state-church
+          evidence:
+            - ev-1162
+            - ev-1605
+          independent_sources: 2
+          checked_on: '2026-12-15'
+        religious-family-law:
+          status: found
+          summary:
+            In Russia, only a marriage concluded at a civil registry office is recognised, so a religious marriage
+            has no civil effect, and divorce runs through the civil registry offices or the courts under the Family Code.
+            In Russia, inheritance follows the Civil Code; no religious law applies to marriage or inheritance in the texts
+            read.
+          value:
+            religious_law_in_marriage:
+              'none: only marriages concluded at civil registry offices are recognised (Family Code
+              Art. 1(2)); divorce through the registry offices or the courts (plenary resolution No. 15 of 1998)'
+            religious_law_in_inheritance:
+              'none found: inheritance under the Civil Code part three (compulsory share, Art.
+              1149)'
+          in_force_not_later_than: '2026-12-01'
+          evidence:
+            - ev-1155
+            - ev-1154
+            - ev-709
+          independent_sources: 3
+          checked_on: '2026-12-15'
+        leaving-religion:
+          status: found
+          summary:
+            In Russia, the Constitution and the Federal Law on freedom of conscience guarantee the right to profess
+            any religion or none and freely to choose and change religious beliefs, and bar coercion in professing or renouncing
+            a religion. In Russia, obstructing a person's adoption or renunciation of beliefs or leaving a religious association
+            is an administrative offence; no penalty for leaving a religion was found in the texts read.
+          value:
+            apostasy_penalty: none found in the texts read
+            constitutional_text:
+              right to profess any religion or none, freely to choose, hold and spread religious beliefs
+              (Constitution Art. 28)
+            statute:
+              freedom to choose and change beliefs (125-FZ Art. 3(1)); no coercion in professing or renouncing religion
+              (Art. 3(5)); obstructing renunciation or leaving a religious association fined RUB 10,000-30,000 for citizens
+              (Code of Administrative Offences Art. 5.26(1))
+          in_force_not_later_than: '2026-12-11'
+          evidence:
+            - ev-1102
+            - ev-1605
+            - ev-1603
+          independent_sources: 3
+          checked_on: '2026-12-15'
+        church-tax:
+          status: not_found
+          summary:
+            No church tax on members was found for Russia in the texts read; the Tax Code's list of taxes was not read,
+            so the part is not none_in_law.
+          value: null
+          evidence: []
+          independent_sources: 0
+          checked_on: '2026-12-15'
+      independent_sources: 7
+      checked_on: '2026-12-15'
+    drug-law:
+      status: found
+      summary:
+        "In Russia, according to the Supreme Court's plenary resolution of 15 June 2006 as amended in 2015, acquiring
+        or holding narcotic drugs without intent to sell, including for personal consumption, is a crime under Criminal Code
+        Art. 228(1) from the significant size set by Government Decree No. 1002 of 2012, smaller amounts may lead to administrative
+        liability, selling is a crime whatever the amount, and cultivating drug-containing plants is prohibited except for
+        listed scientific, educational, expert and industrial uses. In Russia, the decree's sizes for cannabis and the penalties
+        were not read. Basis: the Supreme Court's statement of the statute wording in its plenary resolution on vsrf.ru (the
+        court's own publication), in force not later than the resolution's last amendment read; the statute itself was not
+        read at the issuer."
+      value:
+        cannabis_personal: null
+        other_drugs_small_amounts:
+          criminal from the significant size set per substance by Government Decree No. 1002 of 2012-10-01;
+          below it, administrative liability may apply (Code of Administrative Offences Art. 6.8) (plenary resolution No.
+          14 of 2006, points 4, 5); sizes not read; holding for personal consumption counts as holding (point 7); sale a crime
+          whatever the amount (Criminal Code Art. 228.1(1), point 13); cultivation prohibited except scientific, educational
+          and expert use and permitted industrial varieties (Federal Law on narcotic drugs Art. 18, point 29)
+        maximum_penalty_possession: null
+        cannabis_medical: null
+      in_force_not_later_than: '2015-06-30'
+      subnational: null
+      evidence:
+        - ev-708
+      independent_sources: 1
+      checked_on: '2026-12-11'

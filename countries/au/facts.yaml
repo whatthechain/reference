@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-10) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-15) for the reference (ADR-193 of the platform).
 product_id: countries/au
 profile:
   official_name: Commonwealth of Australia
@@ -21,9 +21,10 @@ profile:
     Six States keep their own constitutions and parliamentary powers subject to the federal Constitution; the Commonwealth
     Parliament makes laws for the Territories.
   evidence:
-    - ev-1001
-    - ev-1002
-    - ev-1003
+    - ev-1116
+    - ev-626
+    - ev-627
+    - ev-701
     - ev-1004
     - ev-1005
     - ev-1006
@@ -32,7 +33,941 @@ profile:
     - ev-1009
     - ev-1010
 criteria:
+  legal-status:
+    holding-trading:
+      status: found
+      summary:
+        'In Australia, no Commonwealth rule read forbids private persons to hold, buy or sell crypto-assets: the Anti-Money
+        Laundering and Counter-Terrorism Financing Act 2006 regulates businesses that exchange, transfer or keep virtual assets
+        for others (registration with AUSTRAC), and ASIC tells businesses that a digital asset or related product may be a
+        financial product; neither text restricts private holding.'
+      value: permitted; rules address providers (AUSTRAC registration, financial services law), not private holders
+      fields:
+        answer: permitted
+      in_force_not_later_than: '2026-11-27'
+      subnational: null
+      evidence:
+        - ev-101
+        - ev-102
+        - ev-113
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    payments:
+      status: found
+      summary:
+        In Australia, legal tender in coins is defined by the Currency Act 1965 (coins issued under that Act, within
+        limits per denomination); crypto-assets are not among them. Australia's GST law provides that handing over digital
+        currency is not itself a supply unless it is given for money or digital currency, so a purchase paid in digital currency
+        is taxed for GST like one paid in money; no rule forbidding payment in crypto-assets was found in the sources read.
+      value:
+        legal_tender: false
+        gst: supply of digital currency as payment is not a separate supply (GST Act s 9-10(4)(b))
+        prohibition: null
+      fields:
+        answer: not-prohibited
+      in_force_not_later_than: '2026-01-01'
+      subnational: null
+      evidence:
+        - ev-110
+        - ev-111
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    regime:
+      status: found
+      summary:
+        "Australia has no crypto-specific rulebook in force: businesses that exchange virtual assets for money or for
+        other virtual assets, keep them for others or transfer them must register with AUSTRAC under the Anti-Money Laundering
+        and Counter-Terrorism Financing Act 2006 (a digital currency exchange register from 3 April 2018, widened to virtual
+        asset service providers from 31 March 2026), and a digital asset or related product that is a financial product falls
+        under the Corporations Act and ASIC's licensing (ASIC INFO 225). Australia's Corporations Amendment (Digital Assets
+        Framework) Act 2026 makes digital asset platforms and tokenised custody platforms financial products from 8 April
+        2027."
+      value:
+        law:
+          - Anti-Money Laundering and Counter-Terrorism Financing Act 2006, Part 6A (registration of virtual asset service providers),
+            ss 46A, 64 (transfers)
+          - Corporations Act 2001 and ASIC Act 2001 where a digital asset or related product is a financial product (ASIC INFO
+            225)
+        authority:
+          - AUSTRAC
+          - ASIC
+        digital_assets_framework_act: enacted 2026-04-08, commences 2027-04-08
+      fields:
+        answer: existing-law
+        milestones:
+          steps:
+            - from: '2018-04-03'
+              label: AUSTRAC digital currency exchange register (AML/CTF Act Part 6A)
+            - from: '2026-03-31'
+              label:
+                virtual asset service provider registration, travel rule and self-hosted wallet reports (AML/CTF Amendment
+                Act 2024)
+      in_force_from:
+        dce-register: '2018-04-03'
+        vasp-regime: '2026-03-31'
+      in_force_not_later_than: '2026-11-27'
+      pending:
+        - stage: enacted
+          effective: '2027-04-08'
+          summary:
+            "Australia's Corporations Amendment (Digital Assets Framework) Act 2026, assented on 8 April 2026, commences
+            on 8 April 2027: digital asset platforms and tokenised custody platforms become financial products, so their operators
+            need an Australian financial services licence (a provider that applies within six months of commencement may continue
+            until ASIC decides), with a licensing exemption for small platforms (no financial products held, at most AUD 10
+            million of transactions in 12 months and AUD 5,000 per client, after notice to ASIC)."
+          evidence:
+            - ev-107
+            - ev-108
+      subnational: null
+      evidence:
+        - ev-101
+        - ev-102
+        - ev-103
+        - ev-113
+        - ev-107
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    stablecoins:
+      status: found
+      summary:
+        'In Australia, stablecoins are handled under existing financial services law: ASIC states that certain stablecoins
+        are likely to be a non-cash payment facility and that a yield-bearing stablecoin may be an interest in a managed investment
+        scheme, and it has granted class relief to distributors of eligible stablecoins and wrapped tokens from the licensing
+        requirements (ASIC Corporations (Stablecoin and Wrapped Token Relief) Instrument 2025/867). ASIC also states that
+        Treasury released draft legislation on payment service providers proposing to regulate certain stablecoins; no such
+        law was read as enacted.'
+      value:
+        existing financial services law (non-cash payment facility or managed investment scheme, case by case); ASIC
+        class relief for distributors of eligible stablecoins (Instrument 2025/867); payments licensing reform in draft per
+        ASIC
+      fields:
+        answer: existing-law
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-114
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    pending-changes:
+      status: found
+      summary:
+        In Australia, the Corporations Amendment (Digital Assets Framework) Act 2026 commences on 8 April 2027; the
+        capital gains changes of the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 (end of the 50 % discount for individuals,
+        indexation, 30 % minimum tax) apply to CGT events from 1 July 2027; and ASIC proposes to extend its CFD product intervention
+        order, including the crypto-asset CFD margin, to 1 April 2031. A Treasury exposure draft on crypto-asset tax reporting
+        (October 2026) could not be read.
+      value: null
+      pending:
+        - stage: enacted
+          effective: '2027-04-08'
+          summary:
+            "Australia's Corporations Amendment (Digital Assets Framework) Act 2026, assented on 8 April 2026, commences
+            on 8 April 2027: digital asset platforms and tokenised custody platforms become financial products, so their operators
+            need an Australian financial services licence (a provider that applies within six months of commencement may continue
+            until ASIC decides), with a licensing exemption for small platforms (no financial products held, at most AUD 10
+            million of transactions in 12 months and AUD 5,000 per client, after notice to ASIC)."
+          evidence:
+            - ev-107
+            - ev-108
+        - stage: enacted
+          effective: '2027-07-01'
+          summary:
+            "Australia's Treasury Laws Amendment (Tax Reform No. 1) Act 2026 (commenced 1 July 2026) changes the taxation
+            of capital gains of individuals from CGT events on or after 1 July 2027: the 50 % discount for assets held at least
+            12 months ends (except new residential dwellings and affordable housing), the cost base of assets held at least
+            12 months by Australian residents is indexed instead (assets held on 30 June 2027 are taken to be reacquired at
+            market value on 1 July 2027, with the earlier gain deferred), and resident individuals pay extra income tax so that
+            capital gains bear at least 30 % before offsets."
+          evidence:
+            - ev-121
+            - ev-122
+            - ev-123
+        - stage: announced
+          effective: null
+          summary:
+            ASIC proposes, subject to Ministerial approval, to extend its product intervention order for contracts for
+            difference in Australia, including the 50 % initial margin for crypto-asset CFDs offered to retail clients, from
+            its expiry on 23 May 2027 until it sunsets on 1 April 2031, and to replace references to cryptoasset with digital
+            asset (consultation CS 64, comments closed 16 November 2026).
+          evidence:
+            - ev-118
+        - stage: enacted
+          effective: '2027-07-01'
+          summary:
+            Australia's Income Tax Rates Act 1986 sets the first resident rate above the tax-free threshold at 14 % (instead
+            of 15 %) for the 2027-28 and later years of income, the other bands unchanged.
+          evidence:
+            - ev-130
+      subnational: null
+      evidence:
+        - ev-107
+        - ev-108
+        - ev-121
+        - ev-122
+        - ev-123
+        - ev-118
+        - ev-130
+      independent_sources: 5
+      checked_on: '2026-12-11'
+    reversals:
+      status: found
+      summary:
+        'In the 36 months before 11 December 2026, Australia made these changes: the AML/CTF Amendment Act 2024 (assent
+        10 December 2024) brought virtual asset service providers, the travel rule and reports on unverified self-hosted wallets
+        into force on 31 March 2026; ASIC updated INFO 225 (October 2025) and issued RG 282 on exchange traded products including
+        crypto-assets (7 November 2025); Parliament enacted the Digital Assets Framework Act (8 April 2026, in force 8 April
+        2027) and the Tax Reform No. 1 Act (26 June 2026; capital gains changes from 1 July 2027); ASIC consulted on extending
+        the CFD order (12 October 2026).'
+      value:
+        - date: '2024-12-10'
+          event: AML/CTF Amendment Act 2024 assented (virtual asset provisions from 2026-03-31)
+          evidence:
+            - ev-103
+        - date: 2025-10
+          event: ASIC INFO 225 updated (stablecoins, wrapped tokens, class relief)
+          evidence:
+            - ev-113
+            - ev-114
+        - date: '2025-11-07'
+          event: 'ASIC RG 282 issued: ETPs may hold certain crypto-assets (bitcoin and ether assessed)'
+          evidence:
+            - ev-115
+        - date: '2026-03-31'
+          event: virtual asset service provider registration, travel rule and self-hosted wallet reports in force
+          evidence:
+            - ev-103
+            - ev-104
+            - ev-105
+        - date: '2026-04-08'
+          event: Corporations Amendment (Digital Assets Framework) Act 2026 assented (commences 2027-04-08)
+          evidence:
+            - ev-107
+        - date: '2026-06-26'
+          event: Treasury Laws Amendment (Tax Reform No. 1) Act 2026 assented (capital gains changes from 2027-07-01)
+          evidence:
+            - ev-123
+        - date: '2026-10-12'
+          event: ASIC consultation CS 64 on extending the CFD product intervention order to 2031
+          evidence:
+            - ev-118
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-103
+        - ev-104
+        - ev-105
+        - ev-107
+        - ev-113
+        - ev-114
+        - ev-115
+        - ev-118
+        - ev-123
+      independent_sources: 6
+      checked_on: '2026-12-11'
+    regulation-model:
+      status: found
+      summary:
+        "In Australia, retail protection for crypto-assets runs through general financial services law where a product
+        is a financial product (licensing, disclosure, design and distribution, ASIC INFO 225) and through specific orders:
+        retail contracts for difference on crypto-assets need initial margin of at least 50 % with negative balance protection
+        (since 29 March 2021), and exchange traded products may hold only crypto-assets meeting market-operator criteria (bitcoin
+        and ether assessed by ASIC). Australia's Digital Assets Framework Act brings platforms under licensing from 8 April
+        2027."
+      value:
+        leverage:
+          'crypto-asset CFDs to retail clients: initial margin at least 50 % of notional value, close-out and negative
+          balance protection'
+        product_rules: ETPs may hold certain crypto-assets (market operator criteria; BTC and ETH assessed, RG 282)
+        licensing: financial products under the Corporations Act (case by case); platforms from 2027-04-08
+        aml: AUSTRAC registration of virtual asset service providers
+      in_force_from:
+        cfd-pio: '2021-03-29'
+        vasp-regime: '2026-03-31'
+      in_force_not_later_than: '2026-12-11'
+      pending:
+        - stage: enacted
+          effective: '2027-04-08'
+          summary:
+            "Australia's Corporations Amendment (Digital Assets Framework) Act 2026, assented on 8 April 2026, commences
+            on 8 April 2027: digital asset platforms and tokenised custody platforms become financial products, so their operators
+            need an Australian financial services licence (a provider that applies within six months of commencement may continue
+            until ASIC decides), with a licensing exemption for small platforms (no financial products held, at most AUD 10
+            million of transactions in 12 months and AUD 5,000 per client, after notice to ASIC)."
+          evidence:
+            - ev-107
+            - ev-108
+        - stage: announced
+          effective: null
+          summary:
+            ASIC proposes, subject to Ministerial approval, to extend its product intervention order for contracts for
+            difference in Australia, including the 50 % initial margin for crypto-asset CFDs offered to retail clients, from
+            its expiry on 23 May 2027 until it sunsets on 1 April 2031, and to replace references to cryptoasset with digital
+            asset (consultation CS 64, comments closed 16 November 2026).
+          evidence:
+            - ev-118
+      subnational: null
+      evidence:
+        - ev-113
+        - ev-115
+        - ev-116
+        - ev-118
+        - ev-107
+        - ev-102
+      independent_sources: 6
+      checked_on: '2026-12-11'
+  access:
+    licensed-providers:
+      status: not_read
+      summary:
+        Australia's register of virtual asset service providers (AUSTRAC, Virtual Asset Service Provider Register under
+        the AML/CTF Act Part 6A) is public since June 2026 and lists all registered providers, but it is a name search that
+        shows no list or count, so no count is recorded; when a count is available, it serves this fact and ecosystem.licensed-companies.
+      reason:
+        The number of registered providers was not read. AUSTRAC's Virtual Asset Service Provider Register is a search
+        by name or number that shows no list or total, and the AUSTRAC pages, news releases and annual report 2025-26 read
+        up to 15 December 2026 state no count.
+      value:
+        register:
+          name: AUSTRAC Virtual Asset Service Provider Register
+          date: null
+          entries: null
+          shared_count: one count with ecosystem.licensed-companies (lead ruling au-d, 2026-12-11)
+      subnational: null
+      evidence:
+        - ev-102
+        - ev-1115
+      independent_sources: 2
+      checked_on: '2026-12-15'
+    bank-access:
+      status: found
+      summary:
+        In Australia, APRA's letter of 21 April 2022 expects all regulated entities, banks included, that engage in
+        crypto-asset activities to carry out due diligence and a risk assessment, apply outsourcing standards and robust risk
+        controls, and said APRA would consult on the prudential treatment of banks' crypto-asset exposures after the Basel
+        Committee; it sets no prohibition on serving crypto businesses. Later APRA standards on crypto-asset exposures were
+        not read.
+      value:
+        prudential_rule: APRA risk management expectations (letter of 2022-04-21)
+        prohibition: null
+      in_force_from: '2022-04-21'
+      subnational: null
+      evidence:
+        - ev-119
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    self-custody:
+      status: found
+      summary:
+        In Australia, from 31 March 2026 a provider that sends virtual assets to, or receives them from, a self-hosted
+        wallet must under its AML/CTF policies identify the payee or payer and set out the steps it takes to verify the person
+        controlling the wallet, and must report to AUSTRAC within 10 business days any such transfer where that person has
+        not been verified; the Act states no minimum amount. Travel-rule information need not be passed on for a transfer
+        to a self-hosted wallet.
+      value:
+        unverified_wallet_report: report to AUSTRAC within 10 business days (s 46A), no amount threshold in the Act
+        policies: identify the counterparty and steps to verify the wallet controller (Rules ss 5-17, 5-18)
+        threshold: null
+      fields:
+        answer: check-all
+      in_force_from: '2026-03-31'
+      subnational: null
+      evidence:
+        - ev-105
+        - ev-106
+        - ev-103
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    defi-access:
+      status: found
+      summary:
+        In Australia, ASIC's INFO 225 addresses operators of decentralised finance platforms among the businesses that
+        may deal in financial products, but does not say when a person in a decentralised finance arrangement needs a licence,
+        which depends on the facts. Australia's Digital Assets Framework Act (in force from 8 April 2027) excludes public
+        digital token infrastructure from the managed investment scheme definition and disregards redemption rights on tokens
+        held through decentralised wrapping software or public infrastructure when deciding whether a wrapped token is a financial
+        product.
+      value:
+        guidance: fact-dependent licensing (INFO 225)
+        from_2027:
+          public digital token infrastructure not a managed investment scheme; wrapped-token redemption rights disregarded
+          (Digital Assets Framework Act)
+      in_force_not_later_than: '2026-12-11'
+      pending:
+        - stage: enacted
+          effective: '2027-04-08'
+          summary:
+            "Australia's Corporations Amendment (Digital Assets Framework) Act 2026, assented on 8 April 2026, commences
+            on 8 April 2027: digital asset platforms and tokenised custody platforms become financial products, so their operators
+            need an Australian financial services licence (a provider that applies within six months of commencement may continue
+            until ASIC decides), with a licensing exemption for small platforms (no financial products held, at most AUD 10
+            million of transactions in 12 months and AUD 5,000 per client, after notice to ASIC)."
+          evidence:
+            - ev-107
+            - ev-108
+      subnational: null
+      evidence:
+        - ev-113
+        - ev-109
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    etf-etp:
+      status: found
+      summary:
+        In Australia, ASIC's Regulatory Guide 282 (7 November 2025) permits exchange traded products, including ETFs,
+        to hold crypto-assets that meet market-operator criteria (institutional support, reputable service providers, a mature
+        spot market, a regulated futures market, robust pricing); bitcoin and ether had been assessed as meeting them, and
+        a responsible entity needs a crypto-assets scheme authorisation.
+      value:
+        eligible_assets: crypto-assets meeting RG 282.71 criteria (BTC and ETH assessed)
+        authorisation: crypto-assets scheme authorisation for responsible entities
+      fields:
+        answer: available
+      in_force_from: '2025-11-07'
+      subnational: null
+      evidence:
+        - ev-115
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    derivatives:
+      status: found
+      summary:
+        In Australia, contracts for difference on crypto-assets may be issued to retail clients only with initial margin
+        of at least 50 % of the notional value, margin close-out protection and negative balance protection, under ASIC's
+        product intervention order in force since 29 March 2021 and due to expire on 23 May 2027 (ASIC proposes extending
+        it to 1 April 2031). Other crypto derivatives in Australia were not read.
+      value:
+        retail_cfd_margin: at least 50 % of notional value (crypto-asset underlying)
+        protections: margin close-out, negative balance protection
+        expiry: 2027-05-23 unless extended
+      fields:
+        answer: permitted-with-limits
+        margin:
+          value: 50
+          period: 2026
+          coverage: national
+          note: retail CFDs on crypto-assets
+      in_force_from: '2021-03-29'
+      pending:
+        - stage: announced
+          effective: null
+          summary:
+            ASIC proposes, subject to Ministerial approval, to extend its product intervention order for contracts for
+            difference in Australia, including the 50 % initial margin for crypto-asset CFDs offered to retail clients, from
+            its expiry on 23 May 2027 until it sunsets on 1 April 2031, and to replace references to cryptoasset with digital
+            asset (consultation CS 64, comments closed 16 November 2026).
+          evidence:
+            - ev-118
+      subnational: null
+      evidence:
+        - ev-116
+        - ev-117
+        - ev-118
+      independent_sources: 2
+      checked_on: '2026-12-11'
+  crypto-tax:
+    disposal-gains:
+      status: found
+      summary:
+        "In Australia, a disposal of a CGT asset (any kind of property) is CGT event A1, and the net capital gain is
+        included in assessable income and taxed at the income tax rates (2026-27: up to 45 % plus the 2 % Medicare levy);
+        an individual who held the asset at least 12 months halves the gain (50 % discount), the rule that applies on 11 December
+        2026. The Treasury Laws Amendment (Tax Reform No. 1) Act 2026 replaces the discount with indexation of the cost base
+        for residents and adds a 30 % minimum tax on capital gains of resident individuals for CGT events from 1 July 2027
+        (enacted; recorded as a pending item). Australia's statute does not name crypto-assets: applying CGT event A1 to
+        them is the desk's reading of the statute; the ATO's crypto guidance was not read."
+      value:
+        category: capital gain (CGT event A1 on disposal of a CGT asset)
+        discount: 50 % for individuals, asset held at least 12 months, CGT events before 2027-07-01
+        rates: income tax rates on the net capital gain (see general-tax.income-tax)
+      fields:
+        holding:
+          steps:
+            - from: 0
+              label: whole net capital gain taxed at income tax rates
+            - from: 12
+              label: 50 % discount (individuals, CGT events before 1 July 2027)
+          period: 2026
+      in_force_from:
+        discount: '1999-09-21'
+      in_force_not_later_than: '2026-10-01'
+      pending:
+        - stage: enacted
+          effective: '2027-07-01'
+          summary:
+            "Australia's Treasury Laws Amendment (Tax Reform No. 1) Act 2026 (commenced 1 July 2026) changes the taxation
+            of capital gains of individuals from CGT events on or after 1 July 2027: the 50 % discount for assets held at least
+            12 months ends (except new residential dwellings and affordable housing), the cost base of assets held at least
+            12 months by Australian residents is indexed instead (assets held on 30 June 2027 are taken to be reacquired at
+            market value on 1 July 2027, with the earlier gain deferred), and resident individuals pay extra income tax so that
+            capital gains bear at least 30 % before offsets."
+          evidence:
+            - ev-121
+            - ev-122
+            - ev-123
+      subnational: null
+      evidence:
+        - ev-120
+        - ev-121
+        - ev-122
+        - ev-123
+        - ev-124
+        - ev-130
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    holding-period:
+      status: found
+      summary:
+        In Australia, an individual's capital gain on an asset held at least 12 months is halved by the 50 % discount,
+        the rule that applies on 11 December 2026; the gain is never wholly tax-free by holding period. The Treasury Laws
+        Amendment (Tax Reform No. 1) Act 2026 ends the discount for individuals (except new residential dwellings and affordable
+        housing) and indexes the cost base of assets held at least 12 months by residents instead, for CGT events from 1 July
+        2027 (enacted; recorded as a pending item).
+      value:
+        relief: 50 % discount after 12 months (individuals; the Tax Reform No. 1 change from 2027-07-01 is a pending item)
+        tax_free_after: null
+      in_force_from:
+        discount: '1999-09-21'
+      in_force_not_later_than: '2026-10-01'
+      pending:
+        - stage: enacted
+          effective: '2027-07-01'
+          summary:
+            "Australia's Treasury Laws Amendment (Tax Reform No. 1) Act 2026 (commenced 1 July 2026) changes the taxation
+            of capital gains of individuals from CGT events on or after 1 July 2027: the 50 % discount for assets held at least
+            12 months ends (except new residential dwellings and affordable housing), the cost base of assets held at least
+            12 months by Australian residents is indexed instead (assets held on 30 June 2027 are taken to be reacquired at
+            market value on 1 July 2027, with the earlier gain deferred), and resident individuals pay extra income tax so that
+            capital gains bear at least 30 % before offsets."
+          evidence:
+            - ev-121
+            - ev-122
+            - ev-123
+      subnational: null
+      evidence:
+        - ev-121
+        - ev-122
+        - ev-123
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    crypto-to-crypto:
+      status: found
+      summary:
+        'In Australia, exchanging or swapping one crypto asset for another is a disposal of one CGT asset and the acquisition
+        of another, so a CGT event happens to the original asset, with capital proceeds equal to the Australian-dollar market
+        value of the asset received (Australian Taxation Office guidance). The statute does not name crypto swaps: the ATO
+        applies CGT event A1 (ITAA 1997 ss 104-10, 108-5) and treats crypto as not money (s 995-1).'
+      value: taxable disposal (CGT event A1); ATO guidance applying ITAA 1997 ss 104-10, 108-5
+      fields:
+        answer: taxable
+      in_force_not_later_than: '2026-10-01'
+      subnational: null
+      evidence:
+        - ev-120
+        - ev-112
+        - ev-1106
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    staking-lending-mining:
+      status: found
+      summary:
+        In Australia, the Australian Taxation Office treats staking rewards as ordinary income at their money value
+        when received (declared as other income, cost base their market value), with the same outcome for rewards from other
+        consensus roles, proxy staking and voting tokens; periodic crypto rewards from a DeFi platform are assessable income
+        at market value on receipt, taxed similarly to interest, and many DeFi 'lending' arrangements are a CGT event because
+        beneficial ownership ends (the securities lending rules do not apply). In Australia, crypto received from mining is
+        trading stock where the miner carries on a business; the ATO pages read do not state the treatment of mining that
+        is not a business. This is ATO guidance applying ITAA 1997 s 6-5 (ordinary income), not a provision naming these rewards.
+      value:
+        staking: ordinary income at money value when received; cost base = market value at receipt (ATO guidance)
+        lending:
+          "DeFi 'lending': often a CGT event when beneficial ownership ends; DeFi rewards assessable income at market
+          value on receipt, like interest (ATO guidance)"
+        mining:
+          trading stock where a mining business is carried on; non-business mining not stated in the pages read (ATO
+          guidance)
+        later_disposal: CGT on disposal of tokens received
+        basis: 'ATO guidance; statute: ITAA 1997 s 6-5'
+      in_force_not_later_than: '2026-08-19'
+      subnational: null
+      evidence:
+        - ev-127
+        - ev-1101
+        - ev-1102
+        - ev-1103
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    spending:
+      status: found
+      summary:
+        In Australia, paying with a crypto asset changes its ownership and so is a disposal (CGT event A1; ITAA 1997
+        ss 104-10, 108-5), and the Australian Taxation Office states that acquiring a gift card or topping up a debit card
+        with crypto is a CGT event. A gain on a personal use asset is disregarded where it cost AUD 10,000 or less (s 118-10(3));
+        the ATO treats crypto as a personal use asset only if kept mainly to buy items for personal use, judged at disposal,
+        and not where it is held as an investment or, except in rare cases, spent through a card, a payment gateway or a prior
+        exchange.
+      value:
+        disposal: true
+        personal_use_asset_exemption:
+          'gain disregarded if cost AUD 10,000 or less (s 118-10(3)); ATO: crypto is a personal
+          use asset only if kept mainly for personal purchases, not if held as an investment or spent via cards, payment gateways
+          or after exchange (rare exceptions)'
+        basis: ITAA 1997 ss 104-10, 108-5, 118-10; ATO guidance on personal use assets and gift or debit cards
+      fields:
+        answer: disposal
+      in_force_not_later_than: '2026-10-01'
+      subnational: null
+      evidence:
+        - ev-120
+        - ev-125
+        - ev-111
+        - ev-1107
+        - ev-1108
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    losses:
+      status: found
+      summary:
+        In Australia, capital losses reduce capital gains of the same year and unapplied net capital losses reduce
+        capital gains of later years without time limit in the provisions read; a net capital loss cannot be deducted from
+        other assessable income, and losses on personal use assets are disregarded.
+      value:
+        offset: against capital gains only
+        carry_forward: yes, applied in the order made (no limit stated)
+        carry_back: null
+      fields:
+        answer: offset-and-carry
+      in_force_not_later_than: '2026-10-01'
+      subnational: null
+      evidence:
+        - ev-124
+        - ev-125
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    withholding:
+      status: not_found
+      summary:
+        In Australia, no rule requiring providers to withhold income tax on crypto-asset disposals by residents was
+        found in the sources read.
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    trader-boundary:
+      status: found
+      summary:
+        In Australia, the Australian Taxation Office treats crypto assets held in carrying on a crypto business (trading,
+        mining, exchange) as trading stock, with costs deductible and proceeds ordinary income, and crypto held as an investment
+        under CGT; whether a business is carried on depends on the person's circumstances, usually shown by commercial reasons,
+        a profit intention, planned and business-like activity and regular repetition, and size, volume or sophistication
+        alone do not settle it. No numeric threshold was found for Australia.
+      value: case-by-case (circumstances; ATO indicators of carrying on a business); no numeric threshold
+      fields:
+        answer: case-by-case
+      in_force_not_later_than: '2026-10-01'
+      subnational: null
+      evidence:
+        - ev-1104
+        - ev-1105
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    reporting:
+      status: found
+      summary:
+        In Australia, individuals include their net capital gain in assessable income on their tax return; providers
+        report to AUSTRAC transfers involving unverified self-hosted wallets (from 31 March 2026). The Treasury consulted
+        in October 2026 on draft legislation to bring the OECD Crypto-Asset Reporting Framework into Australian law and add
+        a domestic crypto reporting regime (a draft, not law). The ATO's data collection from crypto providers was not read.
+      value:
+        taxpayer: net capital gain in assessable income (s 102-5)
+        providers_aml: reports to AUSTRAC on transfers with unverified self-hosted wallets (s 46A)
+        carf:
+          'draft legislation (exposure draft consulted 2026-10-15 to 2026-10-28): CARF framework, domestic crypto reporting
+          regime, CRS update'
+      in_force_not_later_than: '2026-11-27'
+      pending:
+        - stage: drafted
+          effective: null
+          summary:
+            Australia's Treasury released draft legislation (consultation 15 to 28 October 2026) that would introduce
+            the OECD Crypto-Asset Reporting Framework into Australian law, add a domestic crypto asset reporting regime for
+            transactions involving Australian residents and update the Common Reporting Standard.
+          evidence:
+            - ev-1109
+      subnational: null
+      evidence:
+        - ev-124
+        - ev-105
+        - ev-1109
+      independent_sources: 3
+      checked_on: '2026-12-11'
   general-tax:
+    income-tax:
+      status: found
+      summary:
+        In Australia, resident individuals pay income tax for 2026-27 at 0 % up to AUD 18,200, 15 % to AUD 45,000,
+        30 % to AUD 135,000, 37 % to AUD 190,000 and 45 % above, the same schedule for all kinds of livelihood, plus the Medicare
+        levy of 2 % of taxable income; the first rate falls to 14 % from 2027-28.
+      value:
+        employed: 0 % to AUD 18,200; 15 %, 30 %, 37 %; 45 % over AUD 190,000 (2026-27), plus Medicare levy 2 %
+        remote: same schedule
+        self-employed: same schedule
+        savings-pension: same schedule; net capital gains included
+      fields:
+        top_rate:
+          value: 45
+          period: 2026
+          coverage: national
+          scope_key: employed
+          note: plus Medicare levy 2 % of taxable income
+        bands:
+          steps:
+            - from: 0
+              rate: 0
+              label: tax-free threshold
+            - from: 18200
+              rate: 15
+            - from: 45000
+              rate: 30
+            - from: 135000
+              rate: 37
+            - from: 190000
+              rate: 45
+          currency: AUD
+          period: 2026
+          scope_key: employed
+          note: 2026-27 year of income; residents
+      scope:
+        - livelihood
+      in_force_from:
+        rates-2026-27: '2026-07-01'
+      in_force_not_later_than: '2026-07-01'
+      pending:
+        - stage: enacted
+          effective: '2027-07-01'
+          summary:
+            Australia's Income Tax Rates Act 1986 sets the first resident rate above the tax-free threshold at 14 % (instead
+            of 15 %) for the 2027-28 and later years of income, the other bands unchanged.
+          evidence:
+            - ev-130
+      subnational: null
+      evidence:
+        - ev-130
+        - ev-131
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    capital-gains-securities:
+      status: found
+      summary:
+        In Australia, gains on shares and other CGT assets form part of the net capital gain taxed at the income tax
+        rates; individuals halve gains on assets held at least 12 months (50 % discount), the rule that applies on 11 December
+        2026. For CGT events from 1 July 2027 the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 indexes the cost base
+        for residents instead and applies a 30 % minimum tax to resident individuals' capital gains (enacted; recorded as
+        a pending item).
+      value:
+        discount: 50 % after 12 months (before 2027-07-01)
+        rates: income tax rates on the net capital gain
+      in_force_from:
+        discount: '1999-09-21'
+      in_force_not_later_than: '2026-10-01'
+      pending:
+        - stage: enacted
+          effective: '2027-07-01'
+          summary:
+            "Australia's Treasury Laws Amendment (Tax Reform No. 1) Act 2026 (commenced 1 July 2026) changes the taxation
+            of capital gains of individuals from CGT events on or after 1 July 2027: the 50 % discount for assets held at least
+            12 months ends (except new residential dwellings and affordable housing), the cost base of assets held at least
+            12 months by Australian residents is indexed instead (assets held on 30 June 2027 are taken to be reacquired at
+            market value on 1 July 2027, with the earlier gain deferred), and resident individuals pay extra income tax so that
+            capital gains bear at least 30 % before offsets."
+          evidence:
+            - ev-121
+            - ev-122
+            - ev-123
+      subnational: null
+      evidence:
+        - ev-120
+        - ev-121
+        - ev-122
+        - ev-123
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    wealth-tax:
+      status: not_found
+      summary: In Australia, no Commonwealth net-wealth tax was found in the sources read; State land taxes were not read.
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    inheritance-gift:
+      status: found
+      summary:
+        In Australia, no Commonwealth inheritance or gift tax act was found in the sources read; a capital gain or
+        loss on assets a person owned at death is disregarded, and the beneficiary is taken to have acquired them on the day
+        of death (with exceptions for exempt entities, superannuation trustees and foreign residents).
+      value:
+        child:
+          inheritance_tax: null
+          death: capital gains at death disregarded (s 128-10)
+        spouse:
+          inheritance_tax: null
+          death: same
+      in_force_not_later_than: '2026-10-01'
+      subnational: null
+      evidence:
+        - ev-129
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    forced-heirship:
+      status: found
+      summary:
+        In Australia succession and family provision are State and Territory law. In Queensland and New South Wales,
+        the two units read, no fixed reserved share was found; the court may, in its discretion, order provision out of an
+        estate for an eligible person where the will or intestacy leaves them without adequate provision. In New South Wales
+        the eligible persons are a spouse, a de facto partner, a child, a former spouse, a dependent grandchild or household
+        member and a person in a close personal relationship; the order may reach property designated as notional estate,
+        and the application must be made within 12 months of the death unless the court allows otherwise.
+      value:
+        QLD: no fixed share; court may order provision for a spouse, child or dependant (Succession Act 1981 s. 41)
+        NSW:
+          no fixed share; court may order provision for the maintenance, education or advancement in life of an eligible
+          person, including out of notional estate; application within 12 months (Succession Act 2006 ss. 57 to 59)
+        ACT: null
+      in_force_not_later_than: '2026-04-28'
+      subnational:
+        units: 'States and Territories (8: NSW VIC QLD WA SA TAS ACT NT)'
+        units_total: 8
+        units_read:
+          - QLD
+          - NSW
+        year: null
+        basis: read
+        values:
+          - unit: QLD
+            value: no fixed share; discretionary family provision for spouse, child or dependant (Succession Act 1981 s. 41)
+            evidence:
+              - ev-1110
+          - unit: NSW
+            value:
+              no fixed share; discretionary family provision for eligible persons incl. former spouse and close personal
+              relationship; 12-month limit (Succession Act 2006 ss. 57 to 59)
+            evidence:
+              - ev-1141
+        note: Family provision read in Queensland and New South Wales; ACT blocked; the other five units not read.
+      evidence:
+        - ev-1110
+        - ev-1141
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    tax-basis:
+      status: found
+      summary:
+        In Australia, the assessable income of an Australian resident includes ordinary income from all sources, in
+        or out of Australia, while foreign residents are taxed on Australian-source income; temporary residents (temporary
+        visa holders without an Australian resident spouse) are not taxed on most foreign-source income other than employment
+        income, nor on most capital gains on non-Australian assets.
+      value: worldwide for residents; foreign income of temporary residents largely excluded (Subdivision 768-R)
+      fields:
+        answer: worldwide
+      in_force_not_later_than: '2026-10-01'
+      subnational: null
+      evidence:
+        - ev-127
+        - ev-128
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    citizenship-taxation:
+      status: found
+      summary:
+        'Australia taxes by residence, not by citizenship: Australian residents are taxed on income from all sources
+        and foreign residents, whatever their citizenship, on Australian-source income.'
+      value:
+        taxed_by_citizenship: false
+      fields:
+        answer: by-residence
+      in_force_not_later_than: '2026-10-01'
+      subnational: null
+      evidence:
+        - ev-127
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    newcomer-regimes:
+      status: found
+      summary:
+        In Australia, a temporary resident (holder of a temporary visa whose spouse is not an Australian resident)
+        treats foreign-source income other than employment or service remuneration as non-assessable non-exempt income and
+        disregards capital gains and losses on assets that would not be taxable to a foreign resident.
+      value:
+        regime: temporary resident exemption (ITAA 1997 ss 768-910, 768-915)
+        condition:
+          temporary visa under the Migration Act 1958; neither the person nor the spouse an Australian resident under
+          the Social Security Act 1991
+        duration: while a temporary resident
+      fields:
+        answer: regime-exists
+      in_force_not_later_than: '2026-10-01'
+      subnational: null
+      evidence:
+        - ev-128
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    exit-tax:
+      status: found
+      summary:
+        'In Australia, CGT event I1 happens when an individual stops being an Australian resident: gains and losses
+        are worked out at market value on assets owned just before, other than taxable Australian property such as Australian
+        real property, so crypto-assets held are included; the individual may instead choose to treat those assets as taxable
+        Australian property until a later disposal or renewed residence.'
+      value:
+        trigger: ceasing to be an Australian resident
+        assets: all CGT assets except taxable Australian property
+        deferral: election under s 104-165
+      fields:
+        answer: levied
+      in_force_not_later_than: '2026-10-01'
+      subnational: null
+      evidence:
+        - ev-126
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    social-contributions:
+      status: found
+      summary:
+        'Australia levies no separate social insurance contributions in the sources read: residents pay the Medicare
+        levy of 2 % of taxable income with their income tax, and employers pay superannuation guarantee contributions at a
+        charge percentage of 12 % of qualifying earnings (in force on 1 July 2026); no compulsory contribution of the self-employed
+        on their own earnings was found.'
+      value:
+        employed: Medicare levy 2 % of taxable income; employer superannuation guarantee 12 % of qualifying earnings
+        remote: null
+        self-employed: Medicare levy 2 %; no compulsory superannuation found
+        savings-pension: Medicare levy 2 % of taxable income
+      scope:
+        - livelihood
+      in_force_not_later_than: '2026-07-01'
+      subnational: null
+      evidence:
+        - ev-131
+        - ev-132
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    vat:
+      status: found
+      summary: Australia levies the goods and services tax at 10 % of the value of a taxable supply.
+      value:
+        gst: 10 %
+      fields:
+        standard_rate:
+          value: 10
+          period: 2026
+          coverage: national
+      in_force_not_later_than: '2026-01-01'
+      subnational: null
+      evidence:
+        - ev-133
+      independent_sources: 1
+      checked_on: '2026-12-11'
     tax-level:
       status: found
       summary:
@@ -67,7 +1002,171 @@ criteria:
         - ev-1401
       independent_sources: 1
       checked_on: '2026-12-09'
+    tax-treaties:
+      status: found
+      summary:
+        Australia has income tax treaties in force with Austria (1986), Germany (2015), Spain (1992), Switzerland (2013),
+        the United Kingdom (2003) and the United States (1982, protocol of 2001), according to the Treasury list.
+      value:
+        AT: in force 1988-09-01; DTA of 1986
+        DE: in force 2016-12-07; DTA of 2015
+        ES: in force 1992-12-10; DTA of 1992
+        CH: in force 2014-10-14; revised treaty of 2013
+        GB: in force 2003-12-17; DTA of 2003
+        US: DTA of 1982; protocol of 2001 in force 2003-05-13
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-134
+      independent_sources: 1
+      checked_on: '2026-12-11'
   money-banking:
+    currency-regime:
+      status: found
+      summary:
+        'Australia issues its own currency, the Australian dollar: Australian notes are legal tender under the Reserve
+        Bank Act and coins up to set amounts under the Currency Act. The Reserve Bank of Australia states that Australia has
+        a floating exchange rate, that the dollar was floated in 1983, and that its intervention in the foreign exchange market
+        has become less frequent since.'
+      value:
+        currency: AUD
+        issuer:
+          Reserve Bank of Australia (notes, Reserve Bank Act s. 36); coins under the Currency Act (Royal Australian
+          Mint per the RBA page)
+        exchange_rate_arrangement: floating since 1983 (RBA); IMF AREAER classification not read
+        legal_tender: notes without limit (s. 36(1)); coins up to set amounts (Currency Act s. 16)
+        convertibility: no general restriction found in the statutes read (see capital-controls)
+      fields:
+        answer: own-floating
+      in_force_not_later_than: '2026-08-27'
+      subnational: null
+      evidence:
+        - ev-301
+        - ev-302
+        - ev-305
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    capital-controls:
+      status: found
+      summary:
+        Australia sets no general limit on moving money abroad or holding foreign currency in the statutes read; moving
+        monetary instruments of AUD 10,000 or more into or out of Australia must be reported, and reporting entities report
+        threshold cash transactions and international value transfers to AUSTRAC. In Australia, regulations under the Autonomous
+        Sanctions Act 2011 can restrict dealings with assets of designated persons and entities (see sanctions).
+      value:
+        general_limits: none found in the statutes read
+        reporting:
+          cross_border_instruments: AUD 10,000 or more (AML/CTF Act s. 53)
+          threshold_transactions: physical currency of AUD 10,000 or more (s. 43)
+          international_value_transfers: reported (s. 46)
+        restrictions_possible:
+          Autonomous Sanctions Act 2011 s. 10; Autonomous Sanctions Regulations 2011 reg. 14; Banking
+          (Foreign Exchange) Regulations 1959 not read
+      fields:
+        answer: no-general-limits
+      in_force_not_later_than: '2026-11-27'
+      subnational: null
+      evidence:
+        - ev-306
+        - ev-307
+        - ev-308
+        - ev-315
+        - ev-316
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    deposit-protection:
+      status: found
+      summary:
+        In Australia, the Financial Claims Scheme entitles account-holders with protected accounts at a failed authorised
+        deposit-taking institution to be paid by APRA up to AUD 250,000 per account holder per institution, the limit set
+        by the Banking Regulations 2026 in force from 5 December 2026 (the 2016 Regulation they replaced set the same figure).
+        APRA states that the scheme covers banks, building societies and credit unions incorporated in Australia, is activated
+        by the Australian Government and aims to return deposits within seven days.
+      value:
+        limit: AUD 250,000 per account holder per declared ADI (Banking Act s. 16AG(1); Banking Regulations 2026 s. 11)
+        scheme: Financial Claims Scheme, administered by APRA once activated by the Australian Government
+        covered: 'ADIs incorporated in Australia: banks, building societies, credit unions (APRA)'
+        payout: aim of seven days after activation (APRA)
+        currencies: null
+      fields:
+        limit:
+          amount: 250000
+          currency: AUD
+          per: per account holder, per authorised deposit-taking institution
+      in_force_from: '2026-12-05'
+      subnational: null
+      evidence:
+        - ev-309
+        - ev-310
+        - ev-311
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    cash-limits:
+      status: found
+      summary:
+        Australia has no general limit on cash payments in the Commonwealth statutes read; reporting entities report
+        to AUSTRAC each transfer of physical currency of AUD 10,000 or more. A 2019 bill for an economy-wide cash payment
+        limit (Currency (Restrictions on the Use of Cash) Bill 2019) is not in force; its parliamentary status was not read.
+      value:
+        general_limit: null
+        reporting: 'threshold transaction: physical currency of AUD 10,000 or more (AML/CTF Act s. 5, s. 43)'
+      fields:
+        answer: no-general-limit
+        limit:
+          end: no-general-limit
+          period: 2026
+          coverage: national
+          note: Commonwealth statutes read; AUD 10,000 is a reporting threshold, not a limit
+      in_force_not_later_than: '2026-11-27'
+      subnational: null
+      evidence:
+        - ev-307
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    cash-acceptance:
+      status: found
+      summary:
+        In Australia, notes and coins up to set amounts are legal tender, and the Reserve Bank of Australia states
+        that refusing payment in legal tender is not unlawful and that a provider may set the means of payment before the
+        contract is made. Since 1 January 2026, Australia's Cash Acceptance Regulations require supermarket and motor fuel
+        retailers, other than small business entities that do not share a larger retailer's trade mark, to let consumers pay
+        in cash for in-person payments of AUD 500 or less between 7 am and 9 pm.
+      value:
+        legal_tender: notes (Reserve Bank Act s. 36(1)); coins up to set amounts (Currency Act s. 16)
+        general_duty: 'none (RBA: refusal of legal tender not unlawful; terms set before contract)'
+        sectoral_duty:
+          'supermarket and motor fuel retailers: cash for in-person payments of AUD 500 or less, 7 am to 9 pm;
+          small business entities excluded unless they use a shared registered trade mark; civil penalty 600 penalty units,
+          not applied for the first 6 months (Cash Acceptance Regulations 2025 ss. 6, 9, 12, 16)'
+      fields:
+        answer: no-general-duty
+      in_force_from: '2026-01-01'
+      subnational: null
+      evidence:
+        - ev-301
+        - ev-302
+        - ev-303
+        - ev-304
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    cbdc-status:
+      status: found
+      summary:
+        The Reserve Bank of Australia stated on 3 September 2026 that a report published with the Treasury finds that
+        Australia's retail payment system serves households and businesses well and that there is no clear public interest
+        case for a retail central bank digital currency, consistent with their 2024 joint paper. Australia has not issued
+        a retail digital currency, and no law on one was found in the sources read; the Reserve Bank's wholesale work (Project
+        Acacia) is outside this code.
+      value:
+        'retail CBDC: no clear public interest case (RBA and Treasury, 2026 update); not issued; no statute found; wholesale
+        tokenisation work (Project Acacia, RITS consultation) continues and is not coded here'
+      fields:
+        answer: not-pursued
+      subnational: null
+      evidence:
+        - ev-312
+      independent_sources: 1
+      checked_on: '2026-12-11'
     inflation-10y:
       status: found
       summary:
@@ -194,7 +1293,174 @@ criteria:
         - ev-954
       independent_sources: 1
       checked_on: '2026-12-09'
+    account-opening:
+      status: found
+      summary:
+        Australia has no statutory right to a basic bank account in the sources read. In Australia, basic low-fee accounts
+        and who may have one are set by the banking industry's Banking Code of Practice, which ASIC approved, which binds
+        member banks of the Australian Banking Association as part of their customer contracts, and which ASIC does not enforce;
+        the ACCC authorised the banks to agree on these provisions in 2019.
+      value:
+        statutory_right: none found in the sources read
+        industry_code:
+          Banking Code of Practice (in force 28 February 2025; ASIC-approved; binds ABA members contractually;
+          basic low-fee accounts for eligible customers per ASIC REP 811)
+        eligibility_details: not read (the Code text was not opened)
+      fields:
+        answer: no-general-right
+      subnational: null
+      evidence:
+        - ev-313
+        - ev-314
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    sanctions:
+      parts:
+        targeting-country:
+          status: found
+          summary:
+            Australia is not the target of a sanctions regime in the UK Government's list of regimes or in the US OFAC
+            list of sanctions programmes, both read on 11 December 2026. The UN Security Council lists, the FATF lists and
+            the EU sanctions map were not read for Australia on 11 December 2026, so Australia's status there is not recorded
+            here.
+          value:
+            UN: null
+            EU: null
+            GB: none
+            US: none
+            FATF: null
+          evidence:
+            - ev-318
+            - ev-319
+          independent_sources: 2
+          checked_on: '2026-12-11'
+        applied-by-country:
+          status: found
+          summary:
+            Australia imposes autonomous sanctions under the Autonomous Sanctions Act 2011 and its Regulations, which
+            allow designations for Afghanistan, the DPRK, the former Federal Republic of Yugoslavia, Iran, Libya, Myanmar,
+            Russia, Syria, Zimbabwe and Ukraine and on thematic grounds (weapons of mass destruction, significant cyber incidents,
+            serious human rights abuses, serious corruption), and make it an offence to make assets available to a designated
+            person without a permit. Australia also applies UN sanctions under the Charter of the United Nations Act 1945,
+            named in the AML/CTF Act; the Department of Foreign Affairs and Trade's list of regimes could not be read.
+          value:
+            legal_bases:
+              - Autonomous Sanctions Act 2011
+              - Autonomous Sanctions Regulations 2011
+              - Charter of the United Nations Act 1945 (named in AML/CTF Act s. 64 note; not read)
+            country_designations:
+              - Afghanistan
+              - DPRK
+              - former Federal Republic of Yugoslavia
+              - Iran
+              - Libya
+              - Myanmar
+              - Russia
+              - Syria
+              - Zimbabwe
+              - Ukraine (persons responsible for threats to its sovereignty)
+            thematic_designations:
+              - proliferation of weapons of mass destruction
+              - significant cyber incidents
+              - serious violations or abuses of human rights
+              - serious corruption
+            asset_measure: making assets available to a designated person or entity prohibited without a permit (reg. 14)
+            dfat_regime_list: null
+          in_force_not_later_than: '2025-12-05'
+          evidence:
+            - ev-315
+            - ev-316
+            - ev-317
+          independent_sources: 3
+          checked_on: '2026-12-11'
+      independent_sources: 5
+      checked_on: '2026-12-11'
   privacy-property:
+    financial-reporting:
+      status: found
+      summary:
+        In Australia, reporting entities report to AUSTRAC each transfer of physical currency of AUD 10,000 or more,
+        every international value transfer service they provide, every suspicious matter, and transfers of virtual assets
+        to or from self-hosted wallets whose controller they have not verified; moving monetary instruments of AUD 10,000
+        or more across the border is reported. No central register of all bank accounts in Australia was found in the sources
+        read; automatic exchange of account information (CRS, FATCA) was not read because the tax office's pages refused the
+        request.
+      value:
+        large_cash: AUD 10,000 or more (AML/CTF Act ss. 5, 43)
+        international_value_transfers: reported, no threshold in the Act (s. 46; Rules conditions not read)
+        suspicious_matters: no threshold (s. 41)
+        self_hosted_virtual_asset_transfers: reported where the wallet controller is unverified (s. 46A)
+        cash_at_border: AUD 10,000 or more (s. 53)
+        automatic_exchange: null
+        account_register: none found in the sources read
+      fields:
+        answer: none-found
+      in_force_not_later_than: '2026-11-27'
+      subnational: null
+      evidence:
+        - ev-306
+        - ev-307
+        - ev-308
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    travel-rule:
+      status: found
+      summary:
+        In Australia, since 31 March 2026 (dated from the commencement of the AML/CTF Rules 2025; the commencement
+        of the amending Act's schedule was not matched), an ordering institution in a transfer of value, including a virtual
+        asset transfer, must collect and verify the payer's full name and an identifier (customer number, unique identifier,
+        date and place of birth or address) and the payee's full name and pass them on with tracing information, with no amount
+        threshold in the AML/CTF Rules read. In Australia, for a transfer to a self-hosted virtual asset wallet the information
+        is collected but not passed on, and transfers to or from unverified self-hosted wallets are reported to AUSTRAC.
+      value:
+        threshold: none in the Rules table (s. 8-3)
+        data:
+          payer information (full name plus customer number, unique identifier, date and place of birth or address) and
+          payee full name; tracing information
+        self_hosted: collected, not passed on (item 7; s. 8-8(8)); unverified self-hosted transfers reported (Act s. 46A)
+        legal_basis: AML/CTF Act ss. 63A, 64 to 66A (as added by Act No. 110, 2024); AML/CTF Rules 2025 Part 8
+      fields:
+        answer: all-amounts
+        threshold:
+          end: from-first-unit
+          period: 2026
+          coverage: national
+          note:
+            'AML/CTF Rules 2025 s. 8-3: payer information and payee name with every transfer of value, virtual assets
+            included; no amount in the table'
+      in_force_from: '2026-03-31'
+      subnational: null
+      evidence:
+        - ev-320
+        - ev-321
+        - ev-308
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    data-protection:
+      status: found
+      summary:
+        Australia's Privacy Act 1988 requires APP entities, Commonwealth agencies and organisations (individuals, companies,
+        partnerships, associations and trusts), to comply with the Australian Privacy Principles, but excludes small business
+        operators with an annual turnover of AUD 3,000,000 or less, and its Schedule 2 creates a cause of action in tort for
+        serious invasions of privacy. Australia's State and Territory privacy laws and the regulator's (OAIC) pages were not
+        read.
+      value:
+        federal_law: 'Privacy Act 1988: Australian Privacy Principles (s. 15)'
+        scope:
+          agencies and organisations; small business operators (annual turnover AUD 3,000,000 or less) excluded (ss.
+          6C, 6D)
+        private_action: statutory tort for serious invasions of privacy (Schedule 2)
+        authority: Australian Information Commissioner (OAIC pages refused)
+        state_laws: not read
+      fields:
+        answer: general-law
+      in_force_not_later_than: '2026-06-04'
+      subnational: null
+      evidence:
+        - ev-322
+        - ev-323
+      independent_sources: 1
+      checked_on: '2026-12-11'
     rule-of-law:
       status: found
       summary:
@@ -253,6 +1519,492 @@ criteria:
         - ev-957
       independent_sources: 1
       checked_on: '2026-12-09'
+    expropriation-record:
+      status: found
+      summary:
+        Australia's Constitution gives the Commonwealth Parliament power to acquire property on just terms from any
+        State or person for purposes within its legislative power. No dated taking or freeze of the bank deposits or property
+        of residents in general since 2000 was found in the sources read; targeted asset measures against designated persons
+        under Australia's Autonomous Sanctions Regulations are recorded under sanctions.
+      value: []
+      subnational: null
+      evidence:
+        - ev-324
+        - ev-316
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    court-access:
+      status: found
+      summary:
+        Australia's Constitution gives the High Court original jurisdiction in matters arising under a treaty and in
+        matters in which the Commonwealth or a person suing or being sued on its behalf is a party, among others. Australia's
+        list of investment treaties could not be read because the foreign affairs department's site did not answer, and court
+        language, security for costs and legal aid for foreigners were not read.
+      value:
+        standing:
+          Constitution s. 75 (original jurisdiction of the High Court, including matters under a treaty and suits
+          involving the Commonwealth)
+        court_language: null
+        security_for_costs: null
+        investment_treaties: null
+      in_force_not_later_than: '1977-07-29'
+      subnational: null
+      evidence:
+        - ev-325
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    foreign-ownership:
+      status: found
+      summary:
+        In Australia, a foreign person, which includes an individual who is not ordinarily resident (a non-citizen
+        present for fewer than 200 of the last 12 months or with a time-limited stay), must give notice before acquiring an
+        interest in Australian land where the threshold test is met, and the Foreign Investment Review Board states that foreign
+        investors generally need to notify before acquiring residential land regardless of value. Australia's Foreign Investment
+        Review Board states that from 1 April 2025 to 30 June 2029 foreign investors, including temporary residents, are generally
+        prohibited from purchasing established dwellings, with limited exceptions, and that policy channels foreign investment
+        into new dwellings.
+      value:
+        residential_land:
+          notifiable action for foreign persons (FATA ss. 47(2)(c), 81, 82); notification generally regardless
+          of value (FIRB)
+        established_dwellings:
+          generally prohibited for foreign investors from 2025-04-01 to 2029-06-30, limited exceptions
+          (FIRB); legal instrument for the ban not read
+        foreign_person:
+          'individual not ordinarily resident in Australia (FATA s. 4, s. 5: 200 days in 12 months and no time
+          limit on stay)'
+        state_surcharges: not read
+      fields:
+        answer: permit-required
+      in_force_from:
+        established-dwellings-ban: '2025-04-01'
+      in_force_not_later_than: '2025-12-05'
+      subnational: null
+      evidence:
+        - ev-326
+        - ev-327
+        - ev-328
+      independent_sources: 3
+      checked_on: '2026-12-11'
+  residency:
+    free-movement:
+      status: found
+      summary:
+        Australia grants a right to live and work without applying for a skilled or family visa to New Zealand citizens,
+        who receive a Special Category visa, usually on arrival and free of charge, for as long as they stay New Zealand citizens;
+        Australia belongs to no wider free-movement area in the sources read. In Australia, citizens of Austria, Germany,
+        Spain, Switzerland, the United Kingdom and every other EU and EEA state may apply for a free eVisitor visa with stays
+        of up to 3 months per entry, and US citizens for an Electronic Travel Authority (AUD 20 app service fee), neither
+        of which permits work for an Australian employer according to the eVisitor page.
+      value:
+        US:
+          no free-movement right; Electronic Travel Authority, stays up to 3 months at a time, AUD 20 app service fee (Home
+          Affairs)
+        GB: no free-movement right; eVisitor for British citizens, free, 12 months validity, up to 3 months per entry
+        DE: no free-movement right; eVisitor, free, up to 3 months per entry
+        AT: no free-movement right; eVisitor, free, up to 3 months per entry
+        CH: no free-movement right; eVisitor, free, up to 3 months per entry
+        ES: no free-movement right; eVisitor, free, up to 3 months per entry
+        EU-EEA-CH: no free-movement right; eVisitor for all EU states, Iceland, Liechtenstein, Norway and Switzerland
+        NZ:
+          'Special Category visa (subclass 444): stay, work and study for as long as a New Zealand citizen; free; ceases
+          on departure'
+        AU: not applicable (own nationals)
+        all: 'other nationals: visa required (not read in detail)'
+      scope:
+        - passport
+      in_force_not_later_than: '2026-11-28'
+      subnational: null
+      evidence:
+        - ev-329
+        - ev-330
+        - ev-331
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    routes:
+      status: found
+      summary:
+        In Australia, foreign workers with an Australian employer usually need employer sponsorship and nomination,
+        such as the temporary Skills in Demand visa (subclass 482) or the permanent Employer Nomination Scheme visa (subclass
+        186), while New Zealand citizens may live and work under the Special Category visa. In Australia, the Business Innovation
+        and Investment Program for business owners and investors closed to new applications on 31 July 2024, the National
+        Innovation visa (subclass 858) is a permanent visa for exceptionally talented migrants with a nominator of national
+        reputation, no visa for remote work for a foreign employer was found, and no retirement visa open to new applicants
+        was found in the sources read.
+      value:
+        US:
+          employed:
+            'employer-sponsored: Skills in Demand visa (subclass 482, temporary, approved sponsor and nomination);
+            Employer Nomination Scheme (subclass 186, permanent)'
+          remote:
+            no remote-work or digital nomad visa found; eVisitor and ETA are not work visas for an Australian employer
+            (Home Affairs); remote work for a foreign employer on a visitor visa not addressed on the pages read
+          self-employed:
+            Business Innovation and Investment Program closed to new applications on 2024-07-31; National Innovation
+            visa (subclass 858) for exceptional talent with a nominator
+          savings-pension:
+            no retirement visa open to new applicants found (Investor Retirement subclass 405 listing page
+            answered HTTP 404 at the URL listed by Home Affairs)
+        GB:
+          employed:
+            'employer-sponsored: Skills in Demand visa (subclass 482, temporary, approved sponsor and nomination);
+            Employer Nomination Scheme (subclass 186, permanent)'
+          remote:
+            no remote-work or digital nomad visa found; eVisitor and ETA are not work visas for an Australian employer
+            (Home Affairs); remote work for a foreign employer on a visitor visa not addressed on the pages read
+          self-employed:
+            Business Innovation and Investment Program closed to new applications on 2024-07-31; National Innovation
+            visa (subclass 858) for exceptional talent with a nominator
+          savings-pension:
+            no retirement visa open to new applicants found (Investor Retirement subclass 405 listing page
+            answered HTTP 404 at the URL listed by Home Affairs)
+        DE:
+          employed:
+            'employer-sponsored: Skills in Demand visa (subclass 482, temporary, approved sponsor and nomination);
+            Employer Nomination Scheme (subclass 186, permanent)'
+          remote:
+            no remote-work or digital nomad visa found; eVisitor and ETA are not work visas for an Australian employer
+            (Home Affairs); remote work for a foreign employer on a visitor visa not addressed on the pages read
+          self-employed:
+            Business Innovation and Investment Program closed to new applications on 2024-07-31; National Innovation
+            visa (subclass 858) for exceptional talent with a nominator
+          savings-pension:
+            no retirement visa open to new applicants found (Investor Retirement subclass 405 listing page
+            answered HTTP 404 at the URL listed by Home Affairs)
+        AT:
+          employed:
+            'employer-sponsored: Skills in Demand visa (subclass 482, temporary, approved sponsor and nomination);
+            Employer Nomination Scheme (subclass 186, permanent)'
+          remote:
+            no remote-work or digital nomad visa found; eVisitor and ETA are not work visas for an Australian employer
+            (Home Affairs); remote work for a foreign employer on a visitor visa not addressed on the pages read
+          self-employed:
+            Business Innovation and Investment Program closed to new applications on 2024-07-31; National Innovation
+            visa (subclass 858) for exceptional talent with a nominator
+          savings-pension:
+            no retirement visa open to new applicants found (Investor Retirement subclass 405 listing page
+            answered HTTP 404 at the URL listed by Home Affairs)
+        CH:
+          employed:
+            'employer-sponsored: Skills in Demand visa (subclass 482, temporary, approved sponsor and nomination);
+            Employer Nomination Scheme (subclass 186, permanent)'
+          remote:
+            no remote-work or digital nomad visa found; eVisitor and ETA are not work visas for an Australian employer
+            (Home Affairs); remote work for a foreign employer on a visitor visa not addressed on the pages read
+          self-employed:
+            Business Innovation and Investment Program closed to new applications on 2024-07-31; National Innovation
+            visa (subclass 858) for exceptional talent with a nominator
+          savings-pension:
+            no retirement visa open to new applicants found (Investor Retirement subclass 405 listing page
+            answered HTTP 404 at the URL listed by Home Affairs)
+        ES:
+          employed:
+            'employer-sponsored: Skills in Demand visa (subclass 482, temporary, approved sponsor and nomination);
+            Employer Nomination Scheme (subclass 186, permanent)'
+          remote:
+            no remote-work or digital nomad visa found; eVisitor and ETA are not work visas for an Australian employer
+            (Home Affairs); remote work for a foreign employer on a visitor visa not addressed on the pages read
+          self-employed:
+            Business Innovation and Investment Program closed to new applications on 2024-07-31; National Innovation
+            visa (subclass 858) for exceptional talent with a nominator
+          savings-pension:
+            no retirement visa open to new applicants found (Investor Retirement subclass 405 listing page
+            answered HTTP 404 at the URL listed by Home Affairs)
+        EU-EEA-CH:
+          employed:
+            'employer-sponsored: Skills in Demand visa (subclass 482, temporary, approved sponsor and nomination);
+            Employer Nomination Scheme (subclass 186, permanent)'
+          remote:
+            no remote-work or digital nomad visa found; eVisitor and ETA are not work visas for an Australian employer
+            (Home Affairs); remote work for a foreign employer on a visitor visa not addressed on the pages read
+          self-employed:
+            Business Innovation and Investment Program closed to new applications on 2024-07-31; National Innovation
+            visa (subclass 858) for exceptional talent with a nominator
+          savings-pension:
+            no retirement visa open to new applicants found (Investor Retirement subclass 405 listing page
+            answered HTTP 404 at the URL listed by Home Affairs)
+        all:
+          employed:
+            'employer-sponsored: Skills in Demand visa (subclass 482, temporary, approved sponsor and nomination);
+            Employer Nomination Scheme (subclass 186, permanent)'
+          remote:
+            no remote-work or digital nomad visa found; eVisitor and ETA are not work visas for an Australian employer
+            (Home Affairs); remote work for a foreign employer on a visitor visa not addressed on the pages read
+          self-employed:
+            Business Innovation and Investment Program closed to new applications on 2024-07-31; National Innovation
+            visa (subclass 858) for exceptional talent with a nominator
+          savings-pension:
+            no retirement visa open to new applicants found (Investor Retirement subclass 405 listing page
+            answered HTTP 404 at the URL listed by Home Affairs)
+        NZ:
+          all: 'Special Category visa: live, work and study without sponsorship (Home Affairs)'
+        AU:
+          all: not applicable (own nationals)
+      scope:
+        - passport
+        - livelihood
+      in_force_not_later_than: '2026-11-28'
+      subnational: null
+      evidence:
+        - ev-332
+        - ev-333
+        - ev-334
+        - ev-335
+        - ev-329
+        - ev-331
+      independent_sources: 6
+      checked_on: '2026-12-11'
+    investor-routes:
+      status: found
+      summary:
+        Australia closed its Business Innovation and Investment Program, including the Investor and Significant Investor
+        streams, permanently to new applications on 31 July 2024, and the Department of Home Affairs continues to process
+        applications made before that date. No other residence route based on an investment amount and no citizenship by investment
+        was found in the sources read; Australian citizenship by application requires permanent residence and a period of
+        residence.
+      value:
+        all:
+          'no investor route open to new applicants (BIIP closed 2024-07-31); citizenship by investment: none in the Citizenship
+          Act s. 21 as read'
+        AU: not applicable (own nationals)
+      fields:
+        answer: none
+      scope:
+        - passport
+      in_force_from: '2024-07-31'
+      subnational: null
+      evidence:
+        - ev-334
+        - ev-337
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    tax-residency-test:
+      status: found
+      summary:
+        "In Australia, tax residence does not depend on citizenship: an individual is a resident who resides in Australia,
+        whose domicile is in Australia unless the permanent place of abode is outside it, or who is present for more than
+        half of the income year unless the usual place of abode is outside Australia and there is no intention to take up
+        residence. Australia's tax office pages on these tests could not be read."
+      value:
+        all:
+          tests:
+            - resides in Australia (ordinary concepts)
+            - domicile in Australia unless permanent place of abode outside Australia
+            - present more than half of the income year unless usual place of abode outside and no intention to take up residence
+            - member of listed Commonwealth superannuation schemes, spouse or child under 16
+          citizenship: not a test (ITAA 1936 s. 6(1))
+          source: ITAA 1936 s. 6(1)
+        AU:
+          tests: same tests; citizenship is not a test
+      scope:
+        - passport
+      in_force_not_later_than: '2026-10-01'
+      subnational: null
+      evidence:
+        - ev-336
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    permanent-residence:
+      status: found
+      summary:
+        In Australia, permanent residence is granted through permanent visa classes rather than after a set number
+        of years, such as the Employer Nomination Scheme visa for nominated skilled workers, the National Innovation visa
+        for exceptional talent and the permanent partner visas for partners of citizens, permanent residents and eligible
+        New Zealand citizens. In Australia, a permanent resident who travels after the visa's travel facility ends needs a
+        Resident Return visa, which gives a 5-year travel facility after at least 2 years of presence in the last 5 years.
+      value:
+        all:
+          general: no route by length of residence alone found in the sources read
+          skilled-worker: 'Employer Nomination Scheme (subclass 186): nominated by an Australian employer, permanent'
+          self-employed: BIIP closed 2024-07-31; National Innovation visa (subclass 858) for exceptional talent
+          family-of-citizen:
+            permanent partner visas (801, 100) for partners of citizens, permanent residents and eligible
+            New Zealand citizens
+          blue-card: null
+          eu-long-term: null
+        AU:
+          all: not applicable (own nationals)
+      scope:
+        - passport
+        - route
+      in_force_not_later_than: '2026-11-28'
+      subnational: null
+      evidence:
+        - ev-333
+        - ev-335
+        - ev-341
+        - ev-340
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    citizenship:
+      status: found
+      summary:
+        In Australia, a permanent resident may become a citizen by application after 4 years of lawful presence in
+        Australia immediately before applying, including 12 months as a permanent resident, with absences of up to 12 months
+        in total (and up to 90 days in the last year) counted as presence. In Australia, the applicant must also have a basic
+        knowledge of English and adequate knowledge of Australia, be likely to reside in or keep a close association with
+        Australia, and be of good character.
+      value:
+        all:
+          years:
+            4 years of presence, the last 12 months as a permanent resident (Australian Citizenship Act 2007 s. 22(1));
+            absences up to 12 months in total, up to 90 days in the last year (s. 22(1A), (1B))
+          language: basic knowledge of English (s. 21(2)(e))
+          test: adequate knowledge of Australia and of citizenship (s. 21(2)(f))
+          other: permanent resident; likely to reside or keep a close association; good character (s. 21(2))
+          fee: null
+        AU: not applicable (own nationals)
+      fields:
+        years:
+          value: 4
+          period: 2026
+          coverage: national
+          scope_key: all
+          note: 4 years of presence before applying, the last 12 months as a permanent resident
+      scope:
+        - passport
+      in_force_not_later_than: '2026-06-04'
+      subnational: null
+      evidence:
+        - ev-337
+        - ev-338
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    dual-citizenship:
+      status: found
+      summary:
+        "Australia allows multiple citizenships: the conditions for citizenship by application in Australia's Citizenship
+        Act include no renunciation of another nationality, and an amending Act repealed section 17 of the Australian Citizenship
+        Act 1948 from 4 April 2002. Whether an applicant keeps a former nationality depends on that state's law, which was
+        not read."
+      value:
+        all:
+          "permitted: no renunciation condition in Australian Citizenship Act 2007 s. 21(2) as read; loss of the other
+          nationality depends on that state's law (not read)"
+        AU: s. 17 of the 1948 Act repealed from 2002-04-04 (No. 5, 2002); the content of the repealed section was not read
+      fields:
+        answer: permitted
+      scope:
+        - passport
+      in_force_from: '2002-04-04'
+      subnational: null
+      evidence:
+        - ev-337
+        - ev-339
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    passport-reach:
+      status: found
+      summary:
+        "For holders of a passport of Australia, the destination authorities read state: GB allows application for
+        an electronic travel authorisation for visits of up to 6 months; the Schengen area and the other states applying Regulation
+        (EU) 2018/1806 require no visa for stays of up to 90 days in any 180-day period; HK grants 90 days visa-free; AE lists
+        Australia as visa free; SG does not list Australia among visa-required countries; ZA lists Australia as exempt for
+        90 days; CA exempts Australians from the visa but requires an electronic travel authorization by air; CN allowed 30
+        days visa-free until 31 December 2026 (a reported extension was not read at the issuer); and the US lists Australia
+        in its Visa Waiver Program (CFR edition of 1 January 2023, a weak date: later amendments to be re-read on govinfo).
+        For holders of a passport of Australia, New Zealand's rules could not be read on 11 December 2026."
+      value:
+        GB: ETA required; visits of up to 6 months
+        schengen:
+          no visa for stays of up to 90 days in any 180-day period (Regulation (EU) 2018/1806 Annex II); ETIAS not
+          in operation as recorded in the shared EU record (eu/etias)
+        AT: no visa (Schengen; Regulation (EU) 2018/1806 Annex II)
+        CH: no visa (Regulation (EU) 2018/1806 applies to Switzerland)
+        DE: no visa (Schengen; Regulation (EU) 2018/1806 Annex II)
+        ES: no visa (Schengen; Regulation (EU) 2018/1806 Annex II)
+        HK: no visa; 90 days
+        AE: visa free (length of stay not stated on the page read)
+        SG: no visa (not on the visa-required list)
+        ZA: visa exempt; 90 days
+        CA: visa exempt (IRPR Schedule 1.1); eTA required when arriving by air
+        CN:
+          visa-free entry up to 30 days until 2026-12-31 (consulate notice of November 2025); a later extension was not
+          read at the issuer
+        US: Visa Waiver Program designated country; ESTA travel authorization (8 CFR 217.2, 1-1-23 edition)
+        NZ: null
+      details:
+        shared_eu:
+          eu/etias:
+            In the EU, Regulation (EU) 2018/1240 creates ETIAS, a travel authorisation for visa-exempt third-country
+            nationals such as US and British citizens, with a fee of EUR 20 in the consolidated text; it has been in force
+            since 9 October 2018 but applies only from a start date the Commission has yet to set, and the Commission states
+            that ETIAS is not in operation. For six months after the start, use is optional, followed by a six-month grace
+            period.
+      scope:
+        - destination
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-348
+        - ev-349
+        - ev-350
+        - ev-351
+        - ev-352
+        - ev-353
+        - ev-354
+        - ev-355
+        - ev-356
+        - ev-eu-053
+        - ev-eu-054
+        - ev-eu-055
+        - ev-eu-056
+        - ev-eu-057
+      shared_from:
+        - eu/etias
+      independent_sources: 12
+      checked_on: '2026-12-11'
+    family-reunification:
+      status: found
+      summary:
+        In Australia, an Australian citizen, permanent resident or eligible New Zealand citizen may sponsor a partner,
+        and an eligible parent may sponsor a child under the Child visa. In Australia, parents of settled residents may apply
+        for a Parent visa if they meet the balance of family test and have a sponsor or an Assurance of Support, and these
+        applications are capped and queued because demand exceeds the places available each year.
+      value:
+        all:
+          'sponsored by an Australian citizen, permanent resident or eligible New Zealand citizen: partner (820/801 in
+          Australia, 309/100 outside); child (101, sponsored by an eligible parent); parent (103: balance of family test,
+          sponsor or Assurance of Support, capped and queued); fees not transcribed'
+        AU: 'as sponsor: citizens, with permanent residents and eligible New Zealand citizens'
+      scope:
+        - passport
+      in_force_not_later_than: '2026-11-28'
+      subnational: null
+      evidence:
+        - ev-341
+        - ev-342
+        - ev-346
+        - ev-347
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    partner-residence:
+      status: found
+      summary:
+        In Australia, marriage is the union of 2 people, so same-sex spouses are spouses for partner visas, and the
+        Migration Regulations note that a de facto partner may be of the same or a different sex. In Australia, an applicant
+        claiming a de facto relationship for a partner visa must have been in it for at least 12 months before applying, unless
+        compelling and compassionate circumstances exist or the relationship is registered under a State or Territory law.
+      value:
+        all:
+          married:
+            'spouse of an Australian citizen, permanent resident or eligible New Zealand citizen: partner visas (Home
+            Affairs; Migration Regulations reg. 1.15A)'
+          same-sex: 'as married (Marriage Act 1961 s. 5(1): union of 2 people); de facto partners of the same sex as unmarried'
+          unmarried: 'de facto partner: at least 12 months in the relationship before applying (reg. 2.03A(3))'
+          registered: 'relationship registered under a State or Territory law: 12-month requirement does not apply (reg. 2.03A(5))'
+      scope:
+        - passport
+        - partnership
+      in_force_not_later_than: '2026-11-28'
+      subnational: null
+      evidence:
+        - ev-343
+        - ev-344
+        - ev-345
+        - ev-341
+      independent_sources: 3
+      checked_on: '2026-12-11'
   living:
     price-level:
       status: found
@@ -403,6 +2155,51 @@ criteria:
         - ev-966
       independent_sources: 1
       checked_on: '2026-12-09'
+    health-access:
+      status: found
+      summary:
+        In Australia, Medicare benefits are paid to eligible persons, defined by the Health Insurance Act 1973 as Australian
+        residents (persons residing in Australia who are citizens, permanent visa holders, New Zealand citizens lawfully present,
+        or temporary visa holders who have applied for a permanent visa and have a citizen or permanent-resident spouse, parent
+        or child or an authority to work) and eligible overseas representatives, plus classes of temporary visa holders named
+        by Ministerial Order under section 6. In Australia, visitors covered by a reciprocal health care agreement are treated
+        as eligible persons during their stay; Services Australia lists agreements with Belgium, Finland, Italy (for 6 months),
+        Malta, the Netherlands, New Zealand, Norway, Ireland, Slovenia, Sweden and the United Kingdom, covering medically
+        necessary care, and the Department of Home Affairs states that other visitors are not eligible and that visa condition
+        8501 requires adequate health insurance.
+      value:
+        AU: Medicare as an Australian resident (citizen residing in Australia) (Health Insurance Act 1973 s. 3(1))
+        GB:
+          Medicare as an Australian resident with a permanent visa (or as a temporary visa holder who has applied for a
+          permanent visa and has an authority to work or a citizen or permanent-resident spouse, parent or child); as a visitor,
+          treatment under the reciprocal health care agreement with the United Kingdom, medically necessary care under Medicare
+          (s. 7; Services Australia list)
+        US:
+          Medicare as an Australian resident with a permanent visa, or as a temporary visa holder who has applied for a
+          permanent visa and has an authority to work or a citizen or permanent-resident spouse, parent or child, or under
+          a Ministerial Order for listed temporary visas; no reciprocal agreement with the United States in the list read;
+          otherwise a private patient bearing the costs, and many temporary visas carry condition 8501 (adequate health insurance)
+        DE: as for US; no reciprocal agreement with Germany in the list read
+        AT: as for US; no reciprocal agreement with Austria in the list read
+        CH: as for US; no reciprocal agreement with Switzerland in the list read
+        ES: as for US; no reciprocal agreement with Spain in the list read
+        all:
+          'Medicare for Australian residents as defined in s. 3(1) (including New Zealand citizens lawfully present in
+          Australia), eligible overseas representatives, temporary visa holders named by Ministerial Order (s. 6) and visitors
+          under reciprocal agreements (s. 7); others are treated as private patients; reciprocal health care agreements (Services
+          Australia list): Belgium, Finland, Italy (6 months), Malta, the Netherlands, New Zealand, Norway, Ireland, Slovenia,
+          Sweden and the United Kingdom; no EU-EEA-CH key because coverage differs by member State'
+      scope:
+        - passport
+      in_force_not_later_than: '2026-11-04'
+      subnational: null
+      evidence:
+        - ev-501
+        - ev-502
+        - ev-1113
+        - ev-504
+      independent_sources: 3
+      checked_on: '2026-12-11'
     health-indicators:
       status: found
       summary:
@@ -465,6 +2262,166 @@ criteria:
         - ev-970
       independent_sources: 1
       checked_on: '2026-12-09'
+    schools:
+      parts:
+        compulsory-years:
+          status: found
+          summary:
+            In Australia, compulsory schooling is set by the States and Territories; in the four read it starts between
+            5 years 6 months and 6 years 6 months and ends between 16 and 18. In Australia, Victoria requires enrolment or
+            registered home schooling from 6 to 17, Queensland from 6 years 6 months to under 16 (or completion of year 10)
+            followed by a compulsory participation phase in education or training until a listed certificate, two years of
+            eligible options or age 17, Western Australia from the beginning of the year a child reaches 5 years 6 months
+            until the end of the year the child reaches 17 years 6 months or turns 18, and New South Wales from 6 until the
+            completion of Year 10 or age 17, whichever first, with full-time approved education or training or (from 15) paid
+            work required after Year 10 until 17.
+          value:
+            start_age: 5 years 6 months to 6 years 6 months (four States read)
+            end_age: 16 to 18 (four States read; Queensland and New South Wales add a participation phase to 17 at most)
+            federal_rule: none searched; the three rules read are State statutes
+          in_force_not_later_than: '2026-05-01'
+          subnational:
+            start-age:
+              units: States and Territories
+              units_total: 8
+              units_read:
+                - QLD
+                - VIC
+                - WA
+                - NSW
+              year: 2026
+              basis: read
+              measure: age at which compulsory schooling starts
+              low:
+                value: 5 years 6 months
+                unit: WA
+                evidence:
+                  - ev-511
+              high:
+                value: 6 years 6 months
+                unit: QLD
+                evidence:
+                  - ev-508
+              values:
+                - unit: VIC
+                  value: '6'
+                  evidence:
+                    - ev-505
+                - unit: QLD
+                  value: 6 years 6 months
+                  evidence:
+                    - ev-508
+                - unit: WA
+                  value: 5 years 6 months (from the beginning of the year in which the child reaches that age)
+                  evidence:
+                    - ev-511
+                - unit: NSW
+                  value: '6'
+                  evidence:
+                    - ev-1142
+              note: four States read; not a full range
+            end-age:
+              units: States and Territories
+              units_total: 8
+              units_read:
+                - QLD
+                - VIC
+                - WA
+                - NSW
+              year: 2026
+              basis: read
+              measure: age at which compulsory schooling ends
+              low:
+                value: 16 (or year 10)
+                unit: QLD
+                evidence:
+                  - ev-508
+              high:
+                value: 17 years 6 months (end of that year) or 18
+                unit: WA
+                evidence:
+                  - ev-511
+              values:
+                - unit: VIC
+                  value: '17'
+                  evidence:
+                    - ev-505
+                - unit: QLD
+                  value: under 16 or completion of year 10; then a compulsory participation phase ending at 17 at the latest
+                  evidence:
+                    - ev-508
+                - unit: WA
+                  value: end of the year in which the child reaches 17 years 6 months, or 18 if earlier
+                  evidence:
+                    - ev-511
+                - unit: NSW
+                  value:
+                    completion of Year 10 or 17, whichever first; after Year 10 and below 17, full-time approved education
+                    or training or (from 15) paid work
+                  evidence:
+                    - ev-1142
+              note: four States read; not a full range
+          evidence:
+            - ev-505
+            - ev-508
+            - ev-511
+            - ev-1142
+          independent_sources: 4
+          checked_on: '2026-12-11'
+        foreign-children:
+          status: found
+          summary:
+            In Australia, a school providing a course to a student-visa holder must be registered for that course and
+            location under the federal Education Services for Overseas Students Act 2000, which keeps the CRICOS register.
+            In Australia, Victoria makes Government school instruction free for students under 20 except overseas students
+            (holders of a visa allowing study in Victoria), who pay application and tuition fees set by Ministerial Order,
+            and Queensland enrols an overseas student at a State school for the period in the registered provider's confirmation
+            of enrolment.
+          value:
+            federal:
+              provider of a course to an overseas student (student-visa holder) must be registered for the course and
+              location; offence with 2 years' imprisonment (ESOS Act s. 8); CRICOS register (s. 14A)
+            VIC:
+              free instruction under 20 does not apply to overseas students (s. 2.2.4(2)); overseas students pay application
+              and tuition fees under a Minister's Order (ss. 2.2.8, 2.2.9)
+            QLD: overseas student enrolled at a State school for the period in the confirmation of enrolment (s. 156A)
+          in_force_not_later_than: '2026-10-17'
+          subnational:
+            units: States and Territories
+            units_total: 8
+            units_read:
+              - QLD
+              - VIC
+            year: null
+            basis: read
+            measure: school admission and fees for children without permanent status
+            values:
+              - unit: VIC
+                value: overseas students (visa allowing study) excluded from free instruction; fees by Minister's Order
+                evidence:
+                  - ev-506
+              - unit: QLD
+                value: overseas students enrolled for the period of the confirmation of enrolment
+                evidence:
+                  - ev-510
+            note: two States read; no range can be stated
+          evidence:
+            - ev-506
+            - ev-510
+            - ev-513
+          independent_sources: 3
+          checked_on: '2026-12-11'
+        language-of-instruction:
+          status: not_found
+          summary:
+            In Australia, no provision naming a language of instruction was found in the State education Acts read;
+            Victoria's Act lists English among the learning areas of free instruction and requires teachers to show competence
+            in English for registration, which is not a rule on the language of instruction.
+          value: null
+          independent_sources: 0
+          checked_on: '2026-12-11'
+      independent_sources: 5
+      checked_on: '2026-12-11'
     school-outcomes:
       status: found
       summary:
@@ -511,6 +2468,186 @@ criteria:
         - ev-971
       independent_sources: 1
       checked_on: '2026-12-09'
+    international-schools:
+      status: found
+      summary:
+        In Australia, schools are registered by the States; Victoria's Education and Training Reform Act 2006 lets
+        the Victorian Registration and Qualifications Authority register non-Government schools that meet prescribed minimum
+        standards. In Australia, a school teaching student-visa holders must also be registered for each course and location
+        on the federal CRICOS register under the Education Services for Overseas Students Act 2000; no register of international
+        schools as such was found.
+      value:
+        exist: null
+        federal: CRICOS registration for any provider offering courses to student-visa holders (ESOS Act ss. 8, 14A)
+        VIC:
+          registration of non-Government schools by the Victorian Registration and Qualifications Authority against minimum
+          standards (ETRA 2006 s. 4.3.1)
+      in_force_not_later_than: '2026-10-17'
+      subnational:
+        units: States and Territories
+        units_total: 8
+        units_read:
+          - VIC
+        year: null
+        basis: read
+        measure: State registration of non-Government schools
+        values:
+          - unit: VIC
+            value: registration of non-Government schools against prescribed minimum standards
+            evidence:
+              - ev-507
+        note: one State read; no range can be stated
+      evidence:
+        - ev-507
+        - ev-513
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    home-education:
+      status: found
+      summary:
+        In Australia, home education is regulated by the States and Territories and is a lawful way to meet compulsory
+        schooling in the three read, each with registration. In Australia, Victoria lets a parent register the child for home
+        schooling in accordance with the regulations, Queensland disapplies the school attendance duty for a child provisionally
+        registered or registered for home education (eligible from 5 years 6 months until the end of the year the child turns
+        18), and Western Australia registers a parent as the child's home educator on application. In Australia, New South
+        Wales lets the parent meet the schooling duty by having the child registered for home schooling by the Minister, on
+        conditions that provide for instruction meeting the minimum curriculum, for up to 2 years at a time.
+      value: legal in the four States read (VIC, QLD, WA, NSW), with registration
+      fields:
+        answer: permitted
+      in_force_not_later_than: '2026-05-01'
+      subnational:
+        units: States and Territories
+        units_total: 8
+        units_read:
+          - QLD
+          - VIC
+          - WA
+          - NSW
+        year: null
+        basis: read
+        measure: conditions for home education
+        values:
+          - unit: VIC
+            value: legal; registration for home schooling under the regulations
+            evidence:
+              - ev-505
+          - unit: QLD
+            value: legal; provisional registration (60 days) and registration with the chief executive
+            evidence:
+              - ev-509
+          - unit: WA
+            value: legal; parent registered as home educator on application
+            evidence:
+              - ev-512
+          - unit: NSW
+            value:
+              legal; registration by the Minister, conditions incl. minimum curriculum, up to 2 years (Education Act 1990
+              ss. 22, 72, 73)
+            evidence:
+              - ev-1143
+        note: four States read; no range can be stated
+      evidence:
+        - ev-505
+        - ev-509
+        - ev-512
+        - ev-1143
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    childcare:
+      status: found
+      summary:
+        In Australia, no text read gives a claim to a childcare place; the federal child care subsidy under A New Tax
+        System (Family Assistance) Act 1999 pays part of the fees for sessions at approved services for resident families,
+        with at least 72 subsidised hours a fortnight per child (the 3 day guarantee, in force since 1 January 2026) and a
+        subsidy percentage of 90 % up to an indexed income threshold stated in the Act as AUD 80,000. In Australia, Victoria
+        offers Free Kinder in funded 3-Year-Old and 4-Year-Old Kinder programs at participating services (5 to 15 hours for
+        three-year-olds, 15 hours or more for four-year-olds), and Queensland states that kindy is free for 15 hours a week,
+        40 weeks a year, for children aged at least 4 by 30 June.
+      value:
+        entitlement_from_age: null
+        federal:
+          child care subsidy for an FTB or regular care child aged 13 or under (not in secondary school) at an approved
+          service, where the parent or partner is an Australian resident or special category visa holder residing in Australia
+          (ss. 85BA, 85BB); at least 72 subsidised hours a fortnight (Sch. 2 cl. 11(1A)); 90 % up to the lower income threshold
+          (Sch. 2 cl. 3)
+        VIC:
+          Free Kinder in funded 3-Year-Old and 4-Year-Old Kinder programs at participating services, no citizenship or
+          CCS condition (vic.gov.au)
+        QLD: free kindy 15 hours a week, 40 weeks a year, child at least 4 by 30 June (Department of Education page)
+      in_force_from:
+        ccs-three-day-guarantee: '2026-01-01'
+      in_force_not_later_than: '2026-11-27'
+      subnational:
+        units: States and Territories
+        units_total: 8
+        units_read:
+          - QLD
+          - VIC
+        year: 2026
+        basis: read
+        measure: free State kindergarten programmes
+        values:
+          - unit: VIC
+            value: Free Kinder at participating services for funded 3-Year-Old and 4-Year-Old Kinder
+            evidence:
+              - ev-516
+          - unit: QLD
+            value: free kindy 15 hours a week for 40 weeks for children at least 4 by 30 June
+            evidence:
+              - ev-517
+        note: two States read; no range can be stated
+      evidence:
+        - ev-514
+        - ev-515
+        - ev-516
+        - ev-517
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    child-benefits:
+      status: found
+      summary:
+        In Australia, family tax benefit under A New Tax System (Family Assistance) Act 1999 is paid for an FTB child
+        to an individual who is an Australian resident (a citizen, permanent visa holder or protected special category visa
+        holder residing in Australia), a special category visa holder residing in Australia, or the holder of listed visas,
+        where the income-tested rate is above nil. In Australia, the Part A child rates are set in Schedule 1 and indexed
+        each 1 July, and the Part A rate is nil during a newly arrived resident's waiting period of 52 weeks for most new
+        permanent visa holders. In Australia, from 1 July 2026 Services Australia pays FTB Part A at a maximum of AUD 235.48
+        per child per fortnight for a child aged 0 to 12 and AUD 306.46 for a child aged 13 to 15 or 16 to 19 in study, and
+        a base rate of AUD 75.60, reduced by an income test, plus a yearly supplement of up to AUD 970.90 per child for 2026-27.
+      value:
+        AU:
+          family tax benefit for an Australian citizen residing in Australia with an FTB child; from 1 July 2026 maximum
+          AUD 235.48 (child 0 to 12) or AUD 306.46 (13 to 19 in study) per child per fortnight, base AUD 75.60, income-tested;
+          supplement up to AUD 970.90 a year (2026-27)
+        US:
+          family tax benefit as an Australian resident only with a permanent visa (Part A rate nil during the newly arrived
+          resident's waiting period of 52 weeks, with listed exceptions) or with a visa listed for special benefit or the
+          Pacific Australia Labour Mobility scheme; a temporary visa otherwise does not give eligibility in the texts read
+        GB: as for US
+        DE: as for US
+        AT: as for US
+        CH: as for US
+        ES: as for US
+        all:
+          "Australian residents (citizens, permanent visa holders, protected special category visa holders residing in
+          Australia), special category visa holders residing in Australia and holders of listed visas (s. 21(1)); rate income-tested;
+          Part A nil during the newly arrived resident's waiting period (s. 61AA); indexed rates from 1 July 2026: maximum
+          AUD 235.48 or 306.46 per child per fortnight by age, base AUD 75.60; lower income free area AUD 69,131 a year (DSS
+          guide)"
+      scope:
+        - passport
+      in_force_not_later_than: '2026-11-27'
+      subnational: null
+      evidence:
+        - ev-518
+        - ev-519
+        - ev-520
+        - ev-521
+        - ev-1111
+        - ev-1112
+      independent_sources: 4
+      checked_on: '2026-12-11'
     climate-zones:
       status: found
       summary:
@@ -667,6 +2804,36 @@ criteria:
         - ev-975
       independent_sources: 1
       checked_on: '2026-12-09'
+    languages:
+      status: found
+      summary:
+        In Australia, no provision designating an official language was found in the federal texts read; the Department
+        of Home Affairs calls English the national language, and the Australian Citizenship Act 2007 requires a basic knowledge
+        of the English language for citizenship by conferral under the general rule. In Australia, the Department of Home
+        Affairs provides the TIS National interpreting service, states that the Multicultural Access and Equity policy requires
+        federal agencies and funded providers to use certified interpreters when needed, and offers free interpreting with
+        eligible non-government services to limited English speakers eligible for Medicare.
+      value:
+        official_language:
+          none designated in the texts read; English called the national language by the Department of Home
+          Affairs
+        accepted_by_authorities:
+          - English
+          - certified interpreters used by federal agencies and funded providers when needed (Multicultural Access and Equity
+            policy, as stated by TIS National)
+        citizenship: basic knowledge of English (Australian Citizenship Act 2007 s. 21(2)(e))
+        sign_language: null
+      details:
+        authority_languages:
+          - code: en
+      in_force_not_later_than: '2026-06-04'
+      subnational: null
+      evidence:
+        - ev-522
+        - ev-523
+        - ev-524
+      independent_sources: 3
+      checked_on: '2026-12-11'
     political-stability:
       status: found
       summary:
@@ -701,6 +2868,203 @@ criteria:
         - ev-977
       independent_sources: 2
       checked_on: '2026-12-09'
+  ecosystem:
+    licensed-companies:
+      status: not_read
+      summary:
+        "Australia's register of crypto firms, AUSTRAC's Virtual Asset Service Provider Register (AML/CTF Act Part
+        6A), is public (a name search, read in the browser on 2026-12-11) but shows no list or count; when read, the one count
+        serves this fact and access.licensed-providers. Australia has no ASIC licence register for digital asset platforms
+        yet: the Corporations Amendment (Digital Assets Framework) Act 2026 that creates the licence commences on 8 April
+        2027."
+      reason:
+        The number of registered firms was not read. AUSTRAC's Virtual Asset Service Provider Register is a search by
+        name or number that shows no list or total, and the AUSTRAC pages, news releases and annual report 2025-26 read up
+        to 15 December 2026 state no count.
+      value:
+        register:
+          name: AUSTRAC Virtual Asset Service Provider Register
+          entries: null
+          status: public name search, no count shown (read 2026-12-11)
+          shared_count: one count with access.licensed-providers (lead ruling au-d, 2026-12-11)
+        digital_asset_platform_licences:
+          'none yet: the licensing provisions commence on 2027-04-08 (Act No. 38, 2026, s.
+          2)'
+      subnational: null
+      evidence:
+        - ev-102
+        - ev-616
+        - ev-1115
+      independent_sources: 3
+      checked_on: '2026-12-15'
+    research-presence:
+      status: found
+      summary:
+        In Australia, the Reserve Bank of Australia states that it studies tokenised money and describes Project Acacia
+        as an experimental research initiative it led with the Digital Finance Cooperative Research Centre on digital money
+        in tokenised wholesale markets; the Digital Finance CRC describes itself as joining industry, government and research
+        and lists a central bank digital currency pilot project, PhD and honours scholarships and a Digital Finance MBA. The
+        list is a sample of two Australian institutions as they describe themselves, not a census.
+      value:
+        institutions:
+          - 'Reserve Bank of Australia: tokenised money work, Project Acacia (with the Digital Finance CRC)'
+          - 'Digital Finance Cooperative Research Centre (DFCRC): digital finance research projects, Australian central bank
+            digital currency pilot project'
+        university_programmes:
+          - 'DFCRC: PhD and honours scholarships; Digital Finance MBA (as listed by the DFCRC; the awarding university not read)'
+        complete: false
+      subnational: null
+      evidence:
+        - ev-611
+        - ev-612
+        - ev-613
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    company-formation:
+      status: found
+      summary:
+        In Australia, a proprietary company limited by shares is registered by lodging an application with ASIC under
+        the Corporations Act 2001; it needs at least one member and no more than 50 non-employee shareholders, and the application
+        states the amount (if any) each member agrees to pay for each share, with no minimum share capital among its contents
+        and no par value for shares. An Australian proprietary company must have at least one director who ordinarily resides
+        in Australia, and directors must be individuals aged at least 18.
+      value:
+        form: proprietary company limited by shares (Pty Ltd)
+        minimum_capital:
+          'none among the contents of the application (s. 117(2)(k): amount, if any, each member agrees to
+          pay); shares without par value (s. 254C)'
+        members: at least 1 (s. 114); no more than 50 non-employee shareholders (s. 113(1))
+        director_residency: at least 1 director, who must ordinarily reside in Australia (s. 201A(1))
+        director_age: individuals at least 18 (s. 201B(1))
+        registration_fee: null
+        stated_time: null
+      details:
+        note:
+          'registration_fee: the ASIC fees page renders its amounts by script (placeholders such as {A52} in the page
+          text); no fee was read'
+      in_force_not_later_than: '2026-12-01'
+      subnational: null
+      evidence:
+        - ev-601
+        - ev-602
+        - ev-603
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    corporate-tax:
+      status: found
+      summary:
+        'In Australia, the Income Tax Rates Act 1986 taxes the taxable income of a company at 30 %, or at 25 % if the
+        company is a base rate entity for the year: an entity with aggregated turnover under AUD 50 million whose assessable
+        income is no more than 80 % base rate entity passive income. These are Commonwealth rates for all of Australia; State
+        payroll taxes are recorded under federalism.'
+      value:
+        rate: 30 % (s. 23(2)(b))
+        small_business_rate: 25 % for a base rate entity (s. 23(2)(a))
+        regime_for_small_or_new_companies:
+          'base rate entity: aggregated turnover under AUD 50 million and no more than 80
+          % base rate entity passive income (s. 23AA); the lower rate applies to all of its taxable income, not to profit
+          up to a limit'
+        special_rates:
+          RSA providers, pooled development funds and life insurance companies have their own rates (ss. 23(3)
+          to (5), 23A); not recorded
+      fields:
+        rate:
+          value: 30
+          period: 2026
+          coverage: national
+        small_business_rate:
+          value: 25
+          period: 2026
+          coverage: national
+      in_force_not_later_than: '2026-07-01'
+      subnational: null
+      evidence:
+        - ev-604
+        - ev-605
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    business-banking:
+      status: found
+      summary:
+        In Australia, the Reserve Bank of Australia states that institutions holding Exchange Settlement Accounts must
+        be RITS members and that eligibility for an Exchange Settlement Account is set out in its Exchange Settlement Account
+        Policy. The Australian Treasury has released draft legislation under which payment service providers performing certain
+        functions would need an Australian financial services licence, and says it will consider common access requirements
+        in 2026; no statutory right of a business, crypto firms included, to a bank account was found in Australia in the
+        texts read.
+      value:
+        settlement_account_access:
+          RBA Exchange Settlement Account Policy (eligibility criteria; RITS membership mandatory
+          for ESA holders)
+        psp_licensing:
+          'draft Tranche 1 legislation (consultation 9 October to 6 November 2025): AFS licence for payment service
+          providers performing certain functions'
+        statutory_right_to_business_account: null
+      details:
+        note:
+          'statutory_right_to_business_account: none found in the texts read; no source states the absence. The Exchange
+          Settlement Account Policy itself was not read.'
+      pending:
+        - stage: drafted
+          effective: null
+          summary:
+            Australia's Treasury Tranche 1 draft legislation would require payment service providers performing certain
+            payment functions to hold an Australian financial services licence, give APRA powers over major stored-value facility
+            providers and designated providers, and create a power for a mandatory ePayments Code; Tranche 2 (from 2026) is
+            to consider common access requirements.
+          evidence:
+            - ev-615
+      subnational: null
+      evidence:
+        - ev-614
+        - ev-615
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    sandbox:
+      parts:
+        statutory-sandbox:
+          status: found
+          summary:
+            'Australia has a statutory regulatory sandbox: the Corporations Act 2001 lets regulations exempt persons
+            from the financial services licence requirement to enable testing, and the Corporations (FinTech Sandbox Australian
+            Financial Services Licence Exemption) Regulations 2020, in force since 1 September 2020, exempt an eligible provider
+            for a 24-month testing period after notifying ASIC. ASIC administers this enhanced regulatory sandbox in Australia,
+            with a parallel exemption for credit activities and exposure limits and conditions.'
+          value:
+            statutory_basis:
+              Corporations Act 2001 s. 926B(1)(a), (3); Corporations (FinTech Sandbox Australian Financial
+              Services Licence Exemption) Regulations 2020 ss. 6, 7
+            credit_activities:
+              National Consumer Credit Protection (FinTech Sandbox Australian Credit Licence Exemption) Regulations
+              2020 (named by ASIC; not read)
+            testing_period: 24 months
+            administered_by: ASIC
+          fields:
+            answer: statutory
+          in_force_from: '2020-09-01'
+          evidence:
+            - ev-606
+            - ev-607
+            - ev-608
+          independent_sources: 3
+          checked_on: '2026-12-11'
+        contact-route:
+          status: found
+          summary:
+            In Australia, ASIC's Innovation Hub, set up in 2015, gives informal assistance to eligible fintech and
+            regtech businesses on their potential regulatory obligations and the licensing process, through requests reviewed
+            by the Hub; ASIC states that it gives no legal advice and endorses no business it assists.
+          value:
+            ASIC:
+              'Innovation Hub: informal assistance requests (eligible fintechs need, are obtaining, or have held for under
+              12 months an AFS or credit licence)'
+          evidence:
+            - ev-609
+            - ev-610
+          independent_sources: 2
+          checked_on: '2026-12-11'
+      independent_sources: 5
+      checked_on: '2026-12-11'
   state-society:
     democracy:
       status: found
@@ -952,6 +3316,33 @@ criteria:
         - ev-956
       independent_sources: 1
       checked_on: '2026-12-09'
+    association-religion-freedom:
+      status: found
+      summary:
+        Australia's Constitution bars the Commonwealth from making any law establishing a religion, imposing a religious
+        observance or prohibiting the free exercise of any religion, and from requiring a religious test for Commonwealth
+        office; no provision on freedom of association or assembly was found in the Constitution text read. Australia's Criminal
+        Code lets the Governor-General list an organisation as a terrorist organisation by regulation when the AFP Minister
+        is satisfied on the stated grounds.
+      value:
+        religion: Constitution s. 116 (binds the Commonwealth)
+        association: null
+        limits: listing of terrorist organisations by regulation (Criminal Code s. 102.1(1), (2))
+        subnational_charters:
+          "not read (Victoria's Charter of Human Rights and Responsibilities Act 2006: the legislation.vic.gov.au
+          page shows the version history but loads the text by script)"
+        tax_status: null
+      details:
+        note:
+          'association: no provision found in the Constitution text read; no source states the absence (case law on an
+          implied freedom of political communication not researched)'
+      in_force_not_later_than: '2026-11-26'
+      subnational: null
+      evidence:
+        - ev-617
+        - ev-618
+      independent_sources: 2
+      checked_on: '2026-12-11'
     state-size:
       status: found
       summary:
@@ -981,3 +3372,732 @@ criteria:
         - ev-988
       independent_sources: 1
       checked_on: '2026-11-19'
+    welfare-scope:
+      status: found
+      summary:
+        In Australia, medicare benefit is payable under the Health Insurance Act 1973 for professional services rendered
+        in Australia to Australian residents, an employer owes superannuation guarantee contributions for employees at a charge
+        percentage of 12 of qualifying earnings, and the age pension is paid from pension age (67 for those born from 1957)
+        to people with 10 years of qualifying Australian residence. An unemployed Australian resident aged 22 to pension age
+        can qualify for the jobseeker payment under the Social Security Act 1991, subject to further conditions; the public
+        social spending share of GDP was not read for Australia.
+      value:
+        health: Medicare benefits for Australian residents (Health Insurance Act 1973 ss. 3(1), 10)
+        pension:
+          age pension from pension age with 10 years qualifying Australian residence (Social Security Act 1991 ss.
+          43(1), 23(5A)); employer superannuation guarantee, charge percentage 12 (SGAA 1992 s. 17A)
+        unemployment: jobseeker payment, unemployed residents aged 22 to pension age (Social Security Act 1991 s. 593(1))
+        public_social_spending_share_of_gdp: null
+        share_of_population_with_public_health_insurance: null
+      details:
+        note:
+          'public_social_spending_share_of_gdp: the OECD refused the bulk downloads for this row on 2026-12-09 (HTTP 403);
+          not tried again today. Means tests of the age pension and jobseeker payment not read.'
+      in_force_not_later_than: '2026-11-27'
+      subnational: null
+      evidence:
+        - ev-622
+        - ev-623
+        - ev-624
+        - ev-625
+        - ev-626
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    direct-democracy:
+      status: found
+      summary:
+        In Australia, the Constitution can be altered only by a proposed law passed by Parliament and then approved
+        at a referendum by a majority of all electors voting and by a majority of electors in a majority of the States; voting
+        in referendums is compulsory, and no national citizens' initiative was found. The Australian Electoral Commission
+        lists 45 proposals put to Australian electors since Federation, 8 carried, and the 2023 referendum on an Aboriginal
+        and Torres Strait Islander Voice as not carried.
+      value:
+        national_referendum:
+          mandatory for any alteration of the Constitution, on a proposed law passed by Parliament (Constitution
+          s. 128)
+        binding: true
+        approval:
+          'double majority: majority of all electors voting and majority of electors in a majority of the States (s.
+          128)'
+        initiative_on_legislation: none found at federal level
+        used_since_2000:
+          '2023 (Aboriginal and Torres Strait Islander Voice, not carried); previous: 1999 republic and preamble,
+          not carried'
+        states: not researched
+      fields:
+        answer: referendum-only
+      in_force_not_later_than: '1977-07-29'
+      subnational: null
+      evidence:
+        - ev-619
+        - ev-620
+        - ev-621
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    federalism:
+      status: found
+      summary:
+        'Australia is a federation of six States with their own constitutions and two self-governing Territories counted
+        as States for GST grants: the Commonwealth Parliament legislates on taxation without discriminating between States
+        and holds exclusive power over customs and excise duties, State Parliaments keep their other powers, and Commonwealth
+        law prevails over inconsistent State law. Under the Federal Financial Relations Act 2009 each State and Territory
+        receives GST revenue grants by a population and relativity formula for any purpose, and States levy their own taxes
+        such as payroll tax, at 5.45 % above AUD 1.2 million in New South Wales and up to 4.95 % in South Australia in the
+        two units read.'
+      value:
+        form: federal (Constitution ss. 51, 106, 107, 109); States and Territories
+        federal_taxes: taxation without discrimination between States (s. 51(ii)); exclusive customs and excise (s. 90)
+        taxes_set_by_states:
+          - payroll tax (rates and thresholds differ; two units read)
+        shared_revenue:
+          GST revenue grants to the States, including the ACT and NT, for any purpose (FFRA 2009 s. 5); grants
+          on conditions (Constitution s. 96)
+        local_taxes: not researched
+      in_force_not_later_than: '2024-12-11'
+      subnational:
+        units: States and Territories
+        units_total: 8
+        units_read:
+          - NSW
+          - SA
+        year: 2026
+        basis: read
+        values:
+          - unit: NSW
+            value: payroll tax 5.45 % above AUD 1,200,000 a year (2026-27)
+            evidence:
+              - ev-629
+          - unit: SA
+            value: payroll tax nil up to AUD 600,000, variable bands, 4.95 % at the top (from 2019-01-01)
+            evidence:
+              - ev-630
+        note:
+          Two units read (NSW, SA); the Northern Territory page refused (Cloudflare). No range across Australia's eight
+          units is implied.
+      evidence:
+        - ev-626
+        - ev-627
+        - ev-628
+        - ev-629
+        - ev-630
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    state-role-in-money:
+      status: found
+      summary:
+        In Australia, the Constitution gives the Commonwealth Parliament power over currency, coinage and legal tender
+        and over banking and the issue of paper money, and bars the States from coining money or making anything but gold
+        and silver coin a legal tender. In Australia, the Reserve Bank of Australia issues Australian notes, which are legal
+        tender throughout Australia, coins are legal tender up to set amounts, issuing a bill or note payable to bearer on
+        demand and intended for circulation is barred to any person (50 penalty units) and to the States, issuing tokens for
+        money other than official coins is an offence, and money dealings must be in Australian currency unless made in another
+        country's currency. In Australia, the Reserve Bank stated on 3 September 2026 that it and the Treasury see no clear
+        public interest case for a retail central bank digital currency, and that its wholesale tokenisation work from Project
+        Acacia continues.
+      value:
+        legislative_authority:
+          'Commonwealth Parliament: currency, coinage and legal tender; banking and the issue of paper
+          money (Constitution s. 51(xii), (xiii)); States may not coin money or make anything but gold and silver coin legal
+          tender (s. 115)'
+        note_issuer: Reserve Bank of Australia issues Australian notes (Reserve Bank Act 1959 s. 34)
+        legal_tender:
+          Australian notes throughout Australia (s. 36(1)); coins up to set amounts per denomination, e.g. AUD
+          5 in 5 to 50 cent coins (Currency Act 1965 s. 16)
+        private_note_issue_offence:
+          'bill or note payable to bearer on demand and intended for circulation: 50 penalty units;
+          States barred (Reserve Bank Act 1959 s. 44)'
+        private_tokens_for_money:
+          'offence to make or issue tokens for money other than official coins: 1 penalty unit (Currency
+          Act 1965 s. 22)'
+        contracts_in_foreign_currency:
+          'permitted: dealings in Australian currency unless made according to the currency of
+          another country (Currency Act 1965 s. 9)'
+        cbdc:
+          no retail CBDC; RBA and Treasury see no clear public interest case (RBA Media Release 2026-24); wholesale work
+          continues
+        stablecoins: null
+      in_force_not_later_than: '2026-08-27'
+      subnational: null
+      evidence:
+        - ev-701
+        - ev-702
+        - ev-703
+        - ev-704
+        - ev-705
+        - ev-706
+        - ev-707
+        - ev-708
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    speech-press-law:
+      parts:
+        defamation:
+          status: found
+          summary:
+            In Australia, no criminal defamation offence was found in the Commonwealth Criminal Code read; criminal
+            and civil defamation are State and Territory law. In the Australian States of Queensland, Tasmania and New South
+            Wales, the three units read, publishing matter defamatory of a living person knowing it to be false or without
+            regard to its truth, and intending or without regard to serious harm, is a criminal offence (up to 3 years' imprisonment
+            in Queensland), with a lawful excuse wherever a civil defamation defence would have applied; the Tasmanian Code
+            takes its terms from the law of tort as modified by the Defamation Act 2005. In New South Wales the offence requires
+            knowledge that the matter is false, carries up to 3 years, and needs the written consent of the Director of Public
+            Prosecutions.
+          value:
+            criminal_offence_federal: none found in the Criminal Code read
+            criminal_defamation:
+              'State and Territory law: Queensland up to 3 years (Criminal Code s. 365); Tasmania a crime
+              (Criminal Code s. 196); New South Wales up to 3 years, DPP consent (Crimes Act 1900 s. 529); other units not
+              read'
+            defences:
+              lawful excuse where a civil defamation defence would have applied (Qld s. 365(3) to (5); Tas s. 196(3);
+              NSW s. 529(4))
+            civil_claims: State and Territory Defamation Acts (Defamation Act 2005 named in Tas s. 196(7)); not read
+            insult_of_politicians: no separate offence found; see insult-of-state
+          in_force_not_later_than: '2026-11-26'
+          subnational:
+            units: 'States and Territories (8: NSW VIC QLD WA SA TAS ACT NT)'
+            units_total: 8
+            units_read:
+              - QLD
+              - TAS
+              - NSW
+            year: 2026
+            basis: read
+            values:
+              - unit: QLD
+                value: 'criminal defamation: misdemeanour, up to 3 years (Criminal Code s. 365)'
+                evidence:
+                  - ev-711
+              - unit: TAS
+                value: 'criminal defamation: crime (Criminal Code s. 196)'
+                evidence:
+                  - ev-712
+              - unit: NSW
+                value: 'criminal defamation: up to 3 years, DPP written consent (Crimes Act 1900 s. 529(3), (7))'
+                evidence:
+                  - ev-1146
+            note:
+              Criminal defamation read in Queensland, Tasmania and New South Wales; ACT refused; the other four units
+              not read.
+          evidence:
+            - ev-711
+            - ev-712
+            - ev-1146
+          independent_sources: 3
+          checked_on: '2026-12-11'
+        blasphemy:
+          status: found
+          summary:
+            In Australia, no blasphemy offence was found in the Commonwealth Criminal Code or in the Queensland Criminal
+            Code read. In the Australian State of Tasmania, the Criminal Code's section 119 in its chapter on crimes relating
+            to religion shows no text since an amendment applied on 13 December 2024, while offences of interfering with an
+            officiating minister and disturbing religious worship remain; the Constitution bars the Commonwealth from prohibiting
+            the free exercise of any religion. In the Australian State of New South Wales, the Crimes Act 1900 still bars
+            prosecution for a publication charged as blasphemous only where it is by way of argument or statement and not
+            for scoffing or reviling, violating public decency or tending to a breach of the peace, leaves the law on blasphemous
+            libel unaffected by the abolition of criminal libel, and does not list blasphemy among the common law offences
+            it abolishes.
+          value:
+            blasphemy:
+              'no blasphemy offence: none found in the Commonwealth and Queensland Criminal Codes read; Tasmania
+              s. 119 shows no text since 2024-12-13'
+            offence_federal: none found in the Criminal Code read
+            tasmania:
+              s. 119 shows no text (amended by No. 27 of 2024, applied 2024-12-13); disturbing religious worship (s.
+              121) and interfering with an officiating minister (s. 120) remain
+            queensland: none found in the Criminal Code read
+            religion_guarantee: Commonwealth may not prohibit the free exercise of any religion (Constitution s. 116)
+            new_south_wales:
+              'no abolition found in the Crimes Act 1900 read: s. 574 (no prosecution for argument or statement
+              not scoffing, reviling, indecent or tending to a breach of the peace); s. 529(2) (law on blasphemous libel not
+              affected); Schedule 3 abolished offences do not include blasphemy'
+          in_force_from:
+            tas-s119-amendment: '2024-12-13'
+          in_force_not_later_than: '2026-11-26'
+          subnational:
+            units: 'States and Territories (8: NSW VIC QLD WA SA TAS ACT NT)'
+            units_total: 8
+            units_read:
+              - QLD
+              - TAS
+              - NSW
+            year: 2026
+            basis: read
+            values:
+              - unit: TAS
+                value: s. 119 without text since 2024-12-13 (No. 27 of 2024)
+                evidence:
+                  - ev-713
+              - unit: NSW
+                value:
+                  common law blasphemous libel not abolished in the Crimes Act read; s. 574 limits prosecution; s. 529(2)
+                  leaves it unaffected
+                evidence:
+                  - ev-1146
+                  - ev-1147
+            note:
+              Blasphemy read in Queensland (no offence found by text search; no value recorded), Tasmania (s. 119 without
+              text since 2024-12-13) and New South Wales (s. 574 and s. 529(2) in force; no abolition found); the other units
+              not read.
+          evidence:
+            - ev-713
+            - ev-771
+            - ev-1146
+            - ev-1147
+          independent_sources: 3
+          checked_on: '2026-12-11'
+        insult-of-state:
+          status: found
+          summary:
+            In Australia, no Commonwealth offence of insulting the head of state, the government or the flag was found
+            in the Criminal Code read, where the word insult appears only in the prohibited-symbol provisions. In Australia,
+            intentionally urging the overthrow by force or violence of the Constitution or of the Commonwealth, a State or
+            a Territory government, or forcible interference with federal elections or referendums, is punishable by 7 years,
+            and good-faith attempts to show the Sovereign, the Governor-General or governments mistaken, or to point out errors
+            with a view to reform, are excepted.
+          value:
+            insult_of_head_of_state: no offence found in the Criminal Code read
+            flag_desecration: no offence found in the Criminal Code read
+            urging_violence_against_constitution_or_government: up to 7 years (Criminal Code s. 80.2)
+            good_faith_defence:
+              criticism of the Sovereign, Governor-General, governments, laws and courts in good faith (s.
+              80.3)
+          in_force_not_later_than: '2026-11-26'
+          evidence:
+            - ev-714
+            - ev-715
+          independent_sources: 1
+          checked_on: '2026-12-11'
+        incitement-and-denial:
+          status: found
+          summary:
+            In Australia, the Commonwealth Criminal Code punishes advocating force or violence against a group distinguished
+            by race, religion, sex, sexual orientation, gender identity, intersex status, disability, nationality, national
+            or ethnic origin or political opinion (7 years, or 10 where it threatens the peace, order and good government
+            of the Commonwealth), advocating genocide (7 years), publicly displaying prohibited Nazi symbols or giving a Nazi
+            salute in listed circumstances (5 years) and membership of a prohibited hate group (7 years); since 22 January
+            2026 the advocacy offences are aggravated (12 or 10 years) when committed as a religious official or spiritual
+            leader. In Australia, racially offensive public acts are unlawful but not criminal under the Racial Discrimination
+            Act 1975, with good-faith exemptions, and no offence of denying the Holocaust was found in the Criminal Code read.
+            In the Australian State of Queensland, serious vilification that includes threats of physical harm (3 years) and
+            publicly displaying a prohibited expression in a menacing, harassing or offensive way (150 penalty units or 2
+            years) are offences. In the Australian State of New South Wales, publicly threatening or inciting violence on
+            grounds of race, religion, sexual orientation, gender identity, intersex or HIV or AIDS status is punishable by
+            5 years (7 where violence results), and publicly inciting racial hatred that would make a reasonable target fear
+            harassment, intimidation or violence by 2 years, an offence due to be repealed on 16 August 2028.
+          value:
+            group_violence_advocacy:
+              7 years; 10 years where it threatens the peace, order and good government of the Commonwealth
+              (Criminal Code s. 80.2A)
+            genocide_advocacy: 7 years (s. 80.2D)
+            nazi_symbols_and_salute: 'public display or salute in listed circumstances: 5 years (s. 80.2H)'
+            aggravated_religious_leaders: 12 or 10 years (s. 80.2DA, from 2026-01-22)
+            prohibited_hate_groups: 'membership: 7 years (s. 114B.2)'
+            racial_hatred_civil: unlawful, not an offence (Racial Discrimination Act 1975 ss. 18C, 18D)
+            holocaust_denial: no offence found in the Criminal Code read
+            queensland:
+              'serious vilification with threats: 3 years (s. 52A); prohibited expressions: 150 penalty units or
+              2 years (s. 52DA)'
+            new_south_wales:
+              'threatening or inciting violence on listed grounds: 5 years, 7 where violence results (Crimes
+              Act 1900 s. 93Z); inciting racial hatred: 2 years (s. 93ZAA, repealed by s. 93ZAC on 2028-08-16)'
+          in_force_from:
+            s80-2DA: '2026-01-22'
+          in_force_not_later_than: '2026-11-26'
+          subnational:
+            units: 'States and Territories (8: NSW VIC QLD WA SA TAS ACT NT)'
+            units_total: 8
+            units_read:
+              - QLD
+              - NSW
+            year: 2026
+            basis: read
+            values:
+              - unit: QLD
+                value:
+                  serious vilification with threats 3 years (s. 52A); prohibited expressions 150 penalty units or 2 years
+                  (s. 52DA)
+                evidence:
+                  - ev-722
+              - unit: NSW
+                value:
+                  threatening or inciting violence on listed grounds 5 years, 7 if violence results (s. 93Z); inciting
+                  racial hatred 2 years (s. 93ZAA, to be repealed 2028-08-16)
+                evidence:
+                  - ev-1148
+                  - ev-1149
+            note: State vilification offences read in Queensland and New South Wales.
+          evidence:
+            - ev-716
+            - ev-717
+            - ev-718
+            - ev-719
+            - ev-720
+            - ev-721
+            - ev-722
+            - ev-1148
+            - ev-1149
+          independent_sources: 4
+          checked_on: '2026-12-11'
+        media-licensing:
+          status: found
+          summary:
+            In Australia, no express guarantee of freedom of speech or of the press was found in the text of the Constitution
+            read, and no press licence was found in the Commonwealth statutes read. In Australia, commercial and community
+            television and radio and subscription television services need a licence under the Broadcasting Services Act 1992,
+            and providing a commercial television service without one is an offence punishable by 20,000 penalty units.
+          value:
+            constitutional_guarantee:
+              none found in the text of the Constitution read; case law on an implied freedom of political
+              communication not read
+            press_licence: none found in the Commonwealth statutes read
+            broadcast_licence:
+              licence required for commercial and community television and radio and subscription television
+              (Broadcasting Services Act 1992 ss. 131 to 135); commercial television without a licence 20,000 penalty units
+          in_force_not_later_than: '2026-09-19'
+          evidence:
+            - ev-723
+          independent_sources: 1
+          checked_on: '2026-12-11'
+      independent_sources: 7
+      checked_on: '2026-12-11'
+    conscription:
+      status: found
+      summary:
+        'In Australia, no statute calling people up to serve in peacetime was found in the Defence Act 1903 read: in
+        time of war, persons resident for at least 6 months and aged 18 to 59 are liable to serve when called upon by a proclamation
+        of the Governor-General, which comes into effect only if each House of Parliament approves it by resolution. In Australia,
+        ministers of religion, persons whose conscientious beliefs do not allow them to take part in war or in a particular
+        war, and other listed groups are exempt from such service, and members of the Reserves may be called out by order
+        in listed circumstances.'
+      value:
+        compulsory_service:
+          none in peacetime found; wartime liability only on a proclamation approved by both Houses (Defence
+          Act 1903 ss. 59, 60)
+        who: 'in time of war: residents of 6 months or more aged 18 to 59 (s. 59)'
+        civil_alternative: null
+        conscientious_objection:
+          exempt from wartime service; objectors to combatant duties only are exempt from those duties
+          (s. 61A)
+        reserve_call_out: Reserves may be called out by order in listed circumstances (s. 28)
+        length_of_service_if_inducted: duration of the time of war (s. 60(1))
+      details:
+        compulsory_service_in_force: false
+      in_force_not_later_than: '2026-09-29'
+      subnational: null
+      evidence:
+        - ev-731
+        - ev-732
+        - ev-733
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    immigration-policy:
+      status: found
+      summary:
+        'Australia sets its permanent migration in yearly planning levels announced by the Government: the Department
+        of Home Affairs states that the 2026-27 Permanent Migration Program is 185,000 places, about 71 % skilled (132,240),
+        28 % family (52,460) and 300 special eligibility, with 129,590 places allocated to migrants already in Australia,
+        and that Partner and Child levels are demand driven and indicative. Australia admits points-tested skilled visas (Subclasses
+        189, 190 and 491) with a pass mark of 65 points set by ministerial instrument, and each state and territory assesses
+        applicants for its nominated visas against its own criteria (35,500 State/Territory Nominated and 14,110 Regional
+        places in 2026-27).'
+      value:
+        annual_caps:
+          permanent_program: '2026-27: 185,000 places (unchanged from 2025-26)'
+          skilled: 132240
+          family: 52460
+          special_eligibility: 300
+          onshore_allocation: 129590
+          partner_and_child: demand driven, indicative levels
+        points_system:
+          pass mark 65 for Subclass 189, 190 and 491 applications from 2019-11-16 (Migration (LIN 19/210) Instrument
+          2019 s. 6)
+        state_selection:
+          'states and territories nominate under their own criteria: State/Territory Nominated 35,500, Regional
+          14,110 places (2026-27)'
+        temporary_migration: not read; net overseas migration includes students and working holiday makers (Home Affairs page)
+        naturalisation: see residency.citizenship
+      in_force_from:
+        pass-mark: '2019-11-16'
+      in_force_not_later_than: '2026-09-21'
+      subnational: null
+      evidence:
+        - ev-741
+        - ev-742
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    partnership-recognition:
+      status: found
+      summary:
+        In Australia, marriage under the Marriage Act 1961 is the union of 2 people to the exclusion of all others,
+        voluntarily entered into for life, a definition in force since 9 December 2017; the marriageable age is 18, with marriage
+        at 16 or 17 only by court order in exceptional circumstances, and ministers of religion, religious marriage celebrants
+        and religious bodies may refuse on doctrinal grounds. In Australia, the Family Law Act 1975 recognises de facto relationships
+        of couples living together on a genuine domestic basis, of the same or different sexes, and in the two units read
+        for relationship registers, Victoria registers the relationship of two adults who are a couple irrespective of gender
+        where one lives in Victoria, and Queensland lets any 2 adults regardless of sex enter a registered civil partnership
+        where one lives in Queensland, and New South Wales registers the relationship of two adults in a relationship as a
+        couple regardless of their sex where at least one resides in New South Wales.
+      value:
+        marriage: union of 2 people (Marriage Act 1961 s. 5(1)), from 2017-12-09
+        minimum_age: 18; 16 or 17 by court order in exceptional circumstances (ss. 11, 12)
+        religious_refusal: ministers, religious celebrants and religious bodies may refuse (ss. 47, 47A, 47B)
+        de_facto: couple living together on a genuine domestic basis, same or different sex (Family Law Act 1975 s. 4AA)
+        registered_partnership:
+          'State and Territory registers: Victoria registers domestic relationships of two adult couples
+          irrespective of gender (Relationships Act 2008 ss. 5, 6); Queensland civil partnerships for any 2 adults regardless
+          of sex (Civil Partnerships Act 2011 ss. 4 to 6); New South Wales registered relationships of two adults as a couple
+          regardless of sex (Relationships Register Act 2010 s. 5); other units not read'
+      fields:
+        answer: any-couple
+      in_force_from:
+        marriage-definition: '2017-12-09'
+      in_force_not_later_than: '2026-03-28'
+      subnational:
+        units: 'States and Territories (8: NSW VIC QLD WA SA TAS ACT NT)'
+        units_total: 8
+        units_read:
+          - VIC
+          - QLD
+          - NSW
+        year: null
+        basis: read
+        values:
+          - unit: VIC
+            value:
+              registrable domestic relationship of two adults irrespective of gender; one must live in Victoria (Relationships
+              Act 2008 ss. 5, 6)
+            evidence:
+              - ev-755
+          - unit: QLD
+            value:
+              civil partnership for any 2 adults regardless of sex, by registration; one must live in Queensland (Civil
+              Partnerships Act 2011 ss. 4 to 6)
+            evidence:
+              - ev-1114
+          - unit: NSW
+            value:
+              registered relationship of two adults as a couple regardless of sex; one must reside in New South Wales;
+              28-day cooling-off (Relationships Register Act 2010 ss. 5, 8)
+            evidence:
+              - ev-1144
+        note:
+          'Relationship registers: Victoria, Queensland and New South Wales read; ACT blocked; the other four units not
+          read.'
+      evidence:
+        - ev-751
+        - ev-752
+        - ev-753
+        - ev-754
+        - ev-755
+        - ev-1114
+        - ev-1144
+      independent_sources: 5
+      checked_on: '2026-12-11'
+    weapons-law:
+      status: found
+      summary:
+        In Australia, firearms licensing is State and Territory law, and no right to bear arms was found in the text
+        of the Constitution read. In the Australian States of Victoria, Queensland, Tasmania and New South Wales, the four
+        units read, possessing a firearm without a licence is an offence, a licence needs a listed genuine reason such as
+        sport or target shooting, hunting or recreational shooting, primary production or another occupation, or collection,
+        and self-defence or personal protection is not a genuine reason. In Australia, the Commonwealth's Combatting Antisemitism,
+        Hate and Extremism (Firearms and Customs Laws) Act 2026 set up a national gun buyback, reimbursing State compensation
+        paid from 1 January 2026 to 31 December 2027, and changed firearms background checks and import rules from 22 January
+        2026.
+      value:
+        private_ownership: licence required (State and Territory law; Vic s. 6, Qld s. 50, Tas s. 9, NSW ss. 7, 7A read)
+        genuine_reason:
+          listed reasons; self-defence and personal protection excluded (Vic s. 1(a)(i); Qld s. 50(1B) for short
+          firearms in public places; Tas s. 37(2); NSW s. 12(2))
+        constitutional_right: none found in the text of the Constitution read
+        national_buyback:
+          Commonwealth reimbursement of State compensation, buyback period 2026-01-01 to 2027-12-31 unless
+          otherwise determined (Act No. 1, 2026, Sch. 2 Pt 1)
+      fields:
+        answer: licence
+      in_force_from:
+        firearms-customs-act-2026: '2026-01-22'
+      in_force_not_later_than: '2026-12-11'
+      subnational:
+        units: 'States and Territories (8: NSW VIC QLD WA SA TAS ACT NT)'
+        units_total: 8
+        units_read:
+          - VIC
+          - QLD
+          - TAS
+          - NSW
+        year: 2026
+        basis: read
+        values:
+          - unit: VIC
+            value: licence; self defence not a reason (Firearms Act 1996 ss. 1(a)(i), 6, 10)
+            evidence:
+              - ev-761
+          - unit: QLD
+            value:
+              licence on a listed genuine reason; self-defence not a reasonable excuse for a short firearm in a public
+              place (Weapons Act 1990 ss. 11, 50)
+            evidence:
+              - ev-762
+          - unit: TAS
+            value: licence; personal or family protection not a genuine reason (Firearms Act 1996 ss. 9, 37(2))
+            evidence:
+              - ev-763
+          - unit: NSW
+            value:
+              licence; personal protection not a genuine reason; unlicensed pistol or prohibited firearm 14 years, other
+              firearm 5 years (Firearms Act 1996 ss. 7, 7A, 12)
+            evidence:
+              - ev-1145
+        note:
+          Licensing read in Victoria, Queensland, Tasmania and New South Wales; ACT refused; the other three units not
+          read.
+      evidence:
+        - ev-761
+        - ev-762
+        - ev-763
+        - ev-764
+        - ev-1145
+      independent_sources: 5
+      checked_on: '2026-12-11'
+    state-religion:
+      parts:
+        state-church:
+          status: found
+          summary:
+            In Australia, section 116 of the Constitution provides that the Commonwealth shall not make any law for
+            establishing any religion, imposing any religious observance or prohibiting the free exercise of any religion,
+            and that no religious test may be required for any Commonwealth office; no provision establishing a church was
+            found in the Constitution read; s. 116 binds the Commonwealth only, and the State constitutions were not read.
+            In Australia, the preamble of the Constitution Act records that the people agreed to unite humbly relying on the
+            blessing of Almighty God.
+          value:
+            state_church: none; Commonwealth may not establish any religion (Constitution s. 116)
+            religious_test: none for Commonwealth office (s. 116)
+            preamble: humbly relying on the blessing of Almighty God
+          fields:
+            answer: no-state-church
+          in_force_not_later_than: '1977-07-29'
+          evidence:
+            - ev-771
+            - ev-772
+          independent_sources: 1
+          checked_on: '2026-12-11'
+        religious-family-law:
+          status: found
+          summary:
+            In Australia, marriage is defined by Commonwealth statute for all couples, ministers of religious bodies
+            declared recognised denominations may be authorised celebrants, and ministers of religion, religious marriage
+            celebrants and religious bodies may refuse to solemnise a marriage or provide facilities on doctrinal grounds.
+            In Australia, no provision giving religious law effect in marriage was found in the Marriage Act 1961 read; inheritance
+            law was not searched.
+          value:
+            religious_law_in_marriage: none found; civil definition (Marriage Act 1961 s. 5(1))
+            religious_celebrants:
+              recognised denominations declared by the Governor-General (s. 26); refusals on doctrinal
+              grounds (ss. 47, 47A, 47B)
+            religious_law_in_inheritance: null
+          in_force_not_later_than: '2026-03-28'
+          evidence:
+            - ev-751
+            - ev-753
+          independent_sources: 1
+          checked_on: '2026-12-11'
+        leaving-religion:
+          status: found
+          summary:
+            In Australia, the Constitution bars the Commonwealth from making laws prohibiting the free exercise of
+            any religion; no state register of religious membership or procedure for leaving a religion was found in the Commonwealth
+            sources read.
+          value:
+            lawful: yes; Commonwealth may not prohibit the free exercise of any religion (Constitution s. 116)
+            state_procedure: null
+          in_force_not_later_than: '1977-07-29'
+          evidence:
+            - ev-771
+          independent_sources: 1
+          checked_on: '2026-12-11'
+        church-tax:
+          status: not_found
+          summary:
+            In Australia, no tax levied by the state for religious bodies was found in the sources read for this fragment;
+            the tax statutes were not searched for it.
+          value: null
+          independent_sources: 0
+          checked_on: '2026-12-11'
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    drug-law:
+      status: found
+      summary:
+        In Australia, possessing a controlled drug is a Commonwealth offence punishable by 2 years or 400 penalty units,
+        but the Commonwealth Criminal Code leaves State and Territory drug laws in concurrent operation, allows offenders
+        to be dealt with under those laws for diversion, and does not apply (except for import and export) to conduct a State
+        or Territory law justifies or excuses. In the Australian State of Victoria, possessing a small quantity of cannabis
+        not for trafficking is punishable by up to 5 penalty units and other drugs not for trafficking by up to 30 penalty
+        units or 1 year; in Queensland, possessing a dangerous drug is a crime punishable by up to 15 years in the base case;
+        and in South Australia (the publisher's current unauthorised RTF version; the authorised PDF not read), an adult alleged
+        to have committed a simple cannabis offence must first be given an expiation notice, in three of the four units read.
+        In the Australian State of New South Wales, possessing a prohibited drug is a summary offence punishable by 20 penalty
+        units or 2 years.
+      value:
+        federal_possession:
+          2 years or 400 penalty units (Criminal Code s. 308.1); State law concurrent (s. 300.4); conduct
+          justified under State or Territory law excused except import and export (s. 313.1)
+        cannabis_personal:
+          'State and Territory law: Victoria up to 5 penalty units for a small quantity (s. 73(1)(a)); South
+          Australia expiation notice first for simple cannabis offences (s. 45A; unauthorised current version); Queensland
+          crime under s. 9; New South Wales possession offence under s. 10 (Schedule 1 listing and any cautioning or infringement
+          scheme not read); ACT not read (refused)'
+        other_drugs_small_amounts:
+          Victoria up to 30 penalty units or 1 year if not for trafficking; Queensland up to 15 years
+          in the base case; New South Wales possession of a prohibited drug 20 penalty units or 2 years (Drug Misuse and Trafficking
+          Act 1985 ss. 10, 21)
+        maximum_penalty_possession:
+          Queensland up to 25 years for quantities at or above schedule 4 thresholds (Drugs Misuse
+          Act 1986 s. 9(1)(a))
+      in_force_not_later_than: '2026-12-11'
+      subnational:
+        units: 'States and Territories (8: NSW VIC QLD WA SA TAS ACT NT)'
+        units_total: 8
+        units_read:
+          - VIC
+          - QLD
+          - SA
+          - NSW
+        year: 2026
+        basis: read
+        values:
+          - unit: VIC
+            value:
+              'small quantity of cannabis not for trafficking: up to 5 penalty units; other drugs not for trafficking:
+              up to 30 penalty units or 1 year (s. 73(1))'
+            evidence:
+              - ev-783
+          - unit: QLD
+            value: 'possession of a dangerous drug: crime, up to 15 years in the base case (s. 9(1)(d))'
+            evidence:
+              - ev-784
+          - unit: SA
+            value:
+              'simple cannabis offence: expiation notice before prosecution (s. 45A) (unauthorised current version, legislation.sa.gov.au
+              RTF)'
+            evidence:
+              - ev-785
+          - unit: NSW
+            value: 'possession of a prohibited drug: summary offence, 20 penalty units or 2 years (ss. 10, 21)'
+            evidence:
+              - ev-1150
+        note:
+          Possession rules read in Victoria, Queensland, South Australia and New South Wales; ACT refused; the other three
+          units not read.
+      evidence:
+        - ev-781
+        - ev-782
+        - ev-783
+        - ev-784
+        - ev-785
+        - ev-1150
+      independent_sources: 5
+      checked_on: '2026-12-11'
