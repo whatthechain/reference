@@ -468,6 +468,13 @@ export const countrySubCriterionSchema = z
     /** The separate questions the sub-criterion holds; each is recorded as its own fact. */
     parts: uniqueList(kebabIdSchema).min(2).optional(),
     /**
+     * The rows that record the sub-criterion while it is researched row by row (decision 19 of the
+     * research desk, 2026-12-11): every other row leaves it out, and a count reads "not yet
+     * researched" for those rows, as for a bulk-depth row. A row is added once it is researched;
+     * the key is dropped once every row records the sub-criterion.
+     */
+    researched_rows: uniqueList(countryIdSchema).min(1).optional(),
+    /**
      * Fields every found or none-in-law fact of the sub-criterion carries in `details`, typed, so
      * the platform decides on them without reading the summary or the value's prose.
      */
@@ -1069,7 +1076,8 @@ export function declaredValueIssues(field: CountryField, value: unknown, propose
  * its scope keys, dated law and tax facts, bulk years), cite evidence of the row, and count no more
  * independent sources than the distinct source entries they cite; events cite evidence of the row.
  * `sourceOf` gives an evidence item's source ids (undefined: unknown item). A `bulk`-depth row
- * records the bulk sub-criteria only, all of them, and has no events file yet.
+ * records the bulk sub-criteria only, all of them, and has no events file yet. A sub-criterion with
+ * `researched_rows` is recorded by the rows it lists and by no other row.
  */
 export function countryRowIssues(
   catalogue: Catalogue,
@@ -1199,6 +1207,9 @@ export function countryRowIssues(
         continue;
       }
       recorded.add(`${criterionId}.${subId}`);
+      if (sub.researched_rows !== undefined && !sub.researched_rows.includes(facts.product_id)) {
+        issues.push({ path, message: 'not yet researched for this row: add the row to researched_rows when it is researched' });
+      }
       if (depth === 'bulk' && sub.speed !== 'bulk') {
         issues.push({ path, message: 'a bulk-depth row records the bulk sub-criteria only' });
       }
@@ -1237,6 +1248,7 @@ export function countryRowIssues(
     if (criterion.values === 'platform') continue;
     for (const sub of criterion.sub_criteria) {
       if (depth === 'bulk' && sub.speed !== 'bulk') continue;
+      if (sub.researched_rows !== undefined && !sub.researched_rows.includes(facts.product_id)) continue;
       if (!recorded.has(`${criterion.id}.${sub.id}`)) {
         issues.push({
           path: ['criteria', criterion.id, sub.id],

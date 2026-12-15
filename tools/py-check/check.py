@@ -516,6 +516,8 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
                     errors.append(f"{at}: not in the catalogue")
                     continue
                 seen.add((cid, sid))
+                if "researched_rows" in sub and pid not in sub["researched_rows"]:
+                    errors.append(f"{at}: not yet researched for this row (researched_rows)")
                 if bulk and sub["speed"] != "bulk":
                     errors.append(f"{at}: a bulk-depth row records the bulk sub-criteria only")
                 if (sub.get("chart") or {}).get("part") == "current" and "parts" in entry:
@@ -565,7 +567,8 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
                         errors.append(f"{w}: scope {scope} not a leading part of {sub.get('scope', [])}")
                 if "parts" in entry and entry.get("independent_sources", 0) > len(cited_all):
                     errors.append(f"{at}: independent_sources {entry['independent_sources']} > {len(cited_all)} across the parts")
-        errors += [f"{pid}.criteria.{cid}.{sid}: missing" for (cid, sid), s in subs.items() if (cid, sid) not in seen and (not bulk or s["speed"] == "bulk")]
+        errors += [f"{pid}.criteria.{cid}.{sid}: missing" for (cid, sid), s in subs.items()
+                   if (cid, sid) not in seen and (not bulk or s["speed"] == "bulk") and pid in s.get("researched_rows", [pid])]
     for f in c.get("events", []):
         known = ev.get(f["product_id"], {})
         kinds = {k for x in f["coverage"] for k in x["kinds"]}

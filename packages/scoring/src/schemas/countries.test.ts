@@ -1000,6 +1000,34 @@ describe('comparability (data model of 2026-12-09, rules R1 to R7)', () => {
     expect(check({ ...base, fields: { history: { ...history, unit: 'eur-per-usd' } } }).length).toBeGreaterThan(0);
   });
 
+  it('researched_rows: only the listed rows record the sub-criterion, and they must', () => {
+    const sub = catalogueSample().criteria[0]!.sub_criteria[1]!;
+    expect(countrySubCriterionSchema.safeParse({ ...sub, researched_rows: ['countries/xa', 'countries/xb'] }).success).toBe(true);
+    expect(countrySubCriterionSchema.safeParse({ ...sub, researched_rows: [] }).success).toBe(false);
+    expect(countrySubCriterionSchema.safeParse({ ...sub, researched_rows: ['xa'] }).success).toBe(false);
+    expect(countrySubCriterionSchema.safeParse({ ...sub, researched_rows: ['countries/xa', 'countries/xa'] }).success).toBe(false);
+
+    const withRows = (rows: string[]) => {
+      const catalogue = catalogueSample();
+      catalogue.criteria[0]!.sub_criteria[1] = { ...sub, researched_rows: rows } as never;
+      return parseCountryCatalogue(catalogue);
+    };
+    const without = factsSample();
+    delete without.criteria['tax']!['wealth-tax'];
+
+    // a listed row records it like any sub-criterion, and misses it like any
+    expect(countryRowIssues(withRows(['countries/xa']), factsSample(), sourceOf)).toEqual([]);
+    expect(messages(countryRowIssues(withRows(['countries/xa']), without, sourceOf))).toEqual([
+      'missing: every sub-criterion of the catalogue is recorded',
+    ]);
+    // a row not listed leaves it out, and may not record it
+    expect(countryRowIssues(withRows(['countries/xb']), without, sourceOf)).toEqual([]);
+    const issues = countryRowIssues(withRows(['countries/xb']), factsSample(), sourceOf);
+    expect(issues.map((issue) => [issue.path.join('.'), issue.message])).toEqual([
+      ['criteria.tax.wealth-tax', 'not yet researched for this row: add the row to researched_rows when it is researched'],
+    ]);
+  });
+
   it('R7 and depth: a bulk-depth row records the bulk sub-criteria only, all of them, and no events', () => {
     expect(parseCountryRow({ id: 'countries/xa', name: 'Examplia' }).depth).toBe('researched');
     expect(parseCountryRow({ id: 'countries/xd', name: 'Delta', depth: 'bulk' }).depth).toBe('bulk');

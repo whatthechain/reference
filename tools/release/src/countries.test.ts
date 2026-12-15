@@ -31,6 +31,17 @@ const edit = (root: string, path: string, from: string, to: string) => {
   writeFileSync(file, text.replace(from, to));
 };
 
+/** Lists rows under the catalogue's wealth-tax: only they record it (researched_rows). */
+const researchedRows = (root: string, rows: string[]) =>
+  edit(
+    root,
+    'countries/catalogue.yaml',
+    '      - id: wealth-tax\n        name: Wealth tax\n        description: Any tax on net wealth.\n        kind: orientation\n        speed: full\n',
+    `      - id: wealth-tax\n        name: Wealth tax\n        description: Any tax on net wealth.\n        kind: orientation\n        speed: full\n        researched_rows: [${rows.join(', ')}]\n`,
+  );
+const XC_WEALTH_TAX =
+  "    wealth-tax:\n      status: none_in_law\n      summary: Cordania levies no wealth tax.\n      value: null\n      evidence:\n        - ev-001\n      independent_sources: 1\n      checked_on: '2026-11-19'\n      in_force_not_later_than: '2026-11-19'\n      fields:\n        answer: not-levied\n";
+
 describe('countries: release check', () => {
   it('accepts the fixture rows and reads every file', () => {
     const root = countriesTree();
@@ -211,6 +222,31 @@ describe('countries: comparability (data model of 2026-12-09)', () => {
         'countries/catalogue.yaml: criteria[0].sub_criteria[2].fields.answer.answers: a scale has at most one low end and one high end',
       ]),
     );
+  });
+
+  it('asks only the rows researched_rows lists for that sub-criterion, and refuses it from others', () => {
+    const root = countriesTree();
+    researchedRows(root, ['countries/xa', 'countries/xb']);
+    edit(root, 'countries/xc/facts.yaml', XC_WEALTH_TAX, '');
+    expect(issuesOf(root)).toEqual([]);
+    const bundle = buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT });
+    const wealth = bundle.library.countries?.catalogue.criteria[0]?.sub_criteria.find(
+      (sub) => sub.id === 'wealth-tax',
+    );
+    expect(wealth?.researched_rows).toEqual(['countries/xa', 'countries/xb']);
+
+    const unlisted = countriesTree();
+    researchedRows(unlisted, ['countries/xa', 'countries/xb']);
+    expect(issuesOf(unlisted)).toEqual([
+      'countries/xc/facts.yaml: criteria.tax.wealth-tax: not yet researched for this row: add the row to researched_rows when it is researched',
+    ]);
+    const missing = countriesTree();
+    researchedRows(missing, ['countries/xa', 'countries/xc']);
+    edit(missing, 'countries/xc/facts.yaml', XC_WEALTH_TAX, '');
+    expect(issuesOf(missing)).toEqual([
+      'countries/xb/facts.yaml: criteria.tax.wealth-tax: not yet researched for this row: add the row to researched_rows when it is researched',
+      'countries/xc/facts.yaml: criteria.tax.wealth-tax: missing: every sub-criterion of the catalogue is recorded',
+    ]);
   });
 
   it('asks a bulk-depth row for the bulk sub-criteria only, and no events', () => {
@@ -431,4 +467,50 @@ describe('countries: py-check', () => {
       expect(lines).toContain(expected);
     }
   });
+
+  it.runIf(python)(
+    'reads researched_rows: listed rows record the sub-criterion, others may not',
+    () => {
+      const root = countriesTree();
+      researchedRows(root, ['countries/xa', 'countries/xb']);
+      edit(root, 'countries/xc/facts.yaml', XC_WEALTH_TAX, '');
+      const bundle = renderBundle(
+        buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT }),
+      );
+      const run = (text: string, name: string) => {
+        const file = join(tempDir('bundle-'), `${name}-bundle.json`);
+        writeFileSync(file, text);
+        return spawnSync(
+          'python3',
+          [join(REPO_ROOT, 'tools/py-check/check.py'), '--root', root, file],
+          {
+            encoding: 'utf8',
+          },
+        );
+      };
+      expect(run(bundle.bundle, 'clean').stdout).toMatch(/^ok {3}/);
+      type Planted = {
+        library: {
+          countries: {
+            catalogue: {
+              criteria: { sub_criteria: { id: string; researched_rows?: string[] }[] }[];
+            };
+            facts: { criteria: Record<string, Record<string, unknown>> }[];
+          };
+        };
+      };
+      const raw = JSON.parse(bundle.bundle) as Planted;
+      const wealth = raw.library.countries.catalogue.criteria[0]!.sub_criteria.find(
+        (sub) => sub.id === 'wealth-tax',
+      )!;
+      wealth.researched_rows = ['countries/xa', 'countries/xc'];
+      const result = run(JSON.stringify(raw), 'planted');
+      expect(result.status).toBe(1);
+      const lines = result.stdout.split('\n').map((line) => line.trim());
+      expect(lines).toContain(
+        'countries/xb.criteria.tax.wealth-tax: not yet researched for this row (researched_rows)',
+      );
+      expect(lines).toContain('countries/xc.criteria.tax.wealth-tax: missing');
+    },
+  );
 });
