@@ -68,7 +68,13 @@ export type RowDepth = (typeof ROW_DEPTHS)[number];
 /** The shared records a row may cite (`eu/<fact id>`). */
 export const SHARED_RECORDS = ['eu'] as const;
 
-export const FACT_STATUSES = ['found', 'none_in_law', 'not_found', 'not_applicable'] as const;
+/**
+ * `not_read`: the desk could not read the source that states the fact (a register without a count, an
+ * issuer's page that does not load, a law with no published file), and the release carries the fact as not
+ * read rather than holding the row back (research desk decisions 30 and 32 of 2026-12-15). It says nothing
+ * about whether the rule or figure exists; `reason` says what was not read and why.
+ */
+export const FACT_STATUSES = ['found', 'none_in_law', 'not_found', 'not_applicable', 'not_read'] as const;
 /** `decided`: an administrative rule decided with a date, not a bill (founder decision of 2026-12-09, item 9). */
 export const PENDING_STAGES = ['drafted', 'in-parliament', 'enacted', 'announced', 'signed', 'decided'] as const;
 export const SUBNATIONAL_BASES = ['read', 'derived', 'complete-list'] as const;
@@ -719,7 +725,7 @@ export const countryFactSchema = z
     status: z.enum(FACT_STATUSES),
     /** What a reader sees; for not_found, what was not found. */
     summary: textSchema,
-    /** not_applicable only: why it does not apply. */
+    /** not_applicable: why it does not apply; not_read: what was not read and why. */
     reason: textSchema.optional(),
     value: jsonValueSchema.optional(),
     /**
@@ -752,8 +758,12 @@ export const countryFactSchema = z
   })
   .superRefine((fact, ctx) => {
     const issue = (message: string, path: string) => ctx.addIssue({ code: 'custom', message, path: [path] });
-    if (fact.status === 'not_applicable' && fact.reason === undefined) issue('required with not_applicable', 'reason');
-    if (fact.status !== 'not_applicable' && fact.reason !== undefined) issue('only with not_applicable', 'reason');
+    if ((fact.status === 'not_applicable' || fact.status === 'not_read') && fact.reason === undefined) {
+      issue(`required with ${fact.status}`, 'reason');
+    }
+    if (fact.status !== 'not_applicable' && fact.status !== 'not_read' && fact.reason !== undefined) {
+      issue('only with not_applicable or not_read', 'reason');
+    }
     if ((fact.status === 'found' || fact.status === 'none_in_law') && (fact.evidence ?? []).length === 0) {
       issue(`${fact.status} needs evidence`, 'evidence');
     }
@@ -763,7 +773,7 @@ export const countryFactSchema = z
       if (fact.scope !== undefined) issue('a not_found fact has no value to scope', 'scope');
       if (fact.details !== undefined) issue('a not_found fact has no details', 'details');
     }
-    if ((fact.status === 'not_found' || fact.status === 'not_applicable') && fact.fields !== undefined) {
+    if ((fact.status === 'not_found' || fact.status === 'not_applicable' || fact.status === 'not_read') && fact.fields !== undefined) {
       issue(`a ${fact.status} fact has no typed value`, 'fields');
     }
     if (fact.scope !== undefined && (typeof fact.value !== 'object' || fact.value === null || Array.isArray(fact.value))) {

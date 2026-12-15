@@ -310,7 +310,20 @@ describe('country row and facts', () => {
   it('applies the status rules', () => {
     const check = (over: Partial<CountryFact>) => messages(validate(countryFactSchema, fact(over)));
     expect(check({ status: 'not_applicable' })).toContain('required with not_applicable');
-    expect(check({ reason: 'x' })).toContain('only with not_applicable');
+    expect(check({ reason: 'x' })).toContain('only with not_applicable or not_read');
+    expect(check({ status: 'not_read' })).toContain('required with not_read');
+    expect(
+      check({
+        status: 'not_read',
+        reason: 'The register shows no count.',
+        value: { entries: null },
+        evidence: undefined,
+        independent_sources: 0,
+      }),
+    ).toEqual([]);
+    expect(check({ status: 'not_read', reason: 'x', fields: { count: 1 } })).toContain(
+      'a not_read fact has no typed value',
+    );
     expect(check({ evidence: [] })).toContain('found needs evidence');
     expect(check({ status: 'none_in_law', evidence: undefined })).toContain(
       'none_in_law needs evidence',

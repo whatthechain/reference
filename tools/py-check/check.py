@@ -546,7 +546,11 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
                         errors.append(f"{w}: bulk value without data_year")
                     errors += unit_tooltip_issues(x, sub, w)
                     declared = sub.get("fields") or {}
-                    if x.get("fields") and x["status"] in ("not_found", "not_applicable"):
+                    if x["status"] in ("not_applicable", "not_read") and not x.get("reason"):
+                        errors.append(f"{w}: {x['status']} without a reason")
+                    if x.get("reason") is not None and x["status"] not in ("not_applicable", "not_read"):
+                        errors.append(f"{w}: a reason only with not_applicable or not_read")
+                    if x.get("fields") and x["status"] in ("not_found", "not_applicable", "not_read"):
                         errors.append(f"{w}: a {x['status']} fact has no typed value")
                     typed = [(f"{w}.fields.{k}", k, v, False) for k, v in (x.get("fields") or {}).items()]
                     typed += [(f"{w}.pending[{i}].fields.{k}", k, v, True) for i, p in enumerate(x.get("pending") or []) for k, v in (p.get("fields") or {}).items()]

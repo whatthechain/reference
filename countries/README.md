@@ -12,7 +12,8 @@ presets are the rating committee's and come with the second release.
 | `<cc>/evidence.yaml` | The row's evidence items; they may carry `article`, `original_title`, `language` and `translation` (`desk`, `official`, `none`)                                                                                                                                                                                                                                |
 | `<cc>/events.yaml`   | Optional: dated events with the country kinds and the `coverage` searched per kind                                                                                                                                                                                                                                                                             |
 
-A fact has `status` (`found`, `none_in_law`, `not_found`, `not_applicable`), `summary`, `value` (plain data, keyed by
+A fact has `status` (`found`, `none_in_law`, `not_found`, `not_applicable`, `not_read`), `summary`, `reason` (with
+`not_applicable`, why it does not apply; with `not_read`, what was not read and why), `value` (plain data, keyed by
 its `scope` axes where it has one), `details` (further components not keyed by the scope: fees, processing times, a note on reading the value), dates (`in_force_from` and `applies_from`, each a date, a year or month where the day is not known, or a map per component; `in_force_not_later_than`, a full date; `data_year`, one year or one per component),
 `pending` changes with their stage, an optional `subnational` note, `evidence`, `shared_from` (shared-record facts
 inlined at export), `independent_sources` and `checked_on`.
@@ -66,7 +67,9 @@ Evidence items may name the dataset `series` a value was read from, for the char
 Rules (release check, the bundle schema and `tools/py-check/check.py`): every sub-criterion of the catalogue is
 recorded, with its declared parts; scope keys belong to their axis; a found fact of a `dated` sub-criterion has an
 in-force date, and a found bulk value has `data_year`; `found` and `none_in_law` cite evidence; `not_found` has no value
-and counts 0 sources; `independent_sources` is never more than the distinct source entries cited (across the parts for a
+and counts 0 sources; `not_read` (the source that states the fact could not be read, and the release carries the row
+rather than holding it back) needs a `reason`, may keep what was read in `value`, `details` and `evidence`, and never
+has typed `fields`; it says nothing about whether the rule or figure exists; `independent_sources` is never more than the distinct source entries cited (across the parts for a
 fact in parts); every evidence id and source exists; search logs, gaps, tiers and desk markers never enter the tree.
 Country event kinds: `rule-change`, `restriction`, `capital-control`, `freeze`, `currency`, `bank-failure`,
 `expropriation`, `default`, `listing`, `state-control`, `state-rescue`; subjects `residents`, `depositors`, `holders`,

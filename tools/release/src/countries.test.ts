@@ -41,6 +41,8 @@ const researchedRows = (root: string, rows: string[]) =>
   );
 const XC_WEALTH_TAX =
   "    wealth-tax:\n      status: none_in_law\n      summary: Cordania levies no wealth tax.\n      value: null\n      evidence:\n        - ev-001\n      independent_sources: 1\n      checked_on: '2026-11-19'\n      in_force_not_later_than: '2026-11-19'\n      fields:\n        answer: not-levied\n";
+const XC_WEALTH_TAX_NOT_READ =
+  "    wealth-tax:\n      status: not_read\n      summary: Cordania's wealth tax law was not read.\n      reason: The tax office's page did not load, and no other issuer publishes the law.\n      value: null\n      independent_sources: 0\n      checked_on: '2026-11-19'\n";
 
 describe('countries: release check', () => {
   it('accepts the fixture rows and reads every file', () => {
@@ -247,6 +249,40 @@ describe('countries: comparability (data model of 2026-12-09)', () => {
       'countries/xb/facts.yaml: criteria.tax.wealth-tax: not yet researched for this row: add the row to researched_rows when it is researched',
       'countries/xc/facts.yaml: criteria.tax.wealth-tax: missing: every sub-criterion of the catalogue is recorded',
     ]);
+  });
+
+  it('carries a not_read fact with its reason, and refuses one without a reason or with typed values', () => {
+    const root = countriesTree();
+    edit(root, 'countries/xc/facts.yaml', XC_WEALTH_TAX, XC_WEALTH_TAX_NOT_READ);
+    expect(issuesOf(root)).toEqual([]);
+    const bundle = buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT });
+    const xc = bundle.library.countries?.facts.find((row) => row.product_id === 'countries/xc');
+    const wealth = xc?.criteria['tax']?.['wealth-tax'];
+    expect(
+      wealth !== undefined && 'status' in wealth ? [wealth.status, wealth.reason] : [],
+    ).toEqual([
+      'not_read',
+      "The tax office's page did not load, and no other issuer publishes the law.",
+    ]);
+
+    const bare = countriesTree();
+    edit(
+      bare,
+      'countries/xc/facts.yaml',
+      XC_WEALTH_TAX,
+      XC_WEALTH_TAX_NOT_READ.replace(/ {6}reason: .*\n/, ''),
+    );
+    expect(issuesOf(bare).some((issue) => issue.includes('required with not_read'))).toBe(true);
+    const typed = countriesTree();
+    edit(
+      typed,
+      'countries/xc/facts.yaml',
+      XC_WEALTH_TAX,
+      `${XC_WEALTH_TAX_NOT_READ}      fields:\n        answer: not-levied\n`,
+    );
+    expect(
+      issuesOf(typed).some((issue) => issue.includes('a not_read fact has no typed value')),
+    ).toBe(true);
   });
 
   it('asks a bulk-depth row for the bulk sub-criteria only, and no events', () => {
@@ -511,6 +547,52 @@ describe('countries: py-check', () => {
         'countries/xb.criteria.tax.wealth-tax: not yet researched for this row (researched_rows)',
       );
       expect(lines).toContain('countries/xc.criteria.tax.wealth-tax: missing');
+    },
+  );
+
+  it.runIf(python)(
+    'reads not_read: a reason is required, and only there or with not_applicable',
+    () => {
+      const root = countriesTree();
+      edit(root, 'countries/xc/facts.yaml', XC_WEALTH_TAX, XC_WEALTH_TAX_NOT_READ);
+      const bundle = renderBundle(
+        buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT }),
+      );
+      const run = (text: string, name: string) => {
+        const file = join(tempDir('bundle-'), `${name}-bundle.json`);
+        writeFileSync(file, text);
+        return spawnSync(
+          'python3',
+          [join(REPO_ROOT, 'tools/py-check/check.py'), '--root', root, file],
+          {
+            encoding: 'utf8',
+          },
+        );
+      };
+      expect(run(bundle.bundle, 'clean').stdout).toMatch(/^ok {3}/);
+      type Planted = {
+        library: {
+          countries: {
+            facts: {
+              product_id: string;
+              criteria: Record<string, Record<string, Record<string, unknown>>>;
+            }[];
+          };
+        };
+      };
+      const raw = JSON.parse(bundle.bundle) as Planted;
+      const rows = raw.library.countries.facts;
+      const xc = rows.find((row) => row.product_id === 'countries/xc')!;
+      delete xc.criteria['tax']!['wealth-tax']!['reason'];
+      const xa = rows.find((row) => row.product_id === 'countries/xa')!;
+      xa.criteria['tax']!['income-tax']!['reason'] = 'x';
+      const result = run(JSON.stringify(raw), 'planted');
+      expect(result.status).toBe(1);
+      const lines = result.stdout.split('\n').map((line) => line.trim());
+      expect(lines).toContain('countries/xc.criteria.tax.wealth-tax: not_read without a reason');
+      expect(lines).toContain(
+        'countries/xa.criteria.tax.income-tax: a reason only with not_applicable or not_read',
+      );
     },
   );
 });
