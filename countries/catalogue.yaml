@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-10) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-15) for the reference (ADR-193 of the platform).
 version: 1.0.0
 criteria:
   - id: legal-status
@@ -254,6 +254,53 @@ criteria:
           question: May private people trade crypto with borrowed money?
           more:
             - margin
+      - id: complaint-route
+        name: Complaint route
+        description:
+          'Whether a retail user of a licensed or registered crypto-asset service provider has an out-of-court route
+          to a body that can decide a complaint, and on what terms: the body, the largest award, the time limit, the fee, whom
+          a decision binds and any appeal.'
+        kind: scored-candidate
+        speed: full
+        researched_rows:
+          - countries/ae
+          - countries/ca
+          - countries/mt
+          - countries/sg
+        fields:
+          answer:
+            type: category
+            answers:
+              - code: crypto-covered-binding
+                label: An ombudsman covers crypto firms, its decisions bind
+              - code: crypto-covered-non-binding
+                label: An ombudsman covers crypto firms, its decisions do not bind
+              - code: general-adr-unclear
+                label: A financial ombudsman exists, crypto firms not named
+              - code: regulator-only
+                label: Only a complaint to the regulator
+              - code: none-found
+                label: No route found
+            none_in_law: none-found
+          cap:
+            type: amount
+            per: per claim
+          binding_on:
+            type: category
+            answers:
+              - code: provider
+                label: Binds the firm only
+              - code: both
+                label: Binds both sides
+              - code: none
+                label: Binds neither side
+        chart:
+          form: count
+          field: answer
+          question: Can a crypto firm's customer take an unsettled complaint to an ombudsman?
+          more:
+            - cap
+            - binding_on
   - id: crypto-tax
     name: Tax on crypto
     description: How an individual's crypto-assets are taxed.

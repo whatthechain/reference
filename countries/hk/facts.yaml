@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-10) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-15) for the reference (ADR-193 of the platform).
 product_id: countries/hk
 profile:
   official_name: 中華人民共和國香港特別行政區
@@ -20,19 +20,746 @@ profile:
     tax_authority: Inland Revenue Department
   subnational: null
   evidence:
-    - ev-1001
-    - ev-1002
-    - ev-1003
-    - ev-1004
-    - ev-1005
-    - ev-1006
     - ev-1007
     - ev-1008
     - ev-1009
     - ev-1010
     - ev-1011
+    - ev-1123
+    - ev-1102
 criteria:
+  legal-status:
+    holding-trading:
+      status: found
+      summary:
+        'In Hong Kong, private persons may buy, hold and sell virtual assets: no rule prohibiting private holding was
+        found in the sources read, and since 1 June 2023 the amended Anti-Money Laundering and Counter-Terrorist Financing
+        Ordinance requires anyone carrying on a virtual asset exchange business in Hong Kong to hold an SFC licence. In Hong
+        Kong, licensed platforms may serve retail clients only after assessing their knowledge of virtual assets and suitability,
+        with an exposure limit per client, and only in large-cap virtual assets included in two acceptable indices; the SFC
+        lists 13 licensed platforms (list updated 16 October 2026).'
+      value:
+        permitted; retail access through SFC-licensed platforms with knowledge assessment, suitability and an exposure
+        limit per client; retail tokens limited to large-cap virtual assets
+      fields:
+        answer: permitted
+      in_force_from: '2023-06-01'
+      subnational: null
+      evidence:
+        - ev-117
+        - ev-101
+        - ev-102
+        - ev-103
+        - ev-127
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    payments:
+      status: found
+      summary:
+        In Hong Kong, the IRD states that payment tokens such as Bitcoin are not legal tender but are regarded as virtual
+        commodities, and that a business accepting or using cryptocurrency records the sales and purchases at the market value
+        on the date of the transaction; legal tender in Hong Kong is the notes and coins the HKMA describes. No rule forbidding
+        or governing the acceptance of crypto as payment in Hong Kong was found in the sources read.
+      value:
+        legal_tender: false
+        acceptance: no rule found; IRD treats crypto received by a business at market value
+        status_for_tax: virtual commodity (IRD)
+      fields:
+        answer: not-prohibited
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-120
+        - ev-123
+        - ev-125
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    regime:
+      status: found
+      summary:
+        "Hong Kong regulates crypto firms in a dedicated regime: since 1 June 2023 Part 5B of the Anti-Money Laundering
+        and Counter-Terrorist Financing Ordinance requires an SFC licence to provide a virtual asset service (operating a
+        virtual asset exchange), alongside SFC licences under the Securities and Futures Ordinance for platforms that also
+        trade securities (the first platform was licensed on 15 December 2020). Since 1 August 2025 the Stablecoins Ordinance
+        (Cap. 656) requires an HKMA licence to issue fiat-referenced stablecoins in Hong Kong. Unlicensed VA service business
+        and unlicensed regulated stablecoin activity are each punishable by a fine of HKD 5,000,000 and 7 years' imprisonment
+        on indictment."
+      value:
+        authority: Securities and Futures Commission (SFC); Hong Kong Monetary Authority (HKMA) for stablecoin issuers
+        law:
+          Anti-Money Laundering and Counter-Terrorist Financing Ordinance (Cap. 615) Part 5B (licence required, s. 53ZRD;
+          VA service licence, s. 53ZRK); Securities and Futures Ordinance (Cap. 571) s. 116 (Types 1 and 7); Stablecoins Ordinance
+          (Cap. 656) (licence required, s. 8; grant by the HKMA, s. 15)
+        licence_types:
+          - VA service licence (AMLO s. 53ZRK)
+          - Type 1 and Type 7 licence (SFO s. 116)
+          - stablecoin issuer licence (Cap. 656 s. 15)
+        licensed_platforms: 13
+      fields:
+        answer: dedicated-regime
+        milestones:
+          steps:
+            - from: '2020-12-15'
+              label: first virtual asset trading platform licensed by the SFC (SFO licence)
+            - from: '2023-06-01'
+              label: AMLO licensing regime for virtual asset service providers in force
+            - from: '2025-08-01'
+              label: Stablecoins Ordinance in force (HKMA licence for stablecoin issuers)
+      in_force_from:
+        amlo-vasp-licensing: '2023-06-01'
+        stablecoins-ordinance: '2025-08-01'
+      subnational: null
+      evidence:
+        - ev-117
+        - ev-106
+        - ev-101
+        - ev-114
+        - ev-116
+        - ev-127
+        - ev-1121
+        - ev-1122
+      independent_sources: 8
+      checked_on: '2026-12-11'
+    stablecoins:
+      status: found
+      summary:
+        "Hong Kong has a dedicated stablecoin law: since 1 August 2025 the Stablecoins Ordinance (Cap. 656) makes the
+        issuance of fiat-referenced stablecoins a regulated activity requiring an HKMA licence, and specified stablecoins
+        of unlicensed issuers may be offered only to professional investors. In Hong Kong the HKMA granted the first two stablecoin
+        issuer licences on 10 April 2026, and the SFC lets licensed platforms offer licensed issuers' stablecoins to retail
+        investors."
+      value:
+        law: Stablecoins Ordinance (Cap. 656), in operation from 2025-08-01
+        licensing_authority: HKMA
+        licensed_issuers: 2
+        licences_effective: '2026-04-10'
+        unlicensed_specified_stablecoins: offer to professional investors only (Financial Secretary notice)
+        retail_on_platforms: stablecoins of licensed issuers may be offered to retail investors (SFC circulars 25EC57, 26EC26)
+      fields:
+        answer: dedicated-regime
+      in_force_from: '2025-08-01'
+      subnational: null
+      evidence:
+        - ev-114
+        - ev-115
+        - ev-116
+        - ev-106
+        - ev-107
+      independent_sources: 5
+      checked_on: '2026-12-11'
+    pending-changes:
+      status: found
+      summary:
+        'Hong Kong has these pending changes on record in the sources read: the Virtual Asset Services Legislation
+        (Amendment) Bill 2026, before the Legislative Council since 2 December 2026, which would extend SFC licensing to virtual
+        asset dealing, advisory, management and custody services; and the CARF amendments to the Inland Revenue Ordinance,
+        enacted on 13 November 2026 and in operation from 1 January 2027 (IRD statements).'
+      value: null
+      pending:
+        - stage: in-parliament
+          effective: null
+          summary:
+            "In Hong Kong, the Virtual Asset Services Legislation (Amendment) Bill 2026, published in the Gazette on
+            20 November 2026 and introduced into the Legislative Council for First Reading on 2 December 2026 (as the Government
+            announced), would require anyone carrying on a business of providing virtual asset dealing, advisory, management
+            or custody services in Hong Kong to be licensed by or registered with the SFC; no commencement date is stated. Basis:
+            the Government's press release; the Bill text was not read (gazette and LegCo refused)."
+          evidence:
+            - ev-118
+        - stage: enacted
+          effective: '2027-01-01'
+          summary:
+            'In Hong Kong, the Inland Revenue (Amendment) (Crypto-Asset Reporting Framework and Amended Common Reporting
+            Standard) Ordinance 2026, enacted on 13 November 2026, brings the CARF rules into operation on 1 January 2027: reporting
+            crypto-asset service providers with a Hong Kong nexus must register with the IRD, carry out due diligence on users
+            and report yearly, with the first exchange of information in 2028. Basis: IRD statements; the Ordinance text was
+            not read.'
+          evidence:
+            - ev-119
+      subnational: null
+      evidence:
+        - ev-118
+        - ev-119
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    reversals:
+      status: not_found
+      summary:
+        No ban, or lifting of a ban, on holding virtual assets in Hong Kong between December 2023 and December 2026
+        was found in the sources read. In Hong Kong the changes of that period widen or adjust what licensed providers may
+        offer (stablecoin regime from 1 August 2025, product and service expansion of 3 November 2025, perpetual contracts
+        for professional investors in 2026); they are recorded under the regime and the regulation model, not as reversals.
+      value: null
+      subnational: null
+      evidence: []
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    regulation-model:
+      status: found
+      summary:
+        In Hong Kong, SFC-licensed virtual asset trading platforms must, for clients other than institutional and qualified
+        corporate professional investors, assess the client's knowledge of virtual assets before opening an account (or train
+        the client), assess suitability against a risk profile and set an exposure limit per client with reference to the
+        client's financial situation; retail clients may trade only large-cap virtual assets included in two acceptable indices,
+        with a 12-month track record still required for retail offerings other than licensed stablecoins. Hong Kong platforms
+        may not lend to clients to buy virtual assets, may not deal in virtual asset futures or derivatives (perpetual contracts
+        for professional investors under a 2026 SFC framework apart), and may not offer gifts other than fee discounts.
+      value:
+        risk_awareness_check: knowledge assessment before account opening, or training (VATP Guidelines 9.4)
+        suitability: risk profile and suitability assessment (9.6)
+        exposure_limit: limit per client by financial situation (9.7)
+        token_admission_retail:
+          large-cap, two acceptable indices (7.7, 7.8); 12-month track record for retail except licensed
+          stablecoins (circular 25EC57)
+        incentives: no gifts other than fee discounts (7.26)
+        leverage_limits:
+          no financial accommodation to clients (7.24); no VA derivatives (7.25); perpetual contracts for professional
+          investors only (2026 framework)
+        advertising_rules: null
+        purchase_caps: null
+      in_force_from:
+        vatp-guidelines: '2023-06-01'
+        product-expansion-circular: '2025-11-03'
+      subnational: null
+      evidence:
+        - ev-102
+        - ev-103
+        - ev-104
+        - ev-106
+        - ev-110
+      independent_sources: 3
+      checked_on: '2026-12-11'
+  access:
+    licensed-providers:
+      status: found
+      summary:
+        For Hong Kong, the SFC list of licensed virtual asset trading platforms (updated 16 October 2026, read 11 December
+        2026) names 13 platform operators formally licensed by the SFC; a separate SFC list names 5 pending applicants, 2
+        of them deemed to be licensed under the transitional provisions of the Anti-Money Laundering and Counter-Terrorist
+        Financing Ordinance, which the SFC states are not formally licensed.
+      value:
+        register:
+          name: SFC Lists of virtual asset trading platforms (list of licensed virtual asset trading platforms)
+          count: 13
+          date: '2026-12-11'
+          list_updated: '2026-10-16'
+          licence_type: SFC licence (AMLO s. 53ZRK and/or SFO Types 1 and 7)
+          applicants_pending: 5
+          deemed_to_be_licensed_applicants: 2
+          counted_by:
+            count_vatp.py in this fragment over the saved page sfc-vatp-lists.html (CE references in the licensed
+            list)
+          status: read
+      fields:
+        entries:
+          value: 13
+          period: '2026-12-11'
+          coverage: national
+        authorised:
+          value: 13
+          period: '2026-12-11'
+          coverage: national
+          note: formally licensed by the SFC; deemed-to-be-licensed applicants not counted
+      subnational: null
+      evidence:
+        - ev-101
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    bank-access:
+      status: found
+      summary:
+        In Hong Kong, the HKMA told banks on 27 April 2023 to apply a risk-based approach, to endeavour to support
+        SFC-licensed virtual asset service providers in their legitimate need for bank accounts, and to avoid wholesale de-risking
+        of customers from new industries. No HKMA statement on bank accounts of individual crypto users was found in the sources
+        read.
+      value:
+        firms: HKMA expects banks to endeavour to support SFC-licensed VASPs with bank accounts (risk-based approach)
+        users: null
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-124
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    self-custody:
+      status: found
+      summary:
+        In Hong Kong, an SFC-licensed platform may send or receive client virtual assets only through wallet addresses
+        that belong to the client and are whitelisted, checked for example by message signing or a micropayment test, and
+        the SFC AML Guideline requires licensed institutions, before any transfer to or from an unhosted wallet, to obtain
+        originator and recipient information, assess the wallet as reliable, including the customer's ownership or control,
+        and monitor such transfers; below HKD 8,000 the address or identification fields are not required.
+      value:
+        rule: VATP Guidelines 10.7 and 10.10(c); SFC AML Guideline 12.10.6, 12.14
+        threshold: none for the check; HKD 8,000 only for the address or identification fields
+      fields:
+        answer: check-all
+      in_force_from:
+        aml-guideline: '2023-06-01'
+        vatp-guidelines: '2023-06-01'
+      subnational: null
+      evidence:
+        - ev-105
+        - ev-112
+        - ev-113
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    defi-access:
+      status: not_found
+      summary:
+        No Hong Kong rule or SFC guidance specific to decentralised finance was found in the sources read; the SFC
+        roadmap of February 2025 describes decentralised exchanges and expects decentralised platforms to adhere to core regulatory
+        objectives, and the licensing duties read attach to businesses providing virtual asset services in Hong Kong.
+      value: null
+      subnational: null
+      evidence:
+        - ev-126
+        - ev-127
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    etf-etp:
+      status: found
+      summary:
+        In Hong Kong, the SFC authorises funds with virtual asset exposure above 10 % of net asset value for public
+        offering, including spot virtual asset ETFs investing in the tokens open to the public on licensed platforms and ETFs
+        with exposure through futures (applications accepted since October 2022), without leverage at fund level; the SFC
+        had authorised 11 virtual asset spot ETFs as of 31 March 2026. Hong Kong intermediaries selling such funds must assess
+        the client's knowledge of virtual assets.
+      value:
+        domestic_spot_etfs: 11 SFC-authorised VA spot ETFs (31 March 2026)
+        futures_etfs: applications accepted since October 2022
+        conditions: VA knowledge assessment by intermediaries; no fund-level leverage
+      fields:
+        answer: available
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-108
+        - ev-109
+        - ev-111
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    derivatives:
+      status: found
+      summary:
+        In Hong Kong, virtual asset futures traded on exchanges specified by the SFC, and virtual asset futures ETFs
+        authorised for retail offering, may be traded by retail clients through intermediaries subject to the derivative product
+        requirements and a virtual asset knowledge test, while other virtual asset derivative products are complex products.
+        SFC-licensed platforms may not provide financing to clients to buy virtual assets, and from 2026 may offer leveraged
+        perpetual contracts to professional investors only, with no credit extended for margin.
+      value:
+        retail_exchange_traded_futures:
+          permitted through intermediaries, derivative product requirements and VA knowledge
+          test (joint circular 23EC67)
+        platform_financing: not provided (VATP Guidelines 7.24)
+        perpetual_contracts: professional investors only; no credit for margin (SFC framework, 2026)
+      fields:
+        answer: permitted-with-limits
+      in_force_not_later_than: '2026-02-11'
+      subnational: null
+      evidence:
+        - ev-111
+        - ev-104
+        - ev-110
+      independent_sources: 3
+      checked_on: '2026-12-11'
+  crypto-tax:
+    disposal-gains:
+      status: found
+      summary:
+        "In Hong Kong, the IRD states that profits from the sale of capital assets are excluded from profits tax, so
+        that an individual's profits from disposing of digital assets bought for long-term investment are not chargeable,
+        while profits from a cryptocurrency trading business carried on in Hong Kong are chargeable to profits tax (unincorporated
+        businesses: 15 %, or 7.5 % on the first HKD 2,000,000). In Hong Kong the intention at acquisition and the badges of
+        trade decide which applies; the Inland Revenue Ordinance itself was not read."
+      value:
+        category: 'capital asset held for investment: not chargeable; trading: profits tax'
+        rate: 'trading profits of an unincorporated business: 7.5 % up to HKD 2,000,000, 15 % above (GovHK)'
+        threshold: null
+      fields:
+        holding:
+          steps:
+            - from: 0
+              label: not chargeable where held as a capital asset (IRD); trading profits chargeable
+          period: 2026
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-121
+        - ev-122
+        - ev-132
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    holding-period:
+      status: found
+      summary:
+        Hong Kong grants no relief by holding period, because the IRD treats an individual's profits on digital assets
+        held as capital assets for long-term investment as outside profits tax however long they were held. In Hong Kong the
+        intention at acquisition is always relevant and the badges of trade apply in deciding whether a disposal is trading,
+        with no holding period stated.
+      value:
+        relief_by_holding_period: null
+        holding_period_as_trading_factor: badges of trade; no period stated
+      fields:
+        answer: not-taxed
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-121
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    crypto-to-crypto:
+      status: not_found
+      summary:
+        No Hong Kong rule or IRD statement on exchanging one crypto-asset for another by an individual was found in
+        the sources read; the IRD guidance read addresses the disposal of digital assets held for investment, cryptocurrency
+        business activities including exchange of cryptocurrency, and payments received by businesses.
+      value: null
+      subnational: null
+      evidence:
+        - ev-121
+        - ev-122
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    staking-lending-mining:
+      status: found
+      summary:
+        In Hong Kong, the IRD treats mining, trading or exchange of cryptocurrency as chargeable to profits tax where
+        it amounts to a business carried on in Hong Kong, judged by the degree and frequency of the activity, its organisation
+        and the profit purpose, and treats new coins from airdrops or forks received in such a business as business receipts.
+        In Hong Kong the IRD guidance read does not address staking or lending of crypto-assets, or mining as a non-business
+        activity.
+      value:
+        mining: profits tax where a business carried on in Hong Kong (fact and degree)
+        airdrop_hard_fork: business receipts where received in a cryptocurrency business
+        staking: null
+        lending: null
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-122
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    spending:
+      status: not_found
+      summary:
+        No Hong Kong rule or IRD statement on whether an individual's paying with crypto is a taxable disposal was
+        found in the sources read; the IRD addresses only businesses that accept or use cryptocurrency, which record the transactions
+        at market value.
+      value: null
+      subnational: null
+      evidence:
+        - ev-123
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    losses:
+      status: not_found
+      summary:
+        No Hong Kong rule or IRD statement on whether an individual's losses on crypto-assets held as investments can
+        be deducted was found in the sources read; the IRD guidance read states only that capital profits are outside profits
+        tax.
+      value: null
+      subnational: null
+      evidence:
+        - ev-121
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    withholding:
+      status: not_found
+      summary:
+        No rule under which a provider in Hong Kong deducts tax from an individual's crypto gains or income was found
+        in the sources read; Invest Hong Kong states that Hong Kong has no withholding tax on dividends and interest.
+      value: null
+      subnational: null
+      evidence:
+        - ev-140
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    trader-boundary:
+      status: found
+      summary:
+        "In Hong Kong, whether an individual's crypto activity is trading is decided case by case on the facts: the
+        IRD applies the badges of trade, treats the intention at acquisition as always relevant, and names the degree and
+        frequency of the activity, its level of organisation and the purpose of making a profit as factors; no numeric threshold
+        is stated."
+      value: case by case (badges of trade; intention at acquisition); no numeric threshold
+      fields:
+        answer: case-by-case
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-121
+        - ev-122
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    reporting:
+      status: found
+      summary:
+        In Hong Kong, employment income paid in cryptocurrency is reported for salaries tax at its market value at
+        accrual, and persons carrying on a cryptocurrency business must keep proper business records under section 51C of
+        the Inland Revenue Ordinance, as the IRD states. From 1 January 2027 reporting crypto-asset service providers in Hong
+        Kong must register with the IRD and report users resident in reportable jurisdictions yearly under CARF, with the
+        first exchange in 2028 (IRD statements).
+      value:
+        taxpayer: report crypto salary at market value at accrual; business records (s. 51C) for crypto businesses
+        providers: CARF registration and yearly reports from 2027-01-01 (enacted 2026-11-13)
+        foreign_asset_declaration: null
+      in_force_not_later_than: '2026-12-11'
+      pending:
+        - stage: enacted
+          effective: '2027-01-01'
+          summary:
+            'In Hong Kong, the Inland Revenue (Amendment) (Crypto-Asset Reporting Framework and Amended Common Reporting
+            Standard) Ordinance 2026, enacted on 13 November 2026, brings the CARF rules into operation on 1 January 2027: reporting
+            crypto-asset service providers with a Hong Kong nexus must register with the IRD, carry out due diligence on users
+            and report yearly, with the first exchange of information in 2028. Basis: IRD statements; the Ordinance text was
+            not read.'
+          evidence:
+            - ev-119
+      subnational: null
+      evidence:
+        - ev-123
+        - ev-119
+      independent_sources: 2
+      checked_on: '2026-12-11'
   general-tax:
+    income-tax:
+      status: found
+      summary:
+        'Hong Kong charges salaries tax on net chargeable income at progressive rates of 2 %, 6 %, 10 % and 14 % on
+        successive slices of HKD 50,000 and 17 % on the remainder, but the tax is capped at the standard rate on net income
+        before allowances: since the year of assessment 2024/25 the two-tiered standard rates are 15 % on the first HKD 5,000,000
+        of net income and 16 % on the remainder (15 % flat for 2020/21 to 2023/24), so 16 % is the highest rate reached on
+        the top slice. In Hong Kong unincorporated businesses pay profits tax at 7.5 % on the first HKD 2,000,000 of assessable
+        profits and 15 % above; the rates are as GovHK states them, the Inland Revenue Ordinance was not read.'
+      value:
+        employed:
+          'salaries tax: 2 % to 17 % progressive, capped at the standard rates of 15 % (first HKD 5,000,000 of net
+          income) and 16 % (remainder) from 2024/25'
+        remote:
+          salaries tax on income arising in or derived from Hong Kong employment (source of employment); the rule for
+          work for a foreign employer was not read further
+        self-employed: 'profits tax for unincorporated businesses: 7.5 % on the first HKD 2,000,000, 15 % above'
+        savings-pension:
+          pensions arising in or derived from Hong Kong are chargeable to salaries tax; no tax on dividends
+          (Invest Hong Kong)
+      fields:
+        top_rate:
+          value: 16
+          period: 2026
+          coverage: national
+          scope_key: employed
+          note:
+            two-tiered standard rate on net income above HKD 5,000,000 (from 2024/25); the progressive scale reaches 17
+            % but the tax is capped at the standard rates
+        bands:
+          steps:
+            - from: 0
+              rate: 2
+            - from: 50000
+              rate: 6
+            - from: 100000
+              rate: 10
+            - from: 150000
+              rate: 14
+            - from: 200000
+              rate: 17
+          currency: HKD
+          period: 2026
+          scope_key: employed
+          note:
+            progressive rates on net chargeable income from 2020/21; tax capped at the standard rates of 15 % and 16 %
+            on net income
+      scope:
+        - livelihood
+      in_force_not_later_than: '2024-04-01'
+      subnational: null
+      evidence:
+        - ev-131
+        - ev-132
+        - ev-133
+        - ev-140
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    capital-gains-securities:
+      status: found
+      summary:
+        Invest Hong Kong states that Hong Kong has no capital gains tax, and the IRD states that profits from the sale
+        of capital assets are excluded from profits tax; no provision of the Inland Revenue Ordinance stating this was read.
+        In Hong Kong profits from a trade in securities carried on in Hong Kong are chargeable to profits tax under the badges
+        of trade.
+      value:
+        private_gains: not taxed (capital assets; Invest Hong Kong, IRD)
+        trading: profits tax
+        holding_period_relief: null
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-140
+        - ev-121
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    wealth-tax:
+      status: not_found
+      summary:
+        'No net wealth tax was found in Hong Kong: the list of Ordinances administered by the Commissioner of Inland
+        Revenue (betting duty, estate duty, inland revenue, stamp duty, tax reserve certificates, business registration, hotel
+        accommodation tax) names none. In Hong Kong no Government statement that no wealth tax is levied was read, so the
+        absence is not recorded as none_in_law (ky-a ruling: an official index alone is not enough).'
+      value: null
+      subnational: null
+      evidence:
+        - ev-135
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    inheritance-gift:
+      status: found
+      summary:
+        Hong Kong abolished estate duty for deaths on or after 11 February 2006 (Revenue (Abolition of Estate Duty)
+        Ordinance 2005), and the Ordinances administered by the IRD name no gift tax, so spouses and children inherit in Hong
+        Kong without estate duty.
+      value:
+        estate_duty: abolished for deaths on or after 2006-02-11
+        gift_tax: null
+        spouse: no estate duty
+        child: no estate duty
+      fields:
+        spouse_allowance:
+          end: no-tax
+          period: 2026
+          coverage: national
+        child_allowance:
+          end: no-tax
+          period: 2026
+          coverage: national
+      in_force_from: '2006-02-11'
+      subnational: null
+      evidence:
+        - ev-134
+        - ev-135
+        - ev-140
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    forced-heirship:
+      status: found
+      summary:
+        "Hong Kong reserves no share of an estate for family: under the Wills Ordinance a person may dispose by will
+        of all property to which he is beneficially entitled at death. Hong Kong's Inheritance (Provision for Family and
+        Dependants) Ordinance instead lets a spouse, children, other relatives and dependants maintained by the deceased ask
+        the court for reasonable financial provision out of the net estate where the will or intestacy does not make it, by
+        periodical payments, a lump sum or a transfer of property, at the court's discretion."
+      value:
+        reserved_share: 'none: testamentary freedom over all property (Wills Ordinance s. 3)'
+        family_provision:
+          court may order reasonable financial provision for a spouse, former spouse maintained, children,
+          parents, siblings and other dependants maintained by the deceased (Cap. 481 ss. 3, 4)
+      fields:
+        answer: none
+      in_force_not_later_than: '2024-08-18'
+      subnational: null
+      evidence:
+        - ev-1110
+        - ev-1109
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    tax-basis:
+      status: found
+      summary:
+        'Hong Kong taxes on a territorial basis: salaries tax applies to income arising in or derived from Hong Kong
+        from an office, employment or pension, irrespective of tax paid elsewhere, and profits tax applies to Hong Kong-sourced
+        profits of a trade or business, as GovHK and the IRD state.'
+      value: 'territorial: income arising in or derived from Hong Kong'
+      fields:
+        answer: territorial
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-133
+        - ev-122
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    citizenship-taxation:
+      status: found
+      summary:
+        "Hong Kong does not tax by citizenship: salaries tax applies to income arising in or derived from Hong Kong
+        from an office, employment or pension, and profits tax to Hong Kong-sourced business profits, whatever the person's
+        nationality or residence, as GovHK and the IRD state."
+      value: no; income arising in or derived from Hong Kong is taxed (territorial basis)
+      fields:
+        answer: by-source
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-133
+        - ev-122
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    newcomer-regimes:
+      status: not_found
+      summary:
+        No special tax regime for individuals moving to Hong Kong was found in the IRD and GovHK pages read; the territorial
+        basis applies to newcomers as to others.
+      value: null
+      subnational: null
+      evidence:
+        - ev-133
+      independent_sources: 0
+      checked_on: '2026-12-11'
+    exit-tax:
+      status: found
+      summary:
+        "Hong Kong levies no tax on unrealised gains when a person leaves: no such charge was found in the sources
+        read, and none of the IRD's departure rules imposes one. In Hong Kong a person chargeable to tax who leaves for more
+        than one month must notify the IRD one month ahead and may have to settle tax before departure, and the employer must
+        notify the IRD and withhold payments until release."
+      value:
+        general_exit_tax: null
+        tax_clearance:
+          notify the IRD one month before departure; employer withholds payments for one month or until a letter
+          of release
+      fields:
+        answer: not-levied
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-136
+        - ev-140
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    social-contributions:
+      status: found
+      summary:
+        In Hong Kong, employees and employers each pay mandatory MPF contributions of 5 % of the employee's relevant
+        income, and self-employed persons pay 5 % of their relevant income, within minimum and maximum relevant income levels
+        of HKD 7,100 and HKD 30,000 a month, as the MPFA states.
+      value:
+        employed: 'MPF: 5 % employee and 5 % employer on relevant income between HKD 7,100 and HKD 30,000 a month'
+        remote: null
+        self-employed: 'MPF: 5 % of relevant income between HKD 7,100 and HKD 30,000 a month (HKD 85,200 to 360,000 a year)'
+        savings-pension: null
+      scope:
+        - livelihood
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-138
+        - ev-139
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    vat:
+      status: none_in_law
+      summary:
+        'Hong Kong levies no VAT or general sales tax: Invest Hong Kong states that there is no sales tax or VAT, and
+        the Ordinances administered by the IRD name none.'
+      value:
+        standard_rate: null
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-140
+        - ev-135
+      independent_sources: 2
+      checked_on: '2026-12-11'
     tax-level:
       status: found
       summary:
@@ -60,7 +787,198 @@ criteria:
       evidence: []
       independent_sources: 0
       checked_on: '2026-12-09'
+    tax-treaties:
+      status: found
+      summary:
+        Hong Kong has comprehensive double taxation agreements with Austria (in force 1 January 2011), Spain (in force
+        13 April 2012), Switzerland (in force 15 October 2012) and the United Kingdom (in force 20 December 2010); the IRD
+        list of comprehensive agreements concluded does not include Germany or the United States.
+      value:
+        US: null
+        DE: null
+        AT: signed 2010-05-25, in force 2011-01-01, effective from 2012/13
+        CH: signed 2011-10-04, in force 2012-10-15, effective from 2013/14
+        ES: signed 2011-04-01, in force 2012-04-13, effective from 2013/14
+        GB: signed 2010-06-21, in force 2010-12-20, effective from 2011/12
+      in_force_from:
+        AT: '2011-01-01'
+        ES: '2012-04-13'
+        CH: '2012-10-15'
+        GB: '2010-12-20'
+      subnational: null
+      evidence:
+        - ev-137
+      independent_sources: 1
+      checked_on: '2026-12-11'
   money-banking:
+    currency-regime:
+      status: found
+      summary:
+        "Hong Kong's currency is the Hong Kong dollar (HKD), the legal tender of the Region under Article 111 of the
+        Basic Law, with every issue backed by a 100 per cent reserve fund. In Hong Kong, the Linked Exchange Rate System,
+        a currency board in place since 17 October 1983, keeps the Hong Kong dollar within a band of HK$7.75 to 7.85 to one
+        US dollar. In Hong Kong the Basic Law points here (arts. 111 to 113) are leads: the Basic Law text was read at basiclaw.gov.hk,
+        the HKSAR Government's site, which states that its texts have no legal status, so it is a lead, not evidence, until
+        the Basic Law is re-read at npc.gov.cn, the National People's Congress's own publication (hk-e ruling)."
+      value:
+        currency: HKD
+        legal_tender:
+          Hong Kong dollar (Basic Law art. 111, lead); notes issued under the Legal Tender Notes Issue Ordinance
+          (Cap. 65) and coins under the Coinage Ordinance (Cap. 454) (Government reply of 2023-12-13)
+        issuer:
+          'HK$20 to HK$1,000 notes: three note-issuing banks under statutory authority; HK$10 notes and coins: the Government
+          (HKMA)'
+        reserve_backing:
+          100 per cent reserve fund (Basic Law art. 111, lead); Exchange Fund primarily for regulating the
+          exchange value (art. 113)
+        monetary_policy: currency board (Linked Exchange Rate System)
+        anchor: USD, band HK$7.75 to 7.85 per USD
+        convertibility: freely convertible (Basic Law art. 112, lead)
+      fields:
+        answer: pegged
+      in_force_from:
+        lers: '1983-10-17'
+      subnational: null
+      evidence:
+        - ev-301
+        - ev-303
+        - ev-310
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    capital-controls:
+      status: found
+      summary:
+        In Hong Kong, a traveller arriving with currency and bearer negotiable instruments of more than HKD 120,000
+        must declare them to Customs, and a person leaving must disclose them on request, under Cap. 629 in operation since
+        16 July 2018, as Customs states. Hong Kong's Basic Law bars foreign exchange control policies, makes the Hong Kong
+        dollar freely convertible and requires the Government to safeguard the free flow of capital within, into and out of
+        the Region (Article 112).
+      value:
+        general_limits: 'none: no foreign exchange control policies; free flow of capital (Basic Law art. 112)'
+        reporting:
+          cash_at_border:
+            'more than HKD 120,000 in currency and bearer negotiable instruments: written declaration on arrival
+            at a specified control point; disclosure and declaration on departure when a Customs officer requires; first breach
+            may be discharged by paying HKD 2,000; maximum fine HKD 500,000 and 2 years'
+          cross_border_payment_reports: not found in the sources read
+      fields:
+        answer: no-general-limits
+      in_force_from:
+        basic_law: '1997-07-01'
+        cash_movement_declaration: '2018-07-16'
+      subnational: null
+      evidence:
+        - ev-1107
+        - ev-304
+        - ev-305
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    deposit-protection:
+      status: found
+      summary:
+        In Hong Kong, the Deposit Protection Scheme protects deposits up to HKD 800,000 per depositor per bank, a limit
+        raised from HKD 500,000 on 1 October 2024 by the DPS (Amendment) Ordinance 2024; it covers savings, current and secured
+        deposits and time deposits of up to five years in any currency, but not offshore or structured deposits, time deposits
+        longer than five years, virtual assets or stored value facilities. In Hong Kong, joint account holders are normally
+        deemed to hold equal shares, and deposits at a member's Mainland or overseas offices are not covered.
+      value:
+        limit: HKD 800,000 per depositor per Scheme member
+        covered:
+          savings, current and secured deposits; time deposits up to 5 years; HKD, RMB and other currencies; personal,
+          joint and company accounts
+        not_covered:
+          offshore deposits, structured deposits, bearer certificates of deposit, time deposits over 5 years, non-deposit
+          products (including virtual assets), stored value facilities
+        joint_accounts: equal shares, each holder protected up to HKD 800,000
+        scheme: Deposit Protection Scheme Ordinance (enacted May 2004); Hong Kong Deposit Protection Board
+        previous_limit: HKD 500,000 (from the 2010 amendment) before 2024-10-01
+      fields:
+        limit:
+          amount: 800000
+          currency: HKD
+          per: per depositor and bank
+      in_force_from: '2024-10-01'
+      subnational: null
+      evidence:
+        - ev-306
+        - ev-307
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    cash-limits:
+      status: found
+      summary:
+        Hong Kong has no general limit on cash payments in the sources read. In Hong Kong, since 1 April 2023 a dealer
+        in precious metals and stones must be registered with Customs before carrying out any transaction (cash or non-cash)
+        of HKD 120,000 or more, and exempt non-Hong Kong dealers must report cash transactions of HKD 120,000 or more.
+      value:
+        general_limit: null
+        reporting_triggers:
+          precious_metals_stones_dealers:
+            registration required for transactions of HKD 120,000 or more (cash or non-cash);
+            non-Hong Kong dealers file cash transaction reports at HKD 120,000 or more (AMLO Cap. 615, from 2023-04-01)
+      fields:
+        answer: no-general-limit
+        limit:
+          end: no-general-limit
+          period: 2026
+          coverage: national
+          note:
+            HKD 120,000 triggers dealer registration and cash transaction reports for precious metals and stones; not
+            a payment limit
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-308
+        - ev-309
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    cash-acceptance:
+      status: found
+      summary:
+        In Hong Kong, notes issued under the Legal Tender Notes Issue Ordinance are legal tender to any amount, and
+        coins under the Coinage Ordinance are legal tender up to HKD 100 (coins of HKD 1 or more) or HKD 2 (smaller coins);
+        neither Ordinance, as read, obliges a seller to accept them. Hong Kong's Government stated in a written reply of 13
+        December 2023 that these Ordinances do not empower it to require providers of goods or services to accept legal tender,
+        that accepting notes or coins is a commercial decision, and that it did not intend to legislate against refusal of
+        legal tender.
+      value:
+        legal_tender: notes to any amount (Cap. 65 s. 4); coins (Cap. 454 s. 2)
+        duty_to_accept: 'none: acceptance is a commercial decision of the parties (Government reply, 2023-12-13)'
+        pending_policy: no legislation intended (same reply)
+        coin_limits: 'coins of HKD 1 or more: up to HKD 100; coins under HKD 1: up to HKD 2 (Cap. 454 s. 2)'
+      fields:
+        answer: no-general-duty
+      in_force_not_later_than: '2023-12-13'
+      subnational: null
+      evidence:
+        - ev-1114
+        - ev-1115
+        - ev-310
+        - ev-303
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    cbdc-status:
+      status: found
+      summary:
+        Hong Kong has not issued a retail central bank digital currency; the HKMA announced on 28 October 2025, after
+        its e-HKD pilot programme, that it will prioritise the e-HKD for wholesale payments between financial institutions,
+        and states that it has completed the preparation of a policy, legal and technical foundation for possible future use
+        by individuals and corporates. In Hong Kong, the HKMA's Project Ensemble moved to a pilot phase (Ensemble TX) in 2025
+        for interbank settlement of tokenised deposits in tokenised central bank money.
+      value:
+        retail:
+          not issued; preparatory foundation completed, implementation timing subject to international developments,
+          technology and market needs (HKMA)
+        wholesale: prioritised; Project Ensemble pilot phase (Ensemble TX) launched 2025
+        history: e-HKD work since 2017 (Project LionRock); Project e-HKD since June 2021, renamed e-HKD+ in September 2024
+      fields:
+        answer: preparation
+      subnational: null
+      evidence:
+        - ev-311
+        - ev-312
+      independent_sources: 2
+      checked_on: '2026-12-11'
     inflation-10y:
       status: found
       summary:
@@ -187,7 +1105,202 @@ criteria:
         - ev-954
       independent_sources: 1
       checked_on: '2026-12-09'
+    account-opening:
+      status: found
+      summary:
+        No statutory right to a bank account was found for Hong Kong in the sources read; the HKMA states that it requires
+        banks to make due diligence requirements transparent, give reasons for rejection where appropriate and offer review
+        mechanisms, and that banks should not reject an application upfront without a due diligence assessment. In Hong Kong,
+        the HKMA encourages banks to offer Simple Bank Accounts with narrower services for business customers needing basic
+        banking only.
+      value:
+        statutory_right: null
+        supervisory_expectations:
+          transparency of due diligence, reasons for rejection, review mechanisms; no upfront rejection
+          without due diligence; no product purchase or large deposit as a condition (HKMA)
+        simple_bank_accounts: for business customers (HKMA)
+      fields:
+        answer: no-general-right
+      subnational: null
+      evidence:
+        - ev-313
+        - ev-314
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    sanctions:
+      parts:
+        targeting-country:
+          status: found
+          summary:
+            'Hong Kong is the subject of the US Hong Kong-Related Sanctions programme: OFAC states that from 14 July
+            2026 the national emergency of Executive Order 13936 has expired and persons blocked solely under it were delisted,
+            while the Hong Kong Human Rights and Democracy Act of 2019 and the Hong Kong Autonomy Act of 2020 remain in effect
+            and assets blocked before that date remain blocked. For Hong Kong, the United Nations Security Council, European
+            Union and FATF lists were not read.'
+          value:
+            US:
+              Hong Kong-Related Sanctions programme (HKHRDA 2019, HKAA 2020; E.O. 13936 emergency expired 2026-07-14; HKAA
+              persons on the Non-SDN Menu-Based Sanctions List)
+            UN: null
+            EU: null
+            FATF: null
+            HK: not applicable (own territory)
+          in_force_from:
+            eo-13936: '2020-07-14'
+            eo-13936-expiry: '2026-07-14'
+          evidence:
+            - ev-315
+          independent_sources: 1
+          checked_on: '2026-12-11'
+        applied-by-country:
+          status: found
+          summary:
+            Hong Kong applies United Nations Security Council sanctions under the United Nations Sanctions Ordinance
+            (Cap. 537) and its regulations, with targeted financial sanctions listed for Afghanistan, the Central African
+            Republic, the Democratic Republic of the Congo, the Democratic People's Republic of Korea, Haiti, Iran, ISIL and
+            Al-Qaida, Libya, Somalia, South Sudan, Sudan and Yemen. Hong Kong's Government stated on 9 October 2022 that it
+            does not implement, nor has legal authority to act on, unilateral sanctions imposed by other jurisdictions.
+          value:
+            un_targeted_financial_sanctions:
+              - Afghanistan
+              - Central African Republic
+              - Democratic Republic of the Congo
+              - Democratic People's Republic of Korea
+              - Haiti
+              - Iran
+              - ISIL and Al-Qaida
+              - Libya
+              - Somalia
+              - South Sudan
+              - Sudan
+              - Yemen
+            legal_basis: United Nations Sanctions Ordinance (Cap. 537) and its regulations
+            own_measures: 'none: unilateral sanctions of other jurisdictions not implemented (Government statement, 2022-10-09)'
+            reporting: frozen assets reported to the JFIU by suspicious transaction report
+          in_force_not_later_than: '2026-08-28'
+          evidence:
+            - ev-316
+            - ev-317
+          independent_sources: 2
+          checked_on: '2026-12-11'
+      independent_sources: 3
+      checked_on: '2026-12-11'
   privacy-property:
+    financial-reporting:
+      status: found
+      summary:
+        In Hong Kong, financial institutions identify accounts of tax residents of partner jurisdictions and report
+        them to the Inland Revenue Department each year under the automatic exchange framework in operation since 30 June
+        2016, and under the Model 2 FATCA agreement of 13 November 2014 they report consenting US account holders directly
+        to the US IRS. In Hong Kong, suspicious transaction reports go to the Joint Financial Intelligence Unit, and no central
+        register of bank accounts was found in the sources read.
+      value:
+        account_register: none found in the sources read (not confirmed by a source that states it)
+        automatic_exchange:
+          CRS framework from 2016-06-30 (Inland Revenue (Amendment) (No. 3) Ordinance 2016); exchanges only
+          with partners under an arrangement
+        fatca:
+          Model 2 IGA signed 2014-11-13; financial institutions report to the IRS with account holder consent; first
+          reporting March 2015
+        crypto_provider_reporting: CARF from 2027-01-01, first exchange 2028 (enacted 2026-11-13; see pending)
+        suspicious_activity_reports: to the JFIU
+        cash_at_border: more than HKD 120,000 (see money-banking.capital-controls)
+      fields:
+        answer: none-found
+      in_force_from:
+        crs_framework: '2016-06-30'
+        fatca_iga: '2014-11-13'
+      pending:
+        - stage: enacted
+          effective: '2027-01-01'
+          summary:
+            In Hong Kong, the Inland Revenue (Amendment) (Crypto-Asset Reporting Framework and Amended Common Reporting
+            Standard) Ordinance 2026, enacted on 13 November 2026, brings the Crypto-Asset Reporting Framework into operation
+            on 1 January 2027, with registration, due diligence and reporting duties for reporting crypto-asset service providers
+            and a first exchange in 2028.
+          evidence:
+            - ev-320
+        - stage: enacted
+          effective: '2027-01-01'
+          summary:
+            In Hong Kong, the Inland Revenue (Amendment) (Automatic Exchange of Information) Ordinance 2026, enacted
+            on 26 June 2026, introduces from 1 January 2027 mandatory registration of reporting financial institutions and new
+            penalties.
+          evidence:
+            - ev-319
+        - stage: enacted
+          effective: '2028-01-01'
+          summary:
+            In Hong Kong, the amended Common Reporting Standard applies from 1 January 2028 and brings central bank digital
+            currencies, specified electronic money products and crypto-asset derivatives into the reporting scope.
+          evidence:
+            - ev-321
+      subnational: null
+      evidence:
+        - ev-318
+        - ev-322
+        - ev-323
+        - ev-304
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    travel-rule:
+      status: found
+      summary:
+        "In Hong Kong, the SFC's anti-money laundering guideline applies section 13A of Schedule 2 to the AMLO to
+        virtual asset transfers: the ordering institution must obtain and pass on the originator's and recipient's names
+        and account numbers at any amount, and from HK$8,000 also the originator's address, identification number or date
+        and place of birth. In Hong Kong, an ordering institution should not execute a virtual asset transfer when the required
+        information cannot be submitted securely to the beneficiary institution."
+      value:
+        threshold: none for names and account numbers; HK$8,000 for the additional originator details
+        rule: AMLO Sch. 2 s. 13A; SFC guideline paras. 12.11.5 to 12.11.17
+        occasional_transfers: identity verification of the originator from HK$8,000
+      fields:
+        answer: all-amounts
+        threshold:
+          end: from-first-unit
+          period: 2026
+          coverage: national
+          note:
+            names and account numbers at any amount; at HK$8,000 or more also the originator's address, identification
+            number or date and place of birth
+      in_force_from:
+        sfc_guideline: '2023-06-01'
+      subnational: null
+      evidence:
+        - ev-324
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    data-protection:
+      status: found
+      summary:
+        In Hong Kong, the Personal Data (Privacy) Ordinance (Cap. 486), enacted on 3 August 1995 with core provisions
+        in force since 20 December 1996, protects individuals' privacy in relation to personal data through six Data Protection
+        Principles and a Privacy Commissioner for Personal Data. In Hong Kong, the Government reported in May 2024 a comprehensive
+        review of the Ordinance by the Privacy Commissioner, with proposals including mandatory breach notification and administrative
+        fines. Hong Kong's Privacy Commissioner states that the Ordinance applies to both the private and the public sectors,
+        and that it was amended in 2012 (direct marketing) and in 2021 (doxxing offences and enforcement powers).
+      value:
+        law: Personal Data (Privacy) Ordinance (Cap. 486)
+        authority: Privacy Commissioner for Personal Data
+        principles: six Data Protection Principles; consent for direct marketing (s. 35C)
+        scope: private and public sectors (PCPD)
+        review:
+          comprehensive review with proposals (mandatory breach notification, retention policies, administrative fines,
+          data processors), reported 2024-05-29; no bill read
+        amendments: 2012 (direct marketing); 2021 (doxxing offences, cessation notices, Commissioner may investigate and prosecute)
+      fields:
+        answer: general-law
+      in_force_from:
+        core_provisions: '1996-12-20'
+      subnational: null
+      evidence:
+        - ev-325
+        - ev-326
+        - ev-327
+        - ev-1120
+      independent_sources: 4
+      checked_on: '2026-12-11'
     rule-of-law:
       status: found
       summary:
@@ -246,6 +1359,430 @@ criteria:
         - ev-957
       independent_sources: 1
       checked_on: '2026-12-09'
+    expropriation-record:
+      status: found
+      summary:
+        "Hong Kong's Basic Law protects the right to acquire, use, dispose of and inherit property and requires compensation
+        for lawful deprivation corresponding to the real value of the property, freely convertible and paid without undue
+        delay (Article 105); land in Hong Kong is State property leased or granted by the Region's Government (Article 7).
+        In Hong Kong, land is resumed under the Lands Resumption Ordinance (Cap. 124), as in the resumption notices posted
+        on 17 September 2026 for two urban renewal projects with 934 property interests, statutory compensation and ex gratia
+        allowances, and unsettled claims going to the Lands Tribunal. In Hong Kong the Basic Law points here (arts. 7, 105)
+        are leads: the Basic Law text was read at basiclaw.gov.hk, the HKSAR Government's site, which states that its texts
+        have no legal status, so it is a lead, not evidence, until the Basic Law is re-read at npc.gov.cn, the National People's
+        Congress's own publication (hk-e ruling)."
+      value:
+        law: Basic Law art. 105, lead; Lands Resumption Ordinance (Cap. 124) s. 4
+        compensation:
+          real value, freely convertible, without undue delay (Basic Law art. 105, lead); statutory compensation
+          plus ex gratia allowances in practice
+        land_tenure: land is State property, leased or granted (Basic Law art. 7, lead)
+        disputes: Lands Tribunal
+        example: '2026-09-17 notices: two urban renewal projects, 934 property interests revert 2026-12-18'
+        events: null
+      in_force_not_later_than: '2026-09-17'
+      subnational: null
+      evidence:
+        - ev-330
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    court-access:
+      status: found
+      summary:
+        Hong Kong's Basic Law gives residents the right to confidential legal advice, access to the courts, choice
+        of lawyers and judicial remedies, and the right to sue the executive authorities and their personnel (Article 35),
+        and gives other persons in the Region the same rights and freedoms in accordance with law (Article 41). In Hong Kong
+        the common law, rules of equity, ordinances and customary law previously in force are maintained (Article 8), and
+        English may be used by the judiciary in addition to Chinese, English also being an official language (Article 9).
+        The rules on security for costs against non-resident claimants were not read.
+      value:
+        standing:
+          residents and other persons in the Region may go to court, including against acts of the executive authorities
+          (Basic Law arts. 35, 41)
+        court_language: Chinese; English also an official language usable by the judiciary (art. 9)
+        procedure: common law system maintained (art. 8)
+        security_for_costs: null
+        investment_treaties: null
+      in_force_from: '1997-07-01'
+      subnational: null
+      evidence:
+        - ev-1101
+        - ev-1102
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    foreign-ownership:
+      status: found
+      summary:
+        "In Hong Kong, Buyer's Stamp Duty on residential property bought by persons who are not Hong Kong permanent
+        residents (15 %, 7.5 % from 25 October 2023) applied from 27 October 2012 and was cancelled with effect from 28 February
+        2024 by the Stamp Duty (Amendment) Ordinance 2024, together with the other demand-side measures. In Hong Kong, land
+        is State property leased or granted by the Region's Government (Basic Law Article 7), and no restriction on foreign
+        buyers was found in the sources read. In Hong Kong the Basic Law points here (art. 7) are leads: the Basic Law text
+        was read at basiclaw.gov.hk, the HKSAR Government's site, which states that its texts have no legal status, so it
+        is a lead, not evidence, until the Basic Law is re-read at npc.gov.cn, the National People's Congress's own publication
+        (hk-e ruling)."
+      value:
+        homes_and_land:
+          no restriction by nationality found in the sources read; land held on leases or grants from the Government
+          (Basic Law art. 7, lead)
+        tax:
+          BSD for non-permanent residents cancelled from 2024-02-28 (15 % from 2012-10-27; 7.5 % from 2023-10-25); SSD
+          also cancelled
+        land_register: null
+      in_force_from:
+        bsd_cancellation: '2024-02-28'
+      subnational: null
+      evidence:
+        - ev-332
+        - ev-333
+      independent_sources: 2
+      checked_on: '2026-12-11'
+  residency:
+    free-movement:
+      status: found
+      summary:
+        "Hong Kong grants no free-movement right to nationals of other states: the Immigration Department requires
+        a visa or entry permit to work, study, do business or take up residence, and visitors may not work or do business.
+        In Hong Kong, visa-free visits are 90 days for nationals of the United States and of every EU, EEA and Swiss state,
+        and 180 days for British citizens. In Hong Kong the Basic Law points here (art. 24) are leads: the Basic Law text
+        was read at basiclaw.gov.hk, the HKSAR Government's site, which states that its texts have no legal status, so it
+        is a lead, not evidence, until the Basic Law is re-read at npc.gov.cn, the National People's Congress's own publication
+        (hk-e ruling)."
+      value:
+        US:
+          no free-movement right; visa-free visit up to 90 days; visa or entry permit needed to work, study, do business
+          or reside
+        GB:
+          no free-movement right; British citizens visa-free visit up to 180 days; visa or entry permit needed to work,
+          study, do business or reside
+        DE:
+          no free-movement right; visa-free visit up to 90 days; visa or entry permit needed to work, study, do business
+          or reside
+        AT:
+          no free-movement right; visa-free visit up to 90 days; visa or entry permit needed to work, study, do business
+          or reside
+        CH:
+          no free-movement right; visa-free visit up to 90 days; visa or entry permit needed to work, study, do business
+          or reside
+        ES:
+          no free-movement right; visa-free visit up to 90 days; visa or entry permit needed to work, study, do business
+          or reside
+        EU-EEA-CH:
+          no free-movement right; visa-free visit up to 90 days for each EU, EEA and Swiss nationality listed; visa
+          or entry permit needed to work, study, do business or reside
+        HK: permanent residents have the right of abode (Basic Law art. 24, lead); see permanent-residence
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-334
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    routes:
+      status: found
+      summary:
+        In Hong Kong, foreign nationals (except nationals of Afghanistan, Cuba and the DPRK) can work under the General
+        Employment Policy with a confirmed job offer, under the Top Talent Pass Scheme with an annual income of HK$2.5 million
+        or a degree from an eligible university, or settle under the points-based Quality Migrant Admission Scheme, the latter
+        two without a job offer. In Hong Kong, entrepreneurs can be admitted to establish or join a business under the General
+        Employment Policy, investors under the New Capital Investment Entrant Scheme, and no route for remote workers of foreign
+        employers was found in the pages read.
+      value:
+        all:
+          employed:
+            titles:
+              'General Employment Policy: special skills, normally a first degree, confirmed job offer, market-level
+              package; initial stay 36 months, then 3-2 year extensions; top-tier stream of 5 years after 2 years with assessable
+              income of at least HK$2 million. Top Talent Pass Scheme (no job offer): annual income of HK$2.5 million or more
+              (36 months) or degree from an eligible university (24 months). Quality Migrant Admission Scheme (no job offer,
+              points tests, quota): initial stay 36 months under the General Points Test'
+            validity: see titles
+            fees: null
+            processing_time: GEP normally four weeks after a complete application
+          remote:
+            titles:
+              no route for working remotely for a foreign employer found in the Immigration Department pages read; TTPS
+              and QMAS admit without a local job offer
+          self-employed:
+            titles:
+              'Investment as Entrepreneurs under the GEP: to establish or join in a business making a substantial contribution
+              to the economy (business plan, turnover, investment sum, local jobs); processing normally four weeks'
+          savings-pension:
+            titles:
+              New Capital Investment Entrant Scheme for persons with net assets of at least HK$30 million who invest
+              HK$30 million (see investor-routes); no other route for persons living on savings or pensions found in the pages
+              read
+        HK:
+          all: not applicable for permanent residents (right of abode)
+      details:
+        note:
+          '"all" holds the Immigration Department schemes, the same for every nationality except Afghanistan, Cuba and
+          the DPRK; Mainland Chinese residents use a separate scheme (ASMTP, not read).'
+      scope:
+        - passport
+        - livelihood
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-336
+        - ev-337
+        - ev-338
+        - ev-339
+        - ev-340
+      independent_sources: 5
+      checked_on: '2026-12-11'
+    investor-routes:
+      status: found
+      summary:
+        'Hong Kong admits investors for residence under the New Capital Investment Entrant Scheme, open since 1 March
+        2024: applicants aged 18 or above with net assets of at least HK$30 million over the previous six months invest at
+        least HK$30 million in permissible investment assets and receive stays of up to 24 months at a time. In Hong Kong,
+        the scheme is open to foreign nationals (except nationals of Afghanistan, Cuba and the DPRK), Chinese nationals with
+        permanent residence abroad, Macao residents and Chinese residents of Taiwan, and the former Capital Investment Entrant
+        Scheme was suspended on 15 January 2015.'
+      value:
+        all:
+          'New CIES: net assets of at least HK$30 million for 6 months; investment of at least HK$30 million in permissible
+          investment assets; stay up to 24 months per grant (excludes nationals of Afghanistan, Cuba and the DPRK)'
+      fields:
+        answer: route-exists
+        minimum:
+          amount: 30000000
+          currency: HKD
+          per: minimum investment
+      scope:
+        - passport
+      in_force_from: '2024-03-01'
+      subnational: null
+      evidence:
+        - ev-340
+        - ev-341
+        - ev-342
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    tax-residency-test:
+      status: found
+      summary:
+        Hong Kong taxes salaries on income arising in or derived from Hong Kong from an office, employment or pension,
+        by the source of the income rather than by residence. For automatic exchange and certificates of resident status under
+        its tax arrangements, Hong Kong treats an individual as tax resident who ordinarily resides there, or stays there
+        for more than 180 days in a year of assessment or more than 300 days in two consecutive years of assessment.
+      value:
+        all:
+          tests:
+            - ordinarily resides in Hong Kong
+            - more than 180 days in a year of assessment
+            - more than 300 days in two consecutive years of assessment, one being the relevant year
+          days: more than 180 days in a year of assessment, or more than 300 days in two consecutive years
+          centre_of_interests: not a test in the sources read
+          citizenship: not a test
+          basis_of_charge:
+            salaries tax by source (income arising in or derived from Hong Kong); the residence tests serve
+            exchange of information and tax arrangements (IRD)
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-348
+        - ev-349
+        - ev-350
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    permanent-residence:
+      status: found
+      summary:
+        Under Article 24 of Hong Kong's Basic Law and Schedule 1 to the Immigration Ordinance, persons not of Chinese
+        nationality who entered with valid travel documents, have ordinarily resided in Hong Kong for a continuous period
+        of not less than seven years and have taken Hong Kong as their place of permanent residence are permanent residents
+        with the right of abode, as are Chinese citizens after seven years of ordinary residence. Hong Kong's Immigration
+        Ordinance does not count as ordinary residence any time spent as a foreign domestic helper, as a contract worker under
+        a Government labour importation scheme, as a refugee, unlawfully or in breach of conditions of stay, in detention
+        or prison, in a consular post or the Garrison, or on a prescribed Central People's Government travel document. In
+        Hong Kong, a non-Chinese applicant must declare Hong Kong as the only place of permanent residence, and loses the
+        right of abode after a continuous absence of 36 months, keeping a right to land (Immigration Department).
+      value:
+        all:
+          general:
+            7 years of continuous ordinary residence after entering with a valid travel document, and Hong Kong taken
+            as place of permanent residence (declaration) (Basic Law art. 24; Cap. 115 Sch. 1 para. 2(d))
+          skilled-worker:
+            same general rule; time as a contract worker under a Government importation of labour scheme or
+            as a foreign domestic helper does not count (Cap. 115 s. 2(4))
+          self-employed: same general rule
+          family-of-citizen:
+            same general rule; children under 21 born in Hong Kong to such permanent residents are permanent
+            residents (Basic Law art. 24)
+          blue-card: null
+          eu-long-term: null
+        HK:
+          all: not applicable (own permanent residents)
+      details:
+        note:
+          'Loss: a person not of Chinese nationality loses the right of abode after 36 months of continuous absence and
+          acquires the right to land (Immigration Department).'
+      fields:
+        years:
+          value: 7
+          period: 2026
+          coverage: national
+          scope_key: all
+          note:
+            continuous ordinary residence, plus taking Hong Kong as place of permanent residence for persons not of Chinese
+            nationality (Basic Law art. 24; Immigration Ordinance Schedule 1 para. 2)
+      scope:
+        - passport
+        - route
+      in_force_not_later_than: '2025-08-24'
+      subnational: null
+      evidence:
+        - ev-1108
+        - ev-1117
+        - ev-1116
+        - ev-343
+        - ev-347
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    citizenship:
+      status: found
+      summary:
+        In Hong Kong, the Nationality Law of the People's Republic of China has applied since 1 July 1997 under Article
+        18 of and Annex III to the Basic Law, and foreign nationals or stateless persons who are Hong Kong residents may apply
+        to the Immigration Department for naturalisation as Chinese nationals under its Articles 7 and 8. In Hong Kong, the
+        Immigration Department considers a near relative who is a Chinese national with right of abode, family in Hong Kong,
+        reasonable income, sufficient knowledge of the Chinese language and intention to live in Hong Kong, charges HK$3,460,
+        and states no minimum period of residence. In Hong Kong the application of the Nationality Law under Basic Law art.
+        18 and Annex III rests on the Immigration Department's statement; the Basic Law and the Nationality Law texts are
+        to be read at npc.gov.cn (hk-b, hk-e rulings).
+      value:
+        all:
+          years: null
+          status: Hong Kong resident (foreign national or stateless)
+          assessment:
+            near relative who is a Chinese national with right of abode; principal family members in Hong Kong;
+            reasonable income; sufficient knowledge of the Chinese language; intention to continue living in Hong Kong
+          language: sufficient knowledge of the Chinese language
+          test: null
+          fee: HK$3,460 (HK$1,730 on application, balance on issue)
+          other: approved applicants shall not retain foreign nationality (see dual-citizenship)
+      scope:
+        - passport
+      in_force_from: '1997-07-01'
+      subnational: null
+      evidence:
+        - ev-344
+        - ev-345
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    dual-citizenship:
+      status: found
+      summary:
+        In Hong Kong, the Immigration Department states that under Articles 3 and 8 of the Nationality Law the People's
+        Republic of China does not recognise dual nationality for any Chinese national and that a person naturalised as a
+        Chinese national shall not retain a foreign nationality. In Hong Kong, residents of Chinese descent born in Chinese
+        territories remain Chinese nationals even when holding foreign passports, without consular protection there, unless
+        their application for a change of nationality is approved.
+      value:
+        all:
+          'restricted: no dual nationality recognised; foreign nationality not retained on naturalisation; Chinese nationals
+          holding foreign passports treated as Chinese nationals unless a change of nationality is approved'
+      fields:
+        answer: restricted
+      scope:
+        - passport
+      in_force_from: '1997-07-01'
+      subnational: null
+      evidence:
+        - ev-346
+        - ev-345
+        - ev-344
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    passport-reach:
+      status: found
+      summary:
+        'For holders of a Hong Kong SAR passport, the destination authorities read state: an eTA and no visitor visa
+        for flights to CA; an Electronic Travel Authorisation for GB since 8 January 2025; no visa for IE (non-visa required,
+        May 2025 list) and none for SG (Hong Kong not on the visa-required list; the Hong Kong Document of Identity needs
+        a visa). For holders of a Hong Kong SAR passport, the Schengen regulation (EUR-Lex) and the US Visa Waiver Program
+        pages refused automated reading on 11 December 2026.'
+      value:
+        CA: eTA required, no visitor visa (passport issued by Hong Kong SAR)
+        GB: Electronic Travel Authorisation required for travel from 2025-01-08
+        IE: non-visa required
+        SG: no visa (Hong Kong not on the visa-required list)
+        schengen: null
+        US: null
+      scope:
+        - destination
+      in_force_from:
+        GB: '2025-01-08'
+        other: null
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-351
+        - ev-352
+        - ev-353
+        - ev-354
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    family-reunification:
+      status: found
+      summary:
+        In Hong Kong, a permanent resident or a resident without a limit of stay may sponsor a spouse or recognised
+        partner, unmarried dependent children under 18 and parents aged 60 or above, and persons admitted for employment,
+        investment or study may sponsor a spouse or recognised partner and children under 18. In Hong Kong, the Immigration
+        Department requires a genuine relationship and a sponsor able to support the dependant well above subsistence level
+        and provide suitable accommodation.
+      value:
+        all:
+          permanent_resident_sponsor:
+            spouse or recognised partner, unmarried dependent children under 18, parents aged 60
+            or above
+          work_or_study_sponsor: spouse or recognised partner and unmarried dependent children under 18
+          income_threshold: 'none stated as an amount: support well above subsistence level and suitable accommodation'
+          fees: null
+      scope:
+        - passport
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-342
+        - ev-336
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    partner-residence:
+      status: found
+      summary:
+        In Hong Kong, the Immigration Department's dependant policy covers a spouse and the other party to a same-sex
+        civil partnership, same-sex civil union, same-sex marriage, opposite-sex civil partnership or opposite-sex civil union
+        legally recognised where it was entered into. In Hong Kong, de facto partners, cohabiting partners and fiancés are
+        excluded from the dependant policy in the Immigration Department pages read.
+      value:
+        all:
+          married:
+            'dependant visa as spouse (sponsor: permanent resident, resident without limit of stay, or admitted employee,
+            investor or student)'
+          registered:
+            dependant visa for the other party to a civil partnership or civil union legally recognised where entered
+            into
+          same-sex:
+            dependant visa for the other party to a same-sex civil partnership, civil union or marriage legally recognised
+            where entered into
+          unmarried: 'excluded: de facto spouses, cohabiting partners and fiancés are not covered'
+      scope:
+        - passport
+        - partnership
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-342
+        - ev-336
+        - ev-338
+      independent_sources: 3
+      checked_on: '2026-12-11'
   living:
     price-level:
       status: found
@@ -347,6 +1884,51 @@ criteria:
         - ev-966
       independent_sources: 1
       checked_on: '2026-12-09'
+    health-access:
+      status: found
+      summary:
+        In Hong Kong, public hospitals and clinics of the Hospital Authority charge Eligible Persons subsidised fees
+        set in its gazette notice in force from 1 January 2026 (for example HKD 400 per Accident and Emergency attendance
+        and HKD 300 a day in an acute general bed, against HKD 2,100 and HKD 7,400 for Non-eligible Persons), with an annual
+        spending cap of HKD 10,000 for Eligible Persons. In Hong Kong, Eligible Persons are holders of a Hong Kong Identity
+        Card (which residents aged 11 or over permitted to stay more than 180 days must obtain), resident children under 11
+        and persons the Authority approves; the status follows the identity card, not the passport or the livelihood, and
+        no statutory health insurance was found, the Voluntary Health Insurance Scheme being a free choice.
+      value:
+        permanent-resident:
+          all:
+            'Eligible Person as holder of a Hong Kong Identity Card: public charges for Eligible Persons (G.N. 6792 of
+            2025, in force 2026-01-01), e.g. A&E HKD 400, acute general bed HKD 300 a day, specialist clinic HKD 250, family
+            medicine clinic HKD 150; annual spending cap HKD 10,000; fee waiver on application'
+        all:
+          all:
+            'Eligible Person once holding a Hong Kong Identity Card issued under Cap. 177 (required for residents aged
+            11 or over permitted to stay more than 180 days; resident children under 11 also count), unless the card rests
+            on a permission to land or remain that has expired; otherwise Non-eligible Person: e.g. A&E HKD 2,100, general
+            hospital bed HKD 7,400 a day, specialist clinic HKD 850, minimum obstetric package HKD 74,000 (booked) or HKD
+            130,000 (non-booked); the passport and the livelihood do not change the rule in the texts read'
+      details:
+        contributions:
+          no health insurance contribution found; public hospital services are paid by fees per service (Eligible
+          Persons at subsidised rates)
+        private_cover_required:
+          no requirement found; the Voluntary Health Insurance Scheme (certified individual hospital
+          insurance plans) is a free choice of consumers
+      scope:
+        - passport
+        - livelihood
+      in_force_from:
+        ha-charges-2026: '2026-01-01'
+        ha-annual-spending-cap: '2026-01-01'
+      subnational: null
+      evidence:
+        - ev-501
+        - ev-502
+        - ev-503
+        - ev-504
+        - ev-505
+      independent_sources: 5
+      checked_on: '2026-12-11'
     health-indicators:
       status: found
       summary: In Hong Kong, life expectancy at birth was 85.4 years in 2024 (World Development Indicators).
@@ -386,6 +1968,86 @@ criteria:
         - ev-967
       independent_sources: 1
       checked_on: '2026-12-09'
+    schools:
+      parts:
+        compulsory-years:
+          status: found
+          summary:
+            In Hong Kong, parents are legally responsible under the Education Ordinance (Cap. 279) for the regular
+            school attendance of their children aged 6 to 15, which the Education Bureau calls nine years of basic education
+            (six years of primary and three of junior secondary). In Hong Kong, a parent who without reasonable excuse does
+            not comply with an attendance order under section 74 is liable under section 78 to a fine of HKD 10,000 (level
+            3) and 3 months' imprisonment, as the Bureau states; public sector schools provide 12 years of free education,
+            including senior secondary.
+          value:
+            compulsory_school_age: 6 to 15
+            compulsory_level: primary (6 years) and junior secondary (3 years)
+            full_time_years: 9
+            free_education: 12 years of primary and secondary education in public sector schools
+            penalty:
+              'parent failing without reasonable excuse to comply with an attendance order: fine at level 3 (HKD 10,000)
+              and imprisonment for 3 months (s. 78, as stated by the Education Bureau)'
+          fields:
+            years:
+              value: 9
+              period: 2026
+              coverage: national
+              note:
+                school attendance duty for children aged 6 to 15 (Primary 1 to Secondary 3, the nine years of basic education);
+                12 years free in public sector schools
+          in_force_not_later_than: '2026-12-11'
+          evidence:
+            - ev-506
+            - ev-507
+            - ev-508
+            - ev-520
+          independent_sources: 4
+          checked_on: '2026-12-11'
+        foreign-children:
+          status: found
+          summary:
+            In Hong Kong, the Education Bureau states that the school system is open to all students and that eligible
+            children from the age of six have the right to basic education in public sector schools, which are free for 12
+            years. In Hong Kong, the Government stated in 2025 that children permitted to reside as dependants may enrol in
+            public sector schools for free primary and secondary education without separate permission, while other children
+            without the right of abode or right to land need a study visa or entry permit, granted for school-age children
+            on admission by a non-public sector school.
+          value:
+            'yes for children permitted to reside (dependants included): public sector schools free for 12 years, no
+            separate study permission; other non-resident children need a study visa or entry permit and admission by a non-public
+            sector school'
+          details:
+            fees:
+              'public sector primary and secondary schools: free (12 years); aided secondary schools may collect Tong
+              Fai from senior secondary students; private and international schools charge fees approved by the Education
+              Bureau'
+          in_force_not_later_than: '2026-12-11'
+          evidence:
+            - ev-506
+            - ev-509
+            - ev-510
+          independent_sources: 3
+          checked_on: '2026-12-11'
+        language-of-instruction:
+          status: found
+          summary:
+            In Hong Kong, public sector primary schools generally teach in Chinese, with English a core subject from
+            Primary 1 and Putonghua a core subject to Secondary 3, according to the Education Bureau. In Hong Kong, the Education
+            Bureau's policy for secondary schools is mother-tongue teaching with greater proficiency in Chinese and English,
+            and since 2010/11 schools meeting criteria on student ability, teacher capability and school-based support may
+            teach subjects through English at junior secondary levels.
+          value:
+            Chinese (mother-tongue teaching) in public sector schools, with English as a core subject; secondary schools
+            meeting set criteria may teach subjects in English (school-based medium of instruction plans)
+          in_force_not_later_than: '2026-12-11'
+          evidence:
+            - ev-509
+            - ev-511
+            - ev-527
+          independent_sources: 3
+          checked_on: '2026-12-11'
+      independent_sources: 8
+      checked_on: '2026-12-11'
     school-outcomes:
       status: found
       summary:
@@ -432,6 +2094,135 @@ criteria:
         - ev-968
       independent_sources: 1
       checked_on: '2026-12-09'
+    international-schools:
+      status: found
+      summary:
+        In Hong Kong, every school, international schools included, must be registered with the Education Bureau under
+        the Education Ordinance (Cap. 279), and private schools may not change their fees without the Bureau's prior written
+        approval (Education Regulations, regulation 65), as the Government stated in 2024. In Hong Kong, the Education Bureau
+        lists 53 international schools, 8 private independent schools and 21 Direct Subsidy Scheme schools offering non-local
+        curricula, and gives 44,745 students in international schools in 2025/26, 66.2 % of them non-local.
+      value:
+        exist: true
+        state_categories:
+          - international school (private, self-financing, registered under the Education Ordinance)
+          - private independent school
+          - Direct Subsidy Scheme school offering non-local curricula
+        registers:
+          HK: International Schools in Hong Kong website of the Education Bureau (school search by type)
+        counts:
+          53 international schools, 8 private independent schools, 21 DSS schools with non-local curricula (website,
+          undated); 52 international schools in the 2025/26 statistics
+        foreign_students:
+          dependants need no separate study permission; other non-resident children need a study visa or entry
+          permit
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-513
+        - ev-514
+        - ev-515
+        - ev-516
+        - ev-510
+      independent_sources: 5
+      checked_on: '2026-12-11'
+    home-education:
+      status: found
+      summary:
+        In Hong Kong, the Education Ordinance (Cap. 279) sets no procedure for home-schooling and parents must ensure
+        that children aged 6 to 15 attend school regularly, on pain of an attendance order, as the Government stated in 2014
+        and the Education Bureau restated in 2024. In Hong Kong, the Government stated in 2014 that the Education Bureau does
+        not as a rule disallow home-schooling but assesses each case on whether the family can provide an all-round education,
+        on a parent's written request, and then knew of 25 such cases.
+      value:
+        no statutory home-schooling route; school attendance duty for ages 6 to 15 enforced by attendance orders; the
+        Education Bureau assesses home-schooling case by case on written request (2014 statement; no later statement found)
+      fields:
+        answer: restricted
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-512
+        - ev-507
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    childcare:
+      status: found
+      summary:
+        In Hong Kong, kindergarten education (from age 2 years 8 months, normally three years) is not compulsory and
+        is run privately, and under the Kindergarten Education Scheme in place since 2017/18 the Government subsidises kindergartens
+        so that around 90 % of scheme kindergartens offering half-day programmes were free of charge in 2017/18 to 2020/21,
+        while whole-day fees are co-paid. In Hong Kong, the subsidy is limited to children with the right of abode, the right
+        to land or permission to remain without conditions other than a limit of stay, and child care centres for children
+        under 3 are registered under the Child Care Services Ordinance, with a parent subsidy in aided centres and means-tested
+        fee remission; no claim to a place was found.
+      value:
+        entitlement: null
+        kindergarten:
+          'Kindergarten Education Scheme (since 2017/18): subsidy to scheme kindergartens; about 90 % of half-day
+          programmes free of charge (2017/18 to 2020/21); whole-day fees co-paid (median about HKD 730 to 860 per instalment);
+          admission age 2 years 8 months'
+        under_three:
+          child care centres for children from birth to under 3, registered under the Child Care Services Ordinance;
+          Child Care Centre Parent Subsidy in full-day aided centres without financial assessment; fee remission (KCFRS) for
+          low-income families
+        foreign_parents:
+          Kindergarten Education Scheme subsidy only for children with the right of abode, right to land or
+          permission to remain without conditions other than a limit of stay; other non-local children pay full fees
+      details:
+        fees:
+          kindergarten application fee ceiling HKD 40, registration fee ceiling HKD 970 (half-day) or HKD 1,570 (whole-day),
+          2027/28; occasional child care HKD 64 a full-day session
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-517
+        - ev-518
+        - ev-519
+        - ev-520
+        - ev-509
+      independent_sources: 5
+      checked_on: '2026-12-11'
+    child-benefits:
+      status: found
+      summary:
+        'In Hong Kong, the Newborn Baby Bonus pays a one-off HKD 20,000 for each baby born in Hong Kong from 25 October
+        2023, and HKD 30,000 for a second or later child born in Hong Kong from 16 September 2026, where either parent is
+        a Hong Kong permanent resident when applying; the 2026 Policy Address extended the scheme to 24 October 2029. In Hong
+        Kong, no monthly child benefit for all families was found: the Working Family Allowance pays child allowances to lower-income
+        working households, assessed on household income and working hours.'
+      value:
+        permanent-resident:
+          Newborn Baby Bonus HKD 20,000 per baby born in Hong Kong (HKD 30,000 for a second or later child
+          born in Hong Kong from 2026-09-16) where either parent is a Hong Kong permanent resident; Working Family Allowance
+          child allowances for eligible lower-income working households (means-tested, amounts not read)
+        all:
+          no Newborn Baby Bonus unless either parent is a Hong Kong permanent resident; Working Family Allowance eligibility
+          of non-permanent residents not read
+      details:
+        amount: Newborn Baby Bonus HKD 20,000 or HKD 30,000 per baby, one-off
+      fields:
+        amount:
+          amount: 20000
+          currency: HKD
+          per: one-off Newborn Baby Bonus per baby born in Hong Kong (first child)
+          period: 2026
+          scope_key: permanent-resident
+          note:
+            HKD 30,000 for a second or later child born in Hong Kong from 2026-09-16; either parent must be a Hong Kong
+            permanent resident; no monthly child benefit for all was found; one-off amount as the source gives it
+      scope:
+        - passport
+      in_force_from:
+        newborn-baby-bonus: '2023-10-25'
+        second-child-30000: '2026-09-16'
+      subnational: null
+      evidence:
+        - ev-521
+        - ev-522
+        - ev-523
+      independent_sources: 3
+      checked_on: '2026-12-11'
     climate-zones:
       status: found
       summary:
@@ -481,7 +2272,7 @@ criteria:
       subnational: null
       evidence:
         - ev-979
-      independent_sources: 1
+      independent_sources: 3
       checked_on: '2026-12-09'
     air-quality:
       status: not_found
@@ -532,6 +2323,38 @@ criteria:
         - ev-971
       independent_sources: 1
       checked_on: '2026-12-09'
+    languages:
+      status: found
+      summary:
+        "In Hong Kong, Article 9 of the Basic Law provides that the executive authorities, legislature and judiciary
+        may use English as an official language in addition to Chinese, without naming a spoken or written variety of Chinese.
+        In Hong Kong, the Government states that important government documents are issued in both official languages and
+        correspondence with the public is in the language appropriate to the recipient, and its civil service policy names
+        written Chinese and English and spoken Cantonese, Putonghua and English. In Hong Kong the Basic Law points here (art.
+        9) are leads: the Basic Law text was read at basiclaw.gov.hk, the HKSAR Government's site, which states that its
+        texts have no legal status, so it is a lead, not evidence, until the Basic Law is re-read at npc.gov.cn, the National
+        People's Congress's own publication (hk-e ruling)."
+      value:
+        official_languages:
+          - Chinese
+          - English
+        accepted_by_authorities:
+          - Chinese (written; Cantonese and Putonghua spoken)
+          - English
+        basis:
+          Government statement on bilingual documents and correspondence (Yearbook 2024); Basic Law art. 9 at basiclaw.gov.hk
+          (lead)
+      details:
+        authority_languages:
+          - code: zh
+          - code: en
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-526
+        - ev-527
+      independent_sources: 2
+      checked_on: '2026-12-11'
     political-stability:
       status: found
       summary:
@@ -561,6 +2384,203 @@ criteria:
         - ev-972
       independent_sources: 1
       checked_on: '2026-12-09'
+  ecosystem:
+    licensed-companies:
+      status: found
+      summary:
+        For Hong Kong, the SFC list of licensed virtual asset trading platforms names 13 operators formally licensed
+        by the SFC (licence dates from 15 December 2020 to 18 May 2026; list last updated 16 October 2026); applicants deemed
+        to be licensed are not counted, as the SFC states they are not licensed. The HKMA register under the Stablecoins Ordinance
+        lists two licensed stablecoin issuers (effective 10 April 2026), recorded beside the count for Hong Kong and not added
+        to it.
+      value:
+        register:
+          name: SFC List of licensed virtual asset trading platforms
+          date: '2026-10-16'
+          count: 13
+          counted_by:
+            count_vatp.py in this fragment over the page read 2026-12-11 (13 distinct CE references in the licensed
+            table); one count with access.licensed-providers (ev-101) at merge
+          status: read
+        vatp_applicants_listed:
+          count: null
+          note: 'not counted: the SFC states that applicants, including deemed-to-be-licensed ones, are not licensed'
+        licensed_stablecoin_issuers:
+          name: HKMA Register of Licensees under the Stablecoins Ordinance (Cap. 656)
+          date: '2026-04-23'
+          count: 2
+          counted_by: count_stablecoin.py in this fragment over the page read 2026-12-11 (licence numbers FRS01, FRS02)
+          status: read
+        other_sfc_licensees_with_va_activities:
+          count: null
+          note:
+            'not counted: SFC-licensed brokers and fund managers with virtual-asset activities are in the SFC Public Register,
+            not read'
+      fields:
+        entries:
+          value: 13
+          period: '2026-12-11'
+          coverage: national
+      subnational: null
+      evidence:
+        - ev-101
+        - ev-602
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    research-presence:
+      status: found
+      summary:
+        In Hong Kong, the Hong Kong Polytechnic University offers a Master of Science in Blockchain Technology, and
+        the Hong Kong University of Science and Technology's Institute for Financial Research lists a Center for Digital Currency
+        and Digital Assets. The list is a sample of two universities as they describe themselves, not a census of Hong Kong.
+      value:
+        public_institutions:
+          - 'The Hong Kong University of Science and Technology: Institute for Financial Research, Center for Digital Currency
+            and Digital Assets'
+        university_programmes:
+          - 'The Hong Kong Polytechnic University: Master of Science in Blockchain Technology (one year full-time, two years
+            part-time)'
+        private_institutions_noted: []
+        complete: false
+        not_read:
+          - The University of Hong Kong (not searched beyond the home page, HTTP 200)
+          - The Chinese University of Hong Kong and City University of Hong Kong (home pages answer with a short script page;
+            not read)
+      subnational: null
+      evidence:
+        - ev-604
+        - ev-605
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    company-formation:
+      status: found
+      summary:
+        In Hong Kong, a local company limited by shares is incorporated with the Companies Registry for an application
+        fee of HKD 1,545 delivered electronically or HKD 1,720 on paper (business registration fee and levy extra), and the
+        Registry states that the Companies Ordinance sets no minimum paid-up capital. A Hong Kong private company needs at
+        least one director who is a natural person (resident or not) and a company secretary who ordinarily resides in Hong
+        Kong or, if a body corporate, has its office in Hong Kong; a sole director cannot be the secretary.
+      value:
+        fees:
+          incorporation_electronic: HKD 1,545 (registration fee HKD 1,280 refundable if unsuccessful, lodgment fee HKD 265)
+          incorporation_paper: HKD 1,720
+          business_registration: fee and levy payable with the application (table not read)
+        minimum_capital:
+          no minimum paid-up capital under the Companies Ordinance (Registry FAQ); the articles state the capital
+          and initial shareholdings
+        officers:
+          at least one founder member; at least one director who is a natural person (Cap. 622 s. 457(2)); non-residents
+          may be directors; company secretary ordinarily resident in Hong Kong (individual) or with registered office or place
+          of business in Hong Kong (body corporate); sole director may not be secretary (s. 475(2))
+        procedure:
+          e-Filing at the e-Services Portal or paper delivery; one-stop company and business registration; certificates
+          normally within one hour for an electronic application (private company limited by shares) or four working days
+          on paper
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-607
+        - ev-608
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    corporate-tax:
+      status: found
+      summary:
+        In Hong Kong, the Inland Revenue Department states that corporations pay profits tax at 16.5 % (from the year
+        of assessment 2008/09) and that, under the two-tiered rates applying to years of assessment commencing on or after
+        1 April 2018, the first HKD 2 million of a corporation's assessable profits is taxed at 8.25 %, with only one nominated
+        entity among connected entities eligible. Hong Kong unincorporated businesses pay 15 % and 7.5 %.
+      value:
+        rate: 16.5 % for corporations (IRO Schedule 8, as the IRD states it)
+        small_business_rate:
+          8.25 % on the first HKD 2 million of assessable profits (two-tiered rates; one nominated entity
+          among connected entities)
+        unincorporated_businesses: 15 % standard rate; 7.5 % on the first HKD 2 million
+        basis: profits tax on assessable profits (territorial source rules not researched here)
+        local_corporate_tax: 'none: Hong Kong has no lower tier of government that levies taxes (see state-society.federalism)'
+      fields:
+        rate:
+          value: 16.5
+          period: 2026
+          coverage: national
+        small_business_rate:
+          value: 8.25
+          period: 2026
+          coverage: national
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-609
+        - ev-610
+        - ev-611
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    business-banking:
+      status: found
+      summary:
+        No statutory right of companies in Hong Kong to a bank account was found in the sources read; the HKMA told
+        banks on 27 April 2023 that no legal or regulatory requirement prohibits banking services to virtual-asset-related
+        entities and, by circular, that authorized institutions should endeavour to support SFC-licensed virtual asset service
+        providers in their legitimate need for accounts, applying a risk-based approach instead of wholesale de-risking.
+      value:
+        statutory_right_to_business_account: null
+        supervisory_statement:
+          "HKMA circular of 2023-04-27 (access to banking services for corporate customers): risk-based
+          approach, no wholesale de-risking, support SFC-licensed VASPs' legitimate need for accounts"
+        crypto_firm_specific:
+          'HKMA: no legal or regulatory requirement prohibits banks in Hong Kong from serving virtual-asset-related
+          entities (inSight, 2023-04-27)'
+      subnational: null
+      evidence:
+        - ev-612
+        - ev-613
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    sandbox:
+      parts:
+        statutory-sandbox:
+          status: found
+          summary:
+            "Hong Kong's sandboxes are run by the regulators, not set up by a statute naming a sandbox in the pages
+            read: the HKMA Fintech Supervisory Sandbox (since September 2016) allows pilot trials without full compliance
+            with the HKMA's supervisory requirements, and the SFC Regulatory Sandbox (2017) works through licensing conditions
+            under the Securities and Futures Ordinance. The Hong Kong statutes themselves were not readable at eLegislation."
+          value:
+            framework:
+              HKMA Fintech Supervisory Sandbox (FSS, from 2016-09; FSS 2.0 2017); SFC Regulatory Sandbox (circular
+              of 2017-09-29); Insurance Authority sandbox linked through a single point of entry; HKMA stablecoin issuer sandbox
+              arrangement before the Stablecoins Ordinance regime
+            legal_basis:
+              supervisory requirements of the HKMA and licensing conditions of the SFC; no Ordinance provision
+              naming a sandbox read
+          fields:
+            answer: none
+          evidence:
+            - ev-614
+            - ev-615
+            - ev-603
+          independent_sources: 3
+          checked_on: '2026-12-11'
+        contact-route:
+          status: found
+          summary:
+            In Hong Kong, firms reach the HKMA Fintech Supervisory Sandbox through a bank or, for technology firms,
+            the FSS Chatroom, with the HKMA, SFC and Insurance Authority sandboxes linked through a single point of entry;
+            the SFC runs a Fintech Contact Point with an enquiry form and a Fintech unit mailbox for firms planning regulated
+            or virtual-asset activities.
+          value:
+            regulatory_sandbox:
+              HKMA FSS (via a bank or the FSS Chatroom); SFC Regulatory Sandbox (entry discussed with licence
+              applicants)
+            contact: SFC Fintech Contact Point (Fintech enquiry form; SFC Fintech unit mailbox); HKMA FSS Chatroom
+          evidence:
+            - ev-614
+            - ev-615
+            - ev-616
+          independent_sources: 3
+          checked_on: '2026-12-11'
+      independent_sources: 4
+      checked_on: '2026-12-11'
   state-society:
     democracy:
       status: found
@@ -803,6 +2823,43 @@ criteria:
         - ev-956
       independent_sources: 1
       checked_on: '2026-12-09'
+    association-religion-freedom:
+      status: found
+      summary:
+        "Hong Kong's Basic Law gives Hong Kong residents freedom of speech, press, association, assembly, procession
+        and demonstration (Article 27) and of religious belief, public preaching and religious activities (Article 32), restrictable
+        only as prescribed by law consistently with the ICCPR as applied to Hong Kong (Article 39), and requires the Region
+        to legislate against treason, secession, sedition, subversion and foreign political organizations' activities (Article
+        23). In Hong Kong, the Police state that every organization must register as a society or obtain exemption (religious,
+        charitable, social or recreational bodies) within one month, and the Government states that public meetings of more
+        than 50 and processions of more than 30 persons must be notified to the Commissioner of Police. In Hong Kong the Basic
+        Law points here (arts. 23, 27, 32, 39, 41) are leads: the Basic Law text was read at basiclaw.gov.hk, the HKSAR Government's
+        site, which states that its texts have no legal status, so it is a lead, not evidence, until the Basic Law is re-read
+        at npc.gov.cn, the National People's Congress's own publication (hk-e ruling)."
+      value:
+        religion:
+          'lead: Hong Kong residents: freedom of conscience and religious belief, public preaching and religious activities
+          (Basic Law art. 32, lead)'
+        association:
+          freedom of association, trade unions and strike (Basic Law art. 27, lead); organizations register as
+          societies or apply for exemption within one month of establishment (Police, Societies Ordinance; the Ordinance not
+          read)
+        assembly:
+          freedom of assembly, procession and demonstration (Basic Law art. 27, lead); notice to the Commissioner
+          of Police for public meetings of more than 50 and processions of more than 30 persons (GovHK, Public Order Ordinance
+          Cap. 245; the Ordinance not read)
+        limits:
+          'lead: restrictions only as prescribed by law and consistent with the ICCPR and ICESCR as applied to Hong
+          Kong (art. 39); art. 23 duty to legislate on treason, secession, sedition, subversion, state secrets and foreign
+          political organizations'
+        non_residents: 'lead: rights of the chapter in accordance with law (art. 41)'
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-620
+        - ev-621
+      independent_sources: 2
+      checked_on: '2026-12-11'
     state-size:
       status: not_found
       summary:
@@ -813,3 +2870,499 @@ criteria:
       evidence: []
       independent_sources: 0
       checked_on: '2026-11-19'
+    welfare-scope:
+      status: found
+      summary:
+        In Hong Kong, the Comprehensive Social Security Assistance Scheme is a means-tested safety net with a residence
+        requirement and extra criteria for able-bodied adults, the Social Security Allowance Scheme pays monthly disability
+        and old-age allowances (some without a means test), and the Mandatory Provident Fund requires employees, employers
+        and the self-employed to contribute 5 % of relevant income (between HKD 7,100 and HKD 30,000 a month) to individual
+        accounts. In Hong Kong, public hospital care is charged at subsidised fees to Eligible Persons (Hong Kong Identity
+        Card holders with stated exceptions), for example HKD 400 per emergency attendance from 1 January 2026, with fee waivers
+        and an annual cap of HKD 10,000; no unemployment insurance scheme was found in the pages read.
+      value:
+        health:
+          Hospital Authority public services at subsidised fees for Eligible Persons (HKID holders under Cap. 177 with
+          stated exceptions, resident children under 11, persons approved); fees from 2026-01-01 e.g. A&E HKD 400, acute bed
+          HKD 300 a day; waiver mechanism; annual cap HKD 10,000 without financial assessment
+        pension:
+          'Mandatory Provident Fund: 5 % employee plus 5 % employer of relevant income (HKD 7,100 to HKD 30,000 a month),
+          fully vested; self-employed 5 %; the MPF Schemes Ordinance not read'
+        unemployment:
+          no unemployment insurance scheme found in the pages read; CSSA applies additional criteria to able-bodied
+          adults
+        social_assistance:
+          Comprehensive Social Security Assistance (means-tested safety net, residence requirement); Social
+          Security Allowance (Disability Allowance and Old Age Allowance without a means test; Old Age Living Allowance; Guangdong
+          and Fujian Schemes)
+        contributions: MPF mandatory contributions only (no social insurance contributions found in the pages read)
+        public_social_spending_share_of_gdp: null
+        share_of_population_in_public_health_insurance: null
+      details:
+        note:
+          'public_social_spending_share_of_gdp: null; Hong Kong is not in the OECD SOCX tables and no other source was
+          read. Catalogue point: the MPF is a mandatory individual savings scheme (as SG CPF).'
+      in_force_from:
+        ha-fees: '2026-01-01'
+      subnational: null
+      evidence:
+        - ev-622
+        - ev-623
+        - ev-624
+        - ev-625
+        - ev-626
+      independent_sources: 5
+      checked_on: '2026-12-11'
+    direct-democracy:
+      status: found
+      summary:
+        Hong Kong's Basic Law vests law-making in the Legislative Council, a bill taking effect only when the Chief
+        Executive signs and promulgates it (Articles 73, 76), lets members introduce bills not touching public expenditure,
+        political structure or the operation of the government (Article 74), and leaves the selection of the Chief Executive
+        and the formation of the Council to Annexes I and II (Articles 45, 68). Amendment of Hong Kong's Basic Law is vested
+        in the National People's Congress, on bills from the NPC Standing Committee, the State Council or the Region (Article
+        159). None of these provisions provides for a popular vote, and no referendum or citizens' initiative was found in
+        the texts read; no text read states the absence outright (desk's reading of the Basic Law).
+      value:
+        national_referendum:
+          none in the Basic Law (law-making by the Legislative Council, arts. 73, 76; amendment by the
+          NPC, art. 159)
+        binding: null
+        initiative_on_legislation: none; members' bills only (art. 74)
+        used_since_2000: null
+        held: null
+      fields:
+        answer: none-national
+      in_force_from: '1997-07-01'
+      subnational: null
+      evidence:
+        - ev-1103
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    federalism:
+      status: found
+      summary:
+        "Hong Kong is a Special Administrative Region of China that the National People's Congress authorizes to exercise
+        a high degree of autonomy with its own executive, legislative and independent judicial power (Basic Law Article 2),
+        where national laws apply only if listed in Annex III (Article 18). Within Hong Kong there is no level of government
+        with its own taxes: the 18 District Councils, since 10 July 2023 chaired by government District Officers with 470
+        seats (88 elected in geographical constituencies), are advisory and service bodies that are not organs of political
+        power, and property rates are levied by the Government as part of its general revenue. In Hong Kong the Basic Law
+        points here (arts. 2, 18, 22, 97, 98) are leads: the Basic Law text was read at basiclaw.gov.hk, the HKSAR Government's
+        site, which states that its texts have no legal status, so it is a lead, not evidence, until the Basic Law is re-read
+        at npc.gov.cn, the National People's Congress's own publication (hk-e ruling)."
+      value:
+        form:
+          Special Administrative Region of the People's Republic of China with a high degree of autonomy (Basic Law arts.
+          2, 18, 22, lead); parent row CN
+        local_bodies:
+          '18 District Councils (seventh term from 2024-01-01): 470 seats, 179 appointed, 176 District Committees
+          constituencies, 88 geographical constituencies, 27 ex officio; chaired by the District Officer; not organs of political
+          power (Basic Law arts. 97, 98, lead; the Government fact sheet calls them district advisory and service bodies)'
+        taxes_set_by_local_authorities: []
+        charges_set_locally: []
+        shared_revenue:
+          "none found: rates (5 % of rateable value, progressive for high-value domestic tenements) form part
+          of the Government's general revenue (RVD)"
+      in_force_from:
+        district-councils-amendment-2023: '2023-07-10'
+      subnational: null
+      evidence:
+        - ev-631
+        - ev-632
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    state-role-in-money:
+      status: found
+      summary:
+        "Hong Kong's legal tender, exchange-rate regime and cash rules are recorded in money-banking; under Hong Kong's
+        Basic Law the Region's Government holds the authority to issue Hong Kong currency against a 100 per cent reserve
+        and may authorise designated banks to issue it, and foreign exchange control is barred. In Hong Kong, three authorised
+        commercial banks issue the HKD 20 to 1,000 notes against US dollars paid into the Exchange Fund at HKD 7.80, the Government
+        issues the HKD 10 notes and all coins, the Linked Exchange Rate System holds the Hong Kong dollar within HKD 7.75
+        to 7.85 per US dollar, issuing fiat-referenced stablecoins needs a licence from the Hong Kong Monetary Authority since
+        1 August 2025, and the HKMA is researching an e-HKD with priority on wholesale use. Hong Kong's Legal Tender Notes
+        Issue Ordinance and Stablecoins Ordinance were not read; the stablecoin and note-issue points rest on the HKMA's
+        own pages. In Hong Kong the Basic Law points here (arts. 111, 112) are leads: the Basic Law text was read at basiclaw.gov.hk,
+        the HKSAR Government's site, which states that its texts have no legal status, so it is a lead, not evidence, until
+        the Basic Law is re-read at npc.gov.cn, the National People's Congress's own publication (hk-e ruling)."
+      value:
+        note_issuer:
+          Hong Kong SAR Government holds the authority (Basic Law art. 111, lead); HKD 20 to 1,000 notes issued
+          by three authorised commercial banks against US dollars at HKD 7.80; HKD 10 notes and coins issued by the Government
+        reserve: 100 per cent reserve fund required for any issue (Basic Law art. 111, lead)
+        exchange_rate_regime:
+          Linked Exchange Rate System since 1983-10-17, currency board, band HKD 7.75 to 7.85 per USD
+          (HKMA)
+        foreign_exchange_control: none may be applied; HKD freely convertible (Basic Law art. 112, lead)
+        private_money_issuance: null
+        stablecoins:
+          issuing fiat-referenced stablecoins is a licensed activity under the Stablecoins Ordinance from 2025-08-01
+          (HKMA)
+        cbdc: e-HKD research since 2017, wholesale use first (HKMA); no e-HKD issued in the pages read
+        see_money_banking:
+          'legal tender, exchange-rate regime, cash acceptance, cash limits and CBDC: money-banking.currency-regime,
+          .cash-acceptance, .cash-limits, .cbdc-status'
+      in_force_from:
+        stablecoins-ordinance: '2025-08-01'
+      subnational: null
+      evidence:
+        - ev-702
+        - ev-703
+        - ev-704
+        - ev-705
+        - ev-706
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    speech-press-law:
+      parts:
+        defamation:
+          status: found
+          summary:
+            In Hong Kong, maliciously publishing a defamatory libel known to be false is a crime punishable by 2 years'
+            imprisonment and a fine under the Defamation Ordinance, which also keeps the trial of an information for defamatory
+            libel, truth being a defence only where publication was for the public benefit. Hong Kong's civil actions for
+            libel and slander follow the same Ordinance (justification, fair comment, privilege), and the Hong Kong Yearbook
+            2024 mentions defamation among the civil cases that may be tried with a jury.
+          value:
+            criminal_defamation:
+              'crime: malicious publication of a defamatory libel known to be false, 2 years and a fine
+              (Defamation Ordinance s. 5)'
+            defamation: 'civil: libel and slander actions (Cap. 21; jury possible)'
+            insult_of_politicians: null
+          evidence:
+            - ev-1111
+            - ev-734
+          independent_sources: 2
+          checked_on: '2026-12-11'
+        blasphemy:
+          status: found
+          summary:
+            "No blasphemy offence was found in Hong Kong's Crimes Ordinance: its whole current text (version of 16
+            November 2026) has no offence of blasphemy or insult of religion. Whether a common-law blasphemy offence survives
+            in Hong Kong was not searched."
+          value:
+            blasphemy: 'no blasphemy offence: none found in the Crimes Ordinance (whole text searched); common law not searched'
+          evidence:
+            - ev-1112
+          independent_sources: 1
+          checked_on: '2026-12-11'
+        insult-of-state:
+          status: found
+          summary:
+            In Hong Kong, the National Anthem Ordinance (in effect since 12 June 2020) makes misuse of the national
+            anthem and public and intentional acts with intent to insult it offences, and the National Flag and National Emblem
+            (Amendment) Ordinance (in effect since 8 October 2021) keeps and clarifies the offences of public and intentional
+            desecration of the national flag and emblem. Hong Kong's Safeguarding National Security Ordinance, enacted under
+            Article 23 of the Basic Law and in effect since 23 March 2024, re-enacts and amends the Crimes Ordinance offences
+            in connection with seditious intention and adds treason, insurrection and other offences; the Law of the People's
+            Republic of China on Safeguarding National Security in the Hong Kong Special Administrative Region also applies
+            under Annex III. In Hong Kong these points rest on Government press releases, the Constitutional and Mainland
+            Affairs Bureau's page and the Security Bureau's pamphlet on the Bill; the Ordinances and their penalties were
+            not read. Article 23 and Annex III of Hong Kong's Basic Law were read at the NPC's database (the decision of 30
+            June 2020 adds the national security law to Annex III).
+          value:
+            insult_of_national_anthem: offence (National Anthem Ordinance, from 2020-06-12); penalty not read
+            desecration_of_flag_and_emblem:
+              offence (National Flag and National Emblem Ordinance as amended, from 2021-10-08);
+              penalty not read
+            sedition:
+              offences in connection with seditious intention in the Safeguarding National Security Ordinance (from
+              2024-03-23), amending the Crimes Ordinance offences; elements and penalty not read
+            national_security_law:
+              listed in Annex III to the Basic Law by the NPCSC decision of 2020-06-30, promulgated locally
+              (NPC database)
+            insult_of_head_of_state: null
+          in_force_from:
+            national-anthem-ordinance: '2020-06-12'
+            flag-emblem-amendment: '2021-10-08'
+            safeguarding-national-security-ordinance: '2024-03-23'
+          evidence:
+            - ev-726
+            - ev-727
+            - ev-728
+            - ev-729
+            - ev-730
+            - ev-1124
+            - ev-1104
+          independent_sources: 6
+          checked_on: '2026-12-11'
+        incitement-and-denial:
+          status: found
+          summary:
+            "In Hong Kong, the Race Discrimination Ordinance makes serious vilification an offence: intentionally inciting
+            hatred, serious contempt or severe ridicule of persons on the ground of race by a public activity that threatens
+            physical harm to them or their property, punishable by a fine at level 6 and 2 years' imprisonment. No rule on
+            denial of genocide was found in the Hong Kong sources read; the incitement offences of the Safeguarding National
+            Security Ordinance are recorded under insult-of-state."
+          value:
+            incitement:
+              'crime: serious vilification on the ground of race involving threats of physical harm, fine level
+              6 and 2 years (Race Discrimination Ordinance s. 46)'
+            denial: null
+          evidence:
+            - ev-1113
+          independent_sources: 1
+          checked_on: '2026-12-11'
+        media-licensing:
+          status: found
+          summary:
+            In Hong Kong, local newspapers are registered by the Office for Film, Newspaper and Article Administration
+            under the Registration of Local Newspapers Ordinance (Cap. 268), with 435 newspapers and news-related publications
+            registered in 2024 and 407 in 2025, and the same office enforces the Control of Obscene and Indecent Articles
+            Ordinance. Hong Kong's television services are licensed by the Communications Authority, domestic free television
+            under conditions on balanced programming, Chinese and English services, advertising limits and minimum hours of
+            news and current affairs; at the end of 2024 Hong Kong had three domestic free and nine non-domestic television
+            licensees, two sound broadcasting licensees and one public service broadcaster. The Broadcasting Ordinance and
+            the Registration of Local Newspapers Ordinance themselves were not read.
+          value:
+            press_registration:
+              local newspapers registered under the Registration of Local Newspapers Ordinance (Cap. 268)
+              by OFNAA; 435 (2024), 407 (2025)
+            broadcast_licence:
+              television programme services licensed by the Communications Authority (domestic free, domestic
+              pay, non-domestic, other licensable); sound broadcasting licences
+            content_rules:
+              'domestic free TV: balanced programming, Chinese and English services, advertising limits, minimum
+              hours of news, current affairs and other categories'
+            obscenity_control:
+              Control of Obscene and Indecent Articles Ordinance (Cap. 390), enforced by OFNAA with the Police
+              and Customs
+          in_force_not_later_than: '2026-12-11'
+          evidence:
+            - ev-733
+            - ev-732
+            - ev-714
+          independent_sources: 3
+          checked_on: '2026-12-11'
+      independent_sources: 13
+      checked_on: '2026-12-11'
+    conscription:
+      status: found
+      summary:
+        "Hong Kong has no compulsory military service in the law read: under Hong Kong's Basic Law the Central People's
+        Government is responsible for the Region's defence and bears the garrison's costs (Article 14), and national laws
+        apply in Hong Kong only if listed in Annex III and are confined to defence, foreign affairs and matters outside the
+        Region's autonomy (Article 18). Annex III and the decisions printed with it list the Hong Kong Garrison Law and the
+        national security law but no military service law. No text read states the absence outright, and Hong Kong's ordinances
+        were not searched for a service duty (desk's reading of the Basic Law)."
+      value:
+        compulsory_service: "none in the law read (no military service law in Annex III; label: desk's reading)"
+        defence: Central People's Government (Basic Law art. 14)
+        national_military_service_law: not listed in Annex III (parts read)
+        civil_alternative: null
+        women: null
+      details:
+        compulsory_service_in_force: false
+      in_force_from: '1997-07-01'
+      subnational: null
+      evidence:
+        - ev-1104
+      independent_sources: 1
+      checked_on: '2026-12-11'
+    immigration-policy:
+      status: found
+      summary:
+        "Hong Kong admits workers and settlers through talent schemes without a numerical cap in the pages read: the
+        Quality Migrant Admission Scheme selects settlers without a job offer by a General Points Test (12 criteria and a
+        passing threshold) or an Achievement-based Points Test in regular selection exercises, the Top Talent Pass Scheme
+        admits high earners and graduates of top universities, the General Employment Policy and the Admission Scheme for
+        Mainland Talents and Professionals admit people with skills not readily available locally, and the Enhanced Supplementary
+        Labour Scheme lets employers import workers at technician level or below after four weeks of local recruitment. In
+        Hong Kong, Mainland residents join family members under the One-way Permit Scheme with a daily quota of 150, the Quality
+        Migrant Admission Scheme is closed to nationals of Afghanistan, Cuba and North Korea, about 170 nationalities may
+        visit visa-free, and non-refoulement claims are screened under the Unified Screening Mechanism without a right to
+        work. In Hong Kong these points rest on the Immigration Department's page, the Government's yearbook and its replies
+        to the UN Human Rights Committee; the Immigration Ordinance was not read."
+      value:
+        points_system:
+          'yes: Quality Migrant Admission Scheme, General Points Test (12 criteria, passing threshold) or Achievement-based
+          Points Test'
+        annual_caps:
+          overall_cap: null
+          talent_target: at least 35,000 talents a year (government target, yearbook 2024)
+          one_way_permits: 150 a day for Mainland residents joining family (yearbook 2024)
+        labour_import:
+          "Enhanced Supplementary Labour Scheme: technician level or below, case by case, four weeks' local
+          recruitment first"
+        nationality_exclusions: QMAS not open to nationals of Afghanistan, Cuba and North Korea
+        asylum:
+          non-refoulement claims under the Unified Screening Mechanism; claimants have no right to work (Hong Kong SAR
+          Government statement to the UN Human Rights Committee)
+        naturalisation: see residency.citizenship
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-720
+        - ev-721
+        - ev-722
+        - ev-718
+      independent_sources: 4
+      checked_on: '2026-12-11'
+    partnership-recognition:
+      status: found
+      summary:
+        In Hong Kong, marriage is monogamous and between a man and a woman, as the Government states in its 2025 releases
+        and in its replies to the UN Human Rights Committee; no registered partnership exists, because the Legislative Council
+        voted down the Registration of Same-sex Partnerships Bill on 10 September 2025 (14 for, 71 against), a bill the Government
+        had introduced to meet the Court of Final Appeal's declaration in FACV 14/2022 that the Government is in violation
+        of its positive obligation under Article 14 of the Bill of Rights to establish an alternative framework for legal
+        recognition of same-sex partnerships; the Court's final order of 27 October 2023 suspended the declaration for two
+        years from that order. In Hong Kong, the minimum age for marriage is 16, a party under 21 needs written consent, marriages
+        are celebrated at a registry, a licensed place of worship or before a civil celebrant after public notice, and each
+        party declares the marriage monogamous; for immigration dependants, Hong Kong recognises a same-sex marriage, civil
+        union or civil partnership legally recognised where it was entered into. The Marriage Ordinance and the Matrimonial
+        Causes Ordinance were not read.
+      value:
+        marriage: a man and a woman, monogamous (Hong Kong SAR Government statements; Marriage Ordinance not read)
+        registered_partnership: none; Registration of Same-sex Partnerships Bill voted down on 2025-09-10
+        court_ruling:
+          'FACV 14/2022 ([2023] HKCFA 28, 2023-09-05; final order [2023] HKCFA 31, 2023-10-27): Government in
+          violation of its positive obligation under Bill of Rights art. 14 to establish an alternative framework; declaration
+          suspended for two years from 2023-10-27'
+        foreign_marriages:
+          'for immigration dependants: same-sex and opposite-sex marriages, civil unions and civil partnerships
+          legally recognised where entered into are accepted (Immigration Department)'
+        minimum_age: 16; under 21 with written consent (Marriage Ordinance Third Schedule)
+        form: "civil: marriage registry, licensed place of worship or civil celebrant, after 15 days' public notice"
+        customary_marriage: customary or validated marriages before 1971-10-07 may be post-registered
+      fields:
+        answer: different-sex-only
+      in_force_not_later_than: '2026-12-11'
+      subnational: null
+      evidence:
+        - ev-715
+        - ev-716
+        - ev-717
+        - ev-719
+        - ev-720
+        - ev-1118
+        - ev-1119
+      independent_sources: 7
+      checked_on: '2026-12-11'
+    weapons-law:
+      status: found
+      summary:
+        In Hong Kong, possessing arms or ammunition needs a licence from the Commissioner of Police under the Firearms
+        and Ammunition Ordinance (Cap. 238); possession without a licence is punishable by a fine of HKD 100,000 and 14 years'
+        imprisonment. Hong Kong's police consider an individual's application normally only for a member of a local shooting,
+        subaqua, crossbow or sports club recommended by the club, for recreation, sport or competition, after a fit-and-proper
+        and good-reason assessment, an arms handling test for firearms and with storage at an approved armoury. The Firearms
+        and Ammunition (Amendment) Ordinance 2025, in effect since 6 June 2025, raised the penalties for unlicensed manufacture,
+        assembly, import and export of firearms to HKD 200,000 and 20 years; in Hong Kong these points rest on the police's
+        own pages, and the Ordinance itself was not read.
+      value:
+        private_ownership:
+          with a licence; for individuals normally limited to recommended members of local shooting, subaqua,
+          crossbow or sports clubs, for recreation, sport or competition
+        conditions:
+          - fit and proper person, good reason, no public-safety objection
+          - arms handling test for firearms and air guns
+          - storage at an approved armoury
+        penalties:
+          'possession without licence: fine level 6 (HKD 100,000) and 14 years; unlicensed manufacture, assembly,
+          import or export of firearms: HKD 200,000 and 20 years (from 2025-06-06)'
+        minimum_age: null
+        carrying: null
+      fields:
+        answer: licence
+      in_force_from:
+        firearms-amendment-ordinance-2025: '2025-06-06'
+        firearm-component-parts: '2021-11-01'
+      subnational: null
+      evidence:
+        - ev-723
+        - ev-724
+      independent_sources: 2
+      checked_on: '2026-12-11'
+    state-religion:
+      parts:
+        state-church:
+          status: found
+          summary:
+            "Hong Kong has no state church: Hong Kong's Basic Law gives residents freedom of conscience, of religious
+            belief and of public religious activity (Article 32), bars the Region's Government from restricting religious
+            freedom or interfering in the internal affairs of religious organisations (Article 141), and names no established
+            or official religion. The Government's Yearbook 2024 states that the Basic Law guarantees religious freedom.
+            The absence is the desk's reading of the Basic Law (no establishing provision), as for AU and NL."
+          value:
+            state_church: null
+            constitution: no established religion; freedom of religious belief (Basic Law art. 32)
+            religious_organizations:
+              no government interference in internal affairs; may receive financial assistance (art.
+              141)
+          fields:
+            answer: no-state-church
+          evidence:
+            - ev-1105
+            - ev-1106
+            - ev-713
+          independent_sources: 2
+          checked_on: '2026-12-11'
+        religious-family-law:
+          status: found
+          summary:
+            "Hong Kong has one civil marriage law for all faiths: marriages are celebrated under the Marriage Ordinance
+            at a registry, a licensed place of worship or before a civil celebrant, and each party declares the marriage monogamous,
+            and the Government's yearbook notes that Hindu ceremonies are performed according to Hindu rites and the Marriage
+            Ordinance. Hong Kong recognises customary or validated marriages celebrated before 7 October 1971 by post-registration;
+            the Marriage Reform Ordinance and Hong Kong's succession laws were not read."
+          value:
+            religious_law_in_marriage:
+              'none in the pages read: religious ceremonies take place under the Marriage Ordinance
+              (licensed places of worship)'
+            religious_law_in_inheritance: null
+            customary_marriage: pre-1971-10-07 customary or validated marriages may be post-registered
+          in_force_not_later_than: '2026-12-11'
+          evidence:
+            - ev-719
+            - ev-713
+          independent_sources: 2
+          checked_on: '2026-12-11'
+        leaving-religion:
+          status: found
+          summary:
+            Hong Kong's Basic Law gives residents freedom of conscience and freedom of religious belief (Article 32);
+            no rule on leaving or changing a religion, and no state procedure for it, was found in the Hong Kong sources read.
+          value:
+            constitutional_right: freedom of conscience and of religious belief (Basic Law art. 32)
+            leaving_procedure: null
+          evidence:
+            - ev-1105
+          independent_sources: 1
+          checked_on: '2026-12-11'
+        church-tax:
+          status: not_found
+          summary:
+            No church or religious tax was found in the Hong Kong sources read; Hong Kong's Basic Law lets religious
+            organizations receive financial assistance (Article 141, read at the NPC's database), and the Inland Revenue Department's
+            list of taxes was not searched for a statement of absence.
+          value: null
+          independent_sources: 0
+          checked_on: '2026-12-11'
+      independent_sources: 3
+      checked_on: '2026-12-11'
+    drug-law:
+      status: found
+      summary:
+        In Hong Kong, possessing or consuming a dangerous drug against the Dangerous Drugs Ordinance is punishable
+        by up to seven years' imprisonment and a fine of HKD 1 million, and trafficking, including import and export, by up
+        to life imprisonment and a fine of HKD 5 million, as the Narcotics Division states. In Hong Kong, THC is a strictly
+        controlled dangerous drug and cannabidiol (CBD) has been a dangerous drug since 1 February 2023; no rule on medical
+        cannabis was found in the pages read, and the Dangerous Drugs Ordinance itself was not read.
+      value:
+        cannabis_personal:
+          'crime: possession and consumption of dangerous drugs, up to 7 years and HKD 1,000,000 (Narcotics
+          Division)'
+        cbd: dangerous drug since 2023-02-01
+        cannabis_medical: null
+        maximum_penalty_possession: 7 years and HKD 1,000,000
+        maximum_penalty_trafficking: life imprisonment and HKD 5,000,000
+        other_drugs_small_amounts: crime (same possession offence)
+      in_force_from:
+        cbd-control: '2023-02-01'
+      subnational: null
+      evidence:
+        - ev-725
+      independent_sources: 1
+      checked_on: '2026-12-11'

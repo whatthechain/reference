@@ -1,4 +1,4 @@
-# Exported from the research desk (countries, 2026-12-10) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-15) for the reference (ADR-193 of the platform).
 product_id: countries/de
 profile:
   official_name: Bundesrepublik Deutschland
@@ -240,7 +240,7 @@ criteria:
         - ev-eu-036
       shared_from:
         - eu/amlr-anonymous-accounts
-      independent_sources: 3
+      independent_sources: 5
       checked_on: '2026-11-19'
     reversals:
       status: not_found
@@ -311,7 +311,7 @@ criteria:
       summary:
         For Germany, the ESMA interim MiCA register (snapshot of 26 November 2026, entries updated to 18 November 2026)
         lists 131 crypto-asset service provider entries with home Member State DE (8 authorised under Art. 63, 123 notified
-        under Art. 60) and 198 further providers from other Member States that list DE among their service countries.
+        under Art. 60) and 195 further providers from other Member States that list DE among their service countries.
       value:
         register:
           name: ESMA interim MiCA register
@@ -321,11 +321,11 @@ criteria:
           art_63_authorised: 8
           art_60_notified: 123
           home_DE_distinct_lei: 128
-          other_home_serving_DE_distinct: 198
+          other_home_serving_DE_distinct: 195
           counted_by: countries/tools/esma_count.py (decision D14)
       fields:
         serving_from_elsewhere:
-          value: 198
+          value: 195
           period: '2026-11-26'
           coverage: national
         entries:
@@ -416,7 +416,7 @@ criteria:
         - eu/amlr-anonymous-accounts
         - eu/mica
         - eu/transfer-of-funds-regulation
-      independent_sources: 1
+      independent_sources: 2
       checked_on: '2026-11-19'
     defi-access:
       status: found
@@ -556,7 +556,7 @@ criteria:
         - ev-160
         - ev-856
         - ev-857
-      independent_sources: 2
+      independent_sources: 4
       checked_on: '2026-11-19'
     holding-period:
       status: found
@@ -612,11 +612,14 @@ criteria:
       status: found
       summary:
         Germany taxes receipts from passive staking and from lending of privately held crypto-assets as other income
-        from services at market value on receipt, with an exemption limit of less than EUR 256 a year for all such income.
-        In Germany, block creation (mining, forging) is a commercial activity where the conditions of a commercial business
-        are met; crypto-assets received count as acquired, and their disposal within one year is a private disposal transaction.
+        from services at market value on receipt; they are not taxable where all other income from services under § 22 Nr.
+        3 EStG in the calendar year, crypto receipts and any other such income together, is less than EUR 256. In Germany,
+        block creation (mining, forging) is a commercial activity where the conditions of a commercial business are met; crypto-assets
+        received count as acquired, and their disposal within one year is a private disposal transaction.
       value:
-        staking_lending: other income (§ 22 Nr. 3 EStG) at market value on receipt; not taxable below EUR 256 a year
+        staking_lending:
+          other income (§ 22 Nr. 3 EStG) at market value on receipt; not taxable where all income under § 22
+          Nr. 3 EStG in the calendar year is less than EUR 256
         mining_forging: commercial income where § 15 Abs. 2 EStG is met, else § 22 Nr. 3 EStG
         later_disposal: private disposal transaction within one year of receipt
       fields:
@@ -628,12 +631,16 @@ criteria:
               label: taxed as other income
           currency: EUR
           period: 2026
-          note: exemption limit for all staking and lending income less than EUR 256 a year
+          note:
+            'exemption limit: not taxable where all income from services under § 22 Nr. 3 EStG in the year, staking and
+            lending included, is less than EUR 256'
         exempt_amount:
           amount: 256
           currency: EUR
           per: per year
-          note: exemption limit, not an allowance; not taxable where all such income is less than EUR 256 a year
+          note:
+            exemption limit, not an allowance; not taxable where all income from services under § 22 Nr. 3 EStG in the
+            year is less than EUR 256
       in_force_from:
         classification: '2025-03-06'
         exemption-limit-256: null
@@ -660,7 +667,7 @@ criteria:
         - ev-111
         - ev-109
       independent_sources: 2
-      checked_on: '2026-11-19'
+      checked_on: '2026-12-11'
     spending:
       status: found
       summary:
@@ -783,7 +790,7 @@ criteria:
         - ev-eu-040
       shared_from:
         - eu/dac8
-      independent_sources: 2
+      independent_sources: 3
       checked_on: '2026-11-19'
   general-tax:
     income-tax:
@@ -891,7 +898,7 @@ criteria:
         - ev-619
         - ev-1001
         - ev-1215
-      independent_sources: 1
+      independent_sources: 4
       checked_on: '2026-11-19'
     capital-gains-securities:
       status: found
@@ -927,7 +934,7 @@ criteria:
         - ev-163
         - ev-164
         - ev-160
-      independent_sources: 1
+      independent_sources: 3
       checked_on: '2026-11-19'
     wealth-tax:
       status: found
@@ -1015,7 +1022,7 @@ criteria:
       evidence:
         - ev-169
         - ev-1320
-      independent_sources: 1
+      independent_sources: 2
       checked_on: '2026-11-19'
     citizenship-taxation:
       status: found
@@ -1033,7 +1040,7 @@ criteria:
       evidence:
         - ev-169
         - ev-170
-      independent_sources: 1
+      independent_sources: 3
       checked_on: '2026-11-19'
     newcomer-regimes:
       status: not_found
@@ -1107,7 +1114,7 @@ criteria:
         - ev-175
         - ev-176
         - ev-177
-      independent_sources: 4
+      independent_sources: 8
       checked_on: '2026-11-19'
     vat:
       status: found
@@ -1216,7 +1223,7 @@ criteria:
         - eu/euro-exchange-rate-policy
         - eu/euro-legal-tender
         - eu/tfeu-capital-movements
-      independent_sources: 4
+      independent_sources: 5
       checked_on: '2026-11-19'
     capital-controls:
       status: found
@@ -1224,19 +1231,20 @@ criteria:
         In Germany, capital movements and payments with other countries are free in principle under Article 63 TFEU
         and § 1 AWG, and the statutes read set no general limit on moving money abroad or on holding foreign currency; restrictions
         can be ordered by ordinance, among other grounds to implement EU and UN sanctions. In Germany, residents report payments
-        to and from non-residents above EUR 50,000 to the Bundesbank, and cash of EUR 10,000 or more carried across the border
-        is declared to customs on request under § 12a ZollVG; the declaration at the external border of the EU under Regulation
-        (EU) 2018/1672 was not read.
+        to and from non-residents above EUR 50,000 to the Bundesbank, the transfer of crypto-assets counting as a payment;
+        the EUR 50,000 threshold (EUR 12,500 before) and the express crypto-asset clause of § 67 AWV apply from 1 January
+        2025. In Germany, cash of EUR 10,000 or more carried across the border is declared to customs on request under § 12a
+        ZollVG, and at the external border of the EU it is declared under Regulation (EU) 2018/1672.
       value:
         general_limits: none in the statutes read
         restrictions_possible: by ordinance under § 4 AWG (security interests, EU and UN sanctions)
         reporting:
           cross_border_payments:
             reportable to the Deutsche Bundesbank above EUR 50,000 (statistical report, includes crypto-asset
-            transfers)
+            transfers; threshold and crypto clause from 1 January 2025, BGBl. 2024 I Nr. 411)
           cash_at_border:
-            'EUR 10,000 or more: declaration to customs on request (§ 12a ZollVG); Regulation (EU) 2018/1672
-            not read'
+            'EUR 10,000 or more: declaration to customs on request (§ 12a ZollVG); at the external border of
+            the EU, declaration under Regulation (EU) 2018/1672 (shared eu/eu-cash-controls)'
         sanctions_regimes_applied: see money-banking.sanctions
         events:
           no event of kind capital-control is recorded in events.yaml and that kind was not searched systematically;
@@ -1247,11 +1255,17 @@ criteria:
             In the EU, Article 63 of the Treaty on the Functioning of the European Union prohibits
             all restrictions on the movement of capital and on payments between Member States and between Member States and
             third countries, within the framework of the provisions of its chapter.
+          eu/eu-cash-controls:
+            In the EU, under Regulation (EU) 2018/1672, a person carrying cash worth EUR 10,000 or more
+            into or out of the Union declares it to the authorities of the Member State of entry or exit; cash includes banknotes,
+            bearer instruments and gold coins and bullion above stated purities, and for unaccompanied cash of that value
+            the authorities may require a disclosure within 30 days. Each Member State sets the penalties. The regulation
+            applies from 3 June 2021.
       fields:
         answer: no-general-limits
       in_force_from:
         free-movement-principle: '2013-09-01'
-        awv-67-threshold: null
+        awv-67-threshold: '2025-01-01'
         zollvg-12a: null
       in_force_not_later_than: '2026-10-22'
       subnational: null
@@ -1264,12 +1278,17 @@ criteria:
         - ev-871
         - ev-872
         - ev-873
+        - ev-1322
         - ev-eu-031
         - ev-eu-032
+        - ev-eu-058
+        - ev-eu-059
+        - ev-eu-060
       shared_from:
+        - eu/eu-cash-controls
         - eu/tfeu-capital-movements
-      independent_sources: 4
-      checked_on: '2026-11-19'
+      independent_sources: 10
+      checked_on: '2026-12-11'
     deposit-protection:
       status: found
       summary:
@@ -1309,12 +1328,14 @@ criteria:
       status: found
       summary:
         Germany has no general statutory limit on cash payments in the statutes read. In Germany, the price of real
-        estate and of shares in companies holding real estate cannot be paid in cash, crypto-assets, gold, platinum or gemstones,
-        and traders in goods apply customer due diligence to cash payments from EUR 10,000 (EUR 2,000 for listed high-value
-        goods).
+        estate and of shares in companies holding real estate cannot be paid in cash, crypto-assets, gold, platinum or gemstones
+        (for contracts concluded from 1 April 2023), and traders in goods apply customer due diligence to cash payments from
+        EUR 10,000 (EUR 2,000 for listed high-value goods).
       value:
         general_limit: null
-        real_estate: cash payment excluded (§ 16a GwG)
+        real_estate:
+          cash payment excluded (§ 16a GwG); not applied to contracts concluded before 1 April 2023 (§ 59 Abs.
+          11 GwG)
         due_diligence_trigger:
           goods_general: EUR 10,000
           high_value_goods: EUR 2,000
@@ -1357,6 +1378,7 @@ criteria:
       evidence:
         - ev-314
         - ev-315
+        - ev-1323
         - ev-eu-019
         - ev-eu-020
         - ev-eu-021
@@ -1364,8 +1386,8 @@ criteria:
         - ev-eu-036
       shared_from:
         - eu/amlr-cash-limit
-      independent_sources: 1
-      checked_on: '2026-11-19'
+      independent_sources: 2
+      checked_on: '2026-12-11'
     cash-acceptance:
       status: found
       summary:
@@ -1390,10 +1412,13 @@ criteria:
         - stage: in-parliament
           effective: null
           summary:
-            The proposed EU regulation on the legal tender of euro banknotes and coins (2023/0208(COD)) would regulate
-            acceptance of and access to cash in the euro area including Germany; the European Parliament has not adopted its
-            first-reading position.
+            The proposed EU regulation on the legal tender of euro banknotes and coins (2023/0208(COD)), which would
+            apply in Germany, was agreed by negotiators of the European Parliament and the Council on 10 December 2026; under
+            the agreement businesses could not refuse cash from their customers, except between businesses by mutual agreement.
+            Formal adoption by Parliament and Council is pending.
           evidence:
+            - ev-eu-204
+            - ev-eu-206
             - ev-eu-027
             - ev-eu-028
       subnational: null
@@ -1405,48 +1430,58 @@ criteria:
         - eu/euro-legal-tender
         - eu/legal-tender-cash-proposal
       independent_sources: 3
-      checked_on: '2026-11-19'
+      checked_on: '2026-12-11'
     cbdc-status:
       status: found
       summary:
         'For Germany as a euro-area member, the central bank digital currency project is the digital euro of the Eurosystem:
-        the preparation phase ended in October 2025 and the ECB continues technical preparation. No digital euro has been
-        issued in Germany, and the ECB states that issuance will be decided once the EU regulation is adopted.'
+        the preparation phase ended in October 2025 and the ECB continues technical preparation, with a pilot planned for
+        the second half of 2027. No digital euro has been issued in Germany, and the ECB states that its Governing Council
+        can decide on the issuance date only once the EU regulation has entered into force.'
       value: preparation (not issued; no issuance decision)
       details:
         shared_eu:
           eu/digital-euro-proposal:
-            "In the EU, no regulation establishing a digital euro is in force: the proposal 2023/0212(COD)
-            awaits the European Parliament's position at first reading. The ECB states that the preparation phase ran from
-            November 2023 to October 2025, that the Governing Council decided in October 2025 to move to the next phase, that
-            no decision to issue has been taken, and that a digital euro could be issued during 2029 if the regulation is
-            adopted in the course of 2026."
+            In the EU, no regulation establishing a digital euro is in force. The European Parliament
+            states that its negotiators and those of the Council agreed on the proposal 2023/0212(COD) on 10 December 2026
+            and that the agreed text must be formally adopted by both before it can enter into force; the Legislative Observatory
+            still showed "Awaiting Parliament's position in 1st reading" on 11 December 2026. The ECB states that its Governing
+            Council can decide on the issuance date only once the regulation has entered into force, that no decision to issue
+            has been taken and that a pilot is planned for the second half of 2027; its progress page, read on 11 December
+            2026, names no year for issuance.
       fields:
         answer: preparation
       pending:
         - stage: in-parliament
           effective: null
           summary:
-            The proposed EU regulation on the establishment of the digital euro (2023/0212(COD)) awaits the European
-            Parliament's first-reading position; the ECB states that a digital euro could be issued in the euro area including
-            Germany during 2029 if the regulation is adopted in the course of 2026.
+            The proposed EU regulation on the establishment of the digital euro (2023/0212(COD)), which would apply in
+            Germany, was agreed by negotiators of the European Parliament and the Council on 10 December 2026 and needs formal
+            adoption by both; the ECB states that its Governing Council can decide on the issuance date only once the regulation
+            has entered into force, and that a pilot is planned for the second half of 2027.
           evidence:
-            - ev-eu-023
+            - ev-eu-201
+            - ev-eu-202
+            - ev-eu-203
+            - ev-eu-205
             - ev-eu-024
-            - ev-eu-025
             - ev-eu-026
+            - ev-eu-207
       subnational: null
       evidence:
-        - ev-320
+        - ev-1321
         - ev-321
-        - ev-eu-023
+        - ev-eu-201
+        - ev-eu-202
+        - ev-eu-203
+        - ev-eu-205
         - ev-eu-024
-        - ev-eu-025
         - ev-eu-026
+        - ev-eu-207
       shared_from:
         - eu/digital-euro-proposal
-      independent_sources: 2
-      checked_on: '2026-11-19'
+      independent_sources: 6
+      checked_on: '2026-12-11'
     inflation-10y:
       status: found
       summary:
@@ -1623,7 +1658,7 @@ criteria:
             - ev-1013
             - ev-1014
             - ev-1015
-          independent_sources: 4
+          independent_sources: 5
           checked_on: '2026-11-27'
         applied-by-country:
           status: found
@@ -1692,7 +1727,7 @@ criteria:
         - ev-eu-040
       shared_from:
         - eu/dac8
-      independent_sources: 7
+      independent_sources: 9
       checked_on: '2026-11-19'
     travel-rule:
       status: found
@@ -1782,7 +1817,7 @@ criteria:
         - ev-eu-038
       shared_from:
         - eu/gdpr
-      independent_sources: 1
+      independent_sources: 2
       checked_on: '2026-11-19'
     rule-of-law:
       status: found
@@ -1947,7 +1982,7 @@ criteria:
         - ev-eu-099
       shared_from:
         - eu/eu-asset-freeze
-      independent_sources: 4
+      independent_sources: 14
       checked_on: '2026-11-28'
     court-access:
       status: found
@@ -2022,7 +2057,7 @@ criteria:
         - ev-351
         - ev-352
         - ev-314
-      independent_sources: 3
+      independent_sources: 4
       checked_on: '2026-11-19'
   residency:
     free-movement:
@@ -2172,7 +2207,7 @@ criteria:
         - ev-854
         - ev-855
         - ev-1017
-      independent_sources: 5
+      independent_sources: 7
       checked_on: '2026-11-27'
     investor-routes:
       status: not_found
@@ -2276,7 +2311,7 @@ criteria:
         - ev-eu-043
       shared_from:
         - eu/free-movement-directive
-      independent_sources: 2
+      independent_sources: 5
       checked_on: '2026-11-19'
     citizenship:
       status: found
@@ -2316,7 +2351,7 @@ criteria:
         - ev-381
         - ev-867
         - ev-859
-      independent_sources: 5
+      independent_sources: 6
       checked_on: '2026-11-19'
     dual-citizenship:
       status: found
@@ -2338,7 +2373,7 @@ criteria:
         - ev-374
         - ev-859
         - ev-858
-      independent_sources: 2
+      independent_sources: 3
       checked_on: '2026-11-19'
     passport-reach:
       status: found
@@ -2402,7 +2437,7 @@ criteria:
         - ev-eu-033
       shared_from:
         - eu/eu-citizen-travel
-      independent_sources: 13
+      independent_sources: 15
       checked_on: '2026-11-28'
     family-reunification:
       status: found
@@ -2445,7 +2480,7 @@ criteria:
         - ev-386
         - ev-1005
         - ev-853
-      independent_sources: 2
+      independent_sources: 3
       checked_on: '2026-11-19'
     partner-residence:
       status: found
@@ -2503,7 +2538,7 @@ criteria:
         - ev-1018
         - ev-1019
         - ev-385
-      independent_sources: 3
+      independent_sources: 5
       checked_on: '2026-11-28'
   living:
     price-level:
@@ -2770,7 +2805,7 @@ criteria:
         - ev-514
         - ev-1303
         - ev-1304
-      independent_sources: 4
+      independent_sources: 7
       checked_on: '2026-11-28'
     health-indicators:
       status: found
@@ -3068,7 +3103,7 @@ criteria:
         - ev-525
         - ev-526
         - ev-527
-      independent_sources: 4
+      independent_sources: 5
       checked_on: '2026-11-19'
     home-education:
       status: found
@@ -3266,7 +3301,7 @@ criteria:
         - ev-540
         - ev-541
         - ev-542
-      independent_sources: 2
+      independent_sources: 3
       checked_on: '2026-11-19'
     climate-zones:
       status: found
@@ -3498,7 +3533,7 @@ criteria:
           art_63_authorised: 8
           art_60_notified: 123
           home_DE_distinct_lei: 128
-          other_home_serving_DE_distinct: 198
+          other_home_serving_DE_distinct: 195
           counted_by: countries/tools/esma_count.py (decision D14)
         bafin_database:
           entries: 125
@@ -3539,7 +3574,7 @@ criteria:
         - ev-605
         - ev-606
         - ev-607
-      independent_sources: 1
+      independent_sources: 4
       checked_on: '2026-11-19'
     company-formation:
       status: found
@@ -3582,7 +3617,7 @@ criteria:
         - ev-612
         - ev-613
         - ev-614
-      independent_sources: 1
+      independent_sources: 5
       checked_on: '2026-11-19'
     corporate-tax:
       status: found
@@ -3682,7 +3717,7 @@ criteria:
         - ev-619
         - ev-620
         - ev-621
-      independent_sources: 2
+      independent_sources: 6
       checked_on: '2026-11-19'
     business-banking:
       status: not_found
@@ -3712,7 +3747,7 @@ criteria:
           evidence:
             - ev-624
             - ev-623
-          independent_sources: 1
+          independent_sources: 2
           checked_on: '2026-11-19'
         contact-route:
           status: found
@@ -3723,7 +3758,7 @@ criteria:
           evidence:
             - ev-622
             - ev-623
-          independent_sources: 1
+          independent_sources: 2
           checked_on: '2026-11-19'
       independent_sources: 3
       checked_on: '2026-11-19'
@@ -3998,7 +4033,7 @@ criteria:
         - ev-627
         - ev-628
         - ev-629
-      independent_sources: 1
+      independent_sources: 3
       checked_on: '2026-11-19'
     state-size:
       status: found
@@ -4054,7 +4089,7 @@ criteria:
         - ev-637
         - ev-638
         - ev-639
-      independent_sources: 2
+      independent_sources: 6
       checked_on: '2026-11-19'
     direct-democracy:
       status: found
@@ -4175,11 +4210,13 @@ criteria:
             22, 23 and 24(3) apply in the same way to e-money tokens denominated in a currency that is not an official currency
             of a Member State.
           eu/digital-euro-proposal:
-            "In the EU, no regulation establishing a digital euro is in force: the proposal 2023/0212(COD)
-            awaits the European Parliament's position at first reading. The ECB states that the preparation phase ran from
-            November 2023 to October 2025, that the Governing Council decided in October 2025 to move to the next phase, that
-            no decision to issue has been taken, and that a digital euro could be issued during 2029 if the regulation is
-            adopted in the course of 2026."
+            In the EU, no regulation establishing a digital euro is in force. The European Parliament
+            states that its negotiators and those of the Council agreed on the proposal 2023/0212(COD) on 10 December 2026
+            and that the agreed text must be formally adopted by both before it can enter into force; the Legislative Observatory
+            still showed "Awaiting Parliament's position in 1st reading" on 11 December 2026. The ECB states that its Governing
+            Council can decide on the issuance date only once the regulation has entered into force, that no decision to issue
+            has been taken and that a pilot is planned for the second half of 2027; its progress page, read on 11 December
+            2026, names no year for issuance.
       pending:
         - stage: enacted
           effective: '2027-07-10'
@@ -4196,20 +4233,26 @@ criteria:
         - stage: in-parliament
           effective: null
           summary:
-            The proposed EU regulation establishing the digital euro, which would apply in Germany, awaits the European
-            Parliament’s position at first reading; the ECB states that issuance could take place in 2029 if the regulation
-            is adopted in the course of 2026.
+            The proposed EU regulation establishing the digital euro, which would apply in Germany, was agreed by negotiators
+            of the European Parliament and the Council on 10 December 2026 and needs formal adoption by both; the ECB states
+            that its Governing Council can decide on the issuance date only once the regulation has entered into force.
           evidence:
-            - ev-eu-023
+            - ev-eu-201
+            - ev-eu-202
+            - ev-eu-203
+            - ev-eu-205
             - ev-eu-024
-            - ev-eu-025
             - ev-eu-026
+            - ev-eu-207
         - stage: in-parliament
           effective: null
           summary:
             The proposed EU regulation on the legal tender of euro banknotes and coins, which would apply in Germany,
-            awaits the European Parliament’s position at first reading.
+            was agreed by negotiators of the European Parliament and the Council on 10 December 2026 and needs formal adoption
+            by both.
           evidence:
+            - ev-eu-204
+            - ev-eu-206
             - ev-eu-027
             - ev-eu-028
       subnational: null
@@ -4226,18 +4269,21 @@ criteria:
         - ev-eu-005
         - ev-eu-009
         - ev-eu-011
-        - ev-eu-023
+        - ev-eu-201
+        - ev-eu-202
+        - ev-eu-203
+        - ev-eu-205
         - ev-eu-024
-        - ev-eu-025
         - ev-eu-026
+        - ev-eu-207
       shared_from:
         - eu/amlr-cash-limit
         - eu/digital-euro-proposal
         - eu/legal-tender-cash-proposal
         - eu/mica-emt-non-member-currency
         - eu/mica-stablecoin-issuers
-      independent_sources: 6
-      checked_on: '2026-11-19'
+      independent_sources: 10
+      checked_on: '2026-12-11'
     speech-press-law:
       parts:
         defamation:
@@ -4265,7 +4311,11 @@ criteria:
             In Germany, publicly reviling a religious or ideological confession, a church or religious society in a
             manner apt to disturb the public peace is a criminal offence, punishable by up to three years or a fine (§ 166
             StGB).
-          value: 'reviling a confession in a manner apt to disturb the public peace: crime, up to 3 years or fine'
+          value:
+            blasphemy:
+              'offence of blasphemy as such: publicly reviling a religious or ideological confession, a church or
+              religious society in a manner apt to disturb the public peace (§ 166 StGB)'
+            offence: 'reviling a confession in a manner apt to disturb the public peace: crime, up to 3 years or fine'
           evidence:
             - ev-720
           independent_sources: 1
@@ -4374,7 +4424,7 @@ criteria:
         - ev-731
         - ev-732
         - ev-1002
-      independent_sources: 4
+      independent_sources: 5
       checked_on: '2026-11-19'
     immigration-policy:
       status: found
