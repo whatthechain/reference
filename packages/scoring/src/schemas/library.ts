@@ -34,6 +34,12 @@ export const sourceSchema = z
     short_name: z.string().regex(/^[A-Z][A-Z0-9]{1,11}$/).optional(),
     title: textSchema,
     url: httpUrlSchema,
+    /**
+     * The English-language page of the same document, when `url` is in another language: the
+     * same publisher and the same text, in English (as the editorial library's `url_en`). Absent
+     * when `url` is in English or the publisher has no English page.
+     */
+    url_en: httpUrlSchema.optional(),
     /** The publisher's dataset code, when the source is a data series. */
     dataset_code: textSchema.optional(),
     /** Series drawn from this source. */

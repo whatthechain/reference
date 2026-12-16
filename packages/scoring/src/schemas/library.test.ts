@@ -44,6 +44,23 @@ describe('source', () => {
     expect(parseSource(source).short_name).toBeUndefined();
   });
 
+  it('accepts the English page of a document in another language, and its absence', () => {
+    const german = {
+      ...source,
+      url: 'https://www.ecb.europa.eu/euro/digital_euro/progress/html/index.de.html',
+    };
+    const english = 'https://www.ecb.europa.eu/euro/digital_euro/progress/html/index.en.html';
+    expect(parseSource({ ...german, url_en: english }).url_en).toBe(english);
+    expect(parseSource(german).url_en).toBeUndefined();
+  });
+
+  it.each(['', 'index.en.html', 'ftp://example.org/en', 'mailto:press@example.org'])(
+    'refuses the English page %j',
+    (value) => {
+      expect(validate(sourceSchema, { ...source, url_en: value })[0]?.path).toBe('url_en');
+    },
+  );
+
   it.each(['ecb', 'E CB', '1ECB', 'E', 'ABCDEFGHIJKLM', ''])('refuses the shorthand %j', (value) => {
     expect(validate(sourceSchema, { ...source, short_name: value })[0]?.path).toBe('short_name');
   });
