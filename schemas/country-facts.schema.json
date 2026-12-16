@@ -156,6 +156,20 @@
                     "description": "Plain data: text, number, boolean, null, list or map."
                   }
                 },
+                "absent": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-z]+(?:_[a-z]+)*$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "enum": [
+                      "not-covered-by-source",
+                      "not-in-dataset"
+                    ]
+                  }
+                },
                 "scope": {
                   "minItems": 1,
                   "type": "array",
@@ -961,6 +975,20 @@
                         },
                         "additionalProperties": {
                           "description": "Plain data: text, number, boolean, null, list or map."
+                        }
+                      },
+                      "absent": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string",
+                          "pattern": "^[a-z]+(?:_[a-z]+)*$"
+                        },
+                        "additionalProperties": {
+                          "type": "string",
+                          "enum": [
+                            "not-covered-by-source",
+                            "not-in-dataset"
+                          ]
                         }
                       },
                       "scope": {

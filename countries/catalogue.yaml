@@ -1,5 +1,18 @@
-# Exported from the research desk (countries, 2026-12-15) for the reference (ADR-193 of the platform).
+# Exported from the research desk (countries, 2026-12-16) for the reference (ADR-193 of the platform).
 version: 1.0.0
+absence_reasons:
+  - code: not-covered-by-source
+    label: 'No figure: not covered by {source}'
+    labels:
+      de: 'Keine Zahl: nicht von {source} erfasst'
+      es: 'Sin cifra: no cubierto por {source}'
+    state: draft
+  - code: not-in-dataset
+    label: No figure in the dataset
+    labels:
+      de: Keine Zahl im Datensatz
+      es: Sin cifra en el conjunto de datos
+    state: draft
 criteria:
   - id: legal-status
     name: Legal status and rule clarity
@@ -67,6 +80,8 @@ criteria:
                 label: Registration against money laundering only
               - code: none-found
                 label: No regime found
+              - code: prohibited
+                label: Crypto business is banned
           milestones:
             type: steps
             unit: date
@@ -93,6 +108,8 @@ criteria:
                 label: Existing law, applied case by case
               - code: none-found
                 label: No rules found
+              - code: prohibited
+                label: Stablecoin business is banned
         chart:
           form: count
           field: answer
@@ -139,6 +156,10 @@ criteria:
             unit_words: entries in the register
             decimals: 0
             none_in_law: omit
+            ends:
+              - code: no-national-register
+                label: No national register
+                end: aside
           authorised:
             type: number
             unit: entries
@@ -192,6 +213,10 @@ criteria:
                 label: Checked at any amount
               - code: no-check-found
                 label: No check found
+              - code: risk-based
+                label: Checked where the provider sees higher risk
+              - code: prohibited
+                label: Transfers to own wallets not allowed
           threshold:
             type: amount
             per: per transfer
@@ -347,6 +372,8 @@ criteria:
                 end: low
               - code: after-holding-period
                 label: Tax-free after a holding period
+              - code: taxed-on-value
+                label: No tax on the gain; a yearly tax on the holding
               - code: no-relief
                 label: 'No relief: taxed however long you hold'
                 end: high
@@ -418,6 +445,8 @@ criteria:
                 label: Yes, a taxable sale
               - code: not-taxed
                 label: No tax on private gains
+              - code: varies-by-asset
+                label: Depends on the type of crypto-asset
         chart:
           form: count
           field: answer
@@ -438,10 +467,14 @@ criteria:
                 label: Against gains of the same year only
               - code: not-deductible
                 label: Not deductible
+              - code: varies-by-asset
+                label: Depends on the type of crypto-asset
         chart:
           form: count
           field: answer
+          part: current
           question: Can losses on crypto reduce your tax?
+          basis: A private person who buys crypto today and sells it later at a loss.
       - id: withholding
         name: Withholding
         description: Tax deducted at source by providers.
@@ -456,6 +489,8 @@ criteria:
                 label: Yes, tax is withheld
               - code: not-withheld
                 label: 'No'
+              - code: optional
+                label: Withheld if you choose it
             none_in_law: not-withheld
           rate:
             type: number
@@ -483,6 +518,8 @@ criteria:
                 label: Case by case
               - code: stated-criteria
                 label: By stated criteria
+              - code: no-distinction
+                label: Same rule for investors and traders
         chart:
           form: count
           field: answer
@@ -516,6 +553,10 @@ criteria:
             unit_words: '% on the highest slice of income'
             decimals: 1
             none_in_law: omit
+            ends:
+              - code: no-tax
+                label: No personal income tax
+                end: low
           bands:
             type: steps
             unit: currency
@@ -539,6 +580,16 @@ criteria:
             unit_words: '% on the highest slice of gains'
             decimals: 1
             none_in_law: omit
+            ends:
+              - code: no-tax
+                label: No tax on gains from shares
+                end: low
+              - code: exempt
+                label: Exempt for the typical private investor
+                end: low
+              - code: taxed-on-value
+                label: Taxed on a deemed return, not on gains
+                end: aside
           allowance:
             type: amount
             per: per year
@@ -564,6 +615,10 @@ criteria:
                 label: Not levied
               - code: varies
                 label: Varies by region
+              - code: property-only
+                label: A tax on property, not on net wealth
+              - code: taxed-on-value
+                label: A yearly tax on the value of some holdings, not on net wealth
             none_in_law: not-levied
         chart:
           form: count
@@ -617,7 +672,7 @@ criteria:
               - code: none
                 label: 'No'
               - code: varies
-                label: Varies by region
+                label: Varies by region or personal law
         chart:
           form: count
           field: answer
@@ -640,6 +695,8 @@ criteria:
                 label: Foreign income when brought in
               - code: split
                 label: Worldwide for some residents, foreign income when brought in for others
+              - code: no-income-tax
+                label: No personal income tax
         chart:
           form: count
           field: answer
@@ -725,6 +782,13 @@ criteria:
             unit_words: '% added to the price of most goods'
             decimals: 1
             none_in_law: omit
+            ends:
+              - code: no-tax
+                label: No VAT or general sales tax
+                end: low
+              - code: no-single-rate
+                label: No single national rate
+                end: aside
         chart:
           form: strip
           field: standard_rate
@@ -972,6 +1036,8 @@ criteria:
             unit_words: '% more M3 in the euro area than a year before (December)'
             decimals: 1
             none_in_law: omit
+            definition: euro-area-m3
+            placement: aside
         chart:
           form: strip
           field: figure
@@ -1053,6 +1119,8 @@ criteria:
                 label: At any amount
               - code: above-threshold
                 label: Above an amount
+              - code: none-found
+                label: No rule found
           threshold:
             type: amount
             per: per transfer
@@ -1152,6 +1220,12 @@ criteria:
                 label: A permit is required
               - code: varies
                 label: Varies by region
+              - code: residence-required
+                label: Depends on residence status
+              - code: reciprocity
+                label: Only for nationals of countries that grant the same
+              - code: prohibited
+                label: Not allowed, with exceptions
         chart:
           form: count
           field: answer
@@ -1245,6 +1319,10 @@ criteria:
             unit_words: years of residence
             decimals: 0
             none_in_law: omit
+            ends:
+              - code: by-category
+                label: No route after a set number of years
+                end: aside
         chart:
           form: strip
           field: years
@@ -1264,6 +1342,10 @@ criteria:
             unit_words: years of residence
             decimals: 0
             none_in_law: omit
+            ends:
+              - code: no-period
+                label: No set number of years
+                end: aside
         chart:
           form: strip
           field: years
@@ -1675,6 +1757,10 @@ criteria:
             unit_words: entries in the register
             decimals: 0
             none_in_law: omit
+            ends:
+              - code: no-national-register
+                label: No national register
+                end: aside
         chart:
           form: tally
           field: entries
@@ -1746,6 +1832,8 @@ criteria:
                 label: Yes, by law
               - code: none
                 label: None
+              - code: varies
+                label: Varies by region
             none_in_law: none
         chart:
           form: count
@@ -1823,6 +1911,7 @@ criteria:
             unit_words: points on a scale from 0 (low) to 1 (high)
             decimals: 2
             none_in_law: omit
+            absence_source: V-Dem
           wgi_voice_and_accountability:
             type: number
             unit: index
@@ -1997,6 +2086,15 @@ criteria:
             labels:
               'true': Compulsory service in force
               'false': No compulsory service in force
+          registration_required:
+            type: boolean
+            description:
+              True when a statute in force makes people register, attend a muster or a defence day without calling
+              them up; left out for a row until its registration rule is read.
+            labels:
+              'true': Registration or muster required
+              'false': No registration duty
+            optional: true
         chart:
           form: count
           field: compulsory_service_in_force

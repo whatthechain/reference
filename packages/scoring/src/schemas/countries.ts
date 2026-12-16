@@ -137,6 +137,24 @@ export type SharedFieldType = (typeof SHARED_FIELD_TYPES)[number];
 export const FIELD_UNITS = ['percent', 'years', 'months', 'index', 'points', 'per-100k', 'per-1000', 'per-100', 'ug-m3', 'usd', 'lcu-per-usd', 'count', 'entries'] as const;
 /** The ends of a scale (R3): where a declared end or an end answer is drawn. */
 export const SCALE_ENDS = ['low', 'high'] as const;
+/**
+ * Where a number's or an amount's declared end is drawn: at an end of the scale (R3), or `aside`,
+ * beside the strip, count or tally and never on it, for an answer that is no position on the scale
+ * ("no national register", "no single national rate"; founder decisions of 2026-12-16).
+ */
+export const FIELD_END_PLACES = [...SCALE_ENDS, 'aside'] as const;
+/**
+ * The closed list of reasons a found fact names for a chart field it has no figure for (`absent`,
+ * founder decision of 2026-12-16): `not-covered-by-source`, the source the field is read from does
+ * not cover the row (its name is the field's `absence_source`); `not-in-dataset`, the dataset holds
+ * no value for the row. The catalogue's `absence_reasons` gives each its label in every language.
+ */
+export const ABSENCE_REASONS = ['not-covered-by-source', 'not-in-dataset'] as const;
+export type AbsenceReason = (typeof ABSENCE_REASONS)[number];
+/** The catalogue languages of an absence reason's label; English is `label`. */
+export const ABSENCE_LABEL_LANGUAGES = ['de', 'es'] as const;
+/** The review state of a catalogue label written in several languages: the platform shows approved labels only. */
+export const LABEL_STATES = ['draft', 'approved'] as const;
 /** The comparison universes of a count (R6): the EU register (ESMA) or a national register. */
 export const CHART_UNIVERSES = ['eu-register', 'national'] as const;
 /**
@@ -357,8 +375,19 @@ const unitWords = textSchema.refine((text) => !/\b(?:GDP|PPP|CPI)\b/.test(text),
 });
 /** One answer of a category; `end`: the answer is an end of the scale (R3), first (low) or last (high). */
 const answerSchema = z.strictObject({ code: kebabIdSchema, label: textSchema, end: z.enum(SCALE_ENDS).optional() });
-/** A declared end of a number or amount field (R3): an answer of "none" recorded as `{end: <code>}`. */
-const fieldEndSchema = z.strictObject({ code: kebabIdSchema, label: textSchema, end: z.enum(SCALE_ENDS) });
+/**
+ * A declared end of a number or amount field (R3): an answer of "none" recorded as `{end: <code>}`,
+ * drawn at the scale's low or high end, or `aside` (beside the chart, never on it).
+ */
+const fieldEndSchema = z.strictObject({ code: kebabIdSchema, label: textSchema, end: z.enum(FIELD_END_PLACES) });
+/** The name of the source a chart field is read from, printed in the `not-covered-by-source` label. */
+const absenceSource = textSchema;
+/**
+ * Optional filter field: a found or none-in-law fact may leave it out while the rows are researched
+ * one by one; the platform reads a missing value as "not yet researched" (founder decision of
+ * 2026-12-16, `registration_required`).
+ */
+const optionalFilter = z.literal(true).optional();
 const fieldEnds = z
   .array(fieldEndSchema)
   .min(1)
@@ -372,8 +401,9 @@ export const countryFieldSchema = z
       description: textSchema,
       /** The words a count row shows for each value. */
       labels: z.strictObject({ true: textSchema, false: textSchema }).optional(),
+      optional: optionalFilter,
     }),
-    z.strictObject({ type: z.literal('languages'), description: textSchema }),
+    z.strictObject({ type: z.literal('languages'), description: textSchema, optional: optionalFilter }),
     z.strictObject({
       type: z.literal('number'),
       description: textSchema.optional(),
@@ -382,8 +412,16 @@ export const countryFieldSchema = z
       decimals: z.int().min(0).max(4).optional(),
       /** A none-in-law fact: no value and the reason printed (`omit`), or a real 0 (`zero`). */
       none_in_law: z.enum(['omit', 'zero']).optional(),
-      /** R3: the answers of "none" this field records as `{end: <code>}`, drawn at the scale's end. */
+      /** R3: the answers of "none" this field records as `{end: <code>}`, drawn at the scale's end or aside. */
       ends: fieldEnds.optional(),
+      /**
+       * R4: the declared alternative definition this field's values answer (`euro-area-m3`); a value
+       * of the field carries the same `definition`.
+       */
+      definition: definitionRef.optional(),
+      /** R4: `aside`, the field is drawn beside the chart with its own label, never on it. Needs `definition`. */
+      placement: z.literal('aside').optional(),
+      absence_source: absenceSource.optional(),
     }),
     z.strictObject({
       type: z.literal('category'),
@@ -395,16 +433,30 @@ export const countryFieldSchema = z
         .refine((list) => new Set(list.map((a) => a.code)).size === list.length, { error: 'each code once' }),
       /** The code a none-in-law fact takes. */
       none_in_law: kebabIdSchema.optional(),
+      absence_source: absenceSource.optional(),
     }),
-    z.strictObject({ type: z.literal('amount'), description: textSchema.optional(), per: textSchema.optional(), ends: fieldEnds.optional() }),
+    z.strictObject({
+      type: z.literal('amount'),
+      description: textSchema.optional(),
+      per: textSchema.optional(),
+      ends: fieldEnds.optional(),
+      absence_source: absenceSource.optional(),
+    }),
     z.strictObject({
       type: z.literal('series'),
       description: textSchema.optional(),
       unit: z.enum(FIELD_UNITS),
       unit_words: unitWords,
       decimals: z.int().min(0).max(4).optional(),
+      absence_source: absenceSource.optional(),
     }),
-    z.strictObject({ type: z.literal('steps'), description: textSchema.optional(), unit: z.enum(STEP_UNITS), unit_words: unitWords }),
+    z.strictObject({
+      type: z.literal('steps'),
+      description: textSchema.optional(),
+      unit: z.enum(STEP_UNITS),
+      unit_words: unitWords,
+      absence_source: absenceSource.optional(),
+    }),
     /** Shared records only: the columns of each row, in the order the reader sees them. */
     z.strictObject({ type: z.literal('table'), description: textSchema.optional(), columns: uniqueList(snakeKey).min(1) }),
     /** Shared records only: the keys of each entry. */
@@ -413,6 +465,9 @@ export const countryFieldSchema = z
   .superRefine((field, ctx) => {
     if (field.type === 'category' && field.none_in_law !== undefined && !field.answers.some((a) => a.code === field.none_in_law)) {
       ctx.addIssue({ code: 'custom', message: `${field.none_in_law} is not one of the answers`, path: ['none_in_law'] });
+    }
+    if (field.type === 'number' && field.placement !== undefined && field.definition === undefined) {
+      ctx.addIssue({ code: 'custom', message: 'placement aside needs the definition the field answers (R4)', path: ['definition'] });
     }
   });
 export type CountryField = z.infer<typeof countryFieldSchema>;
@@ -532,6 +587,9 @@ export const countrySubCriterionSchema = z
           }
         }
         const drawn = chart.field === undefined ? undefined : fields[chart.field];
+        if (drawn?.type === 'number' && drawn.placement === 'aside') {
+          ctx.addIssue({ code: 'custom', message: `${chart.field!} is placed aside: the chart draws another field`, path: ['chart', 'field'] });
+        }
         if (drawn !== undefined && !FORM_FIELD_TYPES[chart.form].includes(drawn.type)) {
           ctx.addIssue({ code: 'custom', message: `form ${chart.form} draws ${FORM_FIELD_TYPES[chart.form].join(' or ')}, not ${drawn.type}`, path: ['chart', 'field'] });
         }
@@ -617,10 +675,39 @@ export const sharedFactDeclarationSchema = z
     }
   });
 
+/**
+ * One reason of the closed list (`ABSENCE_REASONS`) with the words a reader sees in its place:
+ * `label` in English, `labels` in German and Spanish, and the review `state`. The label of
+ * `not-covered-by-source` names the source as `{source}` in every language.
+ */
+export const absenceReasonSchema = z
+  .strictObject({
+    code: z.enum(ABSENCE_REASONS),
+    label: textSchema,
+    labels: z.strictObject({ de: textSchema, es: textSchema }),
+    state: z.enum(LABEL_STATES),
+  })
+  .superRefine((reason, ctx) => {
+    if (reason.code !== 'not-covered-by-source') return;
+    for (const [path, text] of [
+      [['label'], reason.label],
+      ...ABSENCE_LABEL_LANGUAGES.map((language): [PropertyKey[], string] => [['labels', language], reason.labels[language]]),
+    ] as [PropertyKey[], string][]) {
+      if (!text.includes('{source}')) ctx.addIssue({ code: 'custom', message: 'must name the source as {source}', path });
+    }
+  });
+export type AbsenceReasonDeclaration = z.infer<typeof absenceReasonSchema>;
+
 /** The facts catalogue: no anchors, weights or direction (the committee's, second release). */
 export const countryCatalogueSchema = z
   .strictObject({
     version: semverSchema,
+    /** The closed list of absence reasons with their labels (founder decision of 2026-12-16); each code once. */
+    absence_reasons: z
+      .array(absenceReasonSchema)
+      .min(1)
+      .refine((list) => new Set(list.map((reason) => reason.code)).size === list.length, { error: 'each code once' })
+      .optional(),
     criteria: z.array(countryCriterionSchema).min(1),
     /** The facts of the shared records (`eu`), by record and fact id; rows cite them as `eu/<id>`. */
     shared_records: z.partialRecord(z.enum(SHARED_RECORDS), z.record(kebabIdSchema, sharedFactDeclarationSchema)).optional(),
@@ -735,6 +822,11 @@ export const countryFactSchema = z
     details: z.record(componentKey, jsonValueSchema).optional(),
     /** The typed chart values the catalogue declares (desk prompt of 2026-12-02): field name → value. */
     fields: z.record(snakeKey, jsonValueSchema).optional(),
+    /**
+     * Chart fields this fact has no figure for, each with its reason from the closed list
+     * (`ABSENCE_REASONS`): field name → reason. Never beside a typed value of the same field.
+     */
+    absent: z.record(snakeKey, z.enum(ABSENCE_REASONS)).optional(),
     /** The axes `value` is keyed by, in nesting order: a leading subset of the catalogue's scope. */
     scope: uniqueList(z.enum(SCOPE_AXES)).min(1).optional(),
     in_force_from: dateOrMap.optional(),
@@ -775,6 +867,14 @@ export const countryFactSchema = z
     }
     if ((fact.status === 'not_found' || fact.status === 'not_applicable' || fact.status === 'not_read') && fact.fields !== undefined) {
       issue(`a ${fact.status} fact has no typed value`, 'fields');
+    }
+    if (fact.absent !== undefined) {
+      if (fact.status !== 'found' && fact.status !== 'none_in_law') issue('only on a found or none_in_law fact', 'absent');
+      for (const name of Object.keys(fact.absent)) {
+        if (fact.fields !== undefined && name in fact.fields) {
+          ctx.addIssue({ code: 'custom', message: `${name} has a typed value: a field is typed or absent, never both`, path: ['absent', name] });
+        }
+      }
     }
     if (fact.scope !== undefined && (typeof fact.value !== 'object' || fact.value === null || Array.isArray(fact.value))) {
       issue('scope needs a value keyed by its axes', 'value');
@@ -1155,6 +1255,20 @@ export function countryRowIssues(
       }
     };
     for (const [name, value] of Object.entries(fact.fields ?? {})) chartValue(name, value, [...path, 'fields', name], false);
+    for (const [name, reason] of Object.entries(fact.absent ?? {})) {
+      const at = [...path, 'absent', name];
+      const field = declared[name];
+      if (field === undefined || !(CHART_FIELD_TYPES as readonly string[]).includes(field.type)) {
+        issues.push({ path: at, message: field === undefined ? `field ${name} is not declared for this sub-criterion` : `${name} is not a chart field` });
+        continue;
+      }
+      if (!(catalogue.absence_reasons ?? []).some((declaredReason) => declaredReason.code === reason)) {
+        issues.push({ path: at, message: `the catalogue declares no label for ${reason} (absence_reasons)` });
+      }
+      if (reason === 'not-covered-by-source' && !('absence_source' in field && field.absence_source !== undefined)) {
+        issues.push({ path: at, message: `not-covered-by-source needs the field's absence_source in the catalogue` });
+      }
+    }
     (fact.pending ?? []).forEach((item, i) => {
       for (const [name, value] of Object.entries(item.fields ?? {})) chartValue(name, value, [...path, 'pending', i, 'fields', name], true);
     });
@@ -1163,6 +1277,7 @@ export function countryRowIssues(
       for (const [name, field] of filters) {
         const at = [...path, 'details', name];
         if (fact.details === undefined || !(name in fact.details)) {
+          if ('optional' in field && field.optional === true) continue;
           issues.push({ path: at, message: `required: the catalogue declares the ${field.type} field ${name}` });
           continue;
         }

@@ -351,6 +351,7 @@ CHART_FORM_TYPES = {"strip": {"number"}, "count": {"category", "boolean"}, "hist
                     "rule": {"steps"}, "stage": {"category"}, "tally": {"number"}}
 FILTER_TYPES = {"boolean", "languages"}
 SHARED_TYPES = {"table", "list"}  # shared records only (data model of 2026-12-09, section 4)
+ABSENCE_REASONS = ("not-covered-by-source", "not-in-dataset")  # countries.ts ABSENCE_REASONS (2026-12-16)
 VALUE_REFS = {"definition", "register"}  # R4, R6: optional on every typed value that is a map
 DATED_PART = re.compile(r"acquired-(before|from)-\d{4}-\d{2}-\d{2}")  # D15 part names; chart.part current (R2)
 
@@ -418,6 +419,9 @@ def chart_issues(sub, at):  # countries.ts countrySubCriterionSchema chart rules
     if "per" in ch and ch["form"] not in ("strip", "tally"):
         errs.append(f"{at}.chart: per population only on a strip or a tally")
     drawn = fields.get(ch.get("field"), {})
+    errs += [f"{at}.fields.{k}: placement aside needs a definition (R4)" for k, f in fields.items() if f.get("placement") and not f.get("definition")]
+    if drawn.get("placement") == "aside":
+        errs.append(f"{at}.chart: {ch['field']} is placed aside: the chart draws another field")
     if ch.get("order") == "scale" and drawn.get("type") == "category":
         ends = [a.get("end") for a in drawn["answers"]]
         if ends.count("low") > 1 or ends.count("high") > 1 or ("low" in ends and ends[0] != "low") or ("high" in ends and ends[-1] != "high"):
@@ -494,6 +498,7 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
     for f in c["evidence"]:
         errors += [f"countries.evidence.{f['product_id']}.{i['id']}: unknown source {s}" for i in f["items"] for s in i["sources"] if s not in srcs]
     subs = {(cr["id"], s["id"]): s for cr in c["catalogue"]["criteria"] for s in cr["sub_criteria"] if cr.get("values") != "platform"}
+    reasons = {r["code"] for r in c["catalogue"].get("absence_reasons", []) if r["code"] in ABSENCE_REASONS}
     platform = {cr["id"] for cr in c["catalogue"]["criteria"] if cr.get("values") == "platform"}
     for cr in c["catalogue"]["criteria"]:
         for sub in cr["sub_criteria"]:
@@ -563,7 +568,22 @@ def check_countries(lib):  # ADR-193 of the platform: the country comparison's f
                         for fname, field in declared.items():
                             if field["type"] not in FILTER_TYPES:
                                 continue
+                            if field.get("optional") and fname not in (x.get("details") or {}):
+                                continue  # an optional filter field: not yet researched for this row
                             errors += [f"{w}.details.{fname}: {e}" for e in field_issues(field["type"], (x.get("details") or {}).get(fname, MISSING))]
+                    for fname, reason in (x.get("absent") or {}).items():  # countries.ts: absence reasons (2026-12-16)
+                        loc, field = f"{w}.absent.{fname}", declared.get(fname)
+                        if x["status"] not in ("found", "none_in_law"):
+                            errors.append(f"{loc}: only on a found or none_in_law fact")
+                        if field is None or field["type"] in FILTER_TYPES:
+                            errors.append(f"{loc}: not a declared chart field")
+                            continue
+                        if fname in (x.get("fields") or {}):
+                            errors.append(f"{loc}: typed and absent")
+                        if reason not in reasons:
+                            errors.append(f"{loc}: {reason} is not a declared absence reason")
+                        if reason == "not-covered-by-source" and not field.get("absence_source"):
+                            errors.append(f"{loc}: not-covered-by-source needs the field's absence_source")
                     if x["independent_sources"] > len(distinct):
                         errors.append(f"{w}: independent_sources {x['independent_sources']} > {len(distinct)} source entries cited")
                     scope = x.get("scope", [])

@@ -1174,3 +1174,106 @@ describe('comparability (data model of 2026-12-09, rules R1 to R7)', () => {
     expect(countriesIssues(notCarried, SOURCES)).toEqual([]);
   });
 });
+
+describe('absence reasons, aside ends and placement, optional filters (founder decisions of 2026-12-16)', () => {
+  const v = (schema: Parameters<typeof validate>[0], data: unknown) => messages(validate(schema, data));
+  const reasons = [
+    { code: 'not-covered-by-source', label: 'No figure: not covered by {source}', labels: { de: 'Keine Zahl: nicht von {source} erfasst', es: 'Sin cifra: no cubierto por {source}' }, state: 'draft' },
+    { code: 'not-in-dataset', label: 'No figure in the dataset', labels: { de: 'Keine Zahl im Datensatz', es: 'Sin cifra en el conjunto de datos' }, state: 'draft' },
+  ];
+  const percent = { type: 'number', unit: 'percent', unit_words: '% more money than a year before', decimals: 1 };
+  const catalogue = (withReasons = true) => {
+    const c = catalogueSample() as Record<string, unknown> & ReturnType<typeof catalogueSample>;
+    if (withReasons) c['absence_reasons'] = reasons;
+    const level = c.criteria[0]!.sub_criteria[2] as Record<string, unknown>;
+    level['fields'] = {
+      figure: { ...percent, absence_source: 'Example Statistics' },
+      union_figure: { ...percent, definition: 'union-m3', placement: 'aside', ends: [{ code: 'outside-union', label: 'Not part of the union', end: 'aside' }] },
+      index: { type: 'number', unit: 'index', unit_words: 'points from 0 to 1', decimals: 2 },
+    };
+    level['chart'] = { form: 'strip', field: 'figure', question: 'How fast does money grow?' };
+    c.criteria.push({
+      id: 'state-society',
+      name: 'State and society',
+      description: 'Duties.',
+      sub_criteria: [
+        {
+          id: 'conscription',
+          name: 'Conscription',
+          description: 'Compulsory service.',
+          kind: 'orientation',
+          speed: 'full',
+          fields: {
+            compulsory_service_in_force: { type: 'boolean', description: 'Call-up in peacetime.' },
+            registration_required: { type: 'boolean', description: 'A duty to register.', optional: true },
+          },
+        } as never,
+      ],
+    });
+    return c;
+  };
+  const withLevel = (level: CountryFact, conscription: CountryFact = fact({ in_force_from: undefined, details: { compulsory_service_in_force: false } })) => {
+    const base = factsSample();
+    base.criteria['tax']!['tax-level'] = level;
+    base.criteria['state-society'] = { conscription };
+    return base;
+  };
+  const level = (over: Partial<Record<keyof CountryFact, unknown>> = {}) => fact({ value: 2.1, in_force_from: undefined, data_year: 2024, ...over });
+  const issues = (file: CountryFactsFile, withReasons = true) => messages(countryRowIssues(parseCountryCatalogue(catalogue(withReasons)), file, sourceOf));
+
+  it('parses the list, an aside end and a field placed aside, and refuses broken ones', () => {
+    expect(v(countryCatalogueSchema, catalogue())).toEqual([]);
+    const twice = { ...catalogue(), absence_reasons: [reasons[0], reasons[0]] };
+    expect(v(countryCatalogueSchema, twice)).toEqual(expect.arrayContaining([expect.stringContaining('each code once')]));
+    const noSource = { ...catalogue(), absence_reasons: [{ ...reasons[0], labels: { de: 'Keine Zahl', es: 'Sin cifra: {source}' } }] };
+    expect(v(countryCatalogueSchema, noSource)).toEqual(expect.arrayContaining([expect.stringContaining('must name the source as {source}')]));
+    const unknown = { ...catalogue(), absence_reasons: [{ ...reasons[1], code: 'not-asked' }] };
+    expect(v(countryCatalogueSchema, unknown).length).toBeGreaterThan(0);
+    const sub = { id: 'x', name: 'X', description: 'X.', kind: 'fact-only', speed: 'bulk' };
+    expect(v(countrySubCriterionSchema, { ...sub, fields: { figure: { ...percent, placement: 'aside' } } })).toEqual(
+      expect.arrayContaining([expect.stringContaining('placement aside needs the definition')]),
+    );
+    expect(
+      v(countrySubCriterionSchema, {
+        ...sub,
+        fields: { figure: { ...percent, definition: 'union-m3', placement: 'aside' } },
+        chart: { form: 'strip', field: 'figure', question: 'How fast?' },
+      }),
+    ).toEqual(expect.arrayContaining([expect.stringContaining('is placed aside: the chart draws another field')]));
+    expect(v(countrySubCriterionSchema, { ...sub, fields: { figure: { ...percent, ends: [{ code: 'none', label: 'None', end: 'middle' }] } } }).length).toBeGreaterThan(0);
+  });
+
+  it('accepts an absent field with a declared reason, an aside end and a value placed aside', () => {
+    expect(issues(withLevel(level({ fields: { union_figure: { end: 'outside-union', period: 2024, coverage: 'national' } }, absent: { figure: 'not-covered-by-source' } })))).toEqual([]);
+    expect(issues(withLevel(level({ fields: { union_figure: { value: 4.1, period: 2024, coverage: 'national', definition: 'union-m3' } }, absent: { index: 'not-in-dataset' } })))).toEqual([]);
+  });
+
+  it('refuses an absent field that is typed, undeclared, without a label or without a source name', () => {
+    const typed = { figure: { value: 2.1, period: 2024, coverage: 'national' } };
+    expect(v(countryFactSchema, level({ fields: typed, absent: { figure: 'not-in-dataset' } }))).toEqual(['figure has a typed value: a field is typed or absent, never both']);
+    expect(v(countryFactSchema, level({ status: 'not_found', value: null, evidence: undefined, independent_sources: 0, absent: { figure: 'not-in-dataset' } }))).toEqual([
+      'only on a found or none_in_law fact',
+    ]);
+    expect(v(countryFactSchema, level({ absent: { figure: 'unknown' } })).length).toBeGreaterThan(0);
+    expect(issues(withLevel(level({ absent: { missing: 'not-in-dataset' } })))).toEqual(['field missing is not declared for this sub-criterion']);
+    expect(issues(withLevel(level({ absent: { index: 'not-covered-by-source' } })))).toEqual(["not-covered-by-source needs the field's absence_source in the catalogue"]);
+    expect(issues(withLevel(level({ absent: { figure: 'not-in-dataset' } })), false)).toEqual(['the catalogue declares no label for not-in-dataset (absence_reasons)']);
+    const filter = withLevel(level(), fact({ in_force_from: undefined, details: { compulsory_service_in_force: false } }));
+    filter.criteria['tax']!['tax-level'] = level({ absent: { figure: 'not-in-dataset' } });
+    (filter.criteria['tax']!['tax-level'] as Record<string, unknown>)['absent'] = { figure: 'not-in-dataset' };
+    const conscription = filter.criteria['state-society']!['conscription'] as Record<string, unknown>;
+    conscription['absent'] = { compulsory_service_in_force: 'not-in-dataset' };
+    expect(issues(filter)).toEqual(['compulsory_service_in_force is not a chart field']);
+  });
+
+  it('leaves an optional filter field out until a row is researched, and types it when present', () => {
+    expect(issues(withLevel(level()))).toEqual([]);
+    expect(issues(withLevel(level(), fact({ in_force_from: undefined, details: { compulsory_service_in_force: false, registration_required: true } })))).toEqual([]);
+    expect(issues(withLevel(level(), fact({ in_force_from: undefined, details: { compulsory_service_in_force: false, registration_required: 'yes' } })))).toEqual(
+      expect.arrayContaining([expect.stringContaining('boolean')]),
+    );
+    expect(issues(withLevel(level(), fact({ in_force_from: undefined, details: { registration_required: true } })))).toEqual([
+      'required: the catalogue declares the boolean field compulsory_service_in_force',
+    ]);
+  });
+});
