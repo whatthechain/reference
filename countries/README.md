@@ -23,7 +23,10 @@ comparison's filters). Each found or none-in-law fact of it carries them in `det
 `languages` (a non-empty list of `{ code, regional? }`, ISO 639 codes, each once). The six rows of batch 1 declare
 `state-society.conscription` `compulsory_service_in_force` (a statute in force calls people up in peacetime; a duty
 to register only is false) and `living.languages` `authority_languages` (spoken and written languages a person may use
-with authorities; sign languages stay in the value).
+with authorities; sign languages stay in the value). A filter field declared `optional: true` may be left out of a
+found or none-in-law fact while the rows are researched one by one; the platform reads a missing value as "not yet
+researched" (`state-society.conscription` `registration_required`, a duty to register, attend a muster or a defence day
+without call-up; founder decision of 2026-12-16).
 
 **Charts.** A sub-criterion may declare `chart`: the form its chart takes (`strip`, `count`, `history`, `recorded`,
 `rule`, `stage`, `tally` or `none`), the `field` it draws first, its `question` (the chart's title, in plain words),
@@ -33,8 +36,10 @@ further fields (`more`) and, for a sub-criterion in parts, the `part` whose fiel
   no `value`). It declares a `unit` token and `unit_words`, the unit as a reader says it.
 - `category`: one code of the declared ordered `answers`. `none_in_law` names the code a none-in-law fact takes.
 - `amount`: `{ amount, currency, per }`, in the source's currency, never converted.
-- A `number` or `amount` field may declare `ends: [{ code, label, end: low | high }]`; its value may then be
-  `{ end: <declared code>, period, coverage }` instead of a value (an answer of "none" drawn at the scale's end).
+- A `number` or `amount` field may declare `ends: [{ code, label, end: low | high | aside }]`; its value may then be
+  `{ end: <declared code>, period, coverage }` instead of a value: an answer of "none" drawn at the scale's low or high
+  end, or, with `end: aside`, shown as its label beside the chart and never on it (no national register, no single
+  national rate, no set number of years).
 - `series`: `{ series: { year: number } }`, at most ten years.
 - `steps`: rising `{ from, rate | rate_from/rate_to | label }`, in `months`, `years`, a `currency` or a `date`.
 
@@ -45,8 +50,17 @@ sentence printed under it: whose case, which date, what it covers); it is requir
 fixed parts) compares the part whose window holds today, the rows naming their parts `acquired-before-<date>` and
 `acquired-from-<date>`. `per: population` (strips and tallies of a `count` or `entries` number) compares per million
 people; `universe` (`eu-register`, `national`) names the register kind a count comes from. Typed values that are maps
-may carry `definition` (the code of an alternative definition) and `register` (the register counted). Units include
-`lcu-per-usd`. A `bulk`-depth row records the bulk sub-criteria only, all of them, and has no events file. A
+may carry `definition` (the code of an alternative definition) and `register` (the register counted). A `number`
+field may itself declare the `definition` its values answer, with `placement: aside`: it is drawn beside the chart
+with its own label, never on it, and is never the chart's drawn field (`money-growth.euro_area_money`,
+`definition: euro-area-m3`). Units include `lcu-per-usd`.
+
+**Absence reasons** (founder decision of 2026-12-16). The catalogue's `absence_reasons` declares the closed list of
+reasons a chart field has no figure, each with `label` (English), `labels` (`de`, `es`) and `state` (`draft` or
+`approved`; the platform shows approved labels only): `not-covered-by-source` (the source the field is read from does
+not cover the row; its label names the source as `{source}`, taken from the field's `absence_source`) and
+`not-in-dataset` (the dataset holds no value for the row). A found or none-in-law fact names such a field in
+`absent: { <field>: <reason> }`, never beside a typed value of the same field. A `bulk`-depth row records the bulk sub-criteria only, all of them, and has no events file. A
 sub-criterion with `researched_rows` (row ids) is recorded by the rows it lists and by no other row, while it is
 researched row by row; the other rows read "not yet researched" for it, and the key goes once every row records it.
 

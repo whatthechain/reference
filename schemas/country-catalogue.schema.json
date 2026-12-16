@@ -8,6 +8,58 @@
       "type": "string",
       "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
     },
+    "absence_reasons": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "not-covered-by-source",
+              "not-in-dataset"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "labels": {
+            "type": "object",
+            "properties": {
+              "de": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "de",
+              "es"
+            ],
+            "additionalProperties": false
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "approved"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "labels",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
     "criteria": {
       "minItems": 1,
       "type": "array",
@@ -145,6 +197,10 @@
                               "false"
                             ],
                             "additionalProperties": false
+                          },
+                          "optional": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -163,6 +219,10 @@
                           "description": {
                             "type": "string",
                             "minLength": 1
+                          },
+                          "optional": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -234,7 +294,8 @@
                                   "type": "string",
                                   "enum": [
                                     "low",
-                                    "high"
+                                    "high",
+                                    "aside"
                                   ]
                                 }
                               },
@@ -245,6 +306,18 @@
                               ],
                               "additionalProperties": false
                             }
+                          },
+                          "definition": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                          },
+                          "placement": {
+                            "type": "string",
+                            "const": "aside"
+                          },
+                          "absence_source": {
+                            "type": "string",
+                            "minLength": 1
                           }
                         },
                         "required": [
@@ -297,6 +370,10 @@
                           "none_in_law": {
                             "type": "string",
                             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                          },
+                          "absence_source": {
+                            "type": "string",
+                            "minLength": 1
                           }
                         },
                         "required": [
@@ -338,7 +415,8 @@
                                   "type": "string",
                                   "enum": [
                                     "low",
-                                    "high"
+                                    "high",
+                                    "aside"
                                   ]
                                 }
                               },
@@ -349,6 +427,10 @@
                               ],
                               "additionalProperties": false
                             }
+                          },
+                          "absence_source": {
+                            "type": "string",
+                            "minLength": 1
                           }
                         },
                         "required": [
@@ -393,6 +475,10 @@
                             "type": "integer",
                             "minimum": 0,
                             "maximum": 4
+                          },
+                          "absence_source": {
+                            "type": "string",
+                            "minLength": 1
                           }
                         },
                         "required": [
@@ -423,6 +509,10 @@
                             ]
                           },
                           "unit_words": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "absence_source": {
                             "type": "string",
                             "minLength": 1
                           }
@@ -644,6 +734,10 @@
                           "false"
                         ],
                         "additionalProperties": false
+                      },
+                      "optional": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -662,6 +756,10 @@
                       "description": {
                         "type": "string",
                         "minLength": 1
+                      },
+                      "optional": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -733,7 +831,8 @@
                               "type": "string",
                               "enum": [
                                 "low",
-                                "high"
+                                "high",
+                                "aside"
                               ]
                             }
                           },
@@ -744,6 +843,18 @@
                           ],
                           "additionalProperties": false
                         }
+                      },
+                      "definition": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "placement": {
+                        "type": "string",
+                        "const": "aside"
+                      },
+                      "absence_source": {
+                        "type": "string",
+                        "minLength": 1
                       }
                     },
                     "required": [
@@ -796,6 +907,10 @@
                       "none_in_law": {
                         "type": "string",
                         "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "absence_source": {
+                        "type": "string",
+                        "minLength": 1
                       }
                     },
                     "required": [
@@ -837,7 +952,8 @@
                               "type": "string",
                               "enum": [
                                 "low",
-                                "high"
+                                "high",
+                                "aside"
                               ]
                             }
                           },
@@ -848,6 +964,10 @@
                           ],
                           "additionalProperties": false
                         }
+                      },
+                      "absence_source": {
+                        "type": "string",
+                        "minLength": 1
                       }
                     },
                     "required": [
@@ -892,6 +1012,10 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 4
+                      },
+                      "absence_source": {
+                        "type": "string",
+                        "minLength": 1
                       }
                     },
                     "required": [
@@ -922,6 +1046,10 @@
                         ]
                       },
                       "unit_words": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "absence_source": {
                         "type": "string",
                         "minLength": 1
                       }

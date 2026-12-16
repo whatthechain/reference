@@ -1,5 +1,18 @@
 # Fictional facts catalogue for the country fixtures (ADR-193 of the platform).
 version: 1.0.0
+absence_reasons:
+  - code: not-covered-by-source
+    label: 'No figure: not covered by {source}'
+    labels:
+      de: 'Keine Zahl: nicht von {source} erfasst'
+      es: 'Sin cifra: no cubierto por {source}'
+    state: approved
+  - code: not-in-dataset
+    label: No figure in the dataset
+    labels:
+      de: Keine Zahl im Datensatz
+      es: Sin cifra en el conjunto de datos
+    state: approved
 criteria:
   - id: tax
     name: Tax
@@ -103,12 +116,31 @@ criteria:
           field: figure
           question: How much of what the country earns goes to tax?
           basis: All taxes and social contributions of the latest year; one dataset for every row.
+          more:
+            - revenue_index
         fields:
           figure:
             type: number
             unit: percent
             unit_words: "% of a year's economic output"
             decimals: 1
+          union_figure:
+            type: number
+            unit: percent
+            unit_words: "% of the union's economic output, for the whole union"
+            decimals: 1
+            definition: union-accounts
+            placement: aside
+            ends:
+              - code: outside-union
+                label: Not part of the union
+                end: aside
+          revenue_index:
+            type: number
+            unit: index
+            unit_words: points on a scale from 0 (low) to 1 (high)
+            decimals: 2
+            absence_source: Example Index
   - id: residency
     name: Residency
     description: Residence, citizenship and passports.
@@ -221,6 +253,13 @@ criteria:
             labels:
               'true': Compulsory service in force
               'false': No compulsory service in force
+          registration_required:
+            type: boolean
+            description: True when a statute in force makes people register, attend a muster or a defence day without calling them up.
+            optional: true
+            labels:
+              'true': Registration or muster required
+              'false': No registration duty
         chart:
           form: count
           field: compulsory_service_in_force
