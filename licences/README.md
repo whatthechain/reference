@@ -39,6 +39,13 @@ The platform defines the schema of these fields in milestone PP-M4; the desk fil
 
 Each entry has a `state`: `draft` when the desk writes or changes it, `approved` once the founder has reviewed its labels in all three languages. The founder approved every entry on 16 December 2026. The platform shows only approved labels; a changed label goes back to `draft`. Approval covers the labels: adding or filling a data field (`kind`, `from`, `until`) does not reset it, so the entries stayed `approved` when the desk added those fields on 16 December 2026.
 
-## Not yet wired
+## Checks
 
-The reference validator does not read this folder yet: the schema of both files (with `kind`, `from` and `until`), the check that every `licences[].regime` and every `licences[].services` id is in the catalogue, and the catalogue's place in the signed release bundle come with the platform's milestone PP-M4. Until then the files are not part of a release bundle.
+The schemas are `licences.ts` in `@whatthechain/scoring` (`schemas/licence-regimes.schema.json`, `schemas/licence-services.schema.json`). `validate` refuses:
+
+- a missing language in `label`, `short_label` or `translation`, an unknown `kind`, a duplicate id, `from` after `until`, and a `source` or `label_sources` entry that is not in `sources/`;
+- one file of the two without the other;
+- a licence whose `regime` or any of whose `services` is not in the catalogue, a MiCA licence (`mica`, `mica-…`) listing a service of `regime: other`, and any other licence listing a MiCA service;
+- a `subdivision` on a licence whose regime is not of one country (`EU`, or already a subdivision such as `AE-DU`), or one outside that country.
+
+It warns when a licence's `since` falls outside its regime's `from` and `until`. Every label passes the wording check under its own language's list. A release carries both files in `library.licences`, and `py-check` repeats the error checks on the bundle.

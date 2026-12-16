@@ -42,11 +42,40 @@ entities:
       country: MT
       lei: 5299000FIXTURE000189
       register: { source: src-example-register, entry: MT-CASP-0042 }
+      licences:
+        - regime: mica
+          type: CASP authorisation
+          supervisor: Example Supervisor
+          services: [custody-and-administration, exchange-for-funds]
+          register: { source: src-example-register, entry: MT-CASP-0042 }
+          since: '2025-06'
+          passported_to: [DE, AT, FR]
+          evidence: [ev-terms]
+        - regime: us-money-transmitter-licence
+          type: Money transmitter licence
+          supervisor: Example State Supervisor
+          subdivision: US-TX
+          services: [money-transmission]
+          register: { source: src-example-state-register, entry: TX-0001 }
+          evidence: [ev-terms]
+      # PP-M4: a register searched without an entry.
+      register_checks:
+        - register: src-example-search-register
+          checked_on: '2026-10-20'
+          result: no-entry
+          query: Exchange Full Global Ltd
+          evidence: [ev-terms]
       evidence: [ev-terms]
     - jurisdictions: [DE, AT]
       name: Exchange Full Europe GmbH
       country: DE
       register: { source: src-example-register, entry: DE-CASP-0007 }
+      licences:
+        - regime: de-kwg-crypto-custody
+          type: Crypto custody licence
+          supervisor: Example Supervisor
+          since: '2021-03'
+          evidence: [ev-terms]
       evidence: [ev-terms]
     - jurisdictions: [all]
       role: fiat-funds

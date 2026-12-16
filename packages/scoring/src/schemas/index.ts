@@ -19,6 +19,7 @@ import {
 } from './countries.ts';
 import { parseWith } from './errors.ts';
 import { sourceSchema } from './library.ts';
+import { licenceRegimesFileSchema, licenceServicesFileSchema } from './licences.ts';
 import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
 import { offerFileSchema } from './offer.ts';
 import {
@@ -46,6 +47,7 @@ export * from './errors.ts';
 export * from './ids.ts';
 export * from './json-schema.ts';
 export * from './library.ts';
+export * from './licences.ts';
 export * from './links.ts';
 export * from './method.ts';
 export * from './offer.ts';
@@ -108,3 +110,7 @@ export const parseCountryEvents = (input: unknown, source?: string) =>
   parseWith(countryEventsFileSchema, input, source);
 export const parseCountrySharedRecord = (input: unknown, source?: string) =>
   parseWith(countrySharedRecordSchema, input, source);
+export const parseLicenceRegimes = (input: unknown, source?: string) =>
+  parseWith(licenceRegimesFileSchema, input, source);
+export const parseLicenceServices = (input: unknown, source?: string) =>
+  parseWith(licenceServicesFileSchema, input, source);

@@ -20,6 +20,12 @@ import { countriesIssues, countriesLibrarySchema } from './countries.ts';
 import { conflictEntrySchema } from './conflicts.ts';
 import { sourceSchema } from './library.ts';
 import {
+  catalogueSourceRefs,
+  type LicenceCatalogue,
+  licenceCatalogueIssues,
+  licenceCatalogueSchema,
+} from './licences.ts';
+import {
   categorySchema,
   methodRulesSchema,
   methodVersionSchema,
@@ -31,6 +37,7 @@ import { assessmentSchema, evidenceFileSchema, productSchema } from './product.t
 import {
   basisIssues,
   entityProductRefs,
+  entityRegisterRefs,
   eventsFileSchema,
   fileEvidence,
   measurementFileSchema,
@@ -129,8 +136,7 @@ type ResearchLibrary = {
   readonly traffic?: readonly z.infer<typeof trafficFileSchema>[] | undefined;
   readonly offers?: readonly z.infer<typeof offerFileSchema>[] | undefined;
   readonly measurement_snapshots?:
-    | readonly z.infer<typeof measurementSnapshotFileSchema>[]
-    | undefined;
+    readonly z.infer<typeof measurementSnapshotFileSchema>[] | undefined;
 };
 
 /**
@@ -208,7 +214,11 @@ function checkResearchData(
       (id) => items?.get(id),
       (id) => licences.get(id),
     )) {
-      ctx.addIssue({ code: 'custom', message: issue.message, path: ['events', index, ...issue.path] });
+      ctx.addIssue({
+        code: 'custom',
+        message: issue.message,
+        path: ['events', index, ...issue.path],
+      });
     }
   });
   files('traffic', library.traffic ?? []);
@@ -262,7 +272,11 @@ function checkResearchData(
     const protocol = byProtocol.get(file.protocol);
     if (protocol === undefined) return;
     for (const issue of orderSizeIssues(file, protocol)) {
-      ctx.addIssue({ code: 'custom', message: issue.message, path: ['measurements', index, ...issue.path] });
+      ctx.addIssue({
+        code: 'custom',
+        message: issue.message,
+        path: ['measurements', index, ...issue.path],
+      });
     }
     if (
       protocolKind(protocol) === 'snapshot' &&
@@ -340,6 +354,81 @@ function checkResearchData(
         path: ['offers', index, 'market'],
       });
     }
+  });
+}
+
+/**
+ * The licences agree with the catalogue and the source register (PP-M4): every regime and service
+ * of a product's licences is in `library.licences`, every register an entity names and every
+ * source the catalogue cites is a bundled source.
+ */
+function checkLicences(
+  library: {
+    readonly products: readonly z.infer<typeof productSchema>[];
+    readonly sources: readonly { readonly id: string }[];
+    readonly licences?: LicenceCatalogue | undefined;
+  },
+  ctx: z.core.$RefinementCtx,
+): void {
+  const sources = new Set(library.sources.map((source) => source.id));
+  const catalogue = library.licences ?? { regimes: [], services: [] };
+  for (const key of ['regimes', 'services'] as const) {
+    for (const ref of catalogueSourceRefs(catalogue[key], key)) {
+      if (!sources.has(ref.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `unknown source ${JSON.stringify(ref.id)}`,
+          path: ['licences', ...ref.path],
+        });
+      }
+    }
+  }
+  library.products.forEach((product, index) => {
+    for (const ref of entityRegisterRefs(product.entities)) {
+      if (!sources.has(ref.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `unknown source ${JSON.stringify(ref.id)}`,
+          path: ['products', index, ...ref.path],
+        });
+      }
+    }
+    for (const issue of licenceCatalogueIssues(product.entities, catalogue)) {
+      if (issue.level !== 'error') continue;
+      ctx.addIssue({
+        code: 'custom',
+        message: issue.message,
+        path: ['products', index, ...issue.path],
+      });
+    }
+  });
+}
+
+/** A register search dated after the bundle was generated (PP-M4). */
+function checkRegisterSearchDates(bundle: BundleShape, ctx: z.core.$RefinementCtx): void {
+  const on = bundle.generated_at.slice(0, 10);
+  bundle.library.products.forEach((product, index) => {
+    (product.entities?.contracting ?? []).forEach((entry, e) => {
+      (entry.register_checks ?? []).forEach((check, c) => {
+        if (check.checked_on > on) {
+          ctx.addIssue({
+            code: 'custom',
+            message: `searched on ${check.checked_on}, after the release of ${on}`,
+            path: [
+              'library',
+              'products',
+              index,
+              'entities',
+              'contracting',
+              e,
+              'register_checks',
+              c,
+              'checked_on',
+            ],
+          });
+        }
+      });
+    });
   });
 }
 
@@ -443,6 +532,12 @@ export const bundleLibrarySchema = z
      * Optional and absent when the release carries no country.
      */
     countries: countriesLibrarySchema.optional(),
+    /**
+     * The licence catalogue (licences/, PP-M4 of the platform): the regimes and services the
+     * products' licences name, with their labels in en, de and es. Optional and absent when the
+     * tree has no catalogue; a product with a licence then fails the release.
+     */
+    licences: licenceCatalogueSchema.optional(),
   })
   .superRefine((library, ctx) => {
     const byId = (list: readonly { id: string }[]) => list.map((entry) => entry.id);
@@ -491,10 +586,15 @@ export const bundleLibrarySchema = z
       library.evidence.map((file) => [file.product_id, new Set(byId(file.items))]),
     );
     checkResearchData(library, products, evidenceIds, ctx);
+    checkLicences(library, ctx);
     if (library.countries !== undefined) {
       const sourceIds = new Set(byId(library.sources));
       for (const issue of countriesIssues(library.countries, sourceIds)) {
-        ctx.addIssue({ code: 'custom', message: issue.message, path: ['countries', ...issue.path] });
+        ctx.addIssue({
+          code: 'custom',
+          message: issue.message,
+          path: ['countries', ...issue.path],
+        });
       }
     }
     library.evidence.forEach((file, index) => {
@@ -716,6 +816,7 @@ export const bundleSchema = bundleShape
     }
     checkLibrary(bundle, ctx);
     checkClosedPeriods(bundle, ctx);
+    checkRegisterSearchDates(bundle, ctx);
   })
   .meta({ title: 'Release bundle', description: 'bundle.json of a signed reference release.' });
 

@@ -43,12 +43,19 @@ import {
   parseMeasurementProtocol,
   parseOffer,
   parseTraffic,
+  parseLicenceRegimes,
+  parseLicenceServices,
   parseMethodTranslations,
   parseMethodVersion,
   parseProduct,
   parseSource,
   parseWordingList,
   productFactEvidence,
+  catalogueSourceRefs,
+  entityRegisterRefs,
+  licenceCatalogueIssues,
+  type LicenceRegimesFile,
+  type LicenceServicesFile,
   offerDeskIssues,
   offerEvidence,
   orderSizeIssues,
@@ -100,6 +107,7 @@ export const CONTENT_DIRS = [
   'changes',
   'committee',
   'countries',
+  'licences',
   'measurements',
   'method',
   'products',
@@ -184,6 +192,9 @@ export interface Content {
   readonly countries: ReadonlyMap<string, CountryEntry>;
   /** The shared records (countries/shared/<record>/facts.yaml), by record. */
   readonly countryShared: ReadonlyMap<string, Loaded<CountrySharedRecord>>;
+  /** The licence catalogue (licences/regimes.yaml and services.yaml, PP-M4); null without it. */
+  readonly licenceRegimes: Loaded<LicenceRegimesFile> | null;
+  readonly licenceServices: Loaded<LicenceServicesFile> | null;
 }
 
 const isDir = (path: string) => existsSync(path) && statSync(path).isDirectory();
@@ -608,6 +619,24 @@ function load(root: string, out: Collector) {
     out.add('countries/catalogue.yaml', '(file)', 'missing: country rows need the catalogue');
   }
 
+  // The licence catalogue (PP-M4): both files or neither.
+  const catalogueFile = <T>(file: string, parser: (input: unknown, source?: string) => T) => {
+    if (!files.includes(file)) return null;
+    expect(file);
+    const data = out.read(file, parser);
+    return data === null ? null : { file, data };
+  };
+  const licenceRegimes = catalogueFile('licences/regimes.yaml', parseLicenceRegimes);
+  const licenceServices = catalogueFile('licences/services.yaml', parseLicenceServices);
+  for (const [file, other] of [
+    ['licences/regimes.yaml', 'licences/services.yaml'],
+    ['licences/services.yaml', 'licences/regimes.yaml'],
+  ] as const) {
+    if (files.includes(other) && !files.includes(file)) {
+      out.add(file, '(file)', `missing: the catalogue needs both files (${other} is there)`);
+    }
+  }
+
   const moved = (file: string) => MOVED_DIRS.some((dir) => file.startsWith(`${dir}/`));
   for (const file of files) {
     if (known.has(file) || file.endsWith('.md') || moved(file)) continue;
@@ -637,6 +666,8 @@ function load(root: string, out: Collector) {
     countryCatalogue,
     countries,
     countryShared,
+    licenceRegimes,
+    licenceServices,
   } satisfies Content;
 }
 
@@ -646,6 +677,28 @@ function checkReferences(content: Content, out: Collector): void {
   const source = (file: string, path: string, id: string) => {
     if (!sources.has(id)) out.add(file, path, `unknown source ${JSON.stringify(id)}`);
   };
+  // The licence catalogue (PP-M4): its sources, and an empty one without the files, so a
+  // licence in a tree without them is reported as not in the catalogue.
+  const catalogue = {
+    regimes: content.licenceRegimes?.data.regimes ?? [],
+    services: content.licenceServices?.data.services ?? [],
+  };
+  const catalogueRefs = [
+    ...(content.licenceRegimes === null
+      ? []
+      : catalogueSourceRefs(content.licenceRegimes.data.regimes, 'regimes').map((ref) => ({
+          file: content.licenceRegimes?.file ?? '',
+          ref,
+        }))),
+    ...(content.licenceServices === null
+      ? []
+      : catalogueSourceRefs(content.licenceServices.data.services, 'services').map((ref) => ({
+          file: content.licenceServices?.file ?? '',
+          ref,
+        }))),
+  ];
+  for (const { file, ref } of catalogueRefs) source(file, formatPath(ref.path), ref.id);
+  const today = new Date().toISOString().slice(0, 10);
 
   if (content.methods.size === 0) {
     out.add(methodDir(content.root), '(file)', 'no method version found');
@@ -726,6 +779,25 @@ function checkReferences(content: Content, out: Collector): void {
       }
     };
     unknownEvidence(product.file, productFactEvidence(product.data));
+    // PP-M4: registers in the source register, licences in the catalogue, searches not ahead.
+    for (const ref of entityRegisterRefs(product.data.entities)) {
+      source(product.file, formatPath(ref.path), ref.id);
+    }
+    for (const issue of licenceCatalogueIssues(product.data.entities, catalogue)) {
+      if (issue.level === 'warning') out.warn(product.file, formatPath(issue.path), issue.message);
+      else out.add(product.file, formatPath(issue.path), issue.message);
+    }
+    (product.data.entities?.contracting ?? []).forEach((entry, e) =>
+      (entry.register_checks ?? []).forEach((check, c) => {
+        if (check.checked_on > today) {
+          out.add(
+            product.file,
+            formatPath(['entities', 'contracting', e, 'register_checks', c, 'checked_on']),
+            `${check.checked_on} is in the future`,
+          );
+        }
+      }),
+    );
     for (const ref of entityProductRefs(product.data.entities)) {
       const target = products.get(ref.product);
       if (target === undefined && content.files.includes(`products/${ref.product}/product.yaml`)) {

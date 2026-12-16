@@ -66,7 +66,7 @@ def check(path):
     return errors
 
 
-CONTENT = ["categories", "changes", "committee", "countries", "measurements", "method", "products", "registers", "sources", "translations", "wording"]
+CONTENT = ["categories", "changes", "committee", "countries", "licences", "measurements", "method", "products", "registers", "sources", "translations", "wording"]
 DESK_ONLY = {"tier", "reach", "desk_ceiling", "gaps"}  # ADR-155: never in a release, nor natural persons
 PERSON_KEYS = {"person", "persons", "individual", "individuals"}
 
@@ -242,9 +242,41 @@ def check_reasons(a, lib):  # criteria.*.reasons and rated_for, the error-level 
     return errors
 
 
+def licence_errors(y, at, regimes, services):  # PP-M4: licences.ts licenceCatalogueIssues, the errors only
+    r = regimes.get(y["regime"])
+    errors = [] if r else [f"{at}.regime: {y['regime']} not in the catalogue"]
+    family = "mica" if y["regime"] == "mica" or y["regime"].startswith("mica-") else "other"
+    for k in y.get("services", []):
+        errors += [f"{at}.services: {k} not in the catalogue"] if k not in services else []
+        errors += [f"{at}.services: {k} is not a {family} service"] if k in services and services[k]["regime"] != family else []
+    sub = y.get("subdivision")
+    if r and sub is not None:
+        country = r["jurisdiction"] != "EU" and len(r["jurisdiction"]) == 2
+        errors += [] if country and sub.startswith(r["jurisdiction"] + "-") else [f"{at}.subdivision: {sub} not in {r['jurisdiction']}"]
+    return errors
+
+
+def check_licence_catalogue(lib):  # PP-M4: the catalogue's ids unique, its sources bundled, from <= until
+    cat, src = lib.get("licences", {"regimes": [], "services": []}), {x["id"] for x in lib["sources"]}
+    errors = []
+    for key in ("regimes", "services"):
+        ids = [x["id"] for x in cat[key]]
+        errors += [f"licences.{key}: duplicate ids"] if len(ids) != len(set(ids)) else []
+        for x in cat[key]:
+            refs = ([x["source"]] if "source" in x else []) + list(x.get("label_sources", {}).values())
+            errors += [f"licences.{key}.{x['id']}: unknown source {r}" for r in refs if r not in src]
+            if "from" in x and "until" in x and first_day(x["from"]) > last_day(x["until"]):
+                errors.append(f"licences.{key}.{x['id']}: from is after until")
+    return errors
+
+
 def check_research(lib, generated_at):  # RD-M1: research data beyond the ranking
     errors, ev = [], {f["product_id"]: {i["id"] for i in f["items"]} for f in lib["evidence"]}
     ids = {p["id"] for p in lib["products"]}
+    cat = lib.get("licences", {"regimes": [], "services": []})
+    regimes, services = {x["id"]: x for x in cat["regimes"]}, {x["id"]: x for x in cat["services"]}
+    source_ids, released = {x["id"] for x in lib["sources"]}, generated_at[:10]
+    errors += check_licence_catalogue(lib)
     cite = lambda pid, refs, at: [f"{at}: unknown evidence id {r}" for r in refs if r not in ev.get(pid, set())]
     for p in lib["products"]:
         at = p["id"]
@@ -259,6 +291,17 @@ def check_research(lib, generated_at):  # RD-M1: research data beyond the rankin
             errors += cite(at, x["evidence"], f"{at}.entities.contracting[{i}]")
             for l, y in enumerate(x.get("licences", [])):  # PP-M3: licences per entity
                 errors += cite(at, y["evidence"], f"{at}.entities.contracting[{i}].licences[{l}]")
+                errors += licence_errors(y, f"{at}.entities.contracting[{i}].licences[{l}]", regimes, services)
+            held = {r["source"] for r in [x.get("register")] + [y.get("register") for y in x.get("licences", [])] if r}
+            for c, y in enumerate(x.get("register_checks", [])):  # PP-M4: register searches
+                where = f"{at}.entities.contracting[{i}].register_checks[{c}]"
+                errors += cite(at, y["evidence"], where)
+                errors += [f"{where}: the entity has an entry in {y['register']}"] if y["register"] in held else []
+                errors += [f"{where}: searched on {y['checked_on']}, after the release"] if y["checked_on"] > released else []
+            for r in [x.get("register")] + [y.get("register") for y in x.get("licences", [])]:
+                errors += [f"{at}.entities.contracting[{i}]: unknown register source {r['source']}"] if r and r["source"] not in source_ids else []
+            for y in x.get("register_checks", []):
+                errors += [f"{at}.entities.contracting[{i}]: unknown register source {y['register']}"] if y["register"] not in source_ids else []
             if (x.get("role") == "service-provider") != ("services" in x):
                 errors.append(f"{at}.entities.contracting[{i}]: services go with role service-provider, and only with it")
         for k in ("infrastructure_provider", "custodian"):

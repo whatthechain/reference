@@ -30,6 +30,12 @@ interface FieldRule {
    */
   readonly language?: (path: string) => WordingLocale;
   /**
+   * A field in another language than its file's, by its path: the licence catalogue's labels
+   * (licences/*.yaml, PP-M4 of the platform) carry en, de and es side by side. Undefined: the
+   * file's language (for English, the locale the run names).
+   */
+  readonly fieldLanguage?: (at: readonly Segment[]) => WordingLocale | undefined;
+  /**
    * Text inside quotation marks is the provider's words, quoted verbatim, and is not linted (the
    * evidence statements only; see `quotedSpans`). Everywhere else a quote is linted like any text.
    */
@@ -62,6 +68,15 @@ export const FIELD_RULES: readonly FieldRule[] = [
     language: (path) =>
       path.endsWith('/de.yaml') ? 'de' : path.endsWith('/en.yaml') ? 'en' : 'es',
   },
+  // The licence catalogue (PP-M4 of the platform): each label under its own language's list.
+  {
+    file: /^licences\/(?:regimes|services)\.yaml$/,
+    fields: [p('*.*.label.*'), p('*.*.short_label.*')],
+    fieldLanguage: (at) => {
+      const language = at[at.length - 1];
+      return language === 'de' || language === 'es' ? language : undefined;
+    },
+  },
   { file: /^method\/.+\.md$/, fields: [] },
   { file: /^categories\/[^/]+\.yaml$/, fields: [p('name'), p('description')] },
   {
@@ -91,7 +106,15 @@ export const FIELD_RULES: readonly FieldRule[] = [
 ];
 
 /** The content directories the lint walks; fixtures/, wording/ and tooling are never linted. */
-const CONTENT_DIRS = ['method', 'categories', 'products', 'changes', 'committee', 'translations'];
+const CONTENT_DIRS = [
+  'method',
+  'categories',
+  'products',
+  'changes',
+  'committee',
+  'translations',
+  'licences',
+];
 
 export interface WordingFinding {
   readonly file: string;
@@ -404,8 +427,7 @@ function lintYaml(
   path: string,
   source: string,
   rule: FieldRule,
-  match: WordingMatcher,
-  exempt: Exempt,
+  lists: (at: readonly Segment[]) => { match: WordingMatcher; exempt: Exempt },
   errors: string[],
 ) {
   const document = parseDocument(source);
@@ -421,6 +443,7 @@ function lintYaml(
       if (seen.has(key)) continue;
       seen.add(key);
       const node = document.getIn(at, true) as Node & { value: string };
+      const { match, exempt } = lists(at);
       const hits = match(node.value);
       hits.forEach((hit, index) => {
         if (exempt(node.value, hit, rule.quotesExempt === true)) return;
@@ -463,7 +486,11 @@ export function lintWording(root: string, locale: WordingLocale = 'en'): Wording
         findings.push({ file: path, ...lineColumn(source, hit.start), field: '(text)', hit });
       }
     } else {
-      findings.push(...lintYaml(path, source, rule, match, exempt, errors));
+      const lists = (at: readonly Segment[]) => {
+        const field = rule.fieldLanguage?.(at) ?? language;
+        return { match: matcherFor(field), exempt: exemptFor(field) };
+      };
+      findings.push(...lintYaml(path, source, rule, lists, errors));
     }
   }
   findings.sort(

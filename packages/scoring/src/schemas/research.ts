@@ -40,8 +40,9 @@ export const partialDateSchema = z
   .refine((date) => date.length !== 10 || dateSchema.safeParse(date).success, {
     error: 'must be a date (YYYY, YYYY-MM or YYYY-MM-DD)',
   })
-  .meta({ description: 'ISO 8601 reduced precision: YYYY, YYYY-MM or YYYY-MM-DD (a calendar date).' });
-
+  .meta({
+    description: 'ISO 8601 reduced precision: YYYY, YYYY-MM or YYYY-MM-DD (a calendar date).',
+  });
 
 // ---------------------------------------------------------------------------------------------
 // product.yaml → access
@@ -142,14 +143,21 @@ export const legalEntitySchema = z.strictObject(legalEntityShape);
  * `service-provider`: an affiliate that provides single products of the brand under its own
  * licence (Bitvavo Custody B.V.: lending and margin), with the `services` it provides (PP-M3).
  */
-export const CONTRACTING_ROLES = ['terms', 'fiat-funds', 'app-publisher', 'service-provider'] as const;
+export const CONTRACTING_ROLES = [
+  'terms',
+  'fiat-funds',
+  'app-publisher',
+  'service-provider',
+] as const;
 export const ALL_JURISDICTIONS = 'all';
 
 /**
  * A licence, authorisation or registration an entity holds (PP-M3 of the platform): the regime
- * (`mica`, `vasp-registration`, `e-money`, …), its type in words, the supervising authority, the
- * services it covers, the register entry, since when, and the jurisdictions it is passported to.
- * A fact with evidence, never a judgement of whether the licence suffices.
+ * (an id of `licences/regimes.yaml`: `mica`, `gb-fca-cryptoasset-registration`, …), its type in
+ * words, the supervising authority, the services it covers (ids of `licences/services.yaml`), the
+ * register entry, since when, the state it is limited to, and the jurisdictions it is passported
+ * to. A fact with evidence, never a judgement of whether the licence suffices. The catalogue
+ * checks (PP-M4) run where the catalogue is at hand: `licenceCatalogueIssues` in licences.ts.
  */
 export const licenceSchema = z
   .strictObject({
@@ -159,9 +167,19 @@ export const licenceSchema = z
     /** The authority's name as it calls itself ("AFM", "BaFin"). */
     supervisor: textSchema,
     /** What the licence covers, as kebab ids (`custody`, `exchange`, `transfer`, …). */
-    services: uniqueList(kebabIdSchema).min(1, { error: 'must name at least one service' }).optional(),
+    services: uniqueList(kebabIdSchema)
+      .min(1, { error: 'must name at least one service' })
+      .optional(),
     register: registerKeySchema.optional(),
     since: partialDateSchema.optional(),
+    /**
+     * The state or emirate a licence is limited to, as ISO 3166-2 (`US-TX`), under a regime of
+     * that country granted per state (`us-money-transmitter-licence`). PP-M4.
+     */
+    subdivision: z
+      .string()
+      .regex(/^[A-Z]{2}-[A-Z0-9]{1,3}$/, { error: 'must be an ISO 3166-2 code (US-TX)' })
+      .optional(),
     /** ISO codes of the jurisdictions the licence is passported to (never the home country). */
     passported_to: uniqueList(jurisdictionSchema)
       .min(1, { error: 'must name at least one jurisdiction' })
@@ -169,6 +187,27 @@ export const licenceSchema = z
     evidence: someEvidence,
   })
   .meta({ description: 'A licence, authorisation or registration a contracting entity holds.' });
+
+/**
+ * A search of a register that found no entry for the entity (PP-M4 of the platform): the register
+ * (a source), the day of the search, what was searched, and the evidence. Only negative results:
+ * an entry found is a licence. The page says what was found ("No entry in … on …"), never that the
+ * entity holds no licence (`LEGAL_REVIEW(register-statements)` of the platform).
+ */
+export const REGISTER_CHECK_RESULTS = ['no-entry'] as const;
+
+export const registerCheckSchema = z
+  .strictObject({
+    /** The register searched, in the source register (`sources/`). */
+    register: sourceIdSchema,
+    /** The day of the search: a full date, since the page names the day. */
+    checked_on: dateSchema,
+    result: z.enum(REGISTER_CHECK_RESULTS),
+    /** What was searched (the entity's name, LEI or registration number), as text. */
+    query: textSchema.optional(),
+    evidence: someEvidence,
+  })
+  .meta({ description: 'A register search that found no entry for the entity.' });
 
 export const contractingEntitySchema = z
   .strictObject({
@@ -179,8 +218,15 @@ export const contractingEntitySchema = z
     role: z.enum(CONTRACTING_ROLES).default('terms'),
     ...legalEntityShape,
     /** Only with `service-provider`: the brand's products it provides (`lending`, `margin`, …). */
-    services: uniqueList(kebabIdSchema).min(1, { error: 'must name at least one service' }).optional(),
+    services: uniqueList(kebabIdSchema)
+      .min(1, { error: 'must name at least one service' })
+      .optional(),
     licences: z.array(licenceSchema).min(1, { error: 'must name at least one licence' }).optional(),
+    /** Registers searched without an entry for the entity (PP-M4). */
+    register_checks: z
+      .array(registerCheckSchema)
+      .min(1, { error: 'must name at least one register check' })
+      .optional(),
     evidence: someEvidence,
   })
   .superRefine((entry, ctx) => {
@@ -203,9 +249,29 @@ export const contractingEntitySchema = z
           `must not name the entity's own country (${entry.country})`,
         );
       }
-      const key = `${licence.regime}\u0000${licence.type}\u0000${licence.supervisor}`;
+      const key = `${licence.regime}\u0000${licence.type}\u0000${licence.supervisor}\u0000${licence.subdivision ?? ''}`;
       if (seen.has(key)) issue(['licences', index], 'the same licence twice');
       seen.add(key);
+    });
+    // A register the entity has an entry in: its own register key, or a licence's entry.
+    const held = new Set([
+      ...(entry.register === undefined ? [] : [entry.register.source]),
+      ...(entry.licences ?? []).flatMap((licence) =>
+        licence.register === undefined ? [] : [licence.register.source],
+      ),
+    ]);
+    const searched = new Set<string>();
+    (entry.register_checks ?? []).forEach((check, index) => {
+      if (searched.has(check.register)) {
+        issue(['register_checks', index, 'register'], 'the same register twice');
+      }
+      searched.add(check.register);
+      if (held.has(check.register)) {
+        issue(
+          ['register_checks', index, 'register'],
+          'the entity has an entry in this register (its own register key or a licence)',
+        );
+      }
     });
   });
 
@@ -231,7 +297,9 @@ const entityKey = (entity: { readonly name: string; readonly country: string }):
   `${entity.name.trim().replace(/\s+/g, ' ').toLowerCase()}\u0000${entity.country}`;
 
 const partyKey = (party: LinkedParty): string =>
-  party.product !== undefined ? `product\u0000${party.product}` : `entity\u0000${entityKey(party.entity ?? { name: '', country: '' })}`;
+  party.product !== undefined
+    ? `product\u0000${party.product}`
+    : `entity\u0000${entityKey(party.entity ?? { name: '', country: '' })}`;
 
 /**
  * One party, or several (a brand run on two providers' infrastructure, or held by two custodians),
@@ -314,6 +382,46 @@ export function entityProductRefs(
   );
 }
 
+/**
+ * The registers an `entities` block names, with their path: an entity's own register key, its
+ * licences' register entries and its register searches (PP-M4), and the linked parties' keys.
+ * Each must be a source of the tree.
+ */
+export function entityRegisterRefs(
+  entities: Entities | undefined,
+): { readonly id: string; readonly path: readonly PropertyKey[] }[] {
+  if (entities === undefined) return [];
+  const out: { id: string; path: PropertyKey[] }[] = [];
+  entities.contracting.forEach((entry, e) => {
+    const at = ['entities', 'contracting', e];
+    if (entry.register !== undefined) {
+      out.push({ id: entry.register.source, path: [...at, 'register', 'source'] });
+    }
+    (entry.licences ?? []).forEach((licence, l) => {
+      if (licence.register !== undefined) {
+        out.push({
+          id: licence.register.source,
+          path: [...at, 'licences', l, 'register', 'source'],
+        });
+      }
+    });
+    (entry.register_checks ?? []).forEach((check, c) =>
+      out.push({ id: check.register, path: [...at, 'register_checks', c, 'register'] }),
+    );
+  });
+  for (const role of PARTY_ROLES) {
+    for (const { party, path } of partiesOf(entities, role)) {
+      if (party.entity?.register !== undefined) {
+        out.push({
+          id: party.entity.register.source,
+          path: [...path, 'entity', 'register', 'source'],
+        });
+      }
+    }
+  }
+  return out;
+}
+
 /** Every evidence id an access or entities block cites, with its path. */
 export function productFactEvidence(product: {
   readonly access?: Readonly<Record<string, AccessCell>> | undefined;
@@ -336,6 +444,14 @@ export function productFactEvidence(product: {
           out.push({
             id,
             path: ['entities', 'contracting', index, 'licences', l, 'evidence', i],
+          }),
+        ),
+      );
+      (entry.register_checks ?? []).forEach((check, c) =>
+        check.evidence.forEach((id, i) =>
+          out.push({
+            id,
+            path: ['entities', 'contracting', index, 'register_checks', c, 'evidence', i],
           }),
         ),
       );
@@ -431,7 +547,14 @@ export const EVENT_KINDS = [
   'interface-compromise',
 ] as const;
 /** Who stated an amount. A tracker must be a source with a stated licence (`trackerIssues`). */
-export const AMOUNT_BASES = ['provider', 'authority', 'court', 'on-chain', 'tracker', 'press'] as const;
+export const AMOUNT_BASES = [
+  'provider',
+  'authority',
+  'court',
+  'on-chain',
+  'tracker',
+  'press',
+] as const;
 export const COMPENSATIONS = ['full', 'partial', 'pledged', 'none', 'unknown'] as const;
 /** What the event hit. `single-account` never identifies the account holder. */
 export const EVENT_SUBJECTS = [
@@ -671,7 +794,10 @@ export const eventsFileSchema = z
           message: `kind ${event.kind} is not in coverage`,
           path: ['events', index, 'kind'],
         });
-      } else if (periodFirstDay(event.start) < period.from || periodFirstDay(event.start) > period.to) {
+      } else if (
+        periodFirstDay(event.start) < period.from ||
+        periodFirstDay(event.start) > period.to
+      ) {
         ctx.addIssue({
           code: 'custom',
           message: `outside the coverage of ${event.kind} (${period.from} to ${period.to})`,
@@ -727,8 +853,9 @@ export const PROTOCOL_KINDS = ['series', 'snapshot'] as const;
 export const PROTOCOL_CADENCES = ['4h', 'daily', 'weekly', 'monthly', 'on_publication'] as const;
 
 /** The kind of a protocol: `series` when it names none. */
-export const protocolKind = (protocol: { readonly kind?: ProtocolKind | undefined }): ProtocolKind =>
-  protocol.kind ?? 'series';
+export const protocolKind = (protocol: {
+  readonly kind?: ProtocolKind | undefined;
+}): ProtocolKind => protocol.kind ?? 'series';
 
 const orderSizeSchema = z.strictObject({
   amount: z.number({ error: 'must be a number' }).positive({ error: 'must be positive' }),
@@ -779,7 +906,8 @@ export const measurementProtocolSchema = z
   })
   .meta({
     title: 'Measurement protocol',
-    description: 'How a measurement series or snapshot is taken, how often, and its publication lag.',
+    description:
+      'How a measurement series or snapshot is taken, how often, and its publication lag.',
   });
 
 /** Sampled metrics: a median and 90th percentile over the snapshots of a period. */
@@ -853,7 +981,11 @@ export const measurementPeriodSchema = z
     if (period.value !== undefined) {
       for (const key of SAMPLED_KEYS) {
         if (period[key] !== undefined) {
-          ctx.addIssue({ code: 'custom', message: 'not in a reported period (value)', path: [key] });
+          ctx.addIssue({
+            code: 'custom',
+            message: 'not in a reported period (value)',
+            path: [key],
+          });
         }
       }
       return;
@@ -904,10 +1036,7 @@ export const measurementSeriesSchema = z
     pair: z.string().regex(PAIR, { error: 'must be <BASE>/<QUOTE> in upper case' }).optional(),
     order: orderSizeSchema.optional(),
     /** The asset a figure is for (reserves per asset); required with unit asset. */
-    asset: z
-      .string()
-      .regex(ASSET_SYMBOL, { error: ASSET_SYMBOL_RULE })
-      .optional(),
+    asset: z.string().regex(ASSET_SYMBOL, { error: ASSET_SYMBOL_RULE }).optional(),
     /** The reserve metrics only, and required there. */
     basis: z.enum(MEASUREMENT_BASES).optional(),
     periods: z.array(measurementPeriodSchema).min(1),
@@ -929,7 +1058,10 @@ export const measurementSeriesSchema = z
       issue(['asset'], 'required with unit asset');
     }
     if ((metric === 'listed_assets') !== (series.unit === 'count')) {
-      issue(['unit'], metric === 'listed_assets' ? 'must be count' : 'count only for listed_assets');
+      issue(
+        ['unit'],
+        metric === 'listed_assets' ? 'must be count' : 'count only for listed_assets',
+      );
     }
     if (metric === 'reserve_ratio' && series.unit !== 'percent') issue(['unit'], 'must be percent');
     series.periods.forEach((period, index) => {
@@ -972,9 +1104,7 @@ const presence = z.enum(PRESENCE_STATES).optional();
  * with no probing and no login. Each check is optional: an absent check is unknown.
  */
 export const webSecurityChecksSchema = z.strictObject({
-  tls: z
-    .strictObject({ version: z.enum(TLS_VERSIONS), certificate_valid: z.boolean() })
-    .optional(),
+  tls: z.strictObject({ version: z.enum(TLS_VERSIONS), certificate_valid: z.boolean() }).optional(),
   hsts: presence,
   csp: presence,
   x_frame_options: presence,
@@ -1013,12 +1143,11 @@ const assetNetworkSchema = z
     /** A decimal string, never a float; with its unit. */
     withdrawal_fee: z
       .string({ error: 'must be a decimal string (quoted)' })
-      .regex(/^(?:0|[1-9]\d*)(?:\.\d+)?$/, { error: 'must be a non-negative decimal string (quoted)' })
+      .regex(/^(?:0|[1-9]\d*)(?:\.\d+)?$/, {
+        error: 'must be a non-negative decimal string (quoted)',
+      })
       .optional(),
-    unit: z
-      .string()
-      .regex(ASSET_SYMBOL, { error: ASSET_SYMBOL_RULE })
-      .optional(),
+    unit: z.string().regex(ASSET_SYMBOL, { error: ASSET_SYMBOL_RULE }).optional(),
   })
   .superRefine((network, ctx) => {
     if ((network.withdrawal_fee === undefined) !== (network.unit === undefined)) {
@@ -1032,9 +1161,7 @@ const assetNetworkSchema = z
 
 export const listedAssetSchema = z
   .strictObject({
-    symbol: z
-      .string()
-      .regex(ASSET_SYMBOL, { error: ASSET_SYMBOL_RULE }),
+    symbol: z.string().regex(ASSET_SYMBOL, { error: ASSET_SYMBOL_RULE }),
     name: textSchema.optional(),
     pairs: uniqueList(
       z.string().regex(PAIR, { error: 'must be <BASE>/<QUOTE> in upper case' }),
@@ -1073,11 +1200,12 @@ export const measurementSnapshotSchema = z.strictObject({
   assets: z.array(listedAssetSchema).min(1, { error: 'must list at least one asset' }).optional(),
 });
 
-const PAYLOAD_KEYS: Readonly<Record<SnapshotProtocol, readonly ('domain' | 'checks' | 'source' | 'assets')[]>> =
-  {
-    'web-security': ['domain', 'checks'],
-    'asset-list': ['source', 'assets'],
-  };
+const PAYLOAD_KEYS: Readonly<
+  Record<SnapshotProtocol, readonly ('domain' | 'checks' | 'source' | 'assets')[]>
+> = {
+  'web-security': ['domain', 'checks'],
+  'asset-list': ['source', 'assets'],
+};
 
 /**
  * The snapshots of a file (or a bundle entry) under `protocol`: the protocol must be a snapshot
@@ -1182,7 +1310,11 @@ export const measurementFileSchema = z
     });
     if (file.snapshots !== undefined) {
       for (const issue of snapshotIssues(file.protocol, file.snapshots)) {
-        ctx.addIssue({ code: 'custom', message: issue.message, path: ['snapshots', ...issue.path] });
+        ctx.addIssue({
+          code: 'custom',
+          message: issue.message,
+          path: ['snapshots', ...issue.path],
+        });
       }
     }
   })

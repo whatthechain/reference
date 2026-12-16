@@ -356,6 +356,81 @@ describe('research data: bundle', () => {
   });
 });
 
+describe('licence catalogue (PP-M4)', () => {
+  it('checks licences and register searches against the catalogue and the sources', () => {
+    const root = researchTree();
+    edit(
+      root,
+      `${FULL}/product.yaml`,
+      '- regime: de-kwg-crypto-custody',
+      '- regime: de-kwg-custody',
+    );
+    edit(root, `${FULL}/product.yaml`, "since: '2021-03'", "since: '2025-03'");
+    edit(root, `${FULL}/product.yaml`, 'subdivision: US-TX', 'subdivision: CA-ON');
+    edit(
+      root,
+      `${FULL}/product.yaml`,
+      "register: src-example-search-register\n          checked_on: '2026-10-20'",
+      "register: src-example-unknown\n          checked_on: '2999-01-01'",
+    );
+    const at = `${FULL}/product.yaml: entities.contracting`;
+    expect(issuesOf(root)).toEqual([
+      `${at}[0].licences[1].subdivision: must be a subdivision of US`,
+      `${at}[0].register_checks[0].checked_on: 2999-01-01 is in the future`,
+      `${at}[0].register_checks[0].register: unknown source "src-example-unknown"`,
+      `${at}[1].licences[0].regime: regime "de-kwg-custody" is not in licences/regimes.yaml`,
+    ]);
+  });
+
+  it('warns on a licence dated outside its regime, and needs both catalogue files', () => {
+    const root = researchTree();
+    edit(root, `${FULL}/product.yaml`, "since: '2021-03'", "since: '2025-03'");
+    const { issues, warnings } = checkTree(root);
+    expect(issues).toEqual([]);
+    expect(warnings.map(formatIssue)).toContain(
+      `${FULL}/product.yaml: entities.contracting[1].licences[0].since: 2025-03 is outside the regime de-kwg-crypto-custody (2020-01-01 to 2024-12-29)`,
+    );
+    rmSync(join(root, 'licences/services.yaml'));
+    expect(issuesOf(root)).toEqual([
+      'licences/services.yaml: (file): missing: the catalogue needs both files (licences/regimes.yaml is there)',
+      `${FULL}/product.yaml: entities.contracting[0].licences[0].services[0]: service "custody-and-administration" is not in licences/services.yaml`,
+      `${FULL}/product.yaml: entities.contracting[0].licences[0].services[1]: service "exchange-for-funds" is not in licences/services.yaml`,
+      `${FULL}/product.yaml: entities.contracting[0].licences[1].services[0]: service "money-transmission" is not in licences/services.yaml`,
+    ]);
+  });
+
+  it('bundles the catalogue, and refuses a search dated after the release', () => {
+    const { library } = buildBundle({
+      root: researchTree(),
+      tag: 'ratings-2026-11-30',
+      generatedAt: AT,
+    });
+    expect(library.licences?.regimes.map((regime) => `${regime.id}:${regime.kind}`)).toEqual([
+      'mica:authorisation',
+      'us-money-transmitter-licence:authorisation',
+      'de-kwg-crypto-custody:authorisation',
+      'pl-virtual-currency-register:register-entry',
+    ]);
+    expect(library.licences?.services.map((service) => service.id)).toEqual([
+      'custody-and-administration',
+      'exchange-for-funds',
+      'money-transmission',
+    ]);
+    const full = library.products.find((product) => product.id === 'exchanges/exchange-full');
+    expect(full?.entities?.contracting[0]?.register_checks?.[0]).toMatchObject({
+      register: 'src-example-search-register',
+      result: 'no-entry',
+    });
+    expect(() =>
+      buildBundle({
+        root: researchTree(),
+        tag: 'ratings-2026-10-19',
+        generatedAt: '2026-10-19T09:00:00Z',
+      }),
+    ).toThrow(/searched on 2026-10-20, after the release of 2026-10-19/);
+  });
+});
+
 describe('criterion reasons: release check', () => {
   const ASSESSMENT = `${FULL}/assessment.yaml`;
   const at = (path: string) => `${ASSESSMENT}: ${path}`;
@@ -449,6 +524,56 @@ describe('research data: py-check', () => {
       `${at}.criteria.cost.reasons.spread.not_higher: only below 100 (is na)`,
       `${at}.criteria.security.reasons.incidents.evidence: ev-x not in the criterion's evidence`,
       `${at}.criteria.control.reasons: keys [] != ['control']`,
+    ]) {
+      expect(lines).toContain(expected);
+    }
+  });
+
+  it.runIf(python)('names each planted licence problem (PP-M4)', () => {
+    const root = researchTree();
+    const bundle = renderBundle(buildBundle({ root, tag: 'ratings-2026-11-30', generatedAt: AT }));
+    type Entity = {
+      register?: { source: string };
+      licences?: Record<string, unknown>[];
+      register_checks?: Record<string, unknown>[];
+    };
+    type Planted = {
+      library: {
+        products: { id: string; entities?: { contracting: Entity[] } }[];
+        licences: { regimes: Record<string, unknown>[] };
+      };
+    };
+    const raw = JSON.parse(bundle.bundle) as Planted;
+    const full = raw.library.products.find((p) => p.id === 'exchanges/exchange-full');
+    const [global, europe] = full?.entities?.contracting ?? [];
+    if (global === undefined || europe === undefined) throw new Error('no entities');
+    Object.assign(global.licences?.[0] ?? {}, { services: ['money-transmission'] });
+    Object.assign(global.licences?.[1] ?? {}, { subdivision: 'CA-ON' });
+    Object.assign(global.register_checks?.[0] ?? {}, {
+      register: 'src-example-register',
+      evidence: ['ev-x'],
+      checked_on: '2026-12-01',
+    });
+    Object.assign(europe.licences?.[0] ?? {}, { regime: 'unknown' });
+    Object.assign(raw.library.licences.regimes[0] ?? {}, { source: 'src-x' });
+    const file = join(tempDir('bundle-'), 'licences-bundle.json');
+    writeFileSync(file, JSON.stringify(raw));
+    const result = spawnSync(
+      'python3',
+      [join(REPO_ROOT, 'tools/py-check/check.py'), '--root', root, file],
+      { encoding: 'utf8' },
+    );
+    expect(result.status).toBe(1);
+    const lines = result.stdout.split('\n').map((line) => line.trim());
+    const at = 'exchanges/exchange-full.entities.contracting';
+    for (const expected of [
+      `${at}[0].licences[0].services: money-transmission is not a mica service`,
+      `${at}[0].licences[1].subdivision: CA-ON not in US`,
+      `${at}[0].register_checks[0]: unknown evidence id ev-x`,
+      `${at}[0].register_checks[0]: the entity has an entry in src-example-register`,
+      `${at}[0].register_checks[0]: searched on 2026-12-01, after the release`,
+      `${at}[1].licences[0].regime: unknown not in the catalogue`,
+      'licences.regimes.mica: unknown source src-x',
     ]) {
       expect(lines).toContain(expected);
     }

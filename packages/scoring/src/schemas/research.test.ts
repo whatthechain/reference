@@ -10,6 +10,7 @@ import {
   entitiesSchema,
   ENFORCEMENT_ACTIONS,
   entityProductRefs,
+  entityRegisterRefs,
   partiesOf,
   EVENT_KINDS,
   eventsFileSchema,
@@ -180,11 +181,97 @@ describe('entities', () => {
         ],
       }).sort(),
     ).toEqual([
-      'contracting[0].licences[0].passported_to: must not name the entity\'s own country (NL)',
+      "contracting[0].licences[0].passported_to: must not name the entity's own country (NL)",
       'contracting[0].licences[1].evidence: must cite at least one evidence item',
       'contracting[0].licences[1]: the same licence twice',
       'contracting[0].services: only with role service-provider',
       'contracting[1].services: required with role service-provider (the products it provides)',
+    ]);
+  });
+
+  it('takes register searches and a licence limited to a state (PP-M4)', () => {
+    const check = (extra: Record<string, unknown> = {}) => ({
+      register: 'src-esma-casp-register',
+      checked_on: '2026-12-15',
+      result: 'no-entry',
+      query: 'Example Ltd',
+      evidence: ['ev-005'],
+      ...extra,
+    });
+    const parsed = entitiesSchema.parse({
+      contracting: [
+        contracting({
+          country: 'US',
+          register: { source: 'src-example-register', entry: 'US-1' },
+          licences: [
+            {
+              regime: 'us-money-transmitter-licence',
+              type: 'Money transmitter licence',
+              supervisor: 'Texas Department of Banking',
+              subdivision: 'US-TX',
+              register: { source: 'src-us-nmls', entry: '123' },
+              evidence: ['ev-004'],
+            },
+          ],
+          register_checks: [check()],
+        }),
+      ],
+      custodian: {
+        entity: {
+          name: 'Custody GmbH',
+          country: 'DE',
+          register: { source: 'src-de-hr', entry: 'HRB 1' },
+        },
+        evidence: ['ev-003'],
+      },
+    });
+    expect(parsed.contracting[0]?.licences?.[0]?.subdivision).toBe('US-TX');
+    expect(productFactEvidence({ entities: parsed }).map((ref) => ref.path.join('.'))).toContain(
+      'entities.contracting.0.register_checks.0.evidence.0',
+    );
+    expect(entityRegisterRefs(parsed).map((ref) => `${ref.path.join('.')}=${ref.id}`)).toEqual([
+      'entities.contracting.0.register.source=src-example-register',
+      'entities.contracting.0.licences.0.register.source=src-us-nmls',
+      'entities.contracting.0.register_checks.0.register=src-esma-casp-register',
+      'entities.custodian.entity.register.source=src-de-hr',
+    ]);
+    expect(entityRegisterRefs(undefined)).toEqual([]);
+    const mica = (extra: Record<string, unknown> = {}) => ({
+      regime: 'mica',
+      type: 'CASP authorisation',
+      supervisor: 'MFSA',
+      register: { source: 'src-esma-casp-register', entry: 'MT-1' },
+      evidence: ['ev-004'],
+      ...extra,
+    });
+    expect(
+      messages(entitiesSchema, {
+        contracting: [
+          contracting({
+            licences: [mica({ subdivision: 'Texas' })],
+            register_checks: [check({ checked_on: '2026-12', result: 'withdrawn', evidence: [] })],
+          }),
+        ],
+      }).sort(),
+    ).toEqual([
+      'contracting[0].licences[0].subdivision: must be an ISO 3166-2 code (US-TX)',
+      'contracting[0].register_checks[0].checked_on: must be a date (YYYY-MM-DD)',
+      'contracting[0].register_checks[0].evidence: must cite at least one evidence item',
+      'contracting[0].register_checks[0].result: Invalid input: expected "no-entry"',
+    ]);
+    expect(
+      messages(entitiesSchema, {
+        contracting: [
+          contracting({
+            licences: [mica()],
+            register_checks: [check(), check({ register: 'src-other-register' }), check()],
+          }),
+        ],
+      }).sort(),
+    ).toEqual([
+      'contracting[0].register_checks[0].register: the entity has an entry in this register (its own register key or a licence)',
+      'contracting[0].register_checks[2].register: the entity has an entry in this register (its own register key or a licence)',
+      'contracting[0].register_checks[2].register: the same register twice',
     ]);
   });
 
@@ -449,7 +536,12 @@ describe('events', () => {
             unfixed: true,
             severity: 'low',
           }),
-          event({ id: 'evt-g', kind: 'vulnerability', reported: '2024-02-01', fixed: '2024-01-01' }),
+          event({
+            id: 'evt-g',
+            kind: 'vulnerability',
+            reported: '2024-02-01',
+            fixed: '2024-01-01',
+          }),
           event({ id: 'evt-h', kind: 'vulnerability', fixed: '2024-01-01', unfixed: true }),
           event({ id: 'evt-i', kind: 'enforcement', authority: [], ongoing: false }),
           event({ id: 'evt-j', kind: 'enforcement', action: 'other', person: 'x' }),
@@ -513,8 +605,11 @@ describe('events', () => {
     ];
     expect(parseEvents(file([], { coverage })).events).toEqual([]);
     expect(
-      parseEvents(file([event(), event({ id: 'evt-x', kind: 'enforcement', start: '2024-05-01' })], { coverage }))
-        .coverage,
+      parseEvents(
+        file([event(), event({ id: 'evt-x', kind: 'enforcement', start: '2024-05-01' })], {
+          coverage,
+        }),
+      ).coverage,
     ).toHaveLength(2);
     expect(
       messages(
@@ -546,10 +641,7 @@ describe('events', () => {
       'events[3].start: outside the coverage of theft (2020-01-01 to 2026-10-31)',
     ]);
     expect(
-      messages(
-        eventsFileSchema,
-        file([event({ kind: 'outage' })], { coverage: [coverage[0]] }),
-      ),
+      messages(eventsFileSchema, file([event({ kind: 'outage' })], { coverage: [coverage[0]] })),
     ).toEqual(['events[0].kind: kind outage is not in coverage']);
     expect(messages(eventsFileSchema, file([], { coverage: [] }))).toEqual([
       'coverage: leave it out instead',
@@ -670,7 +762,7 @@ describe('events', () => {
     ).toEqual([]);
   });
 
-  it('checks the first day of a partial start against its kind\'s coverage', () => {
+  it("checks the first day of a partial start against its kind's coverage", () => {
     const coverage = [
       { kinds: ['theft'], from: '2020-01-02', to: '2026-10-31' },
       { kinds: ['outage'], from: '2020-01-01', to: '2026-10-30' },
@@ -724,7 +816,12 @@ describe('events', () => {
       file([
         event({ id: 'evt-a', amount_usd: 1, amount_basis: 'tracker', evidence: ['ev-001'] }),
         event({ id: 'evt-b', amount_usd: 1, amount_basis: 'tracker', evidence: ['ev-002'] }),
-        event({ id: 'evt-c', amount_usd: 1, amount_basis: 'tracker', evidence: ['ev-003', 'ev-404'] }),
+        event({
+          id: 'evt-c',
+          amount_usd: 1,
+          amount_basis: 'tracker',
+          evidence: ['ev-003', 'ev-404'],
+        }),
         event({ id: 'evt-d', amount_usd: 1, amount_basis: 'press', evidence: ['ev-404'] }),
       ]),
     );

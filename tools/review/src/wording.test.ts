@@ -198,6 +198,32 @@ describe('wording', () => {
     ]);
   });
 
+  it('lints each licence catalogue label under its own language (PP-M4)', () => {
+    const r = repo();
+    r.write('wording/es.yaml', readFileSync(join(REFERENCE_ROOT, 'wording/es.yaml'), 'utf8'));
+    r.write('wording/de.yaml', readFileSync(join(REFERENCE_ROOT, 'wording/de.yaml'), 'utf8'));
+    const regimes = (en: string, es: string) =>
+      [
+        'regimes:',
+        '  - id: mica',
+        '    label:',
+        `      en: ${en}`,
+        '      de: Zulassung',
+        `      es: ${es}`,
+        '    short_label:',
+        '      en: MiCA',
+        '      de: MiCA',
+        '      es: We recommend it',
+      ].join('\n');
+    r.write('licences/regimes.yaml', regimes('Authorisation', 'Autorización'));
+    expect(lintWording(r.dir).findings).toEqual([]);
+    r.write('licences/regimes.yaml', regimes('We recommend it', 'Lo recomendamos'));
+    expect(lintWording(r.dir).findings.map((f) => [f.file, f.line, f.field, f.hit.match])).toEqual([
+      ['licences/regimes.yaml', 4, 'regimes[0].label.en', 'recommend'],
+      ['licences/regimes.yaml', 6, 'regimes[0].label.es', 'recomendamos'],
+    ]);
+  });
+
   it('applies the per-jurisdiction lists of the locale in addition to the language list', () => {
     const r = repo();
     r.write('categories/c.yaml', 'id: c\nname: C\ndescription: "A regulated offer."\n');

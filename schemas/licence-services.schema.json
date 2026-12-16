@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Licence services",
+  "description": "licences/services.yaml",
+  "type": "object",
+  "properties": {
+    "services": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "regime": {
+            "type": "string",
+            "enum": [
+              "mica",
+              "other"
+            ]
+          },
+          "article": {
+            "type": "string",
+            "minLength": 1
+          },
+          "defined_in": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "object",
+            "properties": {
+              "de": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "de",
+              "en",
+              "es"
+            ],
+            "additionalProperties": false
+          },
+          "short_label": {
+            "type": "object",
+            "properties": {
+              "de": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "es": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "de",
+              "en",
+              "es"
+            ],
+            "additionalProperties": false
+          },
+          "translation": {
+            "type": "object",
+            "properties": {
+              "de": {
+                "type": "string",
+                "enum": [
+                  "official",
+                  "desk"
+                ]
+              },
+              "en": {
+                "type": "string",
+                "enum": [
+                  "official",
+                  "desk"
+                ]
+              },
+              "es": {
+                "type": "string",
+                "enum": [
+                  "official",
+                  "desk"
+                ]
+              }
+            },
+            "required": [
+              "de",
+              "en",
+              "es"
+            ],
+            "additionalProperties": false
+          },
+          "label_sources": {
+            "type": "object",
+            "properties": {
+              "de": {
+                "type": "string",
+                "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+              },
+              "en": {
+                "type": "string",
+                "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+              },
+              "es": {
+                "type": "string",
+                "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "reviewed",
+              "approved"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9]+(?:-[a-z0-9]+)+$"
+          }
+        },
+        "required": [
+          "id",
+          "regime",
+          "label",
+          "short_label",
+          "translation",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "services"
+  ],
+  "additionalProperties": false
+}

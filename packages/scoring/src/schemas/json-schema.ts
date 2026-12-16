@@ -11,6 +11,7 @@ import {
   countrySharedRecordSchema,
 } from './countries.ts';
 import { sourceSchema } from './library.ts';
+import { licenceRegimesFileSchema, licenceServicesFileSchema } from './licences.ts';
 import { categorySchema, criterionSchema, methodVersionSchema, weightsSchema } from './method.ts';
 import { offerFileSchema } from './offer.ts';
 import {
@@ -45,6 +46,8 @@ export const FILE_SCHEMAS = {
   events: eventsFileSchema,
   evidence: evidenceFileSchema,
   'evidence-item': evidenceItemSchema,
+  'licence-regimes': licenceRegimesFileSchema,
+  'licence-services': licenceServicesFileSchema,
   measurement: measurementFileSchema,
   'measurement-protocol': measurementProtocolSchema,
   'method-translations': methodTranslationsSchema,

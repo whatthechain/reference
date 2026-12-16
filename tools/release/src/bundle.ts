@@ -165,6 +165,14 @@ function buildLibrary(content: Content, scored: ReadonlySet<string>): BundleLibr
     ...(translations.length > 0 ? { method_translations: translations } : {}),
     ...researchData(content, products),
     ...countryData(content),
+    ...(content.licenceRegimes !== null && content.licenceServices !== null
+      ? {
+          licences: {
+            regimes: content.licenceRegimes.data.regimes,
+            services: content.licenceServices.data.services,
+          },
+        }
+      : {}),
   };
 }
 
