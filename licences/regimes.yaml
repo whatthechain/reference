@@ -5,15 +5,21 @@
 # term comes from another source). The supervising authority stays on each licence.
 # `translation` says per language whether the label is the regulator's or the law's own term
 # (`official`) or a faithful translation by the research desk (`desk`); short labels are the
-# desk's. The comment above each entry quotes the regulator's own term and, where known, the
-# period the regime applied. Some regimes record a register entry or listing, not an
-# authorisation; their labels say so. Every entry is approved by the founder (2026-12-16); a
-# changed label goes back to draft (licences/README.md).
+# desk's. `kind` says what holding the regime means: `authorisation` (a licence or authorisation
+# to provide the activity), `registration` (a registration or notification with the authority) or
+# `register-entry` (an entry or listing that authorises nothing). `from` and `until` give the
+# regime's own period where an official source states it (both inclusive; a year alone where the
+# source gives only the year); the comment above the entry names that source. The comment also
+# quotes the regulator's own term. Every entry is approved by the founder (2026-12-16); a changed
+# label goes back to draft, added data fields do not (licences/README.md).
 regimes:
   # Term: authorised as crypto-asset service provider in accordance with Article 63 (Art. 59(1)(a)
-  # Regulation (EU) 2023/1114).
+  # Regulation (EU) 2023/1114). Period: Title V applies from 30 December 2024 (Art. 149(2)
+  # Regulation (EU) 2023/1114; src-de-bundesbank-micar).
   - id: mica
     jurisdiction: EU
+    kind: authorisation
+    from: '2024-12-30'
     label:
       en: 'Authorisation as a crypto-asset service provider (MiCA)'
       de: 'Zulassung als Anbieter von Kryptowerte-Dienstleistungen (MiCA)'
@@ -33,9 +39,14 @@ regimes:
     state: approved
   # Term: Article 60 heading: a credit institution, central securities depository, investment
   # firm, market operator, electronic money institution, UCITS management company or alternative
-  # investment fund manager that notifies its competent authority.
+  # investment fund manager that notifies its competent authority. Kind: a notification by an
+  # entity already authorised under other EU law, with no MiCA authorisation of its own, so a
+  # registration. Period: Title V applies from 30 December 2024 (Art. 149(2) Regulation (EU)
+  # 2023/1114; src-de-bundesbank-micar).
   - id: mica-art60-notification
     jurisdiction: EU
+    kind: registration
+    from: '2024-12-30'
     label:
       en: 'Provision of crypto-asset services by certain financial entities (MiCA Art. 60)'
       de: 'Erbringung von Kryptowerte-Dienstleistungen durch bestimmte Finanzunternehmen (MiCA Art. 60)'
@@ -56,6 +67,7 @@ regimes:
   # Term: credit institution (Art. 59(1)(b) Regulation (EU) 2023/1114).
   - id: eu-credit-institution
     jurisdiction: EU
+    kind: authorisation
     label:
       en: 'Credit institution'
       de: 'Kreditinstitut'
@@ -77,6 +89,7 @@ regimes:
   # firms (MiFID II).
   - id: eu-investment-firm
     jurisdiction: EU
+    kind: authorisation
     label:
       en: 'Investment firm'
       de: 'Wertpapierfirma'
@@ -99,6 +112,7 @@ regimes:
   # 2015/2366).
   - id: eu-payment-institution
     jurisdiction: EU
+    kind: authorisation
     label:
       en: 'Payment institution'
       de: 'Zahlungsinstitut'
@@ -120,6 +134,7 @@ regimes:
   # Term: electronic money institution (Art. 59(1)(b) Regulation (EU) 2023/1114).
   - id: eu-e-money-institution
     jurisdiction: EU
+    kind: authorisation
     label:
       en: 'Electronic money institution'
       de: 'E-Geld-Institut'
@@ -138,11 +153,13 @@ regimes:
       de: src-eu-reg-2023-1114-de
       es: src-eu-reg-2023-1114-es
     state: approved
-  # Term: Kryptoverwahrgeschäft (§ 1 Abs. 1a Satz 2 Nr. 6 KWG a.F.), ended 2024-12-29 (BaFin
-  # company database). Applied until 29 December 2024 (replaced by the qualified crypto custody
-  # business when Article 3 of the FinmadiG came into force). Legacy regime (ended).
+  # Term: Kryptoverwahrgeschäft (§ 1 Abs. 1a Satz 2 Nr. 6 KWG a.F.). Period: ended 2024-12-29,
+  # replaced by the qualified crypto custody business when Article 3 of the FinmadiG came into
+  # force (BaFin company database); start not sourced.
   - id: de-kwg-crypto-custody
     jurisdiction: DE
+    kind: authorisation
+    until: '2024-12-29'
     label:
       en: 'Licence for the crypto custody business (KWG, former version)'
       de: 'Erlaubnis für das Kryptoverwahrgeschäft (KWG a. F.)'
@@ -157,10 +174,12 @@ regimes:
       es: desk
     source: src-bafin-unternehmensdatenbank-kryptowerte
     state: approved
-  # Term: das qualifizierte Kryptoverwahrgeschäft (§ 1 Abs. 1a Satz 2 Nr. 6 KWG); BaFin company
-  # database: since 2024-12-30. Applies since 30 December 2024.
+  # Term: das qualifizierte Kryptoverwahrgeschäft (§ 1 Abs. 1a Satz 2 Nr. 6 KWG). Period: since
+  # 2024-12-30 (BaFin company database).
   - id: de-kwg-qualified-crypto-custody
     jurisdiction: DE
+    kind: authorisation
+    from: '2024-12-30'
     label:
       en: 'Licence for the qualified crypto custody business (KWG)'
       de: 'Erlaubnis für das qualifizierte Kryptoverwahrgeschäft (KWG)'
@@ -177,10 +196,14 @@ regimes:
     label_sources:
       de: src-bafin-unternehmensdatenbank-kryptowerte
     state: approved
-  # Term: prestataire de services sur actifs numériques (PSAN). Legacy regime (ended). The French
-  # regime before MiCA; the AMF keeps a list of deregistered PSAN.
+  # Term: prestataire de services sur actifs numériques (PSAN). The French regime before MiCA; the
+  # AMF keeps a list of deregistered PSAN. Period: PSAN could continue until 1 July 2026; since
+  # 2 July 2026 the transition has ended (AMF, src-fr-amf-transition-reminder-2026,
+  # src-fr-amf-mica-transition-2026); start not sourced.
   - id: fr-psan-registration
     jurisdiction: FR
+    kind: registration
+    until: '2026-07-01'
     label:
       en: 'Registration as a digital asset service provider (PSAN, France)'
       de: 'Registrierung als Dienstleister für digitale Vermögenswerte (PSAN, Frankreich)'
@@ -200,6 +223,7 @@ regimes:
   # service provider or as a virtual asset service provider.
   - id: pl-virtual-currency-register
     jurisdiction: PL
+    kind: register-entry
     label:
       en: 'Entry in the Register of Virtual Currency Activities (Poland)'
       de: 'Eintrag im Register der Tätigkeiten im Bereich virtueller Währungen (Polen)'
@@ -218,6 +242,7 @@ regimes:
   # (MLRs); register status "MLRs Registered".
   - id: gb-fca-cryptoasset-registration
     jurisdiction: GB
+    kind: registration
     label:
       en: 'Cryptoasset business registration under the Money Laundering Regulations (FCA)'
       de: 'Registrierung als Kryptowerte-Unternehmen nach den Geldwäschevorschriften (FCA)'
@@ -235,6 +260,7 @@ regimes:
   # Term: Money Services Business (MSB) Registration.
   - id: us-fincen-msb-registration
     jurisdiction: US
+    kind: registration
     label:
       en: 'Money services business (MSB) registration (FinCEN)'
       de: 'Registrierung als Money Services Business (MSB) bei FinCEN'
@@ -252,6 +278,7 @@ regimes:
   # Term: BitLicense; register type "Virtual Currency License" (23 NYCRR Part 200).
   - id: us-ny-virtual-currency-licence
     jurisdiction: US-NY
+    kind: authorisation
     label:
       en: 'Virtual currency licence (BitLicense, New York)'
       de: 'Lizenz für virtuelle Währungen (BitLicense, New York)'
@@ -269,6 +296,7 @@ regimes:
   # Term: limited purpose trust charter.
   - id: us-ny-limited-purpose-trust-charter
     jurisdiction: US-NY
+    kind: authorisation
     label:
       en: 'Limited purpose trust charter (New York)'
       de: 'Zulassung als Treuhandgesellschaft mit beschränktem Zweck (New York)'
@@ -288,6 +316,7 @@ regimes:
   # jurisdiction (US-<state>).
   - id: us-money-transmitter-licence
     jurisdiction: US
+    kind: authorisation
     label:
       en: 'Money transmitter licence (US state)'
       de: 'Lizenz als Geldübermittler (US-Bundesstaat)'
@@ -306,6 +335,7 @@ regimes:
   # MONETARIA".
   - id: pr-ocif-money-transmitter-licence
     jurisdiction: PR
+    kind: authorisation
     label:
       en: 'Money services business licence for money transmission (OCIF, Puerto Rico)'
       de: 'Lizenz für Gelddienstleistungen, Geldübermittlung (OCIF, Puerto Rico)'
@@ -323,10 +353,14 @@ regimes:
       es: src-pr-ocif-cc-2021-03
     state: approved
   # Term: digital currency exchange (DCE) provider registration; digital currency exchange
-  # register (AML/CTF Act Part 6A). Applied 3 April 2018 to 30 March 2026 (widened to virtual
-  # asset service providers from 31 March 2026). Legacy regime (ended).
+  # register (AML/CTF Act Part 6A). Period: Part 6A commenced on 3 April 2018; the amending Act
+  # of 2024 replaced it with the virtual asset service provider register from 31 March 2026
+  # (src-au-amlctf-act-2006, src-au-amlctf-amendment-act-2024).
   - id: au-austrac-dce-registration
     jurisdiction: AU
+    kind: registration
+    from: '2018-04-03'
+    until: '2026-03-30'
     label:
       en: 'Registration as a digital currency exchange provider (AUSTRAC)'
       de: 'Registrierung als Anbieter für den Tausch digitaler Währungen (AUSTRAC)'
@@ -344,9 +378,11 @@ regimes:
       en: src-au-amlctf-act-2006
     state: approved
   # Term: AUSTRAC's register of virtual asset service providers (VASP); registered with AUSTRAC.
-  # Applies since 31 March 2026.
+  # Period: since 31 March 2026 (src-au-amlctf-act-2006, src-au-amlctf-amendment-act-2024).
   - id: au-austrac-vasp-registration
     jurisdiction: AU
+    kind: registration
+    from: '2026-03-31'
     label:
       en: 'Registration as a virtual asset service provider (AUSTRAC)'
       de: 'Registrierung als Dienstleister für virtuelle Vermögenswerte (AUSTRAC)'
@@ -364,6 +400,7 @@ regimes:
   # Term: Financial Services Licensee (AFS licensee).
   - id: au-asic-afs-licence
     jurisdiction: AU
+    kind: authorisation
     label:
       en: 'Australian financial services licence (AFS licence)'
       de: 'Australische Finanzdienstleistungslizenz (AFS licence)'
@@ -381,6 +418,7 @@ regimes:
   # Term: licence type "VASP Licence"; licensed VASPs.
   - id: ae-vara-vasp-licence
     jurisdiction: AE-DU
+    kind: authorisation
     label:
       en: 'VASP Licence (VARA, Dubai)'
       de: 'VASP-Lizenz (VARA, Dubai)'
@@ -396,8 +434,11 @@ regimes:
     source: src-ae-vara-public-register
     state: approved
   # Term: virtual asset trading platform operators which are formally licensed by the SFC.
+  # Period: the licensing regime took effect on 1 June 2023 (src-hk-gia-amlo-amendment-2022-12-07).
   - id: hk-sfc-vatp-licence
     jurisdiction: HK
+    kind: authorisation
+    from: '2023-06-01'
     label:
       en: 'Licensed virtual asset trading platform (SFC)'
       de: 'Lizenzierte Handelsplattform für virtuelle Vermögenswerte (SFC)'
@@ -412,9 +453,13 @@ regimes:
       es: desk
     source: src-hk-sfc-vatp-lists
     state: approved
-  # Term: licence type Major Payment Institution; activity Digital Payment Token Service.
+  # Term: licence type Major Payment Institution; activity Digital Payment Token Service. Period:
+  # a licence has been required since the framework came into force in 2020 (MAS, year only;
+  # src-sg-mas-pq-2026-vasps).
   - id: sg-mas-dpt-licence
     jurisdiction: SG
+    kind: authorisation
+    from: '2020'
     label:
       en: 'Major payment institution licence for digital payment token service (MAS)'
       de: 'Lizenz als bedeutendes Zahlungsinstitut für Dienste mit digitalen Zahlungstoken (MAS)'
@@ -430,9 +475,12 @@ regimes:
     source: src-sg-mas-fid-dpt
     state: approved
   # Term: 暗号資産交換業者 (crypto-asset exchange service provider), register of the Financial Services
-  # Agency.
+  # Agency. Kind: the law's term is registration (登録). Period: since 1 April 2017
+  # (src-jp-fsa-crypto-policy-page).
   - id: jp-fsa-crypto-asset-exchange-registration
     jurisdiction: JP
+    kind: registration
+    from: '2017-04-01'
     label:
       en: 'Registration as a crypto-asset exchange service provider (FSA)'
       de: 'Registrierung als Anbieter von Krypto-Asset-Tauschdiensten (FSA)'
@@ -451,6 +499,7 @@ regimes:
   # Services Commission).
   - id: kr-kofiu-vasp-registration
     jurisdiction: KR
+    kind: registration
     label:
       en: 'Registration as a virtual asset service provider (KoFIU)'
       de: 'Registrierung als Dienstleister für virtuelle Vermögenswerte (KoFIU)'
@@ -469,6 +518,7 @@ regimes:
   # platform.
   - id: ca-crypto-trading-platform
     jurisdiction: CA
+    kind: authorisation
     label:
       en: 'Crypto asset trading platform authorised by the Canadian securities regulators'
       de: 'Von den kanadischen Wertpapieraufsichtsbehörden zugelassene Handelsplattform für Kryptowerte'
@@ -487,6 +537,7 @@ regimes:
   # (Proceeds of Crime (Money Laundering) and Terrorist Financing Act, s. 5 and 11.1).
   - id: ca-fintrac-msb-registration
     jurisdiction: CA
+    kind: registration
     label:
       en: 'Money services business registration for dealing in virtual currencies (FINTRAC)'
       de: 'Registrierung als Gelddienstleister für den Handel mit virtuellen Währungen (FINTRAC)'
@@ -504,6 +555,7 @@ regimes:
   # Term: crypto asset service providers licensed under the FAIS Act.
   - id: za-fsca-casp-licence
     jurisdiction: ZA
+    kind: authorisation
     label:
       en: 'Licence as a crypto asset service provider under the FAIS Act (FSCA)'
       de: 'Lizenz als Anbieter von Krypto-Asset-Dienstleistungen nach dem FAIS Act (FSCA)'
@@ -521,6 +573,7 @@ regimes:
   # Term: Virtual Asset Service Provider (VASP) Register.
   - id: ge-nbg-vasp-registration
     jurisdiction: GE
+    kind: registration
     label:
       en: 'Registration as a virtual asset service provider (National Bank of Georgia)'
       de: 'Registrierung als Dienstleister für virtuelle Vermögenswerte (Nationalbank Georgiens)'
@@ -538,6 +591,7 @@ regimes:
   # Term: prestadoras de serviços de ativos virtuais (PSAV), autorização (Resolução BCB 520/2025).
   - id: br-bcb-psav-authorisation
     jurisdiction: BR
+    kind: authorisation
     label:
       en: 'Authorisation as a virtual asset service provider (Banco Central do Brasil)'
       de: 'Zulassung als Dienstleister für virtuelle Vermögenswerte (Banco Central do Brasil)'
@@ -555,6 +609,7 @@ regimes:
   # Term: public register of Digital Asset Service Providers; licence status.
   - id: kz-afsa-dasp-licence
     jurisdiction: KZ
+    kind: authorisation
     label:
       en: 'Digital asset service provider licence (AFSA, Astana International Financial Centre)'
       de: 'Lizenz als Dienstleister für digitale Vermögenswerte (AFSA, Astana International Financial Centre)'
@@ -572,6 +627,7 @@ regimes:
   # Term: Registro Público, Proveedores de Servicios de Activos Digitales (PSAD).
   - id: sv-cnad-psad-registration
     jurisdiction: SV
+    kind: registration
     label:
       en: 'Registration as a digital asset service provider (CNAD, El Salvador)'
       de: 'Registrierung als Dienstleister für digitale Vermögenswerte (CNAD, El Salvador)'
@@ -589,6 +645,7 @@ regimes:
   # Term: Реестр организаций, осуществляющих обмен цифровых валют.
   - id: ru-cbr-digital-currency-exchange-register
     jurisdiction: RU
+    kind: register-entry
     label:
       en: 'Entry in the register of organisations exchanging digital currencies (Bank of Russia)'
       de: 'Eintrag im Register der Organisationen für den Tausch digitaler Währungen (Bank von Russland)'
@@ -607,6 +664,7 @@ regimes:
   # digital assets.
   - id: in-fiu-vda-registration
     jurisdiction: IN
+    kind: registration
     label:
       en: 'Registration with FIU-IND as a virtual digital asset service provider'
       de: 'Registrierung bei FIU-IND als Dienstleister für virtuelle digitale Vermögenswerte'
@@ -624,6 +682,7 @@ regimes:
   # Term: von der FINMA bewilligte Banken und Wertpapierhäuser.
   - id: ch-finma-bank-securities-firm
     jurisdiction: CH
+    kind: authorisation
     label:
       en: 'Licence as a bank or securities firm (FINMA)'
       de: 'Bewilligung als Bank oder Wertpapierhaus (FINMA)'
@@ -638,9 +697,12 @@ regimes:
       es: desk
     source: src-ch-finma-authorised-lists
     state: approved
-  # Term: Bewilligte Personen nach Art. 1b BankG (Fintech-Bewilligung).
+  # Term: Bewilligte Personen nach Art. 1b BankG (Fintech-Bewilligung). Period: Art. 1b inserted
+  # with effect from 1 January 2019 (src-ch-bankg).
   - id: ch-finma-fintech-licence
     jurisdiction: CH
+    kind: authorisation
+    from: '2019-01-01'
     label:
       en: 'Fintech licence (Art. 1b Banking Act, FINMA)'
       de: 'Fintech-Bewilligung (Art. 1b BankG, FINMA)'
@@ -657,9 +719,11 @@ regimes:
     state: approved
   # Term: Anbieter müssen sich einer Selbstregulierungsorganisation anschliessen (FINMA). The
   # supervising body is the self-regulatory organisation the provider joined, which the licence
-  # names as its supervisor.
+  # names as its supervisor. Kind: an affiliation the authority records, not a licence, so a
+  # registration.
   - id: ch-sro-membership
     jurisdiction: CH
+    kind: registration
     label:
       en: 'Membership of an anti-money laundering self-regulatory organisation (Switzerland)'
       de: 'Anschluss an eine Selbstregulierungsorganisation (Geldwäschereigesetz)'
@@ -674,11 +738,15 @@ regimes:
       es: desk
     source: src-ch-finma-faktenblatt-krypto
     state: approved
-  # Term: Financial Intelligence Unit licence as virtual currency service providers (valid until 1
-  # July 2026). Legacy regime (ended). Ended on 1 July 2026, when crypto-asset services in Estonia
-  # needed MiCA authorisation.
+  # Term: Financial Intelligence Unit licence as virtual currency service providers. Kind: the
+  # law's term is an authorisation (§ 70(1) clause 4 of the Money Laundering and Terrorist
+  # Financing Prevention Act). Period: the repeal of that authorisation entered into force on
+  # 1 July 2026 (§ 60(2) KrüTS, src-ee-kruts) and the FIU invalidated the remaining licences that
+  # day (src-ee-fi-transition-news), so the last day is 30 June 2026; start not sourced.
   - id: ee-fiu-virtual-currency-licence
     jurisdiction: EE
+    kind: authorisation
+    until: '2026-06-30'
     label:
       en: 'Virtual currency service provider licence (Estonian Financial Intelligence Unit)'
       de: 'Lizenz als Dienstleister für virtuelle Währungen (estnische Zentralstelle für Geldwäsche-Verdachtsmeldungen)'
@@ -698,6 +766,7 @@ regimes:
   # the transition; it is not a licence.
   - id: tr-spk-crypto-asset-service-provider
     jurisdiction: TR
+    kind: register-entry
     label:
       en: 'Listing on the temporary list of operating crypto-asset service providers (SPK)'
       de: 'Eintrag in der vorläufigen Liste tätiger Anbieter von Krypto-Asset-Dienstleistungen (SPK)'
@@ -712,9 +781,12 @@ regimes:
       es: desk
     source: src-spk-kvhs-faaliyette-bulunanlar
     state: approved
-  # Term: VASP Registered Person (Virtual Asset (Service Providers) Act).
+  # Term: VASP Registered Person (Virtual Asset (Service Providers) Act). Period: registration
+  # provisions in force on 31 October 2020 (src-ky-vasp-commencement-order-2020).
   - id: ky-cima-vasp-registration
     jurisdiction: KY
+    kind: registration
+    from: '2020-10-31'
     label:
       en: 'Virtual asset service provider registration (CIMA)'
       de: 'Registrierung als Dienstleister für virtuelle Vermögenswerte (CIMA)'
@@ -732,10 +804,12 @@ regimes:
       en: src-ky-cima-vasp-statistics
     state: approved
   # Term: VASP license / VASP Licensee (Virtual Asset (Service Providers) (Amendment) Act, 2024;
-  # licensing regime from 1 April 2025). Applies since 1 April 2025, for virtual asset custody and
-  # virtual asset trading platform services.
+  # licensing regime from 1 April 2025), for virtual asset custody and virtual asset trading
+  # platform services. Period: since 1 April 2025 (src-ky-cima-vasp-faq).
   - id: ky-cima-vasp-licence
     jurisdiction: KY
+    kind: authorisation
+    from: '2025-04-01'
     label:
       en: 'Virtual asset service provider licence (CIMA)'
       de: 'Lizenz als Dienstleister für virtuelle Vermögenswerte (CIMA)'
