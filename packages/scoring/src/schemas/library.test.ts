@@ -44,6 +44,44 @@ describe('source', () => {
     expect(parseSource(source).short_name).toBeUndefined();
   });
 
+  it('accepts a register name in three languages, and its absence', () => {
+    const registerName = {
+      en: 'ESMA interim MiCA register',
+      de: 'MiCA-Interimsregister der ESMA',
+      es: 'Registro provisional MiCA de la ESMA',
+      state: 'draft',
+    };
+    expect(parseSource({ ...source, register_name: registerName }).register_name).toEqual(
+      registerName,
+    );
+    expect(parseSource(source).register_name).toBeUndefined();
+  });
+
+  it.each([
+    [{ en: 'The ESMA interim MiCA register' }, 'register_name.en'],
+    [{ de: 'Das MiCA-Interimsregister der ESMA' }, 'register_name.de'],
+    [{ es: 'El registro provisional MiCA de la ESMA' }, 'register_name.es'],
+    [{ en: 'ESMA interim MiCA register:' }, 'register_name.en'],
+    [{ state: 'final' }, 'register_name.state'],
+  ])('refuses the register name %j', (change, path) => {
+    const registerName = {
+      en: 'ESMA interim MiCA register',
+      de: 'MiCA-Interimsregister der ESMA',
+      es: 'Registro provisional MiCA de la ESMA',
+      state: 'draft',
+      ...change,
+    };
+    expect(validate(sourceSchema, { ...source, register_name: registerName })[0]?.path).toBe(path);
+  });
+
+  it('refuses a register name without its German and Spanish', () => {
+    const issues = validate(sourceSchema, {
+      ...source,
+      register_name: { en: 'ESMA interim MiCA register', state: 'draft' },
+    });
+    expect(issues.map((issue) => issue.path)).toEqual(['register_name.de', 'register_name.es']);
+  });
+
   it('accepts the English page of a document in another language, and its absence', () => {
     const german = {
       ...source,

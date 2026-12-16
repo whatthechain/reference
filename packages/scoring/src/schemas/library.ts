@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { TRANSLATION_STATES } from './translations.ts';
 import {
   httpUrlSchema,
   kebabIdSchema,
@@ -24,6 +25,30 @@ export const SOURCE_CADENCES = [
   'on_change',
   'one_off',
 ] as const;
+
+/**
+ * A register's name as the reader sees it in English, German and Spanish: a plain noun phrase
+ * with no leading article, on one line ("ESMA interim MiCA register"). The platform shows it as
+ * a label before the date of a register check ("ESMA interim MiCA register: no entry on 16 Dec
+ * 2026") and falls back to the source's title where a source has none. The research desk writes
+ * the names; the founder approves them (`state`), and only approved names reach readers.
+ */
+const registerNameTextSchema = textSchema
+  .check(z.regex(/^[^\n]{1,100}$/, { error: 'must be one line of at most 100 characters' }))
+  .refine(
+    (text) => !/^(the|a|an|der|die|das|dem|den|des|ein|eine|el|la|los|las|lo|un|una)\s/i.test(text),
+    { error: 'must start without an article: the name is a label, not part of a sentence' },
+  )
+  .refine((text) => !/[.:;,]$/.test(text), { error: 'must not end with punctuation' });
+
+export const registerNameSchema = z.strictObject({
+  en: registerNameTextSchema,
+  de: registerNameTextSchema,
+  es: registerNameTextSchema,
+  state: z.enum(TRANSLATION_STATES),
+});
+
+export type RegisterName = z.infer<typeof registerNameSchema>;
 
 /** sources/<source-id>.yaml (architecture §9.1). */
 export const sourceSchema = z
@@ -62,6 +87,11 @@ export const sourceSchema = z
      * it, how it is built, what it leans towards. Shown beside the value.
      */
     stance: textSchema.optional(),
+    /**
+     * Only on a register the research desk checks entries in (a regulator's list of authorised
+     * firms): the register's name in en, de and es, see `registerNameSchema`.
+     */
+    register_name: registerNameSchema.optional(),
   })
   .meta({ title: 'Source', description: 'A source register entry.' });
 

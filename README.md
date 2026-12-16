@@ -85,3 +85,14 @@ A golden file holds the inputs (rules, products with scores and confidence label
   carries `"licence": "CC-BY-4.0"`.
 - Third-party series and documents keep their own licence, recorded per source in `sources/`
   (`licence`, `attribution`, `redistributable`).
+
+### Register names
+
+A source that is a register the research desk checks entries in (a regulator's list of authorised
+firms) carries `register_name`: the register's name in English, German and Spanish, with a review
+`state` (`draft`, `reviewed`, `approved`; only approved names reach readers). Each name is a plain
+noun phrase on one line with no leading article and no closing punctuation ("ESMA interim MiCA
+register", "MiCA-Interimsregister der ESMA", "Registro provisional MiCA de la ESMA"), because the
+platform shows it as a label before the date of a register check: "ESMA interim MiCA register: no
+entry on 16 Dec 2026". A source without `register_name` is shown by its title. Other sources leave
+the field out. The wording lint checks each name under its own language.

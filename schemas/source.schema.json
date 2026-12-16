@@ -86,6 +86,41 @@
     "stance": {
       "type": "string",
       "minLength": 1
+    },
+    "register_name": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\n]{1,100}$"
+        },
+        "de": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\n]{1,100}$"
+        },
+        "es": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\n]{1,100}$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "reviewed",
+            "approved"
+          ]
+        }
+      },
+      "required": [
+        "en",
+        "de",
+        "es",
+        "state"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

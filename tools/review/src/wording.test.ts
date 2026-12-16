@@ -224,6 +224,35 @@ describe('wording', () => {
     ]);
   });
 
+  it('lints a register name under its own language and nothing else in a source', () => {
+    const r = repo();
+    r.write('wording/es.yaml', readFileSync(join(REFERENCE_ROOT, 'wording/es.yaml'), 'utf8'));
+    r.write('wording/de.yaml', readFileSync(join(REFERENCE_ROOT, 'wording/de.yaml'), 'utf8'));
+    const source = (en: string, es: string) =>
+      [
+        'id: src-esma-interim-mica-casps-csv',
+        'title: We recommend it',
+        'register_name:',
+        `  en: ${en}`,
+        '  de: MiCA-Interimsregister der ESMA',
+        `  es: ${es}`,
+        '  state: draft',
+      ].join('\n');
+    r.write(
+      'sources/src-esma-interim-mica-casps-csv.yaml',
+      source('ESMA interim MiCA register', 'Registro provisional MiCA de la ESMA'),
+    );
+    expect(lintWording(r.dir).findings).toEqual([]);
+    r.write(
+      'sources/src-esma-interim-mica-casps-csv.yaml',
+      source('We recommend it', 'Lo recomendamos'),
+    );
+    expect(lintWording(r.dir).findings.map((f) => [f.file, f.line, f.field, f.hit.match])).toEqual([
+      ['sources/src-esma-interim-mica-casps-csv.yaml', 4, 'register_name.en', 'recommend'],
+      ['sources/src-esma-interim-mica-casps-csv.yaml', 6, 'register_name.es', 'recomendamos'],
+    ]);
+  });
+
   it('applies the per-jurisdiction lists of the locale in addition to the language list', () => {
     const r = repo();
     r.write('categories/c.yaml', 'id: c\nname: C\ndescription: "A regulated offer."\n');

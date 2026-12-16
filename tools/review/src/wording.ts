@@ -77,6 +77,15 @@ export const FIELD_RULES: readonly FieldRule[] = [
       return language === 'de' || language === 'es' ? language : undefined;
     },
   },
+  // A register's name (`register_name`): read as a label before a register check's date.
+  {
+    file: /^sources\/[^/]+\.yaml$/,
+    fields: [p('register_name.en'), p('register_name.de'), p('register_name.es')],
+    fieldLanguage: (at) => {
+      const language = at[at.length - 1];
+      return language === 'de' || language === 'es' ? language : undefined;
+    },
+  },
   { file: /^method\/.+\.md$/, fields: [] },
   { file: /^categories\/[^/]+\.yaml$/, fields: [p('name'), p('description')] },
   {
@@ -114,6 +123,7 @@ const CONTENT_DIRS = [
   'committee',
   'translations',
   'licences',
+  'sources',
 ];
 
 export interface WordingFinding {
