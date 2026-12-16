@@ -19,11 +19,15 @@ The display names of licence regimes and of the services a licence covers, in En
 - MiCA labels are the words of the official English, German and Spanish texts of Regulation (EU) 2023/1114 on EUR-Lex, cited per language (`src-eu-reg-2023-1114`, `src-eu-reg-2023-1114-de`, `src-eu-reg-2023-1114-es`).
 - Other regimes' labels are written from the regulator's own term for the licence or registration, quoted in the comment above the entry. `translation: official` marks a label in the regulator's or the law's own words; `translation: desk` a faithful translation by the research desk.
 - Short labels are the desk's, for chips and table cells.
+- Some regimes record a register entry or a listing, not an authorisation: the Polish Register of Virtual Currency Activities, whose entry authorises no business, the temporary list of operating crypto-asset service providers of Türkiye's SPK, and the Bank of Russia's register of organisations exchanging digital currencies. Their labels say "entry" or "listing" and never "licence" or "authorisation".
+- A regime that changed its legal basis has one id per version, with the period in the comment above the entry, for example `de-kwg-crypto-custody` (until 29 December 2024) and `de-kwg-qualified-crypto-custody` (since 30 December 2024), `au-austrac-dce-registration` (3 April 2018 to 30 March 2026) and `au-austrac-vasp-registration` (since 31 March 2026), and `ky-cima-vasp-registration` beside `ky-cima-vasp-licence` (since 1 April 2025).
+- `us-money-transmitter-licence` is one regime for every state's licence. The state comes from the licence's subdivision field once the schema has it (`US-<state>`, as `US-NY`).
+- English labels use British spelling ("licence", "authorisation"); proper names keep the regulator's spelling ("BitLicense", "VASP Licence"). The reference has no en-US labels, so the platform's en-US locale writes "license" where it shows these labels in American spelling.
 - Every label passes the wording check (`@whatthechain/wording`) like any other public string.
 
 ## Review
 
-Each entry has a `state`: `draft` when the desk writes it, `approved` once the founder has reviewed its labels in all three languages. The platform shows only approved labels. A changed label goes back to `draft`.
+Each entry has a `state`: `draft` when the desk writes or changes it, `approved` once the founder has reviewed its labels in all three languages. The founder approved every entry on 16 December 2026. The platform shows only approved labels; a changed label goes back to `draft`.
 
 ## Not yet wired
 
